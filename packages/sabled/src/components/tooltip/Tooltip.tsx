@@ -1,4 +1,6 @@
 import React, { useState, useRef, useEffect, useId } from "react";
+import Portal from "../../utils/Portal";
+import { useAnchorRect } from "../../hooks/useAnchorRect";
 
 type TooltipPlacement = "top" | "bottom" | "left" | "right";
 type TooltipAnimation = "scale" | "fade" | "slide" | "bounce";
@@ -268,11 +270,40 @@ const Tooltip: React.FC<TooltipProps> = ({
     };
   }, []);
 
-  const positionClasses = {
-    top: "bottom-full left-1/2 -translate-x-1/2 mb-2",
-    bottom: "top-full left-1/2 -translate-x-1/2 mt-2",
-    left: "right-full top-1/2 -translate-y-1/2 mr-2",
-    right: "left-full top-1/2 -translate-y-1/2 ml-2",
+  // The tooltip is portalled to <body> (so overflow-hidden ancestors can't
+  // clip it) and placed against the trigger's viewport rect. `translate` is
+  // used instead of `transform` so it doesn't fight the scale animations.
+  const anchorRect = useAnchorRect(triggerRef, visible);
+  const GAP = 8;
+  const getPositionStyle = (): React.CSSProperties => {
+    if (!anchorRect) return { position: "fixed", visibility: "hidden" };
+    const { top, bottom, left, right, width, height } = anchorRect;
+    switch (actualPlacement) {
+      case "bottom":
+        return {
+          position: "fixed",
+          top: bottom + GAP,
+          left: left + width / 2,
+          translate: "-50% 0",
+        };
+      case "left":
+        return {
+          position: "fixed",
+          top: top + height / 2,
+          left: left - GAP,
+          translate: "-100% -50%",
+        };
+      case "right":
+        return { position: "fixed", top: top + height / 2, left: right + GAP, translate: "0 -50%" };
+      case "top":
+      default:
+        return {
+          position: "fixed",
+          top: top - GAP,
+          left: left + width / 2,
+          translate: "-50% -100%",
+        };
+    }
   };
 
   const getAnimationClasses = () => {
@@ -318,51 +349,65 @@ const Tooltip: React.FC<TooltipProps> = ({
     }
   };
 
+  // Link the tooltip to the element that actually gets focus (the child), not
+  // to our wrapper span, so screen readers announce it. Plain text children
+  // fall back to the wrapper.
+  const describedBy = visible ? tooltipId : undefined;
+  const childIsElement = React.isValidElement<{ "aria-describedby"?: string }>(children);
+  const describedChild = childIsElement
+    ? React.cloneElement(children, {
+        "aria-describedby":
+          [children.props["aria-describedby"], describedBy].filter(Boolean).join(" ") || undefined,
+      })
+    : children;
+
   return (
     <span
+      aria-describedby={childIsElement ? undefined : describedBy}
       className="relative inline-block max-w-max"
       onMouseEnter={show}
       onMouseLeave={hide}
       onFocus={show}
       onBlur={hide}
       ref={triggerRef}
-      aria-describedby={visible ? tooltipId : undefined}
     >
-      <span className="inline-block">{children}</span>
+      <span className="inline-block">{describedChild}</span>
 
       {visible && (
-        <div
-          id={tooltipId}
-          role="tooltip"
-          className={`
-            absolute z-50 pointer-events-none
+        <Portal>
+          <div
+            id={tooltipId}
+            role="tooltip"
+            className={`
+            z-[1060] pointer-events-none
             min-w-max
-            ${positionClasses[actualPlacement]} 
             ${getAnimationClasses()}
             ${getTransformOrigin()}
             ${className}
           `}
-          style={{
-            maxWidth: maxWidth,
-            animationDuration: `${getAnimationDuration(
-              animationPhase === "idle" ? "enter" : animationPhase,
-            )}ms`,
-          }}
-          ref={tooltipRef}
-        >
-          <div className="relative z-10">
-            {renderArrow()}
-            <div
-              className={`
+            style={{
+              ...getPositionStyle(),
+              maxWidth: maxWidth,
+              animationDuration: `${getAnimationDuration(
+                animationPhase === "idle" ? "enter" : animationPhase,
+              )}ms`,
+            }}
+            ref={tooltipRef}
+          >
+            <div className="relative z-10">
+              {renderArrow()}
+              <div
+                className={`
                 rounded-lg backdrop-blur-sm border break-words relative z-10
                 ${getColorClasses()}
                 ${getSizeClasses()}
               `}
-            >
-              {content}
+              >
+                {content}
+              </div>
             </div>
           </div>
-        </div>
+        </Portal>
       )}
     </span>
   );

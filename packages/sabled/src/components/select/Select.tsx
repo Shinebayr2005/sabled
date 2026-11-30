@@ -1,4 +1,6 @@
 import React, { useState, useRef, useEffect, useMemo, useCallback, useId } from "react";
+import Portal from "../../utils/Portal";
+import { useAnchorRect } from "../../hooks/useAnchorRect";
 
 interface SelectOption {
   value: string | number;
@@ -101,6 +103,7 @@ const Select: React.FC<SelectProps> = ({
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const anchorRect = useAnchorRect(comboboxRef, isOpen);
 
   // Get current value (controlled or uncontrolled)
   const currentValue = isControlled ? value : internalValue;
@@ -244,7 +247,12 @@ const Select: React.FC<SelectProps> = ({
   // Handle click outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (selectRef.current && !selectRef.current.contains(event.target as Node)) {
+      const target = event.target as Node;
+      if (
+        selectRef.current &&
+        !selectRef.current.contains(target) &&
+        !dropdownRef.current?.contains(target)
+      ) {
         setIsOpen(false);
         setSearchTerm("");
         setHighlightedIndex(-1);
@@ -340,21 +348,33 @@ const Select: React.FC<SelectProps> = ({
 
   // Calculate dropdown positioning and width
   const getDropdownStyles = () => {
-    const styles: React.CSSProperties = { maxHeight };
+    // Portalled to <body> and positioned against the trigger, so it can't be
+    // clipped by overflow-hidden ancestors (cards, tables, modals).
+    const styles: React.CSSProperties = { maxHeight, position: "fixed" };
+    const triggerWidth = anchorRect ? `${anchorRect.width}px` : undefined;
+
+    if (anchorRect) {
+      styles.left = anchorRect.left;
+      if (dropdownPosition === "top") {
+        styles.bottom = window.innerHeight - anchorRect.top + 4;
+      } else {
+        styles.top = anchorRect.bottom + 4;
+      }
+    } else {
+      styles.visibility = "hidden";
+    }
 
     // Handle width
     if (dropdownWidth === "auto") {
-      styles.minWidth = "100%";
+      styles.minWidth = triggerWidth;
       styles.width = "max-content";
       styles.maxWidth = "400px";
-    } else if (dropdownWidth === "full") {
-      styles.width = "100%";
     } else if (typeof dropdownWidth === "number") {
       styles.width = `${dropdownWidth}px`;
-    } else if (typeof dropdownWidth === "string") {
+    } else if (typeof dropdownWidth === "string" && dropdownWidth !== "full") {
       styles.width = dropdownWidth;
     } else {
-      styles.width = "100%";
+      styles.width = triggerWidth;
     }
 
     return styles;
@@ -654,109 +674,106 @@ const Select: React.FC<SelectProps> = ({
       </div>
 
       {isOpen && (
-        <div
-          ref={dropdownRef}
-          className={`absolute z-50 ${
-            dropdownPosition === "top" ? "bottom-full mb-1" : "top-full mt-1"
-          } ${
-            dropdownWidth === "auto" ? "left-0" : "w-full"
-          } bg-white border border-gray-200 rounded-lg shadow-xl overflow-hidden backdrop-blur-sm transform transition-all duration-200 ease-out ${
-            isOpen ? "opacity-100 translate-y-0 scale-100" : "opacity-0 -translate-y-1 scale-95"
-          } ${dropdownClassName}`}
-          style={getDropdownStyles()}
-          id={listboxId}
-          role="listbox"
-          aria-multiselectable={multiple}
-          aria-labelledby={label ? labelId : undefined}
-        >
-          {searchable && (
-            <div className="p-3 border-b border-gray-100 bg-gray-50/30">
-              <div className="relative flex items-center">
-                <div
-                  className={`absolute left-3 flex items-center justify-center text-gray-500 pointer-events-none z-10 ${
-                    size === "small" ? "text-sm" : size === "medium" ? "text-sm" : "text-base"
-                  }`}
-                >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <Portal>
+          <div
+            ref={dropdownRef}
+            className={`z-[1050] bg-white border border-gray-200 rounded-lg shadow-xl overflow-hidden backdrop-blur-sm transform transition-all duration-200 ease-out ${
+              isOpen ? "opacity-100 translate-y-0 scale-100" : "opacity-0 -translate-y-1 scale-95"
+            } ${dropdownClassName}`}
+            style={getDropdownStyles()}
+            id={listboxId}
+            role="listbox"
+            aria-multiselectable={multiple}
+            aria-labelledby={label ? labelId : undefined}
+          >
+            {searchable && (
+              <div className="p-3 border-b border-gray-100 bg-gray-50/30">
+                <div className="relative flex items-center">
+                  <div
+                    className={`absolute left-3 flex items-center justify-center text-gray-500 pointer-events-none z-10 ${
+                      size === "small" ? "text-sm" : size === "medium" ? "text-sm" : "text-base"
+                    }`}
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                      />
+                    </svg>
+                  </div>
+                  <input
+                    ref={inputRef}
+                    type="text"
+                    placeholder="Search options..."
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    className={getSearchInputClasses()}
+                    onKeyDown={(e) => {
+                      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                        e.preventDefault();
+                        handleKeyDown(e);
+                      }
+                    }}
+                  />
+                  {searchTerm && (
+                    <div className="absolute right-3 flex items-center justify-center z-10">
+                      <button
+                        type="button"
+                        onClick={() => setSearchTerm("")}
+                        className={`${size === "small" ? "text-sm" : size === "medium" ? "text-sm" : "text-base"} text-gray-400 hover:text-gray-600 transition-colors p-0.5 rounded flex items-center justify-center`}
+                      >
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                        >
+                          <line x1="18" y1="6" x2="6" y2="18"></line>
+                          <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            <div
+              className="overflow-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent"
+              style={{ maxHeight: maxHeight - (searchable ? 70 : 0) }}
+              ref={listRef}
+            >
+              {filteredOptions.length === 0 ? (
+                <div className="px-4 py-8 text-center">
+                  <svg
+                    className="w-12 h-12 text-gray-300 mx-auto mb-3"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                      strokeWidth={1}
+                      d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0118 12a8 8 0 10-8 8 7.962 7.962 0 01-5.291-2z"
                     />
                   </svg>
+                  <p className="text-gray-500 text-sm">{noOptionsText}</p>
                 </div>
-                <input
-                  ref={inputRef}
-                  type="text"
-                  placeholder="Search options..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className={getSearchInputClasses()}
-                  onKeyDown={(e) => {
-                    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-                      e.preventDefault();
-                      handleKeyDown(e);
-                    }
-                  }}
-                />
-                {searchTerm && (
-                  <div className="absolute right-3 flex items-center justify-center z-10">
-                    <button
-                      type="button"
-                      onClick={() => setSearchTerm("")}
-                      className={`${size === "small" ? "text-sm" : size === "medium" ? "text-sm" : "text-base"} text-gray-400 hover:text-gray-600 transition-colors p-0.5 rounded flex items-center justify-center`}
-                    >
-                      <svg
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                      >
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                      </svg>
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
+              ) : (
+                filteredOptions.map((option, index) => {
+                  const isSelected = isOptionSelected(option.value);
+                  const isHighlighted = index === highlightedIndex;
 
-          <div
-            className="overflow-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent"
-            style={{ maxHeight: maxHeight - (searchable ? 70 : 0) }}
-            ref={listRef}
-          >
-            {filteredOptions.length === 0 ? (
-              <div className="px-4 py-8 text-center">
-                <svg
-                  className="w-12 h-12 text-gray-300 mx-auto mb-3"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1}
-                    d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0118 12a8 8 0 10-8 8 7.962 7.962 0 01-5.291-2z"
-                  />
-                </svg>
-                <p className="text-gray-500 text-sm">{noOptionsText}</p>
-              </div>
-            ) : (
-              filteredOptions.map((option, index) => {
-                const isSelected = isOptionSelected(option.value);
-                const isHighlighted = index === highlightedIndex;
-
-                return (
-                  <div
-                    key={option.value}
-                    id={optionId(index)}
-                    className={`
+                  return (
+                    <div
+                      key={option.value}
+                      id={optionId(index)}
+                      className={`
                       relative px-4 py-3 cursor-pointer transition-all duration-150 flex items-start gap-3 group
                       ${
                         option.disabled
@@ -767,56 +784,57 @@ const Select: React.FC<SelectProps> = ({
                       ${isHighlighted ? "bg-gray-100" : ""}
                       ${isSelected ? "border-l-4 border-blue-500" : "border-l-4 border-transparent"}
                     `}
-                    onClick={() => !option.disabled && handleSelect(option.value)}
-                    role="option"
-                    aria-selected={isSelected}
-                    aria-disabled={option.disabled}
-                  >
-                    {option.icon && (
-                      <div className="flex-shrink-0 w-5 h-5 flex items-center justify-center mt-0.5">
-                        {option.icon}
-                      </div>
-                    )}
+                      onClick={() => !option.disabled && handleSelect(option.value)}
+                      role="option"
+                      aria-selected={isSelected}
+                      aria-disabled={option.disabled}
+                    >
+                      {option.icon && (
+                        <div className="flex-shrink-0 w-5 h-5 flex items-center justify-center mt-0.5">
+                          {option.icon}
+                        </div>
+                      )}
 
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="flex-1 min-w-0">
-                          <div className="font-medium text-sm leading-5 break-words">
-                            {option.label}
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="flex-1 min-w-0">
+                            <div className="font-medium text-sm leading-5 break-words">
+                              {option.label}
+                            </div>
+                            {option.description && (
+                              <div className="text-xs text-gray-500 mt-1 leading-4 break-words">
+                                {option.description}
+                              </div>
+                            )}
                           </div>
-                          {option.description && (
-                            <div className="text-xs text-gray-500 mt-1 leading-4 break-words">
-                              {option.description}
+                          {multiple && isSelected && (
+                            <div className="flex-shrink-0 mt-0.5">
+                              <svg
+                                className="w-4 h-4 text-blue-500"
+                                fill="currentColor"
+                                viewBox="0 0 20 20"
+                              >
+                                <path
+                                  fillRule="evenodd"
+                                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                  clipRule="evenodd"
+                                />
+                              </svg>
                             </div>
                           )}
                         </div>
-                        {multiple && isSelected && (
-                          <div className="flex-shrink-0 mt-0.5">
-                            <svg
-                              className="w-4 h-4 text-blue-500"
-                              fill="currentColor"
-                              viewBox="0 0 20 20"
-                            >
-                              <path
-                                fillRule="evenodd"
-                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                clipRule="evenodd"
-                              />
-                            </svg>
-                          </div>
-                        )}
                       </div>
-                    </div>
 
-                    {renderOption && (
-                      <div className="flex-shrink-0">{renderOption(option, isSelected)}</div>
-                    )}
-                  </div>
-                );
-              })
-            )}
+                      {renderOption && (
+                        <div className="flex-shrink-0">{renderOption(option, isSelected)}</div>
+                      )}
+                    </div>
+                  );
+                })
+              )}
+            </div>
           </div>
-        </div>
+        </Portal>
       )}
 
       {(helperText || errorText) && (
