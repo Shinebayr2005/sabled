@@ -105,6 +105,26 @@ Lint өр: `PHASE_1_DEBT` (raw color), `PHASE_2_DEBT` (a11y, react-hooks) — wa
 - [ ] d.ts доторх CSS import-ыг арилгах (TS шинэ хувилбарт хэрэглэгчид алдаа өгнө)
 - **Done:** хуудас бүр desktop/mobile дээр эвдрэлгүй, олдсон алдаа бүр засагдсан эсвэл ROADMAP-д бүртгэгдсэн
 
+#### Аудитын үр дүн (2026-11-30, 17 хуудас, desktop + 375px mobile)
+
+Console алдаа, хэвтээ overflow аль ч хуудсанд алга. Олдсон зүйлс:
+
+| #   | Хаана                 | Алдаа                                                                                        | Төрөл        |
+| --- | --------------------- | -------------------------------------------------------------------------------------------- | ------------ |
+| 1   | Checkbox              | `color` ажилладаггүй — native checkbox `text-*`-ийг тоохгүй, бүгд browser-ийн цэнхэр         | сан          |
+| 2   | Progress              | `showValueLabel` нь `label`-гүй үед хувь харуулдаггүй                                        | сан          |
+| 3   | Avatar                | `isBordered` харагддаггүй (цагаан дэвсгэр дээр цагаан ring)                                  | сан          |
+| 4   | Badge                 | `content=""` dot болохгүй, том дөрвөлжин гардаг (docs “dot badge” гэж харуулдаг)             | сан          |
+| 5   | Confirm               | Esc-ээр хаагддаггүй, `role="dialog"` байхгүй, focus dialog руу ордоггүй                      | сан, a11y    |
+| 6   | Modal                 | Нээгдэхэд focus ордоггүй, Tab ард байгаа хуудас руу гардаг, хаахад focus буцдаггүй           | сан, a11y    |
+| 7   | Select, Tooltip       | `overflow-hidden` эцэг дотор тасардаг (portal байхгүй)                                       | сан          |
+| 8   | Tooltip               | Сум нь өнгө зөрсөн хүрээтэй ромб шиг харагддаг                                               | сан          |
+| 9   | Input (flat)          | Focus үед харагдах тэмдэг байхгүй                                                            | сан, a11y    |
+| 10  | Tooltip/Message/Badge | `closeDelay`, `onDismiss`, `isOneChar` ажилладаггүй                                          | сан          |
+| 11  | Docs                  | Mobile дээр API table-ийн TYPE багана үсэг үсгээр тасардаг                                   | docs         |
+| 12  | Docs                  | Нүүр хуудас “17+ Components” (16 бий), “Tree-shakeable” гэж бичсэн (Алхам 4 хүртэл үнэн биш) | docs         |
+| 13  | Docs                  | Variants хэсгүүдэд код жишээ дутуу, өнгөний жишээ зарим өнгийг алгасдаг                      | docs (жижиг) |
+
 ### Алхам 2 — Design token + Dark mode → **v0.4.0**
 
 - [ ] Семантик токен (2.1): `background`, `foreground`, `content1-4`, `default-50…900`, өнгө бүр 50–900 + foreground
