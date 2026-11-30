@@ -1,18 +1,11 @@
-import React, { forwardRef, useState } from "react";
+import React, { forwardRef, useId, useState } from "react";
 
 export type InputVariant = "flat" | "faded" | "bordered" | "underlined";
 export type InputSize = "sm" | "md" | "lg";
-export type InputColor =
-  | "default"
-  | "primary"
-  | "secondary"
-  | "success"
-  | "warning"
-  | "danger";
+export type InputColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 export type InputRadius = "none" | "sm" | "md" | "lg" | "full";
 
-export interface InputProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
+export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
   variant?: InputVariant;
   size?: InputSize;
   color?: InputColor;
@@ -50,13 +43,23 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
       clearable = false,
       className = "",
       value,
+      defaultValue,
       onChange,
+      onFocus,
+      onBlur,
+      id,
       ...props
     },
-    ref
+    ref,
   ) => {
     const [focused, setFocused] = useState(false);
-    const [internalValue, setInternalValue] = useState(value || "");
+    // Uncontrolled mode starts from defaultValue; we always render `value`
+    // ourselves, so defaultValue must not reach the <input> as well.
+    const [internalValue, setInternalValue] = useState(value ?? defaultValue ?? "");
+
+    const generatedId = useId();
+    const inputId = id ?? generatedId;
+    const helperId = `${inputId}-helper`;
 
     const currentValue = value !== undefined ? value : internalValue;
     const hasValue = Boolean(currentValue);
@@ -103,12 +106,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         flat: `bg-gray-100 hover:bg-gray-200 ${
           focused ? "bg-white border-gray-400" : "border-transparent"
         }`,
-        faded: `bg-gray-50 border ${
-          focused ? "border-gray-400 bg-white" : "border-gray-200"
-        }`,
-        bordered: `bg-transparent border-2 ${
-          focused ? "border-gray-400" : "border-gray-300"
-        }`,
+        faded: `bg-gray-50 border ${focused ? "border-gray-400 bg-white" : "border-gray-200"}`,
+        bordered: `bg-transparent border-2 ${focused ? "border-gray-400" : "border-gray-300"}`,
         underlined: `bg-transparent border-b-2 rounded-none ${
           focused ? "border-gray-400" : "border-gray-300"
         }`,
@@ -117,12 +116,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         flat: `bg-primary/5 hover:bg-primary/10 ${
           focused ? "bg-white border-primary" : "border-transparent"
         }`,
-        faded: `bg-primary/5 border ${
-          focused ? "border-primary bg-white" : "border-primary/20"
-        }`,
-        bordered: `bg-transparent border-2 ${
-          focused ? "border-primary" : "border-primary/30"
-        }`,
+        faded: `bg-primary/5 border ${focused ? "border-primary bg-white" : "border-primary/20"}`,
+        bordered: `bg-transparent border-2 ${focused ? "border-primary" : "border-primary/30"}`,
         underlined: `bg-transparent border-b-2 rounded-none ${
           focused ? "border-primary" : "border-primary/30"
         }`,
@@ -134,9 +129,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         faded: `bg-purple-25 border ${
           focused ? "border-purple-500 bg-white" : "border-purple-200"
         }`,
-        bordered: `bg-transparent border-2 ${
-          focused ? "border-purple-500" : "border-purple-300"
-        }`,
+        bordered: `bg-transparent border-2 ${focused ? "border-purple-500" : "border-purple-300"}`,
         underlined: `bg-transparent border-b-2 rounded-none ${
           focused ? "border-purple-500" : "border-purple-300"
         }`,
@@ -145,12 +138,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         flat: `bg-green-50 hover:bg-green-100 ${
           focused ? "bg-white border-green-500" : "border-transparent"
         }`,
-        faded: `bg-green-25 border ${
-          focused ? "border-green-500 bg-white" : "border-green-200"
-        }`,
-        bordered: `bg-transparent border-2 ${
-          focused ? "border-green-500" : "border-green-300"
-        }`,
+        faded: `bg-green-25 border ${focused ? "border-green-500 bg-white" : "border-green-200"}`,
+        bordered: `bg-transparent border-2 ${focused ? "border-green-500" : "border-green-300"}`,
         underlined: `bg-transparent border-b-2 rounded-none ${
           focused ? "border-green-500" : "border-green-300"
         }`,
@@ -162,9 +151,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         faded: `bg-yellow-25 border ${
           focused ? "border-yellow-500 bg-white" : "border-yellow-200"
         }`,
-        bordered: `bg-transparent border-2 ${
-          focused ? "border-yellow-500" : "border-yellow-300"
-        }`,
+        bordered: `bg-transparent border-2 ${focused ? "border-yellow-500" : "border-yellow-300"}`,
         underlined: `bg-transparent border-b-2 rounded-none ${
           focused ? "border-yellow-500" : "border-yellow-300"
         }`,
@@ -173,12 +160,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         flat: `bg-red-50 hover:bg-red-100 ${
           focused ? "bg-white border-red-500" : "border-transparent"
         }`,
-        faded: `bg-red-25 border ${
-          focused ? "border-red-500 bg-white" : "border-red-200"
-        }`,
-        bordered: `bg-transparent border-2 ${
-          focused ? "border-red-500" : "border-red-300"
-        }`,
+        faded: `bg-red-25 border ${focused ? "border-red-500 bg-white" : "border-red-200"}`,
+        bordered: `bg-transparent border-2 ${focused ? "border-red-500" : "border-red-300"}`,
         underlined: `bg-transparent border-b-2 rounded-none ${
           focused ? "border-red-500" : "border-red-300"
         }`,
@@ -244,7 +227,11 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 
     return (
       <div className={`${fullWidth ? "w-full" : ""} ${className}`}>
-        {label && <label className={labelClasses}>{label}</label>}
+        {label && (
+          <label htmlFor={inputId} className={labelClasses}>
+            {label}
+          </label>
+        )}
 
         <div className="relative flex items-center">
           {startContent && (
@@ -257,33 +244,38 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 
           <input
             ref={ref}
+            id={inputId}
             value={currentValue}
             onChange={handleChange}
-            onFocus={() => setFocused(true)}
-            onBlur={() => setFocused(false)}
+            aria-invalid={isInvalid || undefined}
+            aria-describedby={description || showError ? helperId : undefined}
             disabled={isDisabled}
             readOnly={isReadOnly}
             required={isRequired}
             className={`
             ${inputClasses}
             ${startContent ? sizeClasses[size].startPadding : ""}
-            ${
-              endContent || (clearable && hasValue)
-                ? sizeClasses[size].endPadding
-                : ""
-            }
+            ${endContent || (clearable && hasValue) ? sizeClasses[size].endPadding : ""}
           `
               .replace(/\s+/g, " ")
               .trim()}
             {...props}
+            onFocus={(e) => {
+              setFocused(true);
+              onFocus?.(e);
+            }}
+            onBlur={(e) => {
+              setFocused(false);
+              onBlur?.(e);
+            }}
           />
 
-          {(endContent ||
-            (clearable && hasValue && !isDisabled && !isReadOnly)) && (
+          {(endContent || (clearable && hasValue && !isDisabled && !isReadOnly)) && (
             <div className="absolute right-3 flex items-center justify-center gap-1 z-10">
               {clearable && hasValue && !isDisabled && !isReadOnly && (
                 <button
                   type="button"
+                  aria-label="Clear"
                   onClick={handleClear}
                   className={`${sizeClasses[size].content} text-gray-400 hover:text-gray-600 transition-colors p-0.5 rounded flex items-center justify-center`}
                 >
@@ -313,6 +305,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 
         {(description || showError) && (
           <div
+            id={helperId}
             className={`${sizeClasses[size].description} ${
               showError ? "text-red-600" : "text-gray-500"
             }`}
@@ -322,7 +315,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         )}
       </div>
     );
-  }
+  },
 );
 
 Input.displayName = "Input";

@@ -34,24 +34,32 @@ interface MessageConfig {
 // Type for valid positions
 type ValidPosition = "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top" | "bottom";
 
-const VALID_POSITIONS: ValidPosition[] = ['top-right', 'top-left', 'bottom-right', 'bottom-left', 'top', 'bottom'];
+const VALID_POSITIONS: ValidPosition[] = [
+  "top-right",
+  "top-left",
+  "bottom-right",
+  "bottom-left",
+  "top",
+  "bottom",
+];
 
-const defaultConfig: Required<Omit<MessageConfig, 'text' | 'description' | 'action' | 'onClose'>> = {
-  type: "info",
-  variant: "default",
-  duration: 4000,
-  position: "top-right",
-  closable: true,
-  size: "medium",
-  showIcon: true,
-  bordered: false,
-  rounded: "lg",
-  maxCount: 5,
-  pauseOnHover: true,
-  showProgress: false,
-  persistent: false,
-  priority: "normal"
-};
+const defaultConfig: Required<Omit<MessageConfig, "text" | "description" | "action" | "onClose">> =
+  {
+    type: "info",
+    variant: "default",
+    duration: 4000,
+    position: "top-right",
+    closable: true,
+    size: "medium",
+    showIcon: true,
+    bordered: false,
+    rounded: "lg",
+    maxCount: 5,
+    pauseOnHover: true,
+    showProgress: false,
+    persistent: false,
+    priority: "normal",
+  };
 
 const getContainer = (position: string) => {
   if (typeof document === "undefined") return;
@@ -83,11 +91,14 @@ const getContainer = (position: string) => {
 const getPositionStyle = (position: string) => {
   const positions: Record<string, string> = {
     "top-right": "top: 1rem; right: 1rem; align-items: flex-end;",
-    "top-left": "top: 1rem; left: 1rem; align-items: flex-start;", 
-    "bottom-right": "bottom: 1rem; right: 1rem; align-items: flex-end; flex-direction: column-reverse;",
-    "bottom-left": "bottom: 1rem; left: 1rem; align-items: flex-start; flex-direction: column-reverse;",
-    "top": "top: 1rem; left: 50%; transform: translateX(-50%); align-items: center;",
-    "bottom": "bottom: 1rem; left: 50%; transform: translateX(-50%); align-items: center; flex-direction: column-reverse;",
+    "top-left": "top: 1rem; left: 1rem; align-items: flex-start;",
+    "bottom-right":
+      "bottom: 1rem; right: 1rem; align-items: flex-end; flex-direction: column-reverse;",
+    "bottom-left":
+      "bottom: 1rem; left: 1rem; align-items: flex-start; flex-direction: column-reverse;",
+    top: "top: 1rem; left: 50%; transform: translateX(-50%); align-items: center;",
+    bottom:
+      "bottom: 1rem; left: 50%; transform: translateX(-50%); align-items: center; flex-direction: column-reverse;",
   };
 
   return positions[position] || positions["top-right"];
@@ -101,20 +112,22 @@ const enforceMaxCount = (position: string, maxCount: number) => {
   if (messages.length >= maxCount) {
     // Remove oldest messages (from the bottom of the visual stack)
     const removeCount = messages.length - maxCount + 1;
-    const messagesToRemove = position.includes('bottom') 
+    const messagesToRemove = position.includes("bottom")
       ? messages.slice(-removeCount) // Remove from end for bottom positions
       : messages.slice(0, removeCount); // Remove from start for top positions
-    
+
     messagesToRemove.forEach((messageElement, index) => {
       try {
-        const messageIdStr = messageElement.id.replace('message-', '');
+        const messageIdStr = messageElement.id.replace("message-", "");
         const messageId = parseInt(messageIdStr, 10);
-        
+
         if (!isNaN(messageId)) {
           // Add a slight delay between removals for smoother animation
           setTimeout(() => {
             // Use the new dismissMessage approach
-            const closeButton = messageElement.querySelector('button[aria-label="Close message"]') as HTMLButtonElement;
+            const closeButton = messageElement.querySelector(
+              'button[aria-label="Close message"]',
+            ) as HTMLButtonElement;
             if (closeButton) {
               closeButton.click();
             } else {
@@ -123,7 +136,7 @@ const enforceMaxCount = (position: string, maxCount: number) => {
           }, index * 50);
         }
       } catch (error) {
-        console.warn('Error parsing message ID for removal:', error);
+        console.warn("Error parsing message ID for removal:", error);
       }
     });
   }
@@ -135,11 +148,13 @@ const dismissMessage = (id: number) => {
 
   const { wrapper } = messageData;
   const container = wrapper.parentElement;
-  
+
   if (!container) return;
 
   // Find the close button and trigger its click to use the component's own dismiss logic
-  const closeButton = wrapper.querySelector('button[aria-label="Close message"]') as HTMLButtonElement;
+  const closeButton = wrapper.querySelector(
+    'button[aria-label="Close message"]',
+  ) as HTMLButtonElement;
   if (closeButton) {
     closeButton.click();
   } else {
@@ -152,27 +167,27 @@ const dismissMessage = (id: number) => {
       }
       activeMessages.delete(id);
     } catch (error) {
-      console.warn('Error cleaning up message:', error);
+      console.warn("Error cleaning up message:", error);
     }
   }
 };
 
 const processMessageQueue = () => {
   if (isProcessingQueue || messageQueue.length === 0) return;
-  
+
   isProcessingQueue = true;
-  
+
   try {
     const nextMessage = messageQueue.shift();
     if (nextMessage) {
       nextMessage();
     }
   } catch (error) {
-    console.warn('Error processing message queue:', error);
+    console.warn("Error processing message queue:", error);
   } finally {
     isProcessingQueue = false;
   }
-  
+
   // Process next if any
   if (messageQueue.length > 0) {
     setTimeout(processMessageQueue, 100);
@@ -181,8 +196,8 @@ const processMessageQueue = () => {
 
 const message = (config: MessageConfig) => {
   // Input validation
-  if (!config || typeof config !== 'object') {
-    console.warn('Invalid message config provided');
+  if (!config || typeof config !== "object") {
+    console.warn("Invalid message config provided");
     return -1;
   }
 
@@ -192,7 +207,7 @@ const message = (config: MessageConfig) => {
   // Validate position
   if (VALID_POSITIONS.indexOf(position as ValidPosition) === -1) {
     console.warn(`Invalid position "${position}". Using default "top-right".`);
-    mergedConfig.position = 'top-right';
+    mergedConfig.position = "top-right";
   }
 
   const createMessage = () => {
@@ -207,28 +222,28 @@ const message = (config: MessageConfig) => {
 
       const wrapper = document.createElement("div");
       wrapper.id = `message-${id}`;
-      
+
       // Position-specific initial transform based on natural edge
-      let initialTransform = '';
+      let initialTransform = "";
       switch (mergedConfig.position) {
-        case 'top-left':
-        case 'bottom-left':
-          initialTransform = 'translateX(-100%)'; // Start from left
+        case "top-left":
+        case "bottom-left":
+          initialTransform = "translateX(-100%)"; // Start from left
           break;
-        case 'top-right':
-        case 'bottom-right':
-          initialTransform = 'translateX(100%)'; // Start from right
+        case "top-right":
+        case "bottom-right":
+          initialTransform = "translateX(100%)"; // Start from right
           break;
-        case 'top':
-          initialTransform = 'translateY(-100%)'; // Start from top
+        case "top":
+          initialTransform = "translateY(-100%)"; // Start from top
           break;
-        case 'bottom':
-          initialTransform = 'translateY(100%)'; // Start from bottom
+        case "bottom":
+          initialTransform = "translateY(100%)"; // Start from bottom
           break;
         default:
-          initialTransform = 'translateX(100%)'; // Default to right
+          initialTransform = "translateX(100%)"; // Default to right
       }
-      
+
       wrapper.style.cssText = `
         pointer-events: auto;
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -244,7 +259,7 @@ const message = (config: MessageConfig) => {
         container.insertBefore(wrapper, container.firstChild);
       } else {
         // For normal priority, add to the end (top of visual stack)
-        if (mergedConfig.position.includes('bottom')) {
+        if (mergedConfig.position.includes("bottom")) {
           container.insertBefore(wrapper, container.firstChild);
         } else {
           container.appendChild(wrapper);
@@ -256,42 +271,43 @@ const message = (config: MessageConfig) => {
       // Clean dismissMessage function with proper cleanup
       const dismissMessage = () => {
         // Get the container and position to determine animation direction
-        const position = container.id.replace('message-container-', '');
+        const position = container.id.replace("message-container-", "");
 
         // Simplified and ultra-smooth exit animation
-        const messageElement = wrapper.querySelector('[data-message-element]') as HTMLElement;
+        const messageElement = wrapper.querySelector("[data-message-element]") as HTMLElement;
         if (messageElement) {
           // Position-specific exit animations with consistent timing
-          let exitTransform = '';
+          let exitTransform = "";
           switch (position) {
-            case 'top-left':
-            case 'bottom-left':
-              exitTransform = 'translateX(-100%) scale(0.95)';
+            case "top-left":
+            case "bottom-left":
+              exitTransform = "translateX(-100%) scale(0.95)";
               break;
-            case 'top-right':
-            case 'bottom-right':
-              exitTransform = 'translateX(100%) scale(0.95)';
+            case "top-right":
+            case "bottom-right":
+              exitTransform = "translateX(100%) scale(0.95)";
               break;
-            case 'top':
-              exitTransform = 'translateY(-100%) scale(0.95)';
+            case "top":
+              exitTransform = "translateY(-100%) scale(0.95)";
               break;
-            case 'bottom':
-              exitTransform = 'translateY(100%) scale(0.95)';
+            case "bottom":
+              exitTransform = "translateY(100%) scale(0.95)";
               break;
             default:
-              exitTransform = 'translateX(100%) scale(0.95)';
+              exitTransform = "translateX(100%) scale(0.95)";
           }
-          
+
           // Apply smooth exit animation
-          messageElement.style.transition = 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+          messageElement.style.transition =
+            "transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1)";
           messageElement.style.transform = exitTransform;
-          messageElement.style.opacity = '0';
+          messageElement.style.opacity = "0";
         }
 
         // Capture positions for reflow before DOM changes
         const siblings = Array.from(container?.children || []) as HTMLElement[];
         const messagePositions = new Map();
-        
+
         siblings.forEach((sibling) => {
           if (sibling !== wrapper) {
             const rect = sibling.getBoundingClientRect();
@@ -300,42 +316,45 @@ const message = (config: MessageConfig) => {
         });
 
         // Smooth wrapper collapse
-        wrapper.style.height = wrapper.offsetHeight + 'px';
-        wrapper.style.overflow = 'hidden';
-        wrapper.style.transition = 'height 0.3s cubic-bezier(0.4, 0, 0.2, 1), margin 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
-        
+        wrapper.style.height = wrapper.offsetHeight + "px";
+        wrapper.style.overflow = "hidden";
+        wrapper.style.transition =
+          "height 0.3s cubic-bezier(0.4, 0, 0.2, 1), margin 0.3s cubic-bezier(0.4, 0, 0.2, 1)";
+
         // Start collapse animation
         requestAnimationFrame(() => {
-          wrapper.style.height = '0px';
-          wrapper.style.marginBottom = '0px';
-          
+          wrapper.style.height = "0px";
+          wrapper.style.marginBottom = "0px";
+
           // Animate remaining messages to new positions
           setTimeout(() => {
             siblings.forEach((sibling) => {
               if (sibling !== wrapper && messagePositions.has(sibling)) {
-                const siblingMessage = sibling.querySelector('[data-message-element]') as HTMLElement;
+                const siblingMessage = sibling.querySelector(
+                  "[data-message-element]",
+                ) as HTMLElement;
                 if (siblingMessage) {
                   const oldPosition = messagePositions.get(sibling);
                   const newRect = sibling.getBoundingClientRect();
-                  
+
                   const deltaY = oldPosition.top - newRect.top;
                   const deltaX = oldPosition.left - newRect.left;
-                  
+
                   // Only animate if there's movement
                   if (Math.abs(deltaY) > 1 || Math.abs(deltaX) > 1) {
                     siblingMessage.style.transform = `translateX(${deltaX}px) translateY(${deltaY}px)`;
-                    siblingMessage.style.transition = 'none';
-                    
+                    siblingMessage.style.transition = "none";
+
                     // Force reflow then animate
-                    siblingMessage.offsetHeight;
-                    
-                    siblingMessage.style.transition = 'transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)';
-                    siblingMessage.style.transform = 'translateX(0) translateY(0)';
-                    
+                    void siblingMessage.offsetHeight;
+
+                    siblingMessage.style.transition = "transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)";
+                    siblingMessage.style.transform = "translateX(0) translateY(0)";
+
                     // Clean up
                     setTimeout(() => {
-                      siblingMessage.style.transition = '';
-                      siblingMessage.style.transform = '';
+                      siblingMessage.style.transition = "";
+                      siblingMessage.style.transform = "";
                     }, 400);
                   }
                 }
@@ -358,7 +377,7 @@ const message = (config: MessageConfig) => {
             // Call user's onClose callback
             mergedConfig.onClose?.();
           } catch (error) {
-            console.warn('Error cleaning up message:', error);
+            console.warn("Error cleaning up message:", error);
           }
         }, 400);
       };
@@ -371,51 +390,53 @@ const message = (config: MessageConfig) => {
           {...mergedConfig}
           id={id}
           onClose={dismissMessage} // Direct dismissMessage call for immediate cleanup
-        />
+        />,
       );
 
       // Simplified smooth entry animation
       requestAnimationFrame(() => {
         // Capture positions before adding new message
-        const existingMessages = Array.from(container.children).filter(child => child !== wrapper) as HTMLElement[];
+        const existingMessages = Array.from(container.children).filter(
+          (child) => child !== wrapper,
+        ) as HTMLElement[];
         const messagePositions = new Map();
-        
+
         existingMessages.forEach((msg) => {
           const rect = msg.getBoundingClientRect();
           messagePositions.set(msg, { top: rect.top, left: rect.left });
         });
-        
+
         // Show the new message
-        wrapper.style.opacity = '1';
-        wrapper.style.transform = 'translateX(0) translateY(0)';
-        
+        wrapper.style.opacity = "1";
+        wrapper.style.transform = "translateX(0) translateY(0)";
+
         // Animate existing messages to new positions
         requestAnimationFrame(() => {
           existingMessages.forEach((msg) => {
             if (messagePositions.has(msg)) {
-              const messageElement = msg.querySelector('[data-message-element]') as HTMLElement;
+              const messageElement = msg.querySelector("[data-message-element]") as HTMLElement;
               if (messageElement) {
                 const oldPosition = messagePositions.get(msg);
                 const newRect = msg.getBoundingClientRect();
-                
+
                 const deltaY = oldPosition.top - newRect.top;
                 const deltaX = oldPosition.left - newRect.left;
-                
+
                 // Only animate if there's actual movement
                 if (Math.abs(deltaY) > 1 || Math.abs(deltaX) > 1) {
                   messageElement.style.transform = `translateX(${deltaX}px) translateY(${deltaY}px)`;
-                  messageElement.style.transition = 'none';
-                  
+                  messageElement.style.transition = "none";
+
                   // Force reflow
-                  messageElement.offsetHeight;
-                  
-                  messageElement.style.transition = 'transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)';
-                  messageElement.style.transform = 'translateX(0) translateY(0)';
-                  
+                  void messageElement.offsetHeight;
+
+                  messageElement.style.transition = "transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)";
+                  messageElement.style.transform = "translateX(0) translateY(0)";
+
                   // Clean up
                   setTimeout(() => {
-                    messageElement.style.transition = '';
-                    messageElement.style.transform = '';
+                    messageElement.style.transition = "";
+                    messageElement.style.transform = "";
                   }, 400);
                 }
               }
@@ -426,7 +447,7 @@ const message = (config: MessageConfig) => {
 
       return id;
     } catch (error) {
-      console.error('Error creating message:', error);
+      console.error("Error creating message:", error);
       return -1;
     }
   };
@@ -443,8 +464,8 @@ const message = (config: MessageConfig) => {
 
 // Enhanced static methods with better typing
 const createMessageMethod = (type: "success" | "error" | "info" | "warning") => {
-  return (config: string | Omit<MessageConfig, 'type'>): number => {
-    if (typeof config === 'string') {
+  return (config: string | Omit<MessageConfig, "type">): number => {
+    if (typeof config === "string") {
       return message({ text: config, type });
     }
     return message({ ...config, type });
@@ -454,32 +475,34 @@ const createMessageMethod = (type: "success" | "error" | "info" | "warning") => 
 // Public API methods
 const messageAPI = Object.assign(message, {
   success: createMessageMethod("success"),
-  error: createMessageMethod("error"), 
+  error: createMessageMethod("error"),
   info: createMessageMethod("info"),
   warning: createMessageMethod("warning"),
-  
+
   // Utility methods
   dismiss: (id: number) => dismissMessage(id),
   dismissAll: (position?: string) => {
     if (position) {
       const container = getContainer(position);
       if (container) {
-        Array.from(container.children).forEach(child => {
+        Array.from(container.children).forEach((child) => {
           try {
             // Use the component's own close button for consistent behavior
-            const closeButton = child.querySelector('button[aria-label="Close message"]') as HTMLButtonElement;
+            const closeButton = child.querySelector(
+              'button[aria-label="Close message"]',
+            ) as HTMLButtonElement;
             if (closeButton) {
               closeButton.click();
             } else {
               // Fallback to manual dismissal
-              const idStr = (child as HTMLElement).id.replace('message-', '');
+              const idStr = (child as HTMLElement).id.replace("message-", "");
               const id = parseInt(idStr, 10);
               if (!isNaN(id)) {
                 dismissMessage(id);
               }
             }
           } catch (error) {
-            console.warn('Error dismissing message:', error);
+            console.warn("Error dismissing message:", error);
           }
         });
       }
@@ -487,12 +510,12 @@ const messageAPI = Object.assign(message, {
       activeMessages.forEach((_, id) => dismissMessage(id));
     }
   },
-  
+
   // Configuration
   config: (newDefaults: Partial<typeof defaultConfig>) => {
     Object.assign(defaultConfig, newDefaults);
   },
-  
+
   // Get active message count
   getCount: (position?: string) => {
     if (position) {
@@ -501,27 +524,29 @@ const messageAPI = Object.assign(message, {
     }
     return activeMessages.size;
   },
-  
+
   // Check if messages can be added (respects maxCount)
-  canAddMessage: (position: ValidPosition = 'top-right', maxCount = 5) => {
+  canAddMessage: (position: ValidPosition = "top-right", maxCount = 5) => {
     const container = document.getElementById(`message-container-${position}`);
     const currentCount = container ? container.children.length : 0;
     return currentCount < maxCount;
   },
-  
+
   // Clear all messages from all positions
   clear: () => {
-    VALID_POSITIONS.forEach(position => {
+    VALID_POSITIONS.forEach((position) => {
       const container = document.getElementById(`message-container-${position}`);
       if (container) {
-        Array.from(container.children).forEach(child => {
+        Array.from(container.children).forEach((child) => {
           // Use the component's own close button for consistent behavior
-          const closeButton = child.querySelector('button[aria-label="Close message"]') as HTMLButtonElement;
+          const closeButton = child.querySelector(
+            'button[aria-label="Close message"]',
+          ) as HTMLButtonElement;
           if (closeButton) {
             closeButton.click();
           } else {
             // Fallback to manual dismissal
-            const id = parseInt((child as HTMLElement).id.replace('message-', ''), 10);
+            const id = parseInt((child as HTMLElement).id.replace("message-", ""), 10);
             if (!isNaN(id)) {
               dismissMessage(id);
             }
@@ -529,7 +554,7 @@ const messageAPI = Object.assign(message, {
         });
       }
     });
-  }
+  },
 });
 
 export default messageAPI;

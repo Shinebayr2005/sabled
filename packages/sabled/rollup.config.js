@@ -24,14 +24,17 @@ export default {
     resolve(),
     commonjs(),
     typescript({
-      tsconfig: './tsconfig.build.json',
+      tsconfig: "./tsconfig.build.json",
       declaration: true,
-      declarationDir: './dist',
+      declarationDir: "./dist",
     }),
     postcss({
       extract: false,
-      inject: true,
-      minimize: true,
+      // Insert at the top of <head> so the host app's CSS (theme tokens, utility
+      // overrides passed via className) always takes precedence over ours.
+      inject: { insertAt: "top" },
+      // cssnano's calc pass cannot parse Tailwind v4's calc(infinity * 1px)
+      minimize: { preset: ["default", { calc: false }] },
       plugins: [tailwindcss, autoprefixer],
     }),
     terser(),

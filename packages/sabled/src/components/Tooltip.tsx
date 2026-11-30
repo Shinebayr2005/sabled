@@ -2,14 +2,7 @@ import React, { useState, useRef, useEffect, useId } from "react";
 
 type TooltipPlacement = "top" | "bottom" | "left" | "right";
 type TooltipAnimation = "scale" | "fade" | "slide" | "bounce";
-type TooltipColor =
-  | "default"
-  | "primary"
-  | "secondary"
-  | "success"
-  | "warning"
-  | "danger"
-  | "info";
+type TooltipColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger" | "info";
 type TooltipVariant = "solid" | "bordered" | "light" | "flat" | "shadow";
 type TooltipSize = "sm" | "md" | "lg";
 
@@ -37,7 +30,8 @@ const Tooltip: React.FC<TooltipProps> = ({
   placement = "top",
   showArrow = true,
   delay = 500,
-  closeDelay = 100,
+  // TODO(Phase 2): closeDelay is declared in the public API but not applied yet.
+  closeDelay: _closeDelay = 100,
   animation = "scale",
   color = "default",
   variant = "solid",
@@ -50,11 +44,8 @@ const Tooltip: React.FC<TooltipProps> = ({
 }) => {
   const [visible, setVisible] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
-  const [animationPhase, setAnimationPhase] = useState<
-    "enter" | "exit" | "idle"
-  >("idle");
-  const [actualPlacement, setActualPlacement] =
-    useState<TooltipPlacement>(placement);
+  const [animationPhase, setAnimationPhase] = useState<"enter" | "exit" | "idle">("idle");
+  const [actualPlacement] = useState<TooltipPlacement>(placement);
   const showTimeoutRef = useRef<number | null>(null);
   const hideTimeoutRef = useRef<number | null>(null);
   const animationTimeoutRef = useRef<number | null>(null);
@@ -99,8 +90,7 @@ const Tooltip: React.FC<TooltipProps> = ({
         bordered: "bg-transparent text-primary border-primary border-2",
         light: "bg-primary/10 text-primary border-primary/20",
         flat: "bg-primary/10 text-primary border border-primary/20",
-        shadow:
-          "bg-white text-primary border-primary/20 shadow-lg shadow-primary/25",
+        shadow: "bg-white text-primary border-primary/20 shadow-lg shadow-primary/25",
       },
       secondary: {
         solid: "bg-secondary text-white border-secondary",
@@ -114,32 +104,28 @@ const Tooltip: React.FC<TooltipProps> = ({
         bordered: "bg-transparent text-green-600 border-green-600 border-2",
         light: "bg-green-100 text-green-600 border-green-200",
         flat: "bg-green-100 text-green-600 border border-green-200",
-        shadow:
-          "bg-white text-green-600 border-green-200 shadow-lg shadow-green-500/25",
+        shadow: "bg-white text-green-600 border-green-200 shadow-lg shadow-green-500/25",
       },
       warning: {
         solid: "bg-yellow-600 text-white border-yellow-700",
         bordered: "bg-transparent text-yellow-600 border-yellow-600 border-2",
         light: "bg-yellow-100 text-yellow-600 border-yellow-200",
         flat: "bg-yellow-100 text-yellow-600 border border-yellow-200",
-        shadow:
-          "bg-white text-yellow-600 border-yellow-200 shadow-lg shadow-yellow-500/25",
+        shadow: "bg-white text-yellow-600 border-yellow-200 shadow-lg shadow-yellow-500/25",
       },
       danger: {
         solid: "bg-red-600 text-white border-red-700",
         bordered: "bg-transparent text-red-600 border-red-600 border-2",
         light: "bg-red-100 text-red-600 border-red-200",
         flat: "bg-red-100 text-red-600 border border-red-200",
-        shadow:
-          "bg-white text-red-600 border-red-200 shadow-lg shadow-red-500/25",
+        shadow: "bg-white text-red-600 border-red-200 shadow-lg shadow-red-500/25",
       },
       info: {
         solid: "bg-cyan-600 text-white border-cyan-700",
         bordered: "bg-transparent text-cyan-600 border-cyan-600 border-2",
         light: "bg-cyan-100 text-cyan-600 border-cyan-200",
         flat: "bg-cyan-100 text-cyan-600 border border-cyan-200",
-        shadow:
-          "bg-white text-cyan-600 border-cyan-200 shadow-lg shadow-cyan-500/25",
+        shadow: "bg-white text-cyan-600 border-cyan-200 shadow-lg shadow-cyan-500/25",
       },
     };
 
@@ -202,64 +188,6 @@ const Tooltip: React.FC<TooltipProps> = ({
     return bgMap[color]?.[variant] || "bg-gray-800";
   };
 
-  // Add this function after getArrowBg()
-  const getArrowBorderColor = () => {
-    // Match the exact background colors from getColorClasses()
-    const borderColorMap = {
-      default: {
-        solid: "border-gray-800", // matches bg-gray-800
-        bordered: "border-gray-300", // matches border color
-        light: "border-gray-100", // matches bg-gray-100
-        flat: "border-gray-200", // matches bg-gray-200
-        shadow: "border-gray-800", // matches bg-white
-      },
-      primary: {
-        solid: "border-primary", // matches bg-primary
-        bordered: "border-primary", // matches border color
-        light: "border-primary", // matches bg-primary/10
-        flat: "border-primary", // matches bg-primary/20
-        shadow: "border-primary", // matches bg-white
-      },
-      secondary: {
-        solid: "border-secondary/100", // matches bg-secondary
-        bordered: "border-secondary/100", // matches border color
-        light: "border-secondary", // matches bg-secondary/10
-        flat: "border-secondary", // matches bg-secondary/20
-        shadow: "border-secondary", // matches bg-white
-      },
-      success: {
-        solid: "border-green-600", // matches bg-green-600
-        bordered: "border-green-600", // matches border color
-        light: "border-green-100", // matches bg-green-100
-        flat: "border-green-200", // matches bg-green-200
-        shadow: "border-green-600", // matches bg-white
-      },
-      warning: {
-        solid: "border-yellow-600", // matches bg-yellow-600
-        bordered: "border-yellow-600", // matches border color
-        light: "border-yellow-100", // matches bg-yellow-100
-        flat: "border-yellow-200", // matches bg-yellow-200
-        shadow: "border-yellow-600", // matches bg-white
-      },
-      danger: {
-        solid: "border-red-600", // matches bg-red-600
-        bordered: "border-red-600", // matches border color
-        light: "border-red-100", // matches bg-red-100
-        flat: "border-red-200", // matches bg-red-200
-        shadow: "border-red-600", // matches bg-white
-      },
-      info: {
-        solid: "border-cyan-600", // matches bg-cyan-600
-        bordered: "border-cyan-600", // matches border color
-        light: "border-cyan-100", // matches bg-cyan-100
-        flat: "border-cyan-200", // matches bg-cyan-200
-        shadow: "border-cyan-600", // matches bg-white
-      },
-    };
-
-    return borderColorMap[color][variant] || "border-gray-800";
-  };
-
   const getSizeClasses = () => {
     switch (size) {
       case "sm":
@@ -289,37 +217,37 @@ const Tooltip: React.FC<TooltipProps> = ({
     };
 
     const getVariantBorderStyle = () => {
-    switch (variant) {
-      case "solid":
-        return "border-2 bg-primary";
-      case "bordered":
-        return "border-2 border-primary bg-white";
-      case "light":
-        return "border-2 border-primary bg-white shadow-sm";
-      case "flat":
-        return "border-2 border-primary bg-primary/20";
-      case "shadow":
-        return "border-2 border-primary bg-white shadow-md";
-      default:
-        return "border-2 border-primary bg-white";
-    }
-  };
+      switch (variant) {
+        case "solid":
+          return "border-2 bg-primary";
+        case "bordered":
+          return "border-2 border-primary bg-white";
+        case "light":
+          return "border-2 border-primary bg-white shadow-sm";
+        case "flat":
+          return "border-2 border-primary bg-primary/20";
+        case "shadow":
+          return "border-2 border-primary bg-white shadow-md";
+        default:
+          return "border-2 border-primary bg-white";
+      }
+    };
 
-  const getBorderDirectionClass = () => {
-    // Only keep border on tip-facing side, hide others
-    switch (actualPlacement) {
-      case "top":
-        return "border-b-0 border-l-0 border-r-0";
-      case "bottom":
-        return "border-t-0 border-l-0 border-r-0";
-      case "left":
-        return "border-r-0 border-t-0 border-b-0";
-      case "right":
-        return "border-l-0 border-t-0 border-b-0";
-      default:
-        return "";
-    }
-  };
+    const getBorderDirectionClass = () => {
+      // Only keep border on tip-facing side, hide others
+      switch (actualPlacement) {
+        case "top":
+          return "border-b-0 border-l-0 border-r-0";
+        case "bottom":
+          return "border-t-0 border-l-0 border-r-0";
+        case "left":
+          return "border-r-0 border-t-0 border-b-0";
+        case "right":
+          return "border-l-0 border-t-0 border-b-0";
+        default:
+          return "";
+      }
+    };
 
     return (
       <div
@@ -347,13 +275,13 @@ const Tooltip: React.FC<TooltipProps> = ({
 
     if (showTimeoutRef.current) return; // Already showing
 
-    showTimeoutRef.current = setTimeout(() => {
+    showTimeoutRef.current = window.setTimeout(() => {
       setVisible(true);
       setIsAnimating(true);
       setAnimationPhase("enter");
 
       // Remove animation class after animation completes
-      animationTimeoutRef.current = setTimeout(() => {
+      animationTimeoutRef.current = window.setTimeout(() => {
         setIsAnimating(false);
         setAnimationPhase("idle");
       }, getAnimationDuration("enter"));
@@ -377,7 +305,7 @@ const Tooltip: React.FC<TooltipProps> = ({
     setIsAnimating(true);
     setAnimationPhase("exit");
 
-    hideTimeoutRef.current = setTimeout(() => {
+    hideTimeoutRef.current = window.setTimeout(() => {
       setVisible(false);
       setIsAnimating(false);
       setAnimationPhase("idle");
@@ -389,8 +317,7 @@ const Tooltip: React.FC<TooltipProps> = ({
     return () => {
       if (showTimeoutRef.current) clearTimeout(showTimeoutRef.current);
       if (hideTimeoutRef.current) clearTimeout(hideTimeoutRef.current);
-      if (animationTimeoutRef.current)
-        clearTimeout(animationTimeoutRef.current);
+      if (animationTimeoutRef.current) clearTimeout(animationTimeoutRef.current);
     };
   }, []);
 
@@ -414,10 +341,10 @@ const Tooltip: React.FC<TooltipProps> = ({
           return actualPlacement === "top"
             ? "tooltip-slide-up"
             : actualPlacement === "bottom"
-            ? "tooltip-slide-down"
-            : actualPlacement === "left"
-            ? "tooltip-slide-left"
-            : "tooltip-slide-right";
+              ? "tooltip-slide-down"
+              : actualPlacement === "left"
+                ? "tooltip-slide-left"
+                : "tooltip-slide-right";
         case "bounce":
           return "tooltip-bounce";
         default:
@@ -471,7 +398,7 @@ const Tooltip: React.FC<TooltipProps> = ({
           style={{
             maxWidth: maxWidth,
             animationDuration: `${getAnimationDuration(
-              animationPhase === "idle" ? "enter" : animationPhase
+              animationPhase === "idle" ? "enter" : animationPhase,
             )}ms`,
           }}
           ref={tooltipRef}

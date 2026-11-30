@@ -1,25 +1,12 @@
-import React, { forwardRef } from "react";
-import { useRadioGroup } from "./RadioGroup";
+import React, { forwardRef, useId, useImperativeHandle, useRef } from "react";
+import { useOptionalRadioGroup } from "./RadioGroup";
 
 export type RadioSize = "sm" | "md" | "lg";
-export type RadioColor =
-  | "default"
-  | "primary"
-  | "secondary"
-  | "success"
-  | "warning"
-  | "danger";
+export type RadioColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 export type RadioVariant =
-  | "solid"
-  | "bordered"
-  | "light"
-  | "ghost"
-  | "flat"
-  | "soft"
-  | "outline-filled";
+  "solid" | "bordered" | "light" | "ghost" | "flat" | "soft" | "outline-filled";
 
-interface RadioProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "type"> {
+interface RadioProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "type"> {
   value: string;
   children?: React.ReactNode;
   size?: RadioSize;
@@ -42,17 +29,18 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
       isDisabled,
       className = "",
       onChange,
+      id,
       ...props
     },
-    ref
+    ref,
   ) => {
+    const inputRef = useRef<HTMLInputElement>(null);
+    useImperativeHandle(ref, () => inputRef.current as HTMLInputElement);
+    const generatedId = useId();
+    const inputId = id ?? generatedId;
+    const descriptionId = `${inputId}-description`;
     // Try to get context from RadioGroup
-    let groupContext;
-    try {
-      groupContext = useRadioGroup();
-    } catch {
-      groupContext = null;
-    }
+    const groupContext = useOptionalRadioGroup();
 
     // Use group context or fallback to individual props
     const finalSize = size || groupContext?.size || "md";
@@ -62,9 +50,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
     const finalInvalid = groupContext?.isInvalid || false;
 
     // Determine if checked
-    const isChecked = groupContext
-      ? groupContext.value === value
-      : props.checked || false;
+    const isChecked = groupContext ? groupContext.value === value : props.checked || false;
 
     const getSizeClasses = () => {
       const sizeVariants = {
@@ -98,188 +84,221 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
     const getColorClasses = () => {
       const baseColor = finalInvalid ? "danger" : finalColor;
 
-      // Helper functions for consistent styling
-      const getRing = (color: string) =>
-        `focus-visible:ring-2 focus-visible:ring-${color}-500/20`;
-      const getHoverBorder = (color: string, opacity = "60") =>
-        `hover:border-${color}-500/${opacity}`;
-      const getShadow = (color: string) => `shadow-lg shadow-${color}-500/25`;
-
       const colorVariants = {
         default: {
           solid: {
             base: "border-2 border-gray-300 bg-white",
             checked: "border-gray-900 bg-gray-900 shadow-md shadow-gray-500/40 scale-[1.02]",
-            hover: "hover:border-gray-400 hover:shadow-sm hover:scale-[1.01] active:scale-[0.98] transition-all duration-200 ease-in-out",
+            hover:
+              "hover:border-gray-400 hover:shadow-sm hover:scale-[1.01] active:scale-[0.98] transition-all duration-200 ease-in-out",
             dot: "bg-white",
-            focus: "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-500",
+            focus:
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-gray-500",
           },
           bordered: {
             base: "border-2 border-gray-300/70 bg-white shadow-sm backdrop-blur-sm",
-            checked: "border-gray-700 bg-gray-50/80 ring-2 ring-gray-500/40 shadow-md border-gray-600",
-            hover: "hover:bg-gray-50/60 hover:border-gray-600 hover:shadow-sm active:scale-[0.98] transition-all duration-200 ease-in-out",
+            checked:
+              "border-gray-700 bg-gray-50/80 ring-2 ring-gray-500/40 shadow-md border-gray-600",
+            hover:
+              "hover:bg-gray-50/60 hover:border-gray-600 hover:shadow-sm active:scale-[0.98] transition-all duration-200 ease-in-out",
             dot: "bg-gray-700",
-            focus: "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-500",
+            focus:
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-gray-500",
           },
           light: {
             base: "border border-gray-200/30 bg-gray-500/5",
             checked: "bg-gray-500/10 border-gray-400/40 ring-1 ring-gray-300/40",
-            hover: "hover:bg-gray-500/10 active:scale-[0.98] transition-all duration-200 ease-in-out",
+            hover:
+              "hover:bg-gray-500/10 active:scale-[0.98] transition-all duration-200 ease-in-out",
             dot: "bg-gray-700",
-            focus: "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-400",
+            focus:
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-gray-400",
           },
           ghost: {
             base: "border border-transparent bg-transparent",
             checked: "bg-gray-100/80 border border-gray-200/60 shadow-sm backdrop-blur-sm",
-            hover: "hover:bg-gray-50/40 hover:border-gray-200/40 active:scale-[0.98] transition-all duration-200 ease-in-out",
+            hover:
+              "hover:bg-gray-50/40 hover:border-gray-200/40 active:scale-[0.98] transition-all duration-200 ease-in-out",
             dot: "bg-gray-700",
-            focus: "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-400",
+            focus:
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-gray-400",
           },
           flat: {
             base: "border-0 bg-gray-100/60 shadow-inner",
             checked: "bg-gray-200/80 shadow-md ring-1 ring-gray-300/50",
-            hover: "hover:bg-gray-150/70 hover:shadow-sm active:scale-[0.98] transition-all duration-200 ease-in-out",
+            hover:
+              "hover:bg-gray-150/70 hover:shadow-sm active:scale-[0.98] transition-all duration-200 ease-in-out",
             dot: "bg-gray-700",
-            focus: "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-400",
+            focus:
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-gray-400",
           },
           soft: {
             base: "border border-gray-200/60 bg-gray-100/40 backdrop-blur-sm",
-            checked:
-              "bg-gray-500/10 border-gray-500 ring-2 ring-gray-400/30 glow-gray",
+            checked: "bg-gray-500/10 border-gray-500 ring-2 ring-gray-400/30 glow-gray",
             hover: "hover:bg-gray-500/5 hover:border-gray-400/40",
             dot: "bg-gray-600",
             focus:
-              "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-500/30",
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-gray-500/30",
           },
           "outline-filled": {
             base: "border-[1.5px] border-gray-400 bg-transparent",
-            checked:
-              "bg-gray-600 text-white ring-2 ring-offset-2 ring-gray-400/40 border-gray-600",
+            checked: "bg-gray-600 text-white ring-2 ring-offset-2 ring-gray-400/40 border-gray-600",
             hover: "hover:bg-gray-100/10 hover:border-gray-500",
             dot: "bg-white",
             focus:
-              "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-500/30",
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-gray-500/30",
           },
         },
         primary: {
           solid: {
             base: "border-2 border-gray-300 bg-white",
-            checked: "border-primary bg-gradient-to-r from-primary to-blue-600 shadow-md shadow-primary/40 scale-[1.02]",
-            hover: "hover:border-primary-400 hover:shadow-sm hover:scale-[1.01] active:scale-[0.98] transition-all duration-200 ease-in-out",
+            checked:
+              "border-primary bg-gradient-to-r from-primary to-blue-600 shadow-md shadow-primary/40 scale-[1.02]",
+            hover:
+              "hover:border-primary/80 hover:shadow-sm hover:scale-[1.01] active:scale-[0.98] transition-all duration-200 ease-in-out",
             dot: "bg-white",
-            focus: "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary",
+            focus:
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-primary",
           },
           bordered: {
             base: "border-2 border-primary/50 bg-white shadow-sm backdrop-blur-sm",
             checked: "border-primary bg-primary/8 ring-2 ring-primary/40 shadow-md border-primary",
-            hover: "hover:bg-primary/5 hover:border-primary/80 hover:shadow-sm active:scale-[0.98] transition-all duration-200 ease-in-out",
+            hover:
+              "hover:bg-primary/5 hover:border-primary/80 hover:shadow-sm active:scale-[0.98] transition-all duration-200 ease-in-out",
             dot: "bg-primary",
-            focus: "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary",
+            focus:
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-primary",
           },
           light: {
             base: "border border-primary/20 bg-primary/5",
             checked: "bg-primary/10 border-primary/30 ring-1 ring-primary/40",
-            hover: "hover:bg-primary/10 active:scale-[0.98] transition-all duration-200 ease-in-out",
+            hover:
+              "hover:bg-primary/10 active:scale-[0.98] transition-all duration-200 ease-in-out",
             dot: "bg-primary",
-            focus: "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary",
+            focus:
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-primary",
           },
           ghost: {
             base: "border border-transparent bg-transparent",
             checked: "bg-primary/8 border border-primary/30 shadow-sm backdrop-blur-sm",
-            hover: "hover:bg-primary/4 hover:border-primary/20 active:scale-[0.98] transition-all duration-200 ease-in-out",
+            hover:
+              "hover:bg-primary/4 hover:border-primary/20 active:scale-[0.98] transition-all duration-200 ease-in-out",
             dot: "bg-primary",
-            focus: "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary",
+            focus:
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-primary",
           },
           flat: {
             base: "border-0 bg-primary/8 shadow-inner",
             checked: "bg-primary/20 shadow-md ring-1 ring-primary/40",
-            hover: "hover:bg-primary/12 hover:shadow-sm active:scale-[0.98] transition-all duration-200 ease-in-out",
+            hover:
+              "hover:bg-primary/12 hover:shadow-sm active:scale-[0.98] transition-all duration-200 ease-in-out",
             dot: "bg-primary",
-            focus: "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary",
+            focus:
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-primary",
           },
           soft: {
             base: "border border-primary/20 bg-primary/5 backdrop-blur-sm",
-            checked: "bg-primary/10 border-primary ring-2 ring-primary/30 shadow-primary/20 shadow-lg",
-            hover: "hover:bg-primary/8 hover:border-primary/40 active:scale-[0.98] transition-all duration-200 ease-in-out",
+            checked:
+              "bg-primary/10 border-primary ring-2 ring-primary/30 shadow-primary/20 shadow-lg",
+            hover:
+              "hover:bg-primary/8 hover:border-primary/40 active:scale-[0.98] transition-all duration-200 ease-in-out",
             dot: "bg-primary",
-            focus: "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary/30",
+            focus:
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-primary/30",
           },
           "outline-filled": {
             base: "border-[1.5px] border-primary bg-transparent",
             checked: "bg-primary text-white ring-2 ring-offset-2 ring-primary/40 border-primary",
-            hover: "hover:bg-primary/10 hover:border-primary active:scale-[0.98] transition-all duration-200 ease-in-out",
+            hover:
+              "hover:bg-primary/10 hover:border-primary active:scale-[0.98] transition-all duration-200 ease-in-out",
             dot: "bg-white",
-            focus: "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary/30",
+            focus:
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-primary/30",
           },
         },
         secondary: {
           solid: {
             base: "border-2 border-gray-300 bg-white",
-            checked: "border-cyan-600 bg-gradient-to-r from-cyan-500 to-cyan-700 shadow-md shadow-cyan-500/40 scale-[1.02]",
-            hover: "hover:border-cyan-400 hover:shadow-sm hover:scale-[1.01] active:scale-[0.98] transition-all duration-200 ease-in-out",
+            checked:
+              "border-cyan-600 bg-gradient-to-r from-cyan-500 to-cyan-700 shadow-md shadow-cyan-500/40 scale-[1.02]",
+            hover:
+              "hover:border-cyan-400 hover:shadow-sm hover:scale-[1.01] active:scale-[0.98] transition-all duration-200 ease-in-out",
             dot: "bg-white",
-            focus: "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cyan-500",
+            focus:
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-cyan-500",
           },
           bordered: {
             base: "border-2 border-cyan-500/50 bg-white shadow-sm backdrop-blur-sm",
-            checked: "border-cyan-600 bg-cyan-500/8 ring-2 ring-cyan-500/40 shadow-md border-cyan-600",
-            hover: "hover:bg-cyan-500/5 hover:border-cyan-600/80 hover:shadow-sm active:scale-[0.98] transition-all duration-200 ease-in-out",
+            checked:
+              "border-cyan-600 bg-cyan-500/8 ring-2 ring-cyan-500/40 shadow-md border-cyan-600",
+            hover:
+              "hover:bg-cyan-500/5 hover:border-cyan-600/80 hover:shadow-sm active:scale-[0.98] transition-all duration-200 ease-in-out",
             dot: "bg-cyan-600",
-            focus: "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cyan-500",
+            focus:
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-cyan-500",
           },
           light: {
             base: "border border-cyan-200/30 bg-cyan-500/5",
             checked: "bg-cyan-500/10 border-cyan-400/40 ring-1 ring-cyan-300/40",
-            hover: "hover:bg-cyan-500/10 active:scale-[0.98] transition-all duration-200 ease-in-out",
+            hover:
+              "hover:bg-cyan-500/10 active:scale-[0.98] transition-all duration-200 ease-in-out",
             dot: "bg-cyan-600",
-            focus: "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cyan-500",
+            focus:
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-cyan-500",
           },
           ghost: {
             base: "border border-transparent bg-transparent",
             checked: "bg-cyan-500/8 border border-cyan-500/30 shadow-sm backdrop-blur-sm",
-            hover: "hover:bg-cyan-500/4 hover:border-cyan-500/20 active:scale-[0.98] transition-all duration-200 ease-in-out",
+            hover:
+              "hover:bg-cyan-500/4 hover:border-cyan-500/20 active:scale-[0.98] transition-all duration-200 ease-in-out",
             dot: "bg-cyan-600",
-            focus: "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cyan-500",
+            focus:
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-cyan-500",
           },
           flat: {
             base: "border-0 bg-cyan-500/8 shadow-inner",
             checked: "bg-cyan-500/20 shadow-md ring-1 ring-cyan-500/40",
-            hover: "hover:bg-cyan-500/12 hover:shadow-sm active:scale-[0.98] transition-all duration-200 ease-in-out",
+            hover:
+              "hover:bg-cyan-500/12 hover:shadow-sm active:scale-[0.98] transition-all duration-200 ease-in-out",
             dot: "bg-cyan-600",
-            focus: "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cyan-500",
+            focus:
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-cyan-500",
           },
           soft: {
             base: "border border-cyan-200/60 bg-cyan-50/40 backdrop-blur-sm",
-            checked: "bg-cyan-500/10 border-cyan-500 ring-2 ring-cyan-400/30 shadow-cyan-500/20 shadow-lg",
-            hover: "hover:bg-cyan-500/5 hover:border-cyan-300/40 active:scale-[0.98] transition-all duration-200 ease-in-out",
+            checked:
+              "bg-cyan-500/10 border-cyan-500 ring-2 ring-cyan-400/30 shadow-cyan-500/20 shadow-lg",
+            hover:
+              "hover:bg-cyan-500/5 hover:border-cyan-300/40 active:scale-[0.98] transition-all duration-200 ease-in-out",
             dot: "bg-cyan-600",
-            focus: "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cyan-500/30",
+            focus:
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-cyan-500/30",
           },
           "outline-filled": {
             base: "border-[1.5px] border-cyan-500 bg-transparent",
             checked: "bg-cyan-600 text-white ring-2 ring-offset-2 ring-cyan-400/40 border-cyan-600",
-            hover: "hover:bg-cyan-100/10 hover:border-cyan-600 active:scale-[0.98] transition-all duration-200 ease-in-out",
+            hover:
+              "hover:bg-cyan-100/10 hover:border-cyan-600 active:scale-[0.98] transition-all duration-200 ease-in-out",
             dot: "bg-white",
-            focus: "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cyan-500/30",
+            focus:
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-cyan-500/30",
           },
         },
         success: {
           solid: {
             base: "border-2 border-gray-300 bg-white",
-            checked:
-              "border-green-600 bg-green-600 shadow-lg shadow-green-500/25",
+            checked: "border-green-600 bg-green-600 shadow-lg shadow-green-500/25",
             hover: "hover:border-green-500 hover:shadow-sm",
             dot: "bg-white",
-            focus: "focus-visible:ring-2 focus-visible:ring-green-500/20",
+            focus: "peer-focus-visible:ring-2 peer-focus-visible:ring-green-500/20",
           },
           bordered: {
             base: "border-2 border-green-200/60 bg-white shadow-sm",
             checked:
               "border-green-600 bg-white ring-4 ring-green-200/60 shadow-md shadow-green-400/20",
-            hover:
-              "hover:border-green-400 hover:ring-2 hover:ring-green-200/40 hover:shadow-sm",
+            hover: "hover:border-green-400 hover:ring-2 hover:ring-green-200/40 hover:shadow-sm",
             dot: "bg-green-600",
-            focus: "focus-visible:ring-2 focus-visible:ring-green-500/20",
+            focus: "peer-focus-visible:ring-2 peer-focus-visible:ring-green-500/20",
           },
           light: {
             base: "border-2 border-green-200/60 bg-green-50/50",
@@ -287,14 +306,14 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
               "border-green-600 bg-green-150 shadow-inner ring-2 ring-green-400/50 backdrop-blur-sm",
             hover: "hover:border-green-300 hover:bg-green-75",
             dot: "bg-green-700",
-            focus: "focus-visible:ring-2 focus-visible:ring-green-500/20",
+            focus: "peer-focus-visible:ring-2 peer-focus-visible:ring-green-500/20",
           },
           ghost: {
             base: "border-2 border-transparent bg-green-50/40 hover:bg-green-100/60",
             checked: "border-0 bg-green-100 shadow-sm ring-2 ring-green-300/40",
             hover: "hover:bg-green-75",
             dot: "bg-green-600",
-            focus: "focus-visible:ring-2 focus-visible:ring-green-500/20",
+            focus: "peer-focus-visible:ring-2 peer-focus-visible:ring-green-500/20",
           },
           flat: {
             base: "border-0 bg-green-100 shadow-inner",
@@ -302,7 +321,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
               "bg-green-300/90 shadow-lg ring-3 ring-green-500/40 border border-green-500/50",
             hover: "hover:bg-green-150 hover:shadow-sm",
             dot: "bg-green-600",
-            focus: "focus-visible:ring-2 focus-visible:ring-green-500/20",
+            focus: "peer-focus-visible:ring-2 peer-focus-visible:ring-green-500/20",
           },
           soft: {
             base: "border border-green-200/60 bg-green-50/40 backdrop-blur-sm",
@@ -311,7 +330,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             hover: "hover:bg-green-500/5 hover:border-green-300/40",
             dot: "bg-green-600",
             focus:
-              "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-green-500/30",
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-green-500/30",
           },
           "outline-filled": {
             base: "border-[1.5px] border-green-500 bg-transparent",
@@ -320,26 +339,24 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             hover: "hover:bg-green-100/10 hover:border-green-600",
             dot: "bg-white",
             focus:
-              "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-green-500/30",
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-green-500/30",
           },
         },
         warning: {
           solid: {
             base: "border-2 border-gray-300 bg-white",
-            checked:
-              "border-yellow-500 bg-yellow-500 shadow-lg shadow-yellow-400/25",
+            checked: "border-yellow-500 bg-yellow-500 shadow-lg shadow-yellow-400/25",
             hover: "hover:border-yellow-400 hover:shadow-sm",
             dot: "bg-white",
-            focus: "focus-visible:ring-2 focus-visible:ring-yellow-500/20",
+            focus: "peer-focus-visible:ring-2 peer-focus-visible:ring-yellow-500/20",
           },
           bordered: {
             base: "border-2 border-yellow-200/60 bg-white shadow-sm",
             checked:
               "border-yellow-500 bg-white ring-4 ring-yellow-200/60 shadow-md shadow-yellow-400/20",
-            hover:
-              "hover:border-yellow-400 hover:ring-2 hover:ring-yellow-200/40 hover:shadow-sm",
+            hover: "hover:border-yellow-400 hover:ring-2 hover:ring-yellow-200/40 hover:shadow-sm",
             dot: "bg-yellow-600",
-            focus: "focus-visible:ring-2 focus-visible:ring-yellow-500/20",
+            focus: "peer-focus-visible:ring-2 peer-focus-visible:ring-yellow-500/20",
           },
           light: {
             base: "border-2 border-yellow-200/60 bg-yellow-50/50",
@@ -347,15 +364,14 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
               "border-yellow-600 bg-yellow-150 shadow-inner ring-2 ring-yellow-400/50 backdrop-blur-sm",
             hover: "hover:border-yellow-300 hover:bg-yellow-75",
             dot: "bg-yellow-700",
-            focus: "focus-visible:ring-2 focus-visible:ring-yellow-500/20",
+            focus: "peer-focus-visible:ring-2 peer-focus-visible:ring-yellow-500/20",
           },
           ghost: {
             base: "border-2 border-transparent bg-yellow-50/40 hover:bg-yellow-100/60",
-            checked:
-              "border-0 bg-yellow-100 shadow-sm ring-2 ring-yellow-300/40",
+            checked: "border-0 bg-yellow-100 shadow-sm ring-2 ring-yellow-300/40",
             hover: "hover:bg-yellow-75",
             dot: "bg-yellow-600",
-            focus: "focus-visible:ring-2 focus-visible:ring-yellow-500/20",
+            focus: "peer-focus-visible:ring-2 peer-focus-visible:ring-yellow-500/20",
           },
           flat: {
             base: "border-0 bg-yellow-100 shadow-inner",
@@ -363,7 +379,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
               "bg-yellow-300/90 shadow-lg ring-3 ring-yellow-500/40 border border-yellow-500/50",
             hover: "hover:bg-yellow-150 hover:shadow-sm",
             dot: "bg-yellow-600",
-            focus: "focus-visible:ring-2 focus-visible:ring-yellow-500/20",
+            focus: "peer-focus-visible:ring-2 peer-focus-visible:ring-yellow-500/20",
           },
           soft: {
             base: "border border-yellow-200/60 bg-yellow-50/40 backdrop-blur-sm",
@@ -372,7 +388,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             hover: "hover:bg-yellow-500/5 hover:border-yellow-300/40",
             dot: "bg-yellow-600",
             focus:
-              "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-yellow-500/30",
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-yellow-500/30",
           },
           "outline-filled": {
             base: "border-[1.5px] border-yellow-500 bg-transparent",
@@ -381,7 +397,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             hover: "hover:bg-yellow-100/10 hover:border-yellow-600",
             dot: "bg-white",
             focus:
-              "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-yellow-500/30",
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-yellow-500/30",
           },
         },
         danger: {
@@ -390,16 +406,14 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             checked: "border-red-600 bg-red-600 shadow-lg shadow-red-500/25",
             hover: "hover:border-red-500 hover:shadow-sm",
             dot: "bg-white",
-            focus: "focus-visible:ring-2 focus-visible:ring-red-500/20",
+            focus: "peer-focus-visible:ring-2 peer-focus-visible:ring-red-500/20",
           },
           bordered: {
             base: "border-2 border-red-200/60 bg-white shadow-sm",
-            checked:
-              "border-red-600 bg-white ring-4 ring-red-200/60 shadow-md shadow-red-400/20",
-            hover:
-              "hover:border-red-400 hover:ring-2 hover:ring-red-200/40 hover:shadow-sm",
+            checked: "border-red-600 bg-white ring-4 ring-red-200/60 shadow-md shadow-red-400/20",
+            hover: "hover:border-red-400 hover:ring-2 hover:ring-red-200/40 hover:shadow-sm",
             dot: "bg-red-600",
-            focus: "focus-visible:ring-2 focus-visible:ring-red-500/20",
+            focus: "peer-focus-visible:ring-2 peer-focus-visible:ring-red-500/20",
           },
           light: {
             base: "border-2 border-red-200/60 bg-red-50/50",
@@ -407,22 +421,21 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
               "border-red-600 bg-red-150 shadow-inner ring-2 ring-red-400/50 backdrop-blur-sm",
             hover: "hover:border-red-300 hover:bg-red-75",
             dot: "bg-red-700",
-            focus: "focus-visible:ring-2 focus-visible:ring-red-500/20",
+            focus: "peer-focus-visible:ring-2 peer-focus-visible:ring-red-500/20",
           },
           ghost: {
             base: "border-2 border-transparent bg-red-50/40 hover:bg-red-100/60",
             checked: "border-0 bg-red-100 shadow-sm ring-2 ring-red-300/40",
             hover: "hover:bg-red-75",
             dot: "bg-red-600",
-            focus: "focus-visible:ring-2 focus-visible:ring-red-500/20",
+            focus: "peer-focus-visible:ring-2 peer-focus-visible:ring-red-500/20",
           },
           flat: {
             base: "border-0 bg-red-100 shadow-inner",
-            checked:
-              "bg-red-300/90 shadow-lg ring-3 ring-red-500/40 border border-red-500/50",
+            checked: "bg-red-300/90 shadow-lg ring-3 ring-red-500/40 border border-red-500/50",
             hover: "hover:bg-red-150 hover:shadow-sm",
             dot: "bg-red-600",
-            focus: "focus-visible:ring-2 focus-visible:ring-red-500/20",
+            focus: "peer-focus-visible:ring-2 peer-focus-visible:ring-red-500/20",
           },
           soft: {
             base: "border border-red-200/60 bg-red-50/40 backdrop-blur-sm",
@@ -431,16 +444,15 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             hover: "hover:bg-red-500/5 hover:border-red-300/40",
             dot: "bg-red-600",
             focus:
-              "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-500/30",
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-red-500/30",
           },
           "outline-filled": {
             base: "border-[1.5px] border-red-500 bg-transparent",
-            checked:
-              "bg-red-600 text-white ring-2 ring-offset-2 ring-red-400/40 border-red-600",
+            checked: "bg-red-600 text-white ring-2 ring-offset-2 ring-red-400/40 border-red-600",
             hover: "hover:bg-red-100/10 hover:border-red-600",
             dot: "bg-white",
             focus:
-              "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-500/30",
+              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-red-500/30",
           },
         },
       };
@@ -462,13 +474,10 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
       }
     };
 
-    const handleClick = (e: React.MouseEvent) => {
-      e.preventDefault();
-      if (!finalDisabled) {
-        if (groupContext?.onChange) {
-          groupContext.onChange(value);
-        }
-      }
+    // The custom circle is decorative; clicking it clicks the real input so
+    // grouped and standalone radios behave exactly like native ones.
+    const handleClick = () => {
+      if (!finalDisabled) inputRef.current?.click();
     };
 
     return (
@@ -476,14 +485,17 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
         <div className="relative flex items-center flex-shrink-0">
           {/* Hidden native radio */}
           <input
-            ref={ref}
+            ref={inputRef}
+            id={inputId}
             type="radio"
             name={groupContext?.name}
             value={value}
             checked={isChecked}
             disabled={finalDisabled}
             onChange={handleChange}
-            className="sr-only"
+            className="sr-only peer"
+            aria-describedby={description ? descriptionId : undefined}
+            aria-invalid={finalInvalid || undefined}
             {...props}
           />
 
@@ -494,11 +506,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
               ${isChecked ? colorClasses.checked : colorClasses.base}
               ${!finalDisabled && !isChecked ? colorClasses.hover : ""}
               ${colorClasses.focus}
-              ${
-                finalDisabled
-                  ? "opacity-50 cursor-not-allowed"
-                  : "cursor-pointer"
-              }
+              ${finalDisabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}
               rounded-full
               flex items-center justify-center
               relative overflow-hidden
@@ -508,16 +516,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
               ${!finalDisabled ? "hover:scale-105 active:scale-95" : ""}
             `}
             onClick={handleClick}
-            role="radio"
-            aria-checked={isChecked}
-            aria-disabled={finalDisabled}
-            tabIndex={finalDisabled ? -1 : 0}
-            onKeyDown={(e) => {
-              if ((e.key === "Enter" || e.key === " ") && !finalDisabled) {
-                e.preventDefault();
-                handleClick(e as any);
-              }
-            }}
+            aria-hidden="true"
           >
             {/* Inner dot with smooth animation */}
             <div
@@ -537,6 +536,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
         {children && (
           <div className={`${sizeClasses.spacing} flex-1 min-w-0`}>
             <label
+              htmlFor={inputId}
               className={`
                 ${sizeClasses.text} 
                 font-medium 
@@ -548,12 +548,12 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
                 select-none
                 leading-tight
               `}
-              onClick={handleClick}
             >
               {children}
             </label>
             {description && (
               <p
+                id={descriptionId}
                 className={`
                   text-xs 
                   ${finalInvalid ? "text-red-500" : "text-gray-500"} 
@@ -569,7 +569,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
         )}
       </div>
     );
-  }
+  },
 );
 
 Radio.displayName = "Radio";

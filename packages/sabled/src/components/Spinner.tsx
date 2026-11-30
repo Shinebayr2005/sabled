@@ -1,8 +1,8 @@
-import React from 'react';
+import React from "react";
 
-type SpinnerSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
-type SpinnerVariant = 'dots' | 'spinner' | 'pulse' | 'bars';
-type SpinnerColor = 'default' | 'primary' | 'danger' | 'success' | 'warning';
+type SpinnerSize = "xs" | "sm" | "md" | "lg" | "xl";
+type SpinnerVariant = "dots" | "spinner" | "pulse" | "bars";
+type SpinnerColor = "default" | "primary" | "danger" | "success" | "warning";
 
 interface SpinnerProps {
   size?: SpinnerSize;
@@ -13,47 +13,47 @@ interface SpinnerProps {
 }
 
 const Spinner: React.FC<SpinnerProps> = ({
-  size = 'md',
-  variant = 'spinner',
-  color = 'primary',
-  className = '',
-  label
+  size = "md",
+  variant = "spinner",
+  color = "primary",
+  className = "",
+  label,
 }) => {
   const sizeClasses = {
-    xs: 'w-4 h-4',
-    sm: 'w-5 h-5',
-    md: 'w-6 h-6',
-    lg: 'w-8 h-8',
-    xl: 'w-10 h-10'
+    xs: "w-4 h-4",
+    sm: "w-5 h-5",
+    md: "w-6 h-6",
+    lg: "w-8 h-8",
+    xl: "w-10 h-10",
   };
 
   const colorClasses = {
-    default: 'text-gray-600',
-    primary: 'text-primary',
-    danger: 'text-red-500',
-    success: 'text-green-500',
-    warning: 'text-yellow-500'
+    default: "text-gray-600",
+    primary: "text-primary",
+    danger: "text-red-500",
+    success: "text-green-500",
+    warning: "text-yellow-500",
   };
 
   const dotSizes = {
-    xs: 'w-1 h-1',
-    sm: 'w-1.5 h-1.5',
-    md: 'w-2 h-2',
-    lg: 'w-2.5 h-2.5',
-    xl: 'w-3 h-3'
+    xs: "w-1 h-1",
+    sm: "w-1.5 h-1.5",
+    md: "w-2 h-2",
+    lg: "w-2.5 h-2.5",
+    xl: "w-3 h-3",
   };
 
   const barSizes = {
-    xs: 'w-0.5 h-3',
-    sm: 'w-0.5 h-4',
-    md: 'w-1 h-5',
-    lg: 'w-1 h-6',
-    xl: 'w-1.5 h-8'
+    xs: "w-0.5 h-3",
+    sm: "w-0.5 h-4",
+    md: "w-1 h-5",
+    lg: "w-1 h-6",
+    xl: "w-1.5 h-8",
   };
 
   const renderSpinner = () => {
     switch (variant) {
-      case 'dots':
+      case "dots":
         return (
           <div className="flex space-x-1">
             {[0, 1, 2].map((i) => (
@@ -62,24 +62,24 @@ const Spinner: React.FC<SpinnerProps> = ({
                 className={`${dotSizes[size]} ${colorClasses[color]} bg-current rounded-full animate-bounce`}
                 style={{
                   animationDelay: `${i * 0.1}s`,
-                  animationDuration: '0.6s'
+                  animationDuration: "0.6s",
                 }}
               />
             ))}
           </div>
         );
 
-      case 'pulse':
+      case "pulse":
         return (
           <div
             className={`${sizeClasses[size]} ${colorClasses[color]} bg-current rounded-full animate-pulse`}
             style={{
-              animationDuration: '1s'
+              animationDuration: "1s",
             }}
           />
         );
 
-      case 'bars':
+      case "bars":
         return (
           <div className="flex items-end space-x-1">
             {[0, 1, 2, 3].map((i) => (
@@ -88,14 +88,14 @@ const Spinner: React.FC<SpinnerProps> = ({
                 className={`${barSizes[size]} ${colorClasses[color]} bg-current rounded-sm animate-pulse`}
                 style={{
                   animationDelay: `${i * 0.1}s`,
-                  animationDuration: '0.8s'
+                  animationDuration: "0.8s",
                 }}
               />
             ))}
           </div>
         );
 
-      case 'spinner':
+      case "spinner":
       default:
         return (
           <svg
@@ -124,11 +124,7 @@ const Spinner: React.FC<SpinnerProps> = ({
   return (
     <div className={`inline-flex flex-col items-center ${className}`}>
       {renderSpinner()}
-      {label && (
-        <span className={`mt-2 text-sm ${colorClasses[color]} font-medium`}>
-          {label}
-        </span>
-      )}
+      {label && <span className={`mt-2 text-sm ${colorClasses[color]} font-medium`}>{label}</span>}
     </div>
   );
 };

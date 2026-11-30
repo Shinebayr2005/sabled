@@ -1,10 +1,4 @@
-import React, {
-  useState,
-  useRef,
-  useEffect,
-  useMemo,
-  useCallback,
-} from "react";
+import React, { useState, useRef, useEffect, useMemo, useCallback, useId } from "react";
 
 interface SelectOption {
   value: string | number;
@@ -93,11 +87,17 @@ const Select: React.FC<SelectProps> = ({
   const [searchTerm, setSearchTerm] = useState("");
   const [focused, setFocused] = useState(false);
   const [highlightedIndex, setHighlightedIndex] = useState(-1);
-  const [dropdownPosition, setDropdownPosition] = useState<"top" | "bottom">(
-    "bottom"
-  );
+  const [dropdownPosition, setDropdownPosition] = useState<"top" | "bottom">("bottom");
 
   const selectRef = useRef<HTMLDivElement>(null);
+  const comboboxRef = useRef<HTMLDivElement>(null);
+
+  const generatedId = useId();
+  const baseId = id ?? generatedId;
+  const labelId = `${baseId}-label`;
+  const listboxId = `${baseId}-listbox`;
+  const helperId = `${baseId}-helper`;
+  const optionId = (index: number) => `${baseId}-option-${index}`;
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -109,7 +109,7 @@ const Select: React.FC<SelectProps> = ({
   const filteredOptions = useMemo(() => {
     if (!searchable || !searchTerm) return options;
     return options.filter((option) =>
-      option.label.toLowerCase().includes(searchTerm.toLowerCase())
+      option.label.toLowerCase().includes(searchTerm.toLowerCase()),
     );
   }, [options, searchable, searchTerm]);
 
@@ -129,9 +129,7 @@ const Select: React.FC<SelectProps> = ({
       if (selectedOption.length === 1) return selectedOption[0].label;
       if (selectedOption.length === 2)
         return `${selectedOption[0].label}, ${selectedOption[1].label}`;
-      return `${selectedOption[0].label} and ${
-        selectedOption.length - 1
-      } others`;
+      return `${selectedOption[0].label} and ${selectedOption.length - 1} others`;
     }
     return selectedOption ? (selectedOption as SelectOption).label : "";
   }, [selectedOption, multiple]);
@@ -209,9 +207,7 @@ const Select: React.FC<SelectProps> = ({
           if (!isOpen) {
             setIsOpen(true);
           } else {
-            setHighlightedIndex((prev) =>
-              prev < filteredOptions.length - 1 ? prev + 1 : 0
-            );
+            setHighlightedIndex((prev) => (prev < filteredOptions.length - 1 ? prev + 1 : 0));
           }
           break;
         case "ArrowUp":
@@ -219,9 +215,7 @@ const Select: React.FC<SelectProps> = ({
           if (!isOpen) {
             setIsOpen(true);
           } else {
-            setHighlightedIndex((prev) =>
-              prev > 0 ? prev - 1 : filteredOptions.length - 1
-            );
+            setHighlightedIndex((prev) => (prev > 0 ? prev - 1 : filteredOptions.length - 1));
           }
           break;
         case "Enter":
@@ -244,16 +238,13 @@ const Select: React.FC<SelectProps> = ({
           break;
       }
     },
-    [disabled, isOpen, highlightedIndex, filteredOptions]
+    [disabled, isOpen, highlightedIndex, filteredOptions],
   );
 
   // Handle click outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (
-        selectRef.current &&
-        !selectRef.current.contains(event.target as Node)
-      ) {
+      if (selectRef.current && !selectRef.current.contains(event.target as Node)) {
         setIsOpen(false);
         setSearchTerm("");
         setHighlightedIndex(-1);
@@ -304,7 +295,7 @@ const Select: React.FC<SelectProps> = ({
       setHighlightedIndex(-1);
       onChange?.(newValue);
     },
-    [currentValue, multiple, isControlled, onChange]
+    [currentValue, multiple, isControlled, onChange],
   );
 
   const handleClear = useCallback(
@@ -318,7 +309,7 @@ const Select: React.FC<SelectProps> = ({
 
       onChange?.(newValue);
     },
-    [multiple, isControlled, onChange]
+    [multiple, isControlled, onChange],
   );
 
   const handleToggle = useCallback(() => {
@@ -340,7 +331,7 @@ const Select: React.FC<SelectProps> = ({
       }
       return currentValue === optionValue;
     },
-    [currentValue, multiple]
+    [currentValue, multiple],
   );
 
   const hasValue = multiple
@@ -421,7 +412,7 @@ const Select: React.FC<SelectProps> = ({
       outlined: "flat",
       filled: "faded",
       standard: "underlined",
-      ghost: "bordered"
+      ghost: "bordered",
     };
 
     const inputVariant = variantMapping[variant] || "flat";
@@ -445,19 +436,22 @@ const Select: React.FC<SelectProps> = ({
         flat: "bg-purple-50 hover:bg-purple-100 border-transparent focus:bg-white focus:border-purple-500",
         faded: "bg-purple-25 border-purple-200 focus:border-purple-500 focus:bg-white",
         bordered: "bg-transparent border-purple-300 focus:border-purple-500",
-        underlined: "bg-transparent border-b-2 border-purple-300 rounded-none focus:border-purple-500",
+        underlined:
+          "bg-transparent border-b-2 border-purple-300 rounded-none focus:border-purple-500",
       },
       success: {
         flat: "bg-green-50 hover:bg-green-100 border-transparent focus:bg-white focus:border-green-500",
         faded: "bg-green-25 border-green-200 focus:border-green-500 focus:bg-white",
         bordered: "bg-transparent border-green-300 focus:border-green-500",
-        underlined: "bg-transparent border-b-2 border-green-300 rounded-none focus:border-green-500",
+        underlined:
+          "bg-transparent border-b-2 border-green-300 rounded-none focus:border-green-500",
       },
       warning: {
         flat: "bg-yellow-50 hover:bg-yellow-100 border-transparent focus:bg-white focus:border-yellow-500",
         faded: "bg-yellow-25 border-yellow-200 focus:border-yellow-500 focus:bg-white",
         bordered: "bg-transparent border-yellow-300 focus:border-yellow-500",
-        underlined: "bg-transparent border-b-2 border-yellow-300 rounded-none focus:border-yellow-500",
+        underlined:
+          "bg-transparent border-b-2 border-yellow-300 rounded-none focus:border-yellow-500",
       },
       danger: {
         flat: "bg-red-50 hover:bg-red-100 border-transparent focus:bg-white focus:border-red-500",
@@ -490,45 +484,45 @@ const Select: React.FC<SelectProps> = ({
       ${inputVariant !== "underlined" ? radiusClasses.md : ""}
       ${colorClasses[currentColor]?.[inputVariant] || colorClasses.default.flat}
       ${focusRingClasses[currentColor] || focusRingClasses.default}
-    `.replace(/\s+/g, " ").trim();
+    `
+      .replace(/\s+/g, " ")
+      .trim();
   };
 
   const labelColor = error
     ? "text-red-600"
     : focused
-    ? color === "primary"
-      ? "text-blue-600"
-      : color === "danger"
-      ? "text-red-600"
-      : color === "success"
-      ? "text-green-600"
-      : color === "warning"
-      ? "text-yellow-600"
-      : "text-gray-700"
-    : "text-gray-600";
+      ? color === "primary"
+        ? "text-blue-600"
+        : color === "danger"
+          ? "text-red-600"
+          : color === "success"
+            ? "text-green-600"
+            : color === "warning"
+              ? "text-yellow-600"
+              : "text-gray-700"
+      : "text-gray-600";
   const helperColor = error ? "text-red-600" : "text-gray-500";
 
   // Calculate select input width styles
   const getSelectStyles = () => {
     const styles: React.CSSProperties = {};
     if (minWidth) {
-      styles.minWidth =
-        typeof minWidth === "number" ? `${minWidth}px` : minWidth;
+      styles.minWidth = typeof minWidth === "number" ? `${minWidth}px` : minWidth;
     }
     if (maxWidth) {
-      styles.maxWidth =
-        typeof maxWidth === "number" ? `${maxWidth}px` : maxWidth;
+      styles.maxWidth = typeof maxWidth === "number" ? `${maxWidth}px` : maxWidth;
     }
     return styles;
   };
 
   return (
-    <div
-      className={`relative ${fullWidth ? "w-full" : "inline-block"}`}
-      ref={selectRef}
-    >
+    <div className={`relative ${fullWidth ? "w-full" : "inline-block"}`} ref={selectRef}>
       {label && (
         <label
+          id={labelId}
+          // A <label> can't target a div, so forward clicks to the combobox
+          onClick={() => !disabled && comboboxRef.current?.focus()}
           className={`block text-sm font-medium mb-2 ${labelColor} transition-colors duration-200`}
         >
           {label}
@@ -540,11 +534,7 @@ const Select: React.FC<SelectProps> = ({
           ${sizeClasses[size]}
           ${getVariantClasses()}
           ${getColorClasses()}
-          ${
-            disabled
-              ? "opacity-50 cursor-not-allowed bg-gray-50"
-              : "cursor-pointer"
-          }
+          ${disabled ? "opacity-50 cursor-not-allowed bg-gray-50" : "cursor-pointer"}
           ${fullWidth ? "w-full" : ""}
           flex items-center justify-between
           outline-none
@@ -556,25 +546,29 @@ const Select: React.FC<SelectProps> = ({
         onBlur={() => setFocused(false)}
         onKeyDown={handleKeyDown}
         tabIndex={disabled ? -1 : 0}
+        ref={comboboxRef}
         role="combobox"
         aria-expanded={isOpen}
         aria-haspopup="listbox"
+        aria-controls={isOpen ? listboxId : undefined}
+        aria-activedescendant={
+          isOpen && highlightedIndex >= 0 ? optionId(highlightedIndex) : undefined
+        }
         aria-label={ariaLabel}
-        aria-describedby={ariaDescribedBy}
-        id={id}
+        aria-labelledby={label && !ariaLabel ? labelId : undefined}
+        aria-describedby={
+          [ariaDescribedBy, helperText || errorText ? helperId : undefined]
+            .filter(Boolean)
+            .join(" ") || undefined
+        }
+        aria-invalid={error || undefined}
+        aria-disabled={disabled || undefined}
+        id={baseId}
       >
-        <span
-          className={`flex-1 truncate ${
-            displayValue ? "text-gray-900" : "text-gray-500"
-          }`}
-        >
+        <span className={`flex-1 truncate ${displayValue ? "text-gray-900" : "text-gray-500"}`}>
           {loading ? (
             <div className="flex items-center gap-2">
-              <svg
-                className="w-4 h-4 animate-spin text-gray-400"
-                fill="none"
-                viewBox="0 0 24 24"
-              >
+              <svg className="w-4 h-4 animate-spin text-gray-400" fill="none" viewBox="0 0 24 24">
                 <circle
                   className="opacity-25"
                   cx="12"
@@ -606,12 +600,7 @@ const Select: React.FC<SelectProps> = ({
               tabIndex={-1}
               aria-label="Clear selection"
             >
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -622,17 +611,11 @@ const Select: React.FC<SelectProps> = ({
             </button>
           )}
 
-          {clearable && hasValue && !loading && (
-            <div className="w-px h-4 bg-gray-300"></div>
-          )}
+          {clearable && hasValue && !loading && <div className="w-px h-4 bg-gray-300"></div>}
 
           {loading ? (
             <div className="flex items-center justify-center p-1">
-              <svg
-                className="w-4 h-4 animate-spin text-gray-400"
-                fill="none"
-                viewBox="0 0 24 24"
-              >
+              <svg className="w-4 h-4 animate-spin text-gray-400" fill="none" viewBox="0 0 24 24">
                 <circle
                   className="opacity-25"
                   cx="12"
@@ -678,26 +661,23 @@ const Select: React.FC<SelectProps> = ({
           } ${
             dropdownWidth === "auto" ? "left-0" : "w-full"
           } bg-white border border-gray-200 rounded-lg shadow-xl overflow-hidden backdrop-blur-sm transform transition-all duration-200 ease-out ${
-            isOpen
-              ? "opacity-100 translate-y-0 scale-100"
-              : "opacity-0 -translate-y-1 scale-95"
+            isOpen ? "opacity-100 translate-y-0 scale-100" : "opacity-0 -translate-y-1 scale-95"
           } ${dropdownClassName}`}
           style={getDropdownStyles()}
+          id={listboxId}
           role="listbox"
           aria-multiselectable={multiple}
+          aria-labelledby={label ? labelId : undefined}
         >
           {searchable && (
             <div className="p-3 border-b border-gray-100 bg-gray-50/30">
               <div className="relative flex items-center">
-                <div className={`absolute left-3 flex items-center justify-center text-gray-500 pointer-events-none z-10 ${
-                  size === "small" ? "text-sm" : size === "medium" ? "text-sm" : "text-base"
-                }`}>
-                  <svg
-                    className="w-4 h-4"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
+                <div
+                  className={`absolute left-3 flex items-center justify-center text-gray-500 pointer-events-none z-10 ${
+                    size === "small" ? "text-sm" : size === "medium" ? "text-sm" : "text-base"
+                  }`}
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -775,6 +755,7 @@ const Select: React.FC<SelectProps> = ({
                 return (
                   <div
                     key={option.value}
+                    id={optionId(index)}
                     className={`
                       relative px-4 py-3 cursor-pointer transition-all duration-150 flex items-start gap-3 group
                       ${
@@ -782,21 +763,11 @@ const Select: React.FC<SelectProps> = ({
                           ? "opacity-50 cursor-not-allowed"
                           : "hover:bg-gray-50 active:bg-gray-100"
                       }
-                      ${
-                        isSelected
-                          ? "bg-blue-50 text-blue-700"
-                          : "text-gray-900"
-                      }
+                      ${isSelected ? "bg-blue-50 text-blue-700" : "text-gray-900"}
                       ${isHighlighted ? "bg-gray-100" : ""}
-                      ${
-                        isSelected
-                          ? "border-l-4 border-blue-500"
-                          : "border-l-4 border-transparent"
-                      }
+                      ${isSelected ? "border-l-4 border-blue-500" : "border-l-4 border-transparent"}
                     `}
-                    onClick={() =>
-                      !option.disabled && handleSelect(option.value)
-                    }
+                    onClick={() => !option.disabled && handleSelect(option.value)}
                     role="option"
                     aria-selected={isSelected}
                     aria-disabled={option.disabled}
@@ -838,9 +809,7 @@ const Select: React.FC<SelectProps> = ({
                     </div>
 
                     {renderOption && (
-                      <div className="flex-shrink-0">
-                        {renderOption(option, isSelected)}
-                      </div>
+                      <div className="flex-shrink-0">{renderOption(option, isSelected)}</div>
                     )}
                   </div>
                 );
@@ -851,7 +820,7 @@ const Select: React.FC<SelectProps> = ({
       )}
 
       {(helperText || errorText) && (
-        <p className={`mt-1 text-sm ${helperColor}`}>
+        <p id={helperId} className={`mt-1 text-sm ${helperColor}`}>
           {error && errorText ? errorText : helperText}
         </p>
       )}

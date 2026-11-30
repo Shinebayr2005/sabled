@@ -2,21 +2,9 @@ import React, { useState, createContext, useContext, useId } from "react";
 
 type RadioGroupOrientation = "horizontal" | "vertical";
 type RadioGroupSize = "sm" | "md" | "lg";
-type RadioGroupColor =
-  | "default"
-  | "primary"
-  | "secondary"
-  | "success"
-  | "warning"
-  | "danger";
+type RadioGroupColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 type RadioGroupVariant =
-  | "solid"
-  | "bordered"
-  | "light"
-  | "ghost"
-  | "flat"
-  | "soft"
-  | "outline-filled";
+  "solid" | "bordered" | "light" | "ghost" | "flat" | "soft" | "outline-filled";
 
 interface RadioGroupContextType {
   value?: string;
@@ -30,6 +18,9 @@ interface RadioGroupContextType {
 }
 
 const RadioGroupContext = createContext<RadioGroupContextType | null>(null);
+
+/** Group context, or null when the Radio is used on its own. */
+export const useOptionalRadioGroup = () => useContext(RadioGroupContext);
 
 export const useRadioGroup = () => {
   const context = useContext(RadioGroupContext);
@@ -133,16 +124,25 @@ const RadioGroup: React.FC<RadioGroupProps> = ({
         {/* Group Label */}
         {label && (
           <div className="mb-4">
-            <label
+            {/* Not a <label>: a group has no single control to point at */}
+            <span
+              id={`${groupName}-label`}
               className={`block text-sm font-semibold transition-colors duration-200 ${
                 isInvalid ? "text-red-600" : "text-gray-800"
               }`}
             >
               {label}
-              {isRequired && <span className="text-red-500 ml-1">*</span>}
-            </label>
+              {isRequired && (
+                <span className="text-red-500 ml-1" aria-hidden="true">
+                  *
+                </span>
+              )}
+            </span>
             {description && (
-              <p className="text-xs text-gray-600 mt-1 leading-relaxed">
+              <p
+                id={`${groupName}-description`}
+                className="text-xs text-gray-600 mt-1 leading-relaxed"
+              >
                 {description}
               </p>
             )}
@@ -156,10 +156,17 @@ const RadioGroup: React.FC<RadioGroupProps> = ({
     ${orientation === "vertical" ? variantSpacing[variant] : "gap-4"}
   `}
           role="radiogroup"
-          aria-label={label}
-          aria-required={isRequired}
-          aria-invalid={isInvalid}
-          aria-describedby={errorMessage ? `${groupName}-error` : undefined}
+          aria-labelledby={label ? `${groupName}-label` : undefined}
+          aria-required={isRequired || undefined}
+          aria-invalid={isInvalid || undefined}
+          aria-describedby={
+            [
+              label && description ? `${groupName}-description` : undefined,
+              isInvalid && errorMessage ? `${groupName}-error` : undefined,
+            ]
+              .filter(Boolean)
+              .join(" ") || undefined
+          }
         >
           {children}
         </div>

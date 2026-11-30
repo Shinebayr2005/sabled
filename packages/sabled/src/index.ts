@@ -56,23 +56,16 @@ export type {
 } from "./components/Textarea";
 
 // Card types
-export type {
-  CardProps,
-  CardVariant,
-  CardSize,
-  CardRadius,
-} from "./components/Card";
+export type { CardProps, CardVariant, CardSize, CardRadius } from "./components/Card";
 
 // Avatar types
-export type {
-  AvatarProps,
-  AvatarSize,
-  AvatarRadius,
-  AvatarColor,
-} from "./components/Avatar";
+export type { AvatarProps, AvatarSize, AvatarRadius, AvatarColor } from "./components/Avatar";
 
 // Radio types
 export type { RadioSize, RadioVariant, RadioColor } from "./components/Radio";
+
+// Modal types
+export type { ModalProps } from "./components/Modal";
 
 // Confirm types
 export type { ConfirmProps } from "./components/Confirm";

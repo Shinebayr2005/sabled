@@ -1,10 +1,10 @@
-import React from 'react';
+import React from "react";
 
-export type CardVariant = 'flat' | 'faded' | 'bordered' | 'shadow';
-export type CardSize = 'sm' | 'md' | 'lg';
-export type CardRadius = 'none' | 'sm' | 'md' | 'lg' | 'xl';
+export type CardVariant = "flat" | "faded" | "bordered" | "shadow";
+export type CardSize = "sm" | "md" | "lg";
+export type CardRadius = "none" | "sm" | "md" | "lg" | "xl";
 
-export interface CardProps {
+export interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onClick"> {
   children: React.ReactNode;
   variant?: CardVariant;
   size?: CardSize;
@@ -17,17 +17,17 @@ export interface CardProps {
   onClick?: () => void;
   header?: React.ReactNode;
   footer?: React.ReactNode;
-  shadow?: 'none' | 'sm' | 'md' | 'lg' | 'xl';
+  shadow?: "none" | "sm" | "md" | "lg" | "xl";
   fullWidth?: boolean;
   disableAnimation?: boolean;
 }
 
 const Card: React.FC<CardProps> = ({
   children,
-  variant = 'flat',
-  size = 'md',
-  radius = 'lg',
-  className = '',
+  variant = "flat",
+  size = "md",
+  radius = "lg",
+  className = "",
   isHoverable = false,
   isPressable = false,
   isBlurred = false,
@@ -35,76 +35,83 @@ const Card: React.FC<CardProps> = ({
   onClick,
   header,
   footer,
-  shadow = 'sm',
+  shadow = "sm",
   fullWidth = false,
   disableAnimation = false,
+  ...rest
 }) => {
   const sizeClasses = {
-    sm: 'p-3',
-    md: 'p-4',
-    lg: 'p-6'
+    sm: "p-3",
+    md: "p-4",
+    lg: "p-6",
   };
 
   const radiusClasses = {
-    none: 'rounded-none',
-    sm: 'rounded-sm',
-    md: 'rounded-md',
-    lg: 'rounded-lg',
-    xl: 'rounded-xl'
+    none: "rounded-none",
+    sm: "rounded-sm",
+    md: "rounded-md",
+    lg: "rounded-lg",
+    xl: "rounded-xl",
   };
 
   const variantClasses = {
-    flat: 'bg-white border border-gray-200',
-    faded: 'bg-white/70 border border-gray-200 backdrop-blur-md',
-    bordered: 'bg-transparent border-2 border-gray-200',
-    shadow: 'bg-white border border-gray-200'
+    flat: "bg-white border border-gray-200",
+    faded: "bg-white/70 border border-gray-200 backdrop-blur-md",
+    bordered: "bg-transparent border-2 border-gray-200",
+    shadow: "bg-white border border-gray-200",
   };
 
   const shadowClasses = {
-    none: '',
-    sm: 'shadow-sm',
-    md: 'shadow-md',
-    lg: 'shadow-lg',
-    xl: 'shadow-xl'
+    none: "",
+    sm: "shadow-sm",
+    md: "shadow-md",
+    lg: "shadow-lg",
+    xl: "shadow-xl",
   };
 
-  const hoverClasses = isHoverable && !disableAnimation 
-    ? 'hover:shadow-lg hover:-translate-y-1 transition-all duration-300' 
-    : '';
-    
-  const pressableClasses = isPressable 
-    ? 'cursor-pointer active:scale-[0.97] transition-transform duration-150' 
-    : '';
+  const hoverClasses =
+    isHoverable && !disableAnimation
+      ? "hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+      : "";
 
-  const blurClasses = isBlurred ? 'backdrop-blur-md bg-white/70' : '';
+  const pressableClasses = isPressable
+    ? "cursor-pointer active:scale-[0.97] transition-transform duration-150"
+    : "";
+
+  const blurClasses = isBlurred ? "backdrop-blur-md bg-white/70" : "";
 
   return (
     <div
+      {...rest}
       className={`
         overflow-hidden
-        ${fullWidth ? 'w-full' : ''}
+        ${fullWidth ? "w-full" : ""}
         ${radiusClasses[radius]}
         ${variantClasses[variant]}
-        ${variant === 'shadow' ? shadowClasses[shadow] : ''}
+        ${variant === "shadow" ? shadowClasses[shadow] : ""}
         ${hoverClasses}
         ${pressableClasses}
         ${blurClasses}
         ${className}
-      `.replace(/\s+/g, ' ').trim()}
+      `
+        .replace(/\s+/g, " ")
+        .trim()}
       onClick={isPressable ? onClick : undefined}
     >
       {header && (
-        <div className={`border-b border-gray-200/80 px-4 py-3 ${isFooterBlurred ? 'backdrop-blur-md bg-white/70' : 'bg-gray-50/50'}`}>
+        <div
+          className={`border-b border-gray-200/80 px-4 py-3 ${isFooterBlurred ? "backdrop-blur-md bg-white/70" : "bg-gray-50/50"}`}
+        >
           {header}
         </div>
       )}
-      
-      <div className={sizeClasses[size]}>
-        {children}
-      </div>
-      
+
+      <div className={sizeClasses[size]}>{children}</div>
+
       {footer && (
-        <div className={`border-t border-gray-200/80 px-4 py-3 ${isFooterBlurred ? 'backdrop-blur-md bg-white/70' : 'bg-gray-50/50'}`}>
+        <div
+          className={`border-t border-gray-200/80 px-4 py-3 ${isFooterBlurred ? "backdrop-blur-md bg-white/70" : "bg-gray-50/50"}`}
+        >
           {footer}
         </div>
       )}

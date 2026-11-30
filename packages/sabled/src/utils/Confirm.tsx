@@ -27,11 +27,11 @@ const confirm = ({
   onCancel?: () => void;
   confirmText?: string;
   cancelText?: string;
-  confirmColor?: ConfirmProps['confirmColor'];
-  confirmVariant?: ConfirmProps['confirmVariant'];
-  cancelColor?: ConfirmProps['cancelColor'];
-  cancelVariant?: ConfirmProps['cancelVariant'];
-  type?: ConfirmProps['type'];
+  confirmColor?: ConfirmProps["confirmColor"];
+  confirmVariant?: ConfirmProps["confirmVariant"];
+  cancelColor?: ConfirmProps["cancelColor"];
+  cancelVariant?: ConfirmProps["cancelVariant"];
+  type?: ConfirmProps["type"];
   width?: string | number;
   showIcon?: boolean;
   icon?: React.ReactNode;
@@ -55,19 +55,19 @@ const confirm = ({
   const originalBodyRight = document.body.style.right;
   const originalBodyWidth = document.body.style.width;
   const originalDocumentElementOverflow = document.documentElement.style.overflow;
-  
+
   // Get current scroll position
   const scrollY = window.scrollY;
   const scrollX = window.scrollX;
-  
+
   // Prevent scroll completely
-  document.body.style.overflow = 'hidden';
-  document.body.style.position = 'fixed';
+  document.body.style.overflow = "hidden";
+  document.body.style.position = "fixed";
   document.body.style.top = `-${scrollY}px`;
   document.body.style.left = `-${scrollX}px`;
-  document.body.style.right = '0';
-  document.body.style.width = '100%';
-  document.documentElement.style.overflow = 'hidden';
+  document.body.style.right = "0";
+  document.body.style.width = "100%";
+  document.documentElement.style.overflow = "hidden";
 
   // Create a root for rendering
   const root = ReactDOM.createRoot(wrapper);
@@ -81,10 +81,10 @@ const confirm = ({
     document.body.style.right = originalBodyRight;
     document.body.style.width = originalBodyWidth;
     document.documentElement.style.overflow = originalDocumentElementOverflow;
-    
+
     // Restore scroll position
     window.scrollTo(scrollX, scrollY);
-    
+
     root.unmount();
 
     if (document.body.contains(wrapper)) {
@@ -135,7 +135,7 @@ const confirm = ({
       closable={closable}
       className={className}
       overlayClassName={overlayClassName}
-    />
+    />,
   );
 };
 

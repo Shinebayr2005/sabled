@@ -1,27 +1,59 @@
 @import "tailwindcss";
 
-/* Default primary color system - used as fallback */
-:root {
-  /* Default primary color shades (HeroUI Blue) - can be overridden */
-  --color-primary-50: 230, 241, 254;
-  --color-primary-100: 204, 227, 253;
-  --color-primary-200: 153, 199, 251;
-  --color-primary-300: 102, 170, 249;
-  --color-primary-400: 51, 142, 247;
-  --color-primary-500: 0, 111, 238;
-  --color-primary-600: 0, 91, 196;
-  --color-primary-700: 0, 68, 147;
-  --color-primary-800: 0, 46, 98;
-  --color-primary-900: 0, 23, 49;
-  --color-primary-rgb: 0, 111, 238;
+/*
+ * Design tokens.
+ * Defining them with @theme makes this library's own Tailwind build emit the
+ * utilities its components use (bg-primary, bg-primary/10, ring-primary, ...),
+ * so components look right even in apps that don't run Tailwind.
+ *
+ * The bundle injects this stylesheet at the TOP of <head>, so an app can
+ * override any token from its own CSS and it wins:
+ *   :root { --color-primary: #3cd763; }      or
+ *   @theme { --color-primary: #3cd763; }     (Tailwind v4 apps)
+ */
+@theme {
+  --color-primary: #006fee;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #9353d3;
+  --color-secondary-foreground: #ffffff;
+  --color-success: #17c964;
+  --color-success-foreground: #ffffff;
+  --color-warning: #f5a524;
+  --color-warning-foreground: #000000;
+  --color-danger: #f31260;
+  --color-danger-foreground: #ffffff;
+  --color-content1: #ffffff;
+  --color-content1-foreground: #11181c;
+  --color-divider: #e4e4e7;
+
+  --text-tiny: 0.75rem;
+  --text-tiny--line-height: 1rem;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.25rem;
+  --text-medium: 1rem;
+  --text-medium--line-height: 1.5rem;
+
+  --radius-small: 0.5rem;
+  --radius-medium: 0.75rem;
+  --radius-large: 1rem;
+
+  --shadow-small: 0 2px 4px 0 rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-large: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 }
 
-/* DO NOT define --color-primary here - let user's definition take precedence */
-/* User can define it in their CSS like:
-   :root { --color-primary: #3cd763; }
-   or
-   @theme { --color-primary: #3cd763; }
-*/
+/* Helper classes that earlier versions shipped as plain CSS; keep emitting them */
+@source inline("text-tiny text-small text-medium rounded-small rounded-medium rounded-large shadow-small shadow-medium shadow-large bg-content1 text-content1-foreground border-divider text-primary-foreground bg-secondary text-secondary-foreground bg-success text-success-foreground bg-warning text-warning-foreground bg-danger text-danger-foreground");
+
+/*
+ * Classes built dynamically at runtime (Tooltip arrow colors etc.), so the
+ * source scanner can't see them. Formerly the `safelist` in tailwind.config.js.
+ * Phase 1 replaces these raw palette colors with semantic tokens.
+ */
+@source inline("border-{t,b,l,r}-{gray-{100,300,600,800},{blue,green,yellow,red,cyan}-{100,600},white}");
+@source inline("border-{l,r,t,b}-[{5,6,7}px] drop-shadow-md scale-[{1.02,1.01,0.98,0.96}] backdrop-blur-sm border-[1.5px]");
+@source inline("from-primary to-blue-600 from-{cyan,green,yellow,red}-500 to-{cyan,green,yellow,red}-700");
+@source inline("ring-offset-2 ring-primary ring-{cyan,green,yellow,red,gray}-500");
 
 /* Professional Tooltip Animations */
 @keyframes tooltip-scale-enter {
@@ -305,161 +337,4 @@
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: rgb(148 163 184);
-}
-
-/* HeroUI-style utility classes */
-.text-tiny {
-  font-size: 0.75rem;
-  line-height: 1rem;
-}
-
-.text-small {
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-}
-
-.text-medium {
-  font-size: 1rem;
-  line-height: 1.5rem;
-}
-
-.rounded-small {
-  border-radius: 0.5rem;
-}
-
-.rounded-medium {
-  border-radius: 0.75rem;
-}
-
-.rounded-large {
-  border-radius: 1rem;
-}
-
-.shadow-small {
-  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1);
-}
-
-.shadow-medium {
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
-    0 2px 4px -1px rgba(0, 0, 0, 0.06);
-}
-
-.shadow-large {
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
-    0 4px 6px -2px rgba(0, 0, 0, 0.05);
-}
-
-/* HeroUI Color System */
-.bg-content1 {
-  background-color: #ffffff;
-}
-
-.text-content1-foreground {
-  color: #11181c;
-}
-
-.border-divider {
-  border-color: #e4e4e7;
-}
-
-.text-primary-foreground {
-  color: #ffffff;
-}
-
-.bg-secondary {
-  background-color: #9353d3;
-}
-
-.text-secondary-foreground {
-  color: #ffffff;
-}
-
-.bg-success {
-  background-color: #17c964;
-}
-
-.text-success-foreground {
-  color: #ffffff;
-}
-
-.bg-warning {
-  background-color: #f5a524;
-}
-
-.text-warning-foreground {
-  color: #000000;
-}
-
-.bg-danger {
-  background-color: #f31260;
-}
-
-.text-danger-foreground {
-  color: #ffffff;
-}
-
-.bg-foreground {
-  background-color: #11181c;
-}
-
-.text-background {
-  color: #ffffff;
-}
-
-@keyframes stripes {
-  0% {
-    background-position: 0 0;
-  }
-  100% {
-    background-position: 40px 0;
-  }
-}
-
-.bg-striped {
-  background-size: 40px 40px;
-}
-
-/* Add to your global CSS file */
-@keyframes modalFadeIn {
-  from {
-    opacity: 0;
-    backdrop-filter: blur(0px);
-  }
-  to {
-    opacity: 1;
-    backdrop-filter: blur(8px);
-  }
-}
-
-@keyframes modalSlideIn {
-  from {
-    opacity: 0;
-    transform: scale(0.9) translateY(32px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-.custom-scrollbar {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(156, 163, 175, 0.5) transparent;
-}
-
-.custom-scrollbar::-webkit-scrollbar {
-  width: 6px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background-color: rgba(156, 163, 175, 0.5);
-  border-radius: 3px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(156, 163, 175, 0.7);
 }

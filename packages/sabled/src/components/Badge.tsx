@@ -1,20 +1,10 @@
 import React from "react";
 
 export type BadgeVariant = "solid" | "flat" | "faded" | "shadow" | "bordered";
-export type BadgeColor =
-  | "default"
-  | "primary"
-  | "secondary"
-  | "success"
-  | "warning"
-  | "danger";
+export type BadgeColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 export type BadgeSize = "sm" | "md" | "lg";
 export type BadgeRadius = "none" | "sm" | "md" | "lg" | "full";
-export type BadgePlacement =
-  | "top-right"
-  | "top-left"
-  | "bottom-right"
-  | "bottom-left";
+export type BadgePlacement = "top-right" | "top-left" | "bottom-right" | "bottom-left";
 
 export interface BadgeProps {
   children?: React.ReactNode;
@@ -41,22 +31,17 @@ const Badge: React.FC<BadgeProps> = ({
   className = "",
   content,
   showOutline = false,
-  isOneChar = false,
+  // TODO(Phase 2): isOneChar is declared in the public API but not applied yet.
+  isOneChar: _isOneChar = false,
   isDot = false,
   placement = "top-right",
   isInvisible = false,
   disableAnimation = false,
 }) => {
   const sizeClasses = {
-    sm: isDot
-      ? "w-2 h-2 min-w-[8px] min-h-[8px]"
-      : "h-5 min-w-[20px] px-1 text-xs",
-    md: isDot
-      ? "w-2.5 h-2.5 min-w-[10px] min-h-[10px]"
-      : "h-6 min-w-[24px] px-1.5 text-sm",
-    lg: isDot
-      ? "w-3 h-3 min-w-[12px] min-h-[12px]"
-      : "h-7 min-w-[28px] px-2 text-sm",
+    sm: isDot ? "w-2 h-2 min-w-[8px] min-h-[8px]" : "h-5 min-w-[20px] px-1 text-xs",
+    md: isDot ? "w-2.5 h-2.5 min-w-[10px] min-h-[10px]" : "h-6 min-w-[24px] px-1.5 text-sm",
+    lg: isDot ? "w-3 h-3 min-w-[12px] min-h-[12px]" : "h-7 min-w-[28px] px-2 text-sm",
   };
 
   const radiusClasses = {

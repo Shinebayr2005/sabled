@@ -30,8 +30,7 @@ function App() {
   const handleDelete = () => {
     Confirm({
       title: "Delete Item",
-      message:
-        "Are you sure you want to delete this item? This action cannot be undone.",
+      message: "Are you sure you want to delete this item? This action cannot be undone.",
       confirmText: "Delete",
       cancelText: "Cancel",
       variant: "danger",
@@ -44,18 +43,19 @@ function App() {
           showProgress: true,
           action: {
             label: "Undo",
-            onClick: () => Message.info({
-              text: "Undo feature coming soon!",
-              variant: "minimal" // NEW: Use minimal variant for subtle info
-            })
-          }
+            onClick: () =>
+              Message.info({
+                text: "Undo feature coming soon!",
+                variant: "minimal", // NEW: Use minimal variant for subtle info
+              }),
+          },
         });
       },
       onCancel: () => {
         console.log("Delete cancelled");
         Message.info({
           text: "Delete operation cancelled",
-          variant: "ghost" // NEW: Use ghost variant for non-intrusive feedback
+          variant: "ghost", // NEW: Use ghost variant for non-intrusive feedback
         });
       },
     });
@@ -69,7 +69,7 @@ function App() {
         variant: "outlined", // NEW: Use outlined variant for clean look
         description: "Please wait while we search...",
         showProgress: true,
-        pauseOnHover: true
+        pauseOnHover: true,
       });
     }
   };

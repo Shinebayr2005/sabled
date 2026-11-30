@@ -2,13 +2,7 @@ import React from "react";
 
 type ProgressVariant = "solid" | "bordered" | "light" | "flat";
 type ProgressSize = "sm" | "md" | "lg";
-type ProgressColor =
-  | "default"
-  | "primary"
-  | "secondary"
-  | "success"
-  | "warning"
-  | "danger";
+type ProgressColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 type ProgressRadius = "none" | "sm" | "md" | "lg" | "full";
 
 interface BaseProgressProps {
@@ -40,8 +34,7 @@ interface CircularProgressProps extends BaseProgressProps {
 }
 
 type ProgressProps =
-  | (LinearProgressProps & { type?: "linear" })
-  | (CircularProgressProps & { type: "circular" });
+  (LinearProgressProps & { type?: "linear" }) | (CircularProgressProps & { type: "circular" });
 
 const Progress: React.FC<ProgressProps> = (props) => {
   const {
@@ -170,12 +163,18 @@ const Progress: React.FC<ProgressProps> = (props) => {
 
     const getLightTrackColor = () => {
       switch (color) {
-        case "primary": return "bg-primary/10";
-        case "secondary": return "bg-secondary/10";
-        case "success": return "bg-green-100";
-        case "warning": return "bg-yellow-100";
-        case "danger": return "bg-red-100";
-        default: return "bg-gray-100";
+        case "primary":
+          return "bg-primary/10";
+        case "secondary":
+          return "bg-secondary/10";
+        case "success":
+          return "bg-green-100";
+        case "warning":
+          return "bg-yellow-100";
+        case "danger":
+          return "bg-red-100";
+        default:
+          return "bg-gray-100";
       }
     };
 
@@ -240,9 +239,7 @@ const Progress: React.FC<ProgressProps> = (props) => {
               stroke={trackStroke || "currentColor"}
               strokeWidth={strokeWidth}
               fill="none"
-              className={
-                variant === "bordered" ? "text-gray-300" : "text-gray-200"
-              }
+              className={variant === "bordered" ? "text-gray-300" : "text-gray-200"}
               opacity={variant === "light" ? "0.3" : "1"}
             />
 
@@ -261,9 +258,7 @@ const Progress: React.FC<ProgressProps> = (props) => {
                   ? `${circumference * 0.25} ${circumference * 0.75}`
                   : circumference,
                 strokeDashoffset: isIndeterminate ? 0 : strokeDashoffset,
-                transition: isIndeterminate
-                  ? "none"
-                  : "stroke-dashoffset 0.5s ease-in-out",
+                transition: isIndeterminate ? "none" : "stroke-dashoffset 0.5s ease-in-out",
                 animation: isIndeterminate
                   ? "circularProgress 1.4s ease-in-out infinite"
                   : undefined,
@@ -281,9 +276,7 @@ const Progress: React.FC<ProgressProps> = (props) => {
                     {valueLabel || `${Math.round(percentage)}%`}
                   </span>
                 )}
-                {label && (
-                  <div className="text-xs text-gray-500 mt-1">{label}</div>
-                )}
+                {label && <div className="text-xs text-gray-500 mt-1">{label}</div>}
               </div>
             </div>
           )}
@@ -310,9 +303,7 @@ const Progress: React.FC<ProgressProps> = (props) => {
       {label && (
         <div
           className={`flex ${
-            isVertical
-              ? "flex-col items-center"
-              : "justify-between items-center"
+            isVertical ? "flex-col items-center" : "justify-between items-center"
           } mb-2`}
         >
           <span className="text-sm font-medium text-gray-700">{label}</span>
@@ -346,25 +337,19 @@ const Progress: React.FC<ProgressProps> = (props) => {
             }
             ${!disableAnimation ? "transition-all duration-500 ease-out" : ""}
             ${isIndeterminate ? "animate-pulse" : ""}
-            ${
-              isStriped
-                ? "bg-striped"
-                : ""
-            }
+            ${isStriped ? "bg-striped" : ""}
             relative overflow-hidden
             ${variant === "solid" ? "shadow-sm" : ""}
             ${variant === "flat" ? "opacity-70" : ""}
             ${variant === "light" ? "opacity-85" : ""}
           `}
           style={{
-            [isVertical ? "height" : "width"]: isIndeterminate
-              ? "100%"
-              : `${percentage}%`,
+            [isVertical ? "height" : "width"]: isIndeterminate ? "100%" : `${percentage}%`,
             animation: isIndeterminate
               ? "progressIndeterminate 2s ease-in-out infinite"
               : isStriped
-              ? "stripes 1s linear infinite"
-              : undefined,
+                ? "stripes 1s linear infinite"
+                : undefined,
             ...(isStriped && {
               backgroundImage: `repeating-linear-gradient(
                 45deg,
@@ -372,8 +357,8 @@ const Progress: React.FC<ProgressProps> = (props) => {
                 rgba(255, 255, 255, 0.1) 10px,
                 transparent 10px,
                 transparent 20px
-              )`
-            })
+              )`,
+            }),
           }}
         >
           {!isIndeterminate && !disableAnimation && (
@@ -382,10 +367,10 @@ const Progress: React.FC<ProgressProps> = (props) => {
                 variant === "solid"
                   ? "bg-gradient-to-r from-transparent via-white/20 to-transparent animate-pulse opacity-60"
                   : variant === "bordered"
-                  ? "bg-gradient-to-r from-transparent via-white/30 to-transparent"
-                  : variant === "flat"
-                  ? "bg-gradient-to-r from-transparent via-white/15 to-transparent"
-                  : ""
+                    ? "bg-gradient-to-r from-transparent via-white/30 to-transparent"
+                    : variant === "flat"
+                      ? "bg-gradient-to-r from-transparent via-white/15 to-transparent"
+                      : ""
               }`}
             />
           )}
