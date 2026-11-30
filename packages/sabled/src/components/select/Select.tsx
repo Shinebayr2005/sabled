@@ -148,34 +148,34 @@ const Select: React.FC<SelectProps> = ({
 
     const colorMap = {
       default: {
-        outlined: `border-gray-300 focus:border-gray-500 focus:ring-gray-500/20`,
-        filled: `bg-gray-100 focus:bg-gray-50 border-gray-300`,
-        standard: `border-b-gray-300 focus:border-b-gray-500`,
-        ghost: `border-transparent focus:border-gray-300 focus:ring-gray-500/20`,
+        outlined: `border-default-300 focus:border-default-500 focus:ring-default-500/20`,
+        filled: `bg-default-100 focus:bg-default-50 border-default-300`,
+        standard: `border-b-default-300 focus:border-b-default-500`,
+        ghost: `border-transparent focus:border-default-300 focus:ring-default-500/20`,
       },
       primary: {
-        outlined: `border-gray-300 focus:border-blue-500 focus:ring-blue-500/20`,
-        filled: `bg-blue-50 focus:bg-blue-25 border-blue-200 focus:border-blue-500`,
-        standard: `border-b-gray-300 focus:border-b-blue-500`,
-        ghost: `border-transparent focus:border-blue-300 focus:ring-blue-500/20`,
+        outlined: `border-default-300 focus:border-primary-500 focus:ring-primary-500/20`,
+        filled: `bg-primary-50 focus:bg-primary-50 border-primary-200 focus:border-primary-500`,
+        standard: `border-b-default-300 focus:border-b-primary-500`,
+        ghost: `border-transparent focus:border-primary-300 focus:ring-primary-500/20`,
       },
       danger: {
-        outlined: `border-red-300 focus:border-red-500 focus:ring-red-500/20`,
-        filled: `bg-red-50 focus:bg-red-25 border-red-300`,
-        standard: `border-b-red-300 focus:border-b-red-500`,
-        ghost: `border-transparent focus:border-red-300 focus:ring-red-500/20`,
+        outlined: `border-danger-300 focus:border-danger-500 focus:ring-danger-500/20`,
+        filled: `bg-danger-50 focus:bg-danger-50 border-danger-300`,
+        standard: `border-b-danger-300 focus:border-b-danger-500`,
+        ghost: `border-transparent focus:border-danger-300 focus:ring-danger-500/20`,
       },
       success: {
-        outlined: `border-green-300 focus:border-green-500 focus:ring-green-500/20`,
-        filled: `bg-green-50 focus:bg-green-25 border-green-300`,
-        standard: `border-b-green-300 focus:border-b-green-500`,
-        ghost: `border-transparent focus:border-green-300 focus:ring-green-500/20`,
+        outlined: `border-success-300 focus:border-success-500 focus:ring-success-500/20`,
+        filled: `bg-success-50 focus:bg-success-50 border-success-300`,
+        standard: `border-b-success-300 focus:border-b-success-500`,
+        ghost: `border-transparent focus:border-success-300 focus:ring-success-500/20`,
       },
       warning: {
-        outlined: `border-yellow-300 focus:border-yellow-500 focus:ring-yellow-500/20`,
-        filled: `bg-yellow-50 focus:bg-yellow-25 border-yellow-300`,
-        standard: `border-b-yellow-300 focus:border-b-yellow-500`,
-        ghost: `border-transparent focus:border-yellow-300 focus:ring-yellow-500/20`,
+        outlined: `border-warning-300 focus:border-warning-500 focus:ring-warning-500/20`,
+        filled: `bg-warning-50 focus:bg-warning-50 border-warning-300`,
+        standard: `border-b-warning-300 focus:border-b-warning-500`,
+        ghost: `border-transparent focus:border-warning-300 focus:ring-warning-500/20`,
       },
     };
 
@@ -193,7 +193,7 @@ const Select: React.FC<SelectProps> = ({
       case "standard":
         return `${baseClasses} border-0 border-b-2 rounded-none bg-transparent focus:ring-0`;
       case "ghost":
-        return `${baseClasses} border rounded-lg focus:ring-2 focus:ring-opacity-20 bg-transparent hover:bg-gray-50`;
+        return `${baseClasses} border rounded-lg focus:ring-2 focus:ring-opacity-20 bg-transparent hover:bg-default-50`;
       default:
         return baseClasses;
     }
@@ -441,60 +441,62 @@ const Select: React.FC<SelectProps> = ({
     // Input component's color classes
     const colorClasses: Record<string, Record<string, string>> = {
       default: {
-        flat: "bg-gray-100 hover:bg-gray-200 border-transparent focus:bg-white focus:border-gray-400",
-        faded: "bg-gray-50 border-gray-200 focus:border-gray-400 focus:bg-white",
-        bordered: "bg-transparent border-gray-300 focus:border-gray-400",
-        underlined: "bg-transparent border-b-2 border-gray-300 rounded-none focus:border-gray-400",
+        flat: "bg-default-100 hover:bg-default-200 border-transparent focus:bg-content1 focus:border-default-400",
+        faded: "bg-default-50 border-default-200 focus:border-default-400 focus:bg-content1",
+        bordered: "bg-transparent border-default-300 focus:border-default-400",
+        underlined:
+          "bg-transparent border-b-2 border-default-300 rounded-none focus:border-default-400",
       },
       primary: {
-        flat: "bg-primary/5 hover:bg-primary/10 border-transparent focus:bg-white focus:border-primary",
-        faded: "bg-primary/5 border-primary/20 focus:border-primary focus:bg-white",
+        flat: "bg-primary/5 hover:bg-primary/10 border-transparent focus:bg-content1 focus:border-primary",
+        faded: "bg-primary/5 border-primary/20 focus:border-primary focus:bg-content1",
         bordered: "bg-transparent border-primary/30 focus:border-primary",
         underlined: "bg-transparent border-b-2 border-primary/30 rounded-none focus:border-primary",
       },
       secondary: {
-        flat: "bg-purple-50 hover:bg-purple-100 border-transparent focus:bg-white focus:border-purple-500",
-        faded: "bg-purple-25 border-purple-200 focus:border-purple-500 focus:bg-white",
-        bordered: "bg-transparent border-purple-300 focus:border-purple-500",
+        flat: "bg-secondary-50 hover:bg-secondary-100 border-transparent focus:bg-content1 focus:border-secondary-500",
+        faded: "bg-secondary-50 border-secondary-200 focus:border-secondary-500 focus:bg-content1",
+        bordered: "bg-transparent border-secondary-300 focus:border-secondary-500",
         underlined:
-          "bg-transparent border-b-2 border-purple-300 rounded-none focus:border-purple-500",
+          "bg-transparent border-b-2 border-secondary-300 rounded-none focus:border-secondary-500",
       },
       success: {
-        flat: "bg-green-50 hover:bg-green-100 border-transparent focus:bg-white focus:border-green-500",
-        faded: "bg-green-25 border-green-200 focus:border-green-500 focus:bg-white",
-        bordered: "bg-transparent border-green-300 focus:border-green-500",
+        flat: "bg-success-50 hover:bg-success-100 border-transparent focus:bg-content1 focus:border-success-500",
+        faded: "bg-success-50 border-success-200 focus:border-success-500 focus:bg-content1",
+        bordered: "bg-transparent border-success-300 focus:border-success-500",
         underlined:
-          "bg-transparent border-b-2 border-green-300 rounded-none focus:border-green-500",
+          "bg-transparent border-b-2 border-success-300 rounded-none focus:border-success-500",
       },
       warning: {
-        flat: "bg-yellow-50 hover:bg-yellow-100 border-transparent focus:bg-white focus:border-yellow-500",
-        faded: "bg-yellow-25 border-yellow-200 focus:border-yellow-500 focus:bg-white",
-        bordered: "bg-transparent border-yellow-300 focus:border-yellow-500",
+        flat: "bg-warning-50 hover:bg-warning-100 border-transparent focus:bg-content1 focus:border-warning-500",
+        faded: "bg-warning-50 border-warning-200 focus:border-warning-500 focus:bg-content1",
+        bordered: "bg-transparent border-warning-300 focus:border-warning-500",
         underlined:
-          "bg-transparent border-b-2 border-yellow-300 rounded-none focus:border-yellow-500",
+          "bg-transparent border-b-2 border-warning-300 rounded-none focus:border-warning-500",
       },
       danger: {
-        flat: "bg-red-50 hover:bg-red-100 border-transparent focus:bg-white focus:border-red-500",
-        faded: "bg-red-25 border-red-200 focus:border-red-500 focus:bg-white",
-        bordered: "bg-transparent border-red-300 focus:border-red-500",
-        underlined: "bg-transparent border-b-2 border-red-300 rounded-none focus:border-red-500",
+        flat: "bg-danger-50 hover:bg-danger-100 border-transparent focus:bg-content1 focus:border-danger-500",
+        faded: "bg-danger-50 border-danger-200 focus:border-danger-500 focus:bg-content1",
+        bordered: "bg-transparent border-danger-300 focus:border-danger-500",
+        underlined:
+          "bg-transparent border-b-2 border-danger-300 rounded-none focus:border-danger-500",
       },
     };
 
     // Input component's focus ring classes
     const focusRingClasses: Record<string, string> = {
-      default: "focus:ring-gray-500/20",
+      default: "focus:ring-default-500/20",
       primary: "focus:ring-primary/20",
-      secondary: "focus:ring-purple-500/20",
-      success: "focus:ring-green-500/20",
-      warning: "focus:ring-yellow-500/20",
-      danger: "focus:ring-red-500/20",
+      secondary: "focus:ring-secondary-500/20",
+      success: "focus:ring-success-500/20",
+      warning: "focus:ring-warning-500/20",
+      danger: "focus:ring-danger-500/20",
     };
 
     return `
       w-full
       font-medium
-      placeholder-gray-500
+      placeholder-default-500
       transition-all duration-200
       focus:outline-none focus:ring-2 focus:ring-offset-0
       disabled:opacity-50 disabled:cursor-not-allowed
@@ -510,19 +512,19 @@ const Select: React.FC<SelectProps> = ({
   };
 
   const labelColor = error
-    ? "text-red-600"
+    ? "text-danger-600"
     : focused
       ? color === "primary"
-        ? "text-blue-600"
+        ? "text-primary-600"
         : color === "danger"
-          ? "text-red-600"
+          ? "text-danger-600"
           : color === "success"
-            ? "text-green-600"
+            ? "text-success-600"
             : color === "warning"
-              ? "text-yellow-600"
-              : "text-gray-700"
-      : "text-gray-600";
-  const helperColor = error ? "text-red-600" : "text-gray-500";
+              ? "text-warning-600"
+              : "text-default-700"
+      : "text-default-600";
+  const helperColor = error ? "text-danger-600" : "text-default-500";
 
   // Calculate select input width styles
   const getSelectStyles = () => {
@@ -554,7 +556,7 @@ const Select: React.FC<SelectProps> = ({
           ${sizeClasses[size]}
           ${getVariantClasses()}
           ${getColorClasses()}
-          ${disabled ? "opacity-50 cursor-not-allowed bg-gray-50" : "cursor-pointer"}
+          ${disabled ? "opacity-50 cursor-not-allowed bg-default-50" : "cursor-pointer"}
           ${fullWidth ? "w-full" : ""}
           flex items-center justify-between
           outline-none
@@ -585,10 +587,16 @@ const Select: React.FC<SelectProps> = ({
         aria-disabled={disabled || undefined}
         id={baseId}
       >
-        <span className={`flex-1 truncate ${displayValue ? "text-gray-900" : "text-gray-500"}`}>
+        <span
+          className={`flex-1 truncate ${displayValue ? "text-default-900" : "text-default-500"}`}
+        >
           {loading ? (
             <div className="flex items-center gap-2">
-              <svg className="w-4 h-4 animate-spin text-gray-400" fill="none" viewBox="0 0 24 24">
+              <svg
+                className="w-4 h-4 animate-spin text-default-400"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
                 <circle
                   className="opacity-25"
                   cx="12"
@@ -616,7 +624,7 @@ const Select: React.FC<SelectProps> = ({
           {clearable && hasValue && !loading && (
             <button
               onClick={handleClear}
-              className="text-gray-400 hover:text-gray-600 transition-colors p-1 rounded hover:bg-gray-100"
+              className="text-default-400 hover:text-default-600 transition-colors p-1 rounded hover:bg-default-100"
               tabIndex={-1}
               aria-label="Clear selection"
             >
@@ -631,11 +639,15 @@ const Select: React.FC<SelectProps> = ({
             </button>
           )}
 
-          {clearable && hasValue && !loading && <div className="w-px h-4 bg-gray-300"></div>}
+          {clearable && hasValue && !loading && <div className="w-px h-4 bg-default-300"></div>}
 
           {loading ? (
             <div className="flex items-center justify-center p-1">
-              <svg className="w-4 h-4 animate-spin text-gray-400" fill="none" viewBox="0 0 24 24">
+              <svg
+                className="w-4 h-4 animate-spin text-default-400"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
                 <circle
                   className="opacity-25"
                   cx="12"
@@ -654,7 +666,7 @@ const Select: React.FC<SelectProps> = ({
           ) : (
             <div className="p-1">
               <svg
-                className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${
+                className={`w-4 h-4 text-default-400 transition-transform duration-200 ${
                   isOpen ? "rotate-180" : ""
                 }`}
                 fill="none"
@@ -677,7 +689,7 @@ const Select: React.FC<SelectProps> = ({
         <Portal>
           <div
             ref={dropdownRef}
-            className={`z-[1050] bg-white border border-gray-200 rounded-lg shadow-xl overflow-hidden backdrop-blur-sm transform transition-all duration-200 ease-out ${
+            className={`z-[1050] bg-content1 border border-default-200 rounded-lg shadow-xl overflow-hidden backdrop-blur-sm transform transition-all duration-200 ease-out ${
               isOpen ? "opacity-100 translate-y-0 scale-100" : "opacity-0 -translate-y-1 scale-95"
             } ${dropdownClassName}`}
             style={getDropdownStyles()}
@@ -687,10 +699,10 @@ const Select: React.FC<SelectProps> = ({
             aria-labelledby={label ? labelId : undefined}
           >
             {searchable && (
-              <div className="p-3 border-b border-gray-100 bg-gray-50/30">
+              <div className="p-3 border-b border-default-100 bg-default-50/30">
                 <div className="relative flex items-center">
                   <div
-                    className={`absolute left-3 flex items-center justify-center text-gray-500 pointer-events-none z-10 ${
+                    className={`absolute left-3 flex items-center justify-center text-default-500 pointer-events-none z-10 ${
                       size === "small" ? "text-sm" : size === "medium" ? "text-sm" : "text-base"
                     }`}
                   >
@@ -722,7 +734,7 @@ const Select: React.FC<SelectProps> = ({
                       <button
                         type="button"
                         onClick={() => setSearchTerm("")}
-                        className={`${size === "small" ? "text-sm" : size === "medium" ? "text-sm" : "text-base"} text-gray-400 hover:text-gray-600 transition-colors p-0.5 rounded flex items-center justify-center`}
+                        className={`${size === "small" ? "text-sm" : size === "medium" ? "text-sm" : "text-base"} text-default-400 hover:text-default-600 transition-colors p-0.5 rounded flex items-center justify-center`}
                       >
                         <svg
                           width="16"
@@ -743,14 +755,14 @@ const Select: React.FC<SelectProps> = ({
             )}
 
             <div
-              className="overflow-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent"
+              className="overflow-auto"
               style={{ maxHeight: maxHeight - (searchable ? 70 : 0) }}
               ref={listRef}
             >
               {filteredOptions.length === 0 ? (
                 <div className="px-4 py-8 text-center">
                   <svg
-                    className="w-12 h-12 text-gray-300 mx-auto mb-3"
+                    className="w-12 h-12 text-default-300 mx-auto mb-3"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -762,7 +774,7 @@ const Select: React.FC<SelectProps> = ({
                       d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0118 12a8 8 0 10-8 8 7.962 7.962 0 01-5.291-2z"
                     />
                   </svg>
-                  <p className="text-gray-500 text-sm">{noOptionsText}</p>
+                  <p className="text-default-500 text-sm">{noOptionsText}</p>
                 </div>
               ) : (
                 filteredOptions.map((option, index) => {
@@ -778,11 +790,11 @@ const Select: React.FC<SelectProps> = ({
                       ${
                         option.disabled
                           ? "opacity-50 cursor-not-allowed"
-                          : "hover:bg-gray-50 active:bg-gray-100"
+                          : "hover:bg-default-50 active:bg-default-100"
                       }
-                      ${isSelected ? "bg-blue-50 text-blue-700" : "text-gray-900"}
-                      ${isHighlighted ? "bg-gray-100" : ""}
-                      ${isSelected ? "border-l-4 border-blue-500" : "border-l-4 border-transparent"}
+                      ${isSelected ? "bg-primary-50 text-primary-700" : "text-default-900"}
+                      ${isHighlighted ? "bg-default-100" : ""}
+                      ${isSelected ? "border-l-4 border-primary-500" : "border-l-4 border-transparent"}
                     `}
                       onClick={() => !option.disabled && handleSelect(option.value)}
                       role="option"
@@ -802,7 +814,7 @@ const Select: React.FC<SelectProps> = ({
                               {option.label}
                             </div>
                             {option.description && (
-                              <div className="text-xs text-gray-500 mt-1 leading-4 break-words">
+                              <div className="text-xs text-default-500 mt-1 leading-4 break-words">
                                 {option.description}
                               </div>
                             )}
@@ -810,7 +822,7 @@ const Select: React.FC<SelectProps> = ({
                           {multiple && isSelected && (
                             <div className="flex-shrink-0 mt-0.5">
                               <svg
-                                className="w-4 h-4 text-blue-500"
+                                className="w-4 h-4 text-primary-500"
                                 fill="currentColor"
                                 viewBox="0 0 20 20"
                               >

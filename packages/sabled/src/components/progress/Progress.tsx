@@ -60,10 +60,10 @@ const Progress: React.FC<ProgressProps> = (props) => {
   const getColorClasses = () => {
     const colorMap = {
       default: {
-        solid: "bg-gray-900",
-        bordered: "bg-gray-900",
-        light: "bg-gray-600",
-        flat: "bg-gray-400",
+        solid: "bg-default-900",
+        bordered: "bg-default-900",
+        light: "bg-default-600",
+        flat: "bg-default-400",
       },
       primary: {
         solid: "bg-primary",
@@ -78,22 +78,22 @@ const Progress: React.FC<ProgressProps> = (props) => {
         flat: "bg-secondary",
       },
       success: {
-        solid: "bg-green-600",
-        bordered: "bg-green-600",
-        light: "bg-green-600",
-        flat: "bg-green-600",
+        solid: "bg-success-600",
+        bordered: "bg-success-600",
+        light: "bg-success-600",
+        flat: "bg-success-600",
       },
       warning: {
-        solid: "bg-yellow-500",
-        bordered: "bg-yellow-500",
-        light: "bg-yellow-500",
-        flat: "bg-yellow-500",
+        solid: "bg-warning-500",
+        bordered: "bg-warning-500",
+        light: "bg-warning-500",
+        flat: "bg-warning-500",
       },
       danger: {
-        solid: "bg-red-600",
-        bordered: "bg-red-600",
-        light: "bg-red-600",
-        flat: "bg-red-600",
+        solid: "bg-danger-600",
+        bordered: "bg-danger-600",
+        light: "bg-danger-600",
+        flat: "bg-danger-600",
       },
     };
 
@@ -103,10 +103,10 @@ const Progress: React.FC<ProgressProps> = (props) => {
   const getCircularColorClasses = () => {
     const colorMap = {
       default: {
-        solid: "text-gray-900",
-        bordered: "text-gray-900",
-        light: "text-gray-700",
-        flat: "text-gray-500",
+        solid: "text-default-900",
+        bordered: "text-default-900",
+        light: "text-default-700",
+        flat: "text-default-500",
       },
       primary: {
         solid: "text-primary",
@@ -121,22 +121,22 @@ const Progress: React.FC<ProgressProps> = (props) => {
         flat: "text-secondary",
       },
       success: {
-        solid: "text-green-600",
-        bordered: "text-green-600",
-        light: "text-green-700",
-        flat: "text-green-500",
+        solid: "text-success-600",
+        bordered: "text-success-600",
+        light: "text-success-700",
+        flat: "text-success-500",
       },
       warning: {
-        solid: "text-yellow-500",
-        bordered: "text-yellow-500",
-        light: "text-yellow-700",
-        flat: "text-yellow-500",
+        solid: "text-warning-500",
+        bordered: "text-warning-500",
+        light: "text-warning-700",
+        flat: "text-warning-500",
       },
       danger: {
-        solid: "text-red-600",
-        bordered: "text-red-600",
-        light: "text-red-700",
-        flat: "text-red-500",
+        solid: "text-danger-600",
+        bordered: "text-danger-600",
+        light: "text-danger-700",
+        flat: "text-danger-500",
       },
     };
 
@@ -151,13 +151,13 @@ const Progress: React.FC<ProgressProps> = (props) => {
         case "secondary":
           return "border-secondary";
         case "success":
-          return "border-green-600";
+          return "border-success-600";
         case "warning":
-          return "border-yellow-500";
+          return "border-warning-500";
         case "danger":
-          return "border-red-600";
+          return "border-danger-600";
         default:
-          return "border-gray-900";
+          return "border-default-900";
       }
     };
 
@@ -168,21 +168,21 @@ const Progress: React.FC<ProgressProps> = (props) => {
         case "secondary":
           return "bg-secondary/10";
         case "success":
-          return "bg-green-100";
+          return "bg-success-100";
         case "warning":
-          return "bg-yellow-100";
+          return "bg-warning-100";
         case "danger":
-          return "bg-red-100";
+          return "bg-danger-100";
         default:
-          return "bg-gray-100";
+          return "bg-default-100";
       }
     };
 
     const trackMap = {
-      solid: "bg-gray-200",
-      bordered: `bg-gray-50 border-1 ${getBorderColor()}`,
+      solid: "bg-default-200",
+      bordered: `bg-default-50 border-1 ${getBorderColor()}`,
       light: getLightTrackColor(),
-      flat: "bg-gray-100",
+      flat: "bg-default-100",
     };
     return trackMap[variant];
   };
@@ -239,7 +239,7 @@ const Progress: React.FC<ProgressProps> = (props) => {
               stroke={trackStroke || "currentColor"}
               strokeWidth={strokeWidth}
               fill="none"
-              className={variant === "bordered" ? "text-gray-300" : "text-gray-200"}
+              className={variant === "bordered" ? "text-default-300" : "text-default-200"}
               opacity={variant === "light" ? "0.3" : "1"}
             />
 
@@ -272,11 +272,11 @@ const Progress: React.FC<ProgressProps> = (props) => {
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="text-center">
                 {(showValueLabel || valueLabel) && (
-                  <span className="text-xs font-medium text-gray-700">
+                  <span className="text-xs font-medium text-default-700">
                     {valueLabel || `${Math.round(percentage)}%`}
                   </span>
                 )}
-                {label && <div className="text-xs text-gray-500 mt-1">{label}</div>}
+                {label && <div className="text-xs text-default-500 mt-1">{label}</div>}
               </div>
             </div>
           )}
@@ -307,9 +307,9 @@ const Progress: React.FC<ProgressProps> = (props) => {
           } mb-2`}
         >
           {/* empty span keeps the value right-aligned when there is no label */}
-          <span className="text-sm font-medium text-gray-700">{label}</span>
+          <span className="text-sm font-medium text-default-700">{label}</span>
           {(showValueLabel || valueLabel) && (
-            <span className="text-sm text-gray-500">
+            <span className="text-sm text-default-500">
               {valueLabel || `${Math.round(percentage)}%`}
             </span>
           )}
@@ -366,11 +366,11 @@ const Progress: React.FC<ProgressProps> = (props) => {
             <div
               className={`absolute inset-0 ${
                 variant === "solid"
-                  ? "bg-gradient-to-r from-transparent via-white/20 to-transparent animate-pulse opacity-60"
+                  ? "bg-gradient-to-r from-transparent via-content1/20 to-transparent animate-pulse opacity-60"
                   : variant === "bordered"
-                    ? "bg-gradient-to-r from-transparent via-white/30 to-transparent"
+                    ? "bg-gradient-to-r from-transparent via-content1/30 to-transparent"
                     : variant === "flat"
-                      ? "bg-gradient-to-r from-transparent via-white/15 to-transparent"
+                      ? "bg-gradient-to-r from-transparent via-content1/15 to-transparent"
                       : ""
               }`}
             />

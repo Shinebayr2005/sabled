@@ -174,8 +174,8 @@ describe("Checkbox color", () => {
   // Native checkboxes ignore `color`; the checked fill comes from accent-color.
   it.each([
     ["primary", "accent-primary"],
-    ["success", "accent-green-500"],
-    ["danger", "accent-red-500"],
+    ["success", "accent-success-500"],
+    ["danger", "accent-danger-500"],
   ] as const)("%s uses %s", (color, cls) => {
     render(<Checkbox label="x" color={color} />);
     expect(screen.getByRole("checkbox")).toHaveClass(cls);
@@ -183,7 +183,7 @@ describe("Checkbox color", () => {
 
   it("error state overrides color", () => {
     render(<Checkbox label="x" color="success" error />);
-    expect(screen.getByRole("checkbox")).toHaveClass("accent-red-500");
+    expect(screen.getByRole("checkbox")).toHaveClass("accent-danger-500");
   });
 });
 
@@ -203,7 +203,7 @@ describe("Avatar isBordered", () => {
   it("uses a visible, color-matched ring", () => {
     render(<Avatar name="Jane Doe" color="danger" isBordered />);
     const el = screen.getByText("JD").parentElement!;
-    expect(el).toHaveClass("ring-2", "ring-red-500");
+    expect(el).toHaveClass("ring-2", "ring-danger-500");
     expect(el).not.toHaveClass("ring-white");
   });
 });
@@ -245,7 +245,7 @@ describe("flat field focus indicator", () => {
     const field = screen.getByLabelText("Email");
     expect(field).toHaveClass("border-2", "border-transparent");
     await userEvent.click(field);
-    expect(field).toHaveClass("border-2", "border-gray-400");
+    expect(field).toHaveClass("border-2", "border-default-400");
     expect(field).not.toHaveClass("border-transparent");
   });
 
@@ -253,6 +253,6 @@ describe("flat field focus indicator", () => {
     render(<Textarea label="Bio" />);
     const field = screen.getByLabelText("Bio");
     await userEvent.click(field);
-    expect(field).toHaveClass("border-2", "border-gray-400");
+    expect(field).toHaveClass("border-2", "border-default-400");
   });
 });

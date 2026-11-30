@@ -88,7 +88,7 @@ const Confirm: React.FC<ConfirmProps> = ({
     // Default icons for each type
     const iconMap = {
       default: (
-        <svg className="w-6 h-6 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+        <svg className="w-6 h-6 text-primary-500" fill="currentColor" viewBox="0 0 20 20">
           <path
             fillRule="evenodd"
             d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zm-2 5a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
@@ -97,7 +97,7 @@ const Confirm: React.FC<ConfirmProps> = ({
         </svg>
       ),
       danger: (
-        <svg className="w-6 h-6 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+        <svg className="w-6 h-6 text-danger-500" fill="currentColor" viewBox="0 0 20 20">
           <path
             fillRule="evenodd"
             d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
@@ -106,7 +106,7 @@ const Confirm: React.FC<ConfirmProps> = ({
         </svg>
       ),
       warning: (
-        <svg className="w-6 h-6 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
+        <svg className="w-6 h-6 text-warning-500" fill="currentColor" viewBox="0 0 20 20">
           <path
             fillRule="evenodd"
             d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
@@ -115,7 +115,7 @@ const Confirm: React.FC<ConfirmProps> = ({
         </svg>
       ),
       info: (
-        <svg className="w-6 h-6 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+        <svg className="w-6 h-6 text-primary-500" fill="currentColor" viewBox="0 0 20 20">
           <path
             fillRule="evenodd"
             d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
@@ -146,7 +146,7 @@ const Confirm: React.FC<ConfirmProps> = ({
 
   return (
     <div
-      className={`fixed inset-0 flex items-center justify-center backdrop-blur-sm bg-black/50 z-50 transition-opacity duration-300 ${
+      className={`fixed inset-0 flex items-center justify-center backdrop-blur-sm bg-overlay/50 z-50 transition-opacity duration-300 ${
         visible ? "opacity-100" : "opacity-0"
       } ${overlayClassName}`}
       onClick={(e) => {
@@ -168,7 +168,7 @@ const Confirm: React.FC<ConfirmProps> = ({
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
         aria-describedby={content ? contentId : undefined}
-        className={`relative bg-white border border-gray-200 p-6 rounded-lg transform transition-transform duration-300 max-h-[90vh] overflow-y-auto ${
+        className={`relative bg-content1 border border-default-200 p-6 rounded-lg transform transition-transform duration-300 max-h-[90vh] overflow-y-auto ${
           visible ? "scale-100" : "scale-90"
         } ${className}`}
         style={{ width: widthStyle }}
@@ -181,7 +181,7 @@ const Confirm: React.FC<ConfirmProps> = ({
             type="button"
             aria-label="Close"
             onClick={() => handleClose(onCancel)}
-            className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl leading-none"
+            className="absolute top-4 right-4 text-default-400 hover:text-default-600 text-xl leading-none"
             style={{ position: "absolute", top: "16px", right: "16px" }}
           >
             ×
@@ -193,12 +193,12 @@ const Confirm: React.FC<ConfirmProps> = ({
 
           <div className="flex-1">
             {title && (
-              <h3 id={titleId} className="text-lg font-bold mb-2 text-gray-900 pr-8">
+              <h3 id={titleId} className="text-lg font-bold mb-2 text-default-900 pr-8">
                 {title}
               </h3>
             )}
             {content && (
-              <p id={contentId} className="text-gray-700 mb-6 leading-relaxed">
+              <p id={contentId} className="text-default-700 mb-6 leading-relaxed">
                 {content}
               </p>
             )}

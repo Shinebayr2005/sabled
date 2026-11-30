@@ -55,16 +55,16 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 
       // Native checkboxes take their checked color from `accent-color`, not `color`.
       const colorMap = {
-        default: "accent-gray-600 focus:ring-gray-500/20 border-gray-300",
-        primary: "accent-primary focus:ring-primary/20 border-gray-300",
-        danger: "accent-red-500 focus:ring-red-500/20 border-red-300",
-        success: "accent-green-500 focus:ring-green-500/20 border-green-300",
+        default: "accent-default-600 focus:ring-default-500/20 border-default-300",
+        primary: "accent-primary focus:ring-primary/20 border-default-300",
+        danger: "accent-danger-500 focus:ring-danger-500/20 border-danger-300",
+        success: "accent-success-500 focus:ring-success-500/20 border-success-300",
       };
 
       return colorMap[baseColor];
     };
 
-    const helperColor = error ? "text-red-600" : "text-gray-500";
+    const helperColor = error ? "text-danger-600" : "text-default-500";
 
     return (
       <div className="flex flex-col">
@@ -96,7 +96,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
                 className={`
                 text-sm font-medium cursor-pointer
                 ${disabled ? "opacity-50 cursor-not-allowed" : ""}
-                ${error ? "text-red-600" : "text-gray-700"}
+                ${error ? "text-danger-600" : "text-default-700"}
               `}
               >
                 {label}

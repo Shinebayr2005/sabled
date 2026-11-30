@@ -220,32 +220,32 @@ const Message: React.FC<MessageProps> = ({
     // Base color schemes for each type
     const colorSchemes = {
       success: {
-        default: `bg-green-50/95 text-green-900 border-green-500 ${shadowStyles}`,
-        solid: `bg-green-600 text-white border-green-600 ${shadowStyles}`,
-        minimal: `bg-green-50/50 text-green-800 border-transparent`,
-        outlined: `bg-white/95 text-green-700 border-green-500 ${shadowStyles}`,
-        ghost: `bg-transparent text-green-700 border-transparent hover:bg-green-50/50`,
+        default: `bg-success-50/95 text-success-900 border-success-500 ${shadowStyles}`,
+        solid: `bg-success text-success-foreground border-success ${shadowStyles}`,
+        minimal: `bg-success-50/50 text-success-800 border-transparent`,
+        outlined: `bg-content1/95 text-success-700 border-success-500 ${shadowStyles}`,
+        ghost: `bg-transparent text-success-700 border-transparent hover:bg-success-50/50`,
       },
       error: {
-        default: `bg-red-50/95 text-red-900 border-red-500 ${shadowStyles}`,
-        solid: `bg-red-600 text-white border-red-600 ${shadowStyles}`,
-        minimal: `bg-red-50/50 text-red-800 border-transparent`,
-        outlined: `bg-white/95 text-red-700 border-red-500 ${shadowStyles}`,
-        ghost: `bg-transparent text-red-700 border-transparent hover:bg-red-50/50`,
+        default: `bg-danger-50/95 text-danger-900 border-danger-500 ${shadowStyles}`,
+        solid: `bg-danger text-danger-foreground border-danger ${shadowStyles}`,
+        minimal: `bg-danger-50/50 text-danger-800 border-transparent`,
+        outlined: `bg-content1/95 text-danger-700 border-danger-500 ${shadowStyles}`,
+        ghost: `bg-transparent text-danger-700 border-transparent hover:bg-danger-50/50`,
       },
       info: {
-        default: `bg-blue-50/95 text-blue-900 border-blue-500 ${shadowStyles}`,
-        solid: `bg-blue-600 text-white border-blue-600 ${shadowStyles}`,
-        minimal: `bg-blue-50/50 text-blue-800 border-transparent`,
-        outlined: `bg-white/95 text-blue-700 border-blue-500 ${shadowStyles}`,
-        ghost: `bg-transparent text-blue-700 border-transparent hover:bg-blue-50/50`,
+        default: `bg-primary-50/95 text-primary-900 border-primary-500 ${shadowStyles}`,
+        solid: `bg-primary text-primary-foreground border-primary ${shadowStyles}`,
+        minimal: `bg-primary-50/50 text-primary-800 border-transparent`,
+        outlined: `bg-content1/95 text-primary-700 border-primary-500 ${shadowStyles}`,
+        ghost: `bg-transparent text-primary-700 border-transparent hover:bg-primary-50/50`,
       },
       warning: {
-        default: `bg-yellow-50/95 text-yellow-900 border-yellow-500 ${shadowStyles}`,
-        solid: `bg-yellow-600 text-white border-yellow-600 ${shadowStyles}`,
-        minimal: `bg-yellow-50/50 text-yellow-800 border-transparent`,
-        outlined: `bg-white/95 text-yellow-700 border-yellow-500 ${shadowStyles}`,
-        ghost: `bg-transparent text-yellow-700 border-transparent hover:bg-yellow-50/50`,
+        default: `bg-warning-50/95 text-warning-900 border-warning-500 ${shadowStyles}`,
+        solid: `bg-warning text-warning-foreground border-warning ${shadowStyles}`,
+        minimal: `bg-warning-50/50 text-warning-800 border-transparent`,
+        outlined: `bg-content1/95 text-warning-700 border-warning-500 ${shadowStyles}`,
+        ghost: `bg-transparent text-warning-700 border-transparent hover:bg-warning-50/50`,
       },
     };
 
@@ -339,14 +339,14 @@ const Message: React.FC<MessageProps> = ({
           return {
             container: `${baseIconClass} ${
               type === "success"
-                ? "bg-green-700"
+                ? "bg-success-700"
                 : type === "error"
-                  ? "bg-red-700"
+                  ? "bg-danger-700"
                   : type === "info"
-                    ? "bg-blue-700"
-                    : "bg-yellow-700"
+                    ? "bg-primary-700"
+                    : "bg-warning-700"
             }`,
-            icon: "text-white",
+            icon: "text-current",
           };
         case "minimal":
         case "ghost":
@@ -354,63 +354,63 @@ const Message: React.FC<MessageProps> = ({
           return {
             container: `${baseIconClass} ${
               type === "success"
-                ? "bg-green-100"
+                ? "bg-success-100"
                 : type === "error"
-                  ? "bg-red-100"
+                  ? "bg-danger-100"
                   : type === "info"
-                    ? "bg-blue-100"
-                    : "bg-yellow-100"
+                    ? "bg-primary-100"
+                    : "bg-warning-100"
             }`,
             icon:
               type === "success"
-                ? "text-green-600"
+                ? "text-success-600"
                 : type === "error"
-                  ? "text-red-600"
+                  ? "text-danger-600"
                   : type === "info"
-                    ? "text-blue-600"
-                    : "text-yellow-600",
+                    ? "text-primary-600"
+                    : "text-warning-600",
           };
         case "outlined":
           // For outlined variant, subtle background with border
           return {
             container: `${baseIconClass} border-2 ${
               type === "success"
-                ? "bg-green-50 border-green-200"
+                ? "bg-success-50 border-success-200"
                 : type === "error"
-                  ? "bg-red-50 border-red-200"
+                  ? "bg-danger-50 border-danger-200"
                   : type === "info"
-                    ? "bg-blue-50 border-blue-200"
-                    : "bg-yellow-50 border-yellow-200"
+                    ? "bg-primary-50 border-primary-200"
+                    : "bg-warning-50 border-warning-200"
             }`,
             icon:
               type === "success"
-                ? "text-green-600"
+                ? "text-success-600"
                 : type === "error"
-                  ? "text-red-600"
+                  ? "text-danger-600"
                   : type === "info"
-                    ? "text-blue-600"
-                    : "text-yellow-600",
+                    ? "text-primary-600"
+                    : "text-warning-600",
           };
         default:
           // Default variant styling
           return {
             container: `${baseIconClass} ${
               type === "success"
-                ? "bg-green-100"
+                ? "bg-success-100"
                 : type === "error"
-                  ? "bg-red-100"
+                  ? "bg-danger-100"
                   : type === "info"
-                    ? "bg-blue-100"
-                    : "bg-yellow-100"
+                    ? "bg-primary-100"
+                    : "bg-warning-100"
             }`,
             icon:
               type === "success"
-                ? "text-green-600"
+                ? "text-success-600"
                 : type === "error"
-                  ? "text-red-600"
+                  ? "text-danger-600"
                   : type === "info"
-                    ? "text-blue-600"
-                    : "text-yellow-600",
+                    ? "text-primary-600"
+                    : "text-warning-600",
           };
       }
     };
@@ -427,15 +427,15 @@ const Message: React.FC<MessageProps> = ({
   const getProgressBarColor = () => {
     switch (type) {
       case "success":
-        return "bg-green-500";
+        return "bg-success-500";
       case "error":
-        return "bg-red-500";
+        return "bg-danger-500";
       case "info":
-        return "bg-blue-500";
+        return "bg-primary-500";
       case "warning":
-        return "bg-yellow-500";
+        return "bg-warning-500";
       default:
-        return "bg-gray-500";
+        return "bg-default-500";
     }
   };
 
@@ -474,7 +474,7 @@ const Message: React.FC<MessageProps> = ({
     >
       {/* Progress bar */}
       {showProgress && !persistent && (
-        <div className="absolute top-0 left-0 right-0 h-1 bg-black/10">
+        <div className="absolute top-0 left-0 right-0 h-1 bg-overlay/10">
           <div
             className={`h-full transition-all duration-100 ease-linear ${getProgressBarColor()}`}
             style={{ width: `${progress}%` }}
@@ -512,8 +512,8 @@ const Message: React.FC<MessageProps> = ({
             type="button"
             className={`ml-4 transition-opacity flex-shrink-0 w-6 h-6 flex items-center justify-center rounded focus:outline-none focus:ring-2 focus:ring-current focus:ring-opacity-50 ${
               variant === "solid"
-                ? "text-white/80 hover:text-white hover:bg-white/20"
-                : "text-current opacity-60 hover:opacity-100 hover:bg-black/10"
+                ? "text-current opacity-80 hover:opacity-100 hover:bg-content1/20"
+                : "text-current opacity-60 hover:opacity-100 hover:bg-overlay/10"
             }`}
             onClick={(e) => {
               e.stopPropagation();

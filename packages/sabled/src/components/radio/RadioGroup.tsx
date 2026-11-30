@@ -110,12 +110,12 @@ const RadioGroup: React.FC<RadioGroupProps> = ({
 
   // Focus ring classes matching Button component
   // const focusClasses = {
-  //   default: "focus-within:ring-gray-500",
+  //   default: "focus-within:ring-default-500",
   //   primary: "focus-within:ring-primary",
   //   secondary: "focus-within:ring-secondary",
-  //   success: "focus-within:ring-green-500",
-  //   warning: "focus-within:ring-yellow-500",
-  //   danger: "focus-within:ring-red-500",
+  //   success: "focus-within:ring-success-500",
+  //   warning: "focus-within:ring-warning-500",
+  //   danger: "focus-within:ring-danger-500",
   // };
 
   return (
@@ -128,12 +128,12 @@ const RadioGroup: React.FC<RadioGroupProps> = ({
             <span
               id={`${groupName}-label`}
               className={`block text-sm font-semibold transition-colors duration-200 ${
-                isInvalid ? "text-red-600" : "text-gray-800"
+                isInvalid ? "text-danger-600" : "text-default-800"
               }`}
             >
               {label}
               {isRequired && (
-                <span className="text-red-500 ml-1" aria-hidden="true">
+                <span className="text-danger-500 ml-1" aria-hidden="true">
                   *
                 </span>
               )}
@@ -141,7 +141,7 @@ const RadioGroup: React.FC<RadioGroupProps> = ({
             {description && (
               <p
                 id={`${groupName}-description`}
-                className="text-xs text-gray-600 mt-1 leading-relaxed"
+                className="text-xs text-default-600 mt-1 leading-relaxed"
               >
                 {description}
               </p>
@@ -175,7 +175,7 @@ const RadioGroup: React.FC<RadioGroupProps> = ({
         {isInvalid && errorMessage && (
           <p
             id={`${groupName}-error`}
-            className="mt-3 text-xs text-red-600 transition-colors duration-200 flex items-center gap-1"
+            className="mt-3 text-xs text-danger-600 transition-colors duration-200 flex items-center gap-1"
           >
             <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
               <path

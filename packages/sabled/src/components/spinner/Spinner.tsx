@@ -28,11 +28,11 @@ const Spinner: React.FC<SpinnerProps> = ({
   };
 
   const colorClasses = {
-    default: "text-gray-600",
+    default: "text-default-600",
     primary: "text-primary",
-    danger: "text-red-500",
-    success: "text-green-500",
-    warning: "text-yellow-500",
+    danger: "text-danger-500",
+    success: "text-success-500",
+    warning: "text-warning-500",
   };
 
   const dotSizes = {

@@ -52,23 +52,23 @@ const Avatar: React.FC<AvatarProps> = ({
   };
 
   const colorClasses = {
-    default: "bg-gray-100 text-gray-600",
+    default: "bg-default-100 text-default-600",
     primary: "bg-primary/10 text-primary",
-    secondary: "bg-purple-100 text-purple-600",
-    success: "bg-green-100 text-green-600",
-    warning: "bg-yellow-100 text-yellow-600",
-    danger: "bg-red-100 text-red-600",
+    secondary: "bg-secondary-100 text-secondary-600",
+    success: "bg-success-100 text-success-600",
+    warning: "bg-warning-100 text-warning-600",
+    danger: "bg-danger-100 text-danger-600",
   };
 
   // Colored ring with a gap (ring-offset), as in HeroUI. A white ring was
   // invisible on the usual white background.
   const ringClasses = {
-    default: "ring-gray-300",
+    default: "ring-default-300",
     primary: "ring-primary",
-    secondary: "ring-purple-500",
-    success: "ring-green-500",
-    warning: "ring-yellow-500",
-    danger: "ring-red-500",
+    secondary: "ring-secondary-500",
+    success: "ring-success-500",
+    warning: "ring-warning-500",
+    danger: "ring-danger-500",
   };
 
   const getInitials = (name: string) => {

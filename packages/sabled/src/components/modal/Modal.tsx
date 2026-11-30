@@ -135,7 +135,7 @@ const Modal: React.FC<ModalProps> = ({
   return (
     <div
       className={`fixed inset-0 z-50 flex items-center justify-center p-4 transition-all duration-300 ease-out ${
-        !isAnimating ? "bg-black/60 backdrop-blur-md" : "bg-black/0 backdrop-blur-none"
+        !isAnimating ? "bg-overlay/60 backdrop-blur-md" : "bg-overlay/0 backdrop-blur-none"
       }`}
       onClick={handleOverlayClick}
     >
@@ -145,8 +145,8 @@ const Modal: React.FC<ModalProps> = ({
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
         className={`
-          relative w-full ${sizeClasses[size]} max-h-[90vh] bg-white rounded-xl shadow-2xl
-          border border-gray-200/50 transition-all duration-300 ease-out
+          relative w-full ${sizeClasses[size]} max-h-[90vh] bg-content1 rounded-xl shadow-2xl
+          border border-default-200/50 transition-all duration-300 ease-out
           ${
             !isAnimating
               ? "scale-100 opacity-100 translate-y-0"
@@ -161,11 +161,11 @@ const Modal: React.FC<ModalProps> = ({
       >
         {/* Header */}
         {(title || showCloseButton) && (
-          <div className="flex items-center justify-between p-6 border-b border-gray-200/80 bg-gradient-to-r from-gray-50/50 to-white/50 rounded-t-xl">
+          <div className="flex items-center justify-between p-6 border-b border-default-200/80 bg-gradient-to-r from-default-50/50 to-content1/50 rounded-t-xl">
             {title && (
               <h2
                 id={titleId}
-                className={`text-xl font-bold text-gray-900 transition-all duration-400 ease-out ${
+                className={`text-xl font-bold text-default-900 transition-all duration-400 ease-out ${
                   !isAnimating ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
                 }`}
                 style={{ transitionDelay: !isAnimating ? "100ms" : "0ms" }}
@@ -178,7 +178,7 @@ const Modal: React.FC<ModalProps> = ({
                 type="button"
                 aria-label="Close"
                 onClick={() => handleClose()}
-                className={`text-gray-400 hover:text-gray-600 transition-all duration-400 ease-out p-1 rounded-full hover:bg-gray-100 active:scale-95 ${
+                className={`text-default-400 hover:text-default-600 transition-all duration-400 ease-out p-1 rounded-full hover:bg-default-100 active:scale-95 ${
                   !isAnimating ? "opacity-100 scale-100" : "opacity-0 scale-75"
                 }`}
                 style={{ transitionDelay: !isAnimating ? "150ms" : "0ms" }}
@@ -209,7 +209,7 @@ const Modal: React.FC<ModalProps> = ({
         {/* Footer */}
         {footer && (
           <div
-            className={`border-t border-gray-200/80 p-6 bg-gradient-to-r from-gray-50/50 to-white/50 rounded-b-xl transition-all duration-400 ease-out ${
+            className={`border-t border-default-200/80 p-6 bg-gradient-to-r from-default-50/50 to-content1/50 rounded-b-xl transition-all duration-400 ease-out ${
               !isAnimating ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
             style={{ transitionDelay: !isAnimating ? "250ms" : "0ms" }}

@@ -55,10 +55,10 @@ const Card: React.FC<CardProps> = ({
   };
 
   const variantClasses = {
-    flat: "bg-white border border-gray-200",
-    faded: "bg-white/70 border border-gray-200 backdrop-blur-md",
-    bordered: "bg-transparent border-2 border-gray-200",
-    shadow: "bg-white border border-gray-200",
+    flat: "bg-content1 border border-default-200",
+    faded: "bg-content1/70 border border-default-200 backdrop-blur-md",
+    bordered: "bg-transparent border-2 border-default-200",
+    shadow: "bg-content1 border border-default-200",
   };
 
   const shadowClasses = {
@@ -78,7 +78,7 @@ const Card: React.FC<CardProps> = ({
     ? "cursor-pointer active:scale-[0.97] transition-transform duration-150"
     : "";
 
-  const blurClasses = isBlurred ? "backdrop-blur-md bg-white/70" : "";
+  const blurClasses = isBlurred ? "backdrop-blur-md bg-content1/70" : "";
 
   return (
     <div
@@ -100,7 +100,7 @@ const Card: React.FC<CardProps> = ({
     >
       {header && (
         <div
-          className={`border-b border-gray-200/80 px-4 py-3 ${isFooterBlurred ? "backdrop-blur-md bg-white/70" : "bg-gray-50/50"}`}
+          className={`border-b border-default-200/80 px-4 py-3 ${isFooterBlurred ? "backdrop-blur-md bg-content1/70" : "bg-default-50/50"}`}
         >
           {header}
         </div>
@@ -110,7 +110,7 @@ const Card: React.FC<CardProps> = ({
 
       {footer && (
         <div
-          className={`border-t border-gray-200/80 px-4 py-3 ${isFooterBlurred ? "backdrop-blur-md bg-white/70" : "bg-gray-50/50"}`}
+          className={`border-t border-default-200/80 px-4 py-3 ${isFooterBlurred ? "backdrop-blur-md bg-content1/70" : "bg-default-50/50"}`}
         >
           {footer}
         </div>
