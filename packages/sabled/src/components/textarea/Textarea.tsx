@@ -105,37 +105,37 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 
     const colorClasses = {
       default: {
-        flat: `bg-gray-100 hover:bg-gray-200 ${focused ? "bg-white border-gray-400" : "border-transparent"}`,
+        flat: `border-2 ${focused ? "bg-white border-gray-400" : "bg-gray-100 hover:bg-gray-200 border-transparent"}`,
         faded: `bg-gray-50 border ${focused ? "border-gray-400 bg-white" : "border-gray-200"}`,
         bordered: `bg-transparent border-2 ${focused ? "border-gray-400" : "border-gray-300"}`,
         underlined: `bg-transparent border-b-2 rounded-none ${focused ? "border-gray-400" : "border-gray-300"}`,
       },
       primary: {
-        flat: `bg-primary/5 hover:bg-primary/10 ${focused ? "bg-white border-primary" : "border-transparent"}`,
+        flat: `border-2 ${focused ? "bg-white border-primary" : "bg-primary/5 hover:bg-primary/10 border-transparent"}`,
         faded: `bg-primary/5 border ${focused ? "border-primary bg-white" : "border-primary/20"}`,
         bordered: `bg-transparent border-2 ${focused ? "border-primary" : "border-primary/30"}`,
         underlined: `bg-transparent border-b-2 rounded-none ${focused ? "border-primary" : "border-primary/30"}`,
       },
       secondary: {
-        flat: `bg-purple-50 hover:bg-purple-100 ${focused ? "bg-white border-purple-500" : "border-transparent"}`,
+        flat: `border-2 ${focused ? "bg-white border-purple-500" : "bg-purple-50 hover:bg-purple-100 border-transparent"}`,
         faded: `bg-purple-25 border ${focused ? "border-purple-500 bg-white" : "border-purple-200"}`,
         bordered: `bg-transparent border-2 ${focused ? "border-purple-500" : "border-purple-300"}`,
         underlined: `bg-transparent border-b-2 rounded-none ${focused ? "border-purple-500" : "border-purple-300"}`,
       },
       success: {
-        flat: `bg-green-50 hover:bg-green-100 ${focused ? "bg-white border-green-500" : "border-transparent"}`,
+        flat: `border-2 ${focused ? "bg-white border-green-500" : "bg-green-50 hover:bg-green-100 border-transparent"}`,
         faded: `bg-green-25 border ${focused ? "border-green-500 bg-white" : "border-green-200"}`,
         bordered: `bg-transparent border-2 ${focused ? "border-green-500" : "border-green-300"}`,
         underlined: `bg-transparent border-b-2 rounded-none ${focused ? "border-green-500" : "border-green-300"}`,
       },
       warning: {
-        flat: `bg-yellow-50 hover:bg-yellow-100 ${focused ? "bg-white border-yellow-500" : "border-transparent"}`,
+        flat: `border-2 ${focused ? "bg-white border-yellow-500" : "bg-yellow-50 hover:bg-yellow-100 border-transparent"}`,
         faded: `bg-yellow-25 border ${focused ? "border-yellow-500 bg-white" : "border-yellow-200"}`,
         bordered: `bg-transparent border-2 ${focused ? "border-yellow-500" : "border-yellow-300"}`,
         underlined: `bg-transparent border-b-2 rounded-none ${focused ? "border-yellow-500" : "border-yellow-300"}`,
       },
       danger: {
-        flat: `bg-red-50 hover:bg-red-100 ${focused ? "bg-white border-red-500" : "border-transparent"}`,
+        flat: `border-2 ${focused ? "bg-white border-red-500" : "bg-red-50 hover:bg-red-100 border-transparent"}`,
         faded: `bg-red-25 border ${focused ? "border-red-500 bg-white" : "border-red-200"}`,
         bordered: `bg-transparent border-2 ${focused ? "border-red-500" : "border-red-300"}`,
         underlined: `bg-transparent border-b-2 rounded-none ${focused ? "border-red-500" : "border-red-300"}`,

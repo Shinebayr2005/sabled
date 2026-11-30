@@ -238,3 +238,21 @@ describe("Badge", () => {
     expect(screen.getByText("0")).toBeInTheDocument();
   });
 });
+
+describe("flat field focus indicator", () => {
+  it("Input (flat) shows a visible border while focused", async () => {
+    render(<Input label="Email" />);
+    const field = screen.getByLabelText("Email");
+    expect(field).toHaveClass("border-2", "border-transparent");
+    await userEvent.click(field);
+    expect(field).toHaveClass("border-2", "border-gray-400");
+    expect(field).not.toHaveClass("border-transparent");
+  });
+
+  it("Textarea (flat) shows a visible border while focused", async () => {
+    render(<Textarea label="Bio" />);
+    const field = screen.getByLabelText("Bio");
+    await userEvent.click(field);
+    expect(field).toHaveClass("border-2", "border-gray-400");
+  });
+});
