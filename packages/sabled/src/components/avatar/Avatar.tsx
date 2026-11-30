@@ -60,6 +60,17 @@ const Avatar: React.FC<AvatarProps> = ({
     danger: "bg-red-100 text-red-600",
   };
 
+  // Colored ring with a gap (ring-offset), as in HeroUI. A white ring was
+  // invisible on the usual white background.
+  const ringClasses = {
+    default: "ring-gray-300",
+    primary: "ring-primary",
+    secondary: "ring-purple-500",
+    success: "ring-green-500",
+    warning: "ring-yellow-500",
+    danger: "ring-red-500",
+  };
+
   const getInitials = (name: string) => {
     return name
       .split(" ")
@@ -83,7 +94,7 @@ const Avatar: React.FC<AvatarProps> = ({
         ${sizeClasses[size]}
         ${radiusClasses[radius]}
         ${shouldShowFallback ? colorClasses[color] : ""}
-        ${isBordered ? "ring-2 ring-white ring-offset-2" : ""}
+        ${isBordered ? `ring-2 ring-offset-2 ${ringClasses[color]}` : ""}
         ${onClick && !isDisabled ? "cursor-pointer hover:scale-105 active:scale-95" : ""}
         ${isDisabled ? "opacity-50 cursor-not-allowed" : ""}
         transition-transform duration-200 ease-out

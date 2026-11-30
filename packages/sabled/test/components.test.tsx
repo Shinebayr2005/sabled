@@ -198,3 +198,12 @@ describe("Progress value label", () => {
     expect(screen.getByText("3 of 10")).toBeInTheDocument();
   });
 });
+
+describe("Avatar isBordered", () => {
+  it("uses a visible, color-matched ring", () => {
+    render(<Avatar name="Jane Doe" color="danger" isBordered />);
+    const el = screen.getByText("JD").parentElement!;
+    expect(el).toHaveClass("ring-2", "ring-red-500");
+    expect(el).not.toHaveClass("ring-white");
+  });
+});
