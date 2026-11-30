@@ -169,3 +169,20 @@ describe("axe helper", () => {
     expect(await axeViolations(container)).not.toEqual([]);
   });
 });
+
+describe("Checkbox color", () => {
+  // Native checkboxes ignore `color`; the checked fill comes from accent-color.
+  it.each([
+    ["primary", "accent-primary"],
+    ["success", "accent-green-500"],
+    ["danger", "accent-red-500"],
+  ] as const)("%s uses %s", (color, cls) => {
+    render(<Checkbox label="x" color={color} />);
+    expect(screen.getByRole("checkbox")).toHaveClass(cls);
+  });
+
+  it("error state overrides color", () => {
+    render(<Checkbox label="x" color="success" error />);
+    expect(screen.getByRole("checkbox")).toHaveClass("accent-red-500");
+  });
+});

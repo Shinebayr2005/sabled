@@ -53,11 +53,12 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     const getColorClasses = () => {
       const baseColor = error ? "danger" : color;
 
+      // Native checkboxes take their checked color from `accent-color`, not `color`.
       const colorMap = {
-        default: "text-gray-600 focus:ring-gray-500/20 border-gray-300",
-        primary: "text-primary focus:ring-primary/20 border-gray-300",
-        danger: "text-red-500 focus:ring-red-500/20 border-red-300",
-        success: "text-green-500 focus:ring-green-500/20 border-green-300",
+        default: "accent-gray-600 focus:ring-gray-500/20 border-gray-300",
+        primary: "accent-primary focus:ring-primary/20 border-gray-300",
+        danger: "accent-red-500 focus:ring-red-500/20 border-red-300",
+        success: "accent-green-500 focus:ring-green-500/20 border-green-300",
       };
 
       return colorMap[baseColor];
