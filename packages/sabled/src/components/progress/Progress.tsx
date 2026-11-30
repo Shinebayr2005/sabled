@@ -300,12 +300,13 @@ const Progress: React.FC<ProgressProps> = (props) => {
         isDisabled ? "opacity-50" : ""
       }`}
     >
-      {label && (
+      {(label || showValueLabel || valueLabel) && (
         <div
           className={`flex ${
             isVertical ? "flex-col items-center" : "justify-between items-center"
           } mb-2`}
         >
+          {/* empty span keeps the value right-aligned when there is no label */}
           <span className="text-sm font-medium text-gray-700">{label}</span>
           {(showValueLabel || valueLabel) && (
             <span className="text-sm text-gray-500">

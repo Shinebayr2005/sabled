@@ -186,3 +186,15 @@ describe("Checkbox color", () => {
     expect(screen.getByRole("checkbox")).toHaveClass("accent-red-500");
   });
 });
+
+describe("Progress value label", () => {
+  it("shows the percentage with showValueLabel even without a label", () => {
+    render(<Progress value={65} showValueLabel />);
+    expect(screen.getByText("65%")).toBeInTheDocument();
+  });
+
+  it("shows a custom valueLabel without a label", () => {
+    render(<Progress value={3} maxValue={10} valueLabel="3 of 10" />);
+    expect(screen.getByText("3 of 10")).toBeInTheDocument();
+  });
+});
