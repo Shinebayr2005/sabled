@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useId, useRef } from "react";
 import Button, { ButtonColor, ButtonVariant } from "../button/Button";
+import { useFocusTrap } from "../../hooks/useFocusTrap";
 
 export interface ConfirmProps {
   title?: string;
@@ -41,6 +42,11 @@ const Confirm: React.FC<ConfirmProps> = ({
   closable = true,
 }) => {
   const [visible, setVisible] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+  const contentId = useId();
+
+  useFocusTrap(dialogRef, visible);
 
   useEffect(() => {
     // Trigger fade-in animation on mount
@@ -157,7 +163,12 @@ const Confirm: React.FC<ConfirmProps> = ({
       onTouchMove={(e) => e.preventDefault()}
     >
       <div
-        className={`bg-white border border-gray-200 p-6 rounded-lg transform transition-transform duration-300 max-h-[90vh] overflow-y-auto ${
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={title ? titleId : undefined}
+        aria-describedby={content ? contentId : undefined}
+        className={`relative bg-white border border-gray-200 p-6 rounded-lg transform transition-transform duration-300 max-h-[90vh] overflow-y-auto ${
           visible ? "scale-100" : "scale-90"
         } ${className}`}
         style={{ width: widthStyle }}
@@ -167,6 +178,8 @@ const Confirm: React.FC<ConfirmProps> = ({
       >
         {closable && (
           <button
+            type="button"
+            aria-label="Close"
             onClick={() => handleClose(onCancel)}
             className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl leading-none"
             style={{ position: "absolute", top: "16px", right: "16px" }}
@@ -179,13 +192,22 @@ const Confirm: React.FC<ConfirmProps> = ({
           {showIcon && <div className="flex-shrink-0 mt-1">{getTypeIcon()}</div>}
 
           <div className="flex-1">
-            {title && <h3 className="text-lg font-bold mb-2 text-gray-900 pr-8">{title}</h3>}
-            {content && <p className="text-gray-700 mb-6 leading-relaxed">{content}</p>}
+            {title && (
+              <h3 id={titleId} className="text-lg font-bold mb-2 text-gray-900 pr-8">
+                {title}
+              </h3>
+            )}
+            {content && (
+              <p id={contentId} className="text-gray-700 mb-6 leading-relaxed">
+                {content}
+              </p>
+            )}
           </div>
         </div>
 
         <div className="flex justify-end space-x-3 mt-6">
           <Button
+            data-autofocus={type === "danger" ? true : undefined}
             onClick={() => handleClose(onCancel || (() => {}))}
             color={cancelColor}
             variant={cancelVariant}
@@ -193,6 +215,7 @@ const Confirm: React.FC<ConfirmProps> = ({
             {cancelText}
           </Button>
           <Button
+            data-autofocus={type !== "danger" ? true : undefined}
             onClick={() => handleClose(onConfirm || (() => {}))}
             variant={confirmVariant}
             color={finalConfirmColor}

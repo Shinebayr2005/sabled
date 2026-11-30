@@ -1,4 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from "react";
+import { useFocusTrap } from "../../hooks/useFocusTrap";
 
 // Shared across all Modal instances so stacked/nested modals lock the page
 // once and only unlock it when the last one closes.
@@ -47,6 +48,8 @@ const Modal: React.FC<ModalProps> = ({
   const closingRef = useRef(false);
   const scrollLockedRef = useRef(false);
   const titleId = useId();
+
+  useFocusTrap(modalRef, isVisible);
 
   const sizeClasses = {
     small: "max-w-md",
