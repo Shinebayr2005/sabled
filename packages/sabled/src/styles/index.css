@@ -1,31 +1,10 @@
 @import "tailwindcss";
 
-/*
- * Design tokens.
- * Defining them with @theme makes this library's own Tailwind build emit the
- * utilities its components use (bg-primary, bg-primary/10, ring-primary, ...),
- * so components look right even in apps that don't run Tailwind.
- *
- * The bundle injects this stylesheet at the TOP of <head>, so an app can
- * override any token from its own CSS and it wins:
- *   :root { --color-primary: #3cd763; }      or
- *   @theme { --color-primary: #3cd763; }     (Tailwind v4 apps)
- */
-@theme {
-  --color-primary: #006fee;
-  --color-primary-foreground: #ffffff;
-  --color-secondary: #9353d3;
-  --color-secondary-foreground: #ffffff;
-  --color-success: #17c964;
-  --color-success-foreground: #ffffff;
-  --color-warning: #f5a524;
-  --color-warning-foreground: #000000;
-  --color-danger: #f31260;
-  --color-danger-foreground: #ffffff;
-  --color-content1: #ffffff;
-  --color-content1-foreground: #11181c;
-  --color-divider: #e4e4e7;
+/* Semantic colour tokens + dark mode (generated: scripts/gen-tokens.mjs) */
+@import "./tokens.css";
 
+/* Typography, radius and shadow tokens */
+@theme {
   --text-tiny: 0.75rem;
   --text-tiny--line-height: 1rem;
   --text-small: 0.875rem;
