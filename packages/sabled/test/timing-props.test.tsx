@@ -87,3 +87,40 @@ describe("Message onDismiss", () => {
     vi.useRealTimers();
   });
 });
+
+describe("Tooltip arrow", () => {
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => vi.useRealTimers());
+
+  const open = (props: Partial<React.ComponentProps<typeof Tooltip>>) => {
+    render(
+      <Tooltip content="Hint" delay={0} {...props}>
+        <button type="button">Target</button>
+      </Tooltip>,
+    );
+    fireEvent.mouseEnter(screen.getByRole("button", { name: "Target" }).parentElement!);
+    act(() => {
+      vi.advanceTimersByTime(10);
+    });
+    const tooltip = screen.getByRole("tooltip");
+    const arrow = tooltip.querySelector<HTMLElement>("[aria-hidden='true']")!;
+    const body = screen.getByText("Hint").closest("div.rounded-lg") as HTMLElement;
+    return { arrow, body };
+  };
+
+  it.each([
+    ["primary", "solid"],
+    ["success", "light"],
+    ["danger", "bordered"],
+  ] as const)("%s/%s arrow uses the body background", (color, variant) => {
+    const { arrow, body } = open({ color, variant });
+    const bg = [...body.classList].find((c) => c.startsWith("bg-"))!;
+    expect(arrow).toHaveClass(bg);
+  });
+
+  it("borders only the two outer edges for the placement", () => {
+    const { arrow } = open({ placement: "top", variant: "bordered" });
+    expect(arrow).toHaveClass("border-r-2", "border-b-2");
+    expect(arrow.style.clipPath).toContain("polygon");
+  });
+});

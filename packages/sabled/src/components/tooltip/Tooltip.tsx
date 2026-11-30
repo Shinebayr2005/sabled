@@ -80,49 +80,49 @@ const Tooltip: React.FC<TooltipProps> = ({
     const colorMap = {
       default: {
         solid: "bg-gray-800 text-white border-gray-700",
-        bordered: "bg-transparent text-gray-800 border-gray-300 border-2",
+        bordered: "bg-white text-gray-800 border-gray-300 border-2",
         light: "bg-gray-100 text-gray-800 border-gray-200",
         flat: "bg-gray-100 text-gray-800 border border-gray-200",
         shadow: "bg-white text-gray-800 border-gray-200 shadow-lg",
       },
       primary: {
         solid: "bg-primary text-white border-primary",
-        bordered: "bg-transparent text-primary border-primary border-2",
+        bordered: "bg-white text-primary border-primary border-2",
         light: "bg-primary/10 text-primary border-primary/20",
         flat: "bg-primary/10 text-primary border border-primary/20",
         shadow: "bg-white text-primary border-primary/20 shadow-lg shadow-primary/25",
       },
       secondary: {
         solid: "bg-secondary text-white border-secondary",
-        bordered: "bg-transparent text-secondary border-secondary border-2",
+        bordered: "bg-white text-secondary border-secondary border-2",
         light: "bg-secondary/10 text-secondary border-secondary/20",
         flat: "bg-secondary/10 text-secondary border border-secondary/20",
         shadow: "bg-white text-secondary border-secondary/20 shadow-lg",
       },
       success: {
         solid: "bg-green-600 text-white border-green-700",
-        bordered: "bg-transparent text-green-600 border-green-600 border-2",
+        bordered: "bg-white text-green-600 border-green-600 border-2",
         light: "bg-green-100 text-green-600 border-green-200",
         flat: "bg-green-100 text-green-600 border border-green-200",
         shadow: "bg-white text-green-600 border-green-200 shadow-lg shadow-green-500/25",
       },
       warning: {
         solid: "bg-yellow-600 text-white border-yellow-700",
-        bordered: "bg-transparent text-yellow-600 border-yellow-600 border-2",
+        bordered: "bg-white text-yellow-600 border-yellow-600 border-2",
         light: "bg-yellow-100 text-yellow-600 border-yellow-200",
         flat: "bg-yellow-100 text-yellow-600 border border-yellow-200",
         shadow: "bg-white text-yellow-600 border-yellow-200 shadow-lg shadow-yellow-500/25",
       },
       danger: {
         solid: "bg-red-600 text-white border-red-700",
-        bordered: "bg-transparent text-red-600 border-red-600 border-2",
+        bordered: "bg-white text-red-600 border-red-600 border-2",
         light: "bg-red-100 text-red-600 border-red-200",
         flat: "bg-red-100 text-red-600 border border-red-200",
         shadow: "bg-white text-red-600 border-red-200 shadow-lg shadow-red-500/25",
       },
       info: {
         solid: "bg-cyan-600 text-white border-cyan-700",
-        bordered: "bg-transparent text-cyan-600 border-cyan-600 border-2",
+        bordered: "bg-white text-cyan-600 border-cyan-600 border-2",
         light: "bg-cyan-100 text-cyan-600 border-cyan-200",
         flat: "bg-cyan-100 text-cyan-600 border border-cyan-200",
         shadow: "bg-white text-cyan-600 border-cyan-200 shadow-lg shadow-cyan-500/25",
@@ -130,62 +130,6 @@ const Tooltip: React.FC<TooltipProps> = ({
     };
 
     return colorMap[color][variant];
-  };
-
-  const getArrowBg = () => {
-    const bgMap = {
-      default: {
-        solid: "bg-gray-800",
-        bordered: "bg-white",
-        light: "bg-gray-100",
-        flat: "bg-gray-200",
-        shadow: "bg-white",
-      },
-      primary: {
-        solid: "bg-primary",
-        bordered: "bg-white",
-        light: "bg-primary/10",
-        flat: "bg-primary/20",
-        shadow: "bg-white",
-      },
-      secondary: {
-        solid: "bg-secondary",
-        bordered: "bg-white",
-        light: "bg-secondary/10",
-        flat: "bg-secondary/20",
-        shadow: "bg-white",
-      },
-      success: {
-        solid: "bg-green-600",
-        bordered: "bg-white",
-        light: "bg-green-100",
-        flat: "bg-green-200",
-        shadow: "bg-white",
-      },
-      warning: {
-        solid: "bg-yellow-600",
-        bordered: "bg-white",
-        light: "bg-yellow-100",
-        flat: "bg-yellow-200",
-        shadow: "bg-white",
-      },
-      danger: {
-        solid: "bg-red-600",
-        bordered: "bg-white",
-        light: "bg-red-100",
-        flat: "bg-red-200",
-        shadow: "bg-white",
-      },
-      info: {
-        solid: "bg-cyan-600",
-        bordered: "bg-white",
-        light: "bg-cyan-100",
-        flat: "bg-cyan-200",
-        shadow: "bg-white",
-      },
-    };
-
-    return bgMap[color]?.[variant] || "bg-gray-800";
   };
 
   const getSizeClasses = () => {
@@ -209,6 +153,7 @@ const Tooltip: React.FC<TooltipProps> = ({
       lg: "w-3 h-3",
     };
 
+    // Centre the square on the edge of the tooltip that faces the trigger.
     const placementMap = {
       top: "bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2",
       bottom: "top-0 left-1/2 -translate-x-1/2 -translate-y-1/2",
@@ -216,49 +161,35 @@ const Tooltip: React.FC<TooltipProps> = ({
       right: "left-0 top-1/2 -translate-y-1/2 -translate-x-1/2",
     };
 
-    const getVariantBorderStyle = () => {
-      switch (variant) {
-        case "solid":
-          return "border-2 bg-primary";
-        case "bordered":
-          return "border-2 border-primary bg-white";
-        case "light":
-          return "border-2 border-primary bg-white shadow-sm";
-        case "flat":
-          return "border-2 border-primary bg-primary/20";
-        case "shadow":
-          return "border-2 border-primary bg-white shadow-md";
-        default:
-          return "border-2 border-primary bg-white";
-      }
+    // The arrow is a square rotated 45deg. Only the half that sticks out of
+    // the tooltip is drawn (clip-path), so translucent backgrounds are not
+    // painted twice, and only that half's two outer edges get a border.
+    const clipMap = {
+      top: "polygon(100% 0, 100% 100%, 0 100%)",
+      bottom: "polygon(0 0, 100% 0, 0 100%)",
+      left: "polygon(0 0, 100% 0, 100% 100%)",
+      right: "polygon(0 0, 100% 100%, 0 100%)",
     };
 
-    const getBorderDirectionClass = () => {
-      // Only keep border on tip-facing side, hide others
-      switch (actualPlacement) {
-        case "top":
-          return "border-b-0 border-l-0 border-r-0";
-        case "bottom":
-          return "border-t-0 border-l-0 border-r-0";
-        case "left":
-          return "border-r-0 border-t-0 border-b-0";
-        case "right":
-          return "border-l-0 border-t-0 border-b-0";
-        default:
-          return "";
-      }
+    // Reuse the body's background and border colour so the arrow always
+    // matches the current color/variant.
+    const bodyClasses = getColorClasses().split(/\s+/);
+    const bg = bodyClasses.filter((c) => c.startsWith("bg-")).join(" ");
+    const borderColor = bodyClasses
+      .filter((c) => /^border-(?!\d|[trblxy]-)/.test(c) && c !== "border")
+      .join(" ");
+    const wide = bodyClasses.includes("border-2");
+    const edgeMap = {
+      top: wide ? "border-r-2 border-b-2" : "border-r border-b",
+      bottom: wide ? "border-t-2 border-l-2" : "border-t border-l",
+      left: wide ? "border-t-2 border-r-2" : "border-t border-r",
+      right: wide ? "border-b-2 border-l-2" : "border-b border-l",
     };
 
     return (
       <div
-        className={`
-        absolute z-20 rotate-45 
-        ${sizeMap[size]} 
-        ${getArrowBg()} 
-        ${getVariantBorderStyle()}
-        ${getBorderDirectionClass()}
-        ${placementMap[actualPlacement]}
-      `}
+        className={`absolute z-20 rotate-45 ${sizeMap[size]} ${bg} ${borderColor} ${edgeMap[actualPlacement]} ${placementMap[actualPlacement]}`}
+        style={{ clipPath: clipMap[actualPlacement] }}
         aria-hidden="true"
       />
     );
