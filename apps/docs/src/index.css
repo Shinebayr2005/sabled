@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* `static` always emits these variables, so sabled components (which read
+   --color-primary etc.) pick up the docs brand colours even where the docs
+   code itself never uses bg-primary. */
+@theme static {
+  --color-primary: #6366f1;
+  --color-secondary: #8b5cf6;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Code block styling */
+.code-block {
+  background: #1a1a2e;
+}
+
+.code-block pre {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  font-family: "Fira Code", "Cascadia Code", "Monaco", "Consolas", monospace;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: #cdd6f4;
+  overflow-x: auto;
+}
+
+/* Syntax highlighting — Catppuccin-inspired */
+.code-block .keyword {
+  color: #cba6f7;
+  font-style: italic;
+}
+.code-block .string {
+  color: #a6e3a1;
+}
+.code-block .number {
+  color: #fab387;
+}
+.code-block .comment {
+  color: #585b70;
+  font-style: italic;
+}
+.code-block .tag {
+  color: #f38ba8;
+}
+.code-block .attr {
+  color: #fab387;
+}
+.code-block .operator {
+  color: #89dceb;
+}
+.code-block .punctuation {
+  color: #cdd6f4;
+}
+
+/* Page enter animation */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: page-enter 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none;
+  }
+}

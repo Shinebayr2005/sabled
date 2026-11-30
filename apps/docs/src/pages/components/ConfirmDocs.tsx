@@ -1,0 +1,345 @@
+import { confirm, message, Button } from "sabled";
+import { CodeBlock, DemoBox, PropTable, Section } from "../../components/DocComponents";
+
+const ConfirmDocs = () => {
+  return (
+    <div>
+      <div className="mb-8">
+        <h1 className="text-4xl font-bold text-gray-900 mb-4">Confirm</h1>
+        <p className="text-xl text-gray-600">
+          Confirmation dialogs for actions that require user confirmation.
+        </p>
+      </div>
+
+      <div className="p-4 bg-green-50 border border-green-200 rounded-lg mb-8">
+        <p className="text-green-800">
+          <strong>✨ Zero Setup Required!</strong> Just import and call Confirm directly. No
+          providers or configuration needed.
+        </p>
+      </div>
+
+      <Section title="Import">
+        <CodeBlock code={`import { confirm } from 'sabled';`} />
+      </Section>
+
+      <Section title="Basic Usage">
+        <DemoBox>
+          <Button
+            color="primary"
+            onClick={() =>
+              confirm({
+                title: "Confirm Action",
+                content: "Are you sure you want to proceed with this action?",
+                onConfirm: () => message.success("Confirmed!"),
+                onCancel: () => message.info("Cancelled"),
+              })
+            }
+          >
+            Open Confirm Dialog
+          </Button>
+        </DemoBox>
+        <div className="mt-4">
+          <CodeBlock
+            code={`confirm({
+  title: 'Confirm Action',
+  content: 'Are you sure you want to proceed with this action?',
+  onConfirm: () => {
+    console.log('User confirmed');
+  },
+  onCancel: () => {
+    console.log('User cancelled');
+  }
+});`}
+          />
+        </div>
+      </Section>
+
+      <Section title="Types">
+        <p className="text-gray-600 mb-4">
+          Confirm dialogs support different types with appropriate icons and colors:
+        </p>
+        <DemoBox className="flex flex-wrap gap-4">
+          <Button
+            variant="bordered"
+            onClick={() =>
+              confirm({
+                title: "Information",
+                content: "This is an informational confirm dialog.",
+                type: "info",
+                onConfirm: () => message.info("Info confirmed"),
+              })
+            }
+          >
+            Info
+          </Button>
+          <Button
+            variant="bordered"
+            onClick={() =>
+              confirm({
+                title: "Warning",
+                content: "This action may have consequences. Please proceed with caution.",
+                type: "warning",
+                onConfirm: () => message.warning("Warning confirmed"),
+              })
+            }
+          >
+            Warning
+          </Button>
+          <Button
+            color="danger"
+            onClick={() =>
+              confirm({
+                title: "Delete Item",
+                content: "Are you sure you want to delete this item? This action cannot be undone.",
+                type: "danger",
+                confirmText: "Delete",
+                confirmColor: "danger",
+                onConfirm: () => message.success("Item deleted"),
+              })
+            }
+          >
+            Danger
+          </Button>
+        </DemoBox>
+        <div className="mt-4">
+          <CodeBlock
+            code={`// Danger type with customized buttons
+confirm({
+  title: 'Delete Item',
+  content: 'Are you sure you want to delete this item?',
+  type: 'danger',
+  confirmText: 'Delete',
+  confirmColor: 'danger',
+  onConfirm: () => {
+    // Handle delete
+  }
+});`}
+          />
+        </div>
+      </Section>
+
+      <Section title="Customizing Buttons">
+        <DemoBox>
+          <Button
+            color="primary"
+            onClick={() =>
+              confirm({
+                title: "Custom Buttons",
+                content: "This dialog has customized button text and styles.",
+                confirmText: "Yes, proceed",
+                cancelText: "No, go back",
+                confirmColor: "success",
+                confirmVariant: "solid",
+                cancelColor: "default",
+                cancelVariant: "bordered",
+                onConfirm: () => message.success("Proceeded!"),
+              })
+            }
+          >
+            Custom Buttons
+          </Button>
+        </DemoBox>
+        <div className="mt-4">
+          <CodeBlock
+            code={`confirm({
+  title: 'Custom Buttons',
+  content: 'This dialog has customized button text and styles.',
+  confirmText: 'Yes, proceed',
+  cancelText: 'No, go back',
+  confirmColor: 'success',
+  confirmVariant: 'solid',
+  cancelColor: 'default',
+  cancelVariant: 'bordered',
+  onConfirm: () => { /* ... */ }
+});`}
+          />
+        </div>
+      </Section>
+
+      <Section title="Custom Icon">
+        <DemoBox>
+          <Button
+            color="primary"
+            onClick={() =>
+              confirm({
+                title: "Custom Icon",
+                content: "This dialog has a custom icon.",
+                icon: (
+                  <svg className="w-6 h-6 text-purple-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                  </svg>
+                ),
+                onConfirm: () => message.success("Starred!"),
+              })
+            }
+          >
+            With Custom Icon
+          </Button>
+        </DemoBox>
+      </Section>
+
+      <Section title="Without Icon">
+        <DemoBox>
+          <Button
+            variant="bordered"
+            onClick={() =>
+              confirm({
+                title: "Simple Confirm",
+                content: "This dialog has no icon.",
+                showIcon: false,
+                onConfirm: () => message.success("Confirmed!"),
+              })
+            }
+          >
+            No Icon
+          </Button>
+        </DemoBox>
+        <div className="mt-4">
+          <CodeBlock
+            code={`confirm({
+  title: 'Simple Confirm',
+  content: 'This dialog has no icon.',
+  showIcon: false
+});`}
+          />
+        </div>
+      </Section>
+
+      <Section title="Practical Example">
+        <DemoBox className="space-y-4">
+          <p className="text-sm text-gray-600 mb-4">
+            Here's a practical example of using Confirm with Message for feedback:
+          </p>
+          <Button
+            color="danger"
+            onClick={() =>
+              confirm({
+                title: "Delete Account",
+                content:
+                  "This will permanently delete your account and all associated data. This action cannot be undone.",
+                type: "danger",
+                confirmText: "Delete Account",
+                confirmColor: "danger",
+                onConfirm: () => {
+                  message.success({
+                    text: "Account deleted",
+                    description: "Your account has been permanently deleted.",
+                    variant: "solid",
+                  });
+                },
+                onCancel: () => {
+                  message.info("Account deletion cancelled");
+                },
+              })
+            }
+          >
+            Delete Account
+          </Button>
+        </DemoBox>
+        <div className="mt-4">
+          <CodeBlock
+            code={`const handleDeleteAccount = () => {
+  confirm({
+    title: 'Delete Account',
+    content: 'This will permanently delete your account. This action cannot be undone.',
+    type: 'danger',
+    confirmText: 'Delete Account',
+    confirmColor: 'danger',
+    onConfirm: () => {
+      // Perform delete
+      message.success({
+        text: 'Account deleted',
+        description: 'Your account has been permanently deleted.',
+        variant: 'solid'
+      });
+    },
+    onCancel: () => {
+      message.info('Account deletion cancelled');
+    }
+  });
+};`}
+          />
+        </div>
+      </Section>
+
+      <Section title="API Reference">
+        <PropTable
+          props={[
+            { name: "title", type: "string", default: "-", description: "Dialog title" },
+            {
+              name: "content",
+              type: "string",
+              default: "-",
+              description: "Dialog message content",
+            },
+            {
+              name: "type",
+              type: '"default" | "danger" | "warning" | "info"',
+              default: '"default"',
+              description: "Type determines icon and styling",
+            },
+            {
+              name: "onConfirm",
+              type: "() => void",
+              default: "-",
+              description: "Called when user confirms",
+            },
+            {
+              name: "onCancel",
+              type: "() => void",
+              default: "-",
+              description: "Called when user cancels",
+            },
+            {
+              name: "confirmText",
+              type: "string",
+              default: '"Confirm"',
+              description: "Confirm button text",
+            },
+            {
+              name: "cancelText",
+              type: "string",
+              default: '"Cancel"',
+              description: "Cancel button text",
+            },
+            {
+              name: "confirmColor",
+              type: "ButtonColor",
+              default: '"primary"',
+              description: "Confirm button color",
+            },
+            {
+              name: "confirmVariant",
+              type: "ButtonVariant",
+              default: '"solid"',
+              description: "Confirm button variant",
+            },
+            {
+              name: "cancelColor",
+              type: "ButtonColor",
+              default: '"default"',
+              description: "Cancel button color",
+            },
+            {
+              name: "cancelVariant",
+              type: "ButtonVariant",
+              default: '"flat"',
+              description: "Cancel button variant",
+            },
+            { name: "showIcon", type: "boolean", default: "true", description: "Show type icon" },
+            { name: "icon", type: "ReactNode", default: "-", description: "Custom icon element" },
+            { name: "width", type: "string | number", default: "400", description: "Dialog width" },
+            {
+              name: "closable",
+              type: "boolean",
+              default: "true",
+              description: "Allow closing with Escape key",
+            },
+          ]}
+        />
+      </Section>
+    </div>
+  );
+};
+
+export default ConfirmDocs;
