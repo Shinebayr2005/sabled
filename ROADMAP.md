@@ -1,4 +1,4 @@
-# sabled — Хөгжүүлэлтийн төлөвлөгөө (2026-11-30)
+# sabled — Хөгжүүлэлтийн төлөвлөгөө (шинэчилсэн 2026-11-30)
 
 > **Чиглэл:** HeroUI-ийн үзэмж, ашиглахад хялбар API + Ant Design-ийн minimal, цэвэр, optimize сайн, баялаг функц.
 > Судалгаанаас нэмэлт санаа: Mantine (hooks, theming), Untitled UI (token/Figma уялдаа), Magic UI (хөдөлгөөн), Radix/React Aria (a11y).
@@ -16,19 +16,17 @@
 
 ---
 
-## 1. Одоогийн байдал — үнэлгээ
+## 1. Одоогийн байдал (Phase 0-ийн дараа)
 
-| Хэсэг      | Байдал                                                                                                                                        | Асуудал                                                                                                                 |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Компонент  | 16 ш (Button, Input, Textarea, Select, Checkbox, Radio, RadioGroup, Card, Modal, Badge, Progress, Avatar, Spinner, Confirm, Message, Tooltip) | “15+” амлалт хангагдсан ч antd-тай харьцуулахад Form, Table, Tabs, Dropdown, Switch, DatePicker гэх мэт гол хэсэг дутуу |
-| Bundle     | `index.esm.js` ≈ **205 KB** (minified, CSS дотроо)                                                                                            | Нэг файл → **tree-shake бодитоор ажиллахгүй**. `sideEffects`, `exports` талбар байхгүй                                  |
-| Theme      | `@theme` токенууд (`--color-primary`…) байгаа                                                                                                 | Компонентууд **249 удаа** `bg-gray-*`, `bg-white`, `text-gray-*` шууд бичсэн → токен солиход өөрчлөгдөхгүй              |
-| Dark mode  | **Огт байхгүй** (`dark:` 0)                                                                                                                   | Орчин үеийн сангийн суурь шаардлага                                                                                     |
-| Тохиргоо   | `tailwind.config.js` (v3 загвар)                                                                                                              | ~~Үхсэн код~~ — залруулга: v4 уншдаг байсан; Phase 0-д `@source inline()` руу шилжүүлсэн                                |
-| a11y       | ~52 aria/role                                                                                                                                 | Focus trap, roving tabindex, `aria-live` (Message) системтэй биш                                                        |
-| Imperative | `createRoot` тусдаа root                                                                                                                      | Хэрэглэгчийн theme/context алдагдана; body style гараар сэргээдэг (эмзэг)                                               |
-| Чанар      | —                                                                                                                                             | Git, test, lint, CI, changelog **байхгүй**. Хувилбар `0.3.81` (patch-ээр л өсгөсөн)                                     |
-| Docs       | Vite сайт, 15 хуудас                                                                                                                          | Props table автомат биш, live playground, dark preview байхгүй                                                          |
+| Хэсэг     | Байдал                                                     | Үлдсэн асуудал                                                                                         |
+| --------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Repo      | Monorepo (`packages/sabled`, `apps/docs`), CI ногоон       | —                                                                                                      |
+| Чанар     | ESLint, Prettier, 37 тест + axe, size-limit, Changesets    | Visual (light/dark) тест байхгүй                                                                       |
+| Компонент | 16 ш, нэг компонент = нэг хавтас                           | Зарим prop ажилладаггүй (`closeDelay`, `onDismiss`, `isOneChar`)                                       |
+| Bundle    | 29.3 kB бүтэн, `{ Button }` ганцаараа **20.6 kB** (brotli) | Tree-shake ажиллахгүй (CSS нэг дор inject)                                                             |
+| Theme     | `@theme` токен цөөхөн                                      | ~690 газар шууд өнгө, **dark mode байхгүй**                                                            |
+| CSS       | Автоматаар `<head>`-д орно                                 | Tailwind **preflight** хэрэглэгчийн апп руу орж reset хийдэг; d.ts дотор `import "./styles/index.css"` |
+| Docs      | Vite сайт, 15 хуудас                                       | Нүдээр шалгаагүй, props table гараар, dark preview байхгүй                                             |
 
 ---
 
@@ -84,73 +82,84 @@
 
 ---
 
-## 3. Үе шатууд
+## 3. Үе шатууд (жижиг алхмаар, 0.x дотор)
 
-### Phase 0 — Суурь, чанарын хэрэгсэл ✅ (2026-11-30)
+> Зарчим: **1.0 руу үсрэхгүй.** Алхам бүр жижиг `0.x` хувилбар. Алхам бүрт docs сайтыг **нүдээр шалгаж**, олдсон алдааг засаж, сайжруулна. Ажил бүр дуусмагц **тусдаа commit**.
 
-- [x] Monorepo: `Shinebayr2005/sabled` repo-гийн түүхийг root руу шилжүүлсэн (`git log --follow` ажиллана)
-- [x] **npm workspaces**: `packages/sabled` (npm сан), `apps/docs` (docs сайт, `private`), root lockfile
-- [x] ESLint 9 flat config + Prettier; өөрийн `sabled/no-raw-colors` дүрэм; jsx-a11y
-- [x] Vitest + Testing Library + axe-core — 37 тест (16 компонентын render + axe, Button/Input/Checkbox/Radio/Modal, `message`/`confirm` imperative)
-- [x] Changesets, size-limit, GitHub Actions (`format → lint → typecheck → test → build → size → docs build`)
-- [x] `tailwind.config.js`-ийн safelist-ийг `@source inline()` руу шилжүүлж устгасан (залруулга: v4 энэ файлыг **уншдаг** байсан — Tooltip сумны өнгө түүнээс хамааралтай. Build-ийн CSS selector яг ижил гэдгийг шалгасан)
-- [ ] Playwright (visual + keyboard) → **Phase 1** руу шилжүүлсэн (light/dark snapshot-той хамт)
+### ✅ Алхам 0 — Суурь, monorepo (2026-11-30)
 
-**Lint өр (warning, CI-г зогсоохгүй):** `eslint.config.js` → `PHASE_1_DEBT` (raw color ~690), `PHASE_2_DEBT` (a11y 18, react-hooks 8). Тухайн phase дуусахад `error` болгоно.
-**Олдсон алдаа (Phase 2):** `Tooltip.closeDelay`, `Message.onDismiss`, `Badge.isOneChar` props зарлагдсан ч ажилладаггүй.
-**Size baseline:** бүх сан 29.3 kB, `{ Button }` ганцаараа **20.6 kB** (brotli) → tree-shake бараг ажиллахгүй байгааг баталлаа.
+- [x] Monorepo: `Shinebayr2005/sabled`-ийн түүхийг root руу (`git log --follow` ажиллана), npm workspaces
+- [x] ESLint 9 + Prettier, `sabled/no-raw-colors` дүрэм, jsx-a11y
+- [x] Vitest + Testing Library + axe-core (37 тест), size-limit, Changesets, GitHub Actions CI
+- [x] Нэг компонент = нэг хавтас (`src/components/<name>/`), public API ижил
+- [x] `tailwind.config.js` safelist → `@source inline()` (CSS ижил гэдгийг шалгасан)
 
-### Phase 1 — Token + Dark mode + Bundle (2 долоо хоног) → **v0.4**
+Lint өр: `PHASE_1_DEBT` (raw color), `PHASE_2_DEBT` (a11y, react-hooks) — warning.
 
-- [ ] Семантик токен систем (2.1), `--sb-*` префикс
-- [ ] Шууд өнгийг токен руу шилжүүлэх (компонент бүрээр), `PHASE_1_DEBT`-г хоослох
-- [ ] Playwright: light/dark visual snapshot + keyboard, color-contrast axe
-- [ ] size-limit: `{ Button }` < 5 kB
-- [ ] Dark mode (2.2), `setTheme()` (2.3)
+### Алхам 1 — Docs-ийг нүдээр шалгаж, алдаа засах → **v0.3.82 … 0.3.x**
+
+- [ ] Docs-ийн 15 хуудас бүрийг browser-оор (desktop + mobile) шалгах, жагсаалт гаргах
+- [ ] Компонентын харагдах/ажиллах алдааг засах (тус бүр commit + тест)
+- [ ] Ажилладаггүй props: `Tooltip.closeDelay`, `Message.onDismiss`, `Badge.isOneChar`
+- [ ] Docs сайтын өөрийн алдаа (layout, mobile nav, код жишээ буруу) засах
+- [ ] d.ts доторх CSS import-ыг арилгах (TS шинэ хувилбарт хэрэглэгчид алдаа өгнө)
+- **Done:** хуудас бүр desktop/mobile дээр эвдрэлгүй, олдсон алдаа бүр засагдсан эсвэл ROADMAP-д бүртгэгдсэн
+
+### Алхам 2 — Design token + Dark mode → **v0.4.0**
+
+- [ ] Семантик токен (2.1): `background`, `foreground`, `content1-4`, `default-50…900`, өнгө бүр 50–900 + foreground
+- [ ] Шууд өнгийг токен руу (компонент бүрээр commit), дараа нь `PHASE_1_DEBT` → error
+- [ ] Dark mode (2.2): `prefers-color-scheme` + `.dark` / `data-theme`
+- [ ] Docs-д light/dark солигч, хуудас бүрийг dark дээр нүдээр шалгах
+- [ ] Preflight-ийг хэрэглэгчийн апп руу оруулахгүй болгох (компонентод хэрэгтэй reset-ийг scoped болгох)
+
+### Алхам 3 — `setTheme()` + theme тохиргоо → **v0.4.x**
+
+- [ ] `setTheme({ primary, radius, ... })` — Provider-гүй (2.3)
+- [ ] Docs: theme жишээ хуудас
+
+### Алхам 4 — Tree-shaking build → **v0.5.0**
+
+- [ ] PoC: компонент бүрийн CSS-ийг тусад нь inject (суурь токен CSS нэг удаа)
 - [ ] `preserveModules`, `exports`, `sideEffects`, `"use client"` (2.4)
-- [ ] Singleton host + Promise-based `Confirm` (2.5)
-- **Done:** bundle хэмжээ бууралтыг size-limit-ээр баталсан, бүх компонент light/dark visual snapshot-тэй
+- [ ] size-limit: `{ Button }` < 5 kB
+- [ ] Docs + жишээ Next.js/Vite апп дээр шалгах
 
-### Phase 2 — Одоогийн компонентуудыг өнгөлөх (2 долоо хоног) → **v0.5**
+### Алхам 5 — Imperative API бэхжүүлэх → **v0.5.x**
 
-- [ ] API нэгтгэх: бүгд `variant · color · size (sm/md/lg) · radius · disabled · className · classNames{slot}` (HeroUI slots)
-- [ ] Controlled/uncontrolled (`value`/`defaultValue`/`onChange`) бүх input-д
-- [ ] Select: search, multiple, virtual list (antd), keyboard бүрэн
-- [ ] Input: `clearable`, `isInvalid` + `errorMessage`, `description`, label placement (HeroUI)
-- [ ] Message: `aria-live`, `promise`, `update`; Tooltip/Select нэг `useFloating`
-- [ ] a11y hooks (2.6)
+- [ ] `await confirm()` → `Promise<boolean>`, `onConfirm` async loading
+- [ ] `message.loading/update/promise`, singleton host, нэг scroll-lock (2.5)
 
-### Phase 3 — Шинэ гол компонентууд (3–4 долоо хоног) → **v0.6–0.7**
+### Алхам 6 — API нэгтгэл + a11y → **v0.6.0**
 
-Эрэмбэ: хамгийн их хэрэглэгддэг нь эхэнд.
+- [ ] Бүгд `variant · color · size · radius · classNames`, controlled/uncontrolled
+- [ ] a11y hooks (2.6), `PHASE_2_DEBT` → error
+- [ ] Playwright: keyboard + light/dark visual snapshot
 
-| Тэргүүлэх | Компонент                                                          | Санаа авах    |
-| --------- | ------------------------------------------------------------------ | ------------- |
-| P1        | Switch, Tabs, Dropdown/Menu, Divider, Skeleton, Kbd                | HeroUI        |
-| P1        | **Notification** (imperative, гарчиг+тайлбар+action)               | antd          |
-| P1        | Drawer (imperative + declarative)                                  | antd          |
-| P2        | Accordion, Popover, Breadcrumb, Pagination, Chip/Tag, Alert, Empty | HeroUI / antd |
-| P2        | NumberInput, Slider, Rate, Upload                                  | antd          |
-| P3        | **Form** (validation, `Form.Item`, rules)                          | antd          |
-| P3        | **Table** (sort, filter, pagination, selection, virtual)           | antd          |
-| P3        | DatePicker / Calendar, Steps, Tree                                 | antd          |
+### Алхам 7+ — Шинэ компонентууд, нэг нэгээр → **v0.7, v0.8, …**
 
-- Компонент бүр: тест (unit + axe + keyboard), light/dark snapshot, docs хуудас, size-limit бүртгэл.
+Нэг минор хувилбарт 2–4 компонент. Эрэмбэ:
 
-### Phase 4 — Docs ба DX (зэрэгцээ) → **v0.8**
+| Дараалал | Компонент                                                          | Санаа авах    |
+| -------- | ------------------------------------------------------------------ | ------------- |
+| 1        | Switch, Tabs, Divider, Skeleton                                    | HeroUI        |
+| 2        | Dropdown/Menu, **Notification**, Drawer                            | HeroUI / antd |
+| 3        | Accordion, Popover, Pagination, Chip/Tag, Alert, Empty, Breadcrumb | HeroUI / antd |
+| 4        | NumberInput, Slider, Upload                                        | antd          |
+| 5        | **Form**, **Table**                                                | antd          |
+| 6        | DatePicker / Calendar, Steps, Tree                                 | antd          |
 
-- [ ] Props table-ийг TS төрлөөс автоматаар (react-docgen-typescript)
-- [ ] Live playground (variant/color/size солигч), light/dark toggle
-- [ ] Theme builder хуудас (өнгө сонгоод `setTheme` код гаргах)
-- [ ] “Copy code”, хайлт (⌘K), Монгол/Англи хэл
-- [ ] Migration guide (0.3 → 0.5 breaking changes)
+Компонент бүр: тест (unit + axe + keyboard), docs хуудас, light/dark шалгалт, size-limit.
 
-### Phase 5 — Тогтворжуулалт → **v1.0**
+### Docs сайжруулалт (алхам бүртэй зэрэгцээ)
 
-- [ ] API freeze, deprecation warning-ууд
-- [ ] Performance: React Profiler-ээр re-render шалгах, Table/Select virtual
-- [ ] RTL дэмжлэг, i18n locale (товчны текст, DatePicker)
-- [ ] Figma kit (сонголттой, Untitled UI-ийн жишээгээр)
+- [ ] Props table-ийг TS төрлөөс автоматаар, live playground
+- [ ] Хайлт (⌘K), Монгол/Англи
+- [ ] Docs-ийг Vercel/Netlify-д тусад нь deploy (Root Directory = `apps/docs`)
+
+### 1.0 — хугацаа товлохгүй
+
+API тогтвортой болж, бодит төсөлд хэсэг хугацаа ашиглагдсаны дараа л.
 
 ---
 
@@ -165,20 +174,20 @@
 
 ## 5. Хэмжих үзүүлэлт
 
-| Үзүүлэлт              | Одоо      | v0.5 зорилт   | v1.0 зорилт |
-| --------------------- | --------- | ------------- | ----------- |
-| Компонент тоо         | 16        | 16 (өнгөлсөн) | 40+         |
-| Button ганцаар (gzip) | ~бүх сан  | < 5 KB        | < 4 KB      |
-| Dark mode             | ✗         | ✓             | ✓           |
-| Тест хамрах           | 0%        | 60%           | 85%         |
-| axe зөрчил            | шалгаагүй | 0             | 0           |
+| Үзүүлэлт                      | Одоо    | v0.4  | v0.5   | v0.6     |
+| ----------------------------- | ------- | ----- | ------ | -------- |
+| `{ Button }` ганцаар (brotli) | 20.6 kB | 20 kB | < 5 kB | < 5 kB   |
+| Dark mode                     | ✗       | ✓     | ✓      | ✓        |
+| Raw color lint warning        | ~690    | 0     | 0      | 0        |
+| a11y lint warning             | 26      | 26    | 26     | 0        |
+| Docs нүдээр шалгасан          | ✗       | light | + dark | + mobile |
 
 ## 6. Эрсдэл
 
-- **Breaking change** (токен нэр, `Confirm` Promise) → 0.x дотор хийж, migration guide бичих.
-- **CSS auto-inject + tree-shake** зөрчилдөж болно → Phase 1-д эхэлж PoC хийж батлах.
-- **Хэт их компонент** → Phase 3-ийг P1-ээр хязгаарлаж, Form/Table-ийг тусад нь төлөвлөх.
+- **Breaking change** (токен нэр, preflight, `confirm` Promise) → 0.x минор хувилбарт, CHANGELOG-д тодорхой бичих.
+- **CSS auto-inject + tree-shake** → Алхам 4-ийг PoC-оор эхлүүлж батлах.
+- **Хэт их ажил нэг дор** → алхам бүр жижиг, commit бүр тусдаа.
 
 ## Дараагийн алхам
 
-Phase 0 → git + CI + тест суурь. Дараа нь Phase 1-ийн **tree-shake + CSS inject PoC** (хамгийн эрсдэлтэй техникийн асуудал).
+**Алхам 1** — docs-ийн хуудас бүрийг browser-оор шалгаж, алдааны жагсаалт гаргаад нэг нэгээр засах.
