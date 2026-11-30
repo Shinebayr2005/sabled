@@ -10,7 +10,7 @@
     "USAGE.md"
   ],
   "scripts": {
-    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "clean": "node scripts/clean-dist.mjs",
     "build": "npm run clean && rollup -c --bundleConfigAsCjs",
     "dev": "rollup -c --bundleConfigAsCjs -w",
     "prepare": "npm run build",
