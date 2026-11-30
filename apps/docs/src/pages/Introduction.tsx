@@ -27,7 +27,7 @@ const Introduction = () => {
           {[
             {
               icon: "🎯",
-              title: "17+ Components",
+              title: "15+ Components",
               desc: "Production-ready including Confirm dialogs and Message notifications",
             },
             {
@@ -53,7 +53,7 @@ const Introduction = () => {
             {
               icon: "⚡",
               title: "Tree-shakeable",
-              desc: "Minimal bundle size — only ship what you use",
+              desc: "Per-component bundles are on the roadmap (v0.5) — ship only what you use",
             },
             {
               icon: "🔧",

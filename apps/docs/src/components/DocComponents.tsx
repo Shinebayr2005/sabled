@@ -146,7 +146,7 @@ interface PropTableProps {
 export const PropTable: React.FC<PropTableProps> = ({ props }) => {
   return (
     <div className="overflow-x-auto rounded-xl border border-gray-200 shadow-sm">
-      <table className="w-full text-sm">
+      <table className="w-full min-w-[640px] text-sm">
         <thead>
           <tr className="bg-gray-50/80">
             <th className="text-left py-3 px-4 font-semibold text-gray-700 text-xs uppercase tracking-wide border-b border-gray-200 w-36">
@@ -174,8 +174,8 @@ export const PropTable: React.FC<PropTableProps> = ({ props }) => {
                   {prop.name}
                 </code>
               </td>
-              <td className="py-3 px-4 max-w-xs">
-                <code className="text-violet-700 bg-violet-50/60 px-1.5 py-0.5 rounded text-xs font-mono break-all">
+              <td className="py-3 px-4 min-w-48 max-w-xs">
+                <code className="text-violet-700 bg-violet-50/60 px-1.5 py-0.5 rounded text-xs font-mono break-words">
                   {prop.type}
                 </code>
               </td>
