@@ -1,5 +1,5 @@
 import ReactDOM from "react-dom/client";
-import Message from "../components/Message";
+import Message from "./Message";
 
 let messageId = 0;
 const activeMessages = new Map<number, { root: ReactDOM.Root; wrapper: HTMLElement }>();

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import Button, { ButtonColor, ButtonVariant } from "./Button";
+import Button, { ButtonColor, ButtonVariant } from "../button/Button";
 
 export interface ConfirmProps {
   title?: string;

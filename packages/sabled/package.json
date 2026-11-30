@@ -10,7 +10,8 @@
     "USAGE.md"
   ],
   "scripts": {
-    "build": "rollup -c --bundleConfigAsCjs",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && rollup -c --bundleConfigAsCjs",
     "dev": "rollup -c --bundleConfigAsCjs -w",
     "prepare": "npm run build",
     "typecheck": "tsc --noEmit -p tsconfig.json",

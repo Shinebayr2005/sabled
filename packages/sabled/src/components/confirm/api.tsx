@@ -1,6 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import Confirm, { ConfirmProps } from "../components/Confirm";
+import Confirm, { ConfirmProps } from "./Confirm";
 
 const confirm = ({
   title,
