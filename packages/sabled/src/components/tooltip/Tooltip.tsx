@@ -30,8 +30,7 @@ const Tooltip: React.FC<TooltipProps> = ({
   placement = "top",
   showArrow = true,
   delay = 500,
-  // TODO(Phase 2): closeDelay is declared in the public API but not applied yet.
-  closeDelay: _closeDelay = 100,
+  closeDelay = 100,
   animation = "scale",
   color = "default",
   variant = "solid",
@@ -49,6 +48,7 @@ const Tooltip: React.FC<TooltipProps> = ({
   const showTimeoutRef = useRef<number | null>(null);
   const hideTimeoutRef = useRef<number | null>(null);
   const animationTimeoutRef = useRef<number | null>(null);
+  const closeDelayTimeoutRef = useRef<number | null>(null);
   const triggerRef = useRef<HTMLDivElement>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
   const tooltipId = useId();
@@ -273,6 +273,13 @@ const Tooltip: React.FC<TooltipProps> = ({
       hideTimeoutRef.current = null;
     }
 
+    // Pointer came back before closeDelay ran out: just stay open
+    if (closeDelayTimeoutRef.current) {
+      clearTimeout(closeDelayTimeoutRef.current);
+      closeDelayTimeoutRef.current = null;
+      if (visible) return;
+    }
+
     if (showTimeoutRef.current) return; // Already showing
 
     showTimeoutRef.current = window.setTimeout(() => {
@@ -299,17 +306,25 @@ const Tooltip: React.FC<TooltipProps> = ({
       animationTimeoutRef.current = null;
     }
 
-    if (!visible) return;
+    if (!visible || closeDelayTimeoutRef.current) return;
 
-    // Start exit animation immediately
-    setIsAnimating(true);
-    setAnimationPhase("exit");
+    const startExit = () => {
+      closeDelayTimeoutRef.current = null;
+      setIsAnimating(true);
+      setAnimationPhase("exit");
 
-    hideTimeoutRef.current = window.setTimeout(() => {
-      setVisible(false);
-      setIsAnimating(false);
-      setAnimationPhase("idle");
-    }, getAnimationDuration("exit"));
+      hideTimeoutRef.current = window.setTimeout(() => {
+        setVisible(false);
+        setIsAnimating(false);
+        setAnimationPhase("idle");
+      }, getAnimationDuration("exit"));
+    };
+
+    if (closeDelay > 0) {
+      closeDelayTimeoutRef.current = window.setTimeout(startExit, closeDelay);
+    } else {
+      startExit();
+    }
   };
 
   // Cleanup timeouts on unmount
@@ -318,6 +333,7 @@ const Tooltip: React.FC<TooltipProps> = ({
       if (showTimeoutRef.current) clearTimeout(showTimeoutRef.current);
       if (hideTimeoutRef.current) clearTimeout(hideTimeoutRef.current);
       if (animationTimeoutRef.current) clearTimeout(animationTimeoutRef.current);
+      if (closeDelayTimeoutRef.current) clearTimeout(closeDelayTimeoutRef.current);
     };
   }, []);
 

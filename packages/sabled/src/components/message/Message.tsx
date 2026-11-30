@@ -36,8 +36,7 @@ const Message: React.FC<MessageProps> = ({
   variant = "default",
   duration = 4000,
   onClose,
-  // TODO(Phase 2): onDismiss is declared in the public API but never called.
-  onDismiss: _onDismiss,
+  onDismiss,
   closable = true,
   size = "medium",
   className = "",
@@ -518,6 +517,8 @@ const Message: React.FC<MessageProps> = ({
             }`}
             onClick={(e) => {
               e.stopPropagation();
+              // onDismiss: the user closed it; onClose fires for every close.
+              if (!isExiting) onDismiss?.();
               handleClose();
             }}
             aria-label="Close message"
