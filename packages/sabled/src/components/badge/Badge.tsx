@@ -31,13 +31,22 @@ const Badge: React.FC<BadgeProps> = ({
   className = "",
   content,
   showOutline = false,
-  // TODO(Phase 2): isOneChar is declared in the public API but not applied yet.
-  isOneChar: _isOneChar = false,
-  isDot = false,
+  isOneChar = false,
+  isDot: isDotProp = false,
   placement = "top-right",
   isInvisible = false,
   disableAnimation = false,
 }) => {
+  // An empty string renders a dot (HeroUI behaviour), e.g. an "online" indicator.
+  const isDot = isDotProp || content === "";
+
+  // isOneChar: a perfect circle/square for single characters or icons.
+  const oneCharClasses = {
+    sm: "h-5 w-5 min-w-5 px-0 text-xs",
+    md: "h-6 w-6 min-w-6 px-0 text-sm",
+    lg: "h-7 w-7 min-w-7 px-0 text-sm",
+  };
+
   const sizeClasses = {
     sm: isDot ? "w-2 h-2 min-w-[8px] min-h-[8px]" : "h-5 min-w-[20px] px-1 text-xs",
     md: isDot ? "w-2.5 h-2.5 min-w-[10px] min-h-[10px]" : "h-6 min-w-[24px] px-1.5 text-sm",
@@ -126,7 +135,7 @@ const Badge: React.FC<BadgeProps> = ({
             className={`
               absolute
               ${baseClasses}
-              ${sizeClasses[size]}
+              ${isOneChar && !isDot ? oneCharClasses[size] : sizeClasses[size]}
               ${colorClasses[color][variant]}
               ${placementClasses[placement]}
               ${animationClasses}
@@ -149,7 +158,7 @@ const Badge: React.FC<BadgeProps> = ({
     <span
       className={`
         ${baseClasses}
-        ${sizeClasses[size]}
+        ${isOneChar && !isDot ? oneCharClasses[size] : sizeClasses[size]}
         ${colorClasses[color][variant]}
         ${animationClasses}
         ${outlineClasses}

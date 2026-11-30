@@ -207,3 +207,34 @@ describe("Avatar isBordered", () => {
     expect(el).not.toHaveClass("ring-white");
   });
 });
+
+describe("Badge", () => {
+  it("renders an empty-content badge as a dot", () => {
+    const { container } = render(
+      <Badge content="" color="success">
+        <span>Avatar</span>
+      </Badge>,
+    );
+    const dot = container.querySelector("span.absolute")!;
+    expect(dot).toHaveClass("rounded-full", "w-2.5", "h-2.5");
+    expect(dot).toBeEmptyDOMElement();
+  });
+
+  it("isOneChar makes the badge as wide as it is tall", () => {
+    const { container } = render(
+      <Badge content="5" isOneChar>
+        <span>Inbox</span>
+      </Badge>,
+    );
+    expect(container.querySelector("span.absolute")).toHaveClass("w-6", "h-6", "px-0");
+  });
+
+  it("keeps showing numeric content, including 0", () => {
+    render(
+      <Badge content={0}>
+        <span>Inbox</span>
+      </Badge>,
+    );
+    expect(screen.getByText("0")).toBeInTheDocument();
+  });
+});
