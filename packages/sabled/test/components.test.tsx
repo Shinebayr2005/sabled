@@ -1,0 +1,171 @@
+import React from "react";
+import { describe, expect, it, vi } from "vitest";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import {
+  Avatar,
+  Badge,
+  Button,
+  Card,
+  Checkbox,
+  Input,
+  Modal,
+  Progress,
+  Radio,
+  RadioGroup,
+  Select,
+  Spinner,
+  Textarea,
+  Tooltip,
+} from "../src";
+import { axeViolations } from "./axe";
+
+/**
+ * Phase 0 smoke suite: every public component renders without throwing and
+ * the basic accessible name / role is present. Known a11y gaps are listed in
+ * KNOWN_A11Y_GAPS and asserted to still fail, so fixing one forces this list
+ * to shrink (Phase 2 empties it).
+ */
+
+type Case = { name: string; ui: React.ReactElement };
+
+const cases: Case[] = [
+  { name: "Button", ui: <Button>Save</Button> },
+  { name: "Input", ui: <Input label="Email" /> },
+  { name: "Textarea", ui: <Textarea label="Bio" /> },
+  {
+    name: "Select",
+    ui: (
+      <Select
+        label="Fruit"
+        options={[
+          { value: "a", label: "Apple" },
+          { value: "b", label: "Banana" },
+        ]}
+      />
+    ),
+  },
+  { name: "Checkbox", ui: <Checkbox label="Agree" /> },
+  {
+    name: "RadioGroup",
+    ui: (
+      <RadioGroup name="plan" label="Plan">
+        <Radio value="free">Free</Radio>
+        <Radio value="pro">Pro</Radio>
+      </RadioGroup>
+    ),
+  },
+  { name: "Card", ui: <Card>Body</Card> },
+  { name: "Badge", ui: <Badge content="5">Inbox</Badge> },
+  { name: "Progress", ui: <Progress value={40} label="Upload" /> },
+  { name: "Avatar", ui: <Avatar name="Jane Doe" /> },
+  { name: "Spinner", ui: <Spinner /> },
+  {
+    name: "Tooltip",
+    ui: (
+      <Tooltip content="Hint">
+        <button type="button">Hover me</button>
+      </Tooltip>
+    ),
+  },
+];
+
+/** Components with axe violations today. Phase 2 must empty this list. */
+const KNOWN_A11Y_GAPS = new Set<string>([]);
+
+describe("components render", () => {
+  it.each(cases)("$name renders without crashing", ({ ui }) => {
+    const { container } = render(ui);
+    expect(container.firstChild).not.toBeNull();
+  });
+});
+
+describe("components a11y (axe)", () => {
+  it.each(cases)("$name", async ({ name, ui }) => {
+    const { container } = render(ui);
+    const violations = await axeViolations(container);
+    if (KNOWN_A11Y_GAPS.has(name)) {
+      expect(violations, `${name} now passes axe — remove it from KNOWN_A11Y_GAPS`).not.toEqual([]);
+    } else {
+      expect(violations).toEqual([]);
+    }
+  });
+});
+
+describe("Button", () => {
+  it("fires onClick and is reachable by keyboard", async () => {
+    const onClick = vi.fn();
+    render(<Button onClick={onClick}>Save</Button>);
+    const btn = screen.getByRole("button", { name: "Save" });
+    await userEvent.tab();
+    expect(btn).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not fire onClick when disabled", async () => {
+    const onClick = vi.fn();
+    render(
+      <Button disabled onClick={onClick}>
+        Save
+      </Button>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Save" }));
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it("forwards ref", () => {
+    const ref = React.createRef<HTMLButtonElement>();
+    render(<Button ref={ref}>Save</Button>);
+    expect(ref.current).toBeInstanceOf(HTMLButtonElement);
+  });
+});
+
+describe("Input", () => {
+  it("associates the label with the field", async () => {
+    render(<Input label="Email" />);
+    const field = screen.getByLabelText("Email");
+    await userEvent.type(field, "a@b.c");
+    expect(field).toHaveValue("a@b.c");
+  });
+});
+
+describe("Checkbox", () => {
+  it("toggles when the label is clicked", async () => {
+    render(<Checkbox label="Agree" />);
+    const box = screen.getByRole("checkbox", { name: "Agree" });
+    expect(box).not.toBeChecked();
+    await userEvent.click(screen.getByText("Agree"));
+    expect(box).toBeChecked();
+  });
+});
+
+describe("Radio", () => {
+  it("works standalone, outside a RadioGroup", () => {
+    render(<Radio value="x">Solo</Radio>);
+    expect(screen.getByRole("radio", { name: "Solo" })).toBeInTheDocument();
+  });
+});
+
+describe("Modal", () => {
+  it("renders a labelled dialog when open and survives closing", () => {
+    const { rerender } = render(
+      <Modal isOpen onClose={() => {}} title="Settings">
+        Content
+      </Modal>,
+    );
+    expect(screen.getByRole("dialog", { name: "Settings" })).toBeInTheDocument();
+    rerender(
+      <Modal isOpen={false} onClose={() => {}} title="Settings">
+        Content
+      </Modal>,
+    );
+  });
+});
+
+describe("axe helper", () => {
+  it("actually reports violations (guards against a silent no-op)", async () => {
+    const { container } = render(<img src="x.png" />);
+    expect(await axeViolations(container)).not.toEqual([]);
+  });
+});
