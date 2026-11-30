@@ -59,10 +59,20 @@ const InputDocs = () => {
         <DemoBox className="space-y-4 max-w-md">
           <Input color="default" label="Default" placeholder="Default color" />
           <Input color="primary" label="Primary" placeholder="Primary color" />
+          <Input color="secondary" label="Secondary" placeholder="Secondary color" />
           <Input color="success" label="Success" placeholder="Success color" />
           <Input color="warning" label="Warning" placeholder="Warning color" />
           <Input color="danger" label="Danger" placeholder="Danger color" />
         </DemoBox>
+        <div className="mt-4">
+          <CodeBlock
+            code={`<Input color="primary" label="Primary" />
+<Input color="secondary" label="Secondary" />
+<Input color="success" label="Success" />
+<Input color="warning" label="Warning" />
+<Input color="danger" label="Danger" />`}
+          />
+        </div>
       </Section>
 
       <Section title="Sizes">

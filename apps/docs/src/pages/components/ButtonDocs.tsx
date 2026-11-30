@@ -37,89 +37,33 @@ const ButtonDocs = () => {
       </Section>
 
       <Section title="Variants">
-        <SubSection title="Solid">
-          <DemoBox className="flex flex-wrap gap-4">
-            <Button variant="solid" color="primary">
-              Solid
-            </Button>
-            <Button variant="solid" color="secondary">
-              Solid
-            </Button>
-            <Button variant="solid" color="success">
-              Solid
-            </Button>
-          </DemoBox>
-        </SubSection>
-
-        <SubSection title="Flat">
-          <DemoBox className="flex flex-wrap gap-4">
-            <Button variant="flat" color="primary">
-              Flat
-            </Button>
-            <Button variant="flat" color="secondary">
-              Flat
-            </Button>
-            <Button variant="flat" color="success">
-              Flat
-            </Button>
-          </DemoBox>
-        </SubSection>
-
-        <SubSection title="Bordered">
-          <DemoBox className="flex flex-wrap gap-4">
-            <Button variant="bordered" color="primary">
-              Bordered
-            </Button>
-            <Button variant="bordered" color="secondary">
-              Bordered
-            </Button>
-            <Button variant="bordered" color="success">
-              Bordered
-            </Button>
-          </DemoBox>
-        </SubSection>
-
-        <SubSection title="Ghost">
-          <DemoBox className="flex flex-wrap gap-4">
-            <Button variant="ghost" color="primary">
-              Ghost
-            </Button>
-            <Button variant="ghost" color="secondary">
-              Ghost
-            </Button>
-            <Button variant="ghost" color="success">
-              Ghost
-            </Button>
-          </DemoBox>
-        </SubSection>
-
-        <SubSection title="Shadow">
-          <DemoBox className="flex flex-wrap gap-4">
-            <Button variant="shadow" color="primary">
-              Shadow
-            </Button>
-            <Button variant="shadow" color="secondary">
-              Shadow
-            </Button>
-            <Button variant="shadow" color="success">
-              Shadow
-            </Button>
-          </DemoBox>
-        </SubSection>
-
-        <SubSection title="Faded">
-          <DemoBox className="flex flex-wrap gap-4">
-            <Button variant="faded" color="primary">
-              Faded
-            </Button>
-            <Button variant="faded" color="secondary">
-              Faded
-            </Button>
-            <Button variant="faded" color="success">
-              Faded
-            </Button>
-          </DemoBox>
-        </SubSection>
+        <p className="text-gray-600 mb-4">
+          Every variant works with every color: default, primary, secondary, success, warning and
+          danger.
+        </p>
+        {(["solid", "flat", "bordered", "ghost", "shadow", "faded"] as const).map((variant) => (
+          <SubSection key={variant} title={variant[0].toUpperCase() + variant.slice(1)}>
+            <DemoBox className="flex flex-wrap gap-3">
+              {(["default", "primary", "secondary", "success", "warning", "danger"] as const).map(
+                (color) => (
+                  <Button key={color} variant={variant} color={color}>
+                    {color[0].toUpperCase() + color.slice(1)}
+                  </Button>
+                ),
+              )}
+            </DemoBox>
+          </SubSection>
+        ))}
+        <div className="mt-4">
+          <CodeBlock
+            code={`<Button variant="solid" color="primary">Solid</Button>
+<Button variant="flat" color="secondary">Flat</Button>
+<Button variant="bordered" color="success">Bordered</Button>
+<Button variant="ghost" color="warning">Ghost</Button>
+<Button variant="shadow" color="danger">Shadow</Button>
+<Button variant="faded">Faded</Button>`}
+          />
+        </div>
       </Section>
 
       <Section title="Sizes">
