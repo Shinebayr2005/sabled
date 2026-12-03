@@ -72,13 +72,13 @@
     {
       "name": "whole library (esm)",
       "path": "dist/index.esm.js",
-      "limit": "30.5 kB"
+      "limit": "29.5 kB"
     },
     {
       "name": "Button only",
       "path": "dist/index.esm.js",
       "import": "{ Button }",
-      "limit": "21.5 kB"
+      "limit": "20 kB"
     }
   ],
   "repository": {

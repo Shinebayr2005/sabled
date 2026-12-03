@@ -31,16 +31,6 @@
 /* Helper classes that earlier versions shipped as plain CSS; keep emitting them */
 @source inline("text-tiny text-small text-medium rounded-small rounded-medium rounded-large shadow-small shadow-medium shadow-large bg-content1 text-content1-foreground border-divider text-primary-foreground bg-secondary text-secondary-foreground bg-success text-success-foreground bg-warning text-warning-foreground bg-danger text-danger-foreground");
 
-/*
- * Classes built dynamically at runtime (Tooltip arrow colors etc.), so the
- * source scanner can't see them. Formerly the `safelist` in tailwind.config.js.
- * Phase 1 replaces these raw palette colors with semantic tokens.
- */
-@source inline("border-{t,b,l,r}-{gray-{100,300,600,800},{blue,green,yellow,red,cyan}-{100,600},white}");
-@source inline("border-{l,r,t,b}-[{5,6,7}px] drop-shadow-md scale-[{1.02,1.01,0.98,0.96}] backdrop-blur-sm border-[1.5px]");
-@source inline("from-primary to-blue-600 from-{cyan,green,yellow,red}-500 to-{cyan,green,yellow,red}-700");
-@source inline("ring-offset-2 ring-primary ring-{cyan,green,yellow,red,gray}-500");
-
 /* Professional Tooltip Animations */
 @keyframes tooltip-scale-enter {
   from {

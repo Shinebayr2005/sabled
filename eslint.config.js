@@ -45,9 +45,6 @@ const sabledPlugin = {
  * gate on everything else today; each is promoted to "error" in the roadmap
  * phase that fixes it (see ROADMAP.md). Do not add rules here to silence new code.
  */
-const PHASE_1_DEBT = {
-  "sabled/no-raw-colors": "warn",
-};
 const PHASE_2_DEBT = {
   "jsx-a11y/click-events-have-key-events": "warn",
   "jsx-a11y/no-static-element-interactions": "warn",
@@ -87,7 +84,6 @@ export default defineConfig([
     plugins: { sabled: sabledPlugin },
     rules: {
       "sabled/no-raw-colors": "error",
-      ...PHASE_1_DEBT,
       ...PHASE_2_DEBT,
     },
   },
