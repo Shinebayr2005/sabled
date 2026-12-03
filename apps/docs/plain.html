@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>sabled — plain host page</title>
+  </head>
+  <body>
+    <!--
+      QA page: renders sabled in a host app that has NO Tailwind and no CSS of
+      its own, like most real consumers. Use it to check that the injected
+      stylesheet alone makes components look right and doesn't restyle the
+      host page. Open /plain.html on the docs dev server; add ?dark for dark.
+    -->
+    <h1>Plain host page</h1>
+    <p>This paragraph and the list below are host content with browser default styles.</p>
+    <ul>
+      <li>Default list bullets should stay visible.</li>
+      <li><a href="#">A default blue underlined link</a></li>
+    </ul>
+    <div id="root"></div>
+    <script type="module" src="/src/plain.tsx"></script>
+  </body>
+</html>
