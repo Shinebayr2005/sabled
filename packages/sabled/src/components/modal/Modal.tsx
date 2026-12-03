@@ -153,10 +153,6 @@ const Modal: React.FC<ModalProps> = ({
               : "scale-95 opacity-0 translate-y-4"
           }
         `}
-        style={{
-          background:
-            "linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.9) 100%)",
-        }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

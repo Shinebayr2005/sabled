@@ -310,10 +310,10 @@
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgb(203 213 225);
+  background: var(--color-default-300);
   border-radius: 4px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgb(148 163 184);
+  background: var(--color-default-400);
 }
