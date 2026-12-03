@@ -214,7 +214,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
       .trim();
 
     return (
-      <div className={`${fullWidth ? "w-full" : ""} ${className}`}>
+      <div className={`sb ${fullWidth ? "w-full" : ""} ${className}`}>
         {label && (
           <label htmlFor={inputId} className={labelClasses}>
             {label}
@@ -240,7 +240,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             disabled={isDisabled}
             readOnly={isReadOnly}
             required={isRequired}
-            className={`
+            className={`sb 
             ${inputClasses}
             ${startContent ? sizeClasses[size].startPadding : ""}
             ${endContent || (clearable && hasValue) ? sizeClasses[size].endPadding : ""}
@@ -265,7 +265,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
                   type="button"
                   aria-label="Clear"
                   onClick={handleClear}
-                  className={`${sizeClasses[size].content} text-default-400 hover:text-default-600 transition-colors p-0.5 rounded flex items-center justify-center`}
+                  className={`sb ${sizeClasses[size].content} text-default-400 hover:text-default-600 transition-colors p-0.5 rounded flex items-center justify-center`}
                 >
                   <svg
                     width="16"

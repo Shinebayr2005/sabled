@@ -539,7 +539,7 @@ const Select: React.FC<SelectProps> = ({
   };
 
   return (
-    <div className={`relative ${fullWidth ? "w-full" : "inline-block"}`} ref={selectRef}>
+    <div className={`sb relative ${fullWidth ? "w-full" : "inline-block"}`} ref={selectRef}>
       {label && (
         <label
           id={labelId}
@@ -624,7 +624,7 @@ const Select: React.FC<SelectProps> = ({
           {clearable && hasValue && !loading && (
             <button
               onClick={handleClear}
-              className="text-default-400 hover:text-default-600 transition-colors p-1 rounded hover:bg-default-100"
+              className="sb text-default-400 hover:text-default-600 transition-colors p-1 rounded hover:bg-default-100"
               tabIndex={-1}
               aria-label="Clear selection"
             >
@@ -689,7 +689,7 @@ const Select: React.FC<SelectProps> = ({
         <Portal>
           <div
             ref={dropdownRef}
-            className={`z-[1050] bg-content1 border border-default-200 rounded-lg shadow-xl overflow-hidden backdrop-blur-sm transform transition-all duration-200 ease-out ${
+            className={`sb z-[1050] bg-content1 border border-default-200 rounded-lg shadow-xl overflow-hidden backdrop-blur-sm transform transition-all duration-200 ease-out ${
               isOpen ? "opacity-100 translate-y-0 scale-100" : "opacity-0 -translate-y-1 scale-95"
             } ${dropdownClassName}`}
             style={getDropdownStyles()}
@@ -721,7 +721,7 @@ const Select: React.FC<SelectProps> = ({
                     placeholder="Search options..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className={getSearchInputClasses()}
+                    className={`sb ${getSearchInputClasses()}`}
                     onKeyDown={(e) => {
                       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
                         e.preventDefault();
@@ -734,7 +734,7 @@ const Select: React.FC<SelectProps> = ({
                       <button
                         type="button"
                         onClick={() => setSearchTerm("")}
-                        className={`${size === "small" ? "text-sm" : size === "medium" ? "text-sm" : "text-base"} text-default-400 hover:text-default-600 transition-colors p-0.5 rounded flex items-center justify-center`}
+                        className={`sb ${size === "small" ? "text-sm" : size === "medium" ? "text-sm" : "text-base"} text-default-400 hover:text-default-600 transition-colors p-0.5 rounded flex items-center justify-center`}
                       >
                         <svg
                           width="16"
@@ -774,7 +774,7 @@ const Select: React.FC<SelectProps> = ({
                       d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0118 12a8 8 0 10-8 8 7.962 7.962 0 01-5.291-2z"
                     />
                   </svg>
-                  <p className="text-default-500 text-sm">{noOptionsText}</p>
+                  <p className="sb text-default-500 text-sm">{noOptionsText}</p>
                 </div>
               ) : (
                 filteredOptions.map((option, index) => {
@@ -850,7 +850,7 @@ const Select: React.FC<SelectProps> = ({
       )}
 
       {(helperText || errorText) && (
-        <p id={helperId} className={`mt-1 text-sm ${helperColor}`}>
+        <p id={helperId} className={`sb mt-1 text-sm ${helperColor}`}>
           {error && errorText ? errorText : helperText}
         </p>
       )}

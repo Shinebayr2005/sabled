@@ -83,7 +83,7 @@ const Card: React.FC<CardProps> = ({
   return (
     <div
       {...rest}
-      className={`
+      className={`sb 
         overflow-hidden
         ${fullWidth ? "w-full" : ""}
         ${radiusClasses[radius]}

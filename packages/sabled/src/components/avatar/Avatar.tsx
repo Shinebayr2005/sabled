@@ -88,7 +88,7 @@ const Avatar: React.FC<AvatarProps> = ({
 
   return (
     <div
-      className={`
+      className={`sb 
         relative inline-flex items-center justify-center
         font-medium select-none overflow-hidden
         ${sizeClasses[size]}

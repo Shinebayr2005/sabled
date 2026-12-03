@@ -120,7 +120,7 @@ const RadioGroup: React.FC<RadioGroupProps> = ({
 
   return (
     <RadioGroupContext.Provider value={contextValue}>
-      <div className={`w-full ${className}`}>
+      <div className={`sb w-full ${className}`}>
         {/* Group Label */}
         {label && (
           <div className="mb-4">
@@ -141,7 +141,7 @@ const RadioGroup: React.FC<RadioGroupProps> = ({
             {description && (
               <p
                 id={`${groupName}-description`}
-                className="text-xs text-default-600 mt-1 leading-relaxed"
+                className="sb text-xs text-default-600 mt-1 leading-relaxed"
               >
                 {description}
               </p>
@@ -175,7 +175,7 @@ const RadioGroup: React.FC<RadioGroupProps> = ({
         {isInvalid && errorMessage && (
           <p
             id={`${groupName}-error`}
-            className="mt-3 text-xs text-danger-600 transition-colors duration-200 flex items-center gap-1"
+            className="sb mt-3 text-xs text-danger-600 transition-colors duration-200 flex items-center gap-1"
           >
             <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
               <path

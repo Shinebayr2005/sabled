@@ -134,7 +134,7 @@ const Modal: React.FC<ModalProps> = ({
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center p-4 transition-all duration-300 ease-out ${
+      className={`sb fixed inset-0 z-50 flex items-center justify-center p-4 transition-all duration-300 ease-out ${
         !isAnimating ? "bg-overlay/60 backdrop-blur-md" : "bg-overlay/0 backdrop-blur-none"
       }`}
       onClick={handleOverlayClick}
@@ -161,7 +161,7 @@ const Modal: React.FC<ModalProps> = ({
             {title && (
               <h2
                 id={titleId}
-                className={`text-xl font-bold text-default-900 transition-all duration-400 ease-out ${
+                className={`sb text-xl font-bold text-default-900 transition-all duration-400 ease-out ${
                   !isAnimating ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
                 }`}
                 style={{ transitionDelay: !isAnimating ? "100ms" : "0ms" }}
@@ -174,7 +174,7 @@ const Modal: React.FC<ModalProps> = ({
                 type="button"
                 aria-label="Close"
                 onClick={() => handleClose()}
-                className={`text-default-400 hover:text-default-600 transition-all duration-400 ease-out p-1 rounded-full hover:bg-default-100 active:scale-95 ${
+                className={`sb text-default-400 hover:text-default-600 transition-all duration-400 ease-out p-1 rounded-full hover:bg-default-100 active:scale-95 ${
                   !isAnimating ? "opacity-100 scale-100" : "opacity-0 scale-75"
                 }`}
                 style={{ transitionDelay: !isAnimating ? "150ms" : "0ms" }}

@@ -225,7 +225,7 @@ const Progress: React.FC<ProgressProps> = (props) => {
 
     return (
       <div
-        className={`inline-flex items-center justify-center ${className} ${
+        className={`sb inline-flex items-center justify-center ${className} ${
           isDisabled ? "opacity-50" : ""
         }`}
       >
@@ -296,7 +296,7 @@ const Progress: React.FC<ProgressProps> = (props) => {
 
   return (
     <div
-      className={`${isVertical ? "h-full w-fit" : "w-full"} ${className} ${
+      className={`sb ${isVertical ? "h-full w-fit" : "w-full"} ${className} ${
         isDisabled ? "opacity-50" : ""
       }`}
     >

@@ -146,7 +146,7 @@ const Confirm: React.FC<ConfirmProps> = ({
 
   return (
     <div
-      className={`fixed inset-0 flex items-center justify-center backdrop-blur-sm bg-overlay/50 z-50 transition-opacity duration-300 ${
+      className={`sb fixed inset-0 flex items-center justify-center backdrop-blur-sm bg-overlay/50 z-50 transition-opacity duration-300 ${
         visible ? "opacity-100" : "opacity-0"
       } ${overlayClassName}`}
       onClick={(e) => {
@@ -181,7 +181,7 @@ const Confirm: React.FC<ConfirmProps> = ({
             type="button"
             aria-label="Close"
             onClick={() => handleClose(onCancel)}
-            className="absolute top-4 right-4 text-default-400 hover:text-default-600 text-xl leading-none"
+            className="sb absolute top-4 right-4 text-default-400 hover:text-default-600 text-xl leading-none"
             style={{ position: "absolute", top: "16px", right: "16px" }}
           >
             ×
@@ -193,12 +193,12 @@ const Confirm: React.FC<ConfirmProps> = ({
 
           <div className="flex-1">
             {title && (
-              <h3 id={titleId} className="text-lg font-bold mb-2 text-default-900 pr-8">
+              <h3 id={titleId} className="sb text-lg font-bold mb-2 text-default-900 pr-8">
                 {title}
               </h3>
             )}
             {content && (
-              <p id={contentId} className="text-default-700 mb-6 leading-relaxed">
+              <p id={contentId} className="sb text-default-700 mb-6 leading-relaxed">
                 {content}
               </p>
             )}

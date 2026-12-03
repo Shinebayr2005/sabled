@@ -379,7 +379,7 @@ const Tooltip: React.FC<TooltipProps> = ({
             id={tooltipId}
             role="tooltip"
             className={`
-            z-[1060] pointer-events-none
+            sb z-[1060] pointer-events-none
             min-w-max
             ${getAnimationClasses()}
             ${getTransformOrigin()}

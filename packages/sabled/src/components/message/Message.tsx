@@ -444,7 +444,7 @@ const Message: React.FC<MessageProps> = ({
       ref={messageElementRef}
       data-message-element
       data-message-id={id}
-      className={`
+      className={`sb 
         ${className}
         transform transition-all duration-300 ease-out
         ${
@@ -499,7 +499,7 @@ const Message: React.FC<MessageProps> = ({
             {action && (
               <button
                 onClick={action.onClick}
-                className="mt-2 text-xs font-medium underline hover:no-underline focus:outline-none focus:ring-2 focus:ring-current focus:ring-opacity-50 rounded"
+                className="sb mt-2 text-xs font-medium underline hover:no-underline focus:outline-none focus:ring-2 focus:ring-current focus:ring-opacity-50 rounded"
               >
                 {action.label}
               </button>
@@ -510,7 +510,7 @@ const Message: React.FC<MessageProps> = ({
         {closable && (
           <button
             type="button"
-            className={`ml-4 transition-opacity flex-shrink-0 w-6 h-6 flex items-center justify-center rounded focus:outline-none focus:ring-2 focus:ring-current focus:ring-opacity-50 ${
+            className={`sb ml-4 transition-opacity flex-shrink-0 w-6 h-6 flex items-center justify-center rounded focus:outline-none focus:ring-2 focus:ring-current focus:ring-opacity-50 ${
               variant === "solid"
                 ? "text-current opacity-80 hover:opacity-100 hover:bg-content1/20"
                 : "text-current opacity-60 hover:opacity-100 hover:bg-overlay/10"

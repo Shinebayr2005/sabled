@@ -490,7 +490,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
     };
 
     return (
-      <div className={`flex items-start ${sizeClasses.container} ${className}`}>
+      <div className={`sb flex items-start ${sizeClasses.container} ${className}`}>
         <div className="relative flex items-center flex-shrink-0">
           {/* Hidden native radio */}
           <input
@@ -502,7 +502,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             checked={isChecked}
             disabled={finalDisabled}
             onChange={handleChange}
-            className="sr-only peer"
+            className="sb sr-only peer"
             aria-describedby={description ? descriptionId : undefined}
             aria-invalid={finalInvalid || undefined}
             {...props}
@@ -563,7 +563,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             {description && (
               <p
                 id={descriptionId}
-                className={`
+                className={`sb 
                   text-xs 
                   ${finalInvalid ? "text-danger-500" : "text-default-500"} 
                   mt-1 

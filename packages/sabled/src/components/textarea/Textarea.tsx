@@ -188,7 +188,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       .trim();
 
     return (
-      <div className={`${fullWidth ? "w-full" : ""} ${className}`}>
+      <div className={`sb ${fullWidth ? "w-full" : ""} ${className}`}>
         {label && (
           <label htmlFor={textareaId} className={labelClasses}>
             {label}
@@ -207,7 +207,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           required={isRequired}
           rows={minRows}
           maxLength={maxLength}
-          className={textareaClasses}
+          className={`sb ${textareaClasses}`}
           style={{
             maxHeight: maxRows ? `${maxRows * 1.5}rem` : undefined,
           }}

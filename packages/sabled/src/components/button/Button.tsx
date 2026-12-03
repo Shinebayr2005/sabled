@@ -197,7 +197,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         aria-busy={loading || undefined}
         disabled={disabled || loading}
         onClick={handleRippleClick}
-        className={`
+        className={`sb 
         ${baseClasses}
         ${sizeClasses[size]}
         ${colorClasses[color][variant]}

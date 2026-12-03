@@ -132,7 +132,7 @@ const Badge: React.FC<BadgeProps> = ({
         {children}
         {!isInvisible && (
           <span
-            className={`
+            className={`sb 
               absolute
               ${baseClasses}
               ${isOneChar && !isDot ? oneCharClasses[size] : sizeClasses[size]}
@@ -156,7 +156,7 @@ const Badge: React.FC<BadgeProps> = ({
   // Standalone badge
   return (
     <span
-      className={`
+      className={`sb 
         ${baseClasses}
         ${isOneChar && !isDot ? oneCharClasses[size] : sizeClasses[size]}
         ${colorClasses[color][variant]}

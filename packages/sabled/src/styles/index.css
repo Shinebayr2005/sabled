@@ -1,4 +1,11 @@
-@import "tailwindcss";
+/*
+ * No Tailwind preflight: it is a global reset and this stylesheet is injected
+ * into the host page. styles/reset.css resets only sabled's own elements.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./reset.css";
 
 /* Semantic colour tokens + dark mode (generated: scripts/gen-tokens.mjs) */
 @import "./tokens.css";

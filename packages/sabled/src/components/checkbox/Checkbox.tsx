@@ -67,14 +67,14 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     const helperColor = error ? "text-danger-600" : "text-default-500";
 
     return (
-      <div className="flex flex-col">
+      <div className="sb flex flex-col">
         <div className="flex items-start">
           <div className="flex items-center h-5">
             <input
               ref={innerRef}
               id={inputId}
               type="checkbox"
-              className={`
+              className={`sb 
               ${sizeClasses[size]}
               ${getColorClasses()}
               ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}
@@ -106,7 +106,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
         </div>
 
         {helper && (
-          <p id={helperId} className={`mt-1 text-sm ${helperColor} ${label ? "ml-8" : ""}`}>
+          <p id={helperId} className={`sb mt-1 text-sm ${helperColor} ${label ? "ml-8" : ""}`}>
             {helper}
           </p>
         )}

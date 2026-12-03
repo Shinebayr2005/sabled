@@ -122,7 +122,7 @@ const Spinner: React.FC<SpinnerProps> = ({
   };
 
   return (
-    <div className={`inline-flex flex-col items-center ${className}`}>
+    <div className={`sb inline-flex flex-col items-center ${className}`}>
       {renderSpinner()}
       {label && <span className={`mt-2 text-sm ${colorClasses[color]} font-medium`}>{label}</span>}
     </div>

@@ -1,0 +1,70 @@
+/*
+ * Scoped reset — replaces Tailwind's global preflight.
+ *
+ * The bundle injects this stylesheet into the host page, so a global reset
+ * would restyle the host app (headings, lists, links, body margin...). Only
+ * sabled's own elements carry the `sb` class, and only they are reset here.
+ * Content you pass in (children, labels, icons) keeps your styles.
+ *
+ * Everything is wrapped in :where() (zero specificity) and lives in the
+ * `base` layer, so utilities and your own CSS always win.
+ */
+@layer base {
+  /* Layout inside components assumes border-box sizing */
+  :where(.sb, .sb *),
+  :where(.sb, .sb *)::before,
+  :where(.sb, .sb *)::after {
+    box-sizing: border-box;
+  }
+
+  /* Our own headings/paragraphs: no UA margins (utilities set spacing) */
+  :where(.sb) {
+    margin: 0;
+  }
+
+  /* Form controls: drop UA chrome, inherit typography (utilities add it back) */
+  :where(button.sb, input.sb, select.sb, textarea.sb) {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    background-color: transparent;
+    border: 0 solid;
+    border-radius: 0;
+    padding: 0;
+  }
+
+  /* Typeface for components; override with --sb-font-family */
+  :where(.sb) {
+    font-family: var(
+      --sb-font-family,
+      ui-sans-serif,
+      system-ui,
+      sans-serif,
+      "Apple Color Emoji",
+      "Segoe UI Emoji",
+      "Segoe UI Symbol",
+      "Noto Color Emoji"
+    );
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :where(input.sb, textarea.sb)::placeholder {
+    opacity: 1;
+    color: color-mix(in oklab, currentcolor 50%, transparent);
+  }
+
+  :where(textarea.sb) {
+    resize: vertical;
+  }
+
+  :where(button.sb) {
+    cursor: pointer;
+  }
+
+  /* Icons drawn by components */
+  :where(.sb) svg {
+    display: block;
+    flex-shrink: 0;
+  }
+}
