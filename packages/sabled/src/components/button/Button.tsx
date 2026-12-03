@@ -1,4 +1,54 @@
-import React, { forwardRef, useState, MouseEvent } from "react";
+import React, { forwardRef, useRef } from "react";
+
+/** Most ripples kept alive at once, so spam-clicking stays cheap. */
+const MAX_RIPPLES = 3;
+
+/**
+ * Draw one ripple into `layer`, growing from (clientX, clientY), or from the
+ * centre for keyboard presses. It is plain DOM (no React state), so a burst of
+ * clicks never re-renders the button, and each wave removes itself when its
+ * animation ends.
+ */
+function spawnRipple(layer: HTMLElement, clientX?: number, clientY?: number) {
+  if (
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return;
+  }
+  const rect = layer.getBoundingClientRect();
+  const x = clientX === undefined ? rect.width / 2 : clientX - rect.left;
+  const y = clientY === undefined ? rect.height / 2 : clientY - rect.top;
+  // Reach the farthest corner, so the wave always covers the whole button.
+  const radius = Math.hypot(Math.max(x, rect.width - x), Math.max(y, rect.height - y));
+
+  const wave = document.createElement("span");
+  wave.className = "sb-ripple";
+  wave.style.width = wave.style.height = `${radius * 2}px`;
+  wave.style.left = `${x - radius}px`;
+  wave.style.top = `${y - radius}px`;
+  // Earlier waves fade out quickly (they keep growing meanwhile), so rapid
+  // presses don't stack into a washed-out button. A WAAPI animation added
+  // later wins over the CSS one for opacity.
+  for (const older of Array.from(layer.children) as HTMLElement[]) {
+    if (older.dataset.leaving || !older.animate) continue;
+    older.dataset.leaving = "true";
+    const fade = older.animate([{ opacity: getComputedStyle(older).opacity }, { opacity: 0 }], {
+      duration: 180,
+      easing: "ease-out",
+      fill: "forwards",
+    });
+    fade.onfinish = () => older.remove();
+  }
+
+  const remove = () => wave.remove();
+  wave.addEventListener("animationend", remove, { once: true });
+  // Safety net when animations don't run (background tab, test env).
+  window.setTimeout(remove, 1000);
+  layer.appendChild(wave);
+
+  while (layer.childElementCount > MAX_RIPPLES) layer.firstElementChild?.remove();
+}
 
 export type ButtonVariant = "solid" | "flat" | "faded" | "shadow" | "bordered" | "ghost";
 export type ButtonColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
@@ -48,9 +98,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref,
   ) => {
-    const [ripples, setRipples] = useState<
-      { id: number; x: number; y: number; size: number; color: string }[]
-    >([]);
+    const rippleLayerRef = useRef<HTMLSpanElement>(null);
+    const { onPointerDown, ...buttonProps } = rest;
 
     const sizeClasses = {
       sm: "px-3 py-1.5 text-sm min-h-8",
@@ -128,54 +177,34 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       },
     };
 
-    const getRippleColor = () => {
-      if (variant === "solid") {
-        return color === "default" || color === "warning"
-          ? "rgba(0, 0, 0, 0.3)"
-          : "rgba(255, 255, 255, 0.4)";
+    const rippleEnabled = !disableAnimation && !disabled && !loading;
+
+    // Start the wave on press, not on release, so it feels immediate.
+    const handlePointerDown = (event: React.PointerEvent<HTMLButtonElement>) => {
+      onPointerDown?.(event);
+      if (rippleEnabled && event.button === 0 && rippleLayerRef.current) {
+        spawnRipple(rippleLayerRef.current, event.clientX, event.clientY);
       }
-      // Follow the theme tokens so a custom primary/secondary is respected
-      if (color === "primary") return "color-mix(in srgb, var(--color-primary) 30%, transparent)";
-      if (color === "secondary")
-        return "color-mix(in srgb, var(--color-secondary) 30%, transparent)";
-      if (color === "danger") return "rgba(239, 68, 68, 0.3)";
-      if (color === "success") return "rgba(34, 197, 94, 0.3)";
-      if (color === "warning") return "rgba(245, 158, 11, 0.3)";
-      return "rgba(107, 114, 128, 0.3)";
     };
 
-    const handleRippleClick = (event: MouseEvent<HTMLButtonElement>) => {
+    const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
       if (disabled || loading) return;
-      // disableAnimation only turns off the ripple; the click must still fire
-      if (!disableAnimation) spawnRipple(event);
+      // Keyboard activation (Enter/Space) has no pointer: ripple from the centre.
+      if (rippleEnabled && event.detail === 0 && rippleLayerRef.current) {
+        spawnRipple(rippleLayerRef.current);
+      }
       onClick?.(event);
-    };
-
-    const spawnRipple = (event: MouseEvent<HTMLButtonElement>) => {
-      const rect = event.currentTarget.getBoundingClientRect();
-      const size = Math.max(rect.width, rect.height);
-      const x = event.clientX - rect.left - size / 2;
-      const y = event.clientY - rect.top - size / 2;
-      const rippleColor = getRippleColor();
-
-      const id = Date.now() + Math.random();
-      const newRipple = { id, x, y, size, color: rippleColor };
-      setRipples((prev) => [...prev, newRipple]);
-
-      setTimeout(() => {
-        setRipples((prev) => prev.filter((r) => r.id !== id));
-      }, 600);
     };
 
     const baseClasses = `
     relative inline-flex items-center justify-center
     font-medium
-    transition-all duration-200 ease-in-out
+    transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-200 ease-out
     focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
     disabled:opacity-50 disabled:pointer-events-none
     overflow-hidden
     ${fullWidth ? "w-full" : ""}
-    ${!disableAnimation ? "transform hover:scale-[1.02] active:scale-[0.98]" : ""}
+    ${!disableAnimation ? "active:scale-[0.97]" : ""}
   `
       .replace(/\s+/g, " ")
       .trim();
@@ -191,12 +220,13 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     return (
       <button
-        {...rest}
+        {...buttonProps}
         ref={ref}
         type={type}
         aria-busy={loading || undefined}
         disabled={disabled || loading}
-        onClick={handleRippleClick}
+        onClick={handleClick}
+        onPointerDown={handlePointerDown}
         className={`sb 
         ${baseClasses}
         ${sizeClasses[size]}
@@ -209,22 +239,14 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           .trim()}
         style={style}
       >
-        {/* Ripple Effect */}
-        {!disableAnimation &&
-          ripples.map((ripple) => (
-            <span
-              key={ripple.id}
-              className="absolute animate-ping rounded-full pointer-events-none"
-              style={{
-                left: ripple.x,
-                top: ripple.y,
-                width: ripple.size,
-                height: ripple.size,
-                backgroundColor: ripple.color,
-                animationDuration: "600ms",
-              }}
-            />
-          ))}
+        {/* Ripple layer: waves are added here imperatively (see spawnRipple) */}
+        {!disableAnimation && (
+          <span
+            ref={rippleLayerRef}
+            aria-hidden="true"
+            className="absolute inset-0 overflow-hidden rounded-[inherit] pointer-events-none"
+          />
+        )}
 
         {/* Loading Spinner */}
         {loading && (
