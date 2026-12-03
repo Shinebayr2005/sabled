@@ -11,6 +11,43 @@
   --color-danger: #ef4444;
 }
 
+/*
+ * Docs dark mode. The docs UI is written with Tailwind's gray/white palette,
+ * so inverting those variables flips the whole site. sabled components don't
+ * use this palette; they switch through their own tokens on the same .dark
+ * class.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+.dark {
+  color-scheme: dark;
+  --color-white: #18181b;
+  --color-gray-50: #0c0c0e;
+  --color-gray-100: #1f1f23;
+  --color-gray-200: #2e2e33;
+  --color-gray-300: #3f3f46;
+  --color-gray-400: #71717a;
+  --color-gray-500: #a1a1aa;
+  --color-gray-600: #c4c4cc;
+  --color-gray-700: #dcdce0;
+  --color-gray-800: #ececef;
+  --color-gray-900: #fafafa;
+  --color-indigo-50: #1e1b4b;
+  --color-indigo-100: #312e81;
+  --color-violet-50: #2e1065;
+  --color-red-50: #3b0a14;
+}
+
+/* Code blocks are always dark: keep the original grays inside them. */
+.dark .code-block {
+  --color-white: #ffffff;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 5px;

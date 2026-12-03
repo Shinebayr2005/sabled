@@ -9,6 +9,17 @@
       content="sabled — a React + Tailwind CSS component library. Components, examples and API reference."
     />
     <title>sabled</title>
+    <script>
+      // Apply the saved (or OS) theme before first paint to avoid a flash.
+      (function () {
+        var t = null;
+        try {
+          t = localStorage.getItem("sabled-docs-theme");
+        } catch (e) {}
+        if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches))
+          document.documentElement.classList.add("dark");
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

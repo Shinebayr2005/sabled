@@ -1,5 +1,23 @@
+import { useEffect, useState } from "react";
 import { Button, Tooltip } from "sabled";
 import { version } from "sabled/package.json";
+
+const THEME_KEY = "sabled-docs-theme";
+
+/** Docs light/dark switch. Toggles `class="dark"` on <html>, which is all a
+ *  sabled app needs to do. The initial class is set in index.html. */
+const useDocsTheme = () => {
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", dark);
+    try {
+      localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
+    } catch {
+      /* storage unavailable: theme just won't persist */
+    }
+  }, [dark]);
+  return [dark, () => setDark((d) => !d)] as const;
+};
 
 interface HeaderProps {
   onMenuClick: () => void;
@@ -7,6 +25,7 @@ interface HeaderProps {
 }
 
 const Header: React.FC<HeaderProps> = ({ onMenuClick, sidebarOpen }) => {
+  const [dark, toggleDark] = useDocsTheme();
   return (
     <header className="fixed top-0 left-0 right-0 h-16 bg-white/95 backdrop-blur-sm border-b border-gray-200/80 z-50 flex items-center px-4 gap-3">
       {/* Sidebar toggle */}
@@ -71,6 +90,52 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick, sidebarOpen }) => {
 
       {/* External links */}
       <nav className="flex items-center gap-1">
+        <Tooltip
+          content={dark ? "Light mode" : "Dark mode"}
+          placement="bottom"
+          delay={200}
+          size="sm"
+        >
+          <button
+            type="button"
+            onClick={toggleDark}
+            aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+            aria-pressed={dark}
+            className="flex items-center justify-center w-9 h-9 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors"
+          >
+            {dark ? (
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4" strokeWidth={1.75} />
+                <path
+                  strokeLinecap="round"
+                  strokeWidth={1.75}
+                  d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                />
+              </svg>
+            ) : (
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={1.75}
+                  d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                />
+              </svg>
+            )}
+          </button>
+        </Tooltip>
         <Tooltip content="npm" placement="bottom" delay={200} size="sm">
           <a
             href="https://www.npmjs.com/package/sabled"
