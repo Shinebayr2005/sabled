@@ -95,6 +95,28 @@ function App() {
 }
 ```
 
+## 🌗 Theming and dark mode
+
+Colors are CSS variables. Override them from your own CSS — no provider needed:
+
+```css
+:root {
+  --color-primary: #3cd763; /* every primary-50…900 shade follows */
+  --color-danger: #e5484d;
+  --sb-font-family: "Inter", sans-serif; /* optional; defaults to the system font */
+}
+```
+
+Available colors: `primary`, `secondary`, `success`, `warning`, `danger`, `info` (each with `-foreground` and `-50` … `-900`), plus `default-50` … `-900`, `background`, `foreground`, `content1` … `content4`, `divider`.
+
+Dark mode is opt-in. Add `class="dark"` (or `data-theme="dark"`) to `<html>` or any ancestor:
+
+```html
+<html class="dark"></html>
+```
+
+sabled only styles its own elements: the injected stylesheet does not reset your page.
+
 ## 🎨 Message Variants (NEW!)
 
 The Message component now supports 5 different visual variants to match your design needs:

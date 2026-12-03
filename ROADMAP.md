@@ -41,8 +41,7 @@
 
 ### 2.2 Dark mode — zero setup хэвээр
 
-- Анхдагчаар `prefers-color-scheme` дагана.
-- `<html class="dark">` эсвэл `data-theme="dark"`-оор хүчээр солино.
+- **Opt-in:** `<html class="dark">` эсвэл `data-theme="dark"` (OS-ийг автоматаар дагахгүй).
 - Токенуудыг `:root` + `.dark` дээр дахин тодорхойлно; `@custom-variant dark` ашиглана.
 
 ### 2.3 Theme тохируулга (antd ConfigProvider-ийн оронд — Provider-гүй)
@@ -125,13 +124,14 @@ Console алдаа, хэвтээ overflow аль ч хуудсанд алга. �
 | 12  | Docs                  | Нүүр хуудас “17+ Components” (16 бий), “Tree-shakeable” гэж бичсэн (Алхам 4 хүртэл үнэн биш) | docs         | ✅                                                  |
 | 13  | Docs                  | Variants хэсгүүдэд код жишээ дутуу, өнгөний жишээ зарим өнгийг алгасдаг                      | docs (жижиг) | ✅ (Select-д secondary/warning өнгө алга → Алхам 6) |
 
-### Алхам 2 — Design token + Dark mode → **v0.4.0**
+### ✅ Алхам 2 — Design token + Dark mode → **v0.4.0** (2026-12-03)
 
-- [ ] Семантик токен (2.1): `background`, `foreground`, `content1-4`, `default-50…900`, өнгө бүр 50–900 + foreground
-- [ ] Шууд өнгийг токен руу (компонент бүрээр commit), дараа нь `PHASE_1_DEBT` → error
-- [ ] Dark mode (2.2): `prefers-color-scheme` + `.dark` / `data-theme`
-- [ ] Docs-д light/dark солигч, хуудас бүрийг dark дээр нүдээр шалгах
-- [ ] Preflight-ийг хэрэглэгчийн апп руу оруулахгүй болгох (компонентод хэрэгтэй reset-ийг scoped болгох)
+- [x] Семантик токен (2.1): `background`, `foreground`, `content1-4`, `default-50…900`, өнгө бүр (+ `info`) 50–900 + foreground. Shade-үүд `color-mix()`-ээр үндсэн өнгөнөөс гардаг тул `--color-primary`-г солиход бүгд дагана (`scripts/gen-tokens.mjs`)
+- [x] Шууд өнгийг токен руу (codemod), `no-raw-colors` → **error**. Solid дүүргэлт = үндсэн өнгө + `-foreground` (shade dark-д урвуу эргэдэг тул)
+- [x] Dark mode: `.dark` / `data-theme="dark"` (**opt-in** — OS-ийг автоматаар дагавал light апп дотор компонент харанхуй болох эрсдэлтэй тул 2.2-оос өөрчилсөн)
+- [x] Docs-д light/dark солигч; бүх компонент dark дээр шалгагдсан (Modal-ийн цагаан inline дэвсгэр олдож засагдсан)
+- [x] Preflight хасагдсан: `styles/reset.css` зөвхөн `.sb` элементүүдийг reset хийнэ. `/plain.html` (Tailwind-гүй host) дээр баталгаажсан
+- Bundle: 30.2 → **28.9 kB** (preflight + safelist хасагдсан), `{ Button }` 19.4 kB
 
 ### Алхам 3 — `setTheme()` + theme тохиргоо → **v0.4.x**
 
