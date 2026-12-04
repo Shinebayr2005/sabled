@@ -6,6 +6,9 @@ import { toLegacySize, type SbColor, type SbLegacySize, type SbSize } from "../.
 export type CheckboxSize = SbSize | SbLegacySize;
 export type CheckboxColor = SbColor;
 
+/** Inner parts of Checkbox that `classNames` can style. */
+export type CheckboxSlot = "base" | "input" | "label" | "helper";
+
 export interface CheckboxProps extends Omit<
   React.InputHTMLAttributes<HTMLInputElement>,
   "size" | "type"
@@ -21,6 +24,8 @@ export interface CheckboxProps extends Omit<
   isDisabled?: boolean;
   /** Called with the new checked state (simpler than onChange's event). */
   onValueChange?: (checked: boolean) => void;
+  /** Extra classes for inner parts (`className` styles the input itself). */
+  classNames?: Partial<Record<CheckboxSlot, string>>;
   helperText?: string;
   errorText?: string;
 }
@@ -37,6 +42,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       isDisabled = false,
       onValueChange,
       onChange,
+      classNames,
       helperText,
       errorText,
       className = "",
@@ -88,7 +94,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     const helperColor = error ? "text-danger-600" : "text-default-500";
 
     return (
-      <div className="sb flex flex-col">
+      <div className={`sb flex flex-col ${classNames?.base ?? ""}`}>
         <div className="flex items-start">
           <div className="flex items-center h-5">
             <input
@@ -100,7 +106,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
               ${getColorClasses()}
               ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}
               rounded border-2 focus:ring-2 focus:ring-opacity-20 transition-all duration-200
-              ${className}
+              ${className} ${classNames?.input ?? ""}
             `}
               disabled={disabled}
               checked={checked}
@@ -122,6 +128,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
                 text-sm font-medium cursor-pointer
                 ${disabled ? "opacity-50 cursor-not-allowed" : ""}
                 ${error ? "text-danger-600" : "text-default-700"}
+                ${classNames?.label ?? ""}
               `}
               >
                 {label}
@@ -131,7 +138,10 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
         </div>
 
         {helper && (
-          <p id={helperId} className={`sb mt-1 text-sm ${helperColor} ${label ? "ml-8" : ""}`}>
+          <p
+            id={helperId}
+            className={`sb mt-1 text-sm ${helperColor} ${label ? "ml-8" : ""} ${classNames?.helper ?? ""}`}
+          >
             {helper}
           </p>
         )}

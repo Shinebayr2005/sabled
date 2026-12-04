@@ -8,7 +8,12 @@ export type RadioColor = "default" | "primary" | "secondary" | "success" | "warn
 export type RadioVariant =
   "solid" | "bordered" | "light" | "ghost" | "flat" | "soft" | "outline-filled";
 
+/** Inner parts of Radio that `classNames` can style. */
+export type RadioSlot = "base" | "control" | "dot" | "label" | "description";
+
 interface RadioProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "type"> {
+  /** Extra classes for inner parts. */
+  classNames?: Partial<Record<RadioSlot, string>>;
   value: string;
   children?: React.ReactNode;
   size?: RadioSize;
@@ -30,6 +35,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
       description,
       isDisabled,
       className = "",
+      classNames,
       onChange,
       id,
       ...props
@@ -492,7 +498,9 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
     };
 
     return (
-      <div className={`sb flex items-start ${sizeClasses.container} ${className}`}>
+      <div
+        className={`sb flex items-start ${sizeClasses.container} ${className} ${classNames?.base ?? ""}`}
+      >
         <div className="relative flex items-center flex-shrink-0">
           {/* Hidden native radio */}
           <input
@@ -524,6 +532,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
               transform-gpu
               ${isChecked ? "scale-105" : "scale-100"}
               ${!finalDisabled ? "hover:scale-105 active:scale-95" : ""}
+              ${classNames?.control ?? ""}
             `}
             onClick={handleClick}
             aria-hidden="true"
@@ -537,6 +546,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
                 transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]
                 transform-gpu
                 ${isChecked ? "scale-100 opacity-100" : "scale-0 opacity-0"}
+                ${classNames?.dot ?? ""}
               `}
             />
           </div>
@@ -557,6 +567,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
                 block 
                 select-none
                 leading-tight
+                ${classNames?.label ?? ""}
               `}
             >
               {children}
@@ -570,6 +581,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
                   mt-1 
                   leading-relaxed
                   ${finalDisabled ? "opacity-50" : ""}
+                  ${classNames?.description ?? ""}
                 `}
               >
                 {description}

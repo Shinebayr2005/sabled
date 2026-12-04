@@ -6,4 +6,5 @@ export type {
   TooltipColor,
   TooltipVariant,
   TooltipSize,
+  TooltipSlot,
 } from "./Tooltip";

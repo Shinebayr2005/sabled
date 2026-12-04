@@ -4,7 +4,13 @@ import React, { useState, useEffect, useId, useRef } from "react";
 import Button, { ButtonColor, ButtonVariant } from "../button/Button";
 import { useFocusTrap } from "../../hooks/useFocusTrap";
 
+/** Inner parts of the confirm dialog that `classNames` can style. */
+export type ConfirmSlot =
+  "backdrop" | "base" | "icon" | "title" | "content" | "actions" | "closeButton";
+
 export interface ConfirmProps {
+  /** Extra classes for inner parts. */
+  classNames?: Partial<Record<ConfirmSlot, string>>;
   title?: string;
   content?: string;
   /**
@@ -45,6 +51,7 @@ const Confirm: React.FC<ConfirmProps> = ({
   width = 400,
   className = "",
   overlayClassName = "",
+  classNames,
   showIcon = true,
   icon,
   type = "default",
@@ -181,7 +188,7 @@ const Confirm: React.FC<ConfirmProps> = ({
     <div
       className={`sb fixed inset-0 flex items-center justify-center backdrop-blur-sm bg-overlay/50 z-50 transition-opacity duration-300 ${
         visible ? "opacity-100" : "opacity-0"
-      } ${overlayClassName}`}
+      } ${overlayClassName} ${classNames?.backdrop ?? ""}`}
       style={{ overscrollBehavior: "none", overflow: "hidden" }}
     >
       {/* Backdrop: click outside to cancel (keyboard users have Escape); it also
@@ -202,7 +209,7 @@ const Confirm: React.FC<ConfirmProps> = ({
         aria-describedby={content ? contentId : undefined}
         className={`relative bg-content1 border border-default-200 p-6 rounded-lg transform transition-transform duration-300 max-h-[90vh] overflow-y-auto ${
           visible ? "scale-100" : "scale-90"
-        } ${className}`}
+        } ${className} ${classNames?.base ?? ""}`}
         style={{ width: widthStyle }}
       >
         {closable && (
@@ -210,7 +217,7 @@ const Confirm: React.FC<ConfirmProps> = ({
             type="button"
             aria-label="Close"
             onClick={() => cancel()}
-            className="sb absolute top-4 right-4 text-default-400 hover:text-default-600 text-xl leading-none"
+            className={`sb absolute top-4 right-4 text-default-400 hover:text-default-600 text-xl leading-none ${classNames?.closeButton ?? ""}`}
             style={{ position: "absolute", top: "16px", right: "16px" }}
           >
             ×
@@ -218,23 +225,31 @@ const Confirm: React.FC<ConfirmProps> = ({
         )}
 
         <div className="flex items-start gap-4">
-          {showIcon && <div className="flex-shrink-0 mt-1">{getTypeIcon()}</div>}
+          {showIcon && (
+            <div className={`flex-shrink-0 mt-1 ${classNames?.icon ?? ""}`}>{getTypeIcon()}</div>
+          )}
 
           <div className="flex-1">
             {title && (
-              <h3 id={titleId} className="sb text-lg font-bold mb-2 text-default-900 pr-8">
+              <h3
+                id={titleId}
+                className={`sb text-lg font-bold mb-2 text-default-900 pr-8 ${classNames?.title ?? ""}`}
+              >
                 {title}
               </h3>
             )}
             {content && (
-              <p id={contentId} className="sb text-default-700 mb-6 leading-relaxed">
+              <p
+                id={contentId}
+                className={`sb text-default-700 mb-6 leading-relaxed ${classNames?.content ?? ""}`}
+              >
                 {content}
               </p>
             )}
           </div>
         </div>
 
-        <div className="flex justify-end space-x-3 mt-6">
+        <div className={`flex justify-end space-x-3 mt-6 ${classNames?.actions ?? ""}`}>
           <Button
             data-autofocus={type === "danger" ? true : undefined}
             onClick={() => cancel()}

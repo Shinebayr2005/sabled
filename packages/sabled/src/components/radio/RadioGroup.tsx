@@ -32,7 +32,12 @@ export const useRadioGroup = () => {
   return context;
 };
 
+/** Inner parts of RadioGroup that `classNames` can style. */
+export type RadioGroupSlot = "base" | "label" | "wrapper" | "description" | "errorMessage";
+
 interface RadioGroupProps {
+  /** Extra classes for inner parts. */
+  classNames?: Partial<Record<RadioGroupSlot, string>>;
   children: React.ReactNode;
   value?: string;
   defaultValue?: string;
@@ -71,6 +76,7 @@ const RadioGroup: React.FC<RadioGroupProps> = ({
   description,
   errorMessage,
   className = "",
+  classNames,
 }) => {
   const disabled = disabledProp || isDisabled;
   const [internalValue, setInternalValue] = useState(defaultValue || "");
@@ -126,7 +132,7 @@ const RadioGroup: React.FC<RadioGroupProps> = ({
 
   return (
     <RadioGroupContext.Provider value={contextValue}>
-      <div className={`sb w-full ${className}`}>
+      <div className={`sb w-full ${className} ${classNames?.base ?? ""}`}>
         {/* Group Label */}
         {label && (
           <div className="mb-4">
@@ -135,7 +141,7 @@ const RadioGroup: React.FC<RadioGroupProps> = ({
               id={`${groupName}-label`}
               className={`block text-sm font-semibold transition-colors duration-200 ${
                 isInvalid ? "text-danger-600" : "text-default-800"
-              }`}
+              } ${classNames?.label ?? ""}`}
             >
               {label}
               {isRequired && (
@@ -147,7 +153,7 @@ const RadioGroup: React.FC<RadioGroupProps> = ({
             {description && (
               <p
                 id={`${groupName}-description`}
-                className="sb text-xs text-default-600 mt-1 leading-relaxed"
+                className={`sb text-xs text-default-600 mt-1 leading-relaxed ${classNames?.description ?? ""}`}
               >
                 {description}
               </p>
@@ -160,6 +166,7 @@ const RadioGroup: React.FC<RadioGroupProps> = ({
           className={`
     ${orientationClasses[orientation]} 
     ${orientation === "vertical" ? variantSpacing[variant] : "gap-4"}
+    ${classNames?.wrapper ?? ""}
   `}
           role="radiogroup"
           aria-labelledby={label ? `${groupName}-label` : undefined}
@@ -181,7 +188,7 @@ const RadioGroup: React.FC<RadioGroupProps> = ({
         {isInvalid && errorMessage && (
           <p
             id={`${groupName}-error`}
-            className="sb mt-3 text-xs text-danger-600 transition-colors duration-200 flex items-center gap-1"
+            className={`sb mt-3 text-xs text-danger-600 transition-colors duration-200 flex items-center gap-1 ${classNames?.errorMessage ?? ""}`}
           >
             <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
               <path

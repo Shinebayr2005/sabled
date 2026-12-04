@@ -5,4 +5,5 @@ export type {
   TextareaColor,
   TextareaSize,
   TextareaRadius,
+  TextareaSlot,
 } from "./Textarea";

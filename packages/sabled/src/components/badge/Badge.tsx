@@ -8,7 +8,12 @@ export type BadgeSize = "sm" | "md" | "lg";
 export type BadgeRadius = "none" | "sm" | "md" | "lg" | "full";
 export type BadgePlacement = "top-right" | "top-left" | "bottom-right" | "bottom-left";
 
+/** Inner parts of Badge that `classNames` can style. */
+export type BadgeSlot = "base" | "badge";
+
 export interface BadgeProps {
+  /** Extra classes for inner parts (`className` styles the badge). */
+  classNames?: Partial<Record<BadgeSlot, string>>;
   children?: React.ReactNode;
   variant?: BadgeVariant;
   color?: BadgeColor;
@@ -31,6 +36,7 @@ const Badge: React.FC<BadgeProps> = ({
   size = "md",
   radius = "md",
   className = "",
+  classNames,
   content,
   showOutline = false,
   isOneChar = false,
@@ -130,7 +136,7 @@ const Badge: React.FC<BadgeProps> = ({
   // If badge is used as wrapper (with children)
   if (children && content !== undefined) {
     return (
-      <div className="relative inline-flex z-10">
+      <div className={`relative inline-flex z-10 ${classNames?.base ?? ""}`}>
         {children}
         {!isInvisible && (
           <span
@@ -143,6 +149,7 @@ const Badge: React.FC<BadgeProps> = ({
               ${animationClasses}
               ${outlineClasses}
               ${className}
+              ${classNames?.badge ?? ""}
               z-10
             `
               .replace(/\s+/g, " ")
@@ -165,6 +172,7 @@ const Badge: React.FC<BadgeProps> = ({
         ${animationClasses}
         ${outlineClasses}
         ${className}
+        ${classNames?.badge ?? ""}
       `
         .replace(/\s+/g, " ")
         .trim()}

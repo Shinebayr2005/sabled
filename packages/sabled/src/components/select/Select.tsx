@@ -14,7 +14,12 @@ interface SelectOption {
   icon?: React.ReactNode;
 }
 
-interface SelectProps {
+/** Inner parts of Select that `classNames` can style. */
+export type SelectSlot = "base" | "label" | "trigger" | "value" | "listbox" | "option" | "helper";
+
+export interface SelectProps {
+  /** Extra classes for inner parts (`className` styles the trigger). */
+  classNames?: Partial<Record<SelectSlot, string>>;
   options: SelectOption[];
   value?: string | number | (string | number)[];
   defaultValue?: string | number | (string | number)[];
@@ -79,6 +84,7 @@ const Select: React.FC<SelectProps> = ({
   noOptionsText = "No options found",
   className = "",
   dropdownClassName = "",
+  classNames,
   minWidth = 100,
   maxWidth = "100%",
   id,
@@ -545,13 +551,16 @@ const Select: React.FC<SelectProps> = ({
   };
 
   return (
-    <div className={`sb relative ${fullWidth ? "w-full" : "inline-block"}`} ref={selectRef}>
+    <div
+      className={`sb relative ${fullWidth ? "w-full" : "inline-block"} ${classNames?.base ?? ""}`}
+      ref={selectRef}
+    >
       {label && (
         // Not a <label>: it can't target the combobox div. The combobox is
         // named through aria-labelledby instead.
         <span
           id={labelId}
-          className={`block text-sm font-medium mb-2 ${labelColor} transition-colors duration-200`}
+          className={`block text-sm font-medium mb-2 ${labelColor} transition-colors duration-200 ${classNames?.label ?? ""}`}
         >
           {label}
         </span>
@@ -567,6 +576,7 @@ const Select: React.FC<SelectProps> = ({
           flex items-center justify-between
           outline-none
           ${className}
+          ${classNames?.trigger ?? ""}
         `}
         style={getSelectStyles()}
         onClick={handleToggle}
@@ -594,7 +604,7 @@ const Select: React.FC<SelectProps> = ({
         id={baseId}
       >
         <span
-          className={`flex-1 truncate ${displayValue ? "text-default-900" : "text-default-600"}`}
+          className={`flex-1 truncate ${displayValue ? "text-default-900" : "text-default-600"} ${classNames?.value ?? ""}`}
         >
           {loading ? (
             <div className="flex items-center gap-2">
@@ -697,7 +707,7 @@ const Select: React.FC<SelectProps> = ({
             ref={dropdownRef}
             className={`sb z-[1050] bg-content1 border border-default-200 rounded-lg shadow-xl overflow-hidden backdrop-blur-sm transform transition-all duration-200 ease-out ${
               isOpen ? "opacity-100 translate-y-0 scale-100" : "opacity-0 -translate-y-1 scale-95"
-            } ${dropdownClassName}`}
+            } ${dropdownClassName} ${classNames?.listbox ?? ""}`}
             style={getDropdownStyles()}
             id={listboxId}
             role="listbox"
@@ -801,6 +811,7 @@ const Select: React.FC<SelectProps> = ({
                       ${isSelected ? "bg-primary-50 text-primary-700" : "text-default-900"}
                       ${isHighlighted ? "bg-default-100" : ""}
                       ${isSelected ? "border-l-4 border-primary-500" : "border-l-4 border-transparent"}
+                      ${classNames?.option ?? ""}
                     `}
                       onClick={() => !option.disabled && handleSelect(option.value)}
                       // Focus normally stays on the combobox (aria-activedescendant);
@@ -865,7 +876,7 @@ const Select: React.FC<SelectProps> = ({
       )}
 
       {(helperText || errorText) && (
-        <p id={helperId} className={`sb mt-1 text-sm ${helperColor}`}>
+        <p id={helperId} className={`sb mt-1 text-sm ${helperColor} ${classNames?.helper ?? ""}`}>
           {error && errorText ? errorText : helperText}
         </p>
       )}

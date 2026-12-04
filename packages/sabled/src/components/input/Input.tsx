@@ -7,6 +7,17 @@ export type InputSize = "sm" | "md" | "lg";
 export type InputColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 export type InputRadius = "none" | "sm" | "md" | "lg" | "full";
 
+/** Inner parts of Input that `classNames` can style. */
+export type InputSlot =
+  | "base"
+  | "label"
+  | "inputWrapper"
+  | "input"
+  | "startContent"
+  | "endContent"
+  | "clearButton"
+  | "helper";
+
 export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
   variant?: InputVariant;
   size?: InputSize;
@@ -27,6 +38,8 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
   onValueChange?: (value: string) => void;
   /** Called after the clear button empties the field. */
   onClear?: () => void;
+  /** Extra classes for inner parts, e.g. { label: "uppercase", input: "font-mono" }. */
+  classNames?: Partial<Record<InputSlot, string>>;
 }
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
@@ -53,6 +66,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
       onChange,
       onValueChange,
       onClear,
+      classNames,
       onFocus,
       onBlur,
       id,
@@ -223,17 +237,17 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
       .trim();
 
     return (
-      <div className={`sb ${fullWidth ? "w-full" : ""} ${className}`}>
+      <div className={`sb ${fullWidth ? "w-full" : ""} ${className} ${classNames?.base ?? ""}`}>
         {label && (
-          <label htmlFor={inputId} className={labelClasses}>
+          <label htmlFor={inputId} className={`${labelClasses} ${classNames?.label ?? ""}`}>
             {label}
           </label>
         )}
 
-        <div className="relative flex items-center">
+        <div className={`relative flex items-center ${classNames?.inputWrapper ?? ""}`}>
           {startContent && (
             <div
-              className={`absolute left-3 flex items-center justify-center ${sizeClasses[size].content} text-default-500 pointer-events-none z-10`}
+              className={`absolute left-3 flex items-center justify-center ${sizeClasses[size].content} text-default-500 pointer-events-none z-10 ${classNames?.startContent ?? ""}`}
             >
               {startContent}
             </div>
@@ -253,6 +267,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             ${inputClasses}
             ${startContent ? sizeClasses[size].startPadding : ""}
             ${endContent || (clearable && hasValue) ? sizeClasses[size].endPadding : ""}
+            ${classNames?.input ?? ""}
           `
               .replace(/\s+/g, " ")
               .trim()}
@@ -274,7 +289,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
                   type="button"
                   aria-label="Clear"
                   onClick={handleClear}
-                  className={`sb ${sizeClasses[size].content} text-default-400 hover:text-default-600 transition-colors p-0.5 rounded flex items-center justify-center`}
+                  className={`sb ${sizeClasses[size].content} text-default-400 hover:text-default-600 transition-colors p-0.5 rounded flex items-center justify-center ${classNames?.clearButton ?? ""}`}
                 >
                   <svg
                     width="16"
@@ -291,7 +306,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
               )}
               {endContent && (
                 <div
-                  className={`${sizeClasses[size].content} text-default-500 flex items-center justify-center`}
+                  className={`${sizeClasses[size].content} text-default-500 flex items-center justify-center ${classNames?.endContent ?? ""}`}
                 >
                   {endContent}
                 </div>
@@ -305,7 +320,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             id={helperId}
             className={`${sizeClasses[size].description} ${
               showError ? "text-danger-600" : "text-default-500"
-            }`}
+            } ${classNames?.helper ?? ""}`}
           >
             {showError ? errorMessage : description}
           </div>

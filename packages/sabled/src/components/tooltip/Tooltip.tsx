@@ -10,7 +10,12 @@ type TooltipColor = "default" | "primary" | "secondary" | "success" | "warning" 
 type TooltipVariant = "solid" | "bordered" | "light" | "flat" | "shadow";
 type TooltipSize = "sm" | "md" | "lg";
 
+/** Inner parts of Tooltip that `classNames` can style. */
+export type TooltipSlot = "base" | "content" | "arrow";
+
 interface TooltipProps {
+  /** Extra classes for inner parts (`className` styles the positioned layer). */
+  classNames?: Partial<Record<TooltipSlot, string>>;
   content: React.ReactNode;
   children: React.ReactNode;
   placement?: TooltipPlacement;
@@ -40,6 +45,7 @@ const Tooltip: React.FC<TooltipProps> = ({
   variant = "solid",
   size = "md",
   className = "",
+  classNames,
   isDisabled = false,
   maxWidth = "210px",
   animationDuration,
@@ -192,7 +198,7 @@ const Tooltip: React.FC<TooltipProps> = ({
 
     return (
       <div
-        className={`absolute z-20 rotate-45 ${sizeMap[size]} ${bg} ${borderColor} ${edgeMap[actualPlacement]} ${placementMap[actualPlacement]}`}
+        className={`absolute z-20 rotate-45 ${sizeMap[size]} ${bg} ${borderColor} ${edgeMap[actualPlacement]} ${placementMap[actualPlacement]} ${classNames?.arrow ?? ""}`}
         style={{ clipPath: clipMap[actualPlacement] }}
         aria-hidden="true"
       />
@@ -386,6 +392,7 @@ const Tooltip: React.FC<TooltipProps> = ({
             ${getAnimationClasses()}
             ${getTransformOrigin()}
             ${className}
+            ${classNames?.base ?? ""}
           `}
             style={{
               ...getPositionStyle(),
@@ -403,6 +410,7 @@ const Tooltip: React.FC<TooltipProps> = ({
                 rounded-lg backdrop-blur-sm border break-words relative z-10
                 ${getColorClasses()}
                 ${getSizeClasses()}
+                ${classNames?.content ?? ""}
               `}
               >
                 {content}

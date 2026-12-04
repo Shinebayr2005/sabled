@@ -22,7 +22,15 @@ const unlockBodyScroll = () => {
   }
 };
 
+/** Inner parts of Modal that `classNames` can style. */
+export type ModalSlot =
+  "backdrop" | "base" | "header" | "title" | "closeButton" | "body" | "footer";
+
 export interface ModalProps {
+  /** Extra classes for the dialog panel. */
+  className?: string;
+  /** Extra classes for inner parts. */
+  classNames?: Partial<Record<ModalSlot, string>>;
   isOpen: boolean;
   onClose: () => void;
   title?: string;
@@ -44,6 +52,8 @@ const Modal: React.FC<ModalProps> = ({
   closeOnOverlayClick = true,
   closeOnEscape = true,
   showCloseButton = true,
+  className = "",
+  classNames,
 }) => {
   const size = toLegacySize<"small" | "medium" | "large" | "xlarge">(sizeProp);
   const modalRef = useRef<HTMLDivElement>(null);
@@ -145,7 +155,7 @@ const Modal: React.FC<ModalProps> = ({
     <div
       className={`sb fixed inset-0 z-50 flex items-center justify-center p-4 transition-all duration-300 ease-out ${
         !isAnimating ? "bg-overlay/60 backdrop-blur-md" : "bg-overlay/0 backdrop-blur-none"
-      }`}
+      } ${classNames?.backdrop ?? ""}`}
     >
       {/* Backdrop: mouse users can click outside to close; keyboard users have Escape. */}
       <div
@@ -166,17 +176,20 @@ const Modal: React.FC<ModalProps> = ({
               ? "scale-100 opacity-100 translate-y-0"
               : "scale-95 opacity-0 translate-y-4"
           }
+          ${className} ${classNames?.base ?? ""}
         `}
       >
         {/* Header */}
         {(title || showCloseButton) && (
-          <div className="flex items-center justify-between p-6 border-b border-default-200/80 bg-gradient-to-r from-default-50/50 to-content1/50 rounded-t-xl">
+          <div
+            className={`flex items-center justify-between p-6 border-b border-default-200/80 bg-gradient-to-r from-default-50/50 to-content1/50 rounded-t-xl ${classNames?.header ?? ""}`}
+          >
             {title && (
               <h2
                 id={titleId}
                 className={`sb text-xl font-bold text-default-900 transition-all duration-400 ease-out ${
                   !isAnimating ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
-                }`}
+                } ${classNames?.title ?? ""}`}
                 style={{ transitionDelay: !isAnimating ? "100ms" : "0ms" }}
               >
                 {title}
@@ -189,7 +202,7 @@ const Modal: React.FC<ModalProps> = ({
                 onClick={() => requestClose()}
                 className={`sb text-default-400 hover:text-default-600 transition-all duration-400 ease-out p-1 rounded-full hover:bg-default-100 active:scale-95 ${
                   !isAnimating ? "opacity-100 scale-100" : "opacity-0 scale-75"
-                }`}
+                } ${classNames?.closeButton ?? ""}`}
                 style={{ transitionDelay: !isAnimating ? "150ms" : "0ms" }}
               >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -209,7 +222,7 @@ const Modal: React.FC<ModalProps> = ({
         <div
           className={`p-6 overflow-y-auto max-h-[calc(90vh-8rem)] custom-scrollbar transition-all duration-400 ease-out ${
             !isAnimating ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-          }`}
+          } ${classNames?.body ?? ""}`}
           style={{ transitionDelay: !isAnimating ? "200ms" : "0ms" }}
         >
           {children}
@@ -220,7 +233,7 @@ const Modal: React.FC<ModalProps> = ({
           <div
             className={`border-t border-default-200/80 p-6 bg-gradient-to-r from-default-50/50 to-content1/50 rounded-b-xl transition-all duration-400 ease-out ${
               !isAnimating ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            }`}
+            } ${classNames?.footer ?? ""}`}
             style={{ transitionDelay: !isAnimating ? "250ms" : "0ms" }}
           >
             {footer}

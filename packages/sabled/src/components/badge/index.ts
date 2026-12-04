@@ -6,4 +6,5 @@ export type {
   BadgeSize,
   BadgeRadius,
   BadgePlacement,
+  BadgeSlot,
 } from "./Badge";

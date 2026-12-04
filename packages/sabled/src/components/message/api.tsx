@@ -39,6 +39,9 @@ interface MessageConfig {
   };
   onClose?: () => void;
   persistent?: boolean;
+  /** Extra classes for inner parts of the message. */
+  classNames?: import("./Message").MessageProps["classNames"];
+  className?: string;
   priority?: "low" | "normal" | "high";
 }
 
@@ -54,23 +57,24 @@ const VALID_POSITIONS: ValidPosition[] = [
   "bottom",
 ];
 
-const defaultConfig: Required<Omit<MessageConfig, "text" | "description" | "action" | "onClose">> =
-  {
-    type: "info",
-    variant: "default",
-    duration: 4000,
-    position: "top-right",
-    closable: true,
-    size: "medium",
-    showIcon: true,
-    bordered: false,
-    rounded: "lg",
-    maxCount: 5,
-    pauseOnHover: true,
-    showProgress: false,
-    persistent: false,
-    priority: "normal",
-  };
+const defaultConfig: Required<
+  Omit<MessageConfig, "text" | "description" | "action" | "onClose" | "className" | "classNames">
+> = {
+  type: "info",
+  variant: "default",
+  duration: 4000,
+  position: "top-right",
+  closable: true,
+  size: "medium",
+  showIcon: true,
+  bordered: false,
+  rounded: "lg",
+  maxCount: 5,
+  pauseOnHover: true,
+  showProgress: false,
+  persistent: false,
+  priority: "normal",
+};
 
 const getContainer = (position: string) => {
   if (typeof document === "undefined") return;

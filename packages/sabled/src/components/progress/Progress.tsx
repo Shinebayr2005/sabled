@@ -7,7 +7,12 @@ type ProgressSize = "sm" | "md" | "lg";
 type ProgressColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 type ProgressRadius = "none" | "sm" | "md" | "lg" | "full";
 
+/** Inner parts of Progress that `classNames` can style. */
+export type ProgressSlot = "base" | "label" | "value" | "track" | "indicator";
+
 interface BaseProgressProps {
+  /** Extra classes for inner parts. */
+  classNames?: Partial<Record<ProgressSlot, string>>;
   value?: number;
   minValue?: number;
   maxValue?: number;
@@ -48,6 +53,7 @@ const Progress: React.FC<ProgressProps> = (props) => {
     radius = "full",
     variant = "solid",
     className = "",
+    classNames,
     isIndeterminate = false,
     isDisabled = false,
     label,
@@ -300,7 +306,7 @@ const Progress: React.FC<ProgressProps> = (props) => {
     <div
       className={`sb ${isVertical ? "h-full w-fit" : "w-full"} ${className} ${
         isDisabled ? "opacity-50" : ""
-      }`}
+      } ${classNames?.base ?? ""}`}
     >
       {(label || showValueLabel || valueLabel) && (
         <div
@@ -309,9 +315,11 @@ const Progress: React.FC<ProgressProps> = (props) => {
           } mb-2`}
         >
           {/* empty span keeps the value right-aligned when there is no label */}
-          <span className="text-sm font-medium text-default-700">{label}</span>
+          <span className={`text-sm font-medium text-default-700 ${classNames?.label ?? ""}`}>
+            {label}
+          </span>
           {(showValueLabel || valueLabel) && (
-            <span className="text-sm text-default-500">
+            <span className={`text-sm text-default-500 ${classNames?.value ?? ""}`}>
               {valueLabel || `${Math.round(percentage)}%`}
             </span>
           )}
@@ -328,6 +336,7 @@ const Progress: React.FC<ProgressProps> = (props) => {
         ${getTrackClasses()}
         overflow-hidden relative
         ${variant === "flat" ? "bg-opacity-20" : ""}
+        ${classNames?.track ?? ""}
       `}
       >
         <div
@@ -342,6 +351,7 @@ const Progress: React.FC<ProgressProps> = (props) => {
             ${isIndeterminate ? "animate-pulse" : ""}
             ${isStriped ? "bg-striped" : ""}
             relative overflow-hidden
+            ${classNames?.indicator ?? ""}
             ${variant === "solid" ? "shadow-sm" : ""}
             ${variant === "flat" ? "opacity-70" : ""}
             ${variant === "light" ? "opacity-85" : ""}

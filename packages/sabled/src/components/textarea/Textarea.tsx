@@ -7,6 +7,9 @@ export type TextareaSize = "sm" | "md" | "lg";
 export type TextareaColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 export type TextareaRadius = "none" | "sm" | "md" | "lg" | "full";
 
+/** Inner parts of Textarea that `classNames` can style. */
+export type TextareaSlot = "base" | "label" | "textarea" | "helper" | "counter";
+
 export interface TextareaProps extends Omit<
   React.TextareaHTMLAttributes<HTMLTextAreaElement>,
   "size"
@@ -30,6 +33,8 @@ export interface TextareaProps extends Omit<
   maxRows?: number;
   /** Called with the new text on every change (simpler than onChange's event). */
   onValueChange?: (value: string) => void;
+  /** Extra classes for inner parts. */
+  classNames?: Partial<Record<TextareaSlot, string>>;
 }
 
 const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
@@ -57,6 +62,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       defaultValue,
       onChange,
       onValueChange,
+      classNames,
       onFocus,
       onBlur,
       id,
@@ -192,9 +198,9 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       .trim();
 
     return (
-      <div className={`sb ${fullWidth ? "w-full" : ""} ${className}`}>
+      <div className={`sb ${fullWidth ? "w-full" : ""} ${className} ${classNames?.base ?? ""}`}>
         {label && (
-          <label htmlFor={textareaId} className={labelClasses}>
+          <label htmlFor={textareaId} className={`${labelClasses} ${classNames?.label ?? ""}`}>
             {label}
           </label>
         )}
@@ -211,7 +217,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           required={isRequired}
           rows={minRows}
           maxLength={maxLength}
-          className={`sb ${textareaClasses}`}
+          className={`sb ${textareaClasses} ${classNames?.textarea ?? ""}`}
           style={{
             maxHeight: maxRows ? `${maxRows * 1.5}rem` : undefined,
           }}
@@ -229,13 +235,13 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         <div className="flex justify-between items-start mt-1.5">
           <div
             id={helperId}
-            className={`${sizeClasses[size].description} ${showError ? "text-danger-600" : "text-default-500"}`}
+            className={`${sizeClasses[size].description} ${showError ? "text-danger-600" : "text-default-500"} ${classNames?.helper ?? ""}`}
           >
             {showError ? errorMessage : description}
           </div>
           {showCharCount && maxLength && (
             <div
-              className={`text-sm ${charCount > maxLength * 0.9 ? "text-danger-500" : "text-default-500"}`}
+              className={`text-sm ${charCount > maxLength * 0.9 ? "text-danger-500" : "text-default-500"} ${classNames?.counter ?? ""}`}
             >
               {charCount}/{maxLength}
             </div>

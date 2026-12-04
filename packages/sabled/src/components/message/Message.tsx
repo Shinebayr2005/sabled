@@ -3,7 +3,12 @@ import "./styles.css";
 import React, { useEffect, useState, useRef, useMemo } from "react";
 import { toLegacySize } from "../../utils/props";
 
+/** Inner parts of Message that `classNames` can style. */
+export type MessageSlot = "base" | "icon" | "title" | "description" | "action" | "closeButton";
+
 export interface MessageProps {
+  /** Extra classes for inner parts. */
+  classNames?: Partial<Record<MessageSlot, string>>;
   id: number;
   text?: string;
   description?: string;
@@ -43,6 +48,7 @@ const Message: React.FC<MessageProps> = ({
   closable = true,
   size: sizeProp = "md",
   className = "",
+  classNames,
   style,
   position = "top-right",
   showIcon = true,
@@ -432,7 +438,7 @@ const Message: React.FC<MessageProps> = ({
 
     return (
       <div className={iconStyles.container}>
-        <div className={iconStyles.icon}>
+        <div className={`${iconStyles.icon} ${classNames?.icon ?? ""}`}>
           {kind === "loading" ? (
             <span
               className="block h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent"
@@ -468,6 +474,7 @@ const Message: React.FC<MessageProps> = ({
       data-message-id={id}
       className={`sb 
         ${className}
+        ${classNames?.base ?? ""}
         transform transition-all duration-300 ease-out
         ${
           visible
@@ -509,19 +516,25 @@ const Message: React.FC<MessageProps> = ({
           {getTypeIcon()}
           <div className="flex flex-col flex-1 min-w-0">
             {text && (
-              <div id={`message-title-${id}`} className="font-semibold leading-tight text-current">
+              <div
+                id={`message-title-${id}`}
+                className={`font-semibold leading-tight text-current ${classNames?.title ?? ""}`}
+              >
                 {text}
               </div>
             )}
             {description && (
-              <div id={`message-desc-${id}`} className="text-sm opacity-90 mt-1 leading-relaxed">
+              <div
+                id={`message-desc-${id}`}
+                className={`text-sm opacity-90 mt-1 leading-relaxed ${classNames?.description ?? ""}`}
+              >
                 {description}
               </div>
             )}
             {action && (
               <button
                 onClick={action.onClick}
-                className="sb mt-2 text-xs font-medium underline hover:no-underline focus:outline-none focus:ring-2 focus:ring-current focus:ring-opacity-50 rounded"
+                className={`sb mt-2 text-xs font-medium underline hover:no-underline focus:outline-none focus:ring-2 focus:ring-current focus:ring-opacity-50 rounded ${classNames?.action ?? ""}`}
               >
                 {action.label}
               </button>
@@ -536,7 +549,7 @@ const Message: React.FC<MessageProps> = ({
               variant === "solid"
                 ? "text-current opacity-80 hover:opacity-100 hover:bg-content1/20"
                 : "text-current opacity-60 hover:opacity-100 hover:bg-overlay/10"
-            }`}
+            } ${classNames?.closeButton ?? ""}`}
             onClick={(e) => {
               e.stopPropagation();
               // onDismiss: the user closed it; onClose fires for every close.

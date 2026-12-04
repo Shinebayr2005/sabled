@@ -6,6 +6,9 @@ export type CardVariant = "flat" | "faded" | "bordered" | "shadow";
 export type CardSize = "sm" | "md" | "lg";
 export type CardRadius = "none" | "sm" | "md" | "lg" | "xl";
 
+/** Inner parts of Card that `classNames` can style. */
+export type CardSlot = "base" | "header" | "body" | "footer";
+
 export interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onClick"> {
   children: React.ReactNode;
   variant?: CardVariant;
@@ -18,6 +21,8 @@ export interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "o
   isFooterBlurred?: boolean;
   onClick?: () => void;
   header?: React.ReactNode;
+  /** Extra classes for inner parts. */
+  classNames?: Partial<Record<CardSlot, string>>;
   footer?: React.ReactNode;
   shadow?: "none" | "sm" | "md" | "lg" | "xl";
   fullWidth?: boolean;
@@ -30,6 +35,7 @@ const Card: React.FC<CardProps> = ({
   size = "md",
   radius = "lg",
   className = "",
+  classNames,
   isHoverable = false,
   isPressable = false,
   isBlurred = false,
@@ -95,6 +101,7 @@ const Card: React.FC<CardProps> = ({
         ${pressableClasses}
         ${blurClasses}
         ${className}
+        ${classNames?.base ?? ""}
       `
         .replace(/\s+/g, " ")
         .trim()}
@@ -115,17 +122,17 @@ const Card: React.FC<CardProps> = ({
     >
       {header && (
         <div
-          className={`border-b border-default-200/80 px-4 py-3 ${isFooterBlurred ? "backdrop-blur-md bg-content1/70" : "bg-default-50/50"}`}
+          className={`border-b border-default-200/80 px-4 py-3 ${isFooterBlurred ? "backdrop-blur-md bg-content1/70" : "bg-default-50/50"} ${classNames?.header ?? ""}`}
         >
           {header}
         </div>
       )}
 
-      <div className={sizeClasses[size]}>{children}</div>
+      <div className={`${sizeClasses[size]} ${classNames?.body ?? ""}`}>{children}</div>
 
       {footer && (
         <div
-          className={`border-t border-default-200/80 px-4 py-3 ${isFooterBlurred ? "backdrop-blur-md bg-content1/70" : "bg-default-50/50"}`}
+          className={`border-t border-default-200/80 px-4 py-3 ${isFooterBlurred ? "backdrop-blur-md bg-content1/70" : "bg-default-50/50"} ${classNames?.footer ?? ""}`}
         >
           {footer}
         </div>

@@ -6,7 +6,12 @@ export type AvatarSize = "sm" | "md" | "lg";
 export type AvatarRadius = "none" | "sm" | "md" | "lg" | "full";
 export type AvatarColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 
+/** Inner parts of Avatar that `classNames` can style. */
+export type AvatarSlot = "base" | "img" | "fallback";
+
 export interface AvatarProps {
+  /** Extra classes for inner parts. */
+  classNames?: Partial<Record<AvatarSlot, string>>;
   src?: string;
   alt?: string;
   size?: AvatarSize;
@@ -30,6 +35,7 @@ const Avatar: React.FC<AvatarProps> = ({
   color = "default",
   name,
   className = "",
+  classNames,
   onClick,
   isBordered = false,
   isDisabled = false,
@@ -101,6 +107,7 @@ const Avatar: React.FC<AvatarProps> = ({
         ${isDisabled ? "opacity-50 cursor-not-allowed" : ""}
         transition-transform duration-200 ease-out
         ${className}
+        ${classNames?.base ?? ""}
       `
         .replace(/\s+/g, " ")
         .trim()}
@@ -124,7 +131,7 @@ const Avatar: React.FC<AvatarProps> = ({
         <img
           src={src}
           alt={alt}
-          className={`w-full h-full object-cover ${radiusClasses[radius]}`}
+          className={`w-full h-full object-cover ${radiusClasses[radius]} ${classNames?.img ?? ""}`}
           onError={handleImageError}
           {...imgProps}
         />
@@ -133,7 +140,11 @@ const Avatar: React.FC<AvatarProps> = ({
       {shouldShowFallback && (
         <>
           {fallback ||
-            (name && <span className="font-semibold">{getInitials(name)}</span>) ||
+            (name && (
+              <span className={`font-semibold ${classNames?.fallback ?? ""}`}>
+                {getInitials(name)}
+              </span>
+            )) ||
             (showFallback && (
               <svg className="w-2/3 h-2/3 text-current" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M24 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8.999a4 4 0 11-8 0 4 4 0 018 0z" />
