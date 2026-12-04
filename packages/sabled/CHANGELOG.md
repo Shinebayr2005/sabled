@@ -1,0 +1,40 @@
+# sabled
+
+## 0.4.0
+
+### Upgrading from 0.3
+
+No code changes are required; old prop names keep working. Things you may notice:
+
+- **Your page is no longer reset.** 0.3 injected Tailwind's global preflight. If your app relied on it (e.g. unstyled headings or lists), add your own reset.
+- **Components use the system font** (`--sb-font-family` to change it) instead of inheriting whatever preflight set.
+- **Success / info solid fills have black text**, and the default danger color is `#e11d48`, for readable contrast. Restore with `--color-success-foreground: #fff` etc.
+- **Dark mode is opt-in** with `class="dark"` on `<html>`; nothing changes unless you add it.
+- **`confirm()` returns a promise** (callbacks still work), and `onConfirm` runs on click (not after the closing animation).
+- Browsers: styles need `color-mix()` and `@property` (Chrome/Edge 111+, Safari 16.4+, Firefox 128+).
+
+### Minor Changes
+
+- 960ccef: Readable default colors (WCAG AA): `success` and `info` solid fills now use black text (white on the default green/cyan was about 2.2:1), and the default `danger` is `#e11d48` (white text 4.7:1, was 4.1:1 on `#f31260`). The Select placeholder is darker on the filled variant. Override `--color-*-foreground` or use `setTheme({ foreground })` to keep the old look.
+- 8d16651: Consistent props across components (old names keep working): `size` accepts `sm`/`md`/`lg` on Select, Checkbox, Message and Modal (plus `xl` on Modal); Select gains `secondary`, Checkbox gains `secondary` and `warning`, Spinner gains `secondary`; `isDisabled` works on Button, Checkbox, Select and RadioGroup, and `isInvalid` on Checkbox and Select. New exported types: `SbColor`, `SbSize`, `CheckboxProps`, `CheckboxSize`, `CheckboxColor`.
+- 6d9bbc4: `confirm()` now returns `Promise<boolean>` (true = confirmed, false = cancelled/Escape/closed). `onConfirm` may return a promise: the confirm button shows a spinner (Cancel is disabled) until it settles, and a rejection keeps the dialog open. New `afterClose` prop on `<Confirm>`.
+- 4950d32: Message: new `message.loading()`, `message.update(id, patch)` and `message.promise(promise, { loading, success, error })`. Ids returned by `message.*()` are now always the real id (queued messages used to return a guess). `dismiss`, `dismissAll` and `clear` close messages without firing `onDismiss`, and also drop queued messages. Error messages are announced with `role="alert"`, others with `role="status"`.
+- 912fe6a: Styles no longer reset your page. The injected stylesheet used to include Tailwind's global preflight, which restyled the host app (heading sizes, list bullets, link underlines, body margin, native buttons and inputs). It now resets only sabled's own elements (marked with an `sb` class). Components use a system font stack by default; set `--sb-font-family` to change it.
+- 643b90f: Add `setTheme()` and `resetTheme()`: change colors, foregrounds, corner radius (`none`/`sm`/`md`/`lg`), font and light/dark mode at runtime, for the whole page or one element (`target`). No provider needed.
+- 00f2630: Theme tokens and dark mode. New semantic color tokens (HeroUI-style): `primary`, `secondary`, `success`, `warning`, `danger`, `info` with `-foreground` and `-50`…`-900` shades derived from the base color (override `--color-primary` and every shade follows), plus `default-50`…`-900`, `background`, `foreground`, `content1`…`content4` and `divider`. All components use them. Dark mode is opt-in: add `class="dark"` or `data-theme="dark"` to `<html>` or any ancestor. Solid success/warning/danger fills now use the token base colors, so they follow your theme.
+- f7ed7d1: Tree-shakeable build. The ESM build (`exports.import`, `module`) now has one file per module and each component injects only its own CSS, plus a small shared base stylesheet once: `import { Button } from "sabled"` ships about 4.9 kB (brotli) instead of the whole library (about 20 kB before). `require("sabled")` still gets a single CommonJS bundle. Every module carries `"use client"`. Generated `.d.ts` files no longer contain CSS imports (which broke TypeScript with `noUncheckedSideEffectImports`). Styles target browsers with `color-mix()` and `@property` support (2023+).
+
+### Patch Changes
+
+- f36b809: Accessibility and stability fixes: clickable `Avatar` and pressable `Card` are now keyboard buttons (focusable, Enter/Space); Select options respond to Enter/Space when focused and the Select label is a plain element named via `aria-labelledby`; Radio no longer sets the unsupported `aria-invalid` on each radio (the group carries it); Modal/Confirm backdrop clicks use a separate backdrop element; Modal and Message no longer restart timers or animations on unrelated re-renders.
+- 2b5b8fb: Avatar: `isBordered` now draws a visible ring in the avatar's color (it was a white ring, invisible on white backgrounds).
+- bd41661: Badge: `content=""` now renders a small dot (e.g. an online indicator), and `isOneChar` is implemented (equal width and height for single characters or icons).
+- c722e70: Button: rewritten ripple. The wave now starts on press, grows smoothly from the press point to cover the whole button, uses the button's text color (so it fits every color, variant and dark mode) and fades out. Rapid clicking no longer re-renders the button or piles up waves: at most three are alive and older ones fade quickly. Keyboard presses ripple from the center; `prefers-reduced-motion` turns it off. The hover zoom was removed; the press scale is subtler.
+- be656d0: Checkbox: the `color` prop now actually colors the checkbox (uses `accent-color`; native checkboxes ignored the previous `text-*` classes and always showed the browser's blue).
+- b6b33ef: Tooltip: `closeDelay` is now applied (the tooltip stays open that long after the pointer leaves, and re-entering keeps it open). Message: `onDismiss` now fires when the user closes a message with the close button (`onClose` still fires for every close).
+- a3f0efa: Modal and confirm(): keyboard and screen-reader support. Focus moves into the dialog when it opens (Cancel for `type: "danger"` confirms), Tab stays inside it, and focus returns to the opener on close. The confirm dialog now has `role="dialog"`, `aria-modal`, a label and description, and an accessible close button.
+- a8f255b: Input / Textarea (flat variant): a visible border now marks the focused field. Flat fields also get a transparent 2px border at rest, so they line up in height with the bordered variant.
+- cad02a8: Internal: move the safelist from the unused-looking `tailwind.config.js` into `@source inline()`, remove a dead Tooltip helper, and use a non-throwing RadioGroup context lookup in Radio. No public API changes.
+- efad6c8: Select and Tooltip: the dropdown list and the tooltip are now rendered in a portal on `document.body` and positioned against their trigger (following scroll and resize), so they are no longer cut off inside cards, tables, modals or any `overflow: hidden` container. Tooltip also sets `aria-describedby` on the child element itself (the element that receives focus), so screen readers announce it.
+- aea52e8: Progress: `showValueLabel` / `valueLabel` now show the value on linear progress bars even when no `label` is given.
+- e7d6012: Tooltip: the arrow now matches the tooltip's color and variant and is drawn as a clean triangle (it was a mis-colored outlined diamond). The `bordered` variant now has a solid surface instead of a see-through background.
