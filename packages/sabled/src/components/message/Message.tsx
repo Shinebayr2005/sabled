@@ -1,3 +1,5 @@
+import "../../styles/base.css";
+import "./styles.css";
 import React, { useEffect, useState, useRef, useMemo } from "react";
 import { toLegacySize } from "../../utils/props";
 

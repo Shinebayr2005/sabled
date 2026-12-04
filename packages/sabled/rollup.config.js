@@ -6,38 +6,76 @@ import postcss from "rollup-plugin-postcss";
 import external from "rollup-plugin-peer-deps-external";
 import tailwindcss from "@tailwindcss/postcss";
 import autoprefixer from "autoprefixer";
+import slim from "./scripts/postcss-slim.mjs";
+import { fileURLToPath } from "node:url";
 
-export default {
-  input: "src/index.ts",
-  output: [
-    {
-      file: "dist/index.cjs.js",
-      format: "cjs",
-    },
-    {
-      file: "dist/index.esm.js",
+const injectStyle = fileURLToPath(new URL("./src/utils/injectStyle.ts", import.meta.url))
+  .split("\\")
+  .join("/");
+
+const externals = ["react", "react-dom", "react-dom/client", "react/jsx-runtime", "tslib"];
+
+// Components use hooks and touch the DOM: mark every module as client-only
+// for React Server Components frameworks (Next.js App Router).
+const banner = '"use client";';
+
+const css = () =>
+  postcss({
+    extract: false,
+    // Prepend to <head> (see src/utils/injectStyle.ts) so the host app's CSS
+    // (theme tokens, className overrides) takes precedence over ours.
+    inject: (cssVariable) =>
+      `import injectStyle from ${JSON.stringify(injectStyle)};
+injectStyle(${cssVariable});`,
+    // cssnano's calc pass cannot parse Tailwind v4's calc(infinity * 1px)
+    minimize: { preset: ["default", { calc: false }] },
+    plugins: [tailwindcss, slim, autoprefixer],
+  });
+
+// Terser drops unknown directives, so add "use client" after minifying.
+const useClient = () => ({
+  name: "use-client",
+  renderChunk: (code) => ({
+    code: `${banner}
+${code}`,
+    map: null,
+  }),
+});
+
+const plugins = (ts) => [
+  external(),
+  resolve(),
+  commonjs(),
+  typescript(ts),
+  css(),
+  terser(),
+  useClient(),
+];
+
+export default [
+  // ESM, one file per module: bundlers keep only the components you import,
+  // and each component injects only its own CSS (plus the shared base once).
+  {
+    input: "src/index.ts",
+    output: {
+      dir: "dist/esm",
       format: "esm",
+      preserveModules: true,
+      preserveModulesRoot: "src",
     },
-  ],
-  plugins: [
-    external(),
-    resolve(),
-    commonjs(),
-    typescript({
+    plugins: plugins({
       tsconfig: "./tsconfig.build.json",
       declaration: true,
-      declarationDir: "./dist",
+      declarationDir: "dist/esm",
+      outDir: "dist/esm",
     }),
-    postcss({
-      extract: false,
-      // Insert at the top of <head> so the host app's CSS (theme tokens, utility
-      // overrides passed via className) always takes precedence over ours.
-      inject: { insertAt: "top" },
-      // cssnano's calc pass cannot parse Tailwind v4's calc(infinity * 1px)
-      minimize: { preset: ["default", { calc: false }] },
-      plugins: [tailwindcss, autoprefixer],
-    }),
-    terser(),
-  ],
-  external: ["react", "react-dom", "tslib"],
-};
+    external: externals,
+  },
+  // CommonJS, single file, for require() users.
+  {
+    input: "src/index.ts",
+    output: { file: "dist/index.cjs.js", format: "cjs" },
+    plugins: plugins({ tsconfig: "./tsconfig.build.json", declaration: false, outDir: "dist" }),
+    external: externals,
+  },
+];

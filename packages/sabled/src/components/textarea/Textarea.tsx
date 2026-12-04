@@ -1,3 +1,5 @@
+import "../../styles/base.css";
+import "./styles.css";
 import React, { forwardRef, useId, useState } from "react";
 
 export type TextareaVariant = "flat" | "faded" | "bordered" | "underlined";

@@ -1,5 +1,3 @@
-import "./styles/index.css";
-
 // Form
 export * from "./components/button";
 export * from "./components/input";

@@ -1,0 +1,23 @@
+/* Utilities used by this component only (see styles/base.css). */
+@layer theme, base, components, utilities;
+@reference "../../styles/theme.css";
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+
+/* Custom scrollbar for Select and other components */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-default-300);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-default-400);
+}

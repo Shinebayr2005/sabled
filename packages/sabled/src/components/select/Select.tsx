@@ -1,3 +1,5 @@
+import "../../styles/base.css";
+import "./styles.css";
 import React, { useState, useRef, useEffect, useMemo, useCallback, useId } from "react";
 import { toLegacySize, type SbLegacySize, type SbSize } from "../../utils/props";
 import Portal from "../../utils/Portal";

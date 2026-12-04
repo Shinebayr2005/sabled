@@ -1,3 +1,5 @@
+import "../../styles/base.css";
+import "./styles.css";
 import React from "react";
 
 export type BadgeVariant = "solid" | "flat" | "faded" | "shadow" | "bordered";

@@ -1,3 +1,5 @@
+import "../../styles/base.css";
+import "./styles.css";
 import React, { forwardRef, useEffect, useId, useImperativeHandle, useRef } from "react";
 import { toLegacySize, type SbColor, type SbLegacySize, type SbSize } from "../../utils/props";
 

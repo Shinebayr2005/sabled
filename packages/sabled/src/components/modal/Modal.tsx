@@ -1,3 +1,5 @@
+import "../../styles/base.css";
+import "./styles.css";
 import React, { useCallback, useEffect, useId, useRef, useState } from "react";
 import { toLegacySize } from "../../utils/props";
 import { useFocusTrap } from "../../hooks/useFocusTrap";

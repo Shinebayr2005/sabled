@@ -1,3 +1,5 @@
+import "../../styles/base.css";
+import "./styles.css";
 import React, { useState, useEffect, useId, useRef } from "react";
 import Button, { ButtonColor, ButtonVariant } from "../button/Button";
 import { useFocusTrap } from "../../hooks/useFocusTrap";

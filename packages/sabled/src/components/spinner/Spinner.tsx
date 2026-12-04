@@ -1,3 +1,5 @@
+import "../../styles/base.css";
+import "./styles.css";
 import React from "react";
 
 type SpinnerSize = "xs" | "sm" | "md" | "lg" | "xl";

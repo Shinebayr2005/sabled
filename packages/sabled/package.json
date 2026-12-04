@@ -3,21 +3,35 @@
   "version": "0.3.81",
   "description": "A modern, comprehensive React UI component library with beautiful designs and enhanced components. Features advanced Tooltip with smart positioning, Select/Input improvements, Message animations, and more. Built with TailwindCSS and TypeScript for maximum customization and developer experience.",
   "main": "dist/index.cjs.js",
-  "module": "dist/index.esm.js",
-  "types": "dist/index.d.ts",
+  "module": "dist/esm/index.js",
+  "types": "dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/index.cjs.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "**/*.css",
+    "**/*.css.js",
+    "./dist/index.cjs.js"
+  ],
   "files": [
     "dist",
     "USAGE.md"
   ],
   "scripts": {
     "clean": "node scripts/clean-dist.mjs",
-    "build": "npm run clean && rollup -c --bundleConfigAsCjs",
+    "build": "rollup -c --bundleConfigAsCjs && node scripts/strip-dts-css.mjs",
     "dev": "rollup -c --bundleConfigAsCjs -w",
     "prepare": "npm run build",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest",
-    "size": "size-limit"
+    "size": "size-limit",
+    "prepublishOnly": "npm run clean && npm run build"
   },
   "peerDependencies": {
     "react": ">=18.0.0",
@@ -71,14 +85,26 @@
   "size-limit": [
     {
       "name": "whole library (esm)",
-      "path": "dist/index.esm.js",
-      "limit": "29.5 kB"
+      "path": "dist/esm/index.js",
+      "import": "*",
+      "limit": "32 kB"
     },
     {
       "name": "Button only",
-      "path": "dist/index.esm.js",
+      "path": "dist/esm/index.js",
       "import": "{ Button }",
-      "limit": "20 kB"
+      "limit": "5 kB"
+    },
+    {
+      "name": "message() only",
+      "path": "dist/esm/index.js",
+      "import": "{ message }",
+      "limit": "8.5 kB"
+    },
+    {
+      "name": "cjs bundle",
+      "path": "dist/index.cjs.js",
+      "limit": "32 kB"
     }
   ],
   "repository": {

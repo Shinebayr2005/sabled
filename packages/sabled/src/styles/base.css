@@ -1,0 +1,15 @@
+/*
+ * Shared base stylesheet, injected once (first component import).
+ *
+ * No Tailwind preflight: it is a global reset and this stylesheet is injected
+ * into the host page. reset.css resets only sabled's own elements.
+ * Component utilities live next to each component (components/<name>/styles.css),
+ * so an app only ships the CSS of the components it imports.
+ */
+@layer theme, base, components, utilities;
+@import "./theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "./reset.css";
+
+/* Helper classes that earlier versions shipped as plain CSS; keep emitting them */
+@source inline("text-tiny text-small text-medium rounded-small rounded-medium rounded-large shadow-small shadow-medium shadow-large bg-content1 text-content1-foreground border-divider text-primary-foreground bg-secondary text-secondary-foreground bg-success text-success-foreground bg-warning text-warning-foreground bg-danger text-danger-foreground");

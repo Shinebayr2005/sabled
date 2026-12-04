@@ -1,3 +1,5 @@
+import "../../styles/base.css";
+import "./styles.css";
 import React, { useState } from "react";
 
 export type AvatarSize = "sm" | "md" | "lg";
