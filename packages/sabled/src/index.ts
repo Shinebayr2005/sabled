@@ -20,3 +20,7 @@ export * from "./components/tooltip";
 export * from "./components/modal";
 export * from "./components/confirm";
 export * from "./components/message";
+
+// Theming
+export { setTheme, resetTheme } from "./theme/setTheme";
+export type { ThemeOptions, ThemeColor, ThemeRadius, ThemeMode } from "./theme/setTheme";
