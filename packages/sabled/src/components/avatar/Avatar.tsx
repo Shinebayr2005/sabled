@@ -102,7 +102,21 @@ const Avatar: React.FC<AvatarProps> = ({
       `
         .replace(/\s+/g, " ")
         .trim()}
+      role={onClick ? "button" : undefined}
+      tabIndex={onClick && !isDisabled ? 0 : undefined}
+      aria-disabled={onClick && isDisabled ? true : undefined}
       onClick={!isDisabled ? onClick : undefined}
+      onKeyDown={
+        onClick && !isDisabled
+          ? (e: React.KeyboardEvent<HTMLDivElement>) => {
+              // Enter / Space activate it like a native button
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                e.currentTarget.click();
+              }
+            }
+          : undefined
+      }
     >
       {src && !imgError && (
         <img

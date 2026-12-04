@@ -504,7 +504,6 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             onChange={handleChange}
             className="sb sr-only peer"
             aria-describedby={description ? descriptionId : undefined}
-            aria-invalid={finalInvalid || undefined}
             {...props}
           />
 

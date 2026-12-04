@@ -96,7 +96,20 @@ const Card: React.FC<CardProps> = ({
       `
         .replace(/\s+/g, " ")
         .trim()}
+      role={isPressable ? "button" : rest.role}
+      tabIndex={isPressable ? 0 : rest.tabIndex}
       onClick={isPressable ? onClick : undefined}
+      onKeyDown={
+        isPressable
+          ? (e: React.KeyboardEvent<HTMLDivElement>) => {
+              // Enter / Space activate it like a native button
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                e.currentTarget.click();
+              }
+            }
+          : rest.onKeyDown
+      }
     >
       {header && (
         <div

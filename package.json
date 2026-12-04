@@ -1,6 +1,7 @@
 {
   "name": "sabled-monorepo",
   "private": true,
+  "type": "module",
   "workspaces": [
     "packages/*",
     "apps/*"

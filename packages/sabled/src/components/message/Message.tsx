@@ -125,6 +125,12 @@ const Message: React.FC<MessageProps> = ({
     onClose();
   };
 
+  // Latest handleClose for the timer, without restarting the timer on every render
+  const handleCloseRef = useRef(handleClose);
+  useEffect(() => {
+    handleCloseRef.current = handleClose;
+  });
+
   // Auto-dismiss timer with pause/resume capability
   useEffect(() => {
     if (persistent || duration <= 0 || isExiting) return;
@@ -133,7 +139,7 @@ const Message: React.FC<MessageProps> = ({
       startTimeRef.current = Date.now();
       timerRef.current = window.setTimeout(() => {
         // Use the same handleClose function for consistent animation
-        handleClose();
+        handleCloseRef.current();
       }, remainingTimeRef.current);
 
       // Progress bar animation
@@ -179,7 +185,7 @@ const Message: React.FC<MessageProps> = ({
       if (timerRef.current) clearTimeout(timerRef.current);
       if (progressTimerRef.current) cancelAnimationFrame(progressTimerRef.current);
     };
-  }, [duration, onClose, isPaused, persistent, showProgress]);
+  }, [duration, isPaused, persistent, showProgress, isExiting]);
 
   const handleMouseEnter = () => {
     if (pauseOnHover && !persistent) {

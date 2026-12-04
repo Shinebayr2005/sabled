@@ -99,7 +99,6 @@ const Select: React.FC<SelectProps> = ({
   const [searchTerm, setSearchTerm] = useState("");
   const [focused, setFocused] = useState(false);
   const [highlightedIndex, setHighlightedIndex] = useState(-1);
-  const [dropdownPosition, setDropdownPosition] = useState<"top" | "bottom">("bottom");
 
   const selectRef = useRef<HTMLDivElement>(null);
   const comboboxRef = useRef<HTMLDivElement>(null);
@@ -114,6 +113,16 @@ const Select: React.FC<SelectProps> = ({
   const listRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const anchorRect = useAnchorRect(comboboxRef, isOpen);
+  // Open upwards when there isn't room below (placement "auto"), derived from
+  // the trigger's position on every render instead of stored in state.
+  const dropdownPosition: "top" | "bottom" =
+    placement !== "auto"
+      ? placement
+      : anchorRect &&
+          window.innerHeight - anchorRect.bottom < maxHeight &&
+          anchorRect.top > window.innerHeight - anchorRect.bottom
+        ? "top"
+        : "bottom";
 
   // Get current value (controlled or uncontrolled)
   const currentValue = isControlled ? value : internalValue;
@@ -215,6 +224,37 @@ const Select: React.FC<SelectProps> = ({
     }
   };
 
+  const handleSelect = useCallback(
+    (optionValue: string | number) => {
+      let newValue: string | number | (string | number)[];
+
+      if (multiple) {
+        const currentArray = Array.isArray(currentValue) ? currentValue : [];
+        const index = currentArray.indexOf(optionValue);
+
+        if (index >= 0) {
+          // Remove if already selected
+          newValue = currentArray.filter((_, i) => i !== index);
+        } else {
+          // Add if not selected
+          newValue = [...currentArray, optionValue];
+        }
+      } else {
+        newValue = optionValue;
+        setIsOpen(false);
+      }
+
+      if (!isControlled) {
+        setInternalValue(newValue);
+      }
+
+      setSearchTerm("");
+      setHighlightedIndex(-1);
+      onChange?.(newValue);
+    },
+    [currentValue, multiple, isControlled, onChange],
+  );
+
   // Keyboard navigation
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
@@ -257,7 +297,7 @@ const Select: React.FC<SelectProps> = ({
           break;
       }
     },
-    [disabled, isOpen, highlightedIndex, filteredOptions],
+    [disabled, isOpen, highlightedIndex, filteredOptions, handleSelect],
   );
 
   // Handle click outside
@@ -279,48 +319,13 @@ const Select: React.FC<SelectProps> = ({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Reset highlighted index when options change
-  useEffect(() => {
+  // Reset the highlighted option when the visible options change (search,
+  // new options), adjusting state during render rather than in an effect.
+  const [prevFiltered, setPrevFiltered] = useState(filteredOptions);
+  if (prevFiltered !== filteredOptions) {
+    setPrevFiltered(filteredOptions);
     setHighlightedIndex(-1);
-  }, [filteredOptions]);
-
-  // Update internal value when external value changes (controlled component)
-  useEffect(() => {
-    if (isControlled) {
-      setInternalValue(value || (multiple ? [] : ""));
-    }
-  }, [value, isControlled, multiple]);
-
-  const handleSelect = useCallback(
-    (optionValue: string | number) => {
-      let newValue: string | number | (string | number)[];
-
-      if (multiple) {
-        const currentArray = Array.isArray(currentValue) ? currentValue : [];
-        const index = currentArray.indexOf(optionValue);
-
-        if (index >= 0) {
-          // Remove if already selected
-          newValue = currentArray.filter((_, i) => i !== index);
-        } else {
-          // Add if not selected
-          newValue = [...currentArray, optionValue];
-        }
-      } else {
-        newValue = optionValue;
-        setIsOpen(false);
-      }
-
-      if (!isControlled) {
-        setInternalValue(newValue);
-      }
-
-      setSearchTerm("");
-      setHighlightedIndex(-1);
-      onChange?.(newValue);
-    },
-    [currentValue, multiple, isControlled, onChange],
-  );
+  }
 
   const handleClear = useCallback(
     (e: React.MouseEvent) => {
@@ -395,23 +400,6 @@ const Select: React.FC<SelectProps> = ({
 
     return styles;
   };
-
-  // Calculate dropdown position
-  useEffect(() => {
-    if (isOpen && selectRef.current && placement === "auto") {
-      const rect = selectRef.current.getBoundingClientRect();
-      const spaceBelow = window.innerHeight - rect.bottom;
-      const spaceAbove = rect.top;
-
-      if (spaceBelow < maxHeight && spaceAbove > spaceBelow) {
-        setDropdownPosition("top");
-      } else {
-        setDropdownPosition("bottom");
-      }
-    } else if (placement !== "auto") {
-      setDropdownPosition(placement);
-    }
-  }, [isOpen, placement, maxHeight]);
 
   // Get search input styling to match the Input component exactly
   const getSearchInputClasses = () => {
@@ -557,14 +545,14 @@ const Select: React.FC<SelectProps> = ({
   return (
     <div className={`sb relative ${fullWidth ? "w-full" : "inline-block"}`} ref={selectRef}>
       {label && (
-        <label
+        // Not a <label>: it can't target the combobox div. The combobox is
+        // named through aria-labelledby instead.
+        <span
           id={labelId}
-          // A <label> can't target a div, so forward clicks to the combobox
-          onClick={() => !disabled && comboboxRef.current?.focus()}
           className={`block text-sm font-medium mb-2 ${labelColor} transition-colors duration-200`}
         >
           {label}
-        </label>
+        </span>
       )}
 
       <div
@@ -813,6 +801,15 @@ const Select: React.FC<SelectProps> = ({
                       ${isSelected ? "border-l-4 border-primary-500" : "border-l-4 border-transparent"}
                     `}
                       onClick={() => !option.disabled && handleSelect(option.value)}
+                      // Focus normally stays on the combobox (aria-activedescendant);
+                      // if an option does get focus, Enter/Space choose it.
+                      tabIndex={-1}
+                      onKeyDown={(e) => {
+                        if ((e.key === "Enter" || e.key === " ") && !option.disabled) {
+                          e.preventDefault();
+                          handleSelect(option.value);
+                        }
+                      }}
                       role="option"
                       aria-selected={isSelected}
                       aria-disabled={option.disabled}

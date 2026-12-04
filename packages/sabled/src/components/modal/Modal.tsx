@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, { useCallback, useEffect, useId, useRef, useState } from "react";
 import { toLegacySize } from "../../utils/props";
 import { useFocusTrap } from "../../hooks/useFocusTrap";
 
@@ -45,11 +45,18 @@ const Modal: React.FC<ModalProps> = ({
 }) => {
   const size = toLegacySize<"small" | "medium" | "large" | "xlarge">(sizeProp);
   const modalRef = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-  const [isAnimating, setIsAnimating] = useState(false);
+  const [isVisible, setIsVisible] = useState(isOpen);
+  // true = "out" pose (scaled down, transparent); the enter animation flips it
+  const [isAnimating, setIsAnimating] = useState(true);
+  const [prevOpen, setPrevOpen] = useState(isOpen);
   const closingRef = useRef(false);
   const scrollLockedRef = useRef(false);
+  const onCloseRef = useRef(onClose);
   const titleId = useId();
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
 
   useFocusTrap(modalRef, isVisible);
 
@@ -60,77 +67,75 @@ const Modal: React.FC<ModalProps> = ({
     xlarge: "max-w-4xl",
   };
 
-  // Handle open animation
-  useEffect(() => {
+  // React to isOpen changes during render (instead of setState in an effect).
+  if (isOpen !== prevOpen) {
+    setPrevOpen(isOpen);
     if (isOpen) {
-      closingRef.current = false;
       setIsVisible(true);
-      // Disable body scroll immediately
-      if (!scrollLockedRef.current) {
-        scrollLockedRef.current = true;
-        lockBodyScroll();
-      }
-
-      // Start with closed state
       setIsAnimating(true);
-
-      // Use requestAnimationFrame for better timing
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          setIsAnimating(false);
-        });
-      });
-    } else if (!isOpen && isVisible) {
-      // Parent closed the modal: animate out, but don't call onClose again
-      handleClose(false);
+    } else if (isVisible) {
+      setIsAnimating(true); // parent closed it: animate out
     }
-  }, [isOpen]);
+  }
 
-  // Handle close animation
-  const restoreBodyScroll = () => {
+  const restoreBodyScroll = useCallback(() => {
     if (scrollLockedRef.current) {
       scrollLockedRef.current = false;
       unlockBodyScroll();
     }
-  };
+  }, []);
+
+  // Open: lock page scroll, then play the enter transition on the next frames.
+  useEffect(() => {
+    if (!isOpen) return;
+    closingRef.current = false;
+    if (!scrollLockedRef.current) {
+      scrollLockedRef.current = true;
+      lockBodyScroll();
+    }
+    let inner = 0;
+    const outer = requestAnimationFrame(() => {
+      inner = requestAnimationFrame(() => setIsAnimating(false));
+    });
+    return () => {
+      cancelAnimationFrame(outer);
+      cancelAnimationFrame(inner);
+    };
+  }, [isOpen]);
+
+  // Closed by the parent: unmount after the exit transition.
+  useEffect(() => {
+    if (isOpen || !isVisible) return;
+    const t = setTimeout(() => {
+      setIsVisible(false);
+      restoreBodyScroll();
+    }, 300);
+    return () => clearTimeout(t);
+  }, [isOpen, isVisible, restoreBodyScroll]);
 
   // Never leave the page scroll-locked if we unmount while open
-  useEffect(() => restoreBodyScroll, []);
+  useEffect(() => restoreBodyScroll, [restoreBodyScroll]);
 
-  const handleClose = (notifyParent = true) => {
+  // Closed by the user (Escape, backdrop, close button): animate out, then tell the parent.
+  const requestClose = useCallback(() => {
     if (closingRef.current) return;
     closingRef.current = true;
     setIsAnimating(true);
-
     setTimeout(() => {
       setIsVisible(false);
-      setIsAnimating(false);
       restoreBodyScroll();
-      if (notifyParent) onClose();
+      onCloseRef.current();
     }, 300); // Match animation duration
-  };
+  }, [restoreBodyScroll]);
 
   useEffect(() => {
+    if (!isVisible || !closeOnEscape) return;
     const handleEscape = (e: KeyboardEvent) => {
-      if (closeOnEscape && e.key === "Escape") {
-        handleClose();
-      }
+      if (e.key === "Escape") requestClose();
     };
-
-    if (isVisible) {
-      document.addEventListener("keydown", handleEscape);
-    }
-
-    return () => {
-      document.removeEventListener("keydown", handleEscape);
-    };
-  }, [isVisible, closeOnEscape]);
-
-  const handleOverlayClick = (e: React.MouseEvent) => {
-    if (closeOnOverlayClick && e.target === e.currentTarget) {
-      handleClose();
-    }
-  };
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, [isVisible, closeOnEscape, requestClose]);
 
   if (!isVisible) return null;
 
@@ -139,8 +144,13 @@ const Modal: React.FC<ModalProps> = ({
       className={`sb fixed inset-0 z-50 flex items-center justify-center p-4 transition-all duration-300 ease-out ${
         !isAnimating ? "bg-overlay/60 backdrop-blur-md" : "bg-overlay/0 backdrop-blur-none"
       }`}
-      onClick={handleOverlayClick}
     >
+      {/* Backdrop: mouse users can click outside to close; keyboard users have Escape. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0"
+        onClick={closeOnOverlayClick ? requestClose : undefined}
+      />
       <div
         ref={modalRef}
         role="dialog"
@@ -155,7 +165,6 @@ const Modal: React.FC<ModalProps> = ({
               : "scale-95 opacity-0 translate-y-4"
           }
         `}
-        onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         {(title || showCloseButton) && (
@@ -175,7 +184,7 @@ const Modal: React.FC<ModalProps> = ({
               <button
                 type="button"
                 aria-label="Close"
-                onClick={() => handleClose()}
+                onClick={() => requestClose()}
                 className={`sb text-default-400 hover:text-default-600 transition-all duration-400 ease-out p-1 rounded-full hover:bg-default-100 active:scale-95 ${
                   !isAnimating ? "opacity-100 scale-100" : "opacity-0 scale-75"
                 }`}

@@ -58,8 +58,9 @@ const Confirm: React.FC<ConfirmProps> = ({
   useFocusTrap(dialogRef, visible);
 
   useEffect(() => {
-    // Trigger fade-in animation on mount
-    setVisible(true);
+    // Fade in on the next frame, after the initial (hidden) pose has painted
+    const frame = requestAnimationFrame(() => setVisible(true));
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   const closingRef = useRef(false);
@@ -179,19 +180,18 @@ const Confirm: React.FC<ConfirmProps> = ({
       className={`sb fixed inset-0 flex items-center justify-center backdrop-blur-sm bg-overlay/50 z-50 transition-opacity duration-300 ${
         visible ? "opacity-100" : "opacity-0"
       } ${overlayClassName}`}
-      onClick={(e) => {
-        if (e.target === e.currentTarget && closable) {
-          cancel();
-        }
-      }}
-      style={{
-        touchAction: "none",
-        overscrollBehavior: "none",
-        overflow: "hidden",
-      }}
-      onWheel={(e) => e.preventDefault()}
-      onTouchMove={(e) => e.preventDefault()}
+      style={{ overscrollBehavior: "none", overflow: "hidden" }}
     >
+      {/* Backdrop: click outside to cancel (keyboard users have Escape); it also
+          swallows scroll gestures so the page behind doesn't move. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0"
+        style={{ touchAction: "none" }}
+        onClick={closable ? cancel : undefined}
+        onWheel={(e) => e.preventDefault()}
+        onTouchMove={(e) => e.preventDefault()}
+      />
       <div
         ref={dialogRef}
         role="dialog"
@@ -202,9 +202,6 @@ const Confirm: React.FC<ConfirmProps> = ({
           visible ? "scale-100" : "scale-90"
         } ${className}`}
         style={{ width: widthStyle }}
-        onClick={(e) => e.stopPropagation()}
-        onWheel={(e) => e.stopPropagation()}
-        onTouchMove={(e) => e.stopPropagation()}
       >
         {closable && (
           <button

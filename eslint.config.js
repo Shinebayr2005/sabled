@@ -40,23 +40,6 @@ const sabledPlugin = {
   },
 };
 
-/*
- * Rules that the current code base still violates. They are "warn" so CI can
- * gate on everything else today; each is promoted to "error" in the roadmap
- * phase that fixes it (see ROADMAP.md). Do not add rules here to silence new code.
- */
-const PHASE_2_DEBT = {
-  "jsx-a11y/click-events-have-key-events": "warn",
-  "jsx-a11y/no-static-element-interactions": "warn",
-  "jsx-a11y/no-noninteractive-element-interactions": "warn",
-  "jsx-a11y/no-noninteractive-tabindex": "warn",
-  "jsx-a11y/role-supports-aria-props": "warn",
-  "jsx-a11y/interactive-supports-focus": "warn",
-  "react-hooks/set-state-in-effect": "warn",
-  "react-hooks/immutability": "warn",
-  "react-hooks/preserve-manual-memoization": "warn",
-};
-
 export default defineConfig([
   globalIgnores(["**/dist", "**/coverage", "**/node_modules"]),
   {
@@ -84,7 +67,6 @@ export default defineConfig([
     plugins: { sabled: sabledPlugin },
     rules: {
       "sabled/no-raw-colors": "error",
-      ...PHASE_2_DEBT,
     },
   },
   // Tests may use anything

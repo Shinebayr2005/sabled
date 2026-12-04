@@ -98,3 +98,31 @@ describe("confirm() dialog a11y", () => {
     expect(screen.getByRole("button", { name: "Close" })).toBeInTheDocument();
   });
 });
+
+describe("click outside", () => {
+  it("clicking the backdrop cancels confirm()", async () => {
+    let result: Promise<boolean>;
+    act(() => {
+      result = confirm({ title: "Outside?" });
+    });
+    const dialog = await screen.findByRole("dialog", { name: "Outside?" });
+    const backdrop = dialog.parentElement!.querySelector<HTMLElement>(
+      ":scope > [aria-hidden='true']",
+    )!;
+    await userEvent.click(backdrop);
+    await expect(result!).resolves.toBe(false);
+  });
+
+  it("clicking inside the dialog does not close it", async () => {
+    let result: Promise<boolean> | undefined;
+    act(() => {
+      result = confirm({ title: "Inside?" });
+    });
+    const dialog = await screen.findByRole("dialog", { name: "Inside?" });
+    await userEvent.click(dialog);
+    await new Promise((r) => setTimeout(r, 400));
+    expect(screen.getByRole("dialog", { name: "Inside?" })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    await expect(result!).resolves.toBe(false);
+  });
+});

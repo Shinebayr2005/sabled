@@ -256,3 +256,33 @@ describe("flat field focus indicator", () => {
     expect(field).toHaveClass("border-2", "border-default-400");
   });
 });
+
+describe("clickable Avatar / pressable Card are keyboard buttons", () => {
+  it("Avatar with onClick is focusable and activates with Enter and Space", async () => {
+    const onClick = vi.fn();
+    render(<Avatar name="Jane Doe" onClick={onClick} />);
+    const avatar = screen.getByRole("button");
+    await userEvent.tab();
+    expect(avatar).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    await userEvent.keyboard(" ");
+    expect(onClick).toHaveBeenCalledTimes(2);
+  });
+
+  it("Avatar without onClick is not a button", () => {
+    render(<Avatar name="Jane Doe" />);
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("pressable Card activates with Enter", async () => {
+    const onClick = vi.fn();
+    render(
+      <Card isPressable onClick={onClick}>
+        Body
+      </Card>,
+    );
+    screen.getByRole("button").focus();
+    await userEvent.keyboard("{Enter}");
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+});
