@@ -83,7 +83,7 @@
 
 ## 3. Үе шатууд (жижиг алхмаар, 0.x дотор)
 
-> Зарчим: **1.0 руу үсрэхгүй.** Алхам бүр жижиг `0.x` хувилбар. Алхам бүрт docs сайтыг **нүдээр шалгаж**, олдсон алдааг засаж, сайжруулна. Ажил бүр дуусмагц **тусдаа commit**.
+> Зарчим: **хувилбарыг аль болох цөөн өсгөнө.** 0.4.x = одоо байгаа зүйлийг бэхжүүлэх (зөвхөн patch), **0.6** = бүх шинэ компонент нэг дор (0.5-г алгасна), **1.0** = төлөвлөсөн бүх зүйл дууссан үед. Чанарын босго: antd + HeroUI-ийн холимог дизайн, хоёулангаас нь сайн ажиллагаа, тэдний дутагдлыг нөхсөн. Алхам бүрт docs-ийг **нүдээр шалгаж**, ажил бүр дуусмагц **тусдаа commit**.
 
 ### ✅ Алхам 0 — Суурь, monorepo (2026-11-30)
 
@@ -145,27 +145,31 @@ Console алдаа, хэвтээ overflow аль ч хуудсанд алга. �
 - [x] Playwright (CI): keyboard, light/dark axe (color-contrast орсон), plain host page. Pixel snapshot-ын оронд axe ашигласан (OS хоорондын зөрүүгээс зайлсхийх)
 - [x] Contrast засвар: success/info foreground хар, danger `#e11d48`
 
-### Дараагийн алхам → **v0.4.x / v0.5.0**
+### Алхам 7 — Бэхжүүлэлт → **v0.4.x** (patch-ууд)
 
-- [ ] `classNames={{ slot }}` API (HeroUI slots), controlled/uncontrolled-ийг бүх input-д жигдлэх
-- [ ] Imperative host: Message/Confirm нэг React root, нэг scroll-lock (одоо тус бүр өөрийн)
-- [ ] Жишээ Next.js (App Router) болон Vite апп дээр `sabled`-ийг суулгаж шалгах
-- [ ] Docs: props table-ийг TS төрлөөс автоматаар
+Шинэ боломж биш, одоо байгаа зүйлийг найдвартай болгоно. Замдаа олдсон алдааг тэр дор нь засна.
 
-### Алхам 7+ — Шинэ компонентууд, нэг нэгээр → **v0.7, v0.8, …**
+- [ ] Жишээ апп-ууд (`examples/next`, `examples/vite`): npm-ээс суулгаад build, SSR, tree-shaking, CSS inject, dark mode-ийг шалгах
+- [ ] `classNames={{ slot }}` API (HeroUI): компонент бүрийн дотоод хэсгийг тусад нь стильдэх
+- [ ] Controlled / uncontrolled (`value` / `defaultValue` / `onChange`) бүх input-д жигд
+- [ ] Imperative host: Message, Confirm нэг React root, нэг scroll-lock
+- [ ] Docs props хүснэгт TS төрлөөс автоматаар
+- [ ] Компонент бүрийг antd + HeroUI-тэй харьцуулж, дутуу prop/төлөв/a11y-г нөхөх
 
-Нэг минор хувилбарт 2–4 компонент. Эрэмбэ:
+### Алхам 8 — Бүх шинэ компонент → **v0.6.0**
 
-| Дараалал | Компонент                                                          | Санаа авах    |
-| -------- | ------------------------------------------------------------------ | ------------- |
-| 1        | Switch, Tabs, Divider, Skeleton                                    | HeroUI        |
-| 2        | Dropdown/Menu, **Notification**, Drawer                            | HeroUI / antd |
-| 3        | Accordion, Popover, Pagination, Chip/Tag, Alert, Empty, Breadcrumb | HeroUI / antd |
-| 4        | NumberInput, Slider, Upload                                        | antd          |
-| 5        | **Form**, **Table**                                                | antd          |
-| 6        | DatePicker / Calendar, Steps, Tree                                 | antd          |
+Бүгдийг нэг минор хувилбарт. Компонент бүр antd + HeroUI-ийн давуу талыг хослуулна (HeroUI-ийн үзэмж/DX, antd-ийн баялаг функц/оновчлол).
 
-Компонент бүр: тест (unit + axe + keyboard), docs хуудас, light/dark шалгалт, size-limit.
+| Бүлэг       | Компонент                                          | Санаа авах    |
+| ----------- | -------------------------------------------------- | ------------- |
+| Үндсэн      | Switch, Tabs, Divider, Skeleton                    | HeroUI        |
+| Overlay     | Dropdown/Menu, **Notification**, Drawer            | HeroUI / antd |
+| Харуулах    | Accordion, Popover, Pagination, Chip, Alert, Empty | HeroUI / antd |
+| Оруулах     | NumberInput, Slider, Upload                        | antd          |
+| Өгөгдөл     | **Form**, **Table**                                | antd          |
+| Огноо/бүтэц | DatePicker, Steps, Tree                            | antd          |
+
+Компонент бүр: unit + keyboard + axe тест, light/dark Playwright, docs хуудас, size-limit төсөв, docs дээр нүдээр шалгах.
 
 ### Docs сайжруулалт (алхам бүртэй зэрэгцээ)
 
@@ -173,11 +177,9 @@ Console алдаа, хэвтээ overflow аль ч хуудсанд алга. �
 - [ ] Хайлт (⌘K), Монгол/Англи
 - [ ] Docs-ийг Vercel/Netlify-д тусад нь deploy (Root Directory = `apps/docs`)
 
-### 1.0 — хугацаа товлохгүй
+### 1.0 — төлөвлөсөн бүх зүйл дууссан үед
 
-API тогтвортой болж, бодит төсөлд хэсэг хугацаа ашиглагдсаны дараа л.
-
----
+0.4.x бэхжүүлэлт + 0.6 бүх компонент дууссаны дараа API-г тогтворжуулж (deprecation-ууд арилгах), бодит төсөлд шалгагдсан үед **1.0**.
 
 ## 4. Компонент бүрийн “Done” шалгуур
 
@@ -207,4 +209,4 @@ API тогтвортой болж, бодит төсөлд хэсэг хугац
 
 ## Дараагийн алхам
 
-**Алхам 1** — docs-ийн хуудас бүрийг browser-оор шалгаж, алдааны жагсаалт гаргаад нэг нэгээр засах.
+**Алхам 7 (v0.4.x)** — эхлээд `examples/next` ба `examples/vite` апп-аар 0.4.0-ийг бодит орчинд шалгаж, олдсон асуудлыг 0.4.1 болгон засах.
