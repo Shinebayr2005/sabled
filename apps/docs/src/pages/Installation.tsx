@@ -64,6 +64,19 @@ function App() {
         </div>
       </Section>
 
+      <Section title="Server rendering (Next.js)">
+        <p className="text-gray-600 mb-4">
+          Components work in the App Router as they are (every module is marked{" "}
+          <code>"use client"</code>). Styles are injected in the browser, so the server HTML arrives
+          unstyled for a moment. To put the styles in the server HTML, import the static stylesheet
+          once in your root layout; sabled then skips its runtime injection.
+        </p>
+        <CodeBlock
+          code={`// app/layout.tsx
+import "sabled/styles.css";`}
+        />
+      </Section>
+
       <Section title="TypeScript Support">
         <p className="text-gray-600 mb-4">
           Sabled is built with TypeScript and provides full type definitions out of the box. You'll

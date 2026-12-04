@@ -149,6 +149,15 @@ const id = message.loading("Uploading…");
 message.update(id, { type: "success", text: "Uploaded" });
 ```
 
+## 🖥️ Server rendering (Next.js)
+
+Components work in the App Router as they are (every module is marked `"use client"`). Styles are injected in the browser, so server-rendered HTML is unstyled until the JavaScript loads. To ship the styles in the server HTML, import the static stylesheet once — sabled then skips its runtime injection:
+
+```tsx
+// app/layout.tsx
+import "sabled/styles.css";
+```
+
 ## 📦 Bundle size
 
 The ESM build has one file per component, and each component injects only its own CSS (plus a small shared base once). `import { Button } from "sabled"` ships about 5 kB (brotli) including styles. Styles target browsers with `color-mix()` and `@property` support (2023+).
