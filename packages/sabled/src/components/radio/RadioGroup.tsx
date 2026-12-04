@@ -41,6 +41,8 @@ interface RadioGroupProps {
   color?: RadioGroupColor;
   variant?: RadioGroupVariant;
   disabled?: boolean;
+  /** Alias of `disabled`, matching the other form components. */
+  isDisabled?: boolean;
   isInvalid?: boolean;
   isRequired?: boolean;
   label?: string;
@@ -59,7 +61,8 @@ const RadioGroup: React.FC<RadioGroupProps> = ({
   size = "md",
   color = "primary",
   variant = "solid",
-  disabled = false,
+  disabled: disabledProp = false,
+  isDisabled = false,
   isInvalid = false,
   isRequired = false,
   label,
@@ -67,6 +70,7 @@ const RadioGroup: React.FC<RadioGroupProps> = ({
   errorMessage,
   className = "",
 }) => {
+  const disabled = disabledProp || isDisabled;
   const [internalValue, setInternalValue] = useState(defaultValue || "");
   const groupId = useId();
   const groupName = name || `radio-group-${groupId}`;

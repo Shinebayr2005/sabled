@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef, useMemo } from "react";
+import { toLegacySize } from "../../utils/props";
 
 export interface MessageProps {
   id: number;
@@ -10,7 +11,7 @@ export interface MessageProps {
   onClose: () => void;
   onDismiss?: () => void;
   closable?: boolean;
-  size?: "small" | "medium" | "large";
+  size?: "sm" | "md" | "lg" | "small" | "medium" | "large";
   className?: string;
   style?: React.CSSProperties;
   position?: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top" | "bottom";
@@ -38,7 +39,7 @@ const Message: React.FC<MessageProps> = ({
   onClose,
   onDismiss,
   closable = true,
-  size = "medium",
+  size: sizeProp = "md",
   className = "",
   style,
   position = "top-right",
@@ -50,6 +51,7 @@ const Message: React.FC<MessageProps> = ({
   action,
   persistent: persistentProp = false,
 }) => {
+  const size = toLegacySize<"small" | "medium" | "large">(sizeProp);
   // "loading" looks like info, shows a spinner and stays until updated/closed.
   const type = kind === "loading" ? "info" : kind;
   const persistent = persistentProp || kind === "loading";

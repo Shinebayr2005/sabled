@@ -86,9 +86,9 @@ const SelectDocs = () => {
 
       <Section title="Sizes">
         <DemoBox className="space-y-4 max-w-md">
-          <Select options={options} size="small" label="Small" placeholder="Small size" />
-          <Select options={options} size="medium" label="Medium" placeholder="Medium size" />
-          <Select options={options} size="large" label="Large" placeholder="Large size" />
+          <Select options={options} size="sm" label="Small" placeholder="Small size" />
+          <Select options={options} size="md" label="Medium" placeholder="Medium size" />
+          <Select options={options} size="lg" label="Large" placeholder="Large size" />
         </DemoBox>
       </Section>
 
@@ -203,14 +203,14 @@ const SelectDocs = () => {
             },
             {
               name: "color",
-              type: '"default" | "primary" | "danger" | "success" | "warning"',
+              type: '"default" | "primary" | "secondary" | "success" | "warning" | "danger"',
               default: '"default"',
               description: "Color scheme",
             },
             {
               name: "size",
-              type: '"small" | "medium" | "large"',
-              default: '"medium"',
+              type: '"sm" | "md" | "lg"',
+              default: '"md"',
               description: "Size of the select",
             },
             { name: "label", type: "string", default: "-", description: "Label text" },

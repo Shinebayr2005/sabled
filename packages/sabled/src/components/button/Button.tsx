@@ -65,6 +65,8 @@ export interface ButtonProps extends Omit<
   size?: ButtonSize;
   radius?: ButtonRadius;
   disabled?: boolean;
+  /** Alias of `disabled`, matching the form components. */
+  isDisabled?: boolean;
   loading?: boolean;
   onClick?: (event: React.MouseEvent) => void;
   className?: string;
@@ -84,7 +86,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       color = "default",
       size = "md",
       radius = "md",
-      disabled = false,
+      disabled: disabledProp = false,
+      isDisabled = false,
       loading = false,
       onClick,
       className = "",
@@ -98,6 +101,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref,
   ) => {
+    const disabled = disabledProp || isDisabled;
     const rippleLayerRef = useRef<HTMLSpanElement>(null);
     const { onPointerDown, ...buttonProps } = rest;
 

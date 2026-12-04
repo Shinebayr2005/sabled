@@ -2,7 +2,7 @@ import React from "react";
 
 type SpinnerSize = "xs" | "sm" | "md" | "lg" | "xl";
 type SpinnerVariant = "dots" | "spinner" | "pulse" | "bars";
-type SpinnerColor = "default" | "primary" | "danger" | "success" | "warning";
+type SpinnerColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 
 interface SpinnerProps {
   size?: SpinnerSize;
@@ -30,6 +30,7 @@ const Spinner: React.FC<SpinnerProps> = ({
   const colorClasses = {
     default: "text-default-600",
     primary: "text-primary",
+    secondary: "text-secondary",
     danger: "text-danger-500",
     success: "text-success-500",
     warning: "text-warning-500",

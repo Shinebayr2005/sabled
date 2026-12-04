@@ -1,14 +1,22 @@
 import React, { forwardRef, useEffect, useId, useImperativeHandle, useRef } from "react";
+import { toLegacySize, type SbColor, type SbLegacySize, type SbSize } from "../../utils/props";
 
-type CheckboxSize = "small" | "medium" | "large";
-type CheckboxColor = "default" | "primary" | "danger" | "success";
+export type CheckboxSize = SbSize | SbLegacySize;
+export type CheckboxColor = SbColor;
 
-interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "type"> {
+export interface CheckboxProps extends Omit<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  "size" | "type"
+> {
   size?: CheckboxSize;
   color?: CheckboxColor;
   label?: string;
   indeterminate?: boolean;
   error?: boolean;
+  /** Alias of `error`. */
+  isInvalid?: boolean;
+  /** Alias of `disabled`. */
+  isDisabled?: boolean;
   helperText?: string;
   errorText?: string;
 }
@@ -16,21 +24,26 @@ interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>
 const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
   (
     {
-      size = "medium",
+      size: sizeProp = "md",
       color = "primary",
       label,
       indeterminate = false,
-      error = false,
+      error: errorProp = false,
+      isInvalid = false,
+      isDisabled = false,
       helperText,
       errorText,
       className = "",
-      disabled = false,
+      disabled: disabledProp = false,
       checked,
       id,
       ...props
     },
     ref,
   ) => {
+    const size = toLegacySize<SbLegacySize>(sizeProp);
+    const error = errorProp || isInvalid;
+    const disabled = disabledProp || isDisabled;
     const innerRef = useRef<HTMLInputElement>(null);
     useImperativeHandle(ref, () => innerRef.current as HTMLInputElement);
 
@@ -57,6 +70,8 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       const colorMap = {
         default: "accent-default-600 focus:ring-default-500/20 border-default-300",
         primary: "accent-primary focus:ring-primary/20 border-default-300",
+        secondary: "accent-secondary focus:ring-secondary/20 border-default-300",
+        warning: "accent-warning focus:ring-warning/20 border-warning-300",
         danger: "accent-danger-500 focus:ring-danger-500/20 border-danger-300",
         success: "accent-success-500 focus:ring-success-500/20 border-success-300",
       };

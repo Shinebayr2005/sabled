@@ -24,3 +24,6 @@ export * from "./components/message";
 // Theming
 export { setTheme, resetTheme } from "./theme/setTheme";
 export type { ThemeOptions, ThemeColor, ThemeRadius, ThemeMode } from "./theme/setTheme";
+
+// Shared prop types
+export type { SbColor, SbSize } from "./utils/props";

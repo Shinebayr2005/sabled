@@ -40,9 +40,9 @@ const CheckboxDocs = () => {
 
       <Section title="Sizes">
         <DemoBox className="space-y-3">
-          <Checkbox size="small" label="Small" />
-          <Checkbox size="medium" label="Medium" />
-          <Checkbox size="large" label="Large" />
+          <Checkbox size="sm" label="Small" />
+          <Checkbox size="md" label="Medium" />
+          <Checkbox size="lg" label="Large" />
         </DemoBox>
       </Section>
 
@@ -105,8 +105,8 @@ const CheckboxDocs = () => {
             },
             {
               name: "size",
-              type: '"small" | "medium" | "large"',
-              default: '"medium"',
+              type: '"sm" | "md" | "lg"',
+              default: '"md"',
               description: "The size of the checkbox",
             },
             {

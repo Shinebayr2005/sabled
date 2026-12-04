@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, useMemo, useCallback, useId } from "react";
+import { toLegacySize, type SbLegacySize, type SbSize } from "../../utils/props";
 import Portal from "../../utils/Portal";
 import { useAnchorRect } from "../../hooks/useAnchorRect";
 
@@ -18,10 +19,14 @@ interface SelectProps {
   onChange?: (value: string | number | (string | number)[]) => void;
   placeholder?: string;
   disabled?: boolean;
+  /** Alias of `disabled`, matching Input/Textarea. */
+  isDisabled?: boolean;
   error?: boolean;
-  size?: "small" | "medium" | "large";
+  /** Alias of `error`, matching Input/Textarea. */
+  isInvalid?: boolean;
+  size?: SbSize | SbLegacySize;
   variant?: "outlined" | "filled" | "standard" | "ghost";
-  color?: "default" | "primary" | "danger" | "success" | "warning";
+  color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger";
   label?: string;
   helperText?: string;
   errorText?: string;
@@ -50,9 +55,11 @@ const Select: React.FC<SelectProps> = ({
   defaultValue,
   onChange,
   placeholder = "Select an option...",
-  disabled = false,
-  error = false,
-  size = "medium",
+  disabled: disabledProp = false,
+  isDisabled = false,
+  error: errorProp = false,
+  isInvalid = false,
+  size: sizeProp = "md",
   variant = "outlined",
   color = "default",
   label,
@@ -76,6 +83,9 @@ const Select: React.FC<SelectProps> = ({
   "aria-label": ariaLabel,
   "aria-describedby": ariaDescribedBy,
 }) => {
+  const size = toLegacySize<SbLegacySize>(sizeProp);
+  const disabled = disabledProp || isDisabled;
+  const error = errorProp || isInvalid;
   // Determine if component is controlled
   const isControlled = value !== undefined;
 
@@ -158,6 +168,12 @@ const Select: React.FC<SelectProps> = ({
         filled: `bg-primary-50 focus:bg-primary-50 border-primary-200 focus:border-primary-500`,
         standard: `border-b-default-300 focus:border-b-primary-500`,
         ghost: `border-transparent focus:border-primary-300 focus:ring-primary-500/20`,
+      },
+      secondary: {
+        outlined: `border-default-300 focus:border-secondary-500 focus:ring-secondary-500/20`,
+        filled: `bg-secondary-50 focus:bg-secondary-50 border-secondary-200 focus:border-secondary-500`,
+        standard: `border-b-default-300 focus:border-b-secondary-500`,
+        ghost: `border-transparent focus:border-secondary-300 focus:ring-secondary-500/20`,
       },
       danger: {
         outlined: `border-danger-300 focus:border-danger-500 focus:ring-danger-500/20`,

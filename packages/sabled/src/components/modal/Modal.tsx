@@ -1,4 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from "react";
+import { toLegacySize } from "../../utils/props";
 import { useFocusTrap } from "../../hooks/useFocusTrap";
 
 // Shared across all Modal instances so stacked/nested modals lock the page
@@ -25,7 +26,7 @@ export interface ModalProps {
   title?: string;
   children: React.ReactNode;
   footer?: React.ReactNode;
-  size?: "small" | "medium" | "large" | "xlarge";
+  size?: "sm" | "md" | "lg" | "xl" | "small" | "medium" | "large" | "xlarge";
   closeOnOverlayClick?: boolean;
   closeOnEscape?: boolean;
   showCloseButton?: boolean;
@@ -37,11 +38,12 @@ const Modal: React.FC<ModalProps> = ({
   title,
   children,
   footer,
-  size = "medium",
+  size: sizeProp = "md",
   closeOnOverlayClick = true,
   closeOnEscape = true,
   showCloseButton = true,
 }) => {
+  const size = toLegacySize<"small" | "medium" | "large" | "xlarge">(sizeProp);
   const modalRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);

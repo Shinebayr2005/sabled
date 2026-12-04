@@ -26,7 +26,7 @@ interface MessageConfig {
   duration?: number;
   position?: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top" | "bottom";
   closable?: boolean;
-  size?: "small" | "medium" | "large";
+  size?: "sm" | "md" | "lg" | "small" | "medium" | "large";
   showIcon?: boolean;
   bordered?: boolean;
   rounded?: "none" | "sm" | "md" | "lg" | "xl" | "full";

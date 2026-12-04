@@ -7,7 +7,7 @@ const ModalDocs = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [sizeOpen, setSizeOpen] = useState(false);
   const [footerOpen, setFooterOpen] = useState(false);
-  const [modalSize, setModalSize] = useState<"small" | "medium" | "large" | "xlarge">("medium");
+  const [modalSize, setModalSize] = useState<"sm" | "md" | "lg" | "xl">("md");
 
   return (
     <div>
@@ -52,7 +52,7 @@ const ModalDocs = () => {
 
       <Section title="Sizes">
         <DemoBox className="flex flex-wrap gap-4">
-          {(["small", "medium", "large", "xlarge"] as const).map((size) => (
+          {(["sm", "md", "lg", "xl"] as const).map((size) => (
             <Button
               key={size}
               variant="bordered"
@@ -61,7 +61,7 @@ const ModalDocs = () => {
                 setSizeOpen(true);
               }}
             >
-              {size.charAt(0).toUpperCase() + size.slice(1)}
+              {{ sm: "Small", md: "Medium", lg: "Large", xl: "Extra large" }[size]}
             </Button>
           ))}
           <Modal
@@ -77,10 +77,10 @@ const ModalDocs = () => {
         </DemoBox>
         <div className="mt-4">
           <CodeBlock
-            code={`<Modal size="small">...</Modal>
-<Modal size="medium">...</Modal>
-<Modal size="large">...</Modal>
-<Modal size="xlarge">...</Modal>`}
+            code={`<Modal size="sm">...</Modal>
+<Modal size="md">...</Modal>
+<Modal size="lg">...</Modal>
+<Modal size="xl">...</Modal>`}
           />
         </div>
       </Section>
@@ -185,8 +185,8 @@ const ModalDocs = () => {
             },
             {
               name: "size",
-              type: '"small" | "medium" | "large" | "xlarge"',
-              default: '"medium"',
+              type: '"sm" | "md" | "lg" | "xl"',
+              default: '"md"',
               description: "Modal width size",
             },
             {
