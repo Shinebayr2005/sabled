@@ -5,8 +5,15 @@ import { useFocusTrap } from "../../hooks/useFocusTrap";
 export interface ConfirmProps {
   title?: string;
   content?: string;
-  onConfirm?: () => void;
+  /**
+   * Called when the user confirms. Return a promise to keep the dialog open
+   * with a loading confirm button until it settles; if it rejects, the
+   * dialog stays open so the user can retry or cancel.
+   */
+  onConfirm?: () => unknown;
   onCancel?: () => void;
+  /** Called after the closing animation, with whether the user confirmed. */
+  afterClose?: (confirmed: boolean) => void;
   confirmText?: string;
   cancelText?: string;
   confirmColor?: ButtonColor;
@@ -40,8 +47,10 @@ const Confirm: React.FC<ConfirmProps> = ({
   icon,
   type = "default",
   closable = true,
+  afterClose,
 }) => {
   const [visible, setVisible] = useState(false);
+  const [loading, setLoading] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const contentId = useId();
@@ -53,21 +62,42 @@ const Confirm: React.FC<ConfirmProps> = ({
     setVisible(true);
   }, []);
 
-  const handleClose = (action?: () => void) => {
-    // Trigger fade-out animation
-    setVisible(false);
+  const closingRef = useRef(false);
+  const close = (confirmed: boolean) => {
+    if (closingRef.current) return;
+    closingRef.current = true;
+    setVisible(false); // fade out, then report
+    setTimeout(() => afterClose?.(confirmed), 300);
+  };
 
-    // Execute the action after the animation ends
-    setTimeout(() => {
-      if (action) action();
-    }, 300);
+  const cancel = () => {
+    if (loading || closingRef.current) return;
+    onCancel?.();
+    close(false);
+  };
+
+  const confirm = async () => {
+    if (loading || closingRef.current) return;
+    const result = onConfirm?.();
+    if (result && typeof (result as Promise<unknown>).then === "function") {
+      setLoading(true);
+      try {
+        await result;
+      } catch {
+        // Rejected: stay open so the user can retry or cancel.
+        setLoading(false);
+        return;
+      }
+      setLoading(false);
+    }
+    close(true);
   };
 
   // Handle escape key press
   useEffect(() => {
     const handleEscapeKey = (event: KeyboardEvent) => {
       if (event.key === "Escape" && closable) {
-        handleClose(onCancel);
+        cancel();
       }
     };
 
@@ -75,7 +105,7 @@ const Confirm: React.FC<ConfirmProps> = ({
     return () => {
       document.removeEventListener("keydown", handleEscapeKey);
     };
-  }, [closable, onCancel]);
+  });
 
   const getTypeIcon = () => {
     if (!showIcon) return null;
@@ -151,7 +181,7 @@ const Confirm: React.FC<ConfirmProps> = ({
       } ${overlayClassName}`}
       onClick={(e) => {
         if (e.target === e.currentTarget && closable) {
-          handleClose(onCancel);
+          cancel();
         }
       }}
       style={{
@@ -180,7 +210,7 @@ const Confirm: React.FC<ConfirmProps> = ({
           <button
             type="button"
             aria-label="Close"
-            onClick={() => handleClose(onCancel)}
+            onClick={() => cancel()}
             className="sb absolute top-4 right-4 text-default-400 hover:text-default-600 text-xl leading-none"
             style={{ position: "absolute", top: "16px", right: "16px" }}
           >
@@ -208,17 +238,19 @@ const Confirm: React.FC<ConfirmProps> = ({
         <div className="flex justify-end space-x-3 mt-6">
           <Button
             data-autofocus={type === "danger" ? true : undefined}
-            onClick={() => handleClose(onCancel || (() => {}))}
+            onClick={() => cancel()}
             color={cancelColor}
             variant={cancelVariant}
+            disabled={loading}
           >
             {cancelText}
           </Button>
           <Button
             data-autofocus={type !== "danger" ? true : undefined}
-            onClick={() => handleClose(onConfirm || (() => {}))}
+            onClick={() => confirm()}
             variant={confirmVariant}
             color={finalConfirmColor}
+            loading={loading}
           >
             {confirmText}
           </Button>

@@ -2,46 +2,35 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import Confirm, { ConfirmProps } from "./Confirm";
 
-const confirm = ({
-  title,
-  content,
-  onConfirm,
-  onCancel,
-  confirmText = "Confirm",
-  cancelText = "Cancel",
-  confirmColor = "primary",
-  confirmVariant = "solid",
-  cancelColor = "default",
-  cancelVariant = "flat",
-  type = "default",
-  width = 400,
-  showIcon = true,
-  icon,
-  closable = true,
-  className,
-  overlayClassName,
-}: {
-  title?: string;
-  content?: string;
-  onConfirm?: () => void;
-  onCancel?: () => void;
-  confirmText?: string;
-  cancelText?: string;
-  confirmColor?: ConfirmProps["confirmColor"];
-  confirmVariant?: ConfirmProps["confirmVariant"];
-  cancelColor?: ConfirmProps["cancelColor"];
-  cancelVariant?: ConfirmProps["cancelVariant"];
-  type?: ConfirmProps["type"];
-  width?: string | number;
-  showIcon?: boolean;
-  icon?: React.ReactNode;
-  closable?: boolean;
-  className?: string;
-  overlayClassName?: string;
-}) => {
+/** Options for confirm(): every Confirm prop except afterClose. */
+export type ConfirmOptions = Omit<ConfirmProps, "afterClose">;
+
+/**
+ * Open a confirm dialog from anywhere — no provider needed.
+ *
+ *   if (await confirm({ title: "Delete?", type: "danger" })) remove();
+ *
+ * Resolves to true when the user confirms, false when they cancel, press
+ * Escape, click outside or close it. `onConfirm` may return a promise: the
+ * confirm button shows a spinner until it settles (if it rejects, the dialog
+ * stays open).
+ */
+const confirm = (options: ConfirmOptions = {}): Promise<boolean> => {
+  const {
+    confirmText = "Confirm",
+    cancelText = "Cancel",
+    confirmColor = "primary",
+    confirmVariant = "solid",
+    cancelColor = "default",
+    cancelVariant = "flat",
+    type = "default",
+    width = 400,
+    showIcon = true,
+    closable = true,
+  } = options;
   // Create a wrapper div for the dialog
   if (typeof document === "undefined") {
-    return;
+    return Promise.resolve(false); // server rendering
   }
 
   const wrapper = document.createElement("div");
@@ -92,51 +81,28 @@ const confirm = ({
     }
   };
 
-  // Handle confirm and cancel actions
-  const handleConfirm = () => {
-    try {
-      if (onConfirm) {
-        onConfirm();
-      }
-    } finally {
-      // Always cleanup, even if onConfirm throws an error
-      cleanup();
-    }
-  };
-
-  const handleCancel = () => {
-    try {
-      if (onCancel) {
-        onCancel();
-      }
-    } finally {
-      // Always cleanup, even if onCancel throws an error
-      cleanup();
-    }
-  };
-
   // Render the ConfirmDialog
-  root.render(
-    <Confirm
-      title={title}
-      content={content}
-      onConfirm={handleConfirm}
-      onCancel={handleCancel}
-      confirmText={confirmText}
-      cancelText={cancelText}
-      confirmColor={confirmColor}
-      confirmVariant={confirmVariant}
-      cancelColor={cancelColor}
-      cancelVariant={cancelVariant}
-      type={type}
-      width={width}
-      showIcon={showIcon}
-      icon={icon}
-      closable={closable}
-      className={className}
-      overlayClassName={overlayClassName}
-    />,
-  );
+  return new Promise<boolean>((resolve) => {
+    root.render(
+      <Confirm
+        {...options}
+        confirmText={confirmText}
+        cancelText={cancelText}
+        confirmColor={confirmColor}
+        confirmVariant={confirmVariant}
+        cancelColor={cancelColor}
+        cancelVariant={cancelVariant}
+        type={type}
+        width={width}
+        showIcon={showIcon}
+        closable={closable}
+        afterClose={(confirmed) => {
+          cleanup();
+          resolve(confirmed);
+        }}
+      />,
+    );
+  });
 };
 
 export default confirm;
