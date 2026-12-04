@@ -48,6 +48,70 @@ message.warning('Please be careful!');`}
         </div>
       </Section>
 
+      <Section title="Loading and promises">
+        <p className="text-gray-600 mb-4">
+          <code>message.promise()</code> shows a loading message while the promise runs and turns it
+          into a success or error message. It returns the same promise, so you can still await it.
+          For manual control, keep the id from <code>message.loading()</code> and call{" "}
+          <code>message.update()</code>.
+        </p>
+        <DemoBox className="flex flex-wrap gap-3">
+          <Button
+            color="primary"
+            onClick={() =>
+              message
+                .promise(new Promise<number>((resolve) => setTimeout(() => resolve(12), 1500)), {
+                  loading: "Saving…",
+                  success: (n) => "Saved " + n + " items",
+                  error: "Could not save",
+                })
+                .catch(() => {})
+            }
+          >
+            Promise (success)
+          </Button>
+          <Button
+            color="danger"
+            variant="flat"
+            onClick={() =>
+              message
+                .promise(
+                  new Promise((_, reject) => setTimeout(() => reject(new Error("Network")), 1500)),
+                  {
+                    loading: "Saving…",
+                    success: "Saved",
+                    error: (e) => "Failed: " + (e as Error).message,
+                  },
+                )
+                .catch(() => {})
+            }
+          >
+            Promise (error)
+          </Button>
+          <Button
+            variant="bordered"
+            onClick={() => {
+              const id = message.loading("Uploading…");
+              setTimeout(() => message.update(id, { type: "success", text: "Uploaded" }), 1500);
+            }}
+          >
+            loading + update
+          </Button>
+        </DemoBox>
+        <div className="mt-4">
+          <CodeBlock
+            code={`await message.promise(saveItems(), {
+  loading: "Saving…",
+  success: (n) => "Saved " + n + " items",
+  error: (e) => "Failed: " + e.message,
+});
+
+const id = message.loading("Uploading…");
+message.update(id, { type: "success", text: "Uploaded" });`}
+          />
+        </div>
+      </Section>
+
       <Section title="Variants">
         <p className="text-gray-600 mb-4">
           Messages support 5 different visual variants to match your design needs:

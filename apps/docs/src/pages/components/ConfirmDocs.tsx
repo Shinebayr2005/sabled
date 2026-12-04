@@ -54,6 +54,64 @@ const ConfirmDocs = () => {
         </div>
       </Section>
 
+      <Section title="Await the answer">
+        <p className="text-gray-600 mb-4">
+          <code>confirm()</code> returns a promise: <code>true</code> when the user confirms,{" "}
+          <code>false</code> when they cancel, press Escape or close the dialog.
+        </p>
+        <DemoBox>
+          <Button
+            color="danger"
+            onClick={async () => {
+              const ok = await confirm({
+                title: "Delete this file?",
+                content: "It will be moved to the trash.",
+                type: "danger",
+              });
+              message.info(ok ? "Deleted" : "Kept");
+            }}
+          >
+            Delete file
+          </Button>
+        </DemoBox>
+        <div className="mt-4">
+          <CodeBlock
+            code={`const ok = await confirm({ title: "Delete this file?", type: "danger" });
+if (ok) deleteFile();`}
+          />
+        </div>
+      </Section>
+
+      <Section title="Async confirm">
+        <p className="text-gray-600 mb-4">
+          Return a promise from <code>onConfirm</code>: the confirm button shows a spinner and the
+          dialog stays open until it settles. If it rejects, the dialog stays open so the user can
+          retry or cancel.
+        </p>
+        <DemoBox>
+          <Button
+            color="primary"
+            onClick={() =>
+              confirm({
+                title: "Publish changes?",
+                content: "This takes about two seconds.",
+                onConfirm: () => new Promise((resolve) => setTimeout(resolve, 2000)),
+              }).then((ok) => ok && message.success("Published"))
+            }
+          >
+            Publish
+          </Button>
+        </DemoBox>
+        <div className="mt-4">
+          <CodeBlock
+            code={`confirm({
+  title: "Publish changes?",
+  onConfirm: () => api.publish(), // spinner until it resolves
+});`}
+          />
+        </div>
+      </Section>
+
       <Section title="Types">
         <p className="text-gray-600 mb-4">
           Confirm dialogs support different types with appropriate icons and colors:
