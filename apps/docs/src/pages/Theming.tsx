@@ -18,7 +18,7 @@ const DEFAULTS = {
   secondary: "#9353d3",
   success: "#17c964",
   warning: "#f5a524",
-  danger: "#f31260",
+  danger: "#e11d48",
 };
 type Colors = typeof DEFAULTS;
 

@@ -138,8 +138,8 @@ const InputDocs = () => {
           <Input
             label="Website"
             placeholder="example.com"
-            startContent={<span className="text-gray-400 text-sm">https://</span>}
-            endContent={<span className="text-gray-400 text-sm">.com</span>}
+            startContent={<span className="text-gray-600 text-sm">https://</span>}
+            endContent={<span className="text-gray-600 text-sm">.com</span>}
           />
         </DemoBox>
       </Section>
