@@ -16,3 +16,8 @@ Thumbs.db
 .claude/settings.local.json
 test-results/
 playwright-report/
+.next/
+next-env.d.ts
+examples/*/package-lock.json
+examples/*/dist/
+*.tgz
