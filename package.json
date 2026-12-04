@@ -17,14 +17,17 @@
     "size": "npm run size -w sabled",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "npm run build && changeset publish"
+    "release": "npm run build && changeset publish",
+    "e2e": "playwright test"
   },
   "engines": {
     "node": ">=20"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@changesets/cli": "^3.1.0",
     "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.65.2",
     "eslint": "^9.39.5",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react-hooks": "^7.1.1",

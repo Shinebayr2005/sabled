@@ -1,0 +1,46 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+import { openDocs } from "./helpers";
+
+const PAGES = ["button", "input", "select", "checkbox", "radio", "badge", "avatar", "progress"];
+
+for (const theme of ["light", "dark"] as const) {
+  test.describe(`${theme} mode`, () => {
+    for (const hash of PAGES) {
+      test(`${hash}: sabled components pass axe (incl. color contrast)`, async ({ page }) => {
+        await openDocs(page, hash, theme);
+        const results = await new AxeBuilder({ page })
+          .include(".sb") // sabled's own elements, not the docs chrome
+          .analyze();
+        const report = results.violations.map(
+          (v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`,
+        );
+        expect(report).toEqual([]);
+      });
+    }
+
+    test("components follow the theme", async ({ page }) => {
+      await openDocs(page, "card", theme);
+      const card = page.locator("main .sb.bg-content1").first();
+      const bg = await card.evaluate((el) => getComputedStyle(el).backgroundColor);
+      // content1: white in light, zinc-900 in dark
+      expect(bg).toBe(theme === "light" ? "rgb(255, 255, 255)" : "rgb(24, 24, 27)");
+    });
+  });
+}
+
+test("plain host page: sabled styles itself without restyling the page", async ({ page }) => {
+  await page.goto("/plain.html");
+  const h1 = await page.locator("h1").evaluate((el) => getComputedStyle(el).fontSize);
+  const bullets = await page.locator("ul").evaluate((el) => getComputedStyle(el).listStyleType);
+  expect(h1).toBe("32px");
+  expect(bullets).toBe("disc");
+  const btn = page.locator("#root button").first();
+  const style = await btn.evaluate((el) => {
+    const s = getComputedStyle(el);
+    return { radius: s.borderRadius, border: s.borderTopWidth, font: s.fontFamily };
+  });
+  expect(style.radius).not.toBe("0px");
+  expect(style.border).toBe("0px");
+  expect(style.font).toContain("system-ui");
+});
