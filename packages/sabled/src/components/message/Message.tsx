@@ -4,7 +4,7 @@ export interface MessageProps {
   id: number;
   text?: string;
   description?: string;
-  type: "success" | "error" | "info" | "warning";
+  type: "success" | "error" | "info" | "warning" | "loading";
   variant?: "default" | "solid" | "minimal" | "outlined" | "ghost";
   duration?: number;
   onClose: () => void;
@@ -32,7 +32,7 @@ const Message: React.FC<MessageProps> = ({
   id,
   text,
   description,
-  type,
+  type: kind,
   variant = "default",
   duration = 4000,
   onClose,
@@ -48,8 +48,11 @@ const Message: React.FC<MessageProps> = ({
   pauseOnHover = true,
   showProgress = false,
   action,
-  persistent = false,
+  persistent: persistentProp = false,
 }) => {
+  // "loading" looks like info, shows a spinner and stays until updated/closed.
+  const type = kind === "loading" ? "info" : kind;
+  const persistent = persistentProp || kind === "loading";
   const [visible, setVisible] = useState(false);
   const [isExiting, setIsExiting] = useState(false);
   const [progress, setProgress] = useState(100);
@@ -419,7 +422,16 @@ const Message: React.FC<MessageProps> = ({
 
     return (
       <div className={iconStyles.container}>
-        <div className={iconStyles.icon}>{iconMap[type]}</div>
+        <div className={iconStyles.icon}>
+          {kind === "loading" ? (
+            <span
+              className="block h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent"
+              aria-hidden="true"
+            />
+          ) : (
+            iconMap[type]
+          )}
+        </div>
       </div>
     );
   };
@@ -466,8 +478,8 @@ const Message: React.FC<MessageProps> = ({
       onMouseLeave={handleMouseLeave}
       onKeyDown={handleKeyDown}
       tabIndex={closable ? 0 : -1}
-      role="alert"
-      aria-live="polite"
+      role={kind === "error" ? "alert" : "status"}
+      aria-live={kind === "error" ? "assertive" : "polite"}
       aria-atomic="true"
       aria-labelledby={text ? `message-title-${id}` : undefined}
       aria-describedby={description ? `message-desc-${id}` : undefined}

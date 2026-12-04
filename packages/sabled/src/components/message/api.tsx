@@ -2,7 +2,18 @@ import ReactDOM from "react-dom/client";
 import Message from "./Message";
 
 let messageId = 0;
-const activeMessages = new Map<number, { root: ReactDOM.Root; wrapper: HTMLElement }>();
+
+interface ActiveMessage {
+  root: ReactDOM.Root;
+  wrapper: HTMLElement;
+  /** Animate out and clean up (programmatic close: does not fire onDismiss). */
+  close: () => void;
+  /** Re-render with the current config (used by update). */
+  render: () => void;
+}
+const activeMessages = new Map<number, ActiveMessage>();
+/** Live config per id, also for messages still waiting in the queue. */
+const messageConfigs = new Map<number, MessageConfig>();
 const messageQueue: Array<() => void> = [];
 let isProcessingQueue = false;
 
@@ -10,7 +21,7 @@ let isProcessingQueue = false;
 interface MessageConfig {
   text?: string;
   description?: string;
-  type?: "success" | "error" | "info" | "warning";
+  type?: "success" | "error" | "info" | "warning" | "loading";
   variant?: "default" | "solid" | "minimal" | "outlined" | "ghost";
   duration?: number;
   position?: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top" | "bottom";
@@ -144,32 +155,12 @@ const enforceMaxCount = (position: string, maxCount: number) => {
 
 const dismissMessage = (id: number) => {
   const messageData = activeMessages.get(id);
-  if (!messageData) return;
-
-  const { wrapper } = messageData;
-  const container = wrapper.parentElement;
-
-  if (!container) return;
-
-  // Find the close button and trigger its click to use the component's own dismiss logic
-  const closeButton = wrapper.querySelector(
-    'button[aria-label="Close message"]',
-  ) as HTMLButtonElement;
-  if (closeButton) {
-    closeButton.click();
-  } else {
-    // Fallback: directly remove if no close button found
-    try {
-      const { root } = messageData;
-      root.unmount();
-      if (wrapper.parentNode) {
-        wrapper.parentNode.removeChild(wrapper);
-      }
-      activeMessages.delete(id);
-    } catch (error) {
-      console.warn("Error cleaning up message:", error);
-    }
+  if (!messageData) {
+    messageConfigs.delete(id); // still queued: never show it
+    return;
   }
+
+  messageData.close();
 };
 
 const processMessageQueue = () => {
@@ -210,12 +201,17 @@ const message = (config: MessageConfig) => {
     mergedConfig.position = "top-right";
   }
 
+  // Allocate the id now, so the caller can update/dismiss a message that is
+  // still waiting in the queue.
+  const id = ++messageId;
+  messageConfigs.set(id, mergedConfig);
+
   const createMessage = () => {
     try {
       const container = getContainer(mergedConfig.position);
-      const id = ++messageId;
 
-      if (!document || !container) return id;
+      if (typeof document === "undefined" || !container) return id;
+      if (!messageConfigs.has(id)) return id; // dismissed before it was shown
 
       // Enforce max count
       enforceMaxCount(mergedConfig.position, maxCount);
@@ -269,7 +265,10 @@ const message = (config: MessageConfig) => {
       const root = ReactDOM.createRoot(wrapper);
 
       // Clean dismissMessage function with proper cleanup
+      let dismissed = false;
       const dismissMessage = () => {
+        if (dismissed) return;
+        dismissed = true;
         // Get the container and position to determine animation direction
         const position = container.id.replace("message-container-", "");
 
@@ -374,6 +373,7 @@ const message = (config: MessageConfig) => {
             }
             // Remove from tracking
             activeMessages.delete(id);
+            messageConfigs.delete(id);
             // Call user's onClose callback
             mergedConfig.onClose?.();
           } catch (error) {
@@ -382,16 +382,19 @@ const message = (config: MessageConfig) => {
         }, 400);
       };
 
-      // Track the message
-      activeMessages.set(id, { root, wrapper });
+      const render = () =>
+        root.render(
+          <Message
+            {...mergedConfig}
+            type={mergedConfig.type ?? "info"}
+            id={id}
+            onClose={dismissMessage} // Direct dismissMessage call for immediate cleanup
+          />,
+        );
 
-      root.render(
-        <Message
-          {...mergedConfig}
-          id={id}
-          onClose={dismissMessage} // Direct dismissMessage call for immediate cleanup
-        />,
-      );
+      // Track the message
+      activeMessages.set(id, { root, wrapper, close: dismissMessage, render });
+      render();
 
       // Simplified smooth entry animation
       requestAnimationFrame(() => {
@@ -454,16 +457,66 @@ const message = (config: MessageConfig) => {
 
   // Handle priority queueing
   if (priority === "high") {
-    return createMessage();
+    createMessage();
   } else {
     messageQueue.push(createMessage);
     processMessageQueue();
-    return messageId + 1; // Return expected ID
   }
+  return id;
+};
+
+type MessageInput = string | Omit<MessageConfig, "type">;
+const toConfig = (input: MessageInput): Omit<MessageConfig, "type"> =>
+  typeof input === "string" ? { text: input } : input;
+
+/** Change a message that is showing (or queued): text, type, duration... */
+const updateMessage = (id: number, patch: string | MessageConfig) => {
+  const config = messageConfigs.get(id);
+  if (!config) return;
+  Object.assign(config, typeof patch === "string" ? { text: patch } : patch);
+  activeMessages.get(id)?.render();
+};
+
+type PromiseMessages<T> = {
+  loading: MessageInput;
+  success: MessageInput | ((value: T) => MessageInput);
+  error: MessageInput | ((error: unknown) => MessageInput);
+};
+
+/**
+ * Show a loading message while `promise` runs, then turn it into a success
+ * or error message. Returns the same promise, so you can still await it.
+ */
+const promiseMessage = <T,>(
+  promise: Promise<T> | (() => Promise<T>),
+  messages: PromiseMessages<T>,
+  options: Omit<MessageConfig, "type" | "text"> = {},
+): Promise<T> => {
+  const p = typeof promise === "function" ? promise() : promise;
+  const id = message({ ...options, ...toConfig(messages.loading), type: "loading" });
+  const settle = (type: "success" | "error", input: MessageInput) =>
+    updateMessage(id, {
+      duration: options.duration ?? defaultConfig.duration,
+      ...toConfig(input),
+      type,
+    });
+  p.then(
+    (value) =>
+      settle(
+        "success",
+        typeof messages.success === "function" ? messages.success(value) : messages.success,
+      ),
+    (error) =>
+      settle(
+        "error",
+        typeof messages.error === "function" ? messages.error(error) : messages.error,
+      ),
+  );
+  return p;
 };
 
 // Enhanced static methods with better typing
-const createMessageMethod = (type: "success" | "error" | "info" | "warning") => {
+const createMessageMethod = (type: "success" | "error" | "info" | "warning" | "loading") => {
   return (config: string | Omit<MessageConfig, "type">): number => {
     if (typeof config === "string") {
       return message({ text: config, type });
@@ -478,37 +531,20 @@ const messageAPI = Object.assign(message, {
   error: createMessageMethod("error"),
   info: createMessageMethod("info"),
   warning: createMessageMethod("warning"),
+  /** Spinner message that stays until you update() or dismiss() it. */
+  loading: createMessageMethod("loading"),
+  update: updateMessage,
+  promise: promiseMessage,
 
   // Utility methods
   dismiss: (id: number) => dismissMessage(id),
   dismissAll: (position?: string) => {
-    if (position) {
-      const container = getContainer(position);
-      if (container) {
-        Array.from(container.children).forEach((child) => {
-          try {
-            // Use the component's own close button for consistent behavior
-            const closeButton = child.querySelector(
-              'button[aria-label="Close message"]',
-            ) as HTMLButtonElement;
-            if (closeButton) {
-              closeButton.click();
-            } else {
-              // Fallback to manual dismissal
-              const idStr = (child as HTMLElement).id.replace("message-", "");
-              const id = parseInt(idStr, 10);
-              if (!isNaN(id)) {
-                dismissMessage(id);
-              }
-            }
-          } catch (error) {
-            console.warn("Error dismissing message:", error);
-          }
-        });
+    activeMessages.forEach((entry, id) => {
+      if (!position || entry.wrapper.parentElement?.id === `message-container-${position}`) {
+        dismissMessage(id);
       }
-    } else {
-      activeMessages.forEach((_, id) => dismissMessage(id));
-    }
+    });
+    if (!position) messageQueue.length = 0;
   },
 
   // Configuration
@@ -532,27 +568,12 @@ const messageAPI = Object.assign(message, {
     return currentCount < maxCount;
   },
 
-  // Clear all messages from all positions
+  // Clear all messages from all positions (and anything still queued)
   clear: () => {
-    VALID_POSITIONS.forEach((position) => {
-      const container = document.getElementById(`message-container-${position}`);
-      if (container) {
-        Array.from(container.children).forEach((child) => {
-          // Use the component's own close button for consistent behavior
-          const closeButton = child.querySelector(
-            'button[aria-label="Close message"]',
-          ) as HTMLButtonElement;
-          if (closeButton) {
-            closeButton.click();
-          } else {
-            // Fallback to manual dismissal
-            const id = parseInt((child as HTMLElement).id.replace("message-", ""), 10);
-            if (!isNaN(id)) {
-              dismissMessage(id);
-            }
-          }
-        });
-      }
+    messageQueue.length = 0;
+    activeMessages.forEach((_, id) => dismissMessage(id));
+    messageConfigs.forEach((_, id) => {
+      if (!activeMessages.has(id)) messageConfigs.delete(id);
     });
   },
 });
