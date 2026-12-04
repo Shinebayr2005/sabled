@@ -1,5 +1,14 @@
 # sabled
 
+## 0.4.1
+
+### Patch Changes
+
+- cf35921: New `classNames={{ slot: "..." }}` prop to style the inner parts of a component (HeroUI-style), e.g. `<Input classNames={{ label: "uppercase", input: "font-mono" }} />`. Slots: Input/Textarea (base, label, inputWrapper/textarea, input, startContent, endContent, clearButton, helper, counter), Select (base, label, trigger, value, listbox, option, helper), Checkbox, Radio, RadioGroup, Card (header, body, footer), Modal (backdrop, base, header, title, closeButton, body, footer), Avatar, Badge, Progress, Tooltip (base, content, arrow), and `confirm()` / `message()` options. Modal also gets a `className` prop. Slot types are exported (`InputSlot`, `SelectSlot`, ...).
+- 46ecbfc: Imperative APIs share one React root: `message()` and `confirm()` used to create a separate React root per message/dialog; they now render as portals from a single host. Page scroll locking is shared by Modal and confirm (nested overlays unlock only when the last one closes) and compensates for the scrollbar width, so the page no longer jumps sideways when a dialog opens.
+- 87bfb6c: Server rendering: new optional `sabled/styles.css` with every stylesheet in one file. Import it once (e.g. in Next.js `app/layout.tsx`) to have styles in the server HTML without a flash of unstyled content; the runtime injector detects it and stands down, so nothing is added twice. Without it, nothing changes.
+- 61bd552: Inputs: new `onValueChange` on Input, Textarea (text) and Checkbox (checked boolean), and `onClear` on Input. The Input clear button now sends a real change event (it used to pass a fake `{ target: { value: "" } }` object, so `e.target.name` was undefined) and returns focus to the field.
+
 ## 0.4.0
 
 ### Upgrading from 0.3

@@ -149,11 +149,11 @@ Console алдаа, хэвтээ overflow аль ч хуудсанд алга. �
 
 Шинэ боломж биш, одоо байгаа зүйлийг найдвартай болгоно. Замдаа олдсон алдааг тэр дор нь засна.
 
-- [ ] Жишээ апп-ууд (`examples/next`, `examples/vite`): npm-ээс суулгаад build, SSR, tree-shaking, CSS inject, dark mode-ийг шалгах
-- [ ] `classNames={{ slot }}` API (HeroUI): компонент бүрийн дотоод хэсгийг тусад нь стильдэх
-- [ ] Controlled / uncontrolled (`value` / `defaultValue` / `onChange`) бүх input-д жигд
-- [ ] Imperative host: Message, Confirm нэг React root, нэг scroll-lock
-- [ ] Docs props хүснэгт TS төрлөөс автоматаар
+- [x] Жишээ апп-ууд (`examples/vite-app`, `examples/next-app`): build, SSR, tree-shaking, CSS inject, dark mode шалгагдсан. Олдсон: SSR HTML-д стиль байхгүй → нэмэлт `sabled/styles.css` (0.4.1)
+- [x] `classNames={{ slot }}` API: 14 компонент + `confirm()`/`message()` (0.4.1)
+- [x] Controlled / uncontrolled тест бүх input-д, `onValueChange`, `onClear`, Input clear бодит event илгээдэг (0.4.1)
+- [x] Imperative host: нэг React root, Modal + confirm нэг scroll-lock, scrollbar нөхөлт (0.4.1)
+- [x] Docs props хүснэгт TS төрлөөс автоматаар (`react-docgen-typescript`) (0.4.1)
 - [ ] Компонент бүрийг antd + HeroUI-тэй харьцуулж, дутуу prop/төлөв/a11y-г нөхөх
 
 ### Алхам 8 — Бүх шинэ компонент → **v0.6.0**
@@ -209,4 +209,4 @@ Console алдаа, хэвтээ overflow аль ч хуудсанд алга. �
 
 ## Дараагийн алхам
 
-**Алхам 7 (v0.4.x)** — эхлээд `examples/next` ба `examples/vite` апп-аар 0.4.0-ийг бодит орчинд шалгаж, олдсон асуудлыг 0.4.1 болгон засах.
+0.4.1 гарсны дараа: **компонент бүрийг antd + HeroUI-тэй харьцуулж** дутуу prop/төлөв/a11y-г нөхөх (0.4.x), дараа нь **Алхам 8 — v0.6.0** шинэ компонентууд.
