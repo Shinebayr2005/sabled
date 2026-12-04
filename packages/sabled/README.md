@@ -1,4 +1,4 @@
-# 🎨 Sabled UI Library Demo Version
+# 🎨 sabled
 
 A modern React component library designed for practical, accessible, and beautiful user interfaces. Built with TailwindCSS and TypeScript, Sabled offers zero-setup APIs for Confirm dialogs and Message notifications, making it easy to create production-ready UIs with minimal configuration.
 
@@ -9,7 +9,7 @@ A modern React component library designed for practical, accessible, and beautif
 - 🪄 **No CSS Imports Needed** - Styles are automatically included; just use the components
 - 💬 **Imperative APIs** - Call Confirm and Message directly from anywhere in your code
 - 🎨 **Modern Design System** - Clean, cohesive components with a focus on usability and consistency
-- ⚡ **Performance Optimized** - Tree-shakeable with minimal bundle size
+- ⚡ **Performance Optimized** - Tree-shakeable: `{ Button }` is about 5 kB with its styles
 - 🔧 **Highly Customizable** - Multiple variants, colors, and sizes for every component
 - 📱 **Responsive Design** - Works beautifully on all screen sizes
 - ♿ **Accessibility First** - ARIA compliant with keyboard navigation
@@ -115,7 +115,43 @@ Dark mode is opt-in. Add `class="dark"` (or `data-theme="dark"`) to `<html>` or 
 <html class="dark"></html>
 ```
 
+Or at runtime, for the whole page or one element:
+
+```tsx
+import { setTheme, resetTheme } from "sabled";
+
+setTheme({ primary: "#3cd763", radius: "lg", mode: "dark" });
+setTheme({ mode: "dark", target: panelElement }); // just one subtree
+resetTheme();
+```
+
 sabled only styles its own elements: the injected stylesheet does not reset your page.
+
+## ⏳ Async confirm and messages
+
+```tsx
+import { confirm, message } from "sabled";
+
+// confirm() resolves true / false
+if (await confirm({ title: "Delete this file?", type: "danger" })) deleteFile();
+
+// a promise from onConfirm keeps the dialog open with a spinner until it settles
+confirm({ title: "Publish?", onConfirm: () => api.publish() });
+
+// loading -> success / error
+await message.promise(saveItems(), {
+  loading: "Saving…",
+  success: (n) => `Saved ${n} items`,
+  error: (e) => `Failed: ${e.message}`,
+});
+
+const id = message.loading("Uploading…");
+message.update(id, { type: "success", text: "Uploaded" });
+```
+
+## 📦 Bundle size
+
+The ESM build has one file per component, and each component injects only its own CSS (plus a small shared base once). `import { Button } from "sabled"` ships about 5 kB (brotli) including styles. Styles target browsers with `color-mix()` and `@property` support (2023+).
 
 ## 🎨 Message Variants (NEW!)
 

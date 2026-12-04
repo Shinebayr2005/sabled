@@ -95,7 +95,7 @@
 
 Lint өр: `PHASE_1_DEBT` (raw color), `PHASE_2_DEBT` (a11y, react-hooks) — warning.
 
-### Алхам 1 — Docs-ийг нүдээр шалгаж, алдаа засах → **v0.3.82 … 0.3.x**
+### ✅ Алхам 1 — Docs-ийг нүдээр шалгаж, алдаа засах (0.4.0-д орсон)
 
 - [ ] Docs-ийн 15 хуудас бүрийг browser-оор (desktop + mobile) шалгах, жагсаалт гаргах
 - [ ] Компонентын харагдах/ажиллах алдааг засах (тус бүр commit + тест)
@@ -133,28 +133,24 @@ Console алдаа, хэвтээ overflow аль ч хуудсанд алга. �
 - [x] Preflight хасагдсан: `styles/reset.css` зөвхөн `.sb` элементүүдийг reset хийнэ. `/plain.html` (Tailwind-гүй host) дээр баталгаажсан
 - Bundle: 30.2 → **28.9 kB** (preflight + safelist хасагдсан), `{ Button }` 19.4 kB
 
-### Алхам 3 — `setTheme()` + theme тохиргоо → **v0.4.x**
+### ✅ Алхам 3–6 — **v0.4.0**-д нэгтгэж гаргасан (2026-12-04)
 
-- [ ] `setTheme({ primary, radius, ... })` — Provider-гүй (2.3)
-- [ ] Docs: theme жишээ хуудас
+Хэрэглэгчийн хүсэлтээр алхам 3–6-г нэг 0.4.0 хувилбарт оруулсан.
 
-### Алхам 4 — Tree-shaking build → **v0.5.0**
+- [x] `setTheme()` / `resetTheme()`: өнгө, foreground, radius (`none/sm/md/lg`), фонт, mode; бүх хуудас эсвэл `target` элемент. Docs: Theming хуудас (live builder)
+- [x] Tree-shaking: ESM `preserveModules`, компонент бүр өөрийн CSS-ийг inject хийнэ (base нэг удаа), `exports`, `sideEffects`, `"use client"`, .d.ts-ээс CSS import хасагдсан. **`{ Button }` 19.7 → 4.87 kB**
+- [x] `await confirm()` → `Promise<boolean>`, async `onConfirm` (spinner, reject үед нээлттэй үлдэнэ); `message.loading/update/promise`
+- [x] API нэгтгэл: `size` sm/md/lg бүх газар, бүрэн өнгөний багц, `isDisabled`/`isInvalid` alias
+- [x] a11y + react-hooks lint өр 0, бүх дүрэм error
+- [x] Playwright (CI): keyboard, light/dark axe (color-contrast орсон), plain host page. Pixel snapshot-ын оронд axe ашигласан (OS хоорондын зөрүүгээс зайлсхийх)
+- [x] Contrast засвар: success/info foreground хар, danger `#e11d48`
 
-- [ ] PoC: компонент бүрийн CSS-ийг тусад нь inject (суурь токен CSS нэг удаа)
-- [ ] `preserveModules`, `exports`, `sideEffects`, `"use client"` (2.4)
-- [ ] size-limit: `{ Button }` < 5 kB
-- [ ] Docs + жишээ Next.js/Vite апп дээр шалгах
+### Дараагийн алхам → **v0.4.x / v0.5.0**
 
-### Алхам 5 — Imperative API бэхжүүлэх → **v0.5.x**
-
-- [ ] `await confirm()` → `Promise<boolean>`, `onConfirm` async loading
-- [ ] `message.loading/update/promise`, singleton host, нэг scroll-lock (2.5)
-
-### Алхам 6 — API нэгтгэл + a11y → **v0.6.0**
-
-- [ ] Бүгд `variant · color · size · radius · classNames`, controlled/uncontrolled
-- [ ] a11y hooks (2.6), `PHASE_2_DEBT` → error
-- [ ] Playwright: keyboard + light/dark visual snapshot
+- [ ] `classNames={{ slot }}` API (HeroUI slots), controlled/uncontrolled-ийг бүх input-д жигдлэх
+- [ ] Imperative host: Message/Confirm нэг React root, нэг scroll-lock (одоо тус бүр өөрийн)
+- [ ] Жишээ Next.js (App Router) болон Vite апп дээр `sabled`-ийг суулгаж шалгах
+- [ ] Docs: props table-ийг TS төрлөөс автоматаар
 
 ### Алхам 7+ — Шинэ компонентууд, нэг нэгээр → **v0.7, v0.8, …**
 
@@ -194,13 +190,14 @@ API тогтвортой болж, бодит төсөлд хэсэг хугац
 
 ## 5. Хэмжих үзүүлэлт
 
-| Үзүүлэлт                      | Одоо    | v0.4  | v0.5   | v0.6     |
-| ----------------------------- | ------- | ----- | ------ | -------- |
-| `{ Button }` ганцаар (brotli) | 20.6 kB | 20 kB | < 5 kB | < 5 kB   |
-| Dark mode                     | ✗       | ✓     | ✓      | ✓        |
-| Raw color lint warning        | ~690    | 0     | 0      | 0        |
-| a11y lint warning             | 26      | 26    | 26     | 0        |
-| Docs нүдээр шалгасан          | ✗       | light | + dark | + mobile |
+| Үзүүлэлт                      | 0.3.81  | 0.4.0       |
+| ----------------------------- | ------- | ----------- |
+| `{ Button }` ганцаар (brotli) | 20.6 kB | **4.87 kB** |
+| Бүхэл сан (brotli)            | 29.3 kB | 30.5 kB     |
+| Dark mode                     | ✗       | ✓           |
+| Unit тест                     | 0       | 106         |
+| Browser (Playwright) тест     | 0       | 24          |
+| Lint warning                  | ~720    | 0           |
 
 ## 6. Эрсдэл
 

@@ -53,7 +53,7 @@ const Introduction = () => {
             {
               icon: "⚡",
               title: "Tree-shakeable",
-              desc: "Per-component bundles are on the roadmap (v0.5) — ship only what you use",
+              desc: "Ship only what you import — `{ Button }` alone is about 5 kB with its styles",
             },
             {
               icon: "🔧",
