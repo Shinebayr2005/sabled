@@ -3,6 +3,7 @@ import {
   Avatar,
   Badge,
   Button,
+  Card,
   Checkbox,
   Input,
   Progress,
@@ -11,7 +12,7 @@ import {
   type ThemeMode,
   type ThemeRadius,
 } from "sabled";
-import { CodeBlock, Section } from "../components/DocComponents";
+import { CodeBlock, DemoBox, Section } from "../components/DocComponents";
 
 const DEFAULTS = {
   primary: "#006fee",
@@ -217,6 +218,54 @@ ${[
   --sb-font-family: "Inter", sans-serif;
 }`}
         />
+      </Section>
+
+      <Section title="Styling inner parts (classNames)">
+        <p className="text-gray-600 mb-4">
+          <code>className</code> styles a component&apos;s main element. To style its inner parts,
+          pass <code>classNames</code> with one entry per slot. Your Tailwind classes win over
+          sabled&apos;s defaults.
+        </p>
+        <DemoBox className="grid gap-4 sm:grid-cols-2">
+          <Input
+            label="Username"
+            placeholder="jane"
+            classNames={{
+              label: "uppercase tracking-wider text-xs",
+              input: "font-mono",
+              helper: "italic",
+            }}
+            description="Monospace input, uppercase label"
+          />
+          <Card
+            header="Card header"
+            footer="Footer"
+            classNames={{ header: "font-semibold", body: "text-sm", footer: "text-right text-xs" }}
+          >
+            Each part of the card takes its own classes.
+          </Card>
+        </DemoBox>
+        <div className="mt-4">
+          <CodeBlock
+            code={`<Input
+  label="Username"
+  classNames={{
+    label: "uppercase tracking-wider text-xs",
+    input: "font-mono",
+    helper: "italic",
+  }}
+/>
+
+<Card classNames={{ header: "font-semibold", footer: "text-right" }} />`}
+          />
+        </div>
+        <p className="text-gray-600 mt-4 text-sm">
+          Slots per component: Input/Textarea (base, label, inputWrapper, input, startContent,
+          endContent, clearButton, helper), Select (base, label, trigger, value, listbox, option,
+          helper), Checkbox, Radio, RadioGroup, Card (base, header, body, footer), Modal (backdrop,
+          base, header, title, closeButton, body, footer), Avatar, Badge, Progress, Tooltip (base,
+          content, arrow), confirm() and message().
+        </p>
       </Section>
 
       <Section title="Dark mode">
