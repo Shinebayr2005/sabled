@@ -170,6 +170,7 @@ const SelectDocs = () => {
 
       <Section title="API Reference">
         <PropTable
+          of="Select"
           props={[
             {
               name: "options",

@@ -172,6 +172,7 @@ const ButtonDocs = () => {
 
       <Section title="API Reference">
         <PropTable
+          of="Button"
           props={[
             {
               name: "variant",

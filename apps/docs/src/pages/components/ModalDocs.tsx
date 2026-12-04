@@ -162,6 +162,7 @@ const ModalDocs = () => {
 
       <Section title="API Reference">
         <PropTable
+          of="Modal"
           props={[
             {
               name: "isOpen",

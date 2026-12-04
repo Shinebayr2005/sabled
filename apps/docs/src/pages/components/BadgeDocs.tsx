@@ -168,6 +168,7 @@ const BadgeDocs = () => {
 
       <Section title="API Reference">
         <PropTable
+          of="Badge"
           props={[
             {
               name: "content",

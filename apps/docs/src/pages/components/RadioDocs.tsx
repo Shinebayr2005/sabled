@@ -138,6 +138,7 @@ const RadioDocs = () => {
 
       <Section title="RadioGroup API">
         <PropTable
+          of="RadioGroup"
           props={[
             { name: "label", type: "string", default: "-", description: "Group label" },
             { name: "value", type: "string", default: "-", description: "Controlled value" },
@@ -171,6 +172,7 @@ const RadioDocs = () => {
 
       <Section title="Radio API">
         <PropTable
+          of="Radio"
           props={[
             { name: "value", type: "string", default: "-", description: "The value of the radio" },
             { name: "children", type: "ReactNode", default: "-", description: "Label content" },

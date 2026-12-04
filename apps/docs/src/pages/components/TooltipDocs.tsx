@@ -211,6 +211,7 @@ const TooltipDocs = () => {
 
       <Section title="API Reference">
         <PropTable
+          of="Tooltip"
           props={[
             { name: "content", type: "ReactNode", default: "-", description: "Tooltip content" },
             { name: "children", type: "ReactNode", default: "-", description: "Trigger element" },

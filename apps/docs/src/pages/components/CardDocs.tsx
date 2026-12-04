@@ -166,6 +166,7 @@ const CardDocs = () => {
 
       <Section title="API Reference">
         <PropTable
+          of="Card"
           props={[
             {
               name: "variant",

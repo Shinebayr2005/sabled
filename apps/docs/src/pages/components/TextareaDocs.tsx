@@ -83,6 +83,7 @@ const TextareaDocs = () => {
 
       <Section title="API Reference">
         <PropTable
+          of="Textarea"
           props={[
             {
               name: "variant",

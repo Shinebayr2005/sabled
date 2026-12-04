@@ -137,6 +137,7 @@ const SpinnerDocs = () => {
 
       <Section title="API Reference">
         <PropTable
+          of="Spinner"
           props={[
             {
               name: "size",

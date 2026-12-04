@@ -322,6 +322,7 @@ confirm({
 
       <Section title="API Reference">
         <PropTable
+          of="Confirm"
           props={[
             { name: "title", type: "string", default: "-", description: "Dialog title" },
             {

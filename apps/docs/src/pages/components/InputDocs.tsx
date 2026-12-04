@@ -160,6 +160,7 @@ const InputDocs = () => {
 
       <Section title="API Reference">
         <PropTable
+          of="Input"
           props={[
             {
               name: "variant",

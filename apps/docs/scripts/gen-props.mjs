@@ -1,0 +1,69 @@
+// Generates src/generated/props.json from sabled's TypeScript sources, so the
+// docs' API tables always match the real props (names, types, defaults).
+//   node scripts/gen-props.mjs   (runs before dev/build)
+import { withCustomConfig } from "react-docgen-typescript";
+import { readdirSync, writeFileSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const docs = dirname(dirname(fileURLToPath(import.meta.url)));
+const lib = join(docs, "..", "..", "packages", "sabled");
+const componentsDir = join(lib, "src", "components");
+
+const parser = withCustomConfig(join(lib, "tsconfig.json"), {
+  savePropValueAsString: true,
+  shouldExtractLiteralValuesFromEnum: true,
+  shouldExtractValuesFromUnion: true,
+  shouldRemoveUndefinedFromOptional: true,
+  // Keep sabled's own props; drop the hundreds inherited from HTML/ARIA types.
+  propFilter: (prop) => !prop.parent || !/node_modules/.test(prop.parent.fileName),
+});
+
+const files = readdirSync(componentsDir).flatMap((dir) =>
+  readdirSync(join(componentsDir, dir))
+    .filter((f) => /^[A-Z].*\.tsx$/.test(f))
+    .map((f) => join(componentsDir, dir, f)),
+);
+
+/** Readable type: unions of literals are spelled out ("sm" | "md" | "lg"). */
+const typeOf = (t) => {
+  // keep React's aliases instead of their expanded unions
+  if (t.raw && /^(React\.)?ReactNode$/.test(t.raw)) return "ReactNode";
+  if (t.name === "enum" && t.value?.some((v) => v.value === "ReactPortal")) return "ReactNode";
+  if (t.name === "enum" && Array.isArray(t.value)) {
+    const values = [...new Set(t.value.map((v) => v.value))];
+    // `boolean` shows up as the union true | false
+    if (values.length === 2 && values.includes("true") && values.includes("false"))
+      return "boolean";
+    return values.join(" | ");
+  }
+  if (t.raw && !/^\w+$/.test(t.raw)) return t.raw;
+  return t.name;
+};
+
+/** Quote string defaults when the type is a union of string literals. */
+const defaultOf = (p) => {
+  const v = p.defaultValue?.value;
+  if (v == null) return undefined;
+  const s = String(v);
+  const literalUnion = p.type.name === "enum" && p.type.value?.some((x) => /^"/.test(x.value));
+  return literalUnion && !/^["'`]/.test(s) ? `"${s}"` : s;
+};
+
+const out = {};
+for (const doc of parser.parse(files)) {
+  if (!/^[A-Z]/.test(doc.displayName)) continue; // skip hooks such as useRadioGroup
+  out[doc.displayName] = Object.values(doc.props)
+    .map((p) => ({
+      name: p.name,
+      type: typeOf(p.type),
+      default: defaultOf(p),
+      required: p.required,
+      description: p.description || "",
+    }))
+    .sort((a, b) => Number(b.required) - Number(a.required) || a.name.localeCompare(b.name));
+}
+
+mkdirSync(join(docs, "src", "generated"), { recursive: true });
+writeFileSync(join(docs, "src", "generated", "props.json"), JSON.stringify(out, null, 2) + "\n");
+console.log(`gen-props: ${Object.keys(out).length} components`);

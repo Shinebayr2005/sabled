@@ -1,0 +1,1714 @@
+{
+  "Avatar": [
+    {
+      "name": "alt",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<AvatarSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"default\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "fallback",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "imgProps",
+      "type": "ImgHTMLAttributes<HTMLImageElement>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isBordered",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onClick",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "radius",
+      "type": "\"sm\" | \"md\" | \"lg\" | \"none\" | \"full\"",
+      "default": "\"full\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "showFallback",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "src",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Badge": [
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<BadgeSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts (`className` styles the badge)."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"default\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "content",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disableAnimation",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isDot",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isInvisible",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isOneChar",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "placement",
+      "type": "\"top-right\" | \"top-left\" | \"bottom-right\" | \"bottom-left\"",
+      "default": "\"top-right\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "radius",
+      "type": "\"sm\" | \"md\" | \"lg\" | \"none\" | \"full\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "showOutline",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"solid\" | \"flat\" | \"faded\" | \"shadow\" | \"bordered\"",
+      "default": "\"solid\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Button": [
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"default\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disableAnimation",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "endContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Alias of `disabled`, matching the form components."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onClick",
+      "type": "(event: MouseEvent<Element, MouseEvent>) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "radius",
+      "type": "\"sm\" | \"md\" | \"lg\" | \"none\" | \"full\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "startContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "type",
+      "type": "\"button\" | \"submit\" | \"reset\"",
+      "default": "\"button\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"solid\" | \"flat\" | \"faded\" | \"shadow\" | \"bordered\" | \"ghost\"",
+      "default": "\"solid\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Card": [
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<CardSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts."
+    },
+    {
+      "name": "disableAnimation",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "header",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isBlurred",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isFooterBlurred",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isHoverable",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isPressable",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onClick",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "radius",
+      "type": "\"sm\" | \"md\" | \"lg\" | \"none\" | \"xl\"",
+      "default": "\"lg\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "shadow",
+      "type": "\"sm\" | \"md\" | \"lg\" | \"none\" | \"xl\"",
+      "default": "\"sm\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"flat\" | \"faded\" | \"shadow\" | \"bordered\"",
+      "default": "\"flat\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Checkbox": [
+    {
+      "name": "classNames",
+      "type": "Partial<Record<CheckboxSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts (`className` styles the input itself)."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"primary\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "error",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "errorText",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "helperText",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "indeterminate",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Alias of `disabled`."
+    },
+    {
+      "name": "isInvalid",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Alias of `error`."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(checked: boolean) => void",
+      "required": false,
+      "description": "Called with the new checked state (simpler than onChange's event)."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\" | \"small\" | \"medium\" | \"large\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Confirm": [
+    {
+      "name": "afterClose",
+      "type": "(confirmed: boolean) => void",
+      "required": false,
+      "description": "Called after the closing animation, with whether the user confirmed."
+    },
+    {
+      "name": "cancelColor",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"default\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "cancelText",
+      "type": "string",
+      "default": "Cancel",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "cancelVariant",
+      "type": "\"solid\" | \"flat\" | \"faded\" | \"shadow\" | \"bordered\" | \"ghost\"",
+      "default": "\"flat\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<ConfirmSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts."
+    },
+    {
+      "name": "closable",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "confirmColor",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"primary\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "confirmText",
+      "type": "string",
+      "default": "Confirm",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "confirmVariant",
+      "type": "\"solid\" | \"flat\" | \"faded\" | \"shadow\" | \"bordered\" | \"ghost\"",
+      "default": "\"solid\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "content",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onCancel",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onConfirm",
+      "type": "() => unknown",
+      "required": false,
+      "description": "Called when the user confirms. Return a promise to keep the dialog open\nwith a loading confirm button until it settles; if it rejects, the\ndialog stays open so the user can retry or cancel."
+    },
+    {
+      "name": "overlayClassName",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "showIcon",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "type",
+      "type": "\"default\" | \"warning\" | \"danger\" | \"info\"",
+      "default": "\"default\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "width",
+      "type": "string | number",
+      "default": "400",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Input": [
+    {
+      "name": "classNames",
+      "type": "Partial<Record<InputSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts, e.g. { label: \"uppercase\", input: \"font-mono\" }."
+    },
+    {
+      "name": "clearable",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"default\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "endContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "errorMessage",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isInvalid",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isReadOnly",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isRequired",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onClear",
+      "type": "() => void",
+      "required": false,
+      "description": "Called after the clear button empties the field."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "required": false,
+      "description": "Called with the new text on every change (simpler than onChange's event)."
+    },
+    {
+      "name": "radius",
+      "type": "\"sm\" | \"md\" | \"lg\" | \"none\" | \"full\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "startContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"flat\" | \"faded\" | \"bordered\" | \"underlined\"",
+      "default": "\"flat\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Message": [
+    {
+      "name": "id",
+      "type": "number",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "type",
+      "type": "\"success\" | \"warning\" | \"loading\" | \"error\" | \"info\"",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "action",
+      "type": "{ label: string; onClick: () => void; }",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "bordered",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<MessageSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts."
+    },
+    {
+      "name": "closable",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "4000",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "maxCount",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onDismiss",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "pauseOnHover",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "persistent",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "position",
+      "type": "\"top-right\" | \"top-left\" | \"bottom-right\" | \"bottom-left\" | \"top\" | \"bottom\"",
+      "default": "\"top-right\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "priority",
+      "type": "\"low\" | \"normal\" | \"high\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "rounded",
+      "type": "\"sm\" | \"md\" | \"lg\" | \"none\" | \"full\" | \"xl\"",
+      "default": "\"lg\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "showIcon",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "showProgress",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\" | \"small\" | \"medium\" | \"large\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"default\" | \"solid\" | \"ghost\" | \"minimal\" | \"outlined\"",
+      "default": "\"default\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Modal": [
+    {
+      "name": "isOpen",
+      "type": "boolean",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": "Extra classes for the dialog panel."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<ModalSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts."
+    },
+    {
+      "name": "closeOnEscape",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "closeOnOverlayClick",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "showCloseButton",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"small\" | \"medium\" | \"large\" | \"xlarge\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Progress": [
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<ProgressSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disableAnimation",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "formatOptions",
+      "type": "NumberFormatOptions",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isIndeterminate",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isStriped",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "maxValue",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "minValue",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "radius",
+      "type": "\"sm\" | \"md\" | \"lg\" | \"none\" | \"full\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "showValueLabel",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "strokeWidth",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "trackStroke",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "type",
+      "type": "\"linear\" | \"circular\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "valueLabel",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"solid\" | \"flat\" | \"bordered\" | \"light\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Radio": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<RadioSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"solid\" | \"flat\" | \"bordered\" | \"ghost\" | \"light\" | \"soft\" | \"outline-filled\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "RadioGroup": [
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<RadioGroupSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"primary\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "errorMessage",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Alias of `disabled`, matching the other form components."
+    },
+    {
+      "name": "isInvalid",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isRequired",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"vertical\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"solid\" | \"flat\" | \"bordered\" | \"ghost\" | \"light\" | \"soft\" | \"outline-filled\"",
+      "default": "\"solid\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Select": [
+    {
+      "name": "options",
+      "type": "SelectOption[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "aria-describedby",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<SelectSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts (`className` styles the trigger)."
+    },
+    {
+      "name": "clearable",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"default\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "string | number | (string | number)[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "dropdownClassName",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "dropdownWidth",
+      "type": "string | number",
+      "default": "auto",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "error",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "errorText",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "helperText",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Alias of `disabled`, matching Input/Textarea."
+    },
+    {
+      "name": "isInvalid",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Alias of `error`, matching Input/Textarea."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "maxHeight",
+      "type": "number",
+      "default": "240",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "maxWidth",
+      "type": "string | number",
+      "default": "100%",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "minWidth",
+      "type": "string | number",
+      "default": "100",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "noOptionsText",
+      "type": "string",
+      "default": "No options found",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string | number | (string | number)[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "Select an option...",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "placement",
+      "type": "\"auto\" | \"top\" | \"bottom\"",
+      "default": "\"auto\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "renderOption",
+      "type": "(option: SelectOption, isSelected: boolean) => ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "searchable",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\" | \"small\" | \"medium\" | \"large\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "string | number | (string | number)[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"ghost\" | \"outlined\" | \"filled\" | \"standard\"",
+      "default": "\"outlined\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Spinner": [
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"primary\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"xs\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"dots\" | \"spinner\" | \"pulse\" | \"bars\"",
+      "default": "\"spinner\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Textarea": [
+    {
+      "name": "classNames",
+      "type": "Partial<Record<TextareaSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"default\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "errorMessage",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isInvalid",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isReadOnly",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isRequired",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "maxLength",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "maxRows",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "minRows",
+      "type": "number",
+      "default": "3",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "required": false,
+      "description": "Called with the new text on every change (simpler than onChange's event)."
+    },
+    {
+      "name": "radius",
+      "type": "\"sm\" | \"md\" | \"lg\" | \"none\" | \"full\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "resize",
+      "type": "\"none\" | \"both\" | \"horizontal\" | \"vertical\"",
+      "default": "\"vertical\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "showCharCount",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"flat\" | \"faded\" | \"bordered\" | \"underlined\"",
+      "default": "\"flat\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Tooltip": [
+    {
+      "name": "content",
+      "type": "ReactNode",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "animation",
+      "type": "\"scale\" | \"fade\" | \"slide\" | \"bounce\"",
+      "default": "\"scale\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "animationDuration",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<TooltipSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts (`className` styles the positioned layer)."
+    },
+    {
+      "name": "closeDelay",
+      "type": "number",
+      "default": "100",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+      "default": "\"default\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "delay",
+      "type": "number",
+      "default": "500",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "exitDuration",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "maxWidth",
+      "type": "string",
+      "default": "210px",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "placement",
+      "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+      "default": "\"top\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "showArrow",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"solid\" | \"flat\" | \"shadow\" | \"bordered\" | \"light\"",
+      "default": "\"solid\"",
+      "required": false,
+      "description": ""
+    }
+  ]
+}

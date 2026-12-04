@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import generatedProps from "../generated/props.json";
 import { Button, Card, Tooltip } from "sabled";
 
 // One pass over the source; each match becomes a coloured span. Working on raw
@@ -134,16 +135,43 @@ export const DemoBox: React.FC<DemoBoxProps> = ({ children, className = "" }) =>
   );
 };
 
-interface PropTableProps {
-  props: Array<{
-    name: string;
-    type: string;
-    default?: string;
-    description: string;
-  }>;
+interface PropRow {
+  name: string;
+  type: string;
+  default?: string;
+  description: string;
+  required?: boolean;
 }
 
-export const PropTable: React.FC<PropTableProps> = ({ props }) => {
+interface PropTableProps {
+  /** Hand-written rows (also the fallback descriptions for `of`). */
+  props?: PropRow[];
+  /**
+   * Component whose props are read from the library's TypeScript types
+   * (src/generated/props.json, built by scripts/gen-props.mjs). Types and
+   * defaults always come from the code; a description comes from the code's
+   * JSDoc, or else from the matching hand-written row.
+   */
+  of?: string;
+}
+
+const generated = generatedProps as Record<string, PropRow[]>;
+
+const mergeRows = (of: string | undefined, manual: PropRow[]): PropRow[] => {
+  const gen = of ? generated[of] : undefined;
+  if (!gen) return manual;
+  const byName = new Map(manual.map((r) => [r.name, r]));
+  const rows = gen.map((g) => ({
+    ...g,
+    description: g.description || byName.get(g.name)?.description || "",
+  }));
+  // keep hand-written rows the types don't cover (e.g. options passed through)
+  for (const m of manual) if (!gen.some((g) => g.name === m.name)) rows.push(m);
+  return rows;
+};
+
+export const PropTable: React.FC<PropTableProps> = ({ props: manual = [], of }) => {
+  const props = mergeRows(of, manual);
   return (
     <div className="overflow-x-auto rounded-xl border border-gray-200 shadow-sm">
       <table className="w-full min-w-[640px] text-sm">
@@ -173,6 +201,11 @@ export const PropTable: React.FC<PropTableProps> = ({ props }) => {
                 <code className="text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded text-xs font-mono font-medium">
                   {prop.name}
                 </code>
+                {prop.required && (
+                  <span className="ml-1 text-red-500 text-xs" title="Required">
+                    *
+                  </span>
+                )}
               </td>
               <td className="py-3 px-4 min-w-48 max-w-xs">
                 <code className="text-violet-700 bg-violet-50/60 px-1.5 py-0.5 rounded text-xs font-mono break-words">

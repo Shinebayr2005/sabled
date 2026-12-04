@@ -142,6 +142,7 @@ const AvatarDocs = () => {
 
       <Section title="API Reference">
         <PropTable
+          of="Avatar"
           props={[
             { name: "src", type: "string", default: "-", description: "Image URL" },
             {

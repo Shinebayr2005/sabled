@@ -90,6 +90,7 @@ const CheckboxDocs = () => {
 
       <Section title="API Reference">
         <PropTable
+          of="Checkbox"
           props={[
             {
               name: "label",

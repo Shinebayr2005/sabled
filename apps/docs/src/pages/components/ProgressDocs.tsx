@@ -124,6 +124,7 @@ const ProgressDocs = () => {
 
       <Section title="API Reference">
         <PropTable
+          of="Progress"
           props={[
             { name: "value", type: "number", default: "0", description: "Current progress value" },
             { name: "minValue", type: "number", default: "0", description: "Minimum value" },
