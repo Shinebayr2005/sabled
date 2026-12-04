@@ -1,10 +1,10 @@
-import ReactDOM from "react-dom/client";
+import { mountInHost, type HostHandle } from "../../utils/host";
 import Message from "./Message";
 
 let messageId = 0;
 
 interface ActiveMessage {
-  root: ReactDOM.Root;
+  root: HostHandle;
   wrapper: HTMLElement;
   /** Animate out and clean up (programmatic close: does not fire onDismiss). */
   close: () => void;
@@ -266,7 +266,7 @@ const message = (config: MessageConfig) => {
         }
       }
 
-      const root = ReactDOM.createRoot(wrapper);
+      const root = mountInHost(wrapper);
 
       // Clean dismissMessage function with proper cleanup
       let dismissed = false;

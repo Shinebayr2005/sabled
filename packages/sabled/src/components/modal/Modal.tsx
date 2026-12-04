@@ -2,25 +2,8 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { useCallback, useEffect, useId, useRef, useState } from "react";
 import { toLegacySize } from "../../utils/props";
+import { lockScroll, unlockScroll } from "../../utils/scrollLock";
 import { useFocusTrap } from "../../hooks/useFocusTrap";
-
-// Shared across all Modal instances so stacked/nested modals lock the page
-// once and only unlock it when the last one closes.
-let scrollLockCount = 0;
-let savedBodyOverflow = "";
-
-const lockBodyScroll = () => {
-  if (scrollLockCount++ === 0) {
-    savedBodyOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-  }
-};
-
-const unlockBodyScroll = () => {
-  if (scrollLockCount > 0 && --scrollLockCount === 0) {
-    document.body.style.overflow = savedBodyOverflow;
-  }
-};
 
 /** Inner parts of Modal that `classNames` can style. */
 export type ModalSlot =
@@ -93,7 +76,7 @@ const Modal: React.FC<ModalProps> = ({
   const restoreBodyScroll = useCallback(() => {
     if (scrollLockedRef.current) {
       scrollLockedRef.current = false;
-      unlockBodyScroll();
+      unlockScroll();
     }
   }, []);
 
@@ -103,7 +86,7 @@ const Modal: React.FC<ModalProps> = ({
     closingRef.current = false;
     if (!scrollLockedRef.current) {
       scrollLockedRef.current = true;
-      lockBodyScroll();
+      lockScroll();
     }
     let inner = 0;
     const outer = requestAnimationFrame(() => {
