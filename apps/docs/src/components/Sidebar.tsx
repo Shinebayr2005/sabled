@@ -20,6 +20,7 @@ const menuItems = [
     items: [
       { id: "introduction", label: "Introduction" },
       { id: "installation", label: "Installation" },
+      { id: "theming", label: "Theming" },
     ],
   },
   {

@@ -3,6 +3,7 @@ import Sidebar from "./components/Sidebar";
 import Header from "./components/Header";
 import Introduction from "./pages/Introduction";
 import Installation from "./pages/Installation";
+import Theming from "./pages/Theming";
 import ButtonDocs from "./pages/components/ButtonDocs";
 import InputDocs from "./pages/components/InputDocs";
 import SelectDocs from "./pages/components/SelectDocs";
@@ -22,6 +23,7 @@ import SpinnerDocs from "./pages/components/SpinnerDocs";
 const pages: Record<string, React.FC> = {
   introduction: Introduction,
   installation: Installation,
+  theming: Theming,
   button: ButtonDocs,
   input: InputDocs,
   select: SelectDocs,
