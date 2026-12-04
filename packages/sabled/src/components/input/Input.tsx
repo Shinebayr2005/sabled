@@ -1,6 +1,6 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React, { forwardRef, useId, useState } from "react";
+import React, { forwardRef, useId, useImperativeHandle, useRef, useState } from "react";
 
 export type InputVariant = "flat" | "faded" | "bordered" | "underlined";
 export type InputSize = "sm" | "md" | "lg";
@@ -23,6 +23,10 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
   endContent?: React.ReactNode;
   fullWidth?: boolean;
   clearable?: boolean;
+  /** Called with the new text on every change (simpler than onChange's event). */
+  onValueChange?: (value: string) => void;
+  /** Called after the clear button empties the field. */
+  onClear?: () => void;
 }
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
@@ -47,6 +51,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
       value,
       defaultValue,
       onChange,
+      onValueChange,
+      onClear,
       onFocus,
       onBlur,
       id,
@@ -54,6 +60,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     },
     ref,
   ) => {
+    const inputRef = useRef<HTMLInputElement>(null);
+    useImperativeHandle(ref, () => inputRef.current as HTMLInputElement);
     const [focused, setFocused] = useState(false);
     // Uncontrolled mode starts from defaultValue; we always render `value`
     // ourselves, so defaultValue must not reach the <input> as well.
@@ -172,22 +180,21 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
       if (value === undefined) {
         setInternalValue(newValue);
       }
-      if (onChange) {
-        onChange(e);
-      }
+      onChange?.(e);
+      onValueChange?.(newValue);
     };
 
+    // Clear like a user would: set the DOM value and dispatch a real input
+    // event, so onChange receives a genuine ChangeEvent (name, target...).
     const handleClear = () => {
-      const event = {
-        target: { value: "" },
-      } as React.ChangeEvent<HTMLInputElement>;
-
-      if (value === undefined) {
-        setInternalValue("");
+      const el = inputRef.current;
+      if (el) {
+        const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
+        setter?.call(el, "");
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.focus();
       }
-      if (onChange) {
-        onChange(event);
-      }
+      onClear?.();
     };
 
     const inputClasses = `
@@ -233,7 +240,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           )}
 
           <input
-            ref={ref}
+            ref={inputRef}
             id={inputId}
             value={currentValue}
             onChange={handleChange}

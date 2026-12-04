@@ -19,6 +19,8 @@ export interface CheckboxProps extends Omit<
   isInvalid?: boolean;
   /** Alias of `disabled`. */
   isDisabled?: boolean;
+  /** Called with the new checked state (simpler than onChange's event). */
+  onValueChange?: (checked: boolean) => void;
   helperText?: string;
   errorText?: string;
 }
@@ -33,6 +35,8 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       error: errorProp = false,
       isInvalid = false,
       isDisabled = false,
+      onValueChange,
+      onChange,
       helperText,
       errorText,
       className = "",
@@ -102,6 +106,10 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
               checked={checked}
               aria-invalid={error || undefined}
               aria-describedby={helper ? helperId : undefined}
+              onChange={(e) => {
+                onChange?.(e);
+                onValueChange?.(e.target.checked);
+              }}
               {...props}
             />
           </div>

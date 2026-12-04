@@ -28,6 +28,8 @@ export interface TextareaProps extends Omit<
   showCharCount?: boolean;
   minRows?: number;
   maxRows?: number;
+  /** Called with the new text on every change (simpler than onChange's event). */
+  onValueChange?: (value: string) => void;
 }
 
 const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
@@ -54,6 +56,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       value,
       defaultValue,
       onChange,
+      onValueChange,
       onFocus,
       onBlur,
       id,
@@ -158,9 +161,8 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       if (value === undefined) {
         setInternalValue(newValue);
       }
-      if (onChange) {
-        onChange(e);
-      }
+      onChange?.(e);
+      onValueChange?.(newValue);
     };
 
     const textareaClasses = `

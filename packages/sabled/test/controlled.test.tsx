@@ -1,0 +1,115 @@
+import React, { useState } from "react";
+import { describe, expect, it, vi } from "vitest";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { Checkbox, Input, Radio, RadioGroup, Select, Textarea } from "../src";
+
+describe("uncontrolled (defaultValue) and controlled (value) modes", () => {
+  it("Input: defaultValue is editable; value follows the parent", async () => {
+    const { rerender } = render(<Input aria-label="u" defaultValue="hi" />);
+    const field = screen.getByLabelText("u");
+    await userEvent.type(field, "!");
+    expect(field).toHaveValue("hi!");
+
+    rerender(<Input aria-label="u" value="fixed" onChange={() => {}} />);
+    await userEvent.type(field, "x");
+    expect(field).toHaveValue("fixed");
+  });
+
+  it("Input: onValueChange gets the text", async () => {
+    const onValueChange = vi.fn();
+    render(<Input aria-label="v" onValueChange={onValueChange} />);
+    await userEvent.type(screen.getByLabelText("v"), "ab");
+    expect(onValueChange).toHaveBeenLastCalledWith("ab");
+  });
+
+  it("Input: clearing sends a real ChangeEvent, refocuses and calls onClear", async () => {
+    const onChange = vi.fn((e: React.ChangeEvent<HTMLInputElement>) => [
+      e.target.name,
+      e.target.value,
+    ]);
+    const onClear = vi.fn();
+    render(
+      <Input
+        aria-label="c"
+        name="email"
+        defaultValue="x@y.z"
+        clearable
+        onChange={onChange}
+        onClear={onClear}
+      />,
+    );
+    await userEvent.click(screen.getByRole("button", { name: /clear/i }));
+    const field = screen.getByLabelText("c");
+    expect(field).toHaveValue("");
+    expect(field).toHaveFocus();
+    expect(onChange).toHaveLastReturnedWith(["email", ""]);
+    expect(onClear).toHaveBeenCalledTimes(1);
+  });
+
+  it("Input: clearing a controlled field asks the parent", async () => {
+    function Controlled() {
+      const [v, setV] = useState("abc");
+      return <Input aria-label="cc" value={v} clearable onValueChange={setV} />;
+    }
+    render(<Controlled />);
+    await userEvent.click(screen.getByRole("button", { name: /clear/i }));
+    expect(screen.getByLabelText("cc")).toHaveValue("");
+  });
+
+  it("Textarea: defaultValue + onValueChange", async () => {
+    const onValueChange = vi.fn();
+    render(<Textarea aria-label="t" defaultValue="a" onValueChange={onValueChange} />);
+    await userEvent.type(screen.getByLabelText("t"), "b");
+    expect(screen.getByLabelText("t")).toHaveValue("ab");
+    expect(onValueChange).toHaveBeenLastCalledWith("ab");
+  });
+
+  it("Checkbox: defaultChecked, controlled checked, onValueChange(boolean)", async () => {
+    const onValueChange = vi.fn();
+    const { rerender } = render(
+      <Checkbox label="d" defaultChecked onValueChange={onValueChange} />,
+    );
+    const box = screen.getByRole("checkbox");
+    expect(box).toBeChecked();
+    await userEvent.click(box);
+    expect(box).not.toBeChecked();
+    expect(onValueChange).toHaveBeenLastCalledWith(false);
+
+    rerender(<Checkbox label="d" checked onChange={() => {}} />);
+    await userEvent.click(box);
+    expect(box).toBeChecked();
+  });
+
+  it("Select: defaultValue and controlled value", async () => {
+    const options = [
+      { value: "a", label: "Apple" },
+      { value: "b", label: "Banana" },
+    ];
+    const { rerender } = render(<Select aria-label="s" options={options} defaultValue="a" />);
+    expect(screen.getByRole("combobox")).toHaveTextContent("Apple");
+    rerender(<Select aria-label="s" options={options} value="b" onChange={() => {}} />);
+    expect(screen.getByRole("combobox")).toHaveTextContent("Banana");
+  });
+
+  it("RadioGroup: defaultValue and controlled value", async () => {
+    const { rerender } = render(
+      <RadioGroup name="g" label="G" defaultValue="b">
+        <Radio value="a">A</Radio>
+        <Radio value="b">B</Radio>
+      </RadioGroup>,
+    );
+    expect(screen.getByRole("radio", { name: "B" })).toBeChecked();
+    await userEvent.click(screen.getByRole("radio", { name: "A" }));
+    expect(screen.getByRole("radio", { name: "A" })).toBeChecked();
+
+    rerender(
+      <RadioGroup name="g" label="G" value="b" onChange={() => {}}>
+        <Radio value="a">A</Radio>
+        <Radio value="b">B</Radio>
+      </RadioGroup>,
+    );
+    await userEvent.click(screen.getByRole("radio", { name: "A" }));
+    expect(screen.getByRole("radio", { name: "B" })).toBeChecked();
+  });
+});
