@@ -20,13 +20,13 @@
   --color-secondary: #9353d3;
   --color-secondary-foreground: #ffffff;
   --color-success: #17c964;
-  --color-success-foreground: #ffffff;
+  --color-success-foreground: #000000;
   --color-warning: #f5a524;
   --color-warning-foreground: #000000;
-  --color-danger: #f31260;
+  --color-danger: #e11d48;
   --color-danger-foreground: #ffffff;
   --color-info: #06b7db;
-  --color-info-foreground: #ffffff;
+  --color-info-foreground: #000000;
   --color-primary-50: color-mix(in oklab, var(--color-primary) 10%, var(--sb-tint));
   --color-primary-100: color-mix(in oklab, var(--color-primary) 20%, var(--sb-tint));
   --color-primary-200: color-mix(in oklab, var(--color-primary) 40%, var(--sb-tint));

@@ -594,7 +594,7 @@ const Select: React.FC<SelectProps> = ({
         id={baseId}
       >
         <span
-          className={`flex-1 truncate ${displayValue ? "text-default-900" : "text-default-500"}`}
+          className={`flex-1 truncate ${displayValue ? "text-default-900" : "text-default-600"}`}
         >
           {loading ? (
             <div className="flex items-center gap-2">

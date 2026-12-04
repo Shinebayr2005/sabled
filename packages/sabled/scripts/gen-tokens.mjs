@@ -14,10 +14,10 @@ import { writeFileSync } from "node:fs";
 const colors = {
   primary: ["#006fee", "#ffffff"],
   secondary: ["#9353d3", "#ffffff"],
-  success: ["#17c964", "#ffffff"],
+  success: ["#17c964", "#000000"],
   warning: ["#f5a524", "#000000"],
-  danger: ["#f31260", "#ffffff"],
-  info: ["#06b7db", "#ffffff"],
+  danger: ["#e11d48", "#ffffff"],
+  info: ["#06b7db", "#000000"],
 };
 
 // % of the base colour mixed into the tint (light end) / shade (dark end).
