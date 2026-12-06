@@ -16,7 +16,9 @@ export type InputSlot =
   | "startContent"
   | "endContent"
   | "clearButton"
-  | "helper";
+  | "passwordToggle"
+  | "helper"
+  | "counter";
 
 export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
   variant?: InputVariant;
@@ -34,6 +36,10 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
   endContent?: React.ReactNode;
   fullWidth?: boolean;
   clearable?: boolean;
+  /** With `type="password"`: show an eye button that reveals the text. */
+  showPasswordToggle?: boolean;
+  /** Show "12/50" under the field; needs `maxLength`. */
+  showCharCount?: boolean;
   /** Called with the new text on every change (simpler than onChange's event). */
   onValueChange?: (value: string) => void;
   /** Called after the clear button empties the field. */
@@ -60,6 +66,10 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
       endContent,
       fullWidth = false,
       clearable = false,
+      showPasswordToggle = true,
+      showCharCount = false,
+      type,
+      maxLength,
       className = "",
       value,
       defaultValue,
@@ -77,6 +87,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     const inputRef = useRef<HTMLInputElement>(null);
     useImperativeHandle(ref, () => inputRef.current as HTMLInputElement);
     const [focused, setFocused] = useState(false);
+    const [revealed, setRevealed] = useState(false);
+    const passwordToggle = type === "password" && showPasswordToggle && !isDisabled;
     // Uncontrolled mode starts from defaultValue; we always render `value`
     // ourselves, so defaultValue must not reach the <input> as well.
     const [internalValue, setInternalValue] = useState(value ?? defaultValue ?? "");
@@ -88,6 +100,9 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     const currentValue = value !== undefined ? value : internalValue;
     const hasValue = Boolean(currentValue);
     const showError = isInvalid && errorMessage;
+    const charCount = String(currentValue).length;
+    const showCounter = showCharCount && maxLength !== undefined;
+    const canClear = clearable && hasValue && !isDisabled && !isReadOnly;
     const currentColor = isInvalid ? "danger" : color;
 
     const sizeClasses = {
@@ -256,6 +271,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           <input
             ref={inputRef}
             id={inputId}
+            type={passwordToggle && revealed ? "text" : type}
+            maxLength={maxLength}
             value={currentValue}
             onChange={handleChange}
             aria-invalid={isInvalid || undefined}
@@ -266,7 +283,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             className={`sb 
             ${inputClasses}
             ${startContent ? sizeClasses[size].startPadding : ""}
-            ${endContent || (clearable && hasValue) ? sizeClasses[size].endPadding : ""}
+            ${endContent || canClear || passwordToggle ? sizeClasses[size].endPadding : ""}
             ${classNames?.input ?? ""}
           `
               .replace(/\s+/g, " ")
@@ -282,9 +299,9 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             }}
           />
 
-          {(endContent || (clearable && hasValue && !isDisabled && !isReadOnly)) && (
+          {(endContent || canClear || passwordToggle) && (
             <div className="absolute right-3 flex items-center justify-center gap-1 z-10">
-              {clearable && hasValue && !isDisabled && !isReadOnly && (
+              {canClear && (
                 <button
                   type="button"
                   aria-label="Clear"
@@ -304,6 +321,31 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
                   </svg>
                 </button>
               )}
+              {passwordToggle && (
+                <button
+                  type="button"
+                  aria-label={revealed ? "Hide password" : "Show password"}
+                  aria-pressed={revealed}
+                  aria-controls={inputId}
+                  onClick={() => setRevealed((r) => !r)}
+                  className={`sb ${sizeClasses[size].content} text-default-400 hover:text-default-600 transition-colors p-0.5 rounded flex items-center justify-center ${classNames?.passwordToggle ?? ""}`}
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                    <circle cx="12" cy="12" r="3" />
+                    {revealed && <line x1="3" y1="3" x2="21" y2="21" />}
+                  </svg>
+                </button>
+              )}
               {endContent && (
                 <div
                   className={`${sizeClasses[size].content} text-default-500 flex items-center justify-center ${classNames?.endContent ?? ""}`}
@@ -315,14 +357,21 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           )}
         </div>
 
-        {(description || showError) && (
-          <div
-            id={helperId}
-            className={`${sizeClasses[size].description} ${
-              showError ? "text-danger-600" : "text-default-500"
-            } ${classNames?.helper ?? ""}`}
-          >
-            {showError ? errorMessage : description}
+        {(description || showError || showCounter) && (
+          <div className={`flex justify-between gap-2 ${sizeClasses[size].description}`}>
+            <div
+              id={helperId}
+              className={`${showError ? "text-danger-600" : "text-default-500"} ${classNames?.helper ?? ""}`}
+            >
+              {showError ? errorMessage : description}
+            </div>
+            {showCounter && (
+              <div
+                className={`shrink-0 tabular-nums ${charCount >= maxLength ? "text-danger-600" : "text-default-500"} ${classNames?.counter ?? ""}`}
+              >
+                {charCount}/{maxLength}
+              </div>
+            )}
           </div>
         )}
       </div>

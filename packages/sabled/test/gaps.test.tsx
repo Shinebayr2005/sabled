@@ -2,7 +2,7 @@
 import React from "react";
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { Button } from "../src";
+import { Button, Input } from "../src";
 
 describe("Button", () => {
   it("isIconOnly makes a square button", () => {
@@ -71,5 +71,35 @@ describe("Button", () => {
     expect(link).toHaveAttribute("tabindex", "-1");
     fireEvent.click(link);
     expect(onClick).not.toHaveBeenCalled();
+  });
+});
+
+describe("Input", () => {
+  it("password fields get a show/hide toggle", () => {
+    render(<Input type="password" label="Password" defaultValue="secret" />);
+    const field = screen.getByLabelText("Password");
+    expect(field).toHaveAttribute("type", "password");
+    const toggle = screen.getByRole("button", { name: "Show password" });
+    expect(toggle).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(toggle);
+    expect(field).toHaveAttribute("type", "text");
+    expect(screen.getByRole("button", { name: "Hide password" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+  });
+
+  it("showPasswordToggle={false} hides the toggle", () => {
+    render(<Input type="password" aria-label="pw" showPasswordToggle={false} />);
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("showCharCount shows count/maxLength and enforces maxLength", () => {
+    render(<Input aria-label="name" maxLength={10} showCharCount defaultValue="abc" />);
+    expect(screen.getByText("3/10")).toBeInTheDocument();
+    const field = screen.getByLabelText("name");
+    expect(field).toHaveAttribute("maxlength", "10");
+    fireEvent.change(field, { target: { value: "abcdef" } });
+    expect(screen.getByText("6/10")).toBeInTheDocument();
   });
 });
