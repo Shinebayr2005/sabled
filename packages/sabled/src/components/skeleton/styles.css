@@ -1,0 +1,37 @@
+/* Utilities used by this component only (see styles/base.css). */
+@layer theme, base, components, utilities;
+@reference "../../styles/theme.css";
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+
+/* Motion only when the reader allows it. */
+@media (prefers-reduced-motion: no-preference) {
+  .sb-skeleton-pulse {
+    animation: sb-skeleton-pulse 1.6s ease-in-out infinite;
+  }
+  .sb-skeleton-wave::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--color-content1, #fff) 55%, transparent),
+      transparent
+    );
+    animation: sb-skeleton-wave 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes sb-skeleton-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes sb-skeleton-wave {
+  to {
+    transform: translateX(100%);
+  }
+}

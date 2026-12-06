@@ -5,6 +5,7 @@ export * from "./components/textarea";
 export * from "./components/select";
 export * from "./components/checkbox";
 export * from "./components/radio";
+export * from "./components/switch";
 
 // Data display
 export * from "./components/avatar";
@@ -13,11 +14,16 @@ export * from "./components/card";
 export * from "./components/progress";
 export * from "./components/spinner";
 export * from "./components/tooltip";
+export * from "./components/chip";
+export * from "./components/divider";
+export * from "./components/skeleton";
+export * from "./components/empty";
 
 // Overlay & feedback (component + imperative API)
 export * from "./components/modal";
 export * from "./components/confirm";
 export * from "./components/message";
+export * from "./components/alert";
 
 // Theming
 export { setTheme, resetTheme } from "./theme/setTheme";

@@ -89,7 +89,7 @@
       "name": "whole library (esm)",
       "path": "dist/esm/index.js",
       "import": "*",
-      "limit": "33.5 kB"
+      "limit": "37.5 kB"
     },
     {
       "name": "Button only",
@@ -104,9 +104,45 @@
       "limit": "8.5 kB"
     },
     {
+      "name": "Switch only",
+      "path": "dist/esm/index.js",
+      "import": "{ Switch }",
+      "limit": "3.9 kB"
+    },
+    {
+      "name": "Chip only",
+      "path": "dist/esm/index.js",
+      "import": "{ Chip }",
+      "limit": "3.55 kB"
+    },
+    {
+      "name": "Alert only",
+      "path": "dist/esm/index.js",
+      "import": "{ Alert }",
+      "limit": "3.65 kB"
+    },
+    {
+      "name": "Divider only",
+      "path": "dist/esm/index.js",
+      "import": "{ Divider }",
+      "limit": "2.6 kB"
+    },
+    {
+      "name": "Skeleton only",
+      "path": "dist/esm/index.js",
+      "import": "{ Skeleton }",
+      "limit": "2.75 kB"
+    },
+    {
+      "name": "Empty only",
+      "path": "dist/esm/index.js",
+      "import": "{ Empty }",
+      "limit": "2.85 kB"
+    },
+    {
       "name": "cjs bundle",
       "path": "dist/index.cjs.js",
-      "limit": "33.5 kB"
+      "limit": "37.5 kB"
     }
   ],
   "repository": {
