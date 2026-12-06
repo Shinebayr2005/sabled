@@ -24,9 +24,9 @@ export interface AvatarGroupProps {
 }
 
 const countSize: Record<AvatarSize, string> = {
-  sm: "w-8 h-8 text-xs",
-  md: "w-10 h-10 text-sm",
-  lg: "w-14 h-14 text-base",
+  sm: "min-w-8 h-8 px-1 text-xs",
+  md: "min-w-10 h-10 px-1.5 text-sm",
+  lg: "min-w-14 h-14 px-2 text-base",
 };
 const overlap: Record<AvatarSize, string> = { sm: "-ms-2", md: "-ms-2.5", lg: "-ms-3.5" };
 const radiusClass: Record<AvatarRadius, string> = {

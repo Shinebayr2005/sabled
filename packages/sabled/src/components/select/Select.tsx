@@ -580,6 +580,11 @@ const Select: React.FC<SelectProps> = ({
           className={`block text-sm font-medium mb-2 ${labelColor} transition-colors duration-200 ${classNames?.label ?? ""}`}
         >
           {label}
+          {isRequired && (
+            <span className="ml-1 text-danger-500" aria-hidden>
+              *
+            </span>
+          )}
         </span>
       )}
 

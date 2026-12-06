@@ -197,7 +197,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
           </svg>
           <span
             id={valueId}
-            className={cx("truncate", text ? "font-medium text-foreground" : "text-default-500")}
+            className={cx("truncate", text ? "font-medium text-foreground" : "text-default-600")}
           >
             {text ?? placeholder}
           </span>

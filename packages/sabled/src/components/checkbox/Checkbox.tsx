@@ -2,6 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useId, useImperativeHandle, useRef } from "react";
 import { useCheckboxGroup } from "./context";
+import { useFormField } from "../form/context";
 import { toLegacySize, type SbColor, type SbLegacySize, type SbSize } from "../../utils/props";
 
 export type CheckboxSize = SbSize | SbLegacySize;
@@ -61,7 +62,9 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     const checked = group && own !== undefined ? group.value.includes(own) : checkedOwn;
     const color = colorOwn ?? group?.color ?? "primary";
     const size = toLegacySize<SbLegacySize>(sizeOwn ?? group?.size ?? "md");
-    const error = errorProp || isInvalid || !!group?.isInvalid;
+    // on its own inside a <Form> (e.g. "I accept the terms"), it shows its own error
+    const field = useFormField(group ? undefined : name);
+    const error = errorProp || isInvalid || !!group?.isInvalid || !!field.error;
     const disabled = disabledProp || isDisabled || !!group?.isDisabled;
     const innerRef = useRef<HTMLInputElement>(null);
     useImperativeHandle(ref, () => innerRef.current as HTMLInputElement);
@@ -74,7 +77,8 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     const generatedId = useId();
     const inputId = id ?? generatedId;
     const helperId = `${inputId}-helper`;
-    const helper = error && errorText ? errorText : helperText;
+    const errorMessage = field.error ?? errorText;
+    const helper = error && errorMessage ? errorMessage : helperText;
 
     const sizeClasses = {
       small: "w-4 h-4",
@@ -121,6 +125,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
               aria-describedby={helper ? helperId : undefined}
               name={group?.name ?? name}
               onChange={(e) => {
+                field.clear();
                 if (group && own !== undefined) group.toggle(own, e.target.checked);
                 onChange?.(e);
                 onValueChange?.(e.target.checked);

@@ -225,7 +225,6 @@ function Table<T extends object>({
       >
         <table
           aria-label={caption ? undefined : ariaLabel}
-          aria-multiselectable={selectionMode === "multiple" || undefined}
           aria-busy={isLoading || undefined}
           className={cx("w-full border-collapse text-small", classNames?.table)}
         >
@@ -368,7 +367,7 @@ function Table<T extends object>({
                       "outline-none focus-visible:bg-default-100",
                       isStriped && "even:bg-default-50",
                       isSelected
-                        ? "bg-primary-50"
+                        ? "bg-primary/10"
                         : interactive && "cursor-pointer hover:bg-default-50",
                       isDisabled && "opacity-50",
                       classNames?.tr,

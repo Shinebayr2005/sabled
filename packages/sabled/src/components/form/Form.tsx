@@ -18,10 +18,7 @@ export interface FormProps extends Omit<
    * Called with the values once everything is valid. Return a promise to show
    * submit buttons as loading until it settles.
    */
-  onSubmit?: (
-    values: FormValues,
-    event: React.FormEvent<HTMLFormElement>,
-  ) => void | Promise<unknown>;
+  onSubmit?: (values: FormValues, event: React.FormEvent<HTMLFormElement>) => unknown;
   /** Your own checks, after the built-in ones (`isRequired`, `type="email"`, `pattern`…). */
   validate?: (values: FormValues) => FormErrors | void | Promise<FormErrors | void>;
   /** Errors from elsewhere, e.g. the server. Each clears when its field is edited. */

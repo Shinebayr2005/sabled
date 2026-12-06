@@ -286,7 +286,7 @@ const names = () =>
   screen
     .getAllByRole("row")
     .slice(1)
-    .map((r) => within(r).getAllByRole("cell").at(-3)!.textContent);
+    .map((r) => within(r).getAllByRole("cell").slice(-3)[0].textContent);
 
 describe("Table", () => {
   it("renders a named table and passes axe", async () => {
@@ -563,6 +563,24 @@ describe("Form", () => {
     expect(email).toHaveAccessibleDescription("Already taken");
     await userEvent.type(email, "x");
     expect(screen.queryByText("Already taken")).not.toBeInTheDocument();
+  });
+
+  it("shows an error on a lone required checkbox", async () => {
+    const onSubmit = vi.fn();
+    render(
+      <Form onSubmit={onSubmit}>
+        <Checkbox name="terms" value="yes" label="I accept the terms" required />
+        <Button type="submit">Go</Button>
+      </Form>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Go" }));
+    const box = screen.getByLabelText("I accept the terms");
+    expect(box).toHaveAttribute("aria-invalid", "true");
+    expect(box).toHaveAccessibleDescription(/.+/);
+    await userEvent.click(box);
+    expect(box).not.toHaveAttribute("aria-invalid");
+    await userEvent.click(screen.getByRole("button", { name: "Go" }));
+    expect(onSubmit).toHaveBeenCalledWith({ terms: "yes" }, expect.anything());
   });
 
   it("shows the submit button as loading during an async submit", async () => {

@@ -312,7 +312,7 @@ const Tree: React.FC<TreeProps> = ({
               "flex h-8 cursor-pointer select-none items-center gap-1.5 rounded-md pe-2 outline-none transition-colors",
               "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus",
               isSelected
-                ? "bg-primary-50 text-primary-700"
+                ? "bg-primary/10 text-primary-700"
                 : "text-foreground hover:bg-default-100",
               node.isDisabled && "cursor-not-allowed opacity-50 hover:bg-transparent",
               classNames?.item,

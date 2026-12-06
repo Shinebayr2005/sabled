@@ -63,8 +63,8 @@ const Avatar: React.FC<AvatarProps> = ({
     default: "bg-default-100 text-default-600",
     primary: "bg-primary/10 text-primary",
     secondary: "bg-secondary-100 text-secondary-600",
-    success: "bg-success-100 text-success-600",
-    warning: "bg-warning-100 text-warning-600",
+    success: "bg-success-100 text-success-700",
+    warning: "bg-warning-100 text-warning-700",
     danger: "bg-danger-100 text-danger-600",
   };
 
