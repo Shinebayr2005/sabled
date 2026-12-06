@@ -9,13 +9,7 @@ export type AlertVariant = "flat" | "solid" | "bordered";
 export type AlertRadius = "none" | "sm" | "md" | "lg";
 
 /** Inner parts of Alert that `classNames` can style. */
-export type AlertSlot =
-  | "base"
-  | "icon"
-  | "title"
-  | "description"
-  | "action"
-  | "closeButton";
+export type AlertSlot = "base" | "icon" | "title" | "description" | "action" | "closeButton";
 
 export interface AlertProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title" | "color"> {
   title?: React.ReactNode;
@@ -167,12 +161,12 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
         {...props}
       >
         {!hideIcon && (
-          <span className={cx("mt-px flex shrink-0", classNames?.icon)}>{icon ?? icons[color]}</span>
+          <span className={cx("mt-px flex shrink-0", classNames?.icon)}>
+            {icon ?? icons[color]}
+          </span>
         )}
         <div className="min-w-0 flex-1">
-          {title && (
-            <div className={cx("font-semibold leading-5", classNames?.title)}>{title}</div>
-          )}
+          {title && <div className={cx("font-semibold leading-5", classNames?.title)}>{title}</div>}
           {body && (
             <div
               className={cx(

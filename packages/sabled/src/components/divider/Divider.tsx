@@ -70,12 +70,7 @@ const Divider = forwardRef<HTMLDivElement, DividerProps>(
         {...props}
       >
         <span aria-hidden className={cx(line, labelPlacement === "start" && "max-w-6")} />
-        <span
-          className={cx(
-            "shrink-0 text-small font-medium text-default-500",
-            classNames?.label,
-          )}
-        >
+        <span className={cx("shrink-0 text-small font-medium text-default-500", classNames?.label)}>
           {children}
         </span>
         <span aria-hidden className={cx(line, labelPlacement === "end" && "max-w-6")} />

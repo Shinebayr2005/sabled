@@ -68,10 +68,7 @@ const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
       ? { role: "status", "aria-label": label, "aria-busy": true }
       : { "aria-hidden": true };
 
-    const block = cx(
-      "sb relative overflow-hidden bg-default-200",
-      animationClass[animation],
-    );
+    const block = cx("sb relative overflow-hidden bg-default-200", animationClass[animation]);
 
     if (lines !== undefined) {
       return (

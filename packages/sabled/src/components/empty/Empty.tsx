@@ -42,7 +42,16 @@ const Tray = ({ className }: { className?: string }) => (
 /** Shown in place of content when there is nothing to show yet. */
 const Empty = forwardRef<HTMLDivElement, EmptyProps>(
   (
-    { image, title, description = "No data", children, size = "md", className, classNames, ...props },
+    {
+      image,
+      title,
+      description = "No data",
+      children,
+      size = "md",
+      className,
+      classNames,
+      ...props
+    },
     ref,
   ) => {
     const sm = size === "sm";
