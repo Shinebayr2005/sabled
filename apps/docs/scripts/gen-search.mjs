@@ -1,0 +1,43 @@
+// Builds src/generated/search.json: every page's section headings, read from
+// the page sources (<Section title="..."> / <SubSection title="...">), so the
+// ⌘K search can jump straight to a section without loading every page.
+//   node scripts/gen-search.mjs   (runs before dev/build)
+import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const docs = dirname(dirname(fileURLToPath(import.meta.url)));
+const pagesDir = join(docs, "src", "pages");
+
+const slug = (text) =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+/** File name -> page id used in nav.ts ("ButtonDocs.tsx" -> "button"). */
+const idOf = (file) => basename(file, ".tsx").replace(/Docs$/, "").toLowerCase();
+
+const files = [
+  ...readdirSync(pagesDir)
+    .filter((f) => f.endsWith(".tsx"))
+    .map((f) => join(pagesDir, f)),
+  ...readdirSync(join(pagesDir, "components")).map((f) => join(pagesDir, "components", f)),
+];
+
+const out = {};
+for (const file of files) {
+  const src = readFileSync(file, "utf8");
+  const sections = [];
+  let parent;
+  for (const m of src.matchAll(/<(Section|SubSection) title="([^"]+)"/g)) {
+    const [, kind, title] = m;
+    if (kind === "Section") parent = title;
+    sections.push({ title, id: slug(title), parent: kind === "SubSection" ? parent : undefined });
+  }
+  out[idOf(file)] = sections;
+}
+
+mkdirSync(join(docs, "src", "generated"), { recursive: true });
+writeFileSync(join(docs, "src", "generated", "search.json"), JSON.stringify(out, null, 2) + "\n");
+console.log(`gen-search: ${Object.keys(out).length} pages`);

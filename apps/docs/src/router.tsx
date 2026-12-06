@@ -37,18 +37,43 @@ export function scrollToHash(hash: string, behavior: ScrollBehavior = "instant")
     return;
   }
   const id = decodeURIComponent(hash.slice(1));
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let tries = 0;
   const attempt = () => {
     const el = document.getElementById(id);
     if (el) {
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       el.scrollIntoView({ behavior: reduce ? "instant" : behavior, block: "start" });
-    } else if (tries++ < 20) {
+      if (behavior === "instant") keepAligned(el);
+    } else if (tries++ < 30) {
       // lazy pages may still be loading
       requestAnimationFrame(attempt);
     }
   };
   requestAnimationFrame(attempt);
+}
+
+/**
+ * A freshly opened page keeps settling for a moment (lazy code, fonts,
+ * demos measuring themselves), which pushes the target down. Re-align it
+ * while that happens, and stop as soon as the reader scrolls.
+ */
+function keepAligned(el: HTMLElement) {
+  const top = () => el.getBoundingClientRect().top;
+  const target = top();
+  const stop = () => {
+    clearInterval(timer);
+    clearTimeout(end);
+    for (const ev of ["wheel", "touchstart", "keydown", "pointerdown"]) {
+      window.removeEventListener(ev, stop);
+    }
+  };
+  const timer = setInterval(() => {
+    if (Math.abs(top() - target) > 1) el.scrollIntoView({ behavior: "instant", block: "start" });
+  }, 50);
+  const end = setTimeout(stop, 1200);
+  for (const ev of ["wheel", "touchstart", "keydown", "pointerdown"]) {
+    window.addEventListener(ev, stop, { passive: true });
+  }
 }
 
 /**

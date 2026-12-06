@@ -1,5 +1,6 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Header from "./components/Header";
+import Search from "./components/Search";
 import Sidebar from "./components/Sidebar";
 import Toc from "./components/Toc";
 import { PageFooter, PageHeader } from "./components/PageChrome";
@@ -60,7 +61,9 @@ function App() {
       >
         Skip to content
       </a>
-      <Header menuOpen={menuOpen} onMenuClick={() => setMenuOpen((o) => !o)} />
+      <Header menuOpen={menuOpen} onMenuClick={() => setMenuOpen((o) => !o)}>
+        <Search />
+      </Header>
 
       <div className="mx-auto flex max-w-[96rem] px-4 sm:px-6">
         <Sidebar path={path} open={menuOpen} onClose={closeMenu} />

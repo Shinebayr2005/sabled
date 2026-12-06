@@ -39,7 +39,7 @@ function useActiveId(headings: Heading[]) {
     let frame = 0;
     const update = () => {
       frame = 0;
-      const line = 120;
+      const line = 140; // px below the top: just under the header + scroll padding
       let current = headings[0].id;
       for (const h of headings) {
         const el = document.getElementById(h.id);

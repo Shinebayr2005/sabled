@@ -339,7 +339,7 @@ const AnchorHeading = ({
   const id = slug(title);
   const Tag = level === 2 ? "h2" : "h3";
   return (
-    <Tag id={id} data-toc-label={title} className={`group scroll-mt-24 ${className}`}>
+    <Tag id={id} data-toc-label={title} className={`group ${className}`}>
       <Link
         href={`#${id}`}
         className="relative inline-flex items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
