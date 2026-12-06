@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import generatedProps from "../generated/props.json";
-import { Button, Card, Tooltip } from "sabled";
+import { usePageDark } from "../theme";
+import { Link } from "./Link";
+import { CheckIcon, CopyIcon, HashIcon, MoonIcon, SunIcon } from "./icons";
 
 // One pass over the source; each match becomes a coloured span. Working on raw
 // text (instead of chained regex replaces on HTML) means a rule can never match
@@ -37,103 +39,149 @@ const highlight = (code: string): ReactNode[] => {
   return nodes;
 };
 
-const CopyIcon = () => (
-  <svg
-    className="w-3.5 h-3.5"
-    fill="none"
-    stroke="currentColor"
-    viewBox="0 0 24 24"
-    aria-hidden="true"
-  >
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={2}
-      d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"
-    />
-  </svg>
-);
+const toolButton =
+  "inline-flex h-7 items-center gap-1.5 rounded-md px-2 text-xs font-medium text-ink-muted transition-colors hover:bg-line hover:text-ink focus-visible:outline-2 focus-visible:outline-accent";
 
-const CheckIcon = () => (
-  <svg
-    className="w-3.5 h-3.5"
-    fill="none"
-    stroke="currentColor"
-    viewBox="0 0 24 24"
-    aria-hidden="true"
-  >
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-  </svg>
-);
-
-interface CodeBlockProps {
-  code: string;
-  language?: string;
-}
-
-export const CodeBlock: React.FC<CodeBlockProps> = ({ code, language = "tsx" }) => {
+/** Copy-to-clipboard button with a short "Copied" confirmation. */
+const CopyButton = ({ text, className = "" }: { text: string; className?: string }) => {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
-  const resetTimer = useRef<number | undefined>(undefined);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  useEffect(() => () => window.clearTimeout(resetTimer.current), []);
-
-  const copyToClipboard = async () => {
+  const copy = async () => {
     try {
-      await navigator.clipboard.writeText(code);
+      await navigator.clipboard.writeText(text);
       setStatus("copied");
     } catch {
       setStatus("failed");
     }
-    window.clearTimeout(resetTimer.current);
-    resetTimer.current = window.setTimeout(() => setStatus("idle"), 2000);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setStatus("idle"), 1800);
   };
 
-  const label = status === "copied" ? "Copied" : status === "failed" ? "Copy failed" : "Copy";
+  return (
+    <button type="button" onClick={copy} className={`${toolButton} ${className}`}>
+      {status === "copied" ? (
+        <CheckIcon size={14} className="text-emerald-600 dark:text-emerald-400" />
+      ) : (
+        <CopyIcon size={14} />
+      )}
+      <span aria-live="polite">
+        {status === "copied" ? "Copied" : status === "failed" ? "Copy failed" : "Copy"}
+      </span>
+    </button>
+  );
+};
+
+const COLLAPSE_AFTER = 12; // lines
+
+/** Highlighted code. Long snippets start collapsed with a "Show all" toggle. */
+const CodeView = ({ code, framed }: { code: string; framed: boolean }) => {
+  const trimmed = code.replace(/^\n+|\s+$/g, "");
+  const lines = trimmed.split("\n").length;
+  const long = lines > COLLAPSE_AFTER;
+  const [expanded, setExpanded] = useState(false);
+  const id = useId();
+  const collapsed = long && !expanded;
 
   return (
-    <div className="code-block relative rounded-xl overflow-hidden border border-gray-800/40">
-      <div className="flex items-center justify-between px-4 py-1.5 bg-gray-900/80 border-b border-gray-700/50">
-        <span className="text-xs text-gray-500 font-mono">{language}</span>
-        <Tooltip
-          content={status === "idle" ? "Copy to clipboard" : label}
-          placement="left"
-          delay={300}
-          size="sm"
-        >
-          <Button
-            size="sm"
-            variant="ghost"
-            onClick={copyToClipboard}
-            aria-label="Copy code"
-            disableAnimation
-            className={`min-h-7 px-2 py-1 text-xs gap-1.5 hover:bg-white/10 ${
-              status === "copied" ? "text-green-400" : "text-gray-400 hover:text-white"
-            }`}
-            startContent={status === "copied" ? <CheckIcon /> : <CopyIcon />}
-          >
-            <span aria-live="polite">{label}</span>
-          </Button>
-        </Tooltip>
+    <div
+      className={`code-block group/code relative bg-sunken ${framed ? "rounded-xl border border-line" : ""}`}
+    >
+      <CopyButton text={trimmed} className="absolute right-2 top-2 z-10 bg-sunken" />
+      <div
+        id={id}
+        className={`relative overflow-hidden ${collapsed ? "max-h-[17rem]" : ""}`}
+        // collapsed code is still in the page for search and screen readers
+      >
+        <pre>
+          <code>{highlight(trimmed)}</code>
+        </pre>
+        {collapsed && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-sunken to-transparent" />
+        )}
       </div>
-      <pre className="overflow-x-auto">
-        <code>{highlight(code)}</code>
-      </pre>
+      {long && (
+        <div className="flex justify-center border-t border-line py-1.5">
+          <button
+            type="button"
+            aria-expanded={expanded}
+            aria-controls={id}
+            onClick={() => setExpanded((e) => !e)}
+            className={toolButton}
+          >
+            {expanded ? "Show less" : `Show all ${lines} lines`}
+          </button>
+        </div>
+      )}
     </div>
   );
 };
 
-interface DemoBoxProps {
+interface CodeBlockProps {
+  code: string;
+  /** Kept for old call sites; the language is always shown as code. */
+  language?: string;
+}
+
+/** Standalone code snippet (install commands, setup files...). */
+export const CodeBlock = ({ code }: CodeBlockProps) => (
+  <div className="my-4">
+    <CodeView code={code} framed />
+  </div>
+);
+
+interface ExampleProps {
   children: ReactNode;
+  /** Source shown under the preview. Omit for a preview on its own. */
+  code?: string;
+  /** Layout classes for the preview area, e.g. "flex flex-wrap gap-4". */
   className?: string;
 }
 
-export const DemoBox: React.FC<DemoBoxProps> = ({ children, className = "" }) => {
+/**
+ * A live example: rendered components on a canvas, its source below.
+ * The canvas can be switched to the other theme on its own, which works
+ * because a sabled app's dark mode is just a `dark` class on any ancestor.
+ */
+export const Example = ({ children, code, className = "" }: ExampleProps) => {
+  const pageDark = usePageDark();
+  const [flipped, setFlipped] = useState(false);
+  const dark = flipped ? !pageDark : pageDark;
+
   return (
-    <Card variant="shadow" radius="xl" size="lg">
-      <div className={className}>{children}</div>
-    </Card>
+    <div className="my-5 overflow-hidden rounded-xl border border-line">
+      <div className={`${dark ? "dark" : ""} relative`} data-theme={dark ? "dark" : "light"}>
+        <div className="preview-canvas relative px-5 py-8 sm:px-8 sm:py-10">
+          <button
+            type="button"
+            onClick={() => setFlipped((f) => !f)}
+            aria-label={dark ? "Show this example in light mode" : "Show this example in dark mode"}
+            aria-pressed={flipped}
+            className="absolute right-2 top-2 inline-flex size-7 items-center justify-center rounded-md text-ink-faint transition-colors hover:bg-sunken hover:text-ink focus-visible:outline-2 focus-visible:outline-accent"
+          >
+            {dark ? <SunIcon size={14} /> : <MoonIcon size={14} />}
+          </button>
+          <div className={className}>{children}</div>
+        </div>
+      </div>
+      {code && (
+        <div className="border-t border-line">
+          <CodeView code={code} framed={false} />
+        </div>
+      )}
+    </div>
   );
 };
+
+/** Preview without code (legacy name, used across the pages). */
+export const DemoBox = ({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) => <Example className={className}>{children}</Example>;
 
 interface PropRow {
   name: string;
@@ -170,65 +218,140 @@ const mergeRows = (of: string | undefined, manual: PropRow[]): PropRow[] => {
   return rows;
 };
 
-export const PropTable: React.FC<PropTableProps> = ({ props: manual = [], of }) => {
-  const props = mergeRows(of, manual);
+const Code = ({
+  children,
+  tone = "ink",
+}: {
+  children: ReactNode;
+  tone?: "ink" | "type" | "faint";
+}) => (
+  <code
+    className={`font-mono text-[0.78rem] break-words ${
+      tone === "type" ? "text-accent-ink" : tone === "faint" ? "text-ink-muted" : "text-ink"
+    }`}
+  >
+    {children}
+  </code>
+);
+
+/**
+ * API table. A real table from md up; on phones each prop becomes a block
+ * (name, type, default, description) so nothing scrolls sideways.
+ */
+export const PropTable = ({ props: manual = [], of }: PropTableProps) => {
+  const rows = mergeRows(of, manual);
   return (
-    <div className="overflow-x-auto rounded-xl border border-gray-200 shadow-sm">
-      <table className="w-full min-w-[640px] text-sm">
-        <thead>
-          <tr className="bg-gray-50/80">
-            <th className="text-left py-3 px-4 font-semibold text-gray-700 text-xs uppercase tracking-wide border-b border-gray-200 w-36">
-              Prop
-            </th>
-            <th className="text-left py-3 px-4 font-semibold text-gray-700 text-xs uppercase tracking-wide border-b border-gray-200">
-              Type
-            </th>
-            <th className="text-left py-3 px-4 font-semibold text-gray-700 text-xs uppercase tracking-wide border-b border-gray-200 w-24">
-              Default
-            </th>
-            <th className="text-left py-3 px-4 font-semibold text-gray-700 text-xs uppercase tracking-wide border-b border-gray-200">
-              Description
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {props.map((prop, i) => (
-            <tr
-              key={prop.name}
-              className={`border-b border-gray-100 last:border-0 ${i % 2 === 1 ? "bg-gray-50/40" : "bg-white"}`}
-            >
-              <td className="py-3 px-4">
-                <code className="text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded text-xs font-mono font-medium">
-                  {prop.name}
-                </code>
-                {prop.required && (
-                  <span className="ml-1 text-red-500 text-xs" title="Required">
-                    *
-                  </span>
-                )}
-              </td>
-              <td className="py-3 px-4 min-w-48 max-w-xs">
-                <code className="text-violet-700 bg-violet-50/60 px-1.5 py-0.5 rounded text-xs font-mono break-words">
-                  {prop.type}
-                </code>
-              </td>
-              <td className="py-3 px-4">
-                {prop.default ? (
-                  <code className="text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded text-xs font-mono">
-                    {prop.default}
-                  </code>
-                ) : (
-                  <span className="text-gray-400 text-xs">—</span>
-                )}
-              </td>
-              <td className="py-3 px-4 text-gray-600 text-sm leading-relaxed">
-                {prop.description}
-              </td>
+    <div className="my-5">
+      {of && <p className="mb-3 font-mono text-sm font-medium text-ink">{`<${of}>`}</p>}
+
+      <div className="hidden overflow-hidden rounded-xl border border-line md:block">
+        <table className="w-full text-left text-sm">
+          <thead className="bg-sunken text-xs text-ink-muted">
+            <tr>
+              <th scope="col" className="w-[24%] px-4 py-2.5 font-medium">
+                Prop
+              </th>
+              <th scope="col" className="w-[34%] px-4 py-2.5 font-medium">
+                Type
+              </th>
+              <th scope="col" className="w-[14%] px-4 py-2.5 font-medium">
+                Default
+              </th>
+              <th scope="col" className="px-4 py-2.5 font-medium">
+                Description
+              </th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody className="divide-y divide-line">
+            {rows.map((p) => (
+              <tr key={p.name} className="align-top">
+                <td className="px-4 py-3">
+                  <Code>{p.name}</Code>
+                  {p.required && (
+                    <span className="ml-1 text-xs text-red-600 dark:text-red-400" title="Required">
+                      *<span className="sr-only"> (required)</span>
+                    </span>
+                  )}
+                </td>
+                <td className="px-4 py-3">
+                  <Code tone="type">{p.type}</Code>
+                </td>
+                <td className="px-4 py-3">
+                  {p.default ? (
+                    <Code tone="faint">{p.default}</Code>
+                  ) : (
+                    <span className="text-ink-faint" aria-label="none">
+                      –
+                    </span>
+                  )}
+                </td>
+                <td className="px-4 py-3 leading-relaxed text-ink-muted">{p.description}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <ul className="divide-y divide-line rounded-xl border border-line md:hidden">
+        {rows.map((p) => (
+          <li key={p.name} className="px-4 py-3 text-sm">
+            <div className="flex flex-wrap items-baseline gap-x-2">
+              <Code>{p.name}</Code>
+              {p.required && (
+                <span className="text-xs text-red-600 dark:text-red-400">required</span>
+              )}
+              {p.default && (
+                <span className="text-xs text-ink-faint">
+                  default <Code tone="faint">{p.default}</Code>
+                </span>
+              )}
+            </div>
+            <div className="mt-1">
+              <Code tone="type">{p.type}</Code>
+            </div>
+            {p.description && (
+              <p className="mt-1.5 leading-relaxed text-ink-muted">{p.description}</p>
+            )}
+          </li>
+        ))}
+      </ul>
     </div>
+  );
+};
+
+/** URL-safe id from a heading ("Icon Only" -> "icon-only"). */
+const slug = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+/** Heading with an id (for the table of contents) and a "#" link on hover. */
+const AnchorHeading = ({
+  level,
+  title,
+  className,
+}: {
+  level: 2 | 3;
+  title: string;
+  className: string;
+}) => {
+  const id = slug(title);
+  const Tag = level === 2 ? "h2" : "h3";
+  return (
+    <Tag id={id} data-toc-label={title} className={`group scroll-mt-24 ${className}`}>
+      <Link
+        href={`#${id}`}
+        className="relative inline-flex items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        {title}
+        <HashIcon
+          size={level === 2 ? 16 : 14}
+          className="text-ink-faint opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"
+        />
+        <span className="sr-only">Link to this section</span>
+      </Link>
+    </Tag>
   );
 };
 
@@ -237,30 +360,20 @@ interface SectionProps {
   children: ReactNode;
 }
 
-export const Section: React.FC<SectionProps> = ({ title, children }) => {
-  return (
-    <section className="mb-10">
-      <h2 className="text-xl font-bold text-gray-900 mb-4 pb-2.5 border-b border-gray-100 flex items-center gap-2">
-        {title}
-      </h2>
-      {children}
-    </section>
-  );
-};
+export const Section = ({ title, children }: SectionProps) => (
+  <section className="mb-14">
+    <AnchorHeading
+      level={2}
+      title={title}
+      className="mb-3 text-xl font-semibold tracking-tight text-ink"
+    />
+    {children}
+  </section>
+);
 
-interface SubSectionProps {
-  title: string;
-  children: ReactNode;
-}
-
-export const SubSection: React.FC<SubSectionProps> = ({ title, children }) => {
-  return (
-    <div className="mb-6">
-      <h3 className="text-sm font-semibold text-gray-600 mb-3 flex items-center gap-2">
-        <span className="w-1 h-4 rounded-full bg-indigo-300 inline-block" />
-        {title}
-      </h3>
-      {children}
-    </div>
-  );
-};
+export const SubSection = ({ title, children }: SectionProps) => (
+  <div className="mb-8">
+    <AnchorHeading level={3} title={title} className="mb-2 text-base font-semibold text-ink" />
+    {children}
+  </div>
+);

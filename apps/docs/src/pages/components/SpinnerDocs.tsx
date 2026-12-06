@@ -22,99 +22,84 @@ const WrapDemo = () => {
     </div>
   );
 };
-import { CodeBlock, DemoBox, PropTable, Section } from "../../components/DocComponents";
+import { Example, PropTable, Section } from "../../components/DocComponents";
 
 const SpinnerDocs = () => {
   return (
     <div>
-      <div className="mb-8">
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">Spinner</h1>
-        <p className="text-xl text-gray-600">Spinners indicate loading or processing states.</p>
-      </div>
-
-      <Section title="Import">
-        <CodeBlock code={`import { Spinner } from 'sabled';`} />
-      </Section>
-
       <Section title="Basic Usage">
-        <DemoBox className="flex items-center gap-8">
+        <Example className="flex items-center gap-8" code={`<Spinner />`}>
           <Spinner />
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock code={`<Spinner />`} />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Sizes">
-        <DemoBox className="flex items-center gap-8">
+        <Example
+          className="flex items-center gap-8"
+          code={`<Spinner size="xs" />
+<Spinner size="sm" />
+<Spinner size="md" />
+<Spinner size="lg" />
+<Spinner size="xl" />`}
+        >
           <Spinner size="xs" />
           <Spinner size="sm" />
           <Spinner size="md" />
           <Spinner size="lg" />
           <Spinner size="xl" />
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Spinner size="xs" />
-<Spinner size="sm" />
-<Spinner size="md" />
-<Spinner size="lg" />
-<Spinner size="xl" />`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Variants">
-        <DemoBox className="flex items-center gap-8">
+        <Example
+          className="flex items-center gap-8"
+          code={`<Spinner variant="spinner" />
+<Spinner variant="dots" />
+<Spinner variant="pulse" />
+<Spinner variant="bars" />`}
+        >
           <Spinner variant="spinner" />
           <Spinner variant="dots" />
           <Spinner variant="pulse" />
           <Spinner variant="bars" />
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Spinner variant="spinner" />
-<Spinner variant="dots" />
-<Spinner variant="pulse" />
-<Spinner variant="bars" />`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Colors">
-        <DemoBox className="flex items-center gap-8">
+        <Example
+          className="flex items-center gap-8"
+          code={`<Spinner color="default" />
+<Spinner color="primary" />
+<Spinner color="success" />
+<Spinner color="warning" />
+<Spinner color="danger" />`}
+        >
           <Spinner color="default" />
           <Spinner color="primary" />
           <Spinner color="success" />
           <Spinner color="warning" />
           <Spinner color="danger" />
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Spinner color="default" />
-<Spinner color="primary" />
-<Spinner color="success" />
-<Spinner color="warning" />
-<Spinner color="danger" />`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="With Label">
-        <DemoBox className="flex items-center gap-8">
+        <Example
+          className="flex items-center gap-8"
+          code={`<Spinner label="Loading..." />
+<Spinner label="Processing" color="primary" />`}
+        >
           <Spinner label="Loading..." />
           <Spinner label="Processing" color="primary" />
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Spinner label="Loading..." />
-<Spinner label="Processing" color="primary" />`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Usage with Button">
-        <DemoBox>
+        <Example
+          code={`<button disabled className="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg">
+  <Spinner size="sm" color="default" className="text-white" />
+  <span>Loading...</span>
+</button>`}
+        >
           <div className="flex items-center gap-4">
             <button
               className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg disabled:opacity-70"
@@ -131,44 +116,30 @@ const SpinnerDocs = () => {
               <span>Processing</span>
             </button>
           </div>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<button disabled className="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg">
-  <Spinner size="sm" color="default" className="text-white" />
-  <span>Loading...</span>
-</button>`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Full Page Loading">
-        <DemoBox>
-          <div className="relative bg-gray-100 rounded-lg h-48 flex items-center justify-center">
-            <Spinner size="lg" label="Loading content..." color="primary" />
-          </div>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`// Full page loading overlay
+        <Example
+          code={`// Full page loading overlay
 <div className="fixed inset-0 bg-white/80 flex items-center justify-center z-50">
   <Spinner size="lg" label="Loading..." color="primary" />
 </div>`}
-          />
-        </div>
+        >
+          <div className="relative bg-gray-100 rounded-lg h-48 flex items-center justify-center">
+            <Spinner size="lg" label="Loading content..." color="primary" />
+          </div>
+        </Example>
       </Section>
 
       <Section title="Wrapping Content">
-        <DemoBox>
-          <WrapDemo />
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Spinner spinning={loading} delay={200}>
+        <Example
+          code={`<Spinner spinning={loading} delay={200}>
   <Card>...</Card>
 </Spinner>`}
-          />
-        </div>
+        >
+          <WrapDemo />
+        </Example>
       </Section>
 
       <Section title="API Reference">

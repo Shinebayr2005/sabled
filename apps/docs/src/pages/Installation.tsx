@@ -3,11 +3,6 @@ import { CodeBlock, Section } from "../components/DocComponents";
 const Installation = () => {
   return (
     <div>
-      <div className="mb-8">
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">Installation</h1>
-        <p className="text-xl text-gray-600">Get started with Sabled in your React project.</p>
-      </div>
-
       <Section title="Requirements">
         <ul className="list-disc list-inside space-y-2 text-gray-600">
           <li>React 18.0.0 or higher</li>

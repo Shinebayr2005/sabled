@@ -1,35 +1,13 @@
 import { Badge, Avatar } from "sabled";
-import { CodeBlock, DemoBox, PropTable, Section } from "../../components/DocComponents";
+import { Example, PropTable, Section } from "../../components/DocComponents";
 
 const BadgeDocs = () => {
   return (
     <div>
-      <div className="mb-8">
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">Badge</h1>
-        <p className="text-xl text-gray-600">
-          Badges are used to highlight an item's status for quick recognition.
-        </p>
-      </div>
-
-      <Section title="Import">
-        <CodeBlock code={`import { Badge } from 'sabled';`} />
-      </Section>
-
       <Section title="Basic Usage">
-        <DemoBox className="flex flex-wrap gap-4">
-          <Badge content="5">
-            <div className="w-10 h-10 bg-gray-200 rounded-lg" />
-          </Badge>
-          <Badge content="99+">
-            <div className="w-10 h-10 bg-gray-200 rounded-lg" />
-          </Badge>
-          <Badge content="">
-            <div className="w-10 h-10 bg-gray-200 rounded-lg" />
-          </Badge>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Badge content="5">
+        <Example
+          className="flex flex-wrap gap-4"
+          code={`<Badge content="5">
   <div className="w-10 h-10 bg-gray-200 rounded-lg" />
 </Badge>
 
@@ -41,12 +19,41 @@ const BadgeDocs = () => {
 <Badge content="">
   <div className="w-10 h-10 bg-gray-200 rounded-lg" />
 </Badge>`}
-          />
-        </div>
+        >
+          <Badge content="5">
+            <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+          </Badge>
+          <Badge content="99+">
+            <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+          </Badge>
+          <Badge content="">
+            <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+          </Badge>
+        </Example>
       </Section>
 
       <Section title="Colors">
-        <DemoBox className="flex flex-wrap gap-6">
+        <Example
+          className="flex flex-wrap gap-6"
+          code={`<Badge content="1" color="default">
+  <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+</Badge>
+<Badge content="2" color="primary">
+  <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+</Badge>
+<Badge content="3" color="secondary">
+  <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+</Badge>
+<Badge content="4" color="success">
+  <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+</Badge>
+<Badge content="5" color="warning">
+  <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+</Badge>
+<Badge content="6" color="danger">
+  <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+</Badge>`}
+        >
           <Badge content="1" color="default">
             <div className="w-10 h-10 bg-gray-200 rounded-lg" />
           </Badge>
@@ -65,11 +72,25 @@ const BadgeDocs = () => {
           <Badge content="6" color="danger">
             <div className="w-10 h-10 bg-gray-200 rounded-lg" />
           </Badge>
-        </DemoBox>
+        </Example>
       </Section>
 
       <Section title="Variants">
-        <DemoBox className="flex flex-wrap gap-6">
+        <Example
+          className="flex flex-wrap gap-6"
+          code={`<Badge content="solid" variant="solid" color="primary">
+  <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+</Badge>
+<Badge content="flat" variant="flat" color="primary">
+  <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+</Badge>
+<Badge content="faded" variant="faded" color="primary">
+  <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+</Badge>
+<Badge content="shadow" variant="shadow" color="primary">
+  <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+</Badge>`}
+        >
           <Badge content="solid" variant="solid" color="primary">
             <div className="w-10 h-10 bg-gray-200 rounded-lg" />
           </Badge>
@@ -82,11 +103,22 @@ const BadgeDocs = () => {
           <Badge content="shadow" variant="shadow" color="primary">
             <div className="w-10 h-10 bg-gray-200 rounded-lg" />
           </Badge>
-        </DemoBox>
+        </Example>
       </Section>
 
       <Section title="Sizes">
-        <DemoBox className="flex flex-wrap gap-6 items-center">
+        <Example
+          className="flex flex-wrap gap-6 items-center"
+          code={`<Badge content="sm" size="sm" color="primary">
+  <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+</Badge>
+<Badge content="md" size="md" color="primary">
+  <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+</Badge>
+<Badge content="lg" size="lg" color="primary">
+  <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+</Badge>`}
+        >
           <Badge content="sm" size="sm" color="primary">
             <div className="w-10 h-10 bg-gray-200 rounded-lg" />
           </Badge>
@@ -96,11 +128,17 @@ const BadgeDocs = () => {
           <Badge content="lg" size="lg" color="primary">
             <div className="w-10 h-10 bg-gray-200 rounded-lg" />
           </Badge>
-        </DemoBox>
+        </Example>
       </Section>
 
       <Section title="Placements">
-        <DemoBox className="flex flex-wrap gap-8">
+        <Example
+          className="flex flex-wrap gap-8"
+          code={`<Badge content="1" placement="top-right">...</Badge>
+<Badge content="1" placement="top-left">...</Badge>
+<Badge content="1" placement="bottom-right">...</Badge>
+<Badge content="1" placement="bottom-left">...</Badge>`}
+        >
           <Badge content="TR" placement="top-right" color="primary">
             <div className="w-12 h-12 bg-gray-200 rounded-lg" />
           </Badge>
@@ -113,19 +151,21 @@ const BadgeDocs = () => {
           <Badge content="BL" placement="bottom-left" color="primary">
             <div className="w-12 h-12 bg-gray-200 rounded-lg" />
           </Badge>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Badge content="1" placement="top-right">...</Badge>
-<Badge content="1" placement="top-left">...</Badge>
-<Badge content="1" placement="bottom-right">...</Badge>
-<Badge content="1" placement="bottom-left">...</Badge>`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="With Avatar">
-        <DemoBox className="flex flex-wrap gap-6">
+        <Example
+          className="flex flex-wrap gap-6"
+          code={`<Badge content="3" color="danger">
+  <Avatar name="John Doe" />
+</Badge>
+
+// Online status dot
+<Badge content="" color="success">
+  <Avatar name="Jane Smith" />
+</Badge>`}
+        >
           <Badge content="3" color="danger">
             <Avatar name="John Doe" />
           </Badge>
@@ -135,39 +175,30 @@ const BadgeDocs = () => {
           <Badge content="99+" color="primary">
             <Avatar name="Bob Wilson" />
           </Badge>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Badge content="3" color="danger">
-  <Avatar name="John Doe" />
-</Badge>
-
-// Online status dot
-<Badge content="" color="success">
-  <Avatar name="Jane Smith" />
-</Badge>`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Standalone Badge">
-        <DemoBox className="flex flex-wrap gap-4">
+        <Example
+          className="flex flex-wrap gap-4"
+          code={`<Badge content="New" color="primary" />
+<Badge content="Sale" color="danger" />
+<Badge content="Beta" color="secondary" />`}
+        >
           <Badge content="New" color="primary" />
           <Badge content="Sale" color="danger" />
           <Badge content="Beta" color="secondary" />
           <Badge content="Pro" color="success" />
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Badge content="New" color="primary" />
-<Badge content="Sale" color="danger" />
-<Badge content="Beta" color="secondary" />`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Max and Zero">
-        <DemoBox className="flex flex-wrap items-center gap-8">
+        <Example
+          className="flex flex-wrap items-center gap-8"
+          code={`<Badge content={120} max={99} color="danger"><Avatar name="Max" /></Badge>
+<Badge content={0} color="primary"><Avatar name="Zero" /></Badge>
+<Badge content={0} showZero={false} color="primary"><Avatar name="Hidden" /></Badge>`}
+        >
           <Badge content={120} max={99} color="danger">
             <Avatar name="Max" />
           </Badge>
@@ -177,14 +208,7 @@ const BadgeDocs = () => {
           <Badge content={0} showZero={false} color="primary">
             <Avatar name="Hidden" />
           </Badge>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Badge content={120} max={99} color="danger"><Avatar name="Max" /></Badge>
-<Badge content={0} color="primary"><Avatar name="Zero" /></Badge>
-<Badge content={0} showZero={false} color="primary"><Avatar name="Hidden" /></Badge>`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="API Reference">

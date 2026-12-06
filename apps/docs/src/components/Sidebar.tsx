@@ -1,140 +1,106 @@
+import { useEffect, useRef } from "react";
+import { groups } from "../nav";
+import { Link } from "./Link";
+import { iconButton, Logo } from "./Header";
+import { CloseIcon } from "./icons";
+
 interface SidebarProps {
-  currentPage: string;
-  onNavigate: (page: string) => void;
-  isOpen: boolean;
+  path: string;
+  /** Mobile drawer state (the sidebar is always visible from lg up). */
+  open: boolean;
+  onClose: () => void;
 }
 
-const menuItems = [
-  {
-    title: "Getting Started",
-    icon: (
-      <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={2}
-          d="M13 10V3L4 14h7v7l9-11h-7z"
-        />
-      </svg>
-    ),
-    items: [
-      { id: "introduction", label: "Introduction" },
-      { id: "installation", label: "Installation" },
-      { id: "theming", label: "Theming" },
-    ],
-  },
-  {
-    title: "Form",
-    icon: (
-      <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={2}
-          d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-        />
-      </svg>
-    ),
-    items: [
-      { id: "button", label: "Button" },
-      { id: "input", label: "Input" },
-      { id: "textarea", label: "Textarea" },
-      { id: "select", label: "Select" },
-      { id: "checkbox", label: "Checkbox" },
-      { id: "radio", label: "Radio" },
-    ],
-  },
-  {
-    title: "Data Display",
-    icon: (
-      <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={2}
-          d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"
-        />
-      </svg>
-    ),
-    items: [
-      { id: "card", label: "Card" },
-      { id: "badge", label: "Badge" },
-      { id: "avatar", label: "Avatar" },
-      { id: "tooltip", label: "Tooltip" },
-    ],
-  },
-  {
-    title: "Feedback",
-    icon: (
-      <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={2}
-          d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
-        />
-      </svg>
-    ),
-    items: [
-      { id: "modal", label: "Modal" },
-      { id: "message", label: "Message" },
-      { id: "confirm", label: "Confirm" },
-      { id: "progress", label: "Progress" },
-      { id: "spinner", label: "Spinner" },
-    ],
-  },
-];
+const NavList = ({ path, onNavigate }: { path: string; onNavigate?: () => void }) => (
+  <nav aria-label="Documentation" className="flex flex-col gap-6 pb-10">
+    {groups.map((group) => (
+      <div key={group.title}>
+        <h2 className="mb-1.5 px-3 text-xs font-semibold text-ink">{group.title}</h2>
+        <ul className="flex flex-col gap-px">
+          {group.pages.map((page) => {
+            const active = page.path === path;
+            return (
+              <li key={page.id}>
+                <Link
+                  href={page.path}
+                  onClick={onNavigate}
+                  aria-current={active ? "page" : undefined}
+                  className={`relative flex items-center rounded-md px-3 py-1.5 text-[0.8125rem] transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${
+                    active
+                      ? "bg-accent-soft font-medium text-accent-ink"
+                      : "text-ink-muted hover:bg-sunken hover:text-ink"
+                  }`}
+                >
+                  {page.title}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    ))}
+  </nav>
+);
 
-const Sidebar: React.FC<SidebarProps> = ({ currentPage, onNavigate, isOpen }) => {
+const Sidebar = ({ path, open, onClose }: SidebarProps) => {
+  const drawerRef = useRef<HTMLDivElement>(null);
+
+  // Drawer: Escape closes it, focus moves in, and the page behind can't scroll.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    document.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    drawerRef.current?.querySelector<HTMLElement>("[aria-current=page], a")?.focus();
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [open, onClose]);
+
   return (
-    <aside
-      id="docs-sidebar"
-      aria-label="Documentation"
-      inert={!isOpen}
-      className={`fixed left-0 top-16 bottom-0 w-64 bg-white border-r border-gray-200/80 overflow-y-auto transition-transform duration-300 z-40 ${
-        isOpen ? "translate-x-0" : "-translate-x-full"
-      }`}
-    >
-      <nav className="p-3 pb-8">
-        {menuItems.map((section) => (
-          <div key={section.title} className="mb-5">
-            {/* Section header */}
-            <div className="flex items-center gap-1.5 px-2.5 mb-1.5">
-              <span className="text-gray-400">{section.icon}</span>
-              <h3 className="text-[10px] font-semibold text-gray-400 uppercase tracking-widest leading-none">
-                {section.title}
-              </h3>
-            </div>
+    <>
+      {/* Desktop: sticky column */}
+      <aside className="sticky top-(--header-h) hidden h-[calc(100dvh-var(--header-h))] w-60 shrink-0 overflow-y-auto overscroll-contain py-8 pr-4 scroll-quiet lg:block">
+        <NavList path={path} />
+      </aside>
 
-            {/* Items */}
-            <ul className="space-y-0.5">
-              {section.items.map((item) => {
-                const isActive = currentPage === item.id;
-                return (
-                  <li key={item.id}>
-                    <a
-                      href={`#${item.id}`}
-                      onClick={() => onNavigate(item.id)}
-                      aria-current={isActive ? "page" : undefined}
-                      className={`w-full text-left px-2.5 py-1.5 rounded-lg text-sm transition-all duration-150 flex items-center gap-2 ${
-                        isActive
-                          ? "bg-indigo-600 text-white font-medium shadow-sm shadow-indigo-600/20"
-                          : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
-                      }`}
-                    >
-                      {isActive && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-white/70 shrink-0" />
-                      )}
-                      {item.label}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
+      {/* Mobile: drawer */}
+      <div className={`lg:hidden ${open ? "" : "pointer-events-none"}`} aria-hidden={!open}>
+        <div
+          className={`fixed inset-0 z-50 bg-black/40 transition-opacity duration-200 ${open ? "opacity-100" : "opacity-0"}`}
+          onClick={onClose}
+          aria-hidden="true"
+        />
+        <div
+          ref={drawerRef}
+          id="docs-sidebar"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation"
+          inert={!open}
+          className={`fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col border-r border-line bg-canvas shadow-xl transition-transform duration-250 ease-out motion-reduce:transition-none ${
+            open ? "translate-x-0" : "-translate-x-full"
+          }`}
+        >
+          <div className="flex h-(--header-h) shrink-0 items-center justify-between border-b border-line px-4">
+            <Logo />
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close navigation"
+              className={`${iconButton} -mr-2`}
+            >
+              <CloseIcon size={18} />
+            </button>
           </div>
-        ))}
-      </nav>
-    </aside>
+          <div className="flex-1 overflow-y-auto overscroll-contain px-3 pt-6">
+            <NavList path={path} onNavigate={onClose} />
+          </div>
+        </div>
+      </div>
+    </>
   );
 };
 

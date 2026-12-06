@@ -12,39 +12,32 @@ const ControlledTooltip = () => {
     </>
   );
 };
-import { CodeBlock, DemoBox, PropTable, Section } from "../../components/DocComponents";
+import { Example, PropTable, Section } from "../../components/DocComponents";
 
 const TooltipDocs = () => {
   return (
     <div>
-      <div className="mb-8">
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">Tooltip</h1>
-        <p className="text-xl text-gray-600">
-          Tooltips display informative text when users hover over, focus on, or tap an element.
-        </p>
-      </div>
-
-      <Section title="Import">
-        <CodeBlock code={`import { Tooltip } from 'sabled';`} />
-      </Section>
-
       <Section title="Basic Usage">
-        <DemoBox className="flex gap-4">
+        <Example
+          className="flex gap-4"
+          code={`<Tooltip content="This is a tooltip">
+  <Button>Hover me</Button>
+</Tooltip>`}
+        >
           <Tooltip content="This is a tooltip">
             <Button>Hover me</Button>
           </Tooltip>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Tooltip content="This is a tooltip">
-  <Button>Hover me</Button>
-</Tooltip>`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Placements">
-        <DemoBox className="flex flex-wrap gap-4 justify-center py-8">
+        <Example
+          className="flex flex-wrap gap-4 justify-center py-8"
+          code={`<Tooltip content="Top" placement="top">...</Tooltip>
+<Tooltip content="Bottom" placement="bottom">...</Tooltip>
+<Tooltip content="Left" placement="left">...</Tooltip>
+<Tooltip content="Right" placement="right">...</Tooltip>`}
+        >
           <Tooltip content="Top tooltip" placement="top">
             <Button variant="bordered">Top</Button>
           </Tooltip>
@@ -57,19 +50,31 @@ const TooltipDocs = () => {
           <Tooltip content="Right tooltip" placement="right">
             <Button variant="bordered">Right</Button>
           </Tooltip>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Tooltip content="Top" placement="top">...</Tooltip>
-<Tooltip content="Bottom" placement="bottom">...</Tooltip>
-<Tooltip content="Left" placement="left">...</Tooltip>
-<Tooltip content="Right" placement="right">...</Tooltip>`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Colors">
-        <DemoBox className="flex flex-wrap gap-4">
+        <Example
+          className="flex flex-wrap gap-4"
+          code={`<Tooltip content="Default" color="default">
+  <Button variant="bordered">Default</Button>
+</Tooltip>
+<Tooltip content="Primary" color="primary">
+  <Button variant="bordered">Primary</Button>
+</Tooltip>
+<Tooltip content="Secondary" color="secondary">
+  <Button variant="bordered">Secondary</Button>
+</Tooltip>
+<Tooltip content="Success" color="success">
+  <Button variant="bordered">Success</Button>
+</Tooltip>
+<Tooltip content="Warning" color="warning">
+  <Button variant="bordered">Warning</Button>
+</Tooltip>
+<Tooltip content="Danger" color="danger">
+  <Button variant="bordered">Danger</Button>
+</Tooltip>`}
+        >
           <Tooltip content="Default" color="default">
             <Button variant="bordered">Default</Button>
           </Tooltip>
@@ -88,11 +93,28 @@ const TooltipDocs = () => {
           <Tooltip content="Danger" color="danger">
             <Button variant="bordered">Danger</Button>
           </Tooltip>
-        </DemoBox>
+        </Example>
       </Section>
 
       <Section title="Variants">
-        <DemoBox className="flex flex-wrap gap-4">
+        <Example
+          className="flex flex-wrap gap-4"
+          code={`<Tooltip content="Solid variant" variant="solid">
+  <Button variant="bordered">Solid</Button>
+</Tooltip>
+<Tooltip content="Bordered variant" variant="bordered">
+  <Button variant="bordered">Bordered</Button>
+</Tooltip>
+<Tooltip content="Light variant" variant="light">
+  <Button variant="bordered">Light</Button>
+</Tooltip>
+<Tooltip content="Flat variant" variant="flat">
+  <Button variant="bordered">Flat</Button>
+</Tooltip>
+<Tooltip content="Shadow variant" variant="shadow">
+  <Button variant="bordered">Shadow</Button>
+</Tooltip>`}
+        >
           <Tooltip content="Solid variant" variant="solid">
             <Button variant="bordered">Solid</Button>
           </Tooltip>
@@ -108,11 +130,22 @@ const TooltipDocs = () => {
           <Tooltip content="Shadow variant" variant="shadow">
             <Button variant="bordered">Shadow</Button>
           </Tooltip>
-        </DemoBox>
+        </Example>
       </Section>
 
       <Section title="Sizes">
-        <DemoBox className="flex flex-wrap gap-4">
+        <Example
+          className="flex flex-wrap gap-4"
+          code={`<Tooltip content="Small tooltip" size="sm">
+  <Button variant="bordered">Small</Button>
+</Tooltip>
+<Tooltip content="Medium tooltip" size="md">
+  <Button variant="bordered">Medium</Button>
+</Tooltip>
+<Tooltip content="Large tooltip" size="lg">
+  <Button variant="bordered">Large</Button>
+</Tooltip>`}
+        >
           <Tooltip content="Small tooltip" size="sm">
             <Button variant="bordered">Small</Button>
           </Tooltip>
@@ -122,11 +155,25 @@ const TooltipDocs = () => {
           <Tooltip content="Large tooltip" size="lg">
             <Button variant="bordered">Large</Button>
           </Tooltip>
-        </DemoBox>
+        </Example>
       </Section>
 
       <Section title="Animations">
-        <DemoBox className="flex flex-wrap gap-4">
+        <Example
+          className="flex flex-wrap gap-4"
+          code={`<Tooltip content="Scale animation" animation="scale">
+  <Button variant="bordered">Scale</Button>
+</Tooltip>
+<Tooltip content="Fade animation" animation="fade">
+  <Button variant="bordered">Fade</Button>
+</Tooltip>
+<Tooltip content="Slide animation" animation="slide">
+  <Button variant="bordered">Slide</Button>
+</Tooltip>
+<Tooltip content="Bounce animation" animation="bounce">
+  <Button variant="bordered">Bounce</Button>
+</Tooltip>`}
+        >
           <Tooltip content="Scale animation" animation="scale">
             <Button variant="bordered">Scale</Button>
           </Tooltip>
@@ -139,28 +186,31 @@ const TooltipDocs = () => {
           <Tooltip content="Bounce animation" animation="bounce">
             <Button variant="bordered">Bounce</Button>
           </Tooltip>
-        </DemoBox>
+        </Example>
       </Section>
 
       <Section title="With Arrow">
-        <DemoBox className="flex gap-4">
+        <Example
+          className="flex gap-4"
+          code={`<Tooltip content="With arrow" showArrow>...</Tooltip>
+<Tooltip content="Without arrow" showArrow={false}>...</Tooltip>`}
+        >
           <Tooltip content="With arrow" showArrow>
             <Button variant="bordered">With Arrow</Button>
           </Tooltip>
           <Tooltip content="Without arrow" showArrow={false}>
             <Button variant="bordered">Without Arrow</Button>
           </Tooltip>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Tooltip content="With arrow" showArrow>...</Tooltip>
-<Tooltip content="Without arrow" showArrow={false}>...</Tooltip>`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Custom Delay">
-        <DemoBox className="flex gap-4">
+        <Example
+          className="flex gap-4"
+          code={`<Tooltip content="Instant" delay={0}>...</Tooltip>
+<Tooltip content="Normal" delay={500}>...</Tooltip>
+<Tooltip content="Long" delay={1000}>...</Tooltip>`}
+        >
           <Tooltip content="Instant (0ms)" delay={0}>
             <Button variant="bordered">No Delay</Button>
           </Tooltip>
@@ -170,18 +220,22 @@ const TooltipDocs = () => {
           <Tooltip content="Long (1000ms)" delay={1000}>
             <Button variant="bordered">Long Delay</Button>
           </Tooltip>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Tooltip content="Instant" delay={0}>...</Tooltip>
-<Tooltip content="Normal" delay={500}>...</Tooltip>
-<Tooltip content="Long" delay={1000}>...</Tooltip>`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Rich Content">
-        <DemoBox>
+        <Example
+          code={`<Tooltip 
+  content={
+    <div>
+      <p className="font-semibold">Tooltip Title</p>
+      <p>Rich content with multiple lines.</p>
+    </div>
+  }
+>
+  <Button>Rich Content</Button>
+</Tooltip>`}
+        >
           <Tooltip
             content={
               <div className="space-y-1">
@@ -194,36 +248,24 @@ const TooltipDocs = () => {
           >
             <Button>Rich Content</Button>
           </Tooltip>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Tooltip 
-  content={
-    <div>
-      <p className="font-semibold">Tooltip Title</p>
-      <p>Rich content with multiple lines.</p>
-    </div>
-  }
->
-  <Button>Rich Content</Button>
-</Tooltip>`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Disabled">
-        <DemoBox>
+        <Example code={`<Tooltip content="Hidden" isDisabled>...</Tooltip>`}>
           <Tooltip content="You won't see this" isDisabled>
             <Button variant="bordered">Tooltip Disabled</Button>
           </Tooltip>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock code={`<Tooltip content="Hidden" isDisabled>...</Tooltip>`} />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Trigger">
-        <DemoBox className="flex flex-wrap items-center gap-4">
+        <Example
+          className="flex flex-wrap items-center gap-4"
+          code={`<Tooltip content="Opens on hover or focus">...</Tooltip>
+<Tooltip content="Keyboard focus only" trigger="focus">...</Tooltip>
+<Tooltip content="Toggle on click" trigger="click">...</Tooltip>`}
+        >
           <Tooltip content="Opens on hover or focus">
             <Button variant="flat">Hover (default)</Button>
           </Tooltip>
@@ -233,30 +275,21 @@ const TooltipDocs = () => {
           <Tooltip content="Click again, press outside or Escape to close" trigger="click">
             <Button variant="flat">Click</Button>
           </Tooltip>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Tooltip content="Opens on hover or focus">...</Tooltip>
-<Tooltip content="Keyboard focus only" trigger="focus">...</Tooltip>
-<Tooltip content="Toggle on click" trigger="click">...</Tooltip>`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Controlled">
-        <DemoBox className="flex flex-wrap items-center gap-4">
-          <ControlledTooltip />
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`const [open, setOpen] = useState(false);
+        <Example
+          className="flex flex-wrap items-center gap-4"
+          code={`const [open, setOpen] = useState(false);
 
 <Tooltip content="I follow the switch" isOpen={open} onOpenChange={setOpen} offset={12}>
   <Button variant="flat">Target</Button>
 </Tooltip>
 <Button onClick={() => setOpen(!open)}>{open ? "Hide" : "Show"}</Button>`}
-          />
-        </div>
+        >
+          <ControlledTooltip />
+        </Example>
       </Section>
 
       <Section title="API Reference">

@@ -1,123 +1,91 @@
-import { useState, useEffect } from "react";
-import Sidebar from "./components/Sidebar";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Header from "./components/Header";
-import Introduction from "./pages/Introduction";
-import Installation from "./pages/Installation";
-import Theming from "./pages/Theming";
-import ButtonDocs from "./pages/components/ButtonDocs";
-import InputDocs from "./pages/components/InputDocs";
-import SelectDocs from "./pages/components/SelectDocs";
-import TextareaDocs from "./pages/components/TextareaDocs";
-import CheckboxDocs from "./pages/components/CheckboxDocs";
-import RadioDocs from "./pages/components/RadioDocs";
-import CardDocs from "./pages/components/CardDocs";
-import ModalDocs from "./pages/components/ModalDocs";
-import MessageDocs from "./pages/components/MessageDocs";
-import ConfirmDocs from "./pages/components/ConfirmDocs";
-import TooltipDocs from "./pages/components/TooltipDocs";
-import BadgeDocs from "./pages/components/BadgeDocs";
-import AvatarDocs from "./pages/components/AvatarDocs";
-import ProgressDocs from "./pages/components/ProgressDocs";
-import SpinnerDocs from "./pages/components/SpinnerDocs";
+import Sidebar from "./components/Sidebar";
+import Toc from "./components/Toc";
+import { PageFooter, PageHeader } from "./components/PageChrome";
+import { findPage, legacyPath } from "./nav";
+import { scrollToHash, useLegacyHashRedirect, usePath } from "./router";
+import { Link } from "./components/Link";
 
-const pages: Record<string, React.FC> = {
-  introduction: Introduction,
-  installation: Installation,
-  theming: Theming,
-  button: ButtonDocs,
-  input: InputDocs,
-  select: SelectDocs,
-  textarea: TextareaDocs,
-  checkbox: CheckboxDocs,
-  radio: RadioDocs,
-  card: CardDocs,
-  modal: ModalDocs,
-  message: MessageDocs,
-  confirm: ConfirmDocs,
-  tooltip: TooltipDocs,
-  badge: BadgeDocs,
-  avatar: AvatarDocs,
-  progress: ProgressDocs,
-  spinner: SpinnerDocs,
-};
+const NotFound = () => (
+  <div className="py-24 text-center">
+    <p className="font-mono text-sm text-ink-faint">404</p>
+    <h1 className="mt-2 text-2xl font-semibold text-ink">This page doesn't exist</h1>
+    <p className="mt-2 text-ink-muted">It may have moved when the docs were reorganised.</p>
+    <Link
+      href="/"
+      className="mt-6 inline-flex h-9 items-center rounded-lg bg-ink px-4 text-sm font-medium text-canvas"
+    >
+      Back to the docs
+    </Link>
+  </div>
+);
 
-const getPageFromHash = () => {
-  const hash = window.location.hash.replace("#", "").toLowerCase();
-  return hash && pages[hash] ? hash : "introduction";
-};
-
-const DESKTOP_QUERY = "(min-width: 1024px)";
-const isDesktop = () => window.matchMedia(DESKTOP_QUERY).matches;
+/** Placeholder while a page's code loads (keeps the layout from jumping). */
+const PageSkeleton = () => (
+  <div aria-hidden="true" className="animate-pulse space-y-4 motion-reduce:animate-none">
+    <div className="h-48 rounded-xl bg-sunken" />
+    <div className="h-24 rounded-xl bg-sunken" />
+  </div>
+);
 
 function App() {
-  const [currentPage, setCurrentPage] = useState(getPageFromHash);
-  // Open by default on desktop; on phones the sidebar would cover the content
-  const [sidebarOpen, setSidebarOpen] = useState(isDesktop);
+  const path = usePath();
+  const page = findPage(path);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const articleRef = useRef<HTMLElement>(null);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
 
-  // Sync URL hash → page state
+  useLegacyHashRedirect(legacyPath);
+
+  // New page: close the drawer (during render, not in an effect)...
+  const [menuPath, setMenuPath] = useState(path);
+  if (menuPath !== path) {
+    setMenuPath(path);
+    setMenuOpen(false);
+  }
+  // ...update the title, and honour a #section on first load.
   useEffect(() => {
-    const onHashChange = () => {
-      const page = getPageFromHash();
-      setCurrentPage(page);
-    };
-    window.addEventListener("hashchange", onHashChange);
-    return () => window.removeEventListener("hashchange", onHashChange);
+    document.title = page ? `${page.title} · sabled` : "Not found · sabled";
+  }, [page]);
+  useEffect(() => {
+    if (window.location.hash) scrollToHash(window.location.hash);
   }, []);
-
-  // Follow the breakpoint: docked open on desktop, closed overlay on phones
-  useEffect(() => {
-    const mql = window.matchMedia(DESKTOP_QUERY);
-    const onChange = (e: MediaQueryListEvent) => setSidebarOpen(e.matches);
-    mql.addEventListener("change", onChange);
-    return () => mql.removeEventListener("change", onChange);
-  }, []);
-
-  // Close the overlay sidebar with Escape on small screens
-  useEffect(() => {
-    if (!sidebarOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !isDesktop()) setSidebarOpen(false);
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [sidebarOpen]);
-
-  // Keep the document title in sync for tabs, history and bookmarks
-  useEffect(() => {
-    const label = currentPage.charAt(0).toUpperCase() + currentPage.slice(1);
-    document.title = `${label} · sabled`;
-  }, [currentPage]);
-
-  const handleNavigate = (page: string) => {
-    setCurrentPage(page);
-    window.scrollTo({ top: 0 });
-    if (!isDesktop()) setSidebarOpen(false);
-  };
-
-  const PageComponent = pages[currentPage] || Introduction;
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Header onMenuClick={() => setSidebarOpen(!sidebarOpen)} sidebarOpen={sidebarOpen} />
-      <div className="flex">
-        <Sidebar currentPage={currentPage} onNavigate={handleNavigate} isOpen={sidebarOpen} />
-        {/* Backdrop for the overlay sidebar on small screens */}
-        {sidebarOpen && (
-          <div
-            className="fixed inset-0 top-16 z-30 bg-gray-900/30 backdrop-blur-[1px] lg:hidden"
-            onClick={() => setSidebarOpen(false)}
-            aria-hidden="true"
-          />
-        )}
-        <main
-          className={`flex-1 min-w-0 transition-[padding] duration-300 pt-16 min-h-screen ${sidebarOpen ? "lg:pl-64" : "pl-0"}`}
-        >
-          <div className="max-w-4xl mx-auto px-4 py-8 sm:px-6 md:px-10 md:py-12">
-            <div key={currentPage} className="page-enter">
-              <PageComponent />
-            </div>
-          </div>
-        </main>
+    <div className="min-h-dvh">
+      <a
+        href="#content"
+        className="fixed left-3 top-3 z-[60] -translate-y-16 rounded-lg bg-ink px-3 py-2 text-sm font-medium text-canvas transition-transform focus:translate-y-0"
+      >
+        Skip to content
+      </a>
+      <Header menuOpen={menuOpen} onMenuClick={() => setMenuOpen((o) => !o)} />
+
+      <div className="mx-auto flex max-w-[96rem] px-4 sm:px-6">
+        <Sidebar path={path} open={menuOpen} onClose={closeMenu} />
+
+        <div className="flex min-w-0 flex-1 gap-12 lg:pl-8 xl:pl-12">
+          <main id="content" className="min-w-0 flex-1 py-8 sm:py-10 lg:py-12">
+            <article ref={articleRef} key={path} className="page-enter mx-auto max-w-[50rem]">
+              {page ? (
+                <>
+                  {page.id !== "introduction" && <PageHeader page={page} />}
+                  <Suspense fallback={<PageSkeleton />}>
+                    <page.Page />
+                  </Suspense>
+                  <PageFooter page={page} />
+                </>
+              ) : (
+                <NotFound />
+              )}
+            </article>
+          </main>
+
+          <aside className="sticky top-(--header-h) hidden h-[calc(100dvh-var(--header-h))] w-52 shrink-0 overflow-y-auto py-12 scroll-quiet xl:block">
+            <Toc root={articleRef} pageKey={path} />
+          </aside>
+        </div>
       </div>
     </div>
   );

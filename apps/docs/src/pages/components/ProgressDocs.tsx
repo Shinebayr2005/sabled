@@ -1,100 +1,89 @@
 import { Progress } from "sabled";
-import { CodeBlock, DemoBox, PropTable, Section } from "../../components/DocComponents";
+import { CodeBlock, Example, PropTable, Section } from "../../components/DocComponents";
 
 const ProgressDocs = () => {
   return (
     <div>
-      <div className="mb-8">
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">Progress</h1>
-        <p className="text-xl text-gray-600">
-          Progress bars indicate the completion status of an operation or process.
-        </p>
-      </div>
-
-      <Section title="Import">
-        <CodeBlock code={`import { Progress } from 'sabled';`} />
-      </Section>
-
       <Section title="Basic Usage">
-        <DemoBox className="space-y-4">
+        <Example
+          className="space-y-4"
+          code={`<Progress value={30} />
+<Progress value={50} />
+<Progress value={80} />`}
+        >
           <Progress value={30} />
           <Progress value={50} />
           <Progress value={80} />
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Progress value={30} />
-<Progress value={50} />
-<Progress value={80} />`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Colors">
-        <DemoBox className="space-y-4">
+        <Example
+          className="space-y-4"
+          code={`<Progress value={60} color="default" />
+<Progress value={60} color="primary" />
+<Progress value={60} color="secondary" />
+<Progress value={60} color="success" />
+<Progress value={60} color="warning" />
+<Progress value={60} color="danger" />`}
+        >
           <Progress value={60} color="default" />
           <Progress value={60} color="primary" />
           <Progress value={60} color="secondary" />
           <Progress value={60} color="success" />
           <Progress value={60} color="warning" />
           <Progress value={60} color="danger" />
-        </DemoBox>
+        </Example>
       </Section>
 
       <Section title="Sizes">
-        <DemoBox className="space-y-6">
+        <Example
+          className="space-y-6"
+          code={`<Progress value={60} size="sm" />
+<Progress value={60} size="md" />
+<Progress value={60} size="lg" />`}
+        >
           <Progress value={60} size="sm" label="Small" />
           <Progress value={60} size="md" label="Medium" />
           <Progress value={60} size="lg" label="Large" />
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Progress value={60} size="sm" />
-<Progress value={60} size="md" />
-<Progress value={60} size="lg" />`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="With Label">
-        <DemoBox className="space-y-4">
+        <Example
+          className="space-y-4"
+          code={`<Progress value={45} label="Loading..." />
+<Progress value={75} label="Uploading files" showValueLabel />`}
+        >
           <Progress value={45} label="Loading..." />
           <Progress value={75} label="Uploading files" showValueLabel />
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Progress value={45} label="Loading..." />
-<Progress value={75} label="Uploading files" showValueLabel />`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Show Value">
-        <DemoBox className="space-y-4">
+        <Example className="space-y-4" code={`<Progress value={65} showValueLabel />`}>
           <Progress value={65} showValueLabel />
           <Progress value={100} showValueLabel color="success" />
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock code={`<Progress value={65} showValueLabel />`} />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Striped">
-        <DemoBox className="space-y-4">
+        <Example className="space-y-4" code={`<Progress value={60} isStriped />`}>
           <Progress value={60} isStriped />
           <Progress value={60} isStriped color="primary" />
           <Progress value={60} isStriped color="success" />
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock code={`<Progress value={60} isStriped />`} />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Indeterminate">
-        <DemoBox className="space-y-4">
+        <Example
+          className="space-y-4"
+          code={`<Progress isIndeterminate color="primary" />
+<Progress isIndeterminate color="secondary" />`}
+        >
           <Progress isIndeterminate color="primary" />
           <Progress isIndeterminate color="secondary" />
-        </DemoBox>
+        </Example>
         <div className="mt-4">
           <p className="text-gray-600 mb-2">
             Use indeterminate progress when the completion percentage is unknown.
@@ -104,7 +93,23 @@ const ProgressDocs = () => {
       </Section>
 
       <Section title="Custom Value Format">
-        <DemoBox className="space-y-4">
+        <Example
+          className="space-y-4"
+          code={`<Progress
+  value={750}
+  maxValue={1000}
+  showValueLabel
+  formatOptions={{ style: "currency", currency: "USD" }}
+  label="Budget Used"
+/>
+<Progress
+  value={25}
+  maxValue={100}
+  showValueLabel
+  valueLabel="25 of 100 tasks"
+  label="Tasks Completed"
+/>`}
+        >
           <Progress
             value={750}
             maxValue={1000}
@@ -119,7 +124,7 @@ const ProgressDocs = () => {
             valueLabel="25 of 100 tasks"
             label="Tasks Completed"
           />
-        </DemoBox>
+        </Example>
       </Section>
 
       <Section title="API Reference">

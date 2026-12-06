@@ -1,39 +1,33 @@
 import { Button } from "sabled";
-import { CodeBlock, DemoBox, PropTable, Section, SubSection } from "../../components/DocComponents";
+import {
+  CodeBlock,
+  DemoBox,
+  Example,
+  PropTable,
+  Section,
+  SubSection,
+} from "../../components/DocComponents";
 
 const ButtonDocs = () => {
   return (
     <div>
-      <div className="mb-8">
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">Button</h1>
-        <p className="text-xl text-gray-600">
-          Buttons allow users to take actions with a single tap.
-        </p>
-      </div>
-
-      <Section title="Import">
-        <CodeBlock code={`import { Button } from 'sabled';`} />
-      </Section>
-
       <Section title="Basic Usage">
-        <DemoBox className="flex flex-wrap gap-4">
+        <Example
+          className="flex flex-wrap gap-4"
+          code={`<Button>Default</Button>
+<Button color="primary">Primary</Button>
+<Button color="secondary">Secondary</Button>
+<Button color="success">Success</Button>
+<Button color="warning">Warning</Button>
+<Button color="danger">Danger</Button>`}
+        >
           <Button>Default</Button>
           <Button color="primary">Primary</Button>
           <Button color="secondary">Secondary</Button>
           <Button color="success">Success</Button>
           <Button color="warning">Warning</Button>
           <Button color="danger">Danger</Button>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Button>Default</Button>
-<Button color="primary">Primary</Button>
-<Button color="secondary">Secondary</Button>
-<Button color="success">Success</Button>
-<Button color="warning">Warning</Button>
-<Button color="danger">Danger</Button>`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Variants">
@@ -67,7 +61,12 @@ const ButtonDocs = () => {
       </Section>
 
       <Section title="Sizes">
-        <DemoBox className="flex flex-wrap items-center gap-4">
+        <Example
+          className="flex flex-wrap items-center gap-4"
+          code={`<Button size="sm">Small</Button>
+<Button size="md">Medium</Button>
+<Button size="lg">Large</Button>`}
+        >
           <Button size="sm" color="primary">
             Small
           </Button>
@@ -77,18 +76,28 @@ const ButtonDocs = () => {
           <Button size="lg" color="primary">
             Large
           </Button>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Button size="sm">Small</Button>
-<Button size="md">Medium</Button>
-<Button size="lg">Large</Button>`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Radius">
-        <DemoBox className="flex flex-wrap items-center gap-4">
+        <Example
+          className="flex flex-wrap items-center gap-4"
+          code={`<Button radius="none" color="primary">
+  None
+</Button>
+<Button radius="sm" color="primary">
+  Small
+</Button>
+<Button radius="md" color="primary">
+  Medium
+</Button>
+<Button radius="lg" color="primary">
+  Large
+</Button>
+<Button radius="full" color="primary">
+  Full
+</Button>`}
+        >
           <Button radius="none" color="primary">
             None
           </Button>
@@ -104,31 +113,75 @@ const ButtonDocs = () => {
           <Button radius="full" color="primary">
             Full
           </Button>
-        </DemoBox>
+        </Example>
       </Section>
 
       <Section title="States">
         <SubSection title="Disabled">
-          <DemoBox className="flex flex-wrap gap-4">
+          <Example
+            className="flex flex-wrap gap-4"
+            code={`<Button disabled>Disabled</Button>
+<Button disabled color="primary">
+  Disabled Primary
+</Button>`}
+          >
             <Button disabled>Disabled</Button>
             <Button disabled color="primary">
               Disabled Primary
             </Button>
-          </DemoBox>
+          </Example>
         </SubSection>
 
         <SubSection title="Loading">
-          <DemoBox className="flex flex-wrap gap-4">
+          <Example
+            className="flex flex-wrap gap-4"
+            code={`<Button loading>Loading</Button>
+<Button loading color="primary">
+  Loading
+</Button>`}
+          >
             <Button loading>Loading</Button>
             <Button loading color="primary">
               Loading
             </Button>
-          </DemoBox>
+          </Example>
         </SubSection>
       </Section>
 
       <Section title="With Icons">
-        <DemoBox className="flex flex-wrap gap-4">
+        <Example
+          className="flex flex-wrap gap-4"
+          code={`<Button
+  color="primary"
+  startContent={
+    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2}
+        d="M12 4v16m8-8H4"
+      />
+    </svg>
+  }
+>
+  Add Item
+</Button>
+<Button
+  color="danger"
+  endContent={
+    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2}
+        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+      />
+    </svg>
+  }
+>
+  Delete
+</Button>`}
+        >
           <Button
             color="primary"
             startContent={
@@ -159,19 +212,31 @@ const ButtonDocs = () => {
           >
             Delete
           </Button>
-        </DemoBox>
+        </Example>
       </Section>
 
       <Section title="Full Width">
-        <DemoBox>
+        <Example
+          code={`<Button fullWidth color="primary">
+  Full Width Button
+</Button>`}
+        >
           <Button fullWidth color="primary">
             Full Width Button
           </Button>
-        </DemoBox>
+        </Example>
       </Section>
 
       <Section title="Icon Only">
-        <DemoBox className="flex flex-wrap items-center gap-4">
+        <Example
+          className="flex flex-wrap items-center gap-4"
+          code={`<Button isIconOnly aria-label="Settings" variant="flat">
+  <GearIcon />
+</Button>
+<Button isIconOnly aria-label="Saving" color="primary" isLoading>
+  <GearIcon />
+</Button>`}
+        >
           <Button isIconOnly aria-label="Settings" variant="flat">
             <svg
               width="18"
@@ -214,39 +279,27 @@ const ButtonDocs = () => {
               <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
             </svg>
           </Button>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Button isIconOnly aria-label="Settings" variant="flat">
-  <GearIcon />
-</Button>
-<Button isIconOnly aria-label="Saving" color="primary" isLoading>
-  <GearIcon />
-</Button>`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="As a Link">
-        <DemoBox className="flex flex-wrap items-center gap-4">
-          <Button href="#input" color="primary" variant="flat">
+        <Example
+          className="flex flex-wrap items-center gap-4"
+          code={`<Button href="/docs" color="primary" variant="flat">Go to docs</Button>
+<Button href="https://github.com/Shinebayr2005/sabled" target="_blank" variant="bordered">
+  GitHub
+</Button>`}
+        >
+          <Button href="/components/input" color="primary" variant="flat">
             Go to Input
           </Button>
           <Button href="https://github.com/Shinebayr2005/sabled" target="_blank" variant="bordered">
             GitHub
           </Button>
-          <Button href="#button" isDisabled>
+          <Button href="/components/button" isDisabled>
             Disabled link
           </Button>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Button href="/docs" color="primary" variant="flat">Go to docs</Button>
-<Button href="https://github.com/Shinebayr2005/sabled" target="_blank" variant="bordered">
-  GitHub
-</Button>`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="API Reference">

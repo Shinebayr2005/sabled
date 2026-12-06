@@ -1,16 +1,9 @@
 import { confirm, message, Button } from "sabled";
-import { CodeBlock, DemoBox, PropTable, Section } from "../../components/DocComponents";
+import { Example, PropTable, Section } from "../../components/DocComponents";
 
 const ConfirmDocs = () => {
   return (
     <div>
-      <div className="mb-8">
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">Confirm</h1>
-        <p className="text-xl text-gray-600">
-          Confirmation dialogs for actions that require user confirmation.
-        </p>
-      </div>
-
       <div className="p-4 bg-green-50 border border-green-200 rounded-lg mb-8">
         <p className="text-green-800">
           <strong>✨ Zero Setup Required!</strong> Just import and call Confirm directly. No
@@ -18,12 +11,19 @@ const ConfirmDocs = () => {
         </p>
       </div>
 
-      <Section title="Import">
-        <CodeBlock code={`import { confirm } from 'sabled';`} />
-      </Section>
-
       <Section title="Basic Usage">
-        <DemoBox>
+        <Example
+          code={`confirm({
+  title: 'Confirm Action',
+  content: 'Are you sure you want to proceed with this action?',
+  onConfirm: () => {
+    console.log('User confirmed');
+  },
+  onCancel: () => {
+    console.log('User cancelled');
+  }
+});`}
+        >
           <Button
             color="primary"
             onClick={() =>
@@ -37,21 +37,7 @@ const ConfirmDocs = () => {
           >
             Open Confirm Dialog
           </Button>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`confirm({
-  title: 'Confirm Action',
-  content: 'Are you sure you want to proceed with this action?',
-  onConfirm: () => {
-    console.log('User confirmed');
-  },
-  onCancel: () => {
-    console.log('User cancelled');
-  }
-});`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Await the answer">
@@ -59,7 +45,10 @@ const ConfirmDocs = () => {
           <code>confirm()</code> returns a promise: <code>true</code> when the user confirms,{" "}
           <code>false</code> when they cancel, press Escape or close the dialog.
         </p>
-        <DemoBox>
+        <Example
+          code={`const ok = await confirm({ title: "Delete this file?", type: "danger" });
+if (ok) deleteFile();`}
+        >
           <Button
             color="danger"
             onClick={async () => {
@@ -73,13 +62,7 @@ const ConfirmDocs = () => {
           >
             Delete file
           </Button>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`const ok = await confirm({ title: "Delete this file?", type: "danger" });
-if (ok) deleteFile();`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Async confirm">
@@ -88,7 +71,12 @@ if (ok) deleteFile();`}
           dialog stays open until it settles. If it rejects, the dialog stays open so the user can
           retry or cancel.
         </p>
-        <DemoBox>
+        <Example
+          code={`confirm({
+  title: "Publish changes?",
+  onConfirm: () => api.publish(), // spinner until it resolves
+});`}
+        >
           <Button
             color="primary"
             onClick={() =>
@@ -101,22 +89,27 @@ if (ok) deleteFile();`}
           >
             Publish
           </Button>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`confirm({
-  title: "Publish changes?",
-  onConfirm: () => api.publish(), // spinner until it resolves
-});`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Types">
         <p className="text-gray-600 mb-4">
           Confirm dialogs support different types with appropriate icons and colors:
         </p>
-        <DemoBox className="flex flex-wrap gap-4">
+        <Example
+          className="flex flex-wrap gap-4"
+          code={`// Danger type with customized buttons
+confirm({
+  title: 'Delete Item',
+  content: 'Are you sure you want to delete this item?',
+  type: 'danger',
+  confirmText: 'Delete',
+  confirmColor: 'danger',
+  onConfirm: () => {
+    // Handle delete
+  }
+});`}
+        >
           <Button
             variant="bordered"
             onClick={() =>
@@ -158,26 +151,23 @@ if (ok) deleteFile();`}
           >
             Danger
           </Button>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`// Danger type with customized buttons
-confirm({
-  title: 'Delete Item',
-  content: 'Are you sure you want to delete this item?',
-  type: 'danger',
-  confirmText: 'Delete',
-  confirmColor: 'danger',
-  onConfirm: () => {
-    // Handle delete
-  }
-});`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Customizing Buttons">
-        <DemoBox>
+        <Example
+          code={`confirm({
+  title: 'Custom Buttons',
+  content: 'This dialog has customized button text and styles.',
+  confirmText: 'Yes, proceed',
+  cancelText: 'No, go back',
+  confirmColor: 'success',
+  confirmVariant: 'solid',
+  cancelColor: 'default',
+  cancelVariant: 'bordered',
+  onConfirm: () => { /* ... */ }
+});`}
+        >
           <Button
             color="primary"
             onClick={() =>
@@ -196,26 +186,29 @@ confirm({
           >
             Custom Buttons
           </Button>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`confirm({
-  title: 'Custom Buttons',
-  content: 'This dialog has customized button text and styles.',
-  confirmText: 'Yes, proceed',
-  cancelText: 'No, go back',
-  confirmColor: 'success',
-  confirmVariant: 'solid',
-  cancelColor: 'default',
-  cancelVariant: 'bordered',
-  onConfirm: () => { /* ... */ }
-});`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Custom Icon">
-        <DemoBox>
+        <Example
+          code={`<Button
+  color="primary"
+  onClick={() =>
+    confirm({
+      title: "Custom Icon",
+      content: "This dialog has a custom icon.",
+      icon: (
+        <svg className="w-6 h-6 text-purple-500" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+      ),
+      onConfirm: () => message.success("Starred!"),
+    })
+  }
+>
+  With Custom Icon
+</Button>`}
+        >
           <Button
             color="primary"
             onClick={() =>
@@ -233,11 +226,17 @@ confirm({
           >
             With Custom Icon
           </Button>
-        </DemoBox>
+        </Example>
       </Section>
 
       <Section title="Without Icon">
-        <DemoBox>
+        <Example
+          code={`confirm({
+  title: 'Simple Confirm',
+  content: 'This dialog has no icon.',
+  showIcon: false
+});`}
+        >
           <Button
             variant="bordered"
             onClick={() =>
@@ -251,20 +250,33 @@ confirm({
           >
             No Icon
           </Button>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`confirm({
-  title: 'Simple Confirm',
-  content: 'This dialog has no icon.',
-  showIcon: false
-});`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Practical Example">
-        <DemoBox className="space-y-4">
+        <Example
+          className="space-y-4"
+          code={`const handleDeleteAccount = () => {
+  confirm({
+    title: 'Delete Account',
+    content: 'This will permanently delete your account. This action cannot be undone.',
+    type: 'danger',
+    confirmText: 'Delete Account',
+    confirmColor: 'danger',
+    onConfirm: () => {
+      // Perform delete
+      message.success({
+        text: 'Account deleted',
+        description: 'Your account has been permanently deleted.',
+        variant: 'solid'
+      });
+    },
+    onCancel: () => {
+      message.info('Account deletion cancelled');
+    }
+  });
+};`}
+        >
           <p className="text-sm text-gray-600 mb-4">
             Here's a practical example of using Confirm with Message for feedback:
           </p>
@@ -293,31 +305,7 @@ confirm({
           >
             Delete Account
           </Button>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`const handleDeleteAccount = () => {
-  confirm({
-    title: 'Delete Account',
-    content: 'This will permanently delete your account. This action cannot be undone.',
-    type: 'danger',
-    confirmText: 'Delete Account',
-    confirmColor: 'danger',
-    onConfirm: () => {
-      // Perform delete
-      message.success({
-        text: 'Account deleted',
-        description: 'Your account has been permanently deleted.',
-        variant: 'solid'
-      });
-    },
-    onCancel: () => {
-      message.info('Account deletion cancelled');
-    }
-  });
-};`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="API Reference">

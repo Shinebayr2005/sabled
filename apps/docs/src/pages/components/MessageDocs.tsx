@@ -1,16 +1,9 @@
 import { message, Button } from "sabled";
-import { CodeBlock, DemoBox, PropTable, Section, SubSection } from "../../components/DocComponents";
+import { Example, PropTable, Section, SubSection } from "../../components/DocComponents";
 
 const MessageDocs = () => {
   return (
     <div>
-      <div className="mb-8">
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">Message</h1>
-        <p className="text-xl text-gray-600">
-          Toast notifications for displaying feedback messages to users.
-        </p>
-      </div>
-
       <div className="p-4 bg-green-50 border border-green-200 rounded-lg mb-8">
         <p className="text-green-800">
           <strong>✨ Zero Setup Required!</strong> Just import and call Message methods directly. No
@@ -18,12 +11,15 @@ const MessageDocs = () => {
         </p>
       </div>
 
-      <Section title="Import">
-        <CodeBlock code={`import { message } from 'sabled';`} />
-      </Section>
-
       <Section title="Basic Usage">
-        <DemoBox className="flex flex-wrap gap-4">
+        <Example
+          className="flex flex-wrap gap-4"
+          code={`// Simple string messages
+message.success('Operation successful!');
+message.error('Something went wrong!');
+message.info('Here is some information');
+message.warning('Please be careful!');`}
+        >
           <Button color="success" onClick={() => message.success("Operation successful!")}>
             Success
           </Button>
@@ -36,16 +32,7 @@ const MessageDocs = () => {
           <Button color="warning" onClick={() => message.warning("Please be careful!")}>
             Warning
           </Button>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`// Simple string messages
-message.success('Operation successful!');
-message.error('Something went wrong!');
-message.info('Here is some information');
-message.warning('Please be careful!');`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Loading and promises">
@@ -55,7 +42,17 @@ message.warning('Please be careful!');`}
           For manual control, keep the id from <code>message.loading()</code> and call{" "}
           <code>message.update()</code>.
         </p>
-        <DemoBox className="flex flex-wrap gap-3">
+        <Example
+          className="flex flex-wrap gap-3"
+          code={`await message.promise(saveItems(), {
+  loading: "Saving…",
+  success: (n) => "Saved " + n + " items",
+  error: (e) => "Failed: " + e.message,
+});
+
+const id = message.loading("Uploading…");
+message.update(id, { type: "success", text: "Uploaded" });`}
+        >
           <Button
             color="primary"
             onClick={() =>
@@ -97,26 +94,27 @@ message.warning('Please be careful!');`}
           >
             loading + update
           </Button>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`await message.promise(saveItems(), {
-  loading: "Saving…",
-  success: (n) => "Saved " + n + " items",
-  error: (e) => "Failed: " + e.message,
-});
-
-const id = message.loading("Uploading…");
-message.update(id, { type: "success", text: "Uploaded" });`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Variants">
         <p className="text-gray-600 mb-4">
           Messages support 5 different visual variants to match your design needs:
         </p>
-        <DemoBox className="space-y-4">
+        <Example
+          className="space-y-4"
+          code={`// Solid - Bold, high contrast for critical messages
+message.error({ text: 'Critical error!', variant: 'solid' });
+
+// Minimal - Subtle, low visual impact
+message.info({ text: 'Auto-saved', variant: 'minimal' });
+
+// Outlined - Clean, professional border design
+message.warning({ text: 'Review required', variant: 'outlined' });
+
+// Ghost - Transparent, non-intrusive
+message.success({ text: 'Connected', variant: 'ghost' });`}
+        >
           <div className="flex flex-wrap gap-4">
             <Button
               variant="bordered"
@@ -149,26 +147,16 @@ message.update(id, { type: "success", text: "Uploaded" });`}
               Ghost
             </Button>
           </div>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`// Solid - Bold, high contrast for critical messages
-message.error({ text: 'Critical error!', variant: 'solid' });
-
-// Minimal - Subtle, low visual impact
-message.info({ text: 'Auto-saved', variant: 'minimal' });
-
-// Outlined - Clean, professional border design
-message.warning({ text: 'Review required', variant: 'outlined' });
-
-// Ghost - Transparent, non-intrusive
-message.success({ text: 'Connected', variant: 'ghost' });`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="With Description">
-        <DemoBox>
+        <Example
+          code={`message.success({ 
+  text: 'File uploaded', 
+  description: 'Your file has been uploaded successfully and is now processing.'
+});`}
+        >
           <Button
             color="primary"
             onClick={() =>
@@ -180,19 +168,17 @@ message.success({ text: 'Connected', variant: 'ghost' });`}
           >
             Show with Description
           </Button>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`message.success({ 
-  text: 'File uploaded', 
-  description: 'Your file has been uploaded successfully and is now processing.'
-});`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="With Progress Bar">
-        <DemoBox>
+        <Example
+          code={`message.info({ 
+  text: 'Processing...', 
+  showProgress: true,
+  duration: 5000
+});`}
+        >
           <Button
             color="primary"
             onClick={() =>
@@ -205,20 +191,19 @@ message.success({ text: 'Connected', variant: 'ghost' });`}
           >
             Show with Progress
           </Button>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`message.info({ 
-  text: 'Processing...', 
-  showProgress: true,
-  duration: 5000
-});`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="With Action Button">
-        <DemoBox>
+        <Example
+          code={`message.success({ 
+  text: 'Item deleted', 
+  action: {
+    label: 'Undo',
+    onClick: () => message.info('Action undone!')
+  }
+});`}
+        >
           <Button
             color="primary"
             onClick={() =>
@@ -233,22 +218,19 @@ message.success({ text: 'Connected', variant: 'ghost' });`}
           >
             Show with Action
           </Button>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`message.success({ 
-  text: 'Item deleted', 
-  action: {
-    label: 'Undo',
-    onClick: () => message.info('Action undone!')
-  }
-});`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Positions">
-        <DemoBox className="flex flex-wrap gap-4">
+        <Example
+          className="flex flex-wrap gap-4"
+          code={`message.info({ text: 'Top right', position: 'top-right' });
+message.info({ text: 'Top left', position: 'top-left' });
+message.info({ text: 'Bottom right', position: 'bottom-right' });
+message.info({ text: 'Bottom left', position: 'bottom-left' });
+message.info({ text: 'Top center', position: 'top' });
+message.info({ text: 'Bottom center', position: 'bottom' });`}
+        >
           {(["top-right", "top-left", "bottom-right", "bottom-left", "top", "bottom"] as const).map(
             (position) => (
               <Button
@@ -261,21 +243,17 @@ message.success({ text: 'Connected', variant: 'ghost' });`}
               </Button>
             ),
           )}
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`message.info({ text: 'Top right', position: 'top-right' });
-message.info({ text: 'Top left', position: 'top-left' });
-message.info({ text: 'Bottom right', position: 'bottom-right' });
-message.info({ text: 'Bottom left', position: 'bottom-left' });
-message.info({ text: 'Top center', position: 'top' });
-message.info({ text: 'Bottom center', position: 'bottom' });`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Pause on Hover">
-        <DemoBox>
+        <Example
+          code={`message.info({ 
+  text: 'Hover over me to pause!', 
+  pauseOnHover: true,
+  showProgress: true
+});`}
+        >
           <Button
             color="primary"
             onClick={() =>
@@ -289,20 +267,16 @@ message.info({ text: 'Bottom center', position: 'bottom' });`}
           >
             Show Pausable Message
           </Button>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`message.info({ 
-  text: 'Hover over me to pause!', 
-  pauseOnHover: true,
-  showProgress: true
-});`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Persistent Message">
-        <DemoBox>
+        <Example
+          code={`message.info({ 
+  text: 'This message stays until closed', 
+  persistent: true
+});`}
+        >
           <Button
             color="primary"
             onClick={() =>
@@ -314,15 +288,7 @@ message.info({ text: 'Bottom center', position: 'bottom' });`}
           >
             Show Persistent Message
           </Button>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`message.info({ 
-  text: 'This message stays until closed', 
-  persistent: true
-});`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="API Reference">

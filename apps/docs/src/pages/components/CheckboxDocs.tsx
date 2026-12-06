@@ -1,91 +1,99 @@
 import { useState } from "react";
 import { Checkbox } from "sabled";
-import { CodeBlock, DemoBox, PropTable, Section, SubSection } from "../../components/DocComponents";
+import { Example, PropTable, Section, SubSection } from "../../components/DocComponents";
 
 const CheckboxDocs = () => {
   const [checked, setChecked] = useState(false);
 
   return (
     <div>
-      <div className="mb-8">
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">Checkbox</h1>
-        <p className="text-xl text-gray-600">Checkbox component for boolean selections.</p>
-      </div>
-
-      <Section title="Import">
-        <CodeBlock code={`import { Checkbox } from 'sabled';`} />
-      </Section>
-
       <Section title="Basic Usage">
-        <DemoBox className="space-y-4">
+        <Example
+          className="space-y-4"
+          code={`<Checkbox label="Default checkbox" />
+<Checkbox label="Checked by default" defaultChecked />`}
+        >
           <Checkbox label="Default checkbox" />
           <Checkbox label="Checked by default" defaultChecked />
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Checkbox label="Default checkbox" />
-<Checkbox label="Checked by default" defaultChecked />`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Colors">
-        <DemoBox className="space-y-3">
+        <Example
+          className="space-y-3"
+          code={`<Checkbox color="default" defaultChecked label="Default" />
+<Checkbox color="primary" defaultChecked label="Primary" />
+<Checkbox color="success" defaultChecked label="Success" />
+<Checkbox color="danger" defaultChecked label="Danger" />`}
+        >
           <Checkbox color="default" defaultChecked label="Default" />
           <Checkbox color="primary" defaultChecked label="Primary" />
           <Checkbox color="success" defaultChecked label="Success" />
           <Checkbox color="danger" defaultChecked label="Danger" />
-        </DemoBox>
+        </Example>
       </Section>
 
       <Section title="Sizes">
-        <DemoBox className="space-y-3">
+        <Example
+          className="space-y-3"
+          code={`<Checkbox size="sm" label="Small" />
+<Checkbox size="md" label="Medium" />
+<Checkbox size="lg" label="Large" />`}
+        >
           <Checkbox size="sm" label="Small" />
           <Checkbox size="md" label="Medium" />
           <Checkbox size="lg" label="Large" />
-        </DemoBox>
+        </Example>
       </Section>
 
       <Section title="States">
         <SubSection title="Disabled">
-          <DemoBox className="space-y-3">
+          <Example
+            className="space-y-3"
+            code={`<Checkbox disabled label="Disabled unchecked" />
+<Checkbox disabled defaultChecked label="Disabled checked" />`}
+          >
             <Checkbox disabled label="Disabled unchecked" />
             <Checkbox disabled defaultChecked label="Disabled checked" />
-          </DemoBox>
+          </Example>
         </SubSection>
 
         <SubSection title="Indeterminate">
-          <DemoBox className="space-y-3">
+          <Example
+            className="space-y-3"
+            code={`<Checkbox indeterminate label="Indeterminate state" />`}
+          >
             <Checkbox indeterminate label="Indeterminate state" />
-          </DemoBox>
+          </Example>
         </SubSection>
 
         <SubSection title="Error State">
-          <DemoBox className="space-y-3">
+          <Example
+            className="space-y-3"
+            code={`<Checkbox error errorText="This field is required" label="With error" />`}
+          >
             <Checkbox error errorText="This field is required" label="With error" />
-          </DemoBox>
+          </Example>
         </SubSection>
       </Section>
 
       <Section title="Controlled">
-        <DemoBox className="space-y-4">
-          <Checkbox
-            checked={checked}
-            onChange={(e) => setChecked(e.target.checked)}
-            label={`Controlled checkbox (checked: ${checked ? "true" : "false"})`}
-          />
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`const [checked, setChecked] = useState(false);
+        <Example
+          className="space-y-4"
+          code={`const [checked, setChecked] = useState(false);
 
 <Checkbox 
   checked={checked} 
   onChange={(e) => setChecked(e.target.checked)}
   label="Controlled checkbox"
 />`}
+        >
+          <Checkbox
+            checked={checked}
+            onChange={(e) => setChecked(e.target.checked)}
+            label={`Controlled checkbox (checked: ${checked ? "true" : "false"})`}
           />
-        </div>
+        </Example>
       </Section>
 
       <Section title="API Reference">

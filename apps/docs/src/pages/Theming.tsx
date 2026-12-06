@@ -88,13 +88,6 @@ ${[
 
   return (
     <div>
-      <div className="mb-8">
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">Theming</h1>
-        <p className="text-xl text-gray-600">
-          Change colors, corner radius and light/dark mode at runtime — no provider, no rebuild.
-        </p>
-      </div>
-
       <Section title="Theme builder">
         <div className="grid gap-6 md:grid-cols-[260px_1fr]">
           <div className="space-y-5">

@@ -1,0 +1,189 @@
+// Single source of truth for the docs: sidebar, routes, page headers,
+// prev/next links and search all read from here.
+import { lazy, type ComponentType, type LazyExoticComponent } from "react";
+
+export interface DocPage {
+  /** Old hash id (`/#button`), also the last path segment. */
+  id: string;
+  title: string;
+  path: string;
+  description: string;
+  /** Component name in props.json, for search. */
+  component?: string;
+  /** Library source folder, for the "Source" link. */
+  source?: string;
+  Page: LazyExoticComponent<ComponentType>;
+}
+
+export interface DocGroup {
+  title: string;
+  pages: DocPage[];
+}
+
+const c = (
+  id: string,
+  title: string,
+  description: string,
+  load: () => Promise<{ default: ComponentType }>,
+  component = title,
+): DocPage => ({
+  id,
+  title,
+  path: `/components/${id}`,
+  description,
+  component,
+  source: `packages/sabled/src/components/${id}`,
+  Page: lazy(load),
+});
+
+export const groups: DocGroup[] = [
+  {
+    title: "Getting started",
+    pages: [
+      {
+        id: "introduction",
+        title: "Introduction",
+        path: "/",
+        description:
+          "Accessible React components that style themselves: no provider, no CSS import, no setup.",
+        Page: lazy(() => import("./pages/Introduction")),
+      },
+      {
+        id: "installation",
+        title: "Installation",
+        path: "/installation",
+        description: "Add sabled to a React, Vite or Next.js project in one command.",
+        Page: lazy(() => import("./pages/Installation")),
+      },
+      {
+        id: "theming",
+        title: "Theming",
+        path: "/theming",
+        description:
+          "Change colors, corner radius and light/dark mode at runtime — no provider, no rebuild.",
+        Page: lazy(() => import("./pages/Theming")),
+      },
+    ],
+  },
+  {
+    title: "Form",
+    pages: [
+      c(
+        "button",
+        "Button",
+        "Trigger an action or link to a page, with variants, colors, icons and loading state.",
+        () => import("./pages/components/ButtonDocs"),
+      ),
+      c(
+        "input",
+        "Input",
+        "Single-line text field with label, helper text, validation, clear button and password toggle.",
+        () => import("./pages/components/InputDocs"),
+      ),
+      c(
+        "textarea",
+        "Textarea",
+        "Multi-line text field that grows with its content, with an optional character count.",
+        () => import("./pages/components/TextareaDocs"),
+      ),
+      c(
+        "select",
+        "Select",
+        "Pick one or many options from a list, with search, groups and full keyboard support.",
+        () => import("./pages/components/SelectDocs"),
+      ),
+      c(
+        "checkbox",
+        "Checkbox",
+        "Toggle a single option on or off, including an indeterminate state.",
+        () => import("./pages/components/CheckboxDocs"),
+      ),
+      c(
+        "radio",
+        "Radio",
+        "Choose exactly one option from a group, navigated with the arrow keys.",
+        () => import("./pages/components/RadioDocs"),
+        "RadioGroup",
+      ),
+    ],
+  },
+  {
+    title: "Data display",
+    pages: [
+      c(
+        "card",
+        "Card",
+        "Group content and actions about one subject, optionally pressable.",
+        () => import("./pages/components/CardDocs"),
+      ),
+      c(
+        "badge",
+        "Badge",
+        "A count or status dot attached to another element, or a standalone label.",
+        () => import("./pages/components/BadgeDocs"),
+      ),
+      c(
+        "avatar",
+        "Avatar",
+        "A person or entity shown as an image, initials or icon, with a fallback.",
+        () => import("./pages/components/AvatarDocs"),
+      ),
+      c(
+        "tooltip",
+        "Tooltip",
+        "A short hint on hover, focus or click, dismissible with Escape.",
+        () => import("./pages/components/TooltipDocs"),
+      ),
+    ],
+  },
+  {
+    title: "Feedback",
+    pages: [
+      c(
+        "modal",
+        "Modal",
+        "A dialog over the page that traps focus, locks scrolling and closes with Escape.",
+        () => import("./pages/components/ModalDocs"),
+      ),
+      c(
+        "message",
+        "Message",
+        "Short toast notifications called from anywhere with message(), including promise states.",
+        () => import("./pages/components/MessageDocs"),
+      ),
+      c(
+        "confirm",
+        "Confirm",
+        "Ask before a destructive action with await confirm() — no state, no JSX.",
+        () => import("./pages/components/ConfirmDocs"),
+      ),
+      c(
+        "progress",
+        "Progress",
+        "Show how far an operation has come, as a bar or a circle.",
+        () => import("./pages/components/ProgressDocs"),
+      ),
+      c(
+        "spinner",
+        "Spinner",
+        "Indicate loading, on its own or covering the content that is loading.",
+        () => import("./pages/components/SpinnerDocs"),
+      ),
+    ],
+  },
+];
+
+export const pages: DocPage[] = groups.flatMap((g) => g.pages);
+
+export const findPage = (path: string) => pages.find((p) => p.path === path);
+
+export const groupOf = (page: DocPage) => groups.find((g) => g.pages.includes(page))!;
+
+export const neighbours = (page: DocPage) => {
+  const i = pages.indexOf(page);
+  return { prev: pages[i - 1], next: pages[i + 1] };
+};
+
+export const legacyPath = (id: string) => pages.find((p) => p.id === id)?.path;
+
+export const REPO = "https://github.com/Shinebayr2005/sabled";

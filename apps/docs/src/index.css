@@ -1,8 +1,12 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
 
-/* `static` always emits these variables, so sabled components (which read
-   --color-primary etc.) pick up the docs brand colours even where the docs
-   code itself never uses bg-primary. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Brand colours for the sabled components on this site. `static` always
+   emits them, so components pick them up even where docs code never uses
+   bg-primary. */
 @theme static {
   --color-primary: #4f46e5;
   --color-secondary: #7c3aed;
@@ -12,19 +16,73 @@
 }
 
 /*
- * Docs dark mode. The docs UI is written with Tailwind's gray/white palette,
- * so inverting those variables flips the whole site. sabled components don't
- * use this palette; they switch through their own tokens on the same .dark
- * class.
+ * Docs design tokens. Named so they never collide with sabled's own
+ * (--color-background, --color-content1, --color-divider, ...).
+ *   canvas   page background        panel   raised surface (cards, menus)
+ *   sunken   inset surface (code, preview canvas)
+ *   line     hairline border        line-strong  input/hover border
+ *   ink      body text              ink-muted / ink-faint  secondary text
+ *   accent   links, active state    accent-soft  tinted background
  */
-@custom-variant dark (&:where(.dark, .dark *));
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-canvas: var(--d-canvas);
+  --color-panel: var(--d-panel);
+  --color-sunken: var(--d-sunken);
+  --color-line: var(--d-line);
+  --color-line-strong: var(--d-line-strong);
+  --color-ink: var(--d-ink);
+  --color-ink-muted: var(--d-ink-muted);
+  --color-ink-faint: var(--d-ink-faint);
+  --color-accent: var(--d-accent);
+  --color-accent-soft: var(--d-accent-soft);
+  --color-accent-ink: var(--d-accent-ink);
+}
+
+:root,
+[data-theme="light"] {
+  --d-canvas: #ffffff;
+  --d-panel: #ffffff;
+  --d-sunken: #fafafa;
+  --d-line: #ececef;
+  --d-line-strong: #d4d4d8;
+  --d-ink: #18181b;
+  --d-ink-muted: #52525b;
+  --d-ink-faint: #71717a;
+  --d-accent: #4f46e5;
+  --d-accent-soft: #eef2ff;
+  --d-accent-ink: #4338ca;
+  --d-dot: rgb(24 24 27 / 0.07);
+  --header-h: 3.5rem;
+}
 
 .dark {
   color-scheme: dark;
-  --color-white: #18181b;
-  --color-gray-50: #0c0c0e;
-  --color-gray-100: #1f1f23;
-  --color-gray-200: #2e2e33;
+  --d-canvas: #0b0b0d;
+  --d-panel: #131316;
+  --d-sunken: #101013;
+  --d-line: #232328;
+  --d-line-strong: #34343b;
+  --d-ink: #f4f4f5;
+  --d-ink-muted: #a1a1aa;
+  --d-ink-faint: #8b8b94;
+  --d-accent: #8b8cf8;
+  --d-accent-soft: rgb(99 102 241 / 0.14);
+  --d-accent-ink: #a5b4fc;
+  --d-dot: rgb(244 244 245 / 0.07);
+}
+
+/*
+ * Legacy page styles (pages written with Tailwind's gray palette). Inverting
+ * those variables flips them in dark mode until every page uses the tokens
+ * above. sabled components don't use this palette.
+ */
+.dark {
+  --color-white: #131316;
+  --color-gray-50: #0b0b0d;
+  --color-gray-100: #1c1c20;
+  --color-gray-200: #2a2a30;
   --color-gray-300: #3f3f46;
   --color-gray-400: #71717a;
   --color-gray-500: #a1a1aa;
@@ -38,92 +96,140 @@
   --color-red-50: #3b0a14;
 }
 
-/* Code blocks are always dark: keep the original grays inside them. */
-.dark .code-block {
-  --color-white: #ffffff;
-  --color-gray-400: #9ca3af;
-  --color-gray-500: #6b7280;
-  --color-gray-700: #374151;
-  --color-gray-800: #1f2937;
-  --color-gray-900: #111827;
+/* A light island inside the dark page (Example's theme switch). */
+[data-theme="light"] {
+  color-scheme: light;
+  --color-white: #fff;
+  --color-gray-50: oklch(98.5% 0.002 247.839);
+  --color-gray-100: oklch(96.7% 0.003 264.542);
+  --color-gray-200: oklch(92.8% 0.006 264.531);
+  --color-gray-300: oklch(87.2% 0.01 258.338);
+  --color-gray-400: oklch(70.7% 0.022 261.325);
+  --color-gray-500: oklch(55.1% 0.027 264.364);
+  --color-gray-600: oklch(44.6% 0.03 256.802);
+  --color-gray-700: oklch(37.3% 0.034 259.733);
+  --color-gray-800: oklch(27.8% 0.033 256.848);
+  --color-gray-900: oklch(21% 0.034 264.665);
+  --color-indigo-50: oklch(96.2% 0.018 272.314);
+  --color-indigo-100: oklch(93% 0.034 272.788);
+  --color-violet-50: oklch(96.9% 0.016 293.756);
+  --color-red-50: oklch(97.1% 0.013 17.38);
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+html {
+  scroll-padding-top: calc(var(--header-h) + 1.5rem);
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
+body {
+  background: var(--d-canvas);
+  color: var(--d-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #d1d5db;
-  border-radius: 4px;
+::selection {
+  background: color-mix(in oklab, var(--d-accent) 25%, transparent);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #9ca3af;
+/* Thin scrollbars that follow the theme */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--d-line-strong) transparent;
 }
 
-/* Code block styling */
+/* Side columns: show their scrollbar only while hovered. */
+.scroll-quiet {
+  scrollbar-color: transparent transparent;
+}
+.scroll-quiet:hover {
+  scrollbar-color: var(--d-line-strong) transparent;
+}
+
+/* Live preview canvas: a faint dot grid marks "this is rendered output". */
+.preview-canvas {
+  background-color: var(--d-panel);
+  background-image: radial-gradient(var(--d-dot) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* ---------- Code ---------- */
 .code-block {
-  background: #1a1a2e;
+  --code-fg: #24292f;
+  --code-comment: #6e7781;
+  --code-keyword: #8250df;
+  --code-string: #0a7d3e;
+  --code-number: #b35900;
+  --code-tag: #cf222e;
+  --code-attr: #0550ae;
+}
+
+.dark .code-block {
+  --code-fg: #d4d4d8;
+  --code-comment: #6b6b76;
+  --code-keyword: #c4a7ff;
+  --code-string: #9fd4a3;
+  --code-number: #f5b48a;
+  --code-tag: #f69aa8;
+  --code-attr: #8ec5ff;
 }
 
 .code-block pre {
   margin: 0;
   padding: 1rem 1.25rem;
-  font-family: "Fira Code", "Cascadia Code", "Monaco", "Consolas", monospace;
+  font-family: var(--font-mono);
   font-size: 0.8125rem;
   line-height: 1.7;
-  color: #cdd6f4;
+  color: var(--code-fg);
   overflow-x: auto;
+  tab-size: 2;
 }
 
-/* Syntax highlighting — Catppuccin-inspired */
-.code-block .keyword {
-  color: #cba6f7;
+.code-block .comment {
+  color: var(--code-comment);
   font-style: italic;
+}
+.code-block .keyword {
+  color: var(--code-keyword);
 }
 .code-block .string {
-  color: #a6e3a1;
+  color: var(--code-string);
 }
 .code-block .number {
-  color: #fab387;
-}
-.code-block .comment {
-  color: #585b70;
-  font-style: italic;
+  color: var(--code-number);
 }
 .code-block .tag {
-  color: #f38ba8;
+  color: var(--code-tag);
 }
 .code-block .attr {
-  color: #fab387;
-}
-.code-block .operator {
-  color: #89dceb;
-}
-.code-block .punctuation {
-  color: #cdd6f4;
+  color: var(--code-attr);
 }
 
-/* Page enter animation */
+/* Inline code in prose */
+.prose-code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.1em 0.35em;
+  border-radius: 0.375rem;
+  background: var(--d-sunken);
+  border: 1px solid var(--d-line);
+}
+
+/* ---------- Motion ---------- */
 @keyframes page-enter {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
 .page-enter {
-  animation: page-enter 0.2s ease-out;
+  animation: page-enter 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {

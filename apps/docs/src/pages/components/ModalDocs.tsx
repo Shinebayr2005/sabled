@@ -58,7 +58,7 @@ const ModalOptionsDemo = () => {
     </>
   );
 };
-import { CodeBlock, DemoBox, PropTable, Section, SubSection } from "../../components/DocComponents";
+import { CodeBlock, Example, PropTable, Section, SubSection } from "../../components/DocComponents";
 
 const ModalDocs = () => {
   // One state per demo: sharing it would open every demo modal at once
@@ -69,31 +69,9 @@ const ModalDocs = () => {
 
   return (
     <div>
-      <div className="mb-8">
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">Modal</h1>
-        <p className="text-xl text-gray-600">
-          Modal dialogs for displaying content that requires user attention or interaction.
-        </p>
-      </div>
-
-      <Section title="Import">
-        <CodeBlock code={`import { Modal } from 'sabled';`} />
-      </Section>
-
       <Section title="Basic Usage">
-        <DemoBox>
-          <Button color="primary" onClick={() => setIsOpen(true)}>
-            Open Modal
-          </Button>
-          <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} title="Modal Title">
-            <p className="text-gray-600">
-              This is a basic modal with some content. Click outside or press Escape to close.
-            </p>
-          </Modal>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`const [isOpen, setIsOpen] = useState(false);
+        <Example
+          code={`const [isOpen, setIsOpen] = useState(false);
 
 <Button onClick={() => setIsOpen(true)}>Open Modal</Button>
 
@@ -104,12 +82,26 @@ const ModalDocs = () => {
 >
   <p>Modal content here</p>
 </Modal>`}
-          />
-        </div>
+        >
+          <Button color="primary" onClick={() => setIsOpen(true)}>
+            Open Modal
+          </Button>
+          <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} title="Modal Title">
+            <p className="text-gray-600">
+              This is a basic modal with some content. Click outside or press Escape to close.
+            </p>
+          </Modal>
+        </Example>
       </Section>
 
       <Section title="Sizes">
-        <DemoBox className="flex flex-wrap gap-4">
+        <Example
+          className="flex flex-wrap gap-4"
+          code={`<Modal size="sm">...</Modal>
+<Modal size="md">...</Modal>
+<Modal size="lg">...</Modal>
+<Modal size="xl">...</Modal>`}
+        >
           {(["sm", "md", "lg", "xl"] as const).map((size) => (
             <Button
               key={size}
@@ -132,19 +124,25 @@ const ModalDocs = () => {
               This is a {modalSize} sized modal. The width adjusts based on the size prop.
             </p>
           </Modal>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Modal size="sm">...</Modal>
-<Modal size="md">...</Modal>
-<Modal size="lg">...</Modal>
-<Modal size="xl">...</Modal>`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="With Footer">
-        <DemoBox>
+        <Example
+          code={`<Modal 
+  isOpen={isOpen} 
+  onClose={() => setIsOpen(false)}
+  title="Confirm Action"
+  footer={
+    <div className="flex gap-2 justify-end">
+      <Button variant="flat" onClick={onClose}>Cancel</Button>
+      <Button color="primary" onClick={handleConfirm}>Confirm</Button>
+    </div>
+  }
+>
+  <p>Are you sure you want to proceed?</p>
+</Modal>`}
+        >
           <Button color="primary" onClick={() => setFooterOpen(true)}>
             Open Modal with Footer
           </Button>
@@ -165,24 +163,7 @@ const ModalDocs = () => {
           >
             <p className="text-gray-600">Are you sure you want to proceed with this action?</p>
           </Modal>
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Modal 
-  isOpen={isOpen} 
-  onClose={() => setIsOpen(false)}
-  title="Confirm Action"
-  footer={
-    <div className="flex gap-2 justify-end">
-      <Button variant="flat" onClick={onClose}>Cancel</Button>
-      <Button color="primary" onClick={handleConfirm}>Confirm</Button>
-    </div>
-  }
->
-  <p>Are you sure you want to proceed?</p>
-</Modal>`}
-          />
-        </div>
+        </Example>
       </Section>
 
       <Section title="Configuration Options">
@@ -219,18 +200,16 @@ const ModalDocs = () => {
       </Section>
 
       <Section title="Placement, Scrolling and Backdrop">
-        <DemoBox className="flex flex-wrap items-center gap-4">
-          <ModalOptionsDemo />
-        </DemoBox>
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Modal isOpen={isOpen} onClose={close} title="Top" placement="top" />
+        <Example
+          className="flex flex-wrap items-center gap-4"
+          code={`<Modal isOpen={isOpen} onClose={close} title="Top" placement="top" />
 <Modal isOpen={isOpen} onClose={close} title="Long" scrollBehavior="outside">
   {longContent}
 </Modal>
 <Modal isOpen={isOpen} onClose={close} title="Opaque" backdrop="opaque" />`}
-          />
-        </div>
+        >
+          <ModalOptionsDemo />
+        </Example>
       </Section>
 
       <Section title="API Reference">
