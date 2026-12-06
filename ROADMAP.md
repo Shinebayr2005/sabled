@@ -187,17 +187,17 @@ Console алдаа, хэвтээ overflow аль ч хуудсанд алга. �
 
 - **Бүтэц:** 3 багана: sidebar (навигаци) | контент (уншихад тохиромжтой өргөн) | "On this page" (scrollspy). Өргөн дэлгэцэнд хоосон зай үлдэхгүй, гар утсанд drawer + эвхэгддэг TOC.
 - **Систем:** zinc саарал гадаргуу, ганц indigo accent, Inter + JetBrains Mono, токеноор (CSS хувьсагч) light/dark, gray-г урвуулах hack-ийг арилгана.
-- **Онцлог (signature):** `Example` блок: Preview / Code таб, хуулах, **жишээ тус бүрийн light/dark сэлгүүр**. sabled-ийн dark mode зөвхөн `.dark` класс гэдгийг шууд харуулна.
+- **Онцлог (signature):** `Example` блок: preview, доор нь код (урт кодыг хураана), хуулах, **жишээ тус бүрийн light/dark сэлгүүр**. sabled-ийн dark mode зөвхөн `.dark` класс гэдгийг шууд харуулна.
 - **Чимэглэлийн төсөв:** ганцхан цэгэн тор, зөвхөн preview canvas-д (рендерийн талбайг заана).
 
 Ажлууд (тус бүр тусдаа commit):
 
-- [ ] Токен, фонт, layout shell (header, sidebar, контент, TOC), hash → жинхэнэ зам (`/components/button#variants`), хуучин `#button` холбоосыг дамжуулна
-- [ ] ⌘K хайлт (хуудас, хэсэг, prop), TOC scrollspy, гарчгийн anchor холбоос, өмнөх/дараах
-- [ ] `Example` блок, light/dark код өнгө, хариуцлагатай (responsive) prop хүснэгт, хуудасны толгой (breadcrumb, тайлбар, GitHub эх код)
-- [ ] Бүх хуудсыг шинэ блок руу шилжүүлэх
-- [ ] Introduction-ийг docs-ийн тойм болгох (маркетингийн landing биш)
-- [ ] 390 / 768 / 1440 / 1920 / 2560 дэлгэцэнд нүдээр шалгах, axe, keyboard
+- [x] Токен, фонт, layout shell (header, sidebar, контент, TOC), hash → жинхэнэ зам (`/components/button#variants`), хуучин `#button` холбоосыг дамжуулна
+- [x] ⌘K хайлт (хуудас, хэсэг, prop), TOC scrollspy, гарчгийн anchor холбоос, өмнөх/дараах
+- [x] `Example` блок, light/dark код өнгө, хариуцлагатай (responsive) prop хүснэгт, хуудасны толгой (breadcrumb, тайлбар, GitHub эх код)
+- [x] Бүх хуудсыг шинэ блок руу шилжүүлэх
+- [x] Introduction-ийг docs-ийн тойм болгох (маркетингийн landing биш)
+- [x] 390 / 768 / 1440 / 1920 / 2560 дэлгэцэнд нүдээр шалгах, axe, keyboard
 
 > **Танилцуулах (landing) хуудас 1.0 гарсны дараа.** Одоогийн ажил зөвхөн баримт бичгийн хэсэг.
 

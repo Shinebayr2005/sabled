@@ -69,7 +69,11 @@ function App() {
         <Sidebar path={path} open={menuOpen} onClose={closeMenu} />
 
         <div className="flex min-w-0 flex-1 gap-12 lg:pl-8 xl:pl-12">
-          <main id="content" className="min-w-0 flex-1 py-8 sm:py-10 lg:py-12">
+          <main
+            id="content"
+            tabIndex={-1}
+            className="min-w-0 flex-1 outline-none py-8 sm:py-10 lg:py-12"
+          >
             <article ref={articleRef} key={path} className="page-enter mx-auto max-w-[50rem]">
               {page ? (
                 <>
@@ -85,7 +89,10 @@ function App() {
             </article>
           </main>
 
-          <aside className="sticky top-(--header-h) hidden h-[calc(100dvh-var(--header-h))] w-52 shrink-0 overflow-y-auto py-12 scroll-quiet xl:block">
+          <aside
+            aria-label="On this page"
+            className="sticky top-(--header-h) hidden h-[calc(100dvh-var(--header-h))] w-52 shrink-0 overflow-y-auto py-12 scroll-quiet xl:block"
+          >
             <Toc root={articleRef} pageKey={path} />
           </aside>
         </div>

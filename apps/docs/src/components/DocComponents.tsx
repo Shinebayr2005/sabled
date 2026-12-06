@@ -66,7 +66,7 @@ const CopyButton = ({ text, className = "" }: { text: string; className?: string
       ) : (
         <CopyIcon size={14} />
       )}
-      <span aria-live="polite">
+      <span aria-live="polite" className="max-sm:sr-only">
         {status === "copied" ? "Copied" : status === "failed" ? "Copy failed" : "Copy"}
       </span>
     </button>
@@ -88,13 +88,19 @@ const CodeView = ({ code, framed }: { code: string; framed: boolean }) => {
     <div
       className={`code-block group/code relative bg-sunken ${framed ? "rounded-xl border border-line" : ""}`}
     >
-      <CopyButton text={trimmed} className="absolute right-2 top-2 z-10 bg-sunken" />
+      <CopyButton
+        text={trimmed}
+        className="absolute right-2 top-2 z-10 bg-sunken max-sm:w-7 max-sm:justify-center max-sm:px-0"
+      />
       <div
         id={id}
         className={`relative overflow-hidden ${collapsed ? "max-h-[17rem]" : ""}`}
         // collapsed code is still in the page for search and screen readers
       >
-        <pre>
+        <pre
+          tabIndex={0}
+          className="focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+        >
           <code>{highlight(trimmed)}</code>
         </pre>
         {collapsed && (
@@ -327,7 +333,8 @@ interface CalloutProps {
 
 /** A short aside in the reading flow (not an alert: nothing went wrong). */
 export const Callout = ({ title, tone = "note", children }: CalloutProps) => (
-  <aside
+  <div
+    role="note"
     className={`my-5 rounded-xl border px-4 py-3.5 text-sm leading-relaxed ${
       tone === "tip"
         ? "border-emerald-500/25 bg-emerald-500/[0.06] text-ink-muted"
@@ -342,7 +349,7 @@ export const Callout = ({ title, tone = "note", children }: CalloutProps) => (
       </p>
     )}
     {children}
-  </aside>
+  </div>
 );
 
 /** URL-safe id from a heading ("Icon Only" -> "icon-only"). */

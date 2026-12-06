@@ -62,7 +62,10 @@ const Sidebar = ({ path, open, onClose }: SidebarProps) => {
   return (
     <>
       {/* Desktop: sticky column */}
-      <aside className="sticky top-(--header-h) hidden h-[calc(100dvh-var(--header-h))] w-60 shrink-0 overflow-y-auto overscroll-contain py-8 pr-4 scroll-quiet lg:block">
+      <aside
+        aria-label="Sidebar"
+        className="sticky top-(--header-h) hidden h-[calc(100dvh-var(--header-h))] w-60 shrink-0 overflow-y-auto overscroll-contain py-8 pr-4 scroll-quiet lg:block"
+      >
         <NavList path={path} />
       </aside>
 
