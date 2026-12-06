@@ -16,13 +16,19 @@ export interface ModalProps {
   classNames?: Partial<Record<ModalSlot, string>>;
   isOpen: boolean;
   onClose: () => void;
-  title?: string;
+  title?: React.ReactNode;
   children: React.ReactNode;
   footer?: React.ReactNode;
   size?: "sm" | "md" | "lg" | "xl" | "small" | "medium" | "large" | "xlarge";
   closeOnOverlayClick?: boolean;
   closeOnEscape?: boolean;
   showCloseButton?: boolean;
+  /** Where the dialog sits: centred (default) or near the top of the screen. */
+  placement?: "center" | "top";
+  /** Long content: "inside" scrolls the body (default), "outside" scrolls the whole page overlay. */
+  scrollBehavior?: "inside" | "outside";
+  /** Backdrop look: "blur" (default), "opaque" (dim, no blur) or "transparent". */
+  backdrop?: "blur" | "opaque" | "transparent";
 }
 
 const Modal: React.FC<ModalProps> = ({
@@ -35,6 +41,9 @@ const Modal: React.FC<ModalProps> = ({
   closeOnOverlayClick = true,
   closeOnEscape = true,
   showCloseButton = true,
+  placement = "center",
+  scrollBehavior = "inside",
+  backdrop = "blur",
   className = "",
   classNames,
 }) => {
@@ -134,25 +143,38 @@ const Modal: React.FC<ModalProps> = ({
 
   if (!isVisible) return null;
 
+  const outside = scrollBehavior === "outside";
+  const backdropClasses = {
+    blur: "bg-overlay/60 backdrop-blur-md",
+    opaque: "bg-overlay/60",
+    transparent: "",
+  };
+
   return (
     <div
-      className={`sb fixed inset-0 z-50 flex items-center justify-center p-4 transition-all duration-300 ease-out ${
-        !isAnimating ? "bg-overlay/60 backdrop-blur-md" : "bg-overlay/0 backdrop-blur-none"
+      className={`sb fixed inset-0 z-50 overflow-y-auto transition-all duration-300 ease-out ${
+        !isAnimating ? backdropClasses[backdrop] : "bg-overlay/0 backdrop-blur-none"
       } ${classNames?.backdrop ?? ""}`}
     >
-      {/* Backdrop: mouse users can click outside to close; keyboard users have Escape. */}
+      {/* Grows with tall content (scrollBehavior="outside"), so the overlay scrolls. */}
       <div
-        aria-hidden="true"
-        className="absolute inset-0"
-        onClick={closeOnOverlayClick ? requestClose : undefined}
-      />
-      <div
-        ref={modalRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={title ? titleId : undefined}
-        className={`
-          relative w-full ${sizeClasses[size]} max-h-[90vh] bg-content1 rounded-xl shadow-2xl
+        className={`relative flex min-h-full justify-center p-4 ${
+          placement === "top" ? "items-start sm:pt-16" : "items-center"
+        }`}
+      >
+        {/* Backdrop: mouse users can click outside to close; keyboard users have Escape. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          onClick={closeOnOverlayClick ? requestClose : undefined}
+        />
+        <div
+          ref={modalRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={title ? titleId : undefined}
+          className={`
+          relative w-full ${sizeClasses[size]} ${outside ? "" : "max-h-[90vh]"} bg-content1 rounded-xl shadow-2xl
           border border-default-200/50 transition-all duration-300 ease-out
           ${
             !isAnimating
@@ -161,67 +183,68 @@ const Modal: React.FC<ModalProps> = ({
           }
           ${className} ${classNames?.base ?? ""}
         `}
-      >
-        {/* Header */}
-        {(title || showCloseButton) && (
-          <div
-            className={`flex items-center justify-between p-6 border-b border-default-200/80 bg-gradient-to-r from-default-50/50 to-content1/50 rounded-t-xl ${classNames?.header ?? ""}`}
-          >
-            {title && (
-              <h2
-                id={titleId}
-                className={`sb text-xl font-bold text-default-900 transition-all duration-400 ease-out ${
-                  !isAnimating ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
-                } ${classNames?.title ?? ""}`}
-                style={{ transitionDelay: !isAnimating ? "100ms" : "0ms" }}
-              >
-                {title}
-              </h2>
-            )}
-            {showCloseButton && (
-              <button
-                type="button"
-                aria-label="Close"
-                onClick={() => requestClose()}
-                className={`sb text-default-400 hover:text-default-600 transition-all duration-400 ease-out p-1 rounded-full hover:bg-default-100 active:scale-95 ${
-                  !isAnimating ? "opacity-100 scale-100" : "opacity-0 scale-75"
-                } ${classNames?.closeButton ?? ""}`}
-                style={{ transitionDelay: !isAnimating ? "150ms" : "0ms" }}
-              >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-              </button>
-            )}
-          </div>
-        )}
-
-        {/* Content */}
-        <div
-          className={`p-6 overflow-y-auto max-h-[calc(90vh-8rem)] custom-scrollbar transition-all duration-400 ease-out ${
-            !isAnimating ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-          } ${classNames?.body ?? ""}`}
-          style={{ transitionDelay: !isAnimating ? "200ms" : "0ms" }}
         >
-          {children}
-        </div>
+          {/* Header */}
+          {(title || showCloseButton) && (
+            <div
+              className={`flex items-center justify-between p-6 border-b border-default-200/80 bg-gradient-to-r from-default-50/50 to-content1/50 rounded-t-xl ${classNames?.header ?? ""}`}
+            >
+              {title && (
+                <h2
+                  id={titleId}
+                  className={`sb text-xl font-bold text-default-900 transition-all duration-400 ease-out ${
+                    !isAnimating ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
+                  } ${classNames?.title ?? ""}`}
+                  style={{ transitionDelay: !isAnimating ? "100ms" : "0ms" }}
+                >
+                  {title}
+                </h2>
+              )}
+              {showCloseButton && (
+                <button
+                  type="button"
+                  aria-label="Close"
+                  onClick={() => requestClose()}
+                  className={`sb text-default-400 hover:text-default-600 transition-all duration-400 ease-out p-1 rounded-full hover:bg-default-100 active:scale-95 ${
+                    !isAnimating ? "opacity-100 scale-100" : "opacity-0 scale-75"
+                  } ${classNames?.closeButton ?? ""}`}
+                  style={{ transitionDelay: !isAnimating ? "150ms" : "0ms" }}
+                >
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  </svg>
+                </button>
+              )}
+            </div>
+          )}
 
-        {/* Footer */}
-        {footer && (
+          {/* Content */}
           <div
-            className={`border-t border-default-200/80 p-6 bg-gradient-to-r from-default-50/50 to-content1/50 rounded-b-xl transition-all duration-400 ease-out ${
+            className={`p-6 ${outside ? "" : "overflow-y-auto max-h-[calc(90vh-8rem)]"} custom-scrollbar transition-all duration-400 ease-out ${
               !isAnimating ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-            } ${classNames?.footer ?? ""}`}
-            style={{ transitionDelay: !isAnimating ? "250ms" : "0ms" }}
+            } ${classNames?.body ?? ""}`}
+            style={{ transitionDelay: !isAnimating ? "200ms" : "0ms" }}
           >
-            {footer}
+            {children}
           </div>
-        )}
+
+          {/* Footer */}
+          {footer && (
+            <div
+              className={`border-t border-default-200/80 p-6 bg-gradient-to-r from-default-50/50 to-content1/50 rounded-b-xl transition-all duration-400 ease-out ${
+                !isAnimating ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+              } ${classNames?.footer ?? ""}`}
+              style={{ transitionDelay: !isAnimating ? "250ms" : "0ms" }}
+            >
+              {footer}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

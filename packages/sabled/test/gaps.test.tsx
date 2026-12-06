@@ -2,7 +2,7 @@
 import React from "react";
 import { describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { Badge, Button, Checkbox, Input, Tooltip } from "../src";
+import { Badge, Button, Checkbox, Input, Modal, Tooltip } from "../src";
 
 describe("Button", () => {
   it("isIconOnly makes a square button", () => {
@@ -223,5 +223,41 @@ describe("Tooltip", () => {
     expect(onOpenChange).toHaveBeenCalledWith(false);
     expect(screen.queryByRole("tooltip")).toBeNull();
     vi.useRealTimers();
+  });
+});
+
+describe("Modal", () => {
+  const overlay = () => screen.getByRole("dialog").parentElement!.parentElement!;
+
+  it("defaults: centred, body scrolls inside", () => {
+    render(
+      <Modal isOpen onClose={() => {}} title="T">
+        body
+      </Modal>,
+    );
+    expect(screen.getByRole("dialog").parentElement).toHaveClass("items-center");
+    expect(screen.getByRole("dialog")).toHaveClass("max-h-[90vh]");
+    expect(screen.getByText("body")).toHaveClass("overflow-y-auto");
+  });
+
+  it('placement="top" and scrollBehavior="outside"', () => {
+    render(
+      <Modal isOpen onClose={() => {}} title="T" placement="top" scrollBehavior="outside">
+        body
+      </Modal>,
+    );
+    expect(screen.getByRole("dialog").parentElement).toHaveClass("items-start");
+    expect(screen.getByRole("dialog")).not.toHaveClass("max-h-[90vh]");
+    expect(screen.getByText("body")).not.toHaveClass("overflow-y-auto");
+    expect(overlay()).toHaveClass("overflow-y-auto");
+  });
+
+  it("title accepts React content and still labels the dialog", () => {
+    render(
+      <Modal isOpen onClose={() => {}} title={<span>Rich title</span>}>
+        body
+      </Modal>,
+    );
+    expect(screen.getByRole("dialog", { name: "Rich title" })).toBeInTheDocument();
   });
 });
