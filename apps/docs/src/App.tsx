@@ -73,7 +73,7 @@ function App() {
             <article ref={articleRef} key={path} className="page-enter mx-auto max-w-[50rem]">
               {page ? (
                 <>
-                  {page.id !== "introduction" && <PageHeader page={page} />}
+                  <PageHeader page={page} />
                   <Suspense fallback={<PageSkeleton />}>
                     <page.Page />
                   </Suspense>

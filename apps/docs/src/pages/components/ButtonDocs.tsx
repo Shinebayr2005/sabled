@@ -31,7 +31,7 @@ const ButtonDocs = () => {
       </Section>
 
       <Section title="Variants">
-        <p className="text-gray-600 mb-4">
+        <p className="text-ink-muted mb-4">
           Every variant works with every color: default, primary, secondary, success, warning and
           danger.
         </p>

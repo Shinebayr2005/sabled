@@ -92,7 +92,7 @@ ${[
         <div className="grid gap-6 md:grid-cols-[260px_1fr]">
           <div className="space-y-5">
             <div>
-              <p className="text-sm font-medium text-gray-700 mb-2">Presets</p>
+              <p className="text-sm font-medium text-ink mb-2">Presets</p>
               <div className="flex flex-wrap gap-2">
                 {PRESETS.map((p) => (
                   <Button
@@ -108,23 +108,23 @@ ${[
             </div>
 
             <div className="space-y-2">
-              <p className="text-sm font-medium text-gray-700">Colors</p>
+              <p className="text-sm font-medium text-ink">Colors</p>
               {(Object.keys(colors) as (keyof Colors)[]).map((key) => (
-                <label key={key} className="flex items-center gap-3 text-sm text-gray-700">
+                <label key={key} className="flex items-center gap-3 text-sm text-ink">
                   <input
                     type="color"
                     value={colors[key]}
                     onChange={(e) => setColors((c) => ({ ...c, [key]: e.target.value }))}
-                    className="h-8 w-10 cursor-pointer rounded border border-gray-200 bg-white p-0.5"
+                    className="h-8 w-10 cursor-pointer rounded border border-line bg-panel p-0.5"
                   />
                   <span className="w-20 capitalize">{key}</span>
-                  <code className="text-xs text-gray-500">{colors[key]}</code>
+                  <code className="text-xs text-ink-muted">{colors[key]}</code>
                 </label>
               ))}
             </div>
 
             <div>
-              <p className="text-sm font-medium text-gray-700 mb-2">Radius</p>
+              <p className="text-sm font-medium text-ink mb-2">Radius</p>
               <div className="flex gap-2">
                 {RADII.map((r) => (
                   <Button
@@ -142,7 +142,7 @@ ${[
             </div>
 
             <div>
-              <p className="text-sm font-medium text-gray-700 mb-2">Mode</p>
+              <p className="text-sm font-medium text-ink mb-2">Mode</p>
               <div className="flex gap-2">
                 {(["light", "dark"] as const).map((m) => (
                   <Button
@@ -163,7 +163,7 @@ ${[
           <div
             ref={previewRef}
             data-testid="theme-preview"
-            className="rounded-xl border border-gray-200 p-6 space-y-5"
+            className="rounded-xl border border-line p-6 space-y-5"
             style={{ background: "var(--color-background)", color: "var(--color-foreground)" }}
           >
             <div className="flex flex-wrap gap-2">
@@ -199,7 +199,7 @@ ${[
       </Section>
 
       <Section title="With CSS only">
-        <p className="text-gray-600 mb-4">
+        <p className="text-ink-muted mb-4">
           Every color is a CSS variable, and its 50–900 shades are derived from it. Override them in
           your own stylesheet; it wins over sabled&apos;s defaults.
         </p>
@@ -214,7 +214,7 @@ ${[
       </Section>
 
       <Section title="Styling inner parts (classNames)">
-        <p className="text-gray-600 mb-4">
+        <p className="text-ink-muted mb-4">
           <code>className</code> styles a component&apos;s main element. To style its inner parts,
           pass <code>classNames</code> with one entry per slot. Your Tailwind classes win over
           sabled&apos;s defaults.
@@ -252,7 +252,7 @@ ${[
 <Card classNames={{ header: "font-semibold", footer: "text-right" }} />`}
           />
         </div>
-        <p className="text-gray-600 mt-4 text-sm">
+        <p className="text-ink-muted mt-4 text-sm">
           Slots per component: Input/Textarea (base, label, inputWrapper, input, startContent,
           endContent, clearButton, helper), Select (base, label, trigger, value, listbox, option,
           helper), Checkbox, Radio, RadioGroup, Card (base, header, body, footer), Modal (backdrop,
@@ -262,7 +262,7 @@ ${[
       </Section>
 
       <Section title="Dark mode">
-        <p className="text-gray-600 mb-4">
+        <p className="text-ink-muted mb-4">
           Dark mode is opt-in. Add <code>class="dark"</code> (or <code>data-theme="dark"</code>) to{" "}
           <code>&lt;html&gt;</code> or any container, or call <code>setTheme</code>.
         </p>

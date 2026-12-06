@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Modal, Button } from "sabled";
 
 const paragraphs = Array.from({ length: 14 }, (_, i) => (
-  <p key={i} className="mb-3 text-gray-600">
+  <p key={i} className="mb-3 text-ink-muted">
     Paragraph {i + 1}. Long content shows how the dialog scrolls: inside the body, or with the whole
     overlay.
   </p>
@@ -31,7 +31,7 @@ const ModalOptionsDemo = () => {
         backdrop="transparent"
       </Button>
       <Modal isOpen={demo === "top"} onClose={close} title="Near the top" placement="top">
-        <p className="text-gray-600">Good for command palettes and search.</p>
+        <p className="text-ink-muted">Good for command palettes and search.</p>
       </Modal>
       <Modal isOpen={demo === "inside"} onClose={close} title="Body scrolls">
         {paragraphs}
@@ -45,7 +45,7 @@ const ModalOptionsDemo = () => {
         {paragraphs}
       </Modal>
       <Modal isOpen={demo === "opaque"} onClose={close} title="Opaque backdrop" backdrop="opaque">
-        <p className="text-gray-600">Dimmed, without blur.</p>
+        <p className="text-ink-muted">Dimmed, without blur.</p>
       </Modal>
       <Modal
         isOpen={demo === "transparent"}
@@ -53,7 +53,7 @@ const ModalOptionsDemo = () => {
         title="Transparent backdrop"
         backdrop="transparent"
       >
-        <p className="text-gray-600">The page stays fully visible.</p>
+        <p className="text-ink-muted">The page stays fully visible.</p>
       </Modal>
     </>
   );
@@ -87,7 +87,7 @@ const ModalDocs = () => {
             Open Modal
           </Button>
           <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} title="Modal Title">
-            <p className="text-gray-600">
+            <p className="text-ink-muted">
               This is a basic modal with some content. Click outside or press Escape to close.
             </p>
           </Modal>
@@ -120,7 +120,7 @@ const ModalDocs = () => {
             title={`${modalSize.charAt(0).toUpperCase() + modalSize.slice(1)} Modal`}
             size={modalSize}
           >
-            <p className="text-gray-600">
+            <p className="text-ink-muted">
               This is a {modalSize} sized modal. The width adjusts based on the size prop.
             </p>
           </Modal>
@@ -161,14 +161,14 @@ const ModalDocs = () => {
               </div>
             }
           >
-            <p className="text-gray-600">Are you sure you want to proceed with this action?</p>
+            <p className="text-ink-muted">Are you sure you want to proceed with this action?</p>
           </Modal>
         </Example>
       </Section>
 
       <Section title="Configuration Options">
         <SubSection title="Close on Overlay Click">
-          <p className="text-gray-600 mb-4">
+          <p className="text-ink-muted mb-4">
             By default, clicking the overlay closes the modal. You can disable this:
           </p>
           <CodeBlock
@@ -179,7 +179,7 @@ const ModalDocs = () => {
         </SubSection>
 
         <SubSection title="Close on Escape">
-          <p className="text-gray-600 mb-4">
+          <p className="text-ink-muted mb-4">
             By default, pressing Escape closes the modal. You can disable this:
           </p>
           <CodeBlock
@@ -190,7 +190,7 @@ const ModalDocs = () => {
         </SubSection>
 
         <SubSection title="Hide Close Button">
-          <p className="text-gray-600 mb-4">You can hide the close button in the header:</p>
+          <p className="text-ink-muted mb-4">You can hide the close button in the header:</p>
           <CodeBlock
             code={`<Modal showCloseButton={false}>
   {/* Content */}

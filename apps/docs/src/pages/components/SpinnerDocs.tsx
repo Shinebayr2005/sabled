@@ -6,9 +6,9 @@ const WrapDemo = () => {
   return (
     <div className="flex flex-col gap-4 max-w-md">
       <Spinner spinning={loading} delay={200}>
-        <div className="rounded-xl border border-gray-200 p-5">
-          <h4 className="font-semibold text-gray-900 mb-1">Monthly report</h4>
-          <p className="text-sm text-gray-600 mb-3">Content stays in place, dimmed and inert.</p>
+        <div className="rounded-xl border border-line p-5">
+          <h4 className="font-semibold text-ink mb-1">Monthly report</h4>
+          <p className="text-sm text-ink-muted mb-3">Content stays in place, dimmed and inert.</p>
           <Button size="sm" variant="flat">
             Download
           </Button>
@@ -109,7 +109,7 @@ const SpinnerDocs = () => {
               <span>Loading...</span>
             </button>
             <button
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-100 text-gray-700 rounded-lg disabled:opacity-70"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-sunken text-ink rounded-lg disabled:opacity-70"
               disabled
             >
               <Spinner size="sm" />
@@ -126,7 +126,7 @@ const SpinnerDocs = () => {
   <Spinner size="lg" label="Loading..." color="primary" />
 </div>`}
         >
-          <div className="relative bg-gray-100 rounded-lg h-48 flex items-center justify-center">
+          <div className="relative bg-sunken rounded-lg h-48 flex items-center justify-center">
             <Spinner size="lg" label="Loading content..." color="primary" />
           </div>
         </Example>

@@ -13,7 +13,7 @@ const CardDocs = () => {
         >
           <Card className="max-w-sm">
             <h3 className="text-lg font-semibold mb-2">Card Title</h3>
-            <p className="text-gray-600">
+            <p className="text-ink-muted">
               This is a basic card component with some content inside.
             </p>
           </Card>
@@ -42,19 +42,19 @@ const CardDocs = () => {
         >
           <Card variant="flat" className="p-4">
             <h4 className="font-semibold mb-2">Flat</h4>
-            <p className="text-sm text-gray-600">Default flat card style</p>
+            <p className="text-sm text-ink-muted">Default flat card style</p>
           </Card>
           <Card variant="bordered" className="p-4">
             <h4 className="font-semibold mb-2">Bordered</h4>
-            <p className="text-sm text-gray-600">Card with visible border</p>
+            <p className="text-sm text-ink-muted">Card with visible border</p>
           </Card>
           <Card variant="faded" className="p-4">
             <h4 className="font-semibold mb-2">Faded</h4>
-            <p className="text-sm text-gray-600">Subtle faded background</p>
+            <p className="text-sm text-ink-muted">Subtle faded background</p>
           </Card>
           <Card variant="shadow" shadow="lg" className="p-4">
             <h4 className="font-semibold mb-2">Shadow</h4>
-            <p className="text-sm text-gray-600">Card with shadow effect</p>
+            <p className="text-sm text-ink-muted">Card with shadow effect</p>
           </Card>
         </Example>
       </Section>
@@ -112,7 +112,9 @@ const CardDocs = () => {
               </div>
             }
           >
-            <p className="text-gray-600">This card has a header and footer section with actions.</p>
+            <p className="text-ink-muted">
+              This card has a header and footer section with actions.
+            </p>
           </Card>
         </Example>
       </Section>
@@ -127,7 +129,7 @@ const CardDocs = () => {
           >
             <Card isHoverable className="max-w-sm p-4">
               <h4 className="font-semibold mb-2">Hover me</h4>
-              <p className="text-sm text-gray-600">This card lifts on hover</p>
+              <p className="text-sm text-ink-muted">This card lifts on hover</p>
             </Card>
           </Example>
         </SubSection>
@@ -141,7 +143,7 @@ const CardDocs = () => {
           >
             <Card isPressable onClick={() => alert("Card clicked!")} className="max-w-sm p-4">
               <h4 className="font-semibold mb-2">Click me</h4>
-              <p className="text-sm text-gray-600">This card is clickable</p>
+              <p className="text-sm text-ink-muted">This card is clickable</p>
             </Card>
           </Example>
         </SubSection>
@@ -196,7 +198,7 @@ const CardDocs = () => {
         >
           <Card isBlurred className="max-w-sm p-4">
             <h4 className="font-semibold mb-2">Blurred Card</h4>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-ink-muted">
               This card has a blur effect that shows the background through.
             </p>
           </Card>

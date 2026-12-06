@@ -21,13 +21,13 @@ const BadgeDocs = () => {
 </Badge>`}
         >
           <Badge content="5">
-            <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+            <div className="w-10 h-10 bg-line rounded-lg" />
           </Badge>
           <Badge content="99+">
-            <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+            <div className="w-10 h-10 bg-line rounded-lg" />
           </Badge>
           <Badge content="">
-            <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+            <div className="w-10 h-10 bg-line rounded-lg" />
           </Badge>
         </Example>
       </Section>
@@ -55,22 +55,22 @@ const BadgeDocs = () => {
 </Badge>`}
         >
           <Badge content="1" color="default">
-            <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+            <div className="w-10 h-10 bg-line rounded-lg" />
           </Badge>
           <Badge content="2" color="primary">
-            <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+            <div className="w-10 h-10 bg-line rounded-lg" />
           </Badge>
           <Badge content="3" color="secondary">
-            <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+            <div className="w-10 h-10 bg-line rounded-lg" />
           </Badge>
           <Badge content="4" color="success">
-            <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+            <div className="w-10 h-10 bg-line rounded-lg" />
           </Badge>
           <Badge content="5" color="warning">
-            <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+            <div className="w-10 h-10 bg-line rounded-lg" />
           </Badge>
           <Badge content="6" color="danger">
-            <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+            <div className="w-10 h-10 bg-line rounded-lg" />
           </Badge>
         </Example>
       </Section>
@@ -92,16 +92,16 @@ const BadgeDocs = () => {
 </Badge>`}
         >
           <Badge content="solid" variant="solid" color="primary">
-            <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+            <div className="w-10 h-10 bg-line rounded-lg" />
           </Badge>
           <Badge content="flat" variant="flat" color="primary">
-            <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+            <div className="w-10 h-10 bg-line rounded-lg" />
           </Badge>
           <Badge content="faded" variant="faded" color="primary">
-            <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+            <div className="w-10 h-10 bg-line rounded-lg" />
           </Badge>
           <Badge content="shadow" variant="shadow" color="primary">
-            <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+            <div className="w-10 h-10 bg-line rounded-lg" />
           </Badge>
         </Example>
       </Section>
@@ -120,13 +120,13 @@ const BadgeDocs = () => {
 </Badge>`}
         >
           <Badge content="sm" size="sm" color="primary">
-            <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+            <div className="w-10 h-10 bg-line rounded-lg" />
           </Badge>
           <Badge content="md" size="md" color="primary">
-            <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+            <div className="w-10 h-10 bg-line rounded-lg" />
           </Badge>
           <Badge content="lg" size="lg" color="primary">
-            <div className="w-10 h-10 bg-gray-200 rounded-lg" />
+            <div className="w-10 h-10 bg-line rounded-lg" />
           </Badge>
         </Example>
       </Section>
@@ -140,16 +140,16 @@ const BadgeDocs = () => {
 <Badge content="1" placement="bottom-left">...</Badge>`}
         >
           <Badge content="TR" placement="top-right" color="primary">
-            <div className="w-12 h-12 bg-gray-200 rounded-lg" />
+            <div className="w-12 h-12 bg-line rounded-lg" />
           </Badge>
           <Badge content="TL" placement="top-left" color="primary">
-            <div className="w-12 h-12 bg-gray-200 rounded-lg" />
+            <div className="w-12 h-12 bg-line rounded-lg" />
           </Badge>
           <Badge content="BR" placement="bottom-right" color="primary">
-            <div className="w-12 h-12 bg-gray-200 rounded-lg" />
+            <div className="w-12 h-12 bg-line rounded-lg" />
           </Badge>
           <Badge content="BL" placement="bottom-left" color="primary">
-            <div className="w-12 h-12 bg-gray-200 rounded-lg" />
+            <div className="w-12 h-12 bg-line rounded-lg" />
           </Badge>
         </Example>
       </Section>

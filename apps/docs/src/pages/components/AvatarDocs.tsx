@@ -112,7 +112,7 @@ const AvatarDocs = () => {
           />
         </Example>
         <div className="mt-4">
-          <p className="text-gray-600 mb-2">
+          <p className="text-ink-muted mb-2">
             When the image fails to load, the avatar falls back to showing initials from the name
             prop or a custom fallback element.
           </p>
@@ -142,10 +142,10 @@ const AvatarDocs = () => {
 </div>`}
         >
           <div className="flex -space-x-3">
-            <Avatar name="John" className="border-2 border-white" />
-            <Avatar name="Jane" className="border-2 border-white" />
-            <Avatar name="Bob" className="border-2 border-white" />
-            <Avatar name="+5" className="border-2 border-white" color="default" />
+            <Avatar name="John" className="border-2 border-panel" />
+            <Avatar name="Jane" className="border-2 border-panel" />
+            <Avatar name="Bob" className="border-2 border-panel" />
+            <Avatar name="+5" className="border-2 border-panel" color="default" />
           </div>
         </Example>
       </Section>

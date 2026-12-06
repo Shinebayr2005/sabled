@@ -1,10 +1,10 @@
-import { CodeBlock, Section } from "../components/DocComponents";
+import { Callout, CodeBlock, Section } from "../components/DocComponents";
 
 const Installation = () => {
   return (
     <div>
       <Section title="Requirements">
-        <ul className="list-disc list-inside space-y-2 text-gray-600">
+        <ul className="list-disc list-inside space-y-2 text-ink-muted">
           <li>React 18.0.0 or higher</li>
           <li>React DOM 18.0.0 or higher</li>
         </ul>
@@ -23,7 +23,7 @@ const Installation = () => {
       </Section>
 
       <Section title="Usage">
-        <p className="text-gray-600 mb-4">
+        <p className="text-ink-muted mb-4">
           Import and use components directly. No providers or setup required!
         </p>
         <CodeBlock
@@ -51,16 +51,14 @@ function App() {
       </Section>
 
       <Section title="No CSS Import Needed">
-        <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
-          <p className="text-green-800">
-            <strong>✨ Zero CSS Configuration!</strong> Sabled automatically includes all necessary
-            styles. Just import the components and they work out of the box.
-          </p>
-        </div>
+        <Callout tone="tip" title="Styles come with the components">
+          Each component adds its own stylesheet the first time it is used, so there is no CSS file
+          to import and no Tailwind setup in your app. Unused components add nothing.
+        </Callout>
       </Section>
 
       <Section title="Server rendering (Next.js)">
-        <p className="text-gray-600 mb-4">
+        <p className="text-ink-muted mb-4">
           Components work in the App Router as they are (every module is marked{" "}
           <code>"use client"</code>). Styles are injected in the browser, so the server HTML arrives
           unstyled for a moment. To put the styles in the server HTML, import the static stylesheet
@@ -73,7 +71,7 @@ import "sabled/styles.css";`}
       </Section>
 
       <Section title="TypeScript Support">
-        <p className="text-gray-600 mb-4">
+        <p className="text-ink-muted mb-4">
           Sabled is built with TypeScript and provides full type definitions out of the box. You'll
           get complete IntelliSense and type checking automatically.
         </p>
@@ -90,10 +88,10 @@ const MyButton: React.FC<Partial<ButtonProps>> = (props) => {
       </Section>
 
       <Section title="Tailwind CSS Integration">
-        <p className="text-gray-600 mb-4">
+        <p className="text-ink-muted mb-4">
           Sabled components are built with Tailwind CSS and work seamlessly alongside your existing
           Tailwind setup. You can extend component styles using the{" "}
-          <code className="px-1.5 py-0.5 bg-gray-100 rounded text-sm">className</code> prop.
+          <code className="px-1.5 py-0.5 bg-sunken rounded text-sm">className</code> prop.
         </p>
         <CodeBlock
           code={`// Extend with your own Tailwind classes

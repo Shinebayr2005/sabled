@@ -1,15 +1,13 @@
 import { confirm, message, Button } from "sabled";
-import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Callout, Example, PropTable, Section } from "../../components/DocComponents";
 
 const ConfirmDocs = () => {
   return (
     <div>
-      <div className="p-4 bg-green-50 border border-green-200 rounded-lg mb-8">
-        <p className="text-green-800">
-          <strong>✨ Zero Setup Required!</strong> Just import and call Confirm directly. No
-          providers or configuration needed.
-        </p>
-      </div>
+      <Callout tone="tip" title="No provider, no state">
+        Call <code className="prose-code">confirm()</code> from any event handler and await the
+        answer. sabled mounts the dialog for you and removes it when it closes.
+      </Callout>
 
       <Section title="Basic Usage">
         <Example
@@ -41,7 +39,7 @@ const ConfirmDocs = () => {
       </Section>
 
       <Section title="Await the answer">
-        <p className="text-gray-600 mb-4">
+        <p className="text-ink-muted mb-4">
           <code>confirm()</code> returns a promise: <code>true</code> when the user confirms,{" "}
           <code>false</code> when they cancel, press Escape or close the dialog.
         </p>
@@ -66,7 +64,7 @@ if (ok) deleteFile();`}
       </Section>
 
       <Section title="Async confirm">
-        <p className="text-gray-600 mb-4">
+        <p className="text-ink-muted mb-4">
           Return a promise from <code>onConfirm</code>: the confirm button shows a spinner and the
           dialog stays open until it settles. If it rejects, the dialog stays open so the user can
           retry or cancel.
@@ -93,7 +91,7 @@ if (ok) deleteFile();`}
       </Section>
 
       <Section title="Types">
-        <p className="text-gray-600 mb-4">
+        <p className="text-ink-muted mb-4">
           Confirm dialogs support different types with appropriate icons and colors:
         </p>
         <Example
@@ -277,7 +275,7 @@ confirm({
   });
 };`}
         >
-          <p className="text-sm text-gray-600 mb-4">
+          <p className="text-sm text-ink-muted mb-4">
             Here's a practical example of using Confirm with Message for feedback:
           </p>
           <Button

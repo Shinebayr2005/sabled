@@ -85,7 +85,7 @@ const ProgressDocs = () => {
           <Progress isIndeterminate color="secondary" />
         </Example>
         <div className="mt-4">
-          <p className="text-gray-600 mb-2">
+          <p className="text-ink-muted mb-2">
             Use indeterminate progress when the completion percentage is unknown.
           </p>
           <CodeBlock code={`<Progress isIndeterminate color="primary" />`} />

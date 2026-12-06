@@ -153,7 +153,7 @@ const InputDocs = () => {
             placeholder="Search..."
             startContent={
               <svg
-                className="w-4 h-4 text-gray-400"
+                className="w-4 h-4 text-ink-faint"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -170,8 +170,8 @@ const InputDocs = () => {
           <Input
             label="Website"
             placeholder="example.com"
-            startContent={<span className="text-gray-600 text-sm">https://</span>}
-            endContent={<span className="text-gray-600 text-sm">.com</span>}
+            startContent={<span className="text-ink-muted text-sm">https://</span>}
+            endContent={<span className="text-ink-muted text-sm">.com</span>}
           />
         </Example>
       </Section>

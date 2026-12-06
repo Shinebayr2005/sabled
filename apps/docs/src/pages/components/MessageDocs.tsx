@@ -1,15 +1,13 @@
 import { message, Button } from "sabled";
-import { Example, PropTable, Section, SubSection } from "../../components/DocComponents";
+import { Callout, Example, PropTable, Section, SubSection } from "../../components/DocComponents";
 
 const MessageDocs = () => {
   return (
     <div>
-      <div className="p-4 bg-green-50 border border-green-200 rounded-lg mb-8">
-        <p className="text-green-800">
-          <strong>✨ Zero Setup Required!</strong> Just import and call Message methods directly. No
-          providers or configuration needed.
-        </p>
-      </div>
+      <Callout tone="tip" title="No provider, no state">
+        Import <code className="prose-code">message</code> and call it from any event handler. There
+        is nothing to mount or configure.
+      </Callout>
 
       <Section title="Basic Usage">
         <Example
@@ -36,7 +34,7 @@ message.warning('Please be careful!');`}
       </Section>
 
       <Section title="Loading and promises">
-        <p className="text-gray-600 mb-4">
+        <p className="text-ink-muted mb-4">
           <code>message.promise()</code> shows a loading message while the promise runs and turns it
           into a success or error message. It returns the same promise, so you can still await it.
           For manual control, keep the id from <code>message.loading()</code> and call{" "}
@@ -98,7 +96,7 @@ message.update(id, { type: "success", text: "Uploaded" });`}
       </Section>
 
       <Section title="Variants">
-        <p className="text-gray-600 mb-4">
+        <p className="text-ink-muted mb-4">
           Messages support 5 different visual variants to match your design needs:
         </p>
         <Example
@@ -295,20 +293,20 @@ message.info({ text: 'Bottom center', position: 'bottom' });`}
         <SubSection title="Methods">
           <div className="space-y-2 mb-4">
             <p>
-              <code className="bg-gray-100 px-2 py-0.5 rounded">message.success(options)</code> -
-              Show success message
+              <code className="bg-sunken px-2 py-0.5 rounded">message.success(options)</code> - Show
+              success message
             </p>
             <p>
-              <code className="bg-gray-100 px-2 py-0.5 rounded">message.error(options)</code> - Show
+              <code className="bg-sunken px-2 py-0.5 rounded">message.error(options)</code> - Show
               error message
             </p>
             <p>
-              <code className="bg-gray-100 px-2 py-0.5 rounded">message.info(options)</code> - Show
+              <code className="bg-sunken px-2 py-0.5 rounded">message.info(options)</code> - Show
               info message
             </p>
             <p>
-              <code className="bg-gray-100 px-2 py-0.5 rounded">message.warning(options)</code> -
-              Show warning message
+              <code className="bg-sunken px-2 py-0.5 rounded">message.warning(options)</code> - Show
+              warning message
             </p>
           </div>
         </SubSection>

@@ -39,16 +39,16 @@
   ],
   "introduction": [
     {
-      "title": "✨ Features",
-      "id": "features"
+      "title": "Try it",
+      "id": "try-it"
     },
     {
-      "title": "Quick Example",
-      "id": "quick-example"
+      "title": "Principles",
+      "id": "principles"
     },
     {
-      "title": "Design Principles",
-      "id": "design-principles"
+      "title": "Components",
+      "id": "components"
     }
   ],
   "theming": [
