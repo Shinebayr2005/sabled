@@ -1,5 +1,16 @@
 # sabled
 
+## 0.4.2
+
+### Patch Changes
+
+- 5f9a72f: Badge: `max` caps numbers (`max={99}` shows "99+"), and `showZero={false}` hides a zero count (it is shown by default, as before). Checkbox: `label` accepts any React content (e.g. a sentence with a link), not only a string.
+- 6622205: Button: `isIconOnly` for square icon buttons, `isLoading` (alias of `loading`), and `href` (with `target`/`rel`) to render a link styled as a button. A disabled or loading link loses its `href`, gets `aria-disabled` and leaves the tab order. `target="_blank"` gets `rel="noopener noreferrer"` by default.
+- dff5a21: Input: `type="password"` fields get a show/hide button (`aria-pressed`, turn off with `showPasswordToggle={false}`), and `showCharCount` with `maxLength` shows "12/50" under the field, like Textarea. New `passwordToggle` and `counter` slots for `classNames`.
+- 558f205: Modal: `placement` ("center" or "top"), `scrollBehavior` ("inside" scrolls the body, the default; "outside" lets the whole overlay scroll for long content), `backdrop` ("blur", the default; "opaque"; "transparent"), and `title` accepts any React content.
+- d59d4fc: Spinner: now announced to screen readers (`role="status"`, named "Loading" unless it has a visible `label`; change with `aria-label`). It can wrap content like antd's Spin: `<Spinner spinning={loading}>…</Spinner>` dims the content, makes it inert and centres the spinner over it. `delay` waits before showing, so quick loads don't flash a spinner.
+- 2190c62: Tooltip: controlled `isOpen` / `defaultOpen` / `onOpenChange`, `trigger` ("hover" = hover + keyboard focus, the default; "focus"; or "click" to toggle, closing on a press outside), and `offset` (gap in px). Escape now closes an open tooltip (WCAG 1.4.13).
+
 ## 0.4.1
 
 ### Patch Changes
