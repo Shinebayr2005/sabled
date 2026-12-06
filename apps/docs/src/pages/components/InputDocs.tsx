@@ -158,6 +158,27 @@ const InputDocs = () => {
         </div>
       </Section>
 
+      <Section title="Password">
+        <DemoBox className="max-w-sm">
+          <Input type="password" label="Password" defaultValue="hunter2" />
+        </DemoBox>
+        <div className="mt-4">
+          <CodeBlock
+            code={`<Input type="password" label="Password" />
+{/* hide the eye button: showPasswordToggle={false} */}`}
+          />
+        </div>
+      </Section>
+
+      <Section title="Character Count">
+        <DemoBox className="max-w-sm">
+          <Input label="Username" maxLength={20} showCharCount defaultValue="sabled" />
+        </DemoBox>
+        <div className="mt-4">
+          <CodeBlock code={`<Input label="Username" maxLength={20} showCharCount />`} />
+        </div>
+      </Section>
+
       <Section title="API Reference">
         <PropTable
           of="Input"

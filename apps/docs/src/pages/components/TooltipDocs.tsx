@@ -1,4 +1,17 @@
+import { useState } from "react";
 import { Tooltip, Button } from "sabled";
+
+const ControlledTooltip = () => {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Tooltip content="I follow the switch" isOpen={open} onOpenChange={setOpen} offset={12}>
+        <Button variant="flat">Target</Button>
+      </Tooltip>
+      <Button onClick={() => setOpen(!open)}>{open ? "Hide" : "Show"}</Button>
+    </>
+  );
+};
 import { CodeBlock, DemoBox, PropTable, Section } from "../../components/DocComponents";
 
 const TooltipDocs = () => {
@@ -206,6 +219,43 @@ const TooltipDocs = () => {
         </DemoBox>
         <div className="mt-4">
           <CodeBlock code={`<Tooltip content="Hidden" isDisabled>...</Tooltip>`} />
+        </div>
+      </Section>
+
+      <Section title="Trigger">
+        <DemoBox className="flex flex-wrap items-center gap-4">
+          <Tooltip content="Opens on hover or focus">
+            <Button variant="flat">Hover (default)</Button>
+          </Tooltip>
+          <Tooltip content="Opens on keyboard focus only" trigger="focus">
+            <Button variant="flat">Focus</Button>
+          </Tooltip>
+          <Tooltip content="Click again, press outside or Escape to close" trigger="click">
+            <Button variant="flat">Click</Button>
+          </Tooltip>
+        </DemoBox>
+        <div className="mt-4">
+          <CodeBlock
+            code={`<Tooltip content="Opens on hover or focus">...</Tooltip>
+<Tooltip content="Keyboard focus only" trigger="focus">...</Tooltip>
+<Tooltip content="Toggle on click" trigger="click">...</Tooltip>`}
+          />
+        </div>
+      </Section>
+
+      <Section title="Controlled">
+        <DemoBox className="flex flex-wrap items-center gap-4">
+          <ControlledTooltip />
+        </DemoBox>
+        <div className="mt-4">
+          <CodeBlock
+            code={`const [open, setOpen] = useState(false);
+
+<Tooltip content="I follow the switch" isOpen={open} onOpenChange={setOpen} offset={12}>
+  <Button variant="flat">Target</Button>
+</Tooltip>
+<Button onClick={() => setOpen(!open)}>{open ? "Hide" : "Show"}</Button>`}
+          />
         </div>
       </Section>
 

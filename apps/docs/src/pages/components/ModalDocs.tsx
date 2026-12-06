@@ -1,5 +1,63 @@
 import { useState } from "react";
 import { Modal, Button } from "sabled";
+
+const paragraphs = Array.from({ length: 14 }, (_, i) => (
+  <p key={i} className="mb-3 text-gray-600">
+    Paragraph {i + 1}. Long content shows how the dialog scrolls: inside the body, or with the whole
+    overlay.
+  </p>
+));
+
+type Demo = null | "top" | "inside" | "outside" | "opaque" | "transparent";
+
+const ModalOptionsDemo = () => {
+  const [demo, setDemo] = useState<Demo>(null);
+  const close = () => setDemo(null);
+  return (
+    <>
+      <Button variant="flat" onClick={() => setDemo("top")}>
+        placement="top"
+      </Button>
+      <Button variant="flat" onClick={() => setDemo("inside")}>
+        scroll inside
+      </Button>
+      <Button variant="flat" onClick={() => setDemo("outside")}>
+        scroll outside
+      </Button>
+      <Button variant="flat" onClick={() => setDemo("opaque")}>
+        backdrop="opaque"
+      </Button>
+      <Button variant="flat" onClick={() => setDemo("transparent")}>
+        backdrop="transparent"
+      </Button>
+      <Modal isOpen={demo === "top"} onClose={close} title="Near the top" placement="top">
+        <p className="text-gray-600">Good for command palettes and search.</p>
+      </Modal>
+      <Modal isOpen={demo === "inside"} onClose={close} title="Body scrolls">
+        {paragraphs}
+      </Modal>
+      <Modal
+        isOpen={demo === "outside"}
+        onClose={close}
+        title="Page scrolls"
+        scrollBehavior="outside"
+      >
+        {paragraphs}
+      </Modal>
+      <Modal isOpen={demo === "opaque"} onClose={close} title="Opaque backdrop" backdrop="opaque">
+        <p className="text-gray-600">Dimmed, without blur.</p>
+      </Modal>
+      <Modal
+        isOpen={demo === "transparent"}
+        onClose={close}
+        title="Transparent backdrop"
+        backdrop="transparent"
+      >
+        <p className="text-gray-600">The page stays fully visible.</p>
+      </Modal>
+    </>
+  );
+};
 import { CodeBlock, DemoBox, PropTable, Section, SubSection } from "../../components/DocComponents";
 
 const ModalDocs = () => {
@@ -158,6 +216,21 @@ const ModalDocs = () => {
 </Modal>`}
           />
         </SubSection>
+      </Section>
+
+      <Section title="Placement, Scrolling and Backdrop">
+        <DemoBox className="flex flex-wrap items-center gap-4">
+          <ModalOptionsDemo />
+        </DemoBox>
+        <div className="mt-4">
+          <CodeBlock
+            code={`<Modal isOpen={isOpen} onClose={close} title="Top" placement="top" />
+<Modal isOpen={isOpen} onClose={close} title="Long" scrollBehavior="outside">
+  {longContent}
+</Modal>
+<Modal isOpen={isOpen} onClose={close} title="Opaque" backdrop="opaque" />`}
+          />
+        </div>
       </Section>
 
       <Section title="API Reference">

@@ -155,13 +155,13 @@ Console алдаа, хэвтээ overflow аль ч хуудсанд алга. �
 - [x] Imperative host: нэг React root, Modal + confirm нэг scroll-lock, scrollbar нөхөлт (0.4.1)
 - [x] Docs props хүснэгт TS төрлөөс автоматаар (`react-docgen-typescript`) (0.4.1)
 - [ ] Компонент бүрийг antd + HeroUI-тэй харьцуулж, дутуу prop/төлөв/a11y-г нөхөх
-  - [ ] Button: `isIconOnly`, `isLoading`, `href` (холбоос болж рендерлэнэ)
-  - [ ] Input: password харах/нуух товч, `showCount` + `maxLength`
-  - [ ] Checkbox: `label` ReactNode
-  - [ ] Badge: `max` (99+), `showZero`
-  - [ ] Tooltip: controlled `isOpen`/`defaultOpen`/`onOpenChange`, `trigger` (hover/focus/click), `offset`
-  - [ ] Modal: `placement` (center/top), `scrollBehavior` (inside/outside), `backdrop` (opaque/blur/transparent)
-  - [ ] Spinner: children-ийг бүрхэх горим (antd Spin)
+  - [x] Button: `isIconOnly`, `isLoading`, `href` (холбоос болж рендерлэнэ)
+  - [x] Input: password харах/нуух товч, `showCount` + `maxLength`
+  - [x] Checkbox: `label` ReactNode
+  - [x] Badge: `max` (99+), `showZero`
+  - [x] Tooltip: Escape-ээр хаагдана (WCAG 1.4.13), controlled `isOpen`/`defaultOpen`/`onOpenChange`, `trigger` (hover/focus/click), `offset`
+  - [x] Modal: `placement` (center/top), `scrollBehavior` (inside/outside), `backdrop` (opaque/blur/transparent)
+  - [x] Spinner: children-ийг бүрхэх горим (antd Spin), `delay`, `role="status"` (a11y)
   - Шинэ дэд компонент (CheckboxGroup, AvatarGroup, ButtonGroup) → 0.6
 
 ### Алхам 8 — Бүх шинэ компонент → **v0.6.0**

@@ -1,4 +1,27 @@
-import { Spinner } from "sabled";
+import { useState } from "react";
+import { Button, Spinner } from "sabled";
+
+const WrapDemo = () => {
+  const [loading, setLoading] = useState(true);
+  return (
+    <div className="flex flex-col gap-4 max-w-md">
+      <Spinner spinning={loading} delay={200}>
+        <div className="rounded-xl border border-gray-200 p-5">
+          <h4 className="font-semibold text-gray-900 mb-1">Monthly report</h4>
+          <p className="text-sm text-gray-600 mb-3">Content stays in place, dimmed and inert.</p>
+          <Button size="sm" variant="flat">
+            Download
+          </Button>
+        </div>
+      </Spinner>
+      <div>
+        <Button size="sm" onClick={() => setLoading(!loading)}>
+          {loading ? "Stop loading" : "Start loading"}
+        </Button>
+      </div>
+    </div>
+  );
+};
 import { CodeBlock, DemoBox, PropTable, Section } from "../../components/DocComponents";
 
 const SpinnerDocs = () => {
@@ -131,6 +154,19 @@ const SpinnerDocs = () => {
 <div className="fixed inset-0 bg-white/80 flex items-center justify-center z-50">
   <Spinner size="lg" label="Loading..." color="primary" />
 </div>`}
+          />
+        </div>
+      </Section>
+
+      <Section title="Wrapping Content">
+        <DemoBox>
+          <WrapDemo />
+        </DemoBox>
+        <div className="mt-4">
+          <CodeBlock
+            code={`<Spinner spinning={loading} delay={200}>
+  <Card>...</Card>
+</Spinner>`}
           />
         </div>
       </Section>

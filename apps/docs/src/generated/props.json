@@ -149,6 +149,12 @@
       "description": ""
     },
     {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "description": "Numbers above this show as \"max+\", e.g. `max={99}` turns 120 into \"99+\"."
+    },
+    {
       "name": "placement",
       "type": "\"top-right\" | \"top-left\" | \"bottom-right\" | \"bottom-left\"",
       "default": "\"top-right\"",
@@ -168,6 +174,13 @@
       "default": "false",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "showZero",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Show the badge when `content` is 0. Set false to hide it (antd default)."
     },
     {
       "name": "size",
@@ -227,11 +240,31 @@
       "description": ""
     },
     {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "Render a link (`<a>`) styled as a button."
+    },
+    {
       "name": "isDisabled",
       "type": "boolean",
       "default": "false",
       "required": false,
       "description": "Alias of `disabled`, matching the form components."
+    },
+    {
+      "name": "isIconOnly",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Square button for a single icon. Give it an `aria-label`."
+    },
+    {
+      "name": "isLoading",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Alias of `loading` (HeroUI name)."
     },
     {
       "name": "loading",
@@ -254,6 +287,12 @@
       "description": ""
     },
     {
+      "name": "rel",
+      "type": "string",
+      "required": false,
+      "description": "Link rel, used with `href` (defaults to \"noopener noreferrer\" for `target=\"_blank\"`)."
+    },
+    {
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
       "default": "\"md\"",
@@ -271,6 +310,12 @@
       "type": "CSSProperties",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "target",
+      "type": "string",
+      "required": false,
+      "description": "Link target, used with `href`."
     },
     {
       "name": "type",
@@ -446,7 +491,7 @@
     },
     {
       "name": "label",
-      "type": "string",
+      "type": "ReactNode",
       "required": false,
       "description": ""
     },
@@ -692,6 +737,20 @@
       "description": ""
     },
     {
+      "name": "showCharCount",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Show \"12/50\" under the field; needs `maxLength`."
+    },
+    {
+      "name": "showPasswordToggle",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "With `type=\"password\"`: show an eye button that reveals the text."
+    },
+    {
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
       "default": "\"md\"",
@@ -878,6 +937,13 @@
       "description": ""
     },
     {
+      "name": "backdrop",
+      "type": "\"blur\" | \"opaque\" | \"transparent\"",
+      "default": "\"blur\"",
+      "required": false,
+      "description": "Backdrop look: \"blur\" (default), \"opaque\" (dim, no blur) or \"transparent\"."
+    },
+    {
       "name": "className",
       "type": "string",
       "default": "",
@@ -911,6 +977,20 @@
       "description": ""
     },
     {
+      "name": "placement",
+      "type": "\"top\" | \"center\"",
+      "default": "\"center\"",
+      "required": false,
+      "description": "Where the dialog sits: centred (default) or near the top of the screen."
+    },
+    {
+      "name": "scrollBehavior",
+      "type": "\"inside\" | \"outside\"",
+      "default": "\"inside\"",
+      "required": false,
+      "description": "Long content: \"inside\" scrolls the body (default), \"outside\" scrolls the whole page overlay."
+    },
+    {
       "name": "showCloseButton",
       "type": "boolean",
       "default": "true",
@@ -926,7 +1006,7 @@
     },
     {
       "name": "title",
-      "type": "string",
+      "type": "ReactNode",
       "required": false,
       "description": ""
     }
@@ -1446,6 +1526,19 @@
   ],
   "Spinner": [
     {
+      "name": "aria-label",
+      "type": "string",
+      "default": "Loading",
+      "required": false,
+      "description": "Accessible name when there is no visible label (default \"Loading\")."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Content to cover: the spinner is shown on top of it while `spinning`."
+    },
+    {
       "name": "className",
       "type": "string",
       "default": "",
@@ -1460,6 +1553,13 @@
       "description": ""
     },
     {
+      "name": "delay",
+      "type": "number",
+      "default": "0",
+      "required": false,
+      "description": "Wait this many ms before showing, so quick loads don't flash a spinner."
+    },
+    {
       "name": "label",
       "type": "string",
       "required": false,
@@ -1471,6 +1571,13 @@
       "default": "\"md\"",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "spinning",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "With children: show the overlay (default true)."
     },
     {
       "name": "variant",
@@ -1656,6 +1763,13 @@
       "description": ""
     },
     {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Initial open state when uncontrolled."
+    },
+    {
       "name": "delay",
       "type": "number",
       "default": "500",
@@ -1676,11 +1790,30 @@
       "description": ""
     },
     {
+      "name": "isOpen",
+      "type": "boolean",
+      "required": false,
+      "description": "Controlled open state."
+    },
+    {
       "name": "maxWidth",
       "type": "string",
       "default": "210px",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "offset",
+      "type": "number",
+      "default": "8",
+      "required": false,
+      "description": "Distance in px between the trigger and the tooltip."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": "Called when the tooltip wants to open or close (hover, focus, click, Escape)."
     },
     {
       "name": "placement",
@@ -1702,6 +1835,13 @@
       "default": "\"md\"",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "trigger",
+      "type": "\"hover\" | \"focus\" | \"click\"",
+      "default": "\"hover\"",
+      "required": false,
+      "description": "What opens it: \"hover\" (hover + keyboard focus), \"focus\" only, or \"click\" (toggle)."
     },
     {
       "name": "variant",

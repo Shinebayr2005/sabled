@@ -166,6 +166,27 @@ const BadgeDocs = () => {
         </div>
       </Section>
 
+      <Section title="Max and Zero">
+        <DemoBox className="flex flex-wrap items-center gap-8">
+          <Badge content={120} max={99} color="danger">
+            <Avatar name="Max" />
+          </Badge>
+          <Badge content={0} color="primary">
+            <Avatar name="Zero" />
+          </Badge>
+          <Badge content={0} showZero={false} color="primary">
+            <Avatar name="Hidden" />
+          </Badge>
+        </DemoBox>
+        <div className="mt-4">
+          <CodeBlock
+            code={`<Badge content={120} max={99} color="danger"><Avatar name="Max" /></Badge>
+<Badge content={0} color="primary"><Avatar name="Zero" /></Badge>
+<Badge content={0} showZero={false} color="primary"><Avatar name="Hidden" /></Badge>`}
+          />
+        </div>
+      </Section>
+
       <Section title="API Reference">
         <PropTable
           of="Badge"
