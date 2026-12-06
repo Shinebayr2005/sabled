@@ -18,12 +18,17 @@ export * from "./components/chip";
 export * from "./components/divider";
 export * from "./components/skeleton";
 export * from "./components/empty";
+export * from "./components/tabs";
+export * from "./components/accordion";
+export * from "./components/pagination";
 
 // Overlay & feedback (component + imperative API)
 export * from "./components/modal";
 export * from "./components/confirm";
 export * from "./components/message";
 export * from "./components/alert";
+export * from "./components/popover";
+export * from "./components/dropdown";
 
 // Theming
 export { setTheme, resetTheme } from "./theme/setTheme";

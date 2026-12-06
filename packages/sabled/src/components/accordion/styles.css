@@ -1,0 +1,18 @@
+/* Utilities used by this component only (see styles/base.css). */
+@layer theme, base, components, utilities;
+@reference "../../styles/theme.css";
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+
+/* Height animates through grid rows; visibility flips after collapsing so a
+   closed panel leaves the tab order and the accessibility tree. */
+.sb-accordion-panel {
+  transition:
+    grid-template-rows 200ms ease,
+    visibility 200ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sb-accordion-panel {
+    transition: none;
+  }
+}

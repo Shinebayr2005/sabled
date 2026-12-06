@@ -1,0 +1,18 @@
+/* Utilities used by this component only (see styles/base.css). */
+@layer theme, base, components, utilities;
+@reference "../../styles/theme.css";
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+
+@media (prefers-reduced-motion: no-preference) {
+  .sb-dropdown {
+    animation: sb-dropdown-in 120ms ease-out;
+  }
+}
+
+@keyframes sb-dropdown-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}

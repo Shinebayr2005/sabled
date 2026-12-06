@@ -89,7 +89,7 @@
       "name": "whole library (esm)",
       "path": "dist/esm/index.js",
       "import": "*",
-      "limit": "37.5 kB"
+      "limit": "44 kB"
     },
     {
       "name": "Button only",
@@ -140,9 +140,39 @@
       "limit": "2.85 kB"
     },
     {
+      "name": "Tabs only",
+      "path": "dist/esm/index.js",
+      "import": "{ Tabs }",
+      "limit": "4.65 kB"
+    },
+    {
+      "name": "Accordion only",
+      "path": "dist/esm/index.js",
+      "import": "{ Accordion }",
+      "limit": "4.1 kB"
+    },
+    {
+      "name": "Pagination only",
+      "path": "dist/esm/index.js",
+      "import": "{ Pagination }",
+      "limit": "4.1 kB"
+    },
+    {
+      "name": "Popover only",
+      "path": "dist/esm/index.js",
+      "import": "{ Popover }",
+      "limit": "4.4 kB"
+    },
+    {
+      "name": "Dropdown only",
+      "path": "dist/esm/index.js",
+      "import": "{ Dropdown }",
+      "limit": "5.45 kB"
+    },
+    {
       "name": "cjs bundle",
       "path": "dist/index.cjs.js",
-      "limit": "37.5 kB"
+      "limit": "44 kB"
     }
   ],
   "repository": {
