@@ -2,7 +2,22 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { openDocs } from "./helpers";
 
-const PAGES = ["button", "input", "select", "checkbox", "radio", "badge", "avatar", "progress"];
+const PAGES = [
+  "button",
+  "input",
+  "select",
+  "checkbox",
+  "radio",
+  "switch",
+  "badge",
+  "avatar",
+  "progress",
+  "chip",
+  "alert",
+  "divider",
+  "skeleton",
+  "empty",
+];
 
 for (const theme of ["light", "dark"] as const) {
   test.describe(`${theme} mode`, () => {

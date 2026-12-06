@@ -55,7 +55,8 @@ const thumbOn: Record<SwitchSize, string> = {
   lg: "translate-x-6",
 };
 const on: Record<SwitchColor, string> = {
-  default: "bg-default-600 text-default-50",
+  // mid grey in both themes, so the white thumb stays visible
+  default: "bg-default-500 text-default-50",
   primary: "bg-primary text-primary-foreground",
   secondary: "bg-secondary text-secondary-foreground",
   success: "bg-success text-success-foreground",

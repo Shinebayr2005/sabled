@@ -69,6 +69,36 @@
       "id": "dark-mode"
     }
   ],
+  "alert": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Colors",
+      "id": "colors"
+    },
+    {
+      "title": "Variants",
+      "id": "variants"
+    },
+    {
+      "title": "With action",
+      "id": "with-action"
+    },
+    {
+      "title": "Closable",
+      "id": "closable"
+    },
+    {
+      "title": "Without icon",
+      "id": "without-icon"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "avatar": [
     {
       "title": "Basic Usage",
@@ -278,6 +308,40 @@
       "id": "api-reference"
     }
   ],
+  "chip": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Colors",
+      "id": "colors"
+    },
+    {
+      "title": "Variants",
+      "id": "variants"
+    },
+    {
+      "title": "Sizes",
+      "id": "sizes"
+    },
+    {
+      "title": "Removable",
+      "id": "removable"
+    },
+    {
+      "title": "With avatar or icon",
+      "id": "with-avatar-or-icon"
+    },
+    {
+      "title": "Radius",
+      "id": "radius"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "confirm": [
     {
       "title": "Basic Usage",
@@ -310,6 +374,50 @@
     {
       "title": "Practical Example",
       "id": "practical-example"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "divider": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "With label",
+      "id": "with-label"
+    },
+    {
+      "title": "Vertical",
+      "id": "vertical"
+    },
+    {
+      "title": "Variants",
+      "id": "variants"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "empty": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "With title and action",
+      "id": "with-title-and-action"
+    },
+    {
+      "title": "Small",
+      "id": "small"
+    },
+    {
+      "title": "Custom image",
+      "id": "custom-image"
     },
     {
       "title": "API Reference",
@@ -613,6 +721,28 @@
       "id": "api-reference"
     }
   ],
+  "skeleton": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Wrapping content",
+      "id": "wrapping-content"
+    },
+    {
+      "title": "Animation",
+      "id": "animation"
+    },
+    {
+      "title": "Shapes",
+      "id": "shapes"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "spinner": [
     {
       "title": "Basic Usage",
@@ -645,6 +775,44 @@
     {
       "title": "Wrapping Content",
       "id": "wrapping-content"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "switch": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Controlled",
+      "id": "controlled"
+    },
+    {
+      "title": "With description",
+      "id": "with-description"
+    },
+    {
+      "title": "Colors",
+      "id": "colors"
+    },
+    {
+      "title": "Sizes",
+      "id": "sizes"
+    },
+    {
+      "title": "Loading",
+      "id": "loading"
+    },
+    {
+      "title": "Icons and track content",
+      "id": "icons-and-track-content"
+    },
+    {
+      "title": "Disabled",
+      "id": "disabled"
     },
     {
       "title": "API Reference",

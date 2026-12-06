@@ -209,6 +209,18 @@ interface PropTableProps {
   of?: string;
 }
 
+/** `code` spans in JSDoc descriptions, rendered as inline code. */
+const withCode = (text: string) =>
+  text.split(/`([^`]+)`/).map((part, i) =>
+    i % 2 ? (
+      <code key={i} className="prose-code">
+        {part}
+      </code>
+    ) : (
+      part
+    ),
+  );
+
 const generated = generatedProps as Record<string, PropRow[]>;
 
 const mergeRows = (of: string | undefined, manual: PropRow[]): PropRow[] => {
@@ -291,7 +303,9 @@ export const PropTable = ({ props: manual = [], of }: PropTableProps) => {
                     </span>
                   )}
                 </td>
-                <td className="px-4 py-3 leading-relaxed text-ink-muted">{p.description}</td>
+                <td className="px-4 py-3 leading-relaxed text-ink-muted">
+                  {withCode(p.description)}
+                </td>
               </tr>
             ))}
           </tbody>
@@ -316,7 +330,7 @@ export const PropTable = ({ props: manual = [], of }: PropTableProps) => {
               <Code tone="type">{p.type}</Code>
             </div>
             {p.description && (
-              <p className="mt-1.5 leading-relaxed text-ink-muted">{p.description}</p>
+              <p className="mt-1.5 leading-relaxed text-ink-muted">{withCode(p.description)}</p>
             )}
           </li>
         ))}

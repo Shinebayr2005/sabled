@@ -1,4 +1,90 @@
 {
+  "Alert": [
+    {
+      "name": "action",
+      "type": "ReactNode",
+      "required": false,
+      "description": "A button or link shown at the end, e.g. \"Retry\"."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<AlertSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts (`className` styles the alert itself)."
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "default": "Close",
+      "required": false,
+      "description": "Accessible name of the close button."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"default\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Longer text under the title. `children` works too."
+    },
+    {
+      "name": "hideIcon",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Replace the icon that matches `color`."
+    },
+    {
+      "name": "isClosable",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Show a close button. The alert hides itself unless `isVisible` is controlled."
+    },
+    {
+      "name": "isVisible",
+      "type": "boolean",
+      "required": false,
+      "description": "Control visibility yourself (pair with `onClose`)."
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "radius",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
+      "default": "\"lg\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"flat\" | \"solid\" | \"bordered\"",
+      "default": "\"flat\"",
+      "required": false,
+      "description": ""
+    }
+  ],
   "Avatar": [
     {
       "name": "alt",
@@ -67,7 +153,7 @@
     },
     {
       "name": "radius",
-      "type": "\"sm\" | \"md\" | \"lg\" | \"none\" | \"full\"",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
       "default": "\"full\"",
       "required": false,
       "description": ""
@@ -163,7 +249,7 @@
     },
     {
       "name": "radius",
-      "type": "\"sm\" | \"md\" | \"lg\" | \"none\" | \"full\"",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
       "default": "\"md\"",
       "required": false,
       "description": ""
@@ -191,7 +277,7 @@
     },
     {
       "name": "variant",
-      "type": "\"solid\" | \"flat\" | \"faded\" | \"shadow\" | \"bordered\"",
+      "type": "\"flat\" | \"solid\" | \"bordered\" | \"faded\" | \"shadow\"",
       "default": "\"solid\"",
       "required": false,
       "description": ""
@@ -281,7 +367,7 @@
     },
     {
       "name": "radius",
-      "type": "\"sm\" | \"md\" | \"lg\" | \"none\" | \"full\"",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
       "default": "\"md\"",
       "required": false,
       "description": ""
@@ -326,7 +412,7 @@
     },
     {
       "name": "variant",
-      "type": "\"solid\" | \"flat\" | \"faded\" | \"shadow\" | \"bordered\" | \"ghost\"",
+      "type": "\"flat\" | \"solid\" | \"bordered\" | \"faded\" | \"shadow\" | \"ghost\"",
       "default": "\"solid\"",
       "required": false,
       "description": ""
@@ -408,14 +494,14 @@
     },
     {
       "name": "radius",
-      "type": "\"sm\" | \"md\" | \"lg\" | \"none\" | \"xl\"",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
       "default": "\"lg\"",
       "required": false,
       "description": ""
     },
     {
       "name": "shadow",
-      "type": "\"sm\" | \"md\" | \"lg\" | \"none\" | \"xl\"",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
       "default": "\"sm\"",
       "required": false,
       "description": ""
@@ -429,7 +515,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"faded\" | \"shadow\" | \"bordered\"",
+      "type": "\"flat\" | \"bordered\" | \"faded\" | \"shadow\"",
       "default": "\"flat\"",
       "required": false,
       "description": ""
@@ -509,6 +595,80 @@
       "description": ""
     }
   ],
+  "Chip": [
+    {
+      "name": "avatar",
+      "type": "ReactNode",
+      "required": false,
+      "description": "An Avatar (or image) at the start, sized to the chip."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<ChipSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts (`className` styles the chip itself)."
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "default": "Remove",
+      "required": false,
+      "description": "Accessible name of the close button."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"default\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "endContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown after the text (before the close button)."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onClose",
+      "type": "(e: MouseEvent<HTMLButtonElement, MouseEvent>) => void",
+      "required": false,
+      "description": "Shows a close button that calls this."
+    },
+    {
+      "name": "radius",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+      "default": "\"full\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "startContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown before the text, e.g. an icon."
+    },
+    {
+      "name": "variant",
+      "type": "\"flat\" | \"solid\" | \"bordered\" | \"dot\"",
+      "default": "\"flat\"",
+      "required": false,
+      "description": ""
+    }
+  ],
   "Confirm": [
     {
       "name": "afterClose",
@@ -532,7 +692,7 @@
     },
     {
       "name": "cancelVariant",
-      "type": "\"solid\" | \"flat\" | \"faded\" | \"shadow\" | \"bordered\" | \"ghost\"",
+      "type": "\"flat\" | \"solid\" | \"bordered\" | \"faded\" | \"shadow\" | \"ghost\"",
       "default": "\"flat\"",
       "required": false,
       "description": ""
@@ -573,7 +733,7 @@
     },
     {
       "name": "confirmVariant",
-      "type": "\"solid\" | \"flat\" | \"faded\" | \"shadow\" | \"bordered\" | \"ghost\"",
+      "type": "\"flat\" | \"solid\" | \"bordered\" | \"faded\" | \"shadow\" | \"ghost\"",
       "default": "\"solid\"",
       "required": false,
       "description": ""
@@ -633,6 +793,81 @@
       "name": "width",
       "type": "string | number",
       "default": "400",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Divider": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Text or content shown in the line (horizontal only)."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<DividerSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts (`className` styles the outer element)."
+    },
+    {
+      "name": "labelPlacement",
+      "type": "\"start\" | \"center\" | \"end\"",
+      "default": "\"center\"",
+      "required": false,
+      "description": "Where the label sits along the line."
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"horizontal\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"solid\" | \"dashed\" | \"dotted\"",
+      "default": "\"solid\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Empty": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Actions under the text, e.g. a \"Create\" button."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<EmptySlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts (`className` styles the outer element)."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "default": "No data",
+      "required": false,
+      "description": "Explains why it's empty or what to do."
+    },
+    {
+      "name": "image",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Replace the illustration, or pass `null` to hide it."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": "`sm` fits inside tables, selects and cards."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
       "required": false,
       "description": ""
     }
@@ -731,7 +966,7 @@
     },
     {
       "name": "radius",
-      "type": "\"sm\" | \"md\" | \"lg\" | \"none\" | \"full\"",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
       "default": "\"md\"",
       "required": false,
       "description": ""
@@ -765,7 +1000,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"faded\" | \"bordered\" | \"underlined\"",
+      "type": "\"flat\" | \"bordered\" | \"faded\" | \"underlined\"",
       "default": "\"flat\"",
       "required": false,
       "description": ""
@@ -877,7 +1112,7 @@
     },
     {
       "name": "rounded",
-      "type": "\"sm\" | \"md\" | \"lg\" | \"none\" | \"full\" | \"xl\"",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\" | \"xl\"",
       "default": "\"lg\"",
       "required": false,
       "description": ""
@@ -978,7 +1213,7 @@
     },
     {
       "name": "placement",
-      "type": "\"top\" | \"center\"",
+      "type": "\"center\" | \"top\"",
       "default": "\"center\"",
       "required": false,
       "description": "Where the dialog sits: centred (default) or near the top of the screen."
@@ -1086,7 +1321,7 @@
     },
     {
       "name": "radius",
-      "type": "\"sm\" | \"md\" | \"lg\" | \"none\" | \"full\"",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
       "required": false,
       "description": ""
     },
@@ -1134,7 +1369,7 @@
     },
     {
       "name": "variant",
-      "type": "\"solid\" | \"flat\" | \"bordered\" | \"light\"",
+      "type": "\"flat\" | \"solid\" | \"bordered\" | \"light\"",
       "required": false,
       "description": ""
     }
@@ -1185,7 +1420,7 @@
     },
     {
       "name": "variant",
-      "type": "\"solid\" | \"flat\" | \"bordered\" | \"ghost\" | \"light\" | \"soft\" | \"outline-filled\"",
+      "type": "\"flat\" | \"solid\" | \"bordered\" | \"ghost\" | \"light\" | \"soft\" | \"outline-filled\"",
       "required": false,
       "description": ""
     }
@@ -1297,7 +1532,7 @@
     },
     {
       "name": "variant",
-      "type": "\"solid\" | \"flat\" | \"bordered\" | \"ghost\" | \"light\" | \"soft\" | \"outline-filled\"",
+      "type": "\"flat\" | \"solid\" | \"bordered\" | \"ghost\" | \"light\" | \"soft\" | \"outline-filled\"",
       "default": "\"solid\"",
       "required": false,
       "description": ""
@@ -1524,6 +1759,54 @@
       "description": ""
     }
   ],
+  "Skeleton": [
+    {
+      "name": "animation",
+      "type": "\"none\" | \"pulse\" | \"wave\"",
+      "default": "\"pulse\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "circle",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "A circle, e.g. for an avatar. Size it with `className` (`size-10`)."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<SkeletonSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts (`className` styles the outer element)."
+    },
+    {
+      "name": "isLoaded",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Show the real content (`children`) instead of the placeholder."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Loading",
+      "required": false,
+      "description": "Announced while loading. Pass \"\" on extra blocks so a page says it once."
+    },
+    {
+      "name": "lines",
+      "type": "number",
+      "required": false,
+      "description": "Draw a paragraph of this many text lines (the last one shorter).\nWithout it, size the block with `className` or wrap the content it stands for."
+    },
+    {
+      "name": "radius",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+      "required": false,
+      "description": ""
+    }
+  ],
   "Spinner": [
     {
       "name": "aria-label",
@@ -1581,10 +1864,94 @@
     },
     {
       "name": "variant",
-      "type": "\"dots\" | \"spinner\" | \"pulse\" | \"bars\"",
+      "type": "\"pulse\" | \"dots\" | \"spinner\" | \"bars\"",
       "default": "\"spinner\"",
       "required": false,
       "description": ""
+    }
+  ],
+  "Switch": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "The label, clickable like the switch itself."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<SwitchSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts (`className` styles the outer label)."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"primary\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultSelected",
+      "type": "boolean",
+      "required": false,
+      "description": "Initial state when uncontrolled. `defaultChecked` works too."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Smaller text under the label."
+    },
+    {
+      "name": "endContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown in the track when off."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isLoading",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Shows a spinner in the thumb and ignores clicks, e.g. while saving."
+    },
+    {
+      "name": "isSelected",
+      "type": "boolean",
+      "required": false,
+      "description": "Controlled on/off state. `checked` works too."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(selected: boolean) => void",
+      "required": false,
+      "description": "Called with the new state (simpler than onChange's event)."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "startContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown in the track when on (icon or short text)."
+    },
+    {
+      "name": "thumbIcon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Content inside the thumb; a function gets the current state."
     }
   ],
   "Textarea": [
@@ -1681,7 +2048,7 @@
     },
     {
       "name": "radius",
-      "type": "\"sm\" | \"md\" | \"lg\" | \"none\" | \"full\"",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
       "default": "\"md\"",
       "required": false,
       "description": ""
@@ -1709,7 +2076,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"faded\" | \"bordered\" | \"underlined\"",
+      "type": "\"flat\" | \"bordered\" | \"faded\" | \"underlined\"",
       "default": "\"flat\"",
       "required": false,
       "description": ""
@@ -1845,7 +2212,7 @@
     },
     {
       "name": "variant",
-      "type": "\"solid\" | \"flat\" | \"shadow\" | \"bordered\" | \"light\"",
+      "type": "\"flat\" | \"solid\" | \"bordered\" | \"shadow\" | \"light\"",
       "default": "\"solid\"",
       "required": false,
       "description": ""

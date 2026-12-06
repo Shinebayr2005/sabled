@@ -179,6 +179,13 @@ Console алдаа, хэвтээ overflow аль ч хуудсанд алга. �
 
 Компонент бүр: unit + keyboard + axe тест, light/dark Playwright, docs хуудас, size-limit төсөв, docs дээр нүдээр шалгах.
 
+Давалгаагаар (wave) хийнэ, тус бүр тусдаа commit:
+
+- [x] **Wave 1:** Divider, Skeleton, Chip, Alert, Empty, Switch (тус бүр 2.5–3.9 kB brotli)
+- [ ] **Wave 2:** Tabs, Accordion, Popover, Pagination, Dropdown/Menu
+- [ ] **Wave 3:** Drawer, Notification, NumberInput, Slider, Upload
+- [ ] **Wave 4:** Form, Table, DatePicker, Steps, Tree; дэд компонент (CheckboxGroup, AvatarGroup, ButtonGroup)
+
 ### Алхам 7.5 — Docs-ийн шинэ дизайн (0.6-аас өмнө)
 
 Зорилго: мэргэжлийн, орчин үеийн баримт бичгийн сайт. Гол дүр нь **амьд жишээ + API**, чимэглэл биш.

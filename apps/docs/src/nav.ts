@@ -105,6 +105,12 @@ export const groups: DocGroup[] = [
         () => import("./pages/components/RadioDocs"),
         "RadioGroup",
       ),
+      c(
+        "switch",
+        "Switch",
+        "Turn a setting on or off right away, with an optional loading state.",
+        () => import("./pages/components/SwitchDocs"),
+      ),
     ],
   },
   {
@@ -134,11 +140,41 @@ export const groups: DocGroup[] = [
         "A short hint on hover, focus or click, dismissible with Escape.",
         () => import("./pages/components/TooltipDocs"),
       ),
+      c(
+        "chip",
+        "Chip",
+        "A compact label for a tag, filter, status or person, optionally removable.",
+        () => import("./pages/components/ChipDocs"),
+      ),
+      c(
+        "divider",
+        "Divider",
+        "A thin line between sections, horizontal or vertical, with an optional label.",
+        () => import("./pages/components/DividerDocs"),
+      ),
+      c(
+        "skeleton",
+        "Skeleton",
+        "A placeholder in the shape of the content that is loading.",
+        () => import("./pages/components/SkeletonDocs"),
+      ),
+      c(
+        "empty",
+        "Empty",
+        "What to show when there is no data yet, and what to do about it.",
+        () => import("./pages/components/EmptyDocs"),
+      ),
     ],
   },
   {
     title: "Feedback",
     pages: [
+      c(
+        "alert",
+        "Alert",
+        "An inline message about the page or a task: info, success, warning or error.",
+        () => import("./pages/components/AlertDocs"),
+      ),
       c(
         "modal",
         "Modal",
