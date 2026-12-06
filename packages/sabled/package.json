@@ -89,7 +89,7 @@
       "name": "whole library (esm)",
       "path": "dist/esm/index.js",
       "import": "*",
-      "limit": "44 kB"
+      "limit": "51 kB"
     },
     {
       "name": "Button only",
@@ -170,9 +170,39 @@
       "limit": "5.45 kB"
     },
     {
+      "name": "Drawer only",
+      "path": "dist/esm/index.js",
+      "import": "{ Drawer }",
+      "limit": "4.9 kB"
+    },
+    {
+      "name": "notification() only",
+      "path": "dist/esm/index.js",
+      "import": "{ notification }",
+      "limit": "4.85 kB"
+    },
+    {
+      "name": "NumberInput only",
+      "path": "dist/esm/index.js",
+      "import": "{ NumberInput }",
+      "limit": "5.05 kB"
+    },
+    {
+      "name": "Slider only",
+      "path": "dist/esm/index.js",
+      "import": "{ Slider }",
+      "limit": "4.8 kB"
+    },
+    {
+      "name": "Upload only",
+      "path": "dist/esm/index.js",
+      "import": "{ Upload }",
+      "limit": "5.8 kB"
+    },
+    {
       "name": "cjs bundle",
       "path": "dist/index.cjs.js",
-      "limit": "44 kB"
+      "limit": "51 kB"
     }
   ],
   "repository": {

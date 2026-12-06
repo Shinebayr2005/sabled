@@ -6,6 +6,9 @@ export * from "./components/select";
 export * from "./components/checkbox";
 export * from "./components/radio";
 export * from "./components/switch";
+export * from "./components/number-input";
+export * from "./components/slider";
+export * from "./components/upload";
 
 // Data display
 export * from "./components/avatar";
@@ -29,6 +32,8 @@ export * from "./components/message";
 export * from "./components/alert";
 export * from "./components/popover";
 export * from "./components/dropdown";
+export * from "./components/drawer";
+export * from "./components/notification";
 
 // Theming
 export { setTheme, resetTheme } from "./theme/setTheme";

@@ -1,0 +1,484 @@
+import "../../styles/base.css";
+import "./styles.css";
+import React, { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { cx } from "../../utils/cx";
+import { useControllable } from "../../hooks/useControllable";
+
+export type UploadStatus = "uploading" | "done" | "error";
+
+export interface UploadFile {
+  id: string;
+  name: string;
+  size: number;
+  type: string;
+  status: UploadStatus;
+  /** 0–100 while uploading. */
+  progress?: number;
+  /** Why it failed, shown under the name. */
+  error?: string;
+  /** Preview or remote URL (set by `upload`'s return value, or for images in picture mode). */
+  url?: string;
+  /** The original File, when it was picked in this session. */
+  file?: File;
+}
+
+export interface UploadContext {
+  /** Report progress, 0–100. */
+  onProgress: (percent: number) => void;
+  /** Aborted when the file is removed while uploading. */
+  signal: AbortSignal;
+}
+
+/** Inner parts of Upload that `classNames` can style. */
+export type UploadSlot = "base" | "trigger" | "list" | "item";
+
+export interface UploadProps {
+  /** Controlled list of files. */
+  fileList?: UploadFile[];
+  defaultFileList?: UploadFile[];
+  onChange?: (files: UploadFile[]) => void;
+  /**
+   * Upload one file. Resolve when done (optionally with its URL), throw to fail
+   * (the error's message is shown). Without it, picked files are just listed.
+   */
+  upload?: (file: File, ctx: UploadContext) => Promise<string | void>;
+  /** File types, as for `<input accept>`: ".pdf,image/*". */
+  accept?: string;
+  multiple?: boolean;
+  /** Largest file size in bytes. */
+  maxSize?: number;
+  /** Most files in the list. With 1, a new file replaces the old one. */
+  maxCount?: number;
+  /** Your own check; return a message to reject the file. */
+  validate?: (file: File) => string | null | undefined;
+  /** A large drop area, or a compact button. */
+  variant?: "dropzone" | "button";
+  /** Main text of the drop area or button. */
+  label?: React.ReactNode;
+  /** Hint under the label, e.g. "PNG or JPG, up to 5 MB". */
+  description?: React.ReactNode;
+  /** `picture` shows thumbnails for images. */
+  listType?: "text" | "picture";
+  /** Hide the file list (e.g. when you render your own). */
+  hideList?: boolean;
+  isDisabled?: boolean;
+  /** Name for form submission (the hidden file input). */
+  name?: string;
+  className?: string;
+  /** Extra classes for inner parts (`className` styles the outer element). */
+  classNames?: Partial<Record<UploadSlot, string>>;
+}
+
+let seq = 0;
+const newId = () => `sb-up-${Date.now().toString(36)}-${++seq}`;
+
+/** "1.2 MB" */
+export const formatBytes = (n: number) => {
+  if (n < 1024) return `${n} B`;
+  const units = ["KB", "MB", "GB"];
+  let v = n / 1024;
+  let u = 0;
+  while (v >= 1024 && u < units.length - 1) {
+    v /= 1024;
+    u++;
+  }
+  return `${v < 10 ? v.toFixed(1) : Math.round(v)} ${units[u]}`;
+};
+
+const matchesAccept = (file: File, accept?: string) => {
+  if (!accept) return true;
+  const name = file.name.toLowerCase();
+  const type = file.type.toLowerCase();
+  return accept
+    .split(",")
+    .map((t) => t.trim().toLowerCase())
+    .filter(Boolean)
+    .some((t) =>
+      t.startsWith(".")
+        ? name.endsWith(t)
+        : t.endsWith("/*")
+          ? type.startsWith(t.slice(0, -1))
+          : type === t,
+    );
+};
+
+const Svg = ({ d, size = 16 }: { d: string; size?: number }) => (
+  <svg viewBox="0 0 16 16" width={size} height={size} fill="none" aria-hidden>
+    <path
+      d={d}
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+const icon = {
+  upload:
+    "M8 10.5V2.5M5 5.5l3-3 3 3M2.5 10.5v1.5A1.5 1.5 0 0 0 4 13.5h8a1.5 1.5 0 0 0 1.5-1.5v-1.5",
+  file: "M9 1.75H4.5A1.25 1.25 0 0 0 3.25 3v10a1.25 1.25 0 0 0 1.25 1.25h7A1.25 1.25 0 0 0 12.75 13V5.5L9 1.75ZM9 1.75V5.5h3.75",
+  remove: "M4.5 4.5l7 7m0-7l-7 7",
+  retry: "M2.75 8a5.25 5.25 0 1 0 1.5-3.7M2.75 2.5v2.25H5",
+  done: "M3.5 8.5l3 3 6-7",
+};
+
+/** Pick or drop files, check them, and upload them with progress. */
+const Upload: React.FC<UploadProps> = ({
+  fileList,
+  defaultFileList = [],
+  onChange,
+  upload,
+  accept,
+  multiple = false,
+  maxSize,
+  maxCount,
+  validate,
+  variant = "dropzone",
+  label,
+  description,
+  listType = "text",
+  hideList = false,
+  isDisabled = false,
+  name,
+  className,
+  classNames,
+}) => {
+  const [files, setFiles] = useControllable(fileList, defaultFileList, onChange);
+  // the newest list, also written by handlers between renders (async uploads patch it)
+  const latest = useRef(files);
+  useLayoutEffect(() => {
+    latest.current = files;
+  }, [files]);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const controllers = useRef(new Map<string, AbortController>());
+  const objectUrls = useRef(new Set<string>());
+  const [dragging, setDragging] = useState(false);
+  const [announcement, setAnnouncement] = useState("");
+  const hintId = useId();
+
+  // stop uploads and free previews when unmounted
+  useEffect(() => {
+    const ctrls = controllers.current;
+    const urls = objectUrls.current;
+    return () => {
+      ctrls.forEach((c) => c.abort());
+      urls.forEach((u) => URL.revokeObjectURL(u));
+    };
+  }, []);
+
+  const patch = (id: string, change: Partial<UploadFile>) => {
+    const list = latest.current;
+    if (!list.some((f) => f.id === id)) return; // removed meanwhile
+    const next = list.map((f) => (f.id === id ? { ...f, ...change } : f));
+    latest.current = next;
+    setFiles(next);
+  };
+
+  const run = (item: UploadFile) => {
+    if (!upload || !item.file) return;
+    const ctrl = new AbortController();
+    controllers.current.set(item.id, ctrl);
+    upload(item.file, {
+      signal: ctrl.signal,
+      onProgress: (p) => patch(item.id, { progress: Math.max(0, Math.min(100, p)) }),
+    })
+      .then((url) => {
+        if (ctrl.signal.aborted) return;
+        patch(item.id, { status: "done", progress: 100, ...(url ? { url } : {}) });
+        setAnnouncement(`${item.name} uploaded`);
+      })
+      .catch((err: unknown) => {
+        if (ctrl.signal.aborted) return;
+        const error = err instanceof Error && err.message ? err.message : "Upload failed";
+        patch(item.id, { status: "error", error });
+        setAnnouncement(`${item.name} failed to upload: ${error}`);
+      })
+      .finally(() => controllers.current.delete(item.id));
+  };
+
+  const reason = (file: File): string | undefined => {
+    if (!matchesAccept(file, accept)) return "This file type isn't allowed";
+    if (maxSize !== undefined && file.size > maxSize) return `Larger than ${formatBytes(maxSize)}`;
+    return validate?.(file) ?? undefined;
+  };
+
+  const add = (picked: File[]) => {
+    if (isDisabled || picked.length === 0) return;
+    const chosen = multiple ? picked : picked.slice(0, 1);
+    let list = latest.current;
+    if (maxCount === 1) {
+      list.forEach((f) => remove(f.id, true));
+      list = [];
+    }
+    // only accepted files take up room; rejected ones stay listed with their reason
+    let room =
+      maxCount === undefined
+        ? Infinity
+        : maxCount - list.filter((f) => f.status !== "error").length;
+    const items: UploadFile[] = chosen.map((file) => {
+      const why = reason(file) ?? (room <= 0 ? `Only ${maxCount} files allowed` : undefined);
+      if (!why) room--;
+      let url: string | undefined;
+      if (
+        !why &&
+        listType === "picture" &&
+        file.type.startsWith("image/") &&
+        typeof URL.createObjectURL === "function"
+      ) {
+        url = URL.createObjectURL(file);
+        objectUrls.current.add(url);
+      }
+      return {
+        id: newId(),
+        name: file.name,
+        size: file.size,
+        type: file.type,
+        file,
+        url,
+        status: why ? "error" : upload ? "uploading" : "done",
+        progress: why || !upload ? undefined : 0,
+        error: why,
+      };
+    });
+    const next = [...list, ...items];
+    latest.current = next;
+    setFiles(next);
+    const rejected = items.filter((f) => f.status === "error");
+    if (rejected.length) setAnnouncement(rejected.map((f) => `${f.name}: ${f.error}`).join(". "));
+    items.filter((f) => f.status === "uploading").forEach(run);
+  };
+
+  const remove = (id: string, silent = false) => {
+    controllers.current.get(id)?.abort();
+    controllers.current.delete(id);
+    const gone = latest.current.find((f) => f.id === id);
+    if (gone?.url && objectUrls.current.has(gone.url)) {
+      URL.revokeObjectURL(gone.url);
+      objectUrls.current.delete(gone.url);
+    }
+    const next = latest.current.filter((f) => f.id !== id);
+    latest.current = next;
+    if (!silent) {
+      setFiles(next);
+      if (gone) setAnnouncement(`${gone.name} removed`);
+    }
+  };
+
+  const retry = (f: UploadFile) => {
+    patch(f.id, { status: "uploading", progress: 0, error: undefined });
+    run({ ...f, status: "uploading" });
+  };
+
+  const browse = () => {
+    if (!isDisabled) inputRef.current?.click();
+  };
+
+  const dropHandlers = {
+    onDragEnter: (e: React.DragEvent) => {
+      e.preventDefault();
+      if (!isDisabled) setDragging(true);
+    },
+    onDragOver: (e: React.DragEvent) => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = isDisabled ? "none" : "copy";
+    },
+    onDragLeave: (e: React.DragEvent) => {
+      if (!e.currentTarget.contains(e.relatedTarget as Node)) setDragging(false);
+    },
+    onDrop: (e: React.DragEvent) => {
+      e.preventDefault();
+      setDragging(false);
+      add(Array.from(e.dataTransfer.files));
+    },
+  };
+
+  const hint = description && (
+    <span id={hintId} className="text-tiny text-default-500">
+      {description}
+    </span>
+  );
+
+  return (
+    <div className={cx("sb flex w-full flex-col gap-3", className, classNames?.base)}>
+      <input
+        ref={inputRef}
+        type="file"
+        name={name}
+        accept={accept}
+        multiple={multiple}
+        disabled={isDisabled}
+        tabIndex={-1}
+        aria-hidden
+        className="sr-only"
+        onChange={(e) => {
+          add(Array.from(e.target.files ?? []));
+          e.target.value = ""; // pick the same file again after removing it
+        }}
+      />
+      {variant === "dropzone" ? (
+        <div {...dropHandlers} className="contents">
+          <button
+            type="button"
+            onClick={browse}
+            disabled={isDisabled}
+            aria-describedby={description ? hintId : undefined}
+            className={cx(
+              "flex w-full flex-col items-center gap-2 rounded-xl border-2 border-dashed px-6 py-8 text-center transition-colors",
+              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+              dragging
+                ? "border-primary bg-primary-50"
+                : "border-default-300 hover:border-default-400 hover:bg-default-50",
+              isDisabled && "cursor-not-allowed opacity-50",
+              classNames?.trigger,
+            )}
+          >
+            <span
+              className={cx(
+                "flex size-10 items-center justify-center rounded-full",
+                dragging ? "bg-primary-100 text-primary-700" : "bg-default-100 text-default-600",
+              )}
+            >
+              <Svg d={icon.upload} size={20} />
+            </span>
+            <span className="text-small font-medium text-foreground">
+              {label ?? (
+                <>
+                  {dragging ? "Drop to upload" : "Drop files here or "}
+                  {!dragging && (
+                    <span className="text-primary underline underline-offset-4">browse</span>
+                  )}
+                </>
+              )}
+            </span>
+            {hint}
+          </button>
+        </div>
+      ) : (
+        <div {...dropHandlers} className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={browse}
+            disabled={isDisabled}
+            aria-describedby={description ? hintId : undefined}
+            className={cx(
+              "inline-flex h-9 items-center gap-2 rounded-lg border-2 border-default-200 px-3 text-small font-medium text-foreground transition-colors hover:bg-default-100",
+              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+              dragging && "border-primary bg-primary-50",
+              isDisabled && "cursor-not-allowed opacity-50",
+              classNames?.trigger,
+            )}
+          >
+            <Svg d={icon.upload} />
+            {label ?? "Choose file"}
+          </button>
+          {hint}
+        </div>
+      )}
+
+      {!hideList && files.length > 0 && (
+        <ul className={cx("m-0 flex list-none flex-col gap-2 p-0", classNames?.list)}>
+          {files.map((f) => {
+            const failed = f.status === "error";
+            return (
+              <li
+                key={f.id}
+                className={cx(
+                  "flex items-center gap-3 rounded-lg border px-3 py-2 text-small",
+                  failed ? "border-danger-200 bg-danger-50" : "border-default-200 bg-content1",
+                  classNames?.item,
+                )}
+              >
+                {listType === "picture" && f.url && f.type.startsWith("image/") ? (
+                  <img src={f.url} alt="" className="size-10 shrink-0 rounded-md object-cover" />
+                ) : (
+                  <span
+                    className={cx(
+                      "flex shrink-0 items-center justify-center rounded-md",
+                      listType === "picture" ? "size-10 bg-default-100" : "",
+                      failed ? "text-danger-600" : "text-default-500",
+                    )}
+                  >
+                    <Svg d={icon.file} size={listType === "picture" ? 20 : 16} />
+                  </span>
+                )}
+                <div className="flex min-w-0 flex-1 flex-col gap-1">
+                  <div className="flex items-baseline gap-2">
+                    <span
+                      className={cx(
+                        "truncate font-medium",
+                        failed ? "text-danger-700" : "text-foreground",
+                      )}
+                    >
+                      {f.url && f.status === "done" && !f.url.startsWith("blob:") ? (
+                        <a
+                          href={f.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="underline-offset-4 hover:underline"
+                        >
+                          {f.name}
+                        </a>
+                      ) : (
+                        f.name
+                      )}
+                    </span>
+                    <span className="shrink-0 text-tiny tabular-nums text-default-500">
+                      {formatBytes(f.size)}
+                    </span>
+                  </div>
+                  {f.status === "uploading" && (
+                    <div
+                      role="progressbar"
+                      aria-label={`Uploading ${f.name}`}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={Math.round(f.progress ?? 0)}
+                      className="h-1 overflow-hidden rounded-full bg-default-200"
+                    >
+                      <div
+                        className="h-full rounded-full bg-primary transition-[width] duration-200"
+                        style={{ width: `${f.progress ?? 0}%` }}
+                      />
+                    </div>
+                  )}
+                  {failed && f.error && (
+                    <span className="text-tiny text-danger-700">{f.error}</span>
+                  )}
+                </div>
+                {f.status === "done" && (
+                  <span className="shrink-0 text-success-600" aria-label="Uploaded" role="img">
+                    <Svg d={icon.done} />
+                  </span>
+                )}
+                {failed && upload && f.file && !reason(f.file) && (
+                  <button
+                    type="button"
+                    aria-label={`Retry ${f.name}`}
+                    onClick={() => retry(f)}
+                    className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-danger-700 transition-colors hover:bg-danger-100 focus-visible:outline-2 focus-visible:outline-focus"
+                  >
+                    <Svg d={icon.retry} />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  aria-label={`Remove ${f.name}`}
+                  disabled={isDisabled}
+                  onClick={() => remove(f.id)}
+                  className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-default-500 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus disabled:opacity-50"
+                >
+                  <Svg d={icon.remove} />
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      <span role="status" className="sr-only">
+        {announcement}
+      </span>
+    </div>
+  );
+};
+
+export default Upload;

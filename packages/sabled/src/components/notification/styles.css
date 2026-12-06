@@ -1,0 +1,40 @@
+/* Utilities used by this component only (see styles/base.css). */
+@layer theme, base, components, utilities;
+@reference "../../styles/theme.css";
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+
+@media (prefers-reduced-motion: no-preference) {
+  .sb-notification {
+    animation: sb-notification-in 220ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  .sb-notification[data-exiting] {
+    animation: sb-notification-out 180ms ease-in forwards;
+  }
+  .sb-notification[data-from="right"] {
+    --sb-n-x: 1.5rem;
+  }
+  .sb-notification[data-from="left"] {
+    --sb-n-x: -1.5rem;
+  }
+  .sb-notification[data-from="top"] {
+    --sb-n-y: -1rem;
+  }
+  .sb-notification[data-from="bottom"] {
+    --sb-n-y: 1rem;
+  }
+}
+
+@keyframes sb-notification-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--sb-n-x, 0), var(--sb-n-y, 0));
+  }
+}
+
+@keyframes sb-notification-out {
+  to {
+    opacity: 0;
+    transform: translate(var(--sb-n-x, 0), var(--sb-n-y, 0)) scale(0.96);
+  }
+}
