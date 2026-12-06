@@ -7,4 +7,5 @@ export type {
   TooltipVariant,
   TooltipSize,
   TooltipSlot,
+  TooltipTrigger,
 } from "./Tooltip";

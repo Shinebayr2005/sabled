@@ -30,6 +30,7 @@ describe("Tooltip closeDelay", () => {
     advance(250);
     expect(screen.getByText("Hint")).toBeInTheDocument();
 
+    advance(100); // closeDelay ends: the exit animation starts (after a render)
     advance(1000);
     expect(screen.queryByText("Hint")).not.toBeInTheDocument();
   });

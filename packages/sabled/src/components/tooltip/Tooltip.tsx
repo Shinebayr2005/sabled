@@ -9,6 +9,7 @@ type TooltipAnimation = "scale" | "fade" | "slide" | "bounce";
 type TooltipColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger" | "info";
 type TooltipVariant = "solid" | "bordered" | "light" | "flat" | "shadow";
 type TooltipSize = "sm" | "md" | "lg";
+type TooltipTrigger = "hover" | "focus" | "click";
 
 /** Inner parts of Tooltip that `classNames` can style. */
 export type TooltipSlot = "base" | "content" | "arrow";
@@ -31,6 +32,16 @@ interface TooltipProps {
   maxWidth?: string;
   animationDuration?: number;
   exitDuration?: number;
+  /** Controlled open state. */
+  isOpen?: boolean;
+  /** Initial open state when uncontrolled. */
+  defaultOpen?: boolean;
+  /** Called when the tooltip wants to open or close (hover, focus, click, Escape). */
+  onOpenChange?: (open: boolean) => void;
+  /** What opens it: "hover" (hover + keyboard focus), "focus" only, or "click" (toggle). */
+  trigger?: TooltipTrigger;
+  /** Distance in px between the trigger and the tooltip. */
+  offset?: number;
 }
 
 const Tooltip: React.FC<TooltipProps> = ({
@@ -50,10 +61,22 @@ const Tooltip: React.FC<TooltipProps> = ({
   maxWidth = "210px",
   animationDuration,
   exitDuration,
+  isOpen,
+  defaultOpen = false,
+  onOpenChange,
+  trigger = "hover",
+  offset = 8,
 }) => {
-  const [visible, setVisible] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(defaultOpen);
+  const open = !isDisabled && (isOpen ?? internalOpen);
+  const setOpen = (next: boolean) => {
+    if (isOpen === undefined) setInternalOpen(next);
+    onOpenChange?.(next);
+  };
+  const [visible, setVisible] = useState(open);
   const [isAnimating, setIsAnimating] = useState(false);
   const [animationPhase, setAnimationPhase] = useState<"enter" | "exit" | "idle">("idle");
+  const mountedRef = useRef(false);
   const [actualPlacement] = useState<TooltipPlacement>(placement);
   const showTimeoutRef = useRef<number | null>(null);
   const hideTimeoutRef = useRef<number | null>(null);
@@ -205,34 +228,20 @@ const Tooltip: React.FC<TooltipProps> = ({
     );
   };
 
+  // Delayed open/close for hover and focus. They only change `open`; the
+  // effect below runs the enter/exit animations, so controlled and
+  // uncontrolled tooltips animate the same way.
   const show = () => {
     if (isDisabled) return;
-
-    // Clear any existing timeouts
-    if (hideTimeoutRef.current) {
-      clearTimeout(hideTimeoutRef.current);
-      hideTimeoutRef.current = null;
-    }
-
     // Pointer came back before closeDelay ran out: just stay open
     if (closeDelayTimeoutRef.current) {
       clearTimeout(closeDelayTimeoutRef.current);
       closeDelayTimeoutRef.current = null;
-      if (visible) return;
     }
-
-    if (showTimeoutRef.current) return; // Already showing
-
+    if (open || showTimeoutRef.current) return;
     showTimeoutRef.current = window.setTimeout(() => {
-      setVisible(true);
-      setIsAnimating(true);
-      setAnimationPhase("enter");
-
-      // Remove animation class after animation completes
-      animationTimeoutRef.current = window.setTimeout(() => {
-        setIsAnimating(false);
-        setAnimationPhase("idle");
-      }, getAnimationDuration("enter"));
+      showTimeoutRef.current = null;
+      setOpen(true);
     }, delay);
   };
 
@@ -241,32 +250,71 @@ const Tooltip: React.FC<TooltipProps> = ({
       clearTimeout(showTimeoutRef.current);
       showTimeoutRef.current = null;
     }
-
-    if (animationTimeoutRef.current) {
-      clearTimeout(animationTimeoutRef.current);
-      animationTimeoutRef.current = null;
+    if (!open || closeDelayTimeoutRef.current) return;
+    if (closeDelay > 0) {
+      closeDelayTimeoutRef.current = window.setTimeout(() => {
+        closeDelayTimeoutRef.current = null;
+        setOpen(false);
+      }, closeDelay);
+    } else {
+      setOpen(false);
     }
+  };
 
-    if (!visible || closeDelayTimeoutRef.current) return;
-
-    const startExit = () => {
-      closeDelayTimeoutRef.current = null;
-      setIsAnimating(true);
-      setAnimationPhase("exit");
-
+  // Run the enter/exit animation whenever `open` changes, whether it came
+  // from our own triggers or from a controlled `isOpen` prop.
+  useEffect(() => {
+    if (!mountedRef.current) {
+      mountedRef.current = true;
+      return;
+    }
+    /* eslint-disable react-hooks/set-state-in-effect -- syncing the animation with `open` */
+    setIsAnimating(true);
+    setAnimationPhase(open ? "enter" : "exit");
+    if (open) setVisible(true);
+    /* eslint-enable react-hooks/set-state-in-effect */
+    if (open) {
+      if (hideTimeoutRef.current) {
+        clearTimeout(hideTimeoutRef.current);
+        hideTimeoutRef.current = null;
+      }
+      animationTimeoutRef.current = window.setTimeout(() => {
+        setIsAnimating(false);
+        setAnimationPhase("idle");
+      }, getAnimationDuration("enter"));
+    } else {
+      if (animationTimeoutRef.current) {
+        clearTimeout(animationTimeoutRef.current);
+        animationTimeoutRef.current = null;
+      }
       hideTimeoutRef.current = window.setTimeout(() => {
+        hideTimeoutRef.current = null;
         setVisible(false);
         setIsAnimating(false);
         setAnimationPhase("idle");
       }, getAnimationDuration("exit"));
-    };
-
-    if (closeDelay > 0) {
-      closeDelayTimeoutRef.current = window.setTimeout(startExit, closeDelay);
-    } else {
-      startExit();
     }
-  };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  // Escape always dismisses (WCAG 1.4.13); click-triggered tooltips also
+  // close on a press outside the trigger.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    const onPointer = (e: PointerEvent) => {
+      if (!triggerRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    if (trigger === "click") document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, trigger]);
 
   // Cleanup timeouts on unmount
   useEffect(() => {
@@ -282,7 +330,7 @@ const Tooltip: React.FC<TooltipProps> = ({
   // clip it) and placed against the trigger's viewport rect. `translate` is
   // used instead of `transform` so it doesn't fight the scale animations.
   const anchorRect = useAnchorRect(triggerRef, visible);
-  const GAP = 8;
+  const GAP = offset;
   const getPositionStyle = (): React.CSSProperties => {
     if (!anchorRect) return { position: "fixed", visibility: "hidden" };
     const { top, bottom, left, right, width, height } = anchorRect;
@@ -370,13 +418,17 @@ const Tooltip: React.FC<TooltipProps> = ({
     : children;
 
   return (
+    // Keyboard users reach the click trigger through the focusable child:
+    // Enter/Space on a button fires a click that bubbles up here.
+    // eslint-disable-next-line jsx-a11y/click-events-have-key-events
     <span
       aria-describedby={childIsElement ? undefined : describedBy}
       className="relative inline-block max-w-max"
-      onMouseEnter={show}
-      onMouseLeave={hide}
-      onFocus={show}
-      onBlur={hide}
+      onMouseEnter={trigger === "hover" ? show : undefined}
+      onMouseLeave={trigger === "hover" ? hide : undefined}
+      onFocus={trigger !== "click" ? show : undefined}
+      onBlur={trigger !== "click" ? hide : undefined}
+      onClick={trigger === "click" && !isDisabled ? () => setOpen(!open) : undefined}
       ref={triggerRef}
     >
       <span className="inline-block">{describedChild}</span>
@@ -431,6 +483,7 @@ export type {
   TooltipColor,
   TooltipVariant,
   TooltipSize,
+  TooltipTrigger,
 };
 
 // Set display name for debugging

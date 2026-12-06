@@ -1,8 +1,8 @@
 // Props added after comparing each component with antd + HeroUI (0.4.x).
 import React from "react";
 import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
-import { Badge, Button, Checkbox, Input } from "../src";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { Badge, Button, Checkbox, Input, Tooltip } from "../src";
 
 describe("Button", () => {
   it("isIconOnly makes a square button", () => {
@@ -144,5 +144,84 @@ describe("Checkbox", () => {
     );
     expect(screen.getByRole("checkbox", { name: "I accept the terms" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "terms" })).toBeInTheDocument();
+  });
+});
+
+describe("Tooltip", () => {
+  const flush = (ms = 1000) =>
+    act(() => {
+      vi.advanceTimersByTime(ms);
+    });
+
+  it("isOpen controls visibility", () => {
+    vi.useFakeTimers();
+    const { rerender } = render(
+      <Tooltip content="Hint" isOpen>
+        <button type="button">T</button>
+      </Tooltip>,
+    );
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Hint");
+    rerender(
+      <Tooltip content="Hint" isOpen={false}>
+        <button type="button">T</button>
+      </Tooltip>,
+    );
+    flush();
+    expect(screen.queryByRole("tooltip")).toBeNull();
+    vi.useRealTimers();
+  });
+
+  it("controlled: hover asks via onOpenChange but does not open by itself", () => {
+    vi.useFakeTimers();
+    const onOpenChange = vi.fn();
+    render(
+      <Tooltip content="Hint" isOpen={false} onOpenChange={onOpenChange} delay={0}>
+        <button type="button">T</button>
+      </Tooltip>,
+    );
+    fireEvent.mouseEnter(screen.getByRole("button").parentElement!);
+    flush(10);
+    expect(onOpenChange).toHaveBeenCalledWith(true);
+    expect(screen.queryByRole("tooltip")).toBeNull();
+    vi.useRealTimers();
+  });
+
+  it('trigger="click" toggles and closes on outside press', () => {
+    vi.useFakeTimers();
+    render(
+      <>
+        <Tooltip content="Hint" trigger="click">
+          <button type="button">T</button>
+        </Tooltip>
+        <p>outside</p>
+      </>,
+    );
+    const btn = screen.getByRole("button");
+    fireEvent.mouseEnter(btn.parentElement!);
+    flush();
+    expect(screen.queryByRole("tooltip")).toBeNull(); // hover does nothing
+    fireEvent.click(btn);
+    flush(50); // position is measured on the next frame
+    expect(screen.getByRole("tooltip")).toBeInTheDocument();
+    fireEvent.pointerDown(screen.getByText("outside"));
+    flush();
+    expect(screen.queryByRole("tooltip")).toBeNull();
+    vi.useRealTimers();
+  });
+
+  it("Escape dismisses it", () => {
+    vi.useFakeTimers();
+    const onOpenChange = vi.fn();
+    render(
+      <Tooltip content="Hint" defaultOpen onOpenChange={onOpenChange}>
+        <button type="button">T</button>
+      </Tooltip>,
+    );
+    expect(screen.getByRole("tooltip")).toBeInTheDocument();
+    fireEvent.keyDown(document, { key: "Escape" });
+    flush();
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+    expect(screen.queryByRole("tooltip")).toBeNull();
+    vi.useRealTimers();
   });
 });
