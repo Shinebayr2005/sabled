@@ -22,6 +22,11 @@ const PAGES = [
   "pagination",
   "popover",
   "dropdown",
+  "number-input",
+  "slider",
+  "upload",
+  "drawer",
+  "notification",
 ];
 
 for (const theme of ["light", "dark"] as const) {

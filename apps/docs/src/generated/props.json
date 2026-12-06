@@ -959,6 +959,92 @@
       "description": ""
     }
   ],
+  "Drawer": [
+    {
+      "name": "isOpen",
+      "type": "boolean",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible name when there is no `title`."
+    },
+    {
+      "name": "backdrop",
+      "type": "\"opaque\" | \"blur\" | \"transparent\"",
+      "default": "\"opaque\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<DrawerSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts (`className` styles the panel)."
+    },
+    {
+      "name": "closeOnEscape",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "closeOnOverlayClick",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Actions at the bottom, e.g. Cancel and Save."
+    },
+    {
+      "name": "placement",
+      "type": "\"left\" | \"right\" | \"top\" | \"bottom\"",
+      "default": "\"right\"",
+      "required": false,
+      "description": "The edge it slides in from."
+    },
+    {
+      "name": "showCloseButton",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\" | \"full\" | \"xl\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": "Width (left/right) or height (top/bottom)."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    }
+  ],
   "Dropdown": [
     {
       "name": "children",
@@ -1051,7 +1137,7 @@
     },
     {
       "name": "placement",
-      "type": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"top-start\" | \"bottom-start\" | \"left-start\" | \"right-start\" | \"top-end\" | \"bottom-end\" | \"left-end\" | \"right-end\"",
+      "type": "\"left\" | \"right\" | \"top\" | \"bottom\" | \"left-start\" | \"right-start\" | \"top-start\" | \"bottom-start\" | \"left-end\" | \"right-end\" | \"top-end\" | \"bottom-end\"",
       "default": "\"bottom-start\"",
       "required": false,
       "description": "Preferred side; flips when there isn't room."
@@ -1411,7 +1497,7 @@
     },
     {
       "name": "backdrop",
-      "type": "\"blur\" | \"opaque\" | \"transparent\"",
+      "type": "\"opaque\" | \"blur\" | \"transparent\"",
       "default": "\"blur\"",
       "required": false,
       "description": "Backdrop look: \"blur\" (default), \"opaque\" (dim, no blur) or \"transparent\"."
@@ -1480,6 +1566,156 @@
     {
       "name": "title",
       "type": "ReactNode",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "NumberInput": [
+    {
+      "name": "classNames",
+      "type": "Partial<Record<NumberInputSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts (`className` styles the outer element)."
+    },
+    {
+      "name": "defaultValue",
+      "type": "null | number",
+      "default": "null",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "endContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "errorMessage",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "formatOptions",
+      "type": "NumberFormatOptions",
+      "required": false,
+      "description": "How the value is shown when the field isn't focused, e.g. currency or percent."
+    },
+    {
+      "name": "hideStepper",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Hide the + and − buttons (the arrow keys still work)."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isInvalid",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isReadOnly",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isRequired",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "description": "Locale for formatting and parsing (defaults to the browser's)."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: number | null) => void",
+      "required": false,
+      "description": "Called with the new number (or `null` when cleared)."
+    },
+    {
+      "name": "precision",
+      "type": "number",
+      "required": false,
+      "description": "Decimal places the value is rounded to. Defaults to the decimals of `step`."
+    },
+    {
+      "name": "radius",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "startContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "default": "1",
+      "required": false,
+      "description": "Amount added by the arrows and the stepper buttons. Shift or Page Up/Down moves 10 steps."
+    },
+    {
+      "name": "value",
+      "type": "null | number",
+      "required": false,
+      "description": "Controlled value; `null` is empty."
+    },
+    {
+      "name": "variant",
+      "type": "\"bordered\" | \"flat\" | \"faded\"",
+      "default": "\"flat\"",
       "required": false,
       "description": ""
     }
@@ -1666,7 +1902,7 @@
     },
     {
       "name": "placement",
-      "type": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"top-start\" | \"bottom-start\" | \"left-start\" | \"right-start\" | \"top-end\" | \"bottom-end\" | \"left-end\" | \"right-end\"",
+      "type": "\"left\" | \"right\" | \"top\" | \"bottom\" | \"left-start\" | \"right-start\" | \"top-start\" | \"bottom-start\" | \"left-end\" | \"right-end\" | \"top-end\" | \"bottom-end\"",
       "default": "\"bottom\"",
       "required": false,
       "description": "Preferred side; flips when there isn't room."
@@ -2260,6 +2496,144 @@
       "description": ""
     }
   ],
+  "Slider": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible name when there is no visible `label`."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<SliderSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts (`className` styles the outer element)."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"primary\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "number | [number, number]",
+      "required": false,
+      "description": "Initial value when uncontrolled; pass a pair for a range."
+    },
+    {
+      "name": "formatOptions",
+      "type": "NumberFormatOptions",
+      "required": false,
+      "description": "How values are written (label, tooltip, screen readers), e.g. currency."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "marks",
+      "type": "SliderMark[]",
+      "required": false,
+      "description": "Points on the track, optionally labelled."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "100",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "default": "0",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Submit with forms: one hidden input per thumb."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: SliderValue) => void",
+      "required": false,
+      "description": "Called while dragging or stepping."
+    },
+    {
+      "name": "onChangeEnd",
+      "type": "(value: SliderValue) => void",
+      "required": false,
+      "description": "Called once the change is finished (pointer up, key press)."
+    },
+    {
+      "name": "showSteps",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Draw a dot for every step."
+    },
+    {
+      "name": "showTooltip",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Show the value above the thumb while it's dragged or focused."
+    },
+    {
+      "name": "showValue",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Show the current value next to the label."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "default": "1",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "thumbLabels",
+      "type": "[string, string]",
+      "default": "[\"Minimum\", \"Maximum\"]",
+      "required": false,
+      "description": "Accessible names of the thumbs for a range (defaults to \"Minimum\" and \"Maximum\")."
+    },
+    {
+      "name": "value",
+      "type": "number | [number, number]",
+      "required": false,
+      "description": "Controlled value: a number, or `[start, end]` for a range."
+    }
+  ],
   "Spinner": [
     {
       "name": "aria-label",
@@ -2777,7 +3151,7 @@
     },
     {
       "name": "placement",
-      "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+      "type": "\"left\" | \"right\" | \"top\" | \"bottom\"",
       "default": "\"top\"",
       "required": false,
       "description": ""
@@ -2809,6 +3183,122 @@
       "default": "\"solid\"",
       "required": false,
       "description": ""
+    }
+  ],
+  "Upload": [
+    {
+      "name": "accept",
+      "type": "string",
+      "required": false,
+      "description": "File types, as for `<input accept>`: \".pdf,image/*\"."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<UploadSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts (`className` styles the outer element)."
+    },
+    {
+      "name": "defaultFileList",
+      "type": "UploadFile[]",
+      "default": "[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Hint under the label, e.g. \"PNG or JPG, up to 5 MB\"."
+    },
+    {
+      "name": "fileList",
+      "type": "UploadFile[]",
+      "required": false,
+      "description": "Controlled list of files."
+    },
+    {
+      "name": "hideList",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Hide the file list (e.g. when you render your own)."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Main text of the drop area or button."
+    },
+    {
+      "name": "listType",
+      "type": "\"text\" | \"picture\"",
+      "default": "\"text\"",
+      "required": false,
+      "description": "`picture` shows thumbnails for images."
+    },
+    {
+      "name": "maxCount",
+      "type": "number",
+      "required": false,
+      "description": "Most files in the list. With 1, a new file replaces the old one."
+    },
+    {
+      "name": "maxSize",
+      "type": "number",
+      "required": false,
+      "description": "Largest file size in bytes."
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Name for form submission (the hidden file input)."
+    },
+    {
+      "name": "onChange",
+      "type": "(files: UploadFile[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "upload",
+      "type": "(file: File, ctx: UploadContext) => Promise<string | void>",
+      "required": false,
+      "description": "Upload one file. Resolve when done (optionally with its URL), throw to fail\n(the error's message is shown). Without it, picked files are just listed."
+    },
+    {
+      "name": "validate",
+      "type": "(file: File) => string | null | undefined",
+      "required": false,
+      "description": "Your own check; return a message to reject the file."
+    },
+    {
+      "name": "variant",
+      "type": "\"button\" | \"dropzone\"",
+      "default": "\"dropzone\"",
+      "required": false,
+      "description": "A large drop area, or a compact button."
     }
   ]
 }

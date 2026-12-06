@@ -103,7 +103,7 @@ const PopoverDocs = () => (
     <Section title="On hover">
       <Example
         code={`<Popover trigger="hover" content={<ProfileCard />} aria-label="Ada Lovelace">
-  <Button variant="light">@ada</Button>
+  <Button variant="ghost">@ada</Button>
 </Popover>`}
       >
         <Popover
@@ -122,7 +122,7 @@ const PopoverDocs = () => (
             </div>
           }
         >
-          <Button variant="light">@ada</Button>
+          <Button variant="ghost">@ada</Button>
         </Popover>
       </Example>
     </Section>

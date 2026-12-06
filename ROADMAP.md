@@ -183,7 +183,7 @@ Console алдаа, хэвтээ overflow аль ч хуудсанд алга. �
 
 - [x] **Wave 1:** Divider, Skeleton, Chip, Alert, Empty, Switch (тус бүр 2.5–3.9 kB brotli)
 - [x] **Wave 2:** Tabs, Accordion, Popover, Pagination, Dropdown (тус бүр 3.9–5.3 kB; floating байрлал, dismiss, controlled state-ийн нийтлэг hook)
-- [ ] **Wave 3:** Drawer, Notification, NumberInput, Slider, Upload
+- [x] **Wave 3:** Drawer, Notification, NumberInput, Slider, Upload (тус бүр 4.7–5.7 kB; Upload нь өөрийн `upload()` функц, progress, retry, abort)
 - [ ] **Wave 4:** Form, Table, DatePicker, Steps, Tree; дэд компонент (CheckboxGroup, AvatarGroup, ButtonGroup)
 
 ### Алхам 7.5 — Docs-ийн шинэ дизайн (0.6-аас өмнө)

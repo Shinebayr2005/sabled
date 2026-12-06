@@ -432,6 +432,28 @@
       "id": "api-reference"
     }
   ],
+  "drawer": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Placement",
+      "id": "placement"
+    },
+    {
+      "title": "Size, backdrop and closing",
+      "id": "size-backdrop-and-closing"
+    },
+    {
+      "title": "Accessibility",
+      "id": "accessibility"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "dropdown": [
     {
       "title": "Basic Usage",
@@ -624,6 +646,62 @@
     {
       "title": "Placement, Scrolling and Backdrop",
       "id": "placement-scrolling-and-backdrop"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "notification": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "With an action",
+      "id": "with-an-action"
+    },
+    {
+      "title": "Update in place",
+      "id": "update-in-place"
+    },
+    {
+      "title": "Placement",
+      "id": "placement"
+    },
+    {
+      "title": "Accessibility",
+      "id": "accessibility"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "numberinput": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Formatting",
+      "id": "formatting"
+    },
+    {
+      "title": "Controlled",
+      "id": "controlled"
+    },
+    {
+      "title": "Variants and sizes",
+      "id": "variants-and-sizes"
+    },
+    {
+      "title": "States",
+      "id": "states"
+    },
+    {
+      "title": "Accessibility",
+      "id": "accessibility"
     },
     {
       "title": "API Reference",
@@ -851,6 +929,36 @@
       "id": "api-reference"
     }
   ],
+  "slider": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Range",
+      "id": "range"
+    },
+    {
+      "title": "Marks and steps",
+      "id": "marks-and-steps"
+    },
+    {
+      "title": "Controlled",
+      "id": "controlled"
+    },
+    {
+      "title": "Colors and sizes",
+      "id": "colors-and-sizes"
+    },
+    {
+      "title": "Accessibility",
+      "id": "accessibility"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "spinner": [
     {
       "title": "Basic Usage",
@@ -1050,6 +1158,36 @@
     {
       "title": "Controlled",
       "id": "controlled"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "upload": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Button",
+      "id": "button"
+    },
+    {
+      "title": "Pictures",
+      "id": "pictures"
+    },
+    {
+      "title": "Validation",
+      "id": "validation"
+    },
+    {
+      "title": "Controlled",
+      "id": "controlled"
+    },
+    {
+      "title": "Accessibility",
+      "id": "accessibility"
     },
     {
       "title": "API Reference",

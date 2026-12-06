@@ -39,6 +39,33 @@ for (const theme of ["light", "dark"] as const) {
       expect(await axe(page)).toEqual([]);
     });
 
+    test("drawer traps focus, passes axe and closes with Escape", async ({ page }) => {
+      await openDocs(page, "drawer", theme);
+      const trigger = page.getByRole("button", { name: "Filters", exact: true });
+      await trigger.click();
+      const dialog = page.getByRole("dialog", { name: "Filters" });
+      await expect(dialog).toBeVisible();
+      await page.waitForTimeout(300); // slide-in
+      const box = (await dialog.boundingBox())!;
+      expect(Math.round(box.x + box.width)).toBe(page.viewportSize()!.width);
+      for (let i = 0; i < 12; i++) await page.keyboard.press("Tab");
+      expect(await dialog.evaluate((d) => d.contains(document.activeElement))).toBe(true);
+      expect(await axe(page)).toEqual([]);
+      await page.keyboard.press("Escape");
+      await expect(dialog).toBeHidden();
+      await expect(trigger).toBeFocused();
+    });
+
+    test("notification shows, passes axe and closes", async ({ page }) => {
+      await openDocs(page, "notification", theme);
+      await page.getByRole("button", { name: "Delete file" }).click();
+      const region = page.getByRole("region", { name: "Notifications" });
+      await expect(region.getByText("File deleted")).toBeVisible();
+      expect(await axe(page)).toEqual([]);
+      await region.getByRole("button", { name: "Undo" }).click();
+      await expect(region.getByText("File deleted")).toBeHidden();
+    });
+
     test("tabs cursor follows the selection", async ({ page }) => {
       await openDocs(page, "tabs", theme);
       const list = page.getByRole("tablist", { name: "Dashboard" });

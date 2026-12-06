@@ -10,6 +10,8 @@ export interface DocPage {
   description: string;
   /** Component name in props.json, for search. */
   component?: string;
+  /** What the import line shows, when it is not the title (e.g. a function). */
+  importName?: string;
   /** Library source folder, for the "Source" link. */
   source?: string;
   Page: LazyExoticComponent<ComponentType>;
@@ -110,6 +112,24 @@ export const groups: DocGroup[] = [
         "Switch",
         "Turn a setting on or off right away, with an optional loading state.",
         () => import("./pages/components/SwitchDocs"),
+      ),
+      c(
+        "number-input",
+        "NumberInput",
+        "A field for numbers with steppers, keyboard stepping, limits and locale formatting.",
+        () => import("./pages/components/NumberInputDocs"),
+      ),
+      c(
+        "slider",
+        "Slider",
+        "Pick a number or a range by dragging along a track, with marks and formatted values.",
+        () => import("./pages/components/SliderDocs"),
+      ),
+      c(
+        "upload",
+        "Upload",
+        "Pick or drop files, check them, and upload them with progress and retry.",
+        () => import("./pages/components/UploadDocs"),
       ),
     ],
   },
@@ -217,11 +237,26 @@ export const groups: DocGroup[] = [
         () => import("./pages/components/ModalDocs"),
       ),
       c(
+        "drawer",
+        "Drawer",
+        "A panel that slides in from an edge, for filters, details or a form beside the page.",
+        () => import("./pages/components/DrawerDocs"),
+      ),
+      c(
         "message",
         "Message",
         "Short toast notifications called from anywhere with message(), including promise states.",
         () => import("./pages/components/MessageDocs"),
       ),
+      {
+        ...c(
+          "notification",
+          "Notification",
+          "Cards with a title, description and actions, opened from anywhere with notification().",
+          () => import("./pages/components/NotificationDocs"),
+        ),
+        importName: "notification",
+      },
       c(
         "confirm",
         "Confirm",

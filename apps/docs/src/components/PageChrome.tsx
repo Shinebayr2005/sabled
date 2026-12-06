@@ -61,7 +61,9 @@ export const PageHeader = ({ page }: { page: DocPage }) => {
       </p>
       {page.component && (
         <div className="mt-6 flex flex-wrap items-center gap-2">
-          <ImportLine name={page.id === "radio" ? "RadioGroup, Radio" : page.title} />
+          <ImportLine
+            name={page.importName ?? (page.id === "radio" ? "RadioGroup, Radio" : page.title)}
+          />
           <a
             href={`${REPO}/tree/main/${page.source}`}
             target="_blank"
