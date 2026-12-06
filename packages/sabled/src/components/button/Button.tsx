@@ -1,6 +1,8 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useRef } from "react";
+import { useButtonGroup } from "./context";
+import { useFormSubmitting } from "../form/context";
 
 /** Most ripples kept alive at once, so spam-clicking stays cheap. */
 const MAX_RIPPLES = 3;
@@ -94,12 +96,12 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
       children,
-      variant = "solid",
-      color = "default",
-      size = "md",
-      radius = "md",
+      variant: variantProp,
+      color: colorProp,
+      size: sizeProp,
+      radius: radiusProp,
       disabled: disabledProp = false,
-      isDisabled = false,
+      isDisabled: isDisabledProp = false,
       loading: loadingProp = false,
       isLoading = false,
       isIconOnly = false,
@@ -118,8 +120,17 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref,
   ) => {
+    // inside a ButtonGroup, unset props come from the group
+    const group = useButtonGroup();
+    const variant = variantProp ?? group?.variant ?? "solid";
+    const color = colorProp ?? group?.color ?? "default";
+    const size = sizeProp ?? group?.size ?? "md";
+    const radius = radiusProp ?? group?.radius ?? "md";
+    const isDisabled = isDisabledProp || !!group?.isDisabled;
     const disabled = disabledProp || isDisabled;
-    const loading = loadingProp || isLoading;
+    // a submit button shows loading while its <Form>'s async onSubmit runs
+    const submitting = useFormSubmitting();
+    const loading = loadingProp || isLoading || (type === "submit" && submitting);
     const rippleLayerRef = useRef<HTMLSpanElement>(null);
     const { onPointerDown, ...buttonProps } = rest;
 

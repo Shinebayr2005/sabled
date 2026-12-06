@@ -1,0 +1,194 @@
+import "../../styles/base.css";
+import "./styles.css";
+import React from "react";
+import { cx } from "../../utils/cx";
+import { useControllable } from "../../hooks/useControllable";
+
+export type StepStatus = "wait" | "process" | "finish" | "error";
+
+export interface StepItem {
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  /** Replaces the number in the circle. */
+  icon?: React.ReactNode;
+  /** Can't be clicked, even when the steps are navigable. */
+  isDisabled?: boolean;
+}
+
+/** Inner parts of Steps that `classNames` can style. */
+export type StepsSlot = "base" | "item" | "indicator" | "title" | "description" | "connector";
+
+export interface StepsProps {
+  items: StepItem[];
+  /** Index of the current step (controlled). */
+  current?: number;
+  defaultCurrent?: number;
+  /** Makes steps clickable: called with the index of the step chosen. */
+  onChange?: (index: number) => void;
+  /** State of the current step: `error` marks it red, `finish` marks it done. */
+  status?: "process" | "error" | "finish";
+  /** `horizontal` stacks vertically on narrow screens. */
+  orientation?: "horizontal" | "vertical";
+  size?: "sm" | "md";
+  /** Names the list for screen readers. */
+  "aria-label"?: string;
+  className?: string;
+  /** Extra classes for inner parts (`className` styles the outer element). */
+  classNames?: Partial<Record<StepsSlot, string>>;
+}
+
+const statusText: Record<StepStatus, string> = {
+  finish: "completed",
+  process: "current",
+  error: "error",
+  wait: "not started",
+};
+
+const indicatorTone: Record<StepStatus, string> = {
+  finish: "border-primary bg-primary-50 text-primary-700",
+  process: "border-primary bg-primary text-primary-foreground",
+  error: "border-danger bg-danger text-danger-foreground",
+  wait: "border-default-300 bg-content1 text-default-500",
+};
+
+const check = (
+  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden>
+    <path
+      d="M3.5 8.5l3 3 6-7"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+const cross = (
+  <svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden>
+    <path d="M4 4l8 8m0-8l-8 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+  </svg>
+);
+
+/** Show where someone is in a sequence of steps, such as a checkout or a setup wizard. */
+const Steps: React.FC<StepsProps> = ({
+  items,
+  current: currentProp,
+  defaultCurrent = 0,
+  onChange,
+  status = "process",
+  orientation = "horizontal",
+  size = "md",
+  "aria-label": ariaLabel = "Progress",
+  className,
+  classNames,
+}) => {
+  const [current, setCurrent] = useControllable(currentProp, defaultCurrent, onChange);
+  const vertical = orientation === "vertical";
+  const dot = size === "sm" ? "size-6 text-tiny" : "size-8 text-small";
+
+  const stateOf = (i: number): StepStatus =>
+    i < current ? "finish" : i > current ? "wait" : status;
+
+  return (
+    <nav aria-label={ariaLabel} className={cx("sb w-full", className, classNames?.base)}>
+      <ol
+        className={cx(
+          "m-0 flex list-none p-0",
+          vertical ? "flex-col" : "flex-col gap-0 sm:flex-row sm:gap-3",
+        )}
+      >
+        {items.map((item, i) => {
+          const state = stateOf(i);
+          const last = i === items.length - 1;
+          const clickable = !!onChange && !item.isDisabled && i !== current;
+          const Tag = onChange ? "button" : "div";
+          return (
+            <li
+              key={i}
+              className={cx(
+                "relative flex",
+                vertical ? "flex-col" : "flex-col sm:min-w-0 sm:flex-row sm:items-start sm:gap-3",
+                !last && !vertical && "sm:flex-1",
+                classNames?.item,
+              )}
+            >
+              <Tag
+                {...(onChange
+                  ? {
+                      type: "button" as const,
+                      disabled: item.isDisabled,
+                      onClick: () => clickable && setCurrent(i),
+                    }
+                  : {})}
+                aria-current={i === current ? "step" : undefined}
+                className={cx(
+                  "group flex min-w-0 items-start gap-3 rounded-lg text-start outline-none",
+                  onChange && "focus-visible:ring-2 focus-visible:ring-focus",
+                  clickable && "cursor-pointer",
+                  item.isDisabled && "cursor-not-allowed opacity-50",
+                )}
+              >
+                <span
+                  className={cx(
+                    "flex shrink-0 items-center justify-center rounded-full border-2 font-semibold transition-colors",
+                    dot,
+                    indicatorTone[state],
+                    clickable && state === "wait" && "group-hover:border-primary",
+                    classNames?.indicator,
+                  )}
+                >
+                  {item.icon ?? (state === "finish" ? check : state === "error" ? cross : i + 1)}
+                </span>
+                <span className={cx("flex min-w-0 flex-col", size === "sm" ? "pt-0.5" : "pt-1")}>
+                  <span
+                    className={cx(
+                      "font-medium leading-5",
+                      size === "sm" ? "text-tiny" : "text-small",
+                      state === "error"
+                        ? "text-danger-600"
+                        : state === "wait"
+                          ? "text-default-500"
+                          : "text-foreground",
+                      clickable && "group-hover:text-primary",
+                      classNames?.title,
+                    )}
+                  >
+                    {item.title}
+                    <span className="sr-only">{`, ${statusText[state]}`}</span>
+                  </span>
+                  {item.description && (
+                    <span
+                      className={cx(
+                        "mt-0.5 text-tiny leading-4 text-default-500",
+                        classNames?.description,
+                      )}
+                    >
+                      {item.description}
+                    </span>
+                  )}
+                </span>
+              </Tag>
+              {!last && (
+                <span
+                  aria-hidden
+                  className={cx(
+                    "shrink-0 rounded-full transition-colors",
+                    i < current ? "bg-primary" : "bg-default-200",
+                    // vertical: a line under the circle; horizontal: fills the gap to the next step
+                    vertical
+                      ? "my-1 min-h-6 w-0.5"
+                      : "my-1 min-h-6 w-0.5 sm:mx-0 sm:my-0 sm:h-0.5 sm:min-h-0 sm:w-auto sm:min-w-6 sm:flex-1",
+                    size === "sm" ? "ms-[11px] sm:mt-[11px]" : "ms-[15px] sm:mt-[15px]",
+                    !vertical && "sm:ms-0",
+                    classNames?.connector,
+                  )}
+                />
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+};
+
+export default Steps;

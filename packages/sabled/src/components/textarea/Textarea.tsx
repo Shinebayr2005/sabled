@@ -1,6 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useId, useState } from "react";
+import { useFormField } from "../form/context";
 
 export type TextareaVariant = "flat" | "faded" | "bordered" | "underlined";
 export type TextareaSize = "sm" | "md" | "lg";
@@ -46,8 +47,8 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       radius = "md",
       label,
       description,
-      errorMessage,
-      isInvalid = false,
+      errorMessage: errorMessageProp,
+      isInvalid: isInvalidProp = false,
       isRequired = false,
       isDisabled = false,
       isReadOnly = false,
@@ -70,6 +71,10 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     },
     ref,
   ) => {
+    // inside a <Form>, the form can mark this field invalid by its name
+    const field = useFormField(props.name);
+    const isInvalid = isInvalidProp || !!field.error;
+    const errorMessage = field.error ?? errorMessageProp;
     const [focused, setFocused] = useState(false);
     const [internalValue, setInternalValue] = useState(value ?? defaultValue ?? "");
     const generatedId = useId();
@@ -167,6 +172,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       if (value === undefined) {
         setInternalValue(newValue);
       }
+      field.clear();
       onChange?.(e);
       onValueChange?.(newValue);
     };

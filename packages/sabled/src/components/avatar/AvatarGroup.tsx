@@ -1,0 +1,95 @@
+import "../../styles/base.css";
+import "./styles.css";
+import React from "react";
+import { cx } from "../../utils/cx";
+import type { AvatarProps, AvatarRadius, AvatarSize } from "./Avatar";
+
+export interface AvatarGroupProps {
+  /** `<Avatar>` elements. */
+  children: React.ReactNode;
+  /** Most avatars shown; the rest become a "+N" count. */
+  max?: number;
+  /** The real number of people, when you only pass some of them. */
+  total?: number;
+  /** Size for every avatar in the group. */
+  size?: AvatarSize;
+  radius?: AvatarRadius;
+  /** Lay avatars side by side with a gap instead of overlapping. */
+  isGrid?: boolean;
+  /** Draw the "+N" yourself. */
+  renderCount?: (count: number) => React.ReactNode;
+  /** Names the group for screen readers, e.g. "Project members". */
+  "aria-label"?: string;
+  className?: string;
+}
+
+const countSize: Record<AvatarSize, string> = {
+  sm: "w-8 h-8 text-xs",
+  md: "w-10 h-10 text-sm",
+  lg: "w-14 h-14 text-base",
+};
+const overlap: Record<AvatarSize, string> = { sm: "-ms-2", md: "-ms-2.5", lg: "-ms-3.5" };
+const radiusClass: Record<AvatarRadius, string> = {
+  none: "rounded-none",
+  sm: "rounded-sm",
+  md: "rounded-md",
+  lg: "rounded-lg",
+  full: "rounded-full",
+};
+
+/** A row of avatars that overlap, with a count for the people that don't fit. */
+const AvatarGroup: React.FC<AvatarGroupProps> = ({
+  children,
+  max = 5,
+  total,
+  size = "md",
+  radius = "full",
+  isGrid = false,
+  renderCount,
+  "aria-label": ariaLabel,
+  className,
+}) => {
+  const items = React.Children.toArray(children).filter(
+    React.isValidElement,
+  ) as React.ReactElement<AvatarProps>[];
+  const shown = items.slice(0, max);
+  const extra = (total ?? items.length) - shown.length;
+  // a ring in the page colour separates overlapping avatars
+  const gapRing = isGrid ? "" : "ring-2 ring-background";
+
+  return (
+    <div
+      role="group"
+      aria-label={ariaLabel}
+      className={cx("sb flex items-center", isGrid ? "flex-wrap gap-2" : "", className)}
+    >
+      {shown.map((child, i) =>
+        React.cloneElement(child, {
+          size: child.props.size ?? size,
+          radius: child.props.radius ?? radius,
+          className: cx(child.props.className, gapRing, !isGrid && i > 0 && overlap[size]),
+        }),
+      )}
+      {extra > 0 &&
+        (renderCount ? (
+          renderCount(extra)
+        ) : (
+          <span
+            role="img"
+            aria-label={`${extra} more`}
+            className={cx(
+              "inline-flex shrink-0 items-center justify-center bg-default-100 font-medium text-default-700",
+              countSize[size],
+              radiusClass[radius],
+              gapRing,
+              !isGrid && overlap[size],
+            )}
+          >
+            +{extra}
+          </span>
+        ))}
+    </div>
+  );
+};
+
+export default AvatarGroup;

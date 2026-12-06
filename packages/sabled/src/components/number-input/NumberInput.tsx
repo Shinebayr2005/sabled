@@ -1,6 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useId, useRef, useState } from "react";
+import { useFormField } from "../form/context";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import { useLatest } from "../../hooks/useLatest";
@@ -103,8 +104,8 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
       locale,
       label,
       description,
-      errorMessage,
-      isInvalid = false,
+      errorMessage: errorMessageProp,
+      isInvalid: isInvalidProp = false,
       isDisabled = false,
       isReadOnly = false,
       isRequired = false,
@@ -125,6 +126,9 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
     },
     ref,
   ) => {
+    const field = useFormField(props.name);
+    const isInvalid = isInvalidProp || !!field.error;
+    const errorMessage = field.error ?? errorMessageProp;
     const [current, setCurrent] = useControllable<number | null>(
       value,
       defaultValue,
@@ -161,6 +165,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
     };
 
     const commit = (n: number | null) => {
+      field.clear();
       const next = n === null ? null : clamp(n);
       if (next !== current) setCurrent(next);
       return next;
@@ -278,6 +283,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
             placeholder={placeholder}
             value={focused ? draft : display(current)}
             onChange={(e) => {
+              field.clear();
               setDraft(e.target.value);
               const n = parse(e.target.value);
               // typing updates the value live, but limits apply on blur

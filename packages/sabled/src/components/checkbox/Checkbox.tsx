@@ -1,6 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useId, useImperativeHandle, useRef } from "react";
+import { useCheckboxGroup } from "./context";
 import { toLegacySize, type SbColor, type SbLegacySize, type SbSize } from "../../utils/props";
 
 export type CheckboxSize = SbSize | SbLegacySize;
@@ -33,8 +34,8 @@ export interface CheckboxProps extends Omit<
 const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
   (
     {
-      size: sizeProp = "md",
-      color = "primary",
+      size: sizeOwn,
+      color: colorOwn,
       label,
       indeterminate = false,
       error: errorProp = false,
@@ -47,15 +48,21 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       errorText,
       className = "",
       disabled: disabledProp = false,
-      checked,
+      checked: checkedOwn,
+      name,
       id,
       ...props
     },
     ref,
   ) => {
-    const size = toLegacySize<SbLegacySize>(sizeProp);
-    const error = errorProp || isInvalid;
-    const disabled = disabledProp || isDisabled;
+    // inside a CheckboxGroup, the group owns checked state, name and look
+    const group = useCheckboxGroup();
+    const own = props.value === undefined ? undefined : String(props.value);
+    const checked = group && own !== undefined ? group.value.includes(own) : checkedOwn;
+    const color = colorOwn ?? group?.color ?? "primary";
+    const size = toLegacySize<SbLegacySize>(sizeOwn ?? group?.size ?? "md");
+    const error = errorProp || isInvalid || !!group?.isInvalid;
+    const disabled = disabledProp || isDisabled || !!group?.isDisabled;
     const innerRef = useRef<HTMLInputElement>(null);
     useImperativeHandle(ref, () => innerRef.current as HTMLInputElement);
 
@@ -112,7 +119,9 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
               checked={checked}
               aria-invalid={error || undefined}
               aria-describedby={helper ? helperId : undefined}
+              name={group?.name ?? name}
               onChange={(e) => {
+                if (group && own !== undefined) group.toggle(own, e.target.checked);
                 onChange?.(e);
                 onValueChange?.(e.target.checked);
               }}

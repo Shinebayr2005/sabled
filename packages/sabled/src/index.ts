@@ -9,6 +9,8 @@ export * from "./components/switch";
 export * from "./components/number-input";
 export * from "./components/slider";
 export * from "./components/upload";
+export * from "./components/date-picker";
+export * from "./components/form";
 
 // Data display
 export * from "./components/avatar";
@@ -24,6 +26,9 @@ export * from "./components/empty";
 export * from "./components/tabs";
 export * from "./components/accordion";
 export * from "./components/pagination";
+export * from "./components/table";
+export * from "./components/tree";
+export * from "./components/steps";
 
 // Overlay & feedback (component + imperative API)
 export * from "./components/modal";

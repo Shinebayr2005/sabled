@@ -1,0 +1,423 @@
+import "../../styles/base.css";
+import "./styles.css";
+import React, { useEffect, useId, useMemo, useRef, useState } from "react";
+import { cx } from "../../utils/cx";
+import { useControllable } from "../../hooks/useControllable";
+
+export type SortDirection = "ascending" | "descending";
+
+export interface SortDescriptor {
+  column: string;
+  direction: SortDirection;
+}
+
+export interface TableColumn<T> {
+  /** Unique id; also the field read from each row unless `dataIndex` or `render` say otherwise. */
+  key: string;
+  title: React.ReactNode;
+  /** Field of the row to show and sort by (defaults to `key`). */
+  dataIndex?: keyof T;
+  /** Draw the cell yourself. */
+  render?: (row: T, index: number) => React.ReactNode;
+  /** Let people sort by this column (compares the field's values). */
+  sortable?: boolean;
+  /** Custom compare for sorting; makes the column sortable. */
+  sorter?: (a: T, b: T) => number;
+  align?: "start" | "center" | "end";
+  /** CSS width, e.g. 120 or "30%". */
+  width?: number | string;
+}
+
+/** Inner parts of Table that `classNames` can style. */
+export type TableSlot = "wrapper" | "table" | "thead" | "th" | "tbody" | "tr" | "td" | "empty";
+
+export interface TableProps<T> {
+  columns: TableColumn<T>[];
+  data: T[];
+  /** Field (or function) giving each row a unique key. Defaults to `key`, then `id`. */
+  rowKey?: keyof T | ((row: T) => string);
+  /** Names the table for screen readers (or use `caption`). */
+  "aria-label"?: string;
+  /** A visible title above the table. */
+  caption?: React.ReactNode;
+  /** Controlled sort. */
+  sortDescriptor?: SortDescriptor | null;
+  defaultSortDescriptor?: SortDescriptor | null;
+  onSortChange?: (sort: SortDescriptor) => void;
+  /** Don't sort `data` here: you sort it (e.g. on the server) in `onSortChange`. */
+  manualSort?: boolean;
+  selectionMode?: "none" | "single" | "multiple";
+  selectedKeys?: string[];
+  defaultSelectedKeys?: string[];
+  onSelectionChange?: (keys: string[]) => void;
+  /** Rows that can't be selected. */
+  disabledKeys?: string[];
+  /** Called when a row is clicked (when rows aren't selectable) or Enter is pressed on it. */
+  onRowAction?: (key: string, row: T) => void;
+  isLoading?: boolean;
+  /** Shown when there are no rows. */
+  emptyContent?: React.ReactNode;
+  isStriped?: boolean;
+  isCompact?: boolean;
+  /** Keep the header visible while the rows scroll (give the table a max height). */
+  isHeaderSticky?: boolean;
+  /** Drop the card around the table. */
+  removeWrapper?: boolean;
+  className?: string;
+  /** Extra classes for inner parts (`className` styles the outer element). */
+  classNames?: Partial<Record<TableSlot, string>>;
+}
+
+const alignClass = { start: "text-start", center: "text-center", end: "text-end" };
+
+const compare = (a: unknown, b: unknown) => {
+  if (a == null) return b == null ? 0 : 1; // empty values last
+  if (b == null) return -1;
+  if (typeof a === "number" && typeof b === "number") return a - b;
+  if (a instanceof Date && b instanceof Date) return a.getTime() - b.getTime();
+  return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: "base" });
+};
+
+const SortIcon = ({ direction }: { direction?: SortDirection }) => (
+  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden className="shrink-0">
+    <path
+      d="M5 6.5L8 3.5l3 3"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      opacity={direction === "descending" ? 0.3 : 1}
+    />
+    <path
+      d="M5 9.5l3 3 3-3"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      opacity={direction === "ascending" ? 0.3 : 1}
+    />
+  </svg>
+);
+
+/** Rows of data in columns, with sorting, row selection and loading and empty states. */
+function Table<T extends object>({
+  columns,
+  data,
+  rowKey,
+  "aria-label": ariaLabel,
+  caption,
+  sortDescriptor,
+  defaultSortDescriptor = null,
+  onSortChange,
+  manualSort = false,
+  selectionMode = "none",
+  selectedKeys,
+  defaultSelectedKeys = [],
+  onSelectionChange,
+  disabledKeys = [],
+  onRowAction,
+  isLoading = false,
+  emptyContent = "No data",
+  isStriped = false,
+  isCompact = false,
+  isHeaderSticky = false,
+  removeWrapper = false,
+  className,
+  classNames,
+}: TableProps<T>) {
+  const [sort, setSort] = useControllable<SortDescriptor | null>(
+    sortDescriptor,
+    defaultSortDescriptor,
+    onSortChange as (s: SortDescriptor | null) => void,
+  );
+  const [selected, setSelected] = useControllable(
+    selectedKeys,
+    defaultSelectedKeys,
+    onSelectionChange,
+  );
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [scrollable, setScrollable] = useState(false);
+  const groupName = useId();
+
+  // a scrolling table must be reachable by keyboard (it becomes a Tab stop)
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const check = () =>
+      setScrollable(el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight);
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    if (el.firstElementChild) ro.observe(el.firstElementChild);
+    return () => ro.disconnect();
+  }, []);
+
+  const keyOf = (row: T): string => {
+    if (typeof rowKey === "function") return rowKey(row);
+    const r = row as Record<string, unknown>;
+    return String(rowKey ? r[rowKey as string] : (r.key ?? r.id));
+  };
+  const valueOf = (row: T, col: TableColumn<T>) =>
+    (row as Record<string, unknown>)[(col.dataIndex as string) ?? col.key];
+
+  const rows = useMemo(() => {
+    if (!sort || manualSort) return data;
+    const col = columns.find((c) => c.key === sort.column);
+    if (!col || !(col.sortable || col.sorter)) return data;
+    const cmp = col.sorter ?? ((a: T, b: T) => compare(valueOf(a, col), valueOf(b, col)));
+    const sorted = [...data].sort(cmp);
+    return sort.direction === "descending" ? sorted.reverse() : sorted;
+    // valueOf only reads its arguments
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, sort, manualSort, columns]);
+
+  const selectable = selectionMode !== "none";
+  const disabled = new Set(disabledKeys);
+  const enabledKeys = rows.map(keyOf).filter((k) => !disabled.has(k));
+  const selectedSet = new Set(selected);
+  const allSelected = enabledKeys.length > 0 && enabledKeys.every((k) => selectedSet.has(k));
+  const someSelected = !allSelected && enabledKeys.some((k) => selectedSet.has(k));
+
+  const toggleRow = (key: string) => {
+    if (disabled.has(key)) return;
+    if (selectionMode === "single") setSelected(selectedSet.has(key) ? [] : [key]);
+    else setSelected(selectedSet.has(key) ? selected.filter((k) => k !== key) : [...selected, key]);
+  };
+  const toggleAll = () =>
+    setSelected(
+      allSelected
+        ? selected.filter((k) => !enabledKeys.includes(k))
+        : [...new Set([...selected, ...enabledKeys])],
+    );
+
+  const toggleSort = (col: TableColumn<T>) =>
+    setSort({
+      column: col.key,
+      direction:
+        sort?.column === col.key && sort.direction === "ascending" ? "descending" : "ascending",
+    });
+
+  const cellPad = isCompact ? "px-3 py-1.5" : "px-4 py-3";
+  const colCount = columns.length + (selectable ? 1 : 0);
+  const rowLabel = (row: T) => {
+    const first = columns[0] && valueOf(row, columns[0]);
+    return typeof first === "string" || typeof first === "number" ? String(first) : keyOf(row);
+  };
+
+  return (
+    <div
+      className={cx(
+        "sb relative w-full",
+        !removeWrapper && "rounded-xl border border-default-200 bg-content1 shadow-sm",
+        className,
+        classNames?.wrapper,
+      )}
+    >
+      <div
+        ref={scrollRef}
+        role={scrollable ? "region" : undefined}
+        aria-label={scrollable ? (ariaLabel ?? "Table") : undefined}
+        tabIndex={scrollable ? 0 : undefined}
+        className={cx(
+          "w-full overflow-auto rounded-[inherit] outline-none focus-visible:ring-2 focus-visible:ring-focus",
+          isHeaderSticky && "max-h-[inherit]",
+        )}
+      >
+        <table
+          aria-label={caption ? undefined : ariaLabel}
+          aria-multiselectable={selectionMode === "multiple" || undefined}
+          aria-busy={isLoading || undefined}
+          className={cx("w-full border-collapse text-small", classNames?.table)}
+        >
+          {caption && (
+            <caption className="px-4 pb-1 pt-3 text-start font-semibold text-foreground">
+              {caption}
+            </caption>
+          )}
+          <thead
+            className={cx(
+              isHeaderSticky && "sticky top-0 z-[1]",
+              "[&_th]:bg-default-100",
+              classNames?.thead,
+            )}
+          >
+            <tr>
+              {selectable && (
+                <th scope="col" className={cx("w-10 first:rounded-s-lg", cellPad)}>
+                  {selectionMode === "multiple" ? (
+                    <input
+                      type="checkbox"
+                      aria-label="Select all rows"
+                      checked={allSelected}
+                      ref={(el) => {
+                        if (el) el.indeterminate = someSelected;
+                      }}
+                      disabled={enabledKeys.length === 0}
+                      onChange={toggleAll}
+                      className="size-4 cursor-pointer accent-primary align-middle"
+                    />
+                  ) : (
+                    <span className="sr-only">Selected</span>
+                  )}
+                </th>
+              )}
+              {columns.map((col) => {
+                const canSort = !!(col.sortable || col.sorter);
+                const active = sort?.column === col.key ? sort.direction : undefined;
+                return (
+                  <th
+                    key={col.key}
+                    scope="col"
+                    aria-sort={canSort ? (active ?? "none") : undefined}
+                    style={col.width !== undefined ? { width: col.width } : undefined}
+                    className={cx(
+                      "whitespace-nowrap text-tiny font-semibold uppercase tracking-wide text-default-600",
+                      cellPad,
+                      alignClass[col.align ?? "start"],
+                      classNames?.th,
+                    )}
+                  >
+                    {canSort ? (
+                      <button
+                        type="button"
+                        onClick={() => toggleSort(col)}
+                        className={cx(
+                          "-mx-1 inline-flex items-center gap-1 rounded px-1 uppercase tracking-wide outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-focus",
+                          active && "text-foreground",
+                          col.align === "end" && "flex-row-reverse",
+                        )}
+                      >
+                        {col.title}
+                        <SortIcon direction={active} />
+                      </button>
+                    ) : (
+                      col.title
+                    )}
+                  </th>
+                );
+              })}
+            </tr>
+          </thead>
+          <tbody
+            className={cx(
+              "transition-opacity",
+              isLoading && rows.length > 0 && "opacity-50",
+              classNames?.tbody,
+            )}
+          >
+            {rows.length === 0 ? (
+              <tr>
+                <td colSpan={colCount} className={cx("px-4 py-10 text-center", classNames?.empty)}>
+                  {isLoading ? (
+                    <span className="inline-flex items-center gap-2 text-default-500">
+                      <svg
+                        viewBox="0 0 16 16"
+                        width="16"
+                        height="16"
+                        fill="none"
+                        aria-hidden
+                        className="animate-spin"
+                      >
+                        <circle
+                          cx="8"
+                          cy="8"
+                          r="6"
+                          stroke="currentColor"
+                          strokeOpacity=".25"
+                          strokeWidth="2"
+                        />
+                        <path
+                          d="M14 8a6 6 0 0 0-6-6"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                      Loading…
+                    </span>
+                  ) : (
+                    <span className="text-default-500">{emptyContent}</span>
+                  )}
+                </td>
+              </tr>
+            ) : (
+              rows.map((row, i) => {
+                const key = keyOf(row);
+                const isSelected = selectedSet.has(key);
+                const isDisabled = disabled.has(key);
+                const interactive = (selectable && !isDisabled) || !!onRowAction;
+                return (
+                  <tr
+                    key={key}
+                    aria-selected={selectable ? isSelected : undefined}
+                    aria-disabled={isDisabled || undefined}
+                    onClick={(e) => {
+                      // clicks on the row's own controls (links, buttons) do their own thing
+                      const t = e.target as HTMLElement;
+                      if (t.closest("a, button, input, select, textarea, [role=button]")) return;
+                      if (selectable) toggleRow(key);
+                      else onRowAction?.(key, row);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && e.target === e.currentTarget)
+                        onRowAction?.(key, row);
+                    }}
+                    tabIndex={onRowAction ? 0 : undefined}
+                    className={cx(
+                      "border-t border-default-100 transition-colors first:border-t-0",
+                      "outline-none focus-visible:bg-default-100",
+                      isStriped && "even:bg-default-50",
+                      isSelected
+                        ? "bg-primary-50"
+                        : interactive && "cursor-pointer hover:bg-default-50",
+                      isDisabled && "opacity-50",
+                      classNames?.tr,
+                    )}
+                  >
+                    {selectable && (
+                      <td className={cx("w-10", cellPad)}>
+                        <input
+                          type={selectionMode === "single" ? "radio" : "checkbox"}
+                          name={selectionMode === "single" ? groupName : undefined}
+                          aria-label={`Select ${rowLabel(row)}`}
+                          checked={isSelected}
+                          disabled={isDisabled}
+                          onChange={() => toggleRow(key)}
+                          onClick={(e) => {
+                            // a second click on the selected radio clears it
+                            if (selectionMode === "single" && isSelected) {
+                              e.preventDefault();
+                              toggleRow(key);
+                            }
+                          }}
+                          className="size-4 cursor-pointer accent-primary align-middle disabled:cursor-not-allowed"
+                        />
+                      </td>
+                    )}
+                    {columns.map((col) => (
+                      <td
+                        key={col.key}
+                        className={cx(
+                          "text-foreground",
+                          cellPad,
+                          alignClass[col.align ?? "start"],
+                          classNames?.td,
+                        )}
+                      >
+                        {col.render
+                          ? col.render(row, i)
+                          : (valueOf(row, col) as React.ReactNode)?.toString?.()}
+                      </td>
+                    ))}
+                  </tr>
+                );
+              })
+            )}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+export default Table;

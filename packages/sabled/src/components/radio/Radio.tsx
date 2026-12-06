@@ -508,6 +508,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             id={inputId}
             type="radio"
             name={groupContext?.name}
+            required={groupContext?.isRequired}
             value={value}
             checked={isChecked}
             disabled={finalDisabled}

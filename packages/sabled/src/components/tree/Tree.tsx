@@ -1,0 +1,379 @@
+import "../../styles/base.css";
+import "./styles.css";
+import React, { useMemo, useRef, useState } from "react";
+import { cx } from "../../utils/cx";
+import { useControllable } from "../../hooks/useControllable";
+
+export interface TreeNode {
+  key: string;
+  label: React.ReactNode;
+  children?: TreeNode[];
+  icon?: React.ReactNode;
+  isDisabled?: boolean;
+  /** Plain text for type-ahead when `label` isn't a string. */
+  textValue?: string;
+}
+
+/** Inner parts of Tree that `classNames` can style. */
+export type TreeSlot = "base" | "item" | "label" | "checkbox";
+
+export interface TreeProps {
+  data: TreeNode[];
+  /** Controlled list of expanded node keys. */
+  expandedKeys?: string[];
+  defaultExpandedKeys?: string[];
+  onExpandedChange?: (keys: string[]) => void;
+  /** How many nodes can be selected. */
+  selectionMode?: "none" | "single" | "multiple";
+  selectedKeys?: string[];
+  defaultSelectedKeys?: string[];
+  onSelectionChange?: (keys: string[]) => void;
+  /** Show checkboxes; checking a parent checks everything under it. */
+  checkable?: boolean;
+  /** Fully checked nodes, parents included. */
+  checkedKeys?: string[];
+  defaultCheckedKeys?: string[];
+  onCheckedChange?: (keys: string[]) => void;
+  /** Enter or double click on a node, e.g. to open a file. */
+  onAction?: (key: string) => void;
+  /** Names the tree for screen readers. */
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
+  className?: string;
+  /** Extra classes for inner parts (`className` styles the outer element). */
+  classNames?: Partial<Record<TreeSlot, string>>;
+}
+
+interface Row {
+  node: TreeNode;
+  level: number;
+  posinset: number;
+  setsize: number;
+  parent?: string;
+}
+
+type Checked = true | false | "mixed";
+
+const textOf = (n: TreeNode) =>
+  n.textValue ??
+  (typeof n.label === "string" || typeof n.label === "number" ? String(n.label) : "");
+
+const Chevron = ({ open }: { open: boolean }) => (
+  <svg
+    viewBox="0 0 16 16"
+    width="14"
+    height="14"
+    fill="none"
+    aria-hidden
+    className={cx("transition-transform duration-150", open && "rotate-90")}
+  >
+    <path
+      d="M6 4l4 4-4 4"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+/** A nested list that opens and closes, for folders, categories or an org chart. */
+const Tree: React.FC<TreeProps> = ({
+  data,
+  expandedKeys,
+  defaultExpandedKeys = [],
+  onExpandedChange,
+  selectionMode = "single",
+  selectedKeys,
+  defaultSelectedKeys = [],
+  onSelectionChange,
+  checkable = false,
+  checkedKeys,
+  defaultCheckedKeys = [],
+  onCheckedChange,
+  onAction,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledby,
+  className,
+  classNames,
+}) => {
+  const [expanded, setExpanded] = useControllable(
+    expandedKeys,
+    defaultExpandedKeys,
+    onExpandedChange,
+  );
+  const [selected, setSelected] = useControllable(
+    selectedKeys,
+    defaultSelectedKeys,
+    onSelectionChange,
+  );
+  const [checked, setChecked] = useControllable(checkedKeys, defaultCheckedKeys, onCheckedChange);
+  const [focusKey, setFocusKey] = useState<string | null>(null);
+  const itemRefs = useRef(new Map<string, HTMLDivElement>());
+  const typed = useRef({ text: "", at: 0 });
+
+  const open = useMemo(() => new Set(expanded), [expanded]);
+
+  // every node by key, with its parent, for checking and Left-arrow navigation
+  const index = useMemo(() => {
+    const byKey = new Map<string, { node: TreeNode; parent?: string }>();
+    const walk = (nodes: TreeNode[], parent?: string) =>
+      nodes.forEach((n) => {
+        byKey.set(n.key, { node: n, parent });
+        if (n.children) walk(n.children, n.key);
+      });
+    walk(data);
+    return byKey;
+  }, [data]);
+
+  // the rows on screen: expanded branches only
+  const rows = useMemo(() => {
+    const out: Row[] = [];
+    const walk = (nodes: TreeNode[], level: number, parent?: string) =>
+      nodes.forEach((node, i) => {
+        out.push({ node, level, posinset: i + 1, setsize: nodes.length, parent });
+        if (node.children?.length && open.has(node.key)) walk(node.children, level + 1, node.key);
+      });
+    walk(data, 1);
+    return out;
+  }, [data, open]);
+
+  /* ---------- checking (derived from the leaves) ---------- */
+
+  const checkedSet = useMemo(() => new Set(checked), [checked]);
+  const checkState = useMemo(() => {
+    const state = new Map<string, Checked>();
+    const visit = (n: TreeNode): Checked => {
+      if (!n.children?.length) {
+        const s = checkedSet.has(n.key);
+        state.set(n.key, s);
+        return s;
+      }
+      const kids = n.children.map(visit);
+      const s: Checked = kids.every((k) => k === true)
+        ? true
+        : kids.some((k) => k !== false)
+          ? "mixed"
+          : false;
+      state.set(n.key, s);
+      return s;
+    };
+    data.forEach(visit);
+    return state;
+  }, [data, checkedSet]);
+
+  const toggleCheck = (node: TreeNode) => {
+    const on = checkState.get(node.key) !== true;
+    const leaves = new Set([...checkedSet].filter((k) => !index.get(k)?.node.children?.length));
+    const mark = (n: TreeNode) => {
+      if (n.isDisabled && n !== node) return; // disabled branches keep their state
+      if (n.children?.length) n.children.forEach(mark);
+      else if (on) leaves.add(n.key);
+      else leaves.delete(n.key);
+    };
+    mark(node);
+    // report every fully checked node, parents included
+    const out: string[] = [];
+    const visit = (n: TreeNode): boolean => {
+      const full = n.children?.length
+        ? n.children.map(visit).every(Boolean) // visit all children, not just until one fails
+        : leaves.has(n.key);
+      if (full) out.push(n.key);
+      return full;
+    };
+    data.forEach(visit);
+    setChecked(out);
+  };
+
+  /* ---------- expanding, selecting, focus ---------- */
+
+  const setOpen = (key: string, value: boolean) => {
+    if (open.has(key) === value) return;
+    setExpanded(value ? [...expanded, key] : expanded.filter((k) => k !== key));
+  };
+
+  // single: pick one; multiple: each press toggles that node
+  const select = (node: TreeNode) => {
+    if (selectionMode === "none" || node.isDisabled) return;
+    if (selectionMode === "single") {
+      if (!(selected.length === 1 && selected[0] === node.key)) setSelected([node.key]);
+    } else {
+      setSelected(
+        selected.includes(node.key)
+          ? selected.filter((k) => k !== node.key)
+          : [...selected, node.key],
+      );
+    }
+  };
+
+  const focus = (key: string) => {
+    setFocusKey(key);
+    itemRefs.current.get(key)?.focus();
+  };
+
+  // the one row in the Tab order: the focused one, else the first selected, else the first
+  const tabKey =
+    (focusKey && rows.some((r) => r.node.key === focusKey) && focusKey) ||
+    rows.find((r) => selected.includes(r.node.key))?.node.key ||
+    rows[0]?.node.key;
+
+  const onKeyDown = (e: React.KeyboardEvent, row: Row, i: number) => {
+    const { node } = row;
+    const hasKids = !!node.children?.length;
+    const isOpen = open.has(node.key);
+    switch (e.key) {
+      case "ArrowDown":
+        if (rows[i + 1]) focus(rows[i + 1].node.key);
+        break;
+      case "ArrowUp":
+        if (rows[i - 1]) focus(rows[i - 1].node.key);
+        break;
+      case "ArrowRight":
+        if (hasKids && !isOpen) setOpen(node.key, true);
+        else if (hasKids) focus(node.children![0].key);
+        break;
+      case "ArrowLeft":
+        if (hasKids && isOpen) setOpen(node.key, false);
+        else if (row.parent) focus(row.parent);
+        break;
+      case "Home":
+        focus(rows[0].node.key);
+        break;
+      case "End":
+        focus(rows[rows.length - 1].node.key);
+        break;
+      case "Enter":
+        if (node.isDisabled) break;
+        select(node);
+        onAction?.(node.key);
+        break;
+      case " ":
+        if (node.isDisabled) break;
+        if (checkable) toggleCheck(node);
+        else select(node);
+        break;
+      default: {
+        // type-ahead: jump to the next row starting with the typed letters
+        if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey) return;
+        const now = e.timeStamp;
+        const t = typed.current;
+        t.text = now - t.at > 600 ? e.key.toLowerCase() : t.text + e.key.toLowerCase();
+        t.at = now;
+        const order = [...rows.slice(i + 1), ...rows.slice(0, i + 1)];
+        const hit = order.find((r) => textOf(r.node).toLowerCase().startsWith(t.text));
+        if (hit) focus(hit.node.key);
+        break;
+      }
+    }
+    e.preventDefault();
+  };
+
+  return (
+    <div
+      role="tree"
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledby}
+      aria-multiselectable={selectionMode === "multiple" || undefined}
+      className={cx("sb flex flex-col gap-px text-small", className, classNames?.base)}
+    >
+      {rows.map((row, i) => {
+        const { node, level } = row;
+        const hasKids = !!node.children?.length;
+        const isOpen = open.has(node.key);
+        const isSelected = selected.includes(node.key);
+        const state = checkState.get(node.key) ?? false;
+        return (
+          <div
+            key={node.key}
+            ref={(el) => {
+              if (el) itemRefs.current.set(node.key, el);
+              else itemRefs.current.delete(node.key);
+            }}
+            role="treeitem"
+            tabIndex={node.key === tabKey ? 0 : -1}
+            aria-level={level}
+            aria-posinset={row.posinset}
+            aria-setsize={row.setsize}
+            aria-expanded={hasKids ? isOpen : undefined}
+            aria-selected={selectionMode === "none" ? undefined : isSelected}
+            aria-checked={checkable ? state : undefined}
+            aria-disabled={node.isDisabled || undefined}
+            onKeyDown={(e) => onKeyDown(e, row, i)}
+            onFocus={() => setFocusKey(node.key)}
+            onClick={() => {
+              setFocusKey(node.key);
+              if (node.isDisabled) return;
+              if (checkable && selectionMode === "none") toggleCheck(node);
+              else select(node);
+            }}
+            onDoubleClick={() => !node.isDisabled && onAction?.(node.key)}
+            style={{ paddingInlineStart: `${(level - 1) * 1.25 + 0.25}rem` }}
+            className={cx(
+              "flex h-8 cursor-pointer select-none items-center gap-1.5 rounded-md pe-2 outline-none transition-colors",
+              "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus",
+              isSelected
+                ? "bg-primary-50 text-primary-700"
+                : "text-foreground hover:bg-default-100",
+              node.isDisabled && "cursor-not-allowed opacity-50 hover:bg-transparent",
+              classNames?.item,
+            )}
+          >
+            {hasKids ? (
+              <span
+                aria-hidden
+                className="flex size-5 shrink-0 items-center justify-center rounded text-default-500 hover:bg-default-200"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setFocusKey(node.key);
+                  setOpen(node.key, !isOpen);
+                }}
+              >
+                <Chevron open={isOpen} />
+              </span>
+            ) : (
+              <span aria-hidden className="size-5 shrink-0" />
+            )}
+            {checkable && (
+              <span
+                aria-hidden
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setFocusKey(node.key);
+                  if (!node.isDisabled) toggleCheck(node);
+                }}
+                className={cx(
+                  "flex size-4 shrink-0 items-center justify-center rounded border-2 transition-colors",
+                  state === false
+                    ? "border-default-400 bg-content1"
+                    : "border-primary bg-primary text-primary-foreground",
+                  classNames?.checkbox,
+                )}
+              >
+                {state === true && (
+                  <svg viewBox="0 0 16 16" width="12" height="12" fill="none">
+                    <path
+                      d="M3.5 8.5l3 3 6-7"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                )}
+                {state === "mixed" && <span className="h-0.5 w-2 rounded-full bg-current" />}
+              </span>
+            )}
+            {node.icon && (
+              <span aria-hidden className="flex shrink-0 text-default-500">
+                {node.icon}
+              </span>
+            )}
+            <span className={cx("truncate", classNames?.label)}>{node.label}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+export default Tree;

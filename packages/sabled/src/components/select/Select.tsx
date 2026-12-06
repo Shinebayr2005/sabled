@@ -1,6 +1,8 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { useState, useRef, useEffect, useMemo, useCallback, useId } from "react";
+import { useFormField } from "../form/context";
+import { useLatest } from "../../hooks/useLatest";
 import { toLegacySize, type SbLegacySize, type SbSize } from "../../utils/props";
 import Portal from "../../utils/Portal";
 import { useAnchorRect } from "../../hooks/useAnchorRect";
@@ -37,6 +39,12 @@ export interface SelectProps {
   label?: string;
   helperText?: string;
   errorText?: string;
+  /** Alias of `errorText`, matching the other fields. */
+  errorMessage?: string;
+  /** Form name; the selected value(s) are submitted under it. */
+  name?: string;
+  /** Must have a value before a `<Form>` submits. */
+  isRequired?: boolean;
   fullWidth?: boolean;
   searchable?: boolean;
   clearable?: boolean;
@@ -65,13 +73,16 @@ const Select: React.FC<SelectProps> = ({
   disabled: disabledProp = false,
   isDisabled = false,
   error: errorProp = false,
-  isInvalid = false,
+  isInvalid: isInvalidProp = false,
   size: sizeProp = "md",
   variant = "outlined",
   color = "default",
   label,
   helperText,
-  errorText,
+  errorText: errorTextProp,
+  errorMessage,
+  name,
+  isRequired = false,
   fullWidth = false,
   searchable = false,
   clearable = false,
@@ -93,6 +104,10 @@ const Select: React.FC<SelectProps> = ({
 }) => {
   const size = toLegacySize<SbLegacySize>(sizeProp);
   const disabled = disabledProp || isDisabled;
+  const field = useFormField(name);
+  const clearField = useLatest(field.clear);
+  const isInvalid = isInvalidProp || !!field.error;
+  const errorText = field.error ?? errorTextProp ?? errorMessage;
   const error = errorProp || isInvalid;
   // Determine if component is controlled
   const isControlled = value !== undefined;
@@ -258,9 +273,10 @@ const Select: React.FC<SelectProps> = ({
 
       setSearchTerm("");
       setHighlightedIndex(-1);
+      clearField.current();
       onChange?.(newValue);
     },
-    [currentValue, multiple, isControlled, onChange],
+    [currentValue, multiple, isControlled, onChange, clearField],
   );
 
   // Keyboard navigation
@@ -344,9 +360,10 @@ const Select: React.FC<SelectProps> = ({
         setInternalValue(newValue);
       }
 
+      clearField.current();
       onChange?.(newValue);
     },
-    [multiple, isControlled, onChange],
+    [multiple, isControlled, onChange, clearField],
   );
 
   const handleToggle = useCallback(() => {
@@ -600,6 +617,7 @@ const Select: React.FC<SelectProps> = ({
             .join(" ") || undefined
         }
         aria-invalid={error || undefined}
+        aria-required={isRequired || undefined}
         aria-disabled={disabled || undefined}
         id={baseId}
       >
@@ -875,6 +893,22 @@ const Select: React.FC<SelectProps> = ({
         </Portal>
       )}
 
+      {name && multiple && Array.isArray(currentValue)
+        ? currentValue.map((v) => <input key={String(v)} type="hidden" name={name} value={v} />)
+        : null}
+      {(name || isRequired) && (
+        // invisible stand-in the browser can validate (required) and submit
+        <input
+          tabIndex={-1}
+          aria-hidden
+          name={multiple ? undefined : name}
+          required={isRequired}
+          disabled={disabled}
+          value={Array.isArray(currentValue) ? currentValue.join(",") : String(currentValue ?? "")}
+          onChange={() => {}}
+          className="pointer-events-none absolute bottom-0 left-0 h-px w-px opacity-0"
+        />
+      )}
       {(helperText || errorText) && (
         <p id={helperId} className={`sb mt-1 text-sm ${helperColor} ${classNames?.helper ?? ""}`}>
           {error && errorText ? errorText : helperText}

@@ -1,6 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { useState, createContext, useContext, useId } from "react";
+import { useFormField } from "../form/context";
 
 type RadioGroupOrientation = "horizontal" | "vertical";
 type RadioGroupSize = "sm" | "md" | "lg";
@@ -17,6 +18,7 @@ interface RadioGroupContextType {
   variant?: RadioGroupVariant;
   disabled?: boolean;
   isInvalid?: boolean;
+  isRequired?: boolean;
 }
 
 const RadioGroupContext = createContext<RadioGroupContextType | null>(null);
@@ -70,15 +72,18 @@ const RadioGroup: React.FC<RadioGroupProps> = ({
   variant = "solid",
   disabled: disabledProp = false,
   isDisabled = false,
-  isInvalid = false,
+  isInvalid: isInvalidProp = false,
   isRequired = false,
   label,
   description,
-  errorMessage,
+  errorMessage: errorMessageProp,
   className = "",
   classNames,
 }) => {
   const disabled = disabledProp || isDisabled;
+  const field = useFormField(name);
+  const isInvalid = isInvalidProp || !!field.error;
+  const errorMessage = field.error ?? errorMessageProp;
   const [internalValue, setInternalValue] = useState(defaultValue || "");
   const groupId = useId();
   const groupName = name || `radio-group-${groupId}`;
@@ -88,6 +93,7 @@ const RadioGroup: React.FC<RadioGroupProps> = ({
   const currentValue = isControlled ? value : internalValue;
 
   const handleChange = (newValue: string) => {
+    field.clear();
     if (!isControlled) {
       setInternalValue(newValue);
     }
@@ -103,6 +109,7 @@ const RadioGroup: React.FC<RadioGroupProps> = ({
     variant,
     disabled,
     isInvalid,
+    isRequired,
   };
 
   const orientationClasses = {

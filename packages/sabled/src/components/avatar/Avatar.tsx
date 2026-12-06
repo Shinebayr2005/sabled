@@ -93,6 +93,7 @@ const Avatar: React.FC<AvatarProps> = ({
   };
 
   const shouldShowFallback = !src || imgError;
+  const labelled = shouldShowFallback && !fallback && !!(alt || name);
 
   return (
     <div
@@ -111,7 +112,9 @@ const Avatar: React.FC<AvatarProps> = ({
       `
         .replace(/\s+/g, " ")
         .trim()}
-      role={onClick ? "button" : undefined}
+      // initials or an icon: name the avatar so it isn't read as "AL"
+      role={onClick ? "button" : labelled ? "img" : undefined}
+      aria-label={labelled ? alt || name : undefined}
       tabIndex={onClick && !isDisabled ? 0 : undefined}
       aria-disabled={onClick && isDisabled ? true : undefined}
       onClick={!isDisabled ? onClick : undefined}
@@ -141,12 +144,17 @@ const Avatar: React.FC<AvatarProps> = ({
         <>
           {fallback ||
             (name && (
-              <span className={`font-semibold ${classNames?.fallback ?? ""}`}>
+              <span aria-hidden className={`font-semibold ${classNames?.fallback ?? ""}`}>
                 {getInitials(name)}
               </span>
             )) ||
             (showFallback && (
-              <svg className="w-2/3 h-2/3 text-current" fill="currentColor" viewBox="0 0 24 24">
+              <svg
+                className="w-2/3 h-2/3 text-current"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden
+              >
                 <path d="M24 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8.999a4 4 0 11-8 0 4 4 0 018 0z" />
               </svg>
             ))}

@@ -1,6 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useId, useImperativeHandle, useRef, useState } from "react";
+import { useFormField } from "../form/context";
 
 export type InputVariant = "flat" | "faded" | "bordered" | "underlined";
 export type InputSize = "sm" | "md" | "lg";
@@ -57,8 +58,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
       radius = "md",
       label,
       description,
-      errorMessage,
-      isInvalid = false,
+      errorMessage: errorMessageProp,
+      isInvalid: isInvalidProp = false,
       isRequired = false,
       isDisabled = false,
       isReadOnly = false,
@@ -84,6 +85,10 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     },
     ref,
   ) => {
+    // inside a <Form>, the form can mark this field invalid by its name
+    const field = useFormField(props.name);
+    const isInvalid = isInvalidProp || !!field.error;
+    const errorMessage = field.error ?? errorMessageProp;
     const inputRef = useRef<HTMLInputElement>(null);
     useImperativeHandle(ref, () => inputRef.current as HTMLInputElement);
     const [focused, setFocused] = useState(false);
@@ -209,6 +214,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
       if (value === undefined) {
         setInternalValue(newValue);
       }
+      field.clear();
       onChange?.(e);
       onValueChange?.(newValue);
     };

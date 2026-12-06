@@ -1,0 +1,298 @@
+import "../../styles/base.css";
+import "./styles.css";
+import React, { useEffect, useRef, useState } from "react";
+import { cx } from "../../utils/cx";
+import { useControllable } from "../../hooks/useControllable";
+
+/* ---------- date helpers (local dates, time ignored) ---------- */
+
+export const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const addMonths = (d: Date, n: number) => {
+  const first = new Date(d.getFullYear(), d.getMonth() + n, 1);
+  const last = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+  return new Date(first.getFullYear(), first.getMonth(), Math.min(d.getDate(), last));
+};
+export const sameDay = (a?: Date | null, b?: Date | null) =>
+  !!a &&
+  !!b &&
+  a.getFullYear() === b.getFullYear() &&
+  a.getMonth() === b.getMonth() &&
+  a.getDate() === b.getDate();
+const sameMonth = (a: Date, b: Date) =>
+  a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth();
+
+/** First day of the week for a locale (0 = Sunday), where the browser knows it. */
+const weekStartOf = (locale?: string): number => {
+  try {
+    const loc = new Intl.Locale(locale ?? navigator.language) as Intl.Locale & {
+      weekInfo?: { firstDay: number };
+      getWeekInfo?: () => { firstDay: number };
+    };
+    const info = loc.getWeekInfo?.() ?? loc.weekInfo;
+    return info ? info.firstDay % 7 : 0;
+  } catch {
+    return 0;
+  }
+};
+
+export interface CalendarProps {
+  /** Controlled selected date; `null` is none. */
+  value?: Date | null;
+  defaultValue?: Date | null;
+  onChange?: (date: Date) => void;
+  /** Earliest date that can be picked. */
+  minValue?: Date;
+  /** Latest date that can be picked. */
+  maxValue?: Date;
+  /** Return true for dates that can't be picked, e.g. weekends or booked days. */
+  isDateUnavailable?: (date: Date) => boolean;
+  /** Locale for month and weekday names (defaults to the browser's). */
+  locale?: string;
+  /** 0 = Sunday … 6 = Saturday. Defaults to the locale's. */
+  firstDayOfWeek?: number;
+  /** Month shown first when there is no value (defaults to today's). */
+  defaultMonth?: Date;
+  /** Move focus to the selected (or today's) date when shown. */
+  autoFocus?: boolean;
+  isDisabled?: boolean;
+  "aria-label"?: string;
+  className?: string;
+}
+
+const Arrow = ({ dir }: { dir: "prev" | "next" }) => (
+  <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden>
+    <path
+      d={dir === "prev" ? "M10 4L6 8l4 4" : "M6 4l4 4-4 4"}
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+/** A month grid for picking a date, fully keyboard operable. */
+const Calendar: React.FC<CalendarProps> = ({
+  value,
+  defaultValue = null,
+  onChange,
+  minValue,
+  maxValue,
+  isDateUnavailable,
+  locale,
+  firstDayOfWeek,
+  defaultMonth,
+  autoFocus = false,
+  isDisabled = false,
+  "aria-label": ariaLabel,
+  className,
+}) => {
+  const [selected, setSelected] = useControllable<Date | null>(
+    value,
+    defaultValue,
+    onChange as (d: Date | null) => void,
+  );
+  const [today] = useState(() => startOfDay(new Date()));
+  const [focused, setFocused] = useState(() => startOfDay(selected ?? defaultMonth ?? today));
+  const gridRef = useRef<HTMLTableElement>(null);
+  const moveFocus = useRef(autoFocus);
+  const weekStart = firstDayOfWeek ?? weekStartOf(locale);
+
+  // show the month of a value set from outside
+  const [prevSelected, setPrevSelected] = useState(selected);
+  if (selected !== prevSelected) {
+    setPrevSelected(selected);
+    if (selected && !sameMonth(selected, focused)) setFocused(startOfDay(selected));
+  }
+
+  const min = minValue && startOfDay(minValue);
+  const max = maxValue && startOfDay(maxValue);
+  const unavailable = (d: Date) =>
+    (!!min && d < min) || (!!max && d > max) || !!isDateUnavailable?.(d);
+  const clamp = (d: Date) => (min && d < min ? min : max && d > max ? max : d);
+
+  // after keyboard moves, put focus on the newly focused day
+  useEffect(() => {
+    if (!moveFocus.current) return;
+    moveFocus.current = false;
+    gridRef.current?.querySelector<HTMLButtonElement>('button[tabindex="0"]')?.focus();
+  }, [focused]);
+
+  const go = (d: Date, focus = true) => {
+    moveFocus.current = focus;
+    setFocused(clamp(d));
+  };
+
+  const pick = (d: Date) => {
+    if (isDisabled || unavailable(d)) return;
+    setFocused(d);
+    if (!sameDay(d, selected)) setSelected(d);
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    const d = focused;
+    const dow = (d.getDay() - weekStart + 7) % 7;
+    const next =
+      e.key === "ArrowLeft"
+        ? addDays(d, -1)
+        : e.key === "ArrowRight"
+          ? addDays(d, 1)
+          : e.key === "ArrowUp"
+            ? addDays(d, -7)
+            : e.key === "ArrowDown"
+              ? addDays(d, 7)
+              : e.key === "Home"
+                ? addDays(d, -dow)
+                : e.key === "End"
+                  ? addDays(d, 6 - dow)
+                  : e.key === "PageUp"
+                    ? addMonths(d, e.shiftKey ? -12 : -1)
+                    : e.key === "PageDown"
+                      ? addMonths(d, e.shiftKey ? 12 : 1)
+                      : undefined;
+    if (next) {
+      e.preventDefault();
+      go(next);
+    }
+  };
+
+  // weeks of the focused month; days of other months are blank cells
+  const first = new Date(focused.getFullYear(), focused.getMonth(), 1);
+  const lead = (first.getDay() - weekStart + 7) % 7;
+  const daysInMonth = new Date(focused.getFullYear(), focused.getMonth() + 1, 0).getDate();
+  const cells: (Date | null)[] = [
+    ...Array.from({ length: lead }, () => null),
+    ...Array.from(
+      { length: daysInMonth },
+      (_, i) => new Date(first.getFullYear(), first.getMonth(), i + 1),
+    ),
+  ];
+  while (cells.length % 7) cells.push(null);
+  const weeks = Array.from({ length: cells.length / 7 }, (_, w) => cells.slice(w * 7, w * 7 + 7));
+
+  const monthLabel = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(
+    focused,
+  );
+  const dayLabel = new Intl.DateTimeFormat(locale, {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+  const weekdayShort = new Intl.DateTimeFormat(locale, { weekday: "short" });
+  const weekdayLong = new Intl.DateTimeFormat(locale, { weekday: "long" });
+  // any week will do for the header names: start from a known Sunday
+  const header = Array.from({ length: 7 }, (_, i) => new Date(2023, 0, 1 + ((weekStart + i) % 7)));
+
+  const prevMonth = addMonths(first, -1);
+  const nextMonth = addMonths(first, 1);
+  const prevDisabled =
+    isDisabled || (!!min && new Date(first.getFullYear(), first.getMonth(), 0) < min);
+  const nextDisabled = isDisabled || (!!max && nextMonth > max);
+
+  const navButton =
+    "inline-flex size-8 items-center justify-center rounded-lg text-default-600 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-40";
+
+  return (
+    <div
+      role="group"
+      aria-label={ariaLabel ?? monthLabel}
+      className={cx("sb inline-flex w-[17.5rem] flex-col gap-2 text-small", className)}
+    >
+      <div className="flex items-center justify-between">
+        <button
+          type="button"
+          aria-label="Previous month"
+          disabled={prevDisabled}
+          onClick={() => go(prevMonth, false)}
+          className={navButton}
+        >
+          <Arrow dir="prev" />
+        </button>
+        <h2 aria-live="polite" className="m-0 text-small font-semibold text-foreground">
+          {monthLabel}
+        </h2>
+        <button
+          type="button"
+          aria-label="Next month"
+          disabled={nextDisabled}
+          onClick={() => go(nextMonth, false)}
+          className={navButton}
+        >
+          <Arrow dir="next" />
+        </button>
+      </div>
+      <table ref={gridRef} role="grid" aria-label={monthLabel} className="w-full border-collapse">
+        <thead>
+          <tr>
+            {header.map((d) => (
+              <th
+                key={d.getDay()}
+                scope="col"
+                abbr={weekdayLong.format(d)}
+                className="pb-1 text-center text-tiny font-medium text-default-500"
+              >
+                {weekdayShort.format(d).slice(0, 2)}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {weeks.map((week, w) => (
+            <tr key={w}>
+              {week.map((d, i) => {
+                if (!d) return <td key={i} role="gridcell" />;
+                const isSelected = sameDay(d, selected);
+                const isToday = sameDay(d, today);
+                const off = isDisabled || unavailable(d);
+                return (
+                  <td
+                    key={i}
+                    role="gridcell"
+                    aria-selected={isSelected || undefined}
+                    className="p-0.5 text-center"
+                  >
+                    <button
+                      type="button"
+                      tabIndex={sameDay(d, focused) ? 0 : -1}
+                      aria-label={dayLabel.format(d)}
+                      aria-current={isToday ? "date" : undefined}
+                      aria-disabled={off || undefined}
+                      onClick={() => pick(d)}
+                      onKeyDown={onKeyDown}
+                      onFocus={() => !sameDay(d, focused) && setFocused(d)}
+                      className={cx(
+                        "relative inline-flex size-9 items-center justify-center rounded-lg tabular-nums outline-none transition-colors",
+                        "focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1",
+                        isSelected
+                          ? "bg-primary font-semibold text-primary-foreground"
+                          : off
+                            ? "cursor-not-allowed text-default-300 line-through"
+                            : "text-foreground hover:bg-default-100",
+                        isToday && !isSelected && "font-semibold text-primary",
+                      )}
+                    >
+                      {d.getDate()}
+                      {isToday && (
+                        <span
+                          aria-hidden
+                          className={cx(
+                            "absolute bottom-1 size-1 rounded-full",
+                            isSelected ? "bg-primary-foreground" : "bg-primary",
+                          )}
+                        />
+                      )}
+                    </button>
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+};
+
+export default Calendar;
