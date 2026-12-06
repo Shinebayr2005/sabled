@@ -95,7 +95,7 @@
       "name": "Button only",
       "path": "dist/esm/index.js",
       "import": "{ Button }",
-      "limit": "5 kB"
+      "limit": "5.25 kB"
     },
     {
       "name": "message() only",

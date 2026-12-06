@@ -70,6 +70,16 @@ export interface ButtonProps extends Omit<
   /** Alias of `disabled`, matching the form components. */
   isDisabled?: boolean;
   loading?: boolean;
+  /** Alias of `loading` (HeroUI name). */
+  isLoading?: boolean;
+  /** Square button for a single icon. Give it an `aria-label`. */
+  isIconOnly?: boolean;
+  /** Render a link (`<a>`) styled as a button. */
+  href?: string;
+  /** Link target, used with `href`. */
+  target?: string;
+  /** Link rel, used with `href` (defaults to "noopener noreferrer" for `target="_blank"`). */
+  rel?: string;
   onClick?: (event: React.MouseEvent) => void;
   className?: string;
   startContent?: React.ReactNode;
@@ -90,7 +100,12 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       radius = "md",
       disabled: disabledProp = false,
       isDisabled = false,
-      loading = false,
+      loading: loadingProp = false,
+      isLoading = false,
+      isIconOnly = false,
+      href,
+      target,
+      rel,
       onClick,
       className = "",
       startContent,
@@ -104,14 +119,17 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     ref,
   ) => {
     const disabled = disabledProp || isDisabled;
+    const loading = loadingProp || isLoading;
     const rippleLayerRef = useRef<HTMLSpanElement>(null);
     const { onPointerDown, ...buttonProps } = rest;
 
-    const sizeClasses = {
-      sm: "px-3 py-1.5 text-sm min-h-8",
-      md: "px-4 py-2 text-sm min-h-10",
-      lg: "px-6 py-3 text-base min-h-12",
-    };
+    const sizeClasses = isIconOnly
+      ? { sm: "w-8 h-8 text-sm", md: "w-10 h-10 text-sm", lg: "w-12 h-12 text-base" }
+      : {
+          sm: "px-3 py-1.5 text-sm min-h-8",
+          md: "px-4 py-2 text-sm min-h-10",
+          lg: "px-6 py-3 text-base min-h-12",
+        };
 
     const radiusClasses = {
       none: "rounded-none",
@@ -186,15 +204,18 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const rippleEnabled = !disableAnimation && !disabled && !loading;
 
     // Start the wave on press, not on release, so it feels immediate.
-    const handlePointerDown = (event: React.PointerEvent<HTMLButtonElement>) => {
-      onPointerDown?.(event);
+    const handlePointerDown = (event: React.PointerEvent<HTMLElement>) => {
+      onPointerDown?.(event as React.PointerEvent<HTMLButtonElement>);
       if (rippleEnabled && event.button === 0 && rippleLayerRef.current) {
         spawnRipple(rippleLayerRef.current, event.clientX, event.clientY);
       }
     };
 
-    const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-      if (disabled || loading) return;
+    const handleClick = (event: React.MouseEvent<HTMLElement>) => {
+      if (disabled || loading) {
+        event.preventDefault(); // links can't be disabled natively
+        return;
+      }
       // Keyboard activation (Enter/Space) has no pointer: ripple from the centre.
       if (rippleEnabled && event.detail === 0 && rippleLayerRef.current) {
         spawnRipple(rippleLayerRef.current);
@@ -224,16 +245,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       danger: "focus-visible:ring-danger-500",
     };
 
-    return (
-      <button
-        {...buttonProps}
-        ref={ref}
-        type={type}
-        aria-busy={loading || undefined}
-        disabled={disabled || loading}
-        onClick={handleClick}
-        onPointerDown={handlePointerDown}
-        className={`sb 
+    const inactive = disabled || loading;
+    const classes = `sb
         ${baseClasses}
         ${sizeClasses[size]}
         ${colorClasses[color][variant]}
@@ -241,10 +254,11 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ${focusClasses[color]}
         ${className}
       `
-          .replace(/\s+/g, " ")
-          .trim()}
-        style={style}
-      >
+      .replace(/\s+/g, " ")
+      .trim();
+
+    const content = (
+      <>
         {/* Ripple layer: waves are added here imperatively (see spawnRipple) */}
         {!disableAnimation && (
           <span
@@ -256,24 +270,58 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
         {/* Loading Spinner */}
         {loading && (
-          <span className="mr-2" aria-hidden="true">
+          <span className={isIconOnly ? "" : "mr-2"} aria-hidden="true">
             <span className="block w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
           </span>
         )}
 
         {/* Start Content */}
-        {startContent && (
+        {!(isIconOnly && loading) && startContent && (
           <span className={`${children ? "mr-2" : ""} flex items-center`}>{startContent}</span>
         )}
 
         {/* Button Content */}
-        {children}
+        {!(isIconOnly && loading) && children}
 
         {/* End Content */}
         {endContent && (
           <span className={`${children ? "ml-2" : ""} flex items-center`}>{endContent}</span>
         )}
-      </button>
+      </>
+    );
+
+    const isLink = href !== undefined;
+    // One element for both: a native <button>, or an <a> when `href` is set
+    // (links can't be disabled natively, so an inactive link loses its href).
+    const Tag = (isLink ? "a" : "button") as "button";
+    const elementProps = isLink
+      ? {
+          href: inactive ? undefined : href,
+          target,
+          rel: rel ?? (target === "_blank" ? "noopener noreferrer" : undefined),
+          role: inactive ? "link" : undefined,
+          "aria-disabled": inactive || undefined,
+          tabIndex: inactive ? -1 : buttonProps.tabIndex,
+          style: {
+            textDecoration: "none",
+            ...(inactive && { opacity: 0.5, pointerEvents: "none" as const }),
+            ...style,
+          },
+        }
+      : { type, disabled: inactive, style };
+
+    return (
+      <Tag
+        {...buttonProps}
+        {...elementProps}
+        ref={ref}
+        aria-busy={loading || undefined}
+        onClick={handleClick}
+        onPointerDown={handlePointerDown}
+        className={classes}
+      >
+        {content}
+      </Tag>
     );
   },
 );
