@@ -27,6 +27,10 @@ export interface BadgeProps {
   placement?: BadgePlacement;
   isInvisible?: boolean;
   disableAnimation?: boolean;
+  /** Numbers above this show as "max+", e.g. `max={99}` turns 120 into "99+". */
+  max?: number;
+  /** Show the badge when `content` is 0. Set false to hide it (antd default). */
+  showZero?: boolean;
 }
 
 const Badge: React.FC<BadgeProps> = ({
@@ -44,6 +48,8 @@ const Badge: React.FC<BadgeProps> = ({
   placement = "top-right",
   isInvisible = false,
   disableAnimation = false,
+  max,
+  showZero = true,
 }) => {
   // An empty string renders a dot (HeroUI behaviour), e.g. an "online" indicator.
   const isDot = isDotProp || content === "";
@@ -131,14 +137,20 @@ const Badge: React.FC<BadgeProps> = ({
 
   const outlineClasses = showOutline ? "ring-2 ring-content1 ring-offset-2" : "";
 
-  const badgeContent = content !== undefined ? content : children;
+  const badgeContent =
+    content === undefined
+      ? children
+      : typeof content === "number" && max !== undefined && content > max
+        ? `${max}+`
+        : content;
+  const hidden = isInvisible || (content === 0 && !showZero);
 
   // If badge is used as wrapper (with children)
   if (children && content !== undefined) {
     return (
       <div className={`relative inline-flex z-10 ${classNames?.base ?? ""}`}>
         {children}
-        {!isInvisible && (
+        {!hidden && (
           <span
             className={`sb 
               absolute
@@ -163,6 +175,7 @@ const Badge: React.FC<BadgeProps> = ({
   }
 
   // Standalone badge
+  if (hidden) return null;
   return (
     <span
       className={`sb 

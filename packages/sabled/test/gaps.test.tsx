@@ -2,7 +2,7 @@
 import React from "react";
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { Button, Input } from "../src";
+import { Badge, Button, Checkbox, Input } from "../src";
 
 describe("Button", () => {
   it("isIconOnly makes a square button", () => {
@@ -101,5 +101,48 @@ describe("Input", () => {
     expect(field).toHaveAttribute("maxlength", "10");
     fireEvent.change(field, { target: { value: "abcdef" } });
     expect(screen.getByText("6/10")).toBeInTheDocument();
+  });
+});
+
+describe("Badge", () => {
+  it("max caps numbers as max+", () => {
+    render(<Badge content={120} max={99} />);
+    expect(screen.getByText("99+")).toBeInTheDocument();
+  });
+
+  it("numbers within max are shown as is", () => {
+    render(<Badge content={7} max={99} />);
+    expect(screen.getByText("7")).toBeInTheDocument();
+  });
+
+  it("showZero={false} hides a zero count, wrapper keeps its child", () => {
+    render(
+      <Badge content={0} showZero={false}>
+        <span>Inbox</span>
+      </Badge>,
+    );
+    expect(screen.getByText("Inbox")).toBeInTheDocument();
+    expect(screen.queryByText("0")).toBeNull();
+  });
+
+  it("zero is shown by default", () => {
+    render(<Badge content={0} />);
+    expect(screen.getByText("0")).toBeInTheDocument();
+  });
+});
+
+describe("Checkbox", () => {
+  it("label accepts rich content", () => {
+    render(
+      <Checkbox
+        label={
+          <>
+            I accept the <a href="/terms">terms</a>
+          </>
+        }
+      />,
+    );
+    expect(screen.getByRole("checkbox", { name: "I accept the terms" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "terms" })).toBeInTheDocument();
   });
 });

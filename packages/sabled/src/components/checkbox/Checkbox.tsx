@@ -15,7 +15,7 @@ export interface CheckboxProps extends Omit<
 > {
   size?: CheckboxSize;
   color?: CheckboxColor;
-  label?: string;
+  label?: React.ReactNode;
   indeterminate?: boolean;
   error?: boolean;
   /** Alias of `error`. */
