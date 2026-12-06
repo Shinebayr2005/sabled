@@ -2,7 +2,7 @@
 import React from "react";
 import { describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { Badge, Button, Checkbox, Input, Modal, Tooltip } from "../src";
+import { Badge, Button, Checkbox, Input, Modal, Spinner, Tooltip } from "../src";
 
 describe("Button", () => {
   it("isIconOnly makes a square button", () => {
@@ -259,5 +259,49 @@ describe("Modal", () => {
       </Modal>,
     );
     expect(screen.getByRole("dialog", { name: "Rich title" })).toBeInTheDocument();
+  });
+});
+
+describe("Spinner", () => {
+  it("is announced as a status with a name", () => {
+    render(<Spinner />);
+    expect(screen.getByRole("status", { name: "Loading" })).toBeInTheDocument();
+  });
+
+  it("a visible label names it", () => {
+    render(<Spinner label="Saving…" />);
+    expect(screen.getByRole("status")).toHaveTextContent("Saving…");
+  });
+
+  it("wraps children: covers them while spinning", () => {
+    const { rerender } = render(
+      <Spinner>
+        <button type="button">Inside</button>
+      </Spinner>,
+    );
+    const btn = screen.getByText("Inside");
+    expect(btn.parentElement).toHaveClass("opacity-50");
+    expect((btn.parentElement as HTMLElement & { inert: boolean }).inert).toBe(true);
+    expect(screen.getByRole("status")).toBeInTheDocument();
+    rerender(
+      <Spinner spinning={false}>
+        <button type="button">Inside</button>
+      </Spinner>,
+    );
+    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.getByRole("button", { name: "Inside" }).parentElement).not.toHaveClass(
+      "opacity-50",
+    );
+  });
+
+  it("delay postpones the spinner", () => {
+    vi.useFakeTimers();
+    render(<Spinner delay={300} />);
+    expect(screen.queryByRole("status")).toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(300);
+    });
+    expect(screen.getByRole("status")).toBeInTheDocument();
+    vi.useRealTimers();
   });
 });

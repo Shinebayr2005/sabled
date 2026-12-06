@@ -1,6 +1,6 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 type SpinnerSize = "xs" | "sm" | "md" | "lg" | "xl";
 type SpinnerVariant = "dots" | "spinner" | "pulse" | "bars";
@@ -12,6 +12,14 @@ interface SpinnerProps {
   color?: SpinnerColor;
   className?: string;
   label?: string;
+  /** Content to cover: the spinner is shown on top of it while `spinning`. */
+  children?: React.ReactNode;
+  /** With children: show the overlay (default true). */
+  spinning?: boolean;
+  /** Wait this many ms before showing, so quick loads don't flash a spinner. */
+  delay?: number;
+  /** Accessible name when there is no visible label (default "Loading"). */
+  "aria-label"?: string;
 }
 
 const Spinner: React.FC<SpinnerProps> = ({
@@ -20,7 +28,29 @@ const Spinner: React.FC<SpinnerProps> = ({
   color = "primary",
   className = "",
   label,
+  children,
+  spinning = true,
+  delay = 0,
+  "aria-label": ariaLabel = "Loading",
 }) => {
+  // `delay`: only start showing once spinning has lasted this long.
+  const [delayed, setDelayed] = useState(delay > 0);
+  useEffect(() => {
+    if (!spinning || delay <= 0) return;
+    const t = setTimeout(() => setDelayed(false), delay);
+    return () => {
+      clearTimeout(t);
+      setDelayed(true);
+    };
+  }, [spinning, delay]);
+  const active = spinning && !(delay > 0 && delayed);
+  // `inert` keeps covered content out of the tab order. Set on the DOM node,
+  // since React 18 and 19 disagree on how to spell it as a prop.
+  const contentRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (contentRef.current) contentRef.current.inert = active;
+  }, [active]);
+
   const sizeClasses = {
     xs: "w-4 h-4",
     sm: "w-5 h-5",
@@ -124,10 +154,33 @@ const Spinner: React.FC<SpinnerProps> = ({
     }
   };
 
-  return (
-    <div className={`sb inline-flex flex-col items-center ${className}`}>
-      {renderSpinner()}
+  const indicator = (
+    <div
+      role="status"
+      aria-label={label ? undefined : ariaLabel}
+      className={`sb inline-flex flex-col items-center ${className}`}
+    >
+      <span aria-hidden="true" className="contents">
+        {renderSpinner()}
+      </span>
       {label && <span className={`mt-2 text-sm ${colorClasses[color]} font-medium`}>{label}</span>}
+    </div>
+  );
+
+  if (children === undefined) return active ? indicator : null;
+
+  // Wrapper mode (antd Spin): dim the content and centre the spinner over it.
+  return (
+    <div className="sb relative" aria-busy={active || undefined}>
+      <div
+        className={`transition-opacity duration-200 ${active ? "opacity-50 pointer-events-none select-none" : ""}`}
+        ref={contentRef}
+      >
+        {children}
+      </div>
+      {active && (
+        <div className="absolute inset-0 flex items-center justify-center">{indicator}</div>
+      )}
     </div>
   );
 };
