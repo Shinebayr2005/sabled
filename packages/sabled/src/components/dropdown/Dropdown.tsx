@@ -240,7 +240,7 @@ const Dropdown: React.FC<DropdownProps> = ({
             e.currentTarget.focus({ preventScroll: true });
         }}
         className={cx(
-          "flex cursor-pointer select-none items-center gap-2.5 rounded-md px-2 py-1.5 outline-none",
+          "group flex cursor-pointer select-none items-center gap-2.5 rounded-md px-2 py-1.5 outline-none",
           danger
             ? "text-danger-600 focus:bg-danger-50 focus:text-danger-700"
             : "text-foreground focus:bg-default-100",
@@ -259,13 +259,20 @@ const Dropdown: React.FC<DropdownProps> = ({
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="truncate">{a.label}</span>
           {a.description && (
-            <span className={cx("text-tiny", danger ? "opacity-80" : "text-default-500")}>
+            <span
+              className={cx(
+                "text-tiny",
+                danger ? "opacity-80" : "text-default-500 group-focus:text-default-600",
+              )}
+            >
               {a.description}
             </span>
           )}
         </span>
         {a.shortcut && (
-          <kbd className="ml-3 shrink-0 font-sans text-tiny text-default-400">{a.shortcut}</kbd>
+          <kbd className="ml-3 shrink-0 font-sans text-tiny text-default-500 group-focus:text-default-600">
+            {a.shortcut}
+          </kbd>
         )}
       </div>
     );

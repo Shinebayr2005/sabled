@@ -1,0 +1,144 @@
+import { Accordion, AccordionItem, Avatar } from "sabled";
+import { Example, PropTable, Section } from "../../components/DocComponents";
+
+const faq = [
+  {
+    id: "shipping",
+    title: "How long does shipping take?",
+    body: "Orders ship within 2 business days. Delivery usually takes 3 to 5 days.",
+  },
+  {
+    id: "returns",
+    title: "Can I return an item?",
+    body: "Yes, within 30 days of delivery, as long as it's unused and in its packaging.",
+  },
+  {
+    id: "warranty",
+    title: "What does the warranty cover?",
+    body: "Two years against manufacturing defects. Accidental damage is not covered.",
+  },
+];
+
+const items = faq.map((f) => (
+  <AccordionItem key={f.id} id={f.id} title={f.title}>
+    {f.body}
+  </AccordionItem>
+));
+
+const AccordionDocs = () => (
+  <div>
+    <Section title="Basic Usage">
+      <Example
+        code={`<Accordion>
+  <AccordionItem id="shipping" title="How long does shipping take?">
+    Orders ship within 2 business days…
+  </AccordionItem>
+  <AccordionItem id="returns" title="Can I return an item?">…</AccordionItem>
+  <AccordionItem id="warranty" title="What does the warranty cover?">…</AccordionItem>
+</Accordion>`}
+      >
+        <Accordion>{items}</Accordion>
+      </Example>
+    </Section>
+
+    <Section title="Multiple open">
+      <Example
+        code={`<Accordion selectionMode="multiple" defaultExpandedKeys={["shipping", "returns"]}>
+  …
+</Accordion>`}
+      >
+        <Accordion selectionMode="multiple" defaultExpandedKeys={["shipping", "returns"]}>
+          {items}
+        </Accordion>
+      </Example>
+    </Section>
+
+    <Section title="Variants">
+      <Example
+        className="flex flex-col gap-8"
+        code={`<Accordion variant="bordered">…</Accordion>
+<Accordion variant="splitted">…</Accordion>
+<Accordion variant="shadow">…</Accordion>`}
+      >
+        {(["bordered", "splitted", "shadow"] as const).map((v) => (
+          <Accordion key={v} variant={v}>
+            {items}
+          </Accordion>
+        ))}
+      </Example>
+    </Section>
+
+    <Section title="Subtitle and start content">
+      <Example
+        code={`<Accordion variant="splitted">
+  <AccordionItem
+    id="ada"
+    startContent={<Avatar name="Ada Lovelace" />}
+    title="Ada Lovelace"
+    subtitle="3 new messages"
+  >
+    …
+  </AccordionItem>
+</Accordion>`}
+      >
+        <Accordion variant="splitted">
+          <AccordionItem
+            id="ada"
+            startContent={<Avatar name="Ada Lovelace" />}
+            title="Ada Lovelace"
+            subtitle="3 new messages"
+          >
+            The analysis is ready for review. I left notes on the second table.
+          </AccordionItem>
+          <AccordionItem
+            id="grace"
+            startContent={<Avatar name="Grace Hopper" />}
+            title="Grace Hopper"
+            subtitle="Shared a file"
+          >
+            compiler-notes.pdf
+          </AccordionItem>
+        </Accordion>
+      </Example>
+    </Section>
+
+    <Section title="Compact and disabled">
+      <Example
+        code={`<Accordion isCompact>
+  <AccordionItem id="a" title="Account">…</AccordionItem>
+  <AccordionItem id="b" title="Billing" isDisabled>…</AccordionItem>
+</Accordion>`}
+      >
+        <Accordion isCompact>
+          <AccordionItem id="a" title="Account">
+            Name, email and password.
+          </AccordionItem>
+          <AccordionItem id="b" title="Billing" isDisabled>
+            Plan and invoices.
+          </AccordionItem>
+          <AccordionItem id="c" title="Sessions">
+            Devices that are signed in.
+          </AccordionItem>
+        </Accordion>
+      </Example>
+    </Section>
+
+    <Section title="Accessibility">
+      <p className="leading-relaxed text-ink-muted">
+        Each title is a button inside a heading (<code className="prose-code">h3</code> by default;
+        set <code className="prose-code">headingLevel</code> to fit your page). The arrow keys move
+        between titles. A closed panel animates shut, then leaves the tab order.
+      </p>
+    </Section>
+
+    <Section title="API Reference">
+      <PropTable
+        of="Accordion"
+        props={[{ name: "variant", type: "", description: "Visual style." }]}
+      />
+      <PropTable of="AccordionItem" />
+    </Section>
+  </div>
+);
+
+export default AccordionDocs;

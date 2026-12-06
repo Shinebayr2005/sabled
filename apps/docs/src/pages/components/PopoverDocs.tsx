@@ -1,0 +1,139 @@
+import { useState } from "react";
+import { Button, Input, Popover } from "sabled";
+import { Callout, Example, PropTable, Section } from "../../components/DocComponents";
+
+const ShareForm = () => {
+  const [open, setOpen] = useState(false);
+  return (
+    <Popover
+      isOpen={open}
+      onOpenChange={setOpen}
+      title="Invite to project"
+      placement="bottom-start"
+      content={
+        <form
+          className="flex w-64 flex-col gap-3 pt-1"
+          onSubmit={(e) => {
+            e.preventDefault();
+            setOpen(false);
+          }}
+        >
+          <Input label="Email" type="email" placeholder="ada@example.com" size="sm" />
+          <Button type="submit" color="primary" size="sm">
+            Send invite
+          </Button>
+        </form>
+      }
+    >
+      <Button variant="bordered">Invite</Button>
+    </Popover>
+  );
+};
+
+const PopoverDocs = () => (
+  <div>
+    <Section title="Basic Usage">
+      <Example
+        code={`<Popover
+  title="Storage"
+  content="You've used 8.2 GB of 10 GB. Old backups are removed after 30 days."
+>
+  <Button>Details</Button>
+</Popover>`}
+      >
+        <Popover
+          title="Storage"
+          content="You've used 8.2 GB of 10 GB. Old backups are removed after 30 days."
+        >
+          <Button>Details</Button>
+        </Popover>
+      </Example>
+      <Callout title="Popover or Tooltip?">
+        A Tooltip is a short hint you can't interact with. Use a Popover when the content holds
+        links, buttons or a form. It opens on click, takes focus, and closes with Escape, an outside
+        click, or when focus moves away.
+      </Callout>
+    </Section>
+
+    <Section title="With a form">
+      <Example
+        code={`const [open, setOpen] = useState(false);
+
+<Popover
+  isOpen={open}
+  onOpenChange={setOpen}
+  title="Invite to project"
+  placement="bottom-start"
+  content={
+    <form onSubmit={(e) => { e.preventDefault(); setOpen(false); }}>
+      <Input label="Email" type="email" size="sm" />
+      <Button type="submit" color="primary" size="sm">Send invite</Button>
+    </form>
+  }
+>
+  <Button variant="bordered">Invite</Button>
+</Popover>`}
+      >
+        <ShareForm />
+      </Example>
+    </Section>
+
+    <Section title="Placement">
+      <p className="leading-relaxed text-ink-muted">
+        The popover flips to the other side when there isn't room, and slides along the edge to stay
+        on screen.
+      </p>
+      <Example
+        className="flex flex-wrap gap-3"
+        code={`<Popover placement="top" content="Top"><Button>Top</Button></Popover>
+<Popover placement="bottom" content="Bottom"><Button>Bottom</Button></Popover>
+<Popover placement="left" content="Left"><Button>Left</Button></Popover>
+<Popover placement="right" content="Right"><Button>Right</Button></Popover>`}
+      >
+        {(["top", "bottom", "left", "right"] as const).map((p) => (
+          <Popover key={p} placement={p} content={`Opens on the ${p}`} showArrow aria-label={p}>
+            <Button variant="flat" className="capitalize">
+              {p}
+            </Button>
+          </Popover>
+        ))}
+      </Example>
+    </Section>
+
+    <Section title="On hover">
+      <Example
+        code={`<Popover trigger="hover" content={<ProfileCard />} aria-label="Ada Lovelace">
+  <Button variant="light">@ada</Button>
+</Popover>`}
+      >
+        <Popover
+          trigger="hover"
+          aria-label="Ada Lovelace"
+          content={
+            <div className="flex w-56 flex-col gap-1">
+              <span className="font-semibold">Ada Lovelace</span>
+              <span className="text-default-500">Analyst, Engine team</span>
+              <a
+                href="#on-hover"
+                className="mt-1 font-medium text-primary underline-offset-4 hover:underline"
+              >
+                View profile
+              </a>
+            </div>
+          }
+        >
+          <Button variant="light">@ada</Button>
+        </Popover>
+      </Example>
+    </Section>
+
+    <Section title="API Reference">
+      <PropTable
+        of="Popover"
+        props={[{ name: "radius", type: "", description: "Corner rounding." }]}
+      />
+    </Section>
+  </div>
+);
+
+export default PopoverDocs;

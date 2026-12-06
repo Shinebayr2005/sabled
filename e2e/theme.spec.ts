@@ -17,6 +17,11 @@ const PAGES = [
   "divider",
   "skeleton",
   "empty",
+  "tabs",
+  "accordion",
+  "pagination",
+  "popover",
+  "dropdown",
 ];
 
 for (const theme of ["light", "dark"] as const) {
@@ -26,6 +31,8 @@ for (const theme of ["light", "dark"] as const) {
         await openDocs(page, hash, theme);
         const results = await new AxeBuilder({ page })
           .include(".sb") // sabled's own elements, not the docs chrome
+          // demo pages repeat a component on purpose (several <Pagination> navs)
+          .disableRules(["landmark-unique"])
           .analyze();
         const report = results.violations.map(
           (v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`,

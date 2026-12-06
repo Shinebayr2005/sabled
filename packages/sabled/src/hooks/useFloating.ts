@@ -46,7 +46,14 @@ export function useFloating(
 
   if (!rect || !size || typeof window === "undefined") {
     return {
-      style: { position: "fixed", top: 0, left: 0, visibility: "hidden" } as React.CSSProperties,
+      // opacity, not visibility: the element must stay focusable while it is measured
+      style: {
+        position: "fixed",
+        top: 0,
+        left: 0,
+        opacity: 0,
+        pointerEvents: "none",
+      } as React.CSSProperties,
       side: placement.split("-")[0] as FloatingSide,
     };
   }

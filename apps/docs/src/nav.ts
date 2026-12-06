@@ -141,6 +141,12 @@ export const groups: DocGroup[] = [
         () => import("./pages/components/TooltipDocs"),
       ),
       c(
+        "popover",
+        "Popover",
+        "A floating panel for links, buttons or a form, attached to a trigger.",
+        () => import("./pages/components/PopoverDocs"),
+      ),
+      c(
         "chip",
         "Chip",
         "A compact label for a tag, filter, status or person, optionally removable.",
@@ -163,6 +169,35 @@ export const groups: DocGroup[] = [
         "Empty",
         "What to show when there is no data yet, and what to do about it.",
         () => import("./pages/components/EmptyDocs"),
+      ),
+      c(
+        "accordion",
+        "Accordion",
+        "Show and hide sections of related content, one or several at a time.",
+        () => import("./pages/components/AccordionDocs"),
+      ),
+    ],
+  },
+  {
+    title: "Navigation",
+    pages: [
+      c(
+        "tabs",
+        "Tabs",
+        "Switch between views of related content, with an indicator that follows the selection.",
+        () => import("./pages/components/TabsDocs"),
+      ),
+      c(
+        "pagination",
+        "Pagination",
+        "Move through a long list split into pages.",
+        () => import("./pages/components/PaginationDocs"),
+      ),
+      c(
+        "dropdown",
+        "Dropdown",
+        "A menu of actions or options that opens from a button, fully keyboard operable.",
+        () => import("./pages/components/DropdownDocs"),
       ),
     ],
   },

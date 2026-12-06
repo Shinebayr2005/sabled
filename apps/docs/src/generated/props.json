@@ -1,4 +1,131 @@
 {
+  "AccordionItem": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": true,
+      "description": "Unique key of the item, used by `expandedKeys`."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Panel content."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "startContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown before the title, e.g. an icon or avatar."
+    },
+    {
+      "name": "subtitle",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Smaller text under the title."
+    }
+  ],
+  "Accordion": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "`<AccordionItem>` elements."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<AccordionSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts (`className` styles the outer element)."
+    },
+    {
+      "name": "defaultExpandedKeys",
+      "type": "string[]",
+      "default": "[]",
+      "required": false,
+      "description": "Initially open item ids when uncontrolled."
+    },
+    {
+      "name": "expandedKeys",
+      "type": "string[]",
+      "required": false,
+      "description": "Controlled open item ids."
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4 | 5 | 6",
+      "default": "3",
+      "required": false,
+      "description": "Heading level of each item's title, to fit the page outline."
+    },
+    {
+      "name": "hideIndicator",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Hide the chevron."
+    },
+    {
+      "name": "isCompact",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Less padding, for dense layouts."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "keepContentMounted",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Mount every panel up front (by default a panel mounts the first time it opens)."
+    },
+    {
+      "name": "onExpandedChange",
+      "type": "(keys: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "selectionMode",
+      "type": "\"single\" | \"multiple\"",
+      "default": "\"single\"",
+      "required": false,
+      "description": "`single`: opening one closes the others. `multiple`: any number open."
+    },
+    {
+      "name": "variant",
+      "type": "\"light\" | \"bordered\" | \"splitted\" | \"shadow\"",
+      "default": "\"light\"",
+      "required": false,
+      "description": ""
+    }
+  ],
   "Alert": [
     {
       "name": "action",
@@ -79,7 +206,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"solid\" | \"bordered\"",
+      "type": "\"bordered\" | \"flat\" | \"solid\"",
       "default": "\"flat\"",
       "required": false,
       "description": ""
@@ -277,7 +404,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"solid\" | \"bordered\" | \"faded\" | \"shadow\"",
+      "type": "\"bordered\" | \"shadow\" | \"flat\" | \"solid\" | \"faded\"",
       "default": "\"solid\"",
       "required": false,
       "description": ""
@@ -412,7 +539,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"solid\" | \"bordered\" | \"faded\" | \"shadow\" | \"ghost\"",
+      "type": "\"bordered\" | \"shadow\" | \"flat\" | \"solid\" | \"faded\" | \"ghost\"",
       "default": "\"solid\"",
       "required": false,
       "description": ""
@@ -515,7 +642,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"bordered\" | \"faded\" | \"shadow\"",
+      "type": "\"bordered\" | \"shadow\" | \"flat\" | \"faded\"",
       "default": "\"flat\"",
       "required": false,
       "description": ""
@@ -663,7 +790,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"solid\" | \"bordered\" | \"dot\"",
+      "type": "\"bordered\" | \"flat\" | \"solid\" | \"dot\"",
       "default": "\"flat\"",
       "required": false,
       "description": ""
@@ -692,7 +819,7 @@
     },
     {
       "name": "cancelVariant",
-      "type": "\"flat\" | \"solid\" | \"bordered\" | \"faded\" | \"shadow\" | \"ghost\"",
+      "type": "\"bordered\" | \"shadow\" | \"flat\" | \"solid\" | \"faded\" | \"ghost\"",
       "default": "\"flat\"",
       "required": false,
       "description": ""
@@ -733,7 +860,7 @@
     },
     {
       "name": "confirmVariant",
-      "type": "\"flat\" | \"solid\" | \"bordered\" | \"faded\" | \"shadow\" | \"ghost\"",
+      "type": "\"bordered\" | \"shadow\" | \"flat\" | \"solid\" | \"faded\" | \"ghost\"",
       "default": "\"solid\"",
       "required": false,
       "description": ""
@@ -828,6 +955,117 @@
       "name": "variant",
       "type": "\"solid\" | \"dashed\" | \"dotted\"",
       "default": "\"solid\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Dropdown": [
+    {
+      "name": "children",
+      "type": "ReactElement<unknown, string | JSXElementConstructor<any>>",
+      "required": true,
+      "description": "The element that opens the menu, usually a Button."
+    },
+    {
+      "name": "items",
+      "type": "DropdownItem[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible name of the menu (defaults to the trigger's text)."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<DropdownSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts (`className` styles the menu)."
+    },
+    {
+      "name": "closeOnSelect",
+      "type": "boolean",
+      "default": "selectionMode !== \"multiple\"",
+      "required": false,
+      "description": "Close after an item is chosen. Defaults to false for multiple selection."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultSelectedKeys",
+      "type": "string[]",
+      "default": "[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isOpen",
+      "type": "boolean",
+      "required": false,
+      "description": "Controlled open state."
+    },
+    {
+      "name": "offset",
+      "type": "number",
+      "default": "6",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onAction",
+      "type": "(key: string) => void",
+      "required": false,
+      "description": "Called with the chosen item's key."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onSelectionChange",
+      "type": "(keys: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "placement",
+      "type": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"top-start\" | \"bottom-start\" | \"left-start\" | \"right-start\" | \"top-end\" | \"bottom-end\" | \"left-end\" | \"right-end\"",
+      "default": "\"bottom-start\"",
+      "required": false,
+      "description": "Preferred side; flips when there isn't room."
+    },
+    {
+      "name": "selectedKeys",
+      "type": "string[]",
+      "required": false,
+      "description": "Controlled selected keys (with `selectionMode`)."
+    },
+    {
+      "name": "selectionMode",
+      "type": "\"single\" | \"multiple\" | \"none\"",
+      "default": "\"none\"",
       "required": false,
       "description": ""
     }
@@ -1000,7 +1238,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"bordered\" | \"faded\" | \"underlined\"",
+      "type": "\"bordered\" | \"flat\" | \"faded\" | \"underlined\"",
       "default": "\"flat\"",
       "required": false,
       "description": ""
@@ -1246,6 +1484,221 @@
       "description": ""
     }
   ],
+  "Pagination": [
+    {
+      "name": "total",
+      "type": "number",
+      "required": true,
+      "description": "Number of pages."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "Pagination",
+      "required": false,
+      "description": "Accessible name of the navigation landmark."
+    },
+    {
+      "name": "boundaries",
+      "type": "number",
+      "default": "1",
+      "required": false,
+      "description": "Pages always shown at the start and the end."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<PaginationSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts (`className` styles the outer element)."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"primary\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultPage",
+      "type": "number",
+      "default": "1",
+      "required": false,
+      "description": "Initial page when uncontrolled."
+    },
+    {
+      "name": "isCompact",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Join the buttons into one group."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onChange",
+      "type": "(page: number) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "page",
+      "type": "number",
+      "required": false,
+      "description": "Controlled current page (1-based)."
+    },
+    {
+      "name": "radius",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "showControls",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Show Previous and Next buttons."
+    },
+    {
+      "name": "siblings",
+      "type": "number",
+      "default": "1",
+      "required": false,
+      "description": "Pages shown on each side of the current one."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"light\" | \"bordered\" | \"flat\"",
+      "default": "\"flat\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Popover": [
+    {
+      "name": "children",
+      "type": "ReactElement<unknown, string | JSXElementConstructor<any>>",
+      "required": true,
+      "description": "The element that opens the popover, usually a Button."
+    },
+    {
+      "name": "content",
+      "type": "ReactNode",
+      "required": true,
+      "description": "What the popover shows. Can hold links, forms and buttons."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible name when there is no `title`."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<PopoverSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts (`className` styles the floating panel)."
+    },
+    {
+      "name": "closeDelay",
+      "type": "number",
+      "default": "150",
+      "required": false,
+      "description": "Hover only: ms before closing, so the pointer can reach the popover."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isOpen",
+      "type": "boolean",
+      "required": false,
+      "description": "Controlled open state."
+    },
+    {
+      "name": "offset",
+      "type": "number",
+      "default": "8",
+      "required": false,
+      "description": "Distance from the trigger, in pixels."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "placement",
+      "type": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"top-start\" | \"bottom-start\" | \"left-start\" | \"right-start\" | \"top-end\" | \"bottom-end\" | \"left-end\" | \"right-end\"",
+      "default": "\"bottom\"",
+      "required": false,
+      "description": "Preferred side; flips when there isn't room."
+    },
+    {
+      "name": "radius",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "showArrow",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Draw an arrow pointing at the trigger."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Heading of the popover; also its accessible name."
+    },
+    {
+      "name": "trigger",
+      "type": "\"click\" | \"hover\"",
+      "default": "\"click\"",
+      "required": false,
+      "description": "Open on click (default) or on hover and focus."
+    }
+  ],
   "Progress": [
     {
       "name": "className",
@@ -1369,7 +1822,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"solid\" | \"bordered\" | \"light\"",
+      "type": "\"light\" | \"bordered\" | \"flat\" | \"solid\"",
       "required": false,
       "description": ""
     }
@@ -1420,7 +1873,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"solid\" | \"bordered\" | \"ghost\" | \"light\" | \"soft\" | \"outline-filled\"",
+      "type": "\"light\" | \"bordered\" | \"flat\" | \"solid\" | \"ghost\" | \"soft\" | \"outline-filled\"",
       "required": false,
       "description": ""
     }
@@ -1532,7 +1985,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"solid\" | \"bordered\" | \"ghost\" | \"light\" | \"soft\" | \"outline-filled\"",
+      "type": "\"light\" | \"bordered\" | \"flat\" | \"solid\" | \"ghost\" | \"soft\" | \"outline-filled\"",
       "default": "\"solid\"",
       "required": false,
       "description": ""
@@ -1864,7 +2317,7 @@
     },
     {
       "name": "variant",
-      "type": "\"pulse\" | \"dots\" | \"spinner\" | \"bars\"",
+      "type": "\"dots\" | \"pulse\" | \"spinner\" | \"bars\"",
       "default": "\"spinner\"",
       "required": false,
       "description": ""
@@ -1952,6 +2405,146 @@
       "type": "ReactNode",
       "required": false,
       "description": "Content inside the thumb; a function gets the current state."
+    }
+  ],
+  "Tab": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": true,
+      "description": "Unique key of the tab, used by `selectedKey`."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": true,
+      "description": "The tab's label."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible name when `title` is only an icon."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Panel content."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Tabs": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "`<Tab>` elements."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible name of the tab list."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<TabsSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts (`className` styles the outer element)."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"default\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultSelectedKey",
+      "type": "string",
+      "required": false,
+      "description": "Initially selected tab id when uncontrolled (defaults to the first enabled tab)."
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Stretch the tab list to the full width."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "keepMounted",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Keep hidden panels mounted, e.g. to preserve form state."
+    },
+    {
+      "name": "keyboardActivation",
+      "type": "\"manual\" | \"automatic\"",
+      "default": "\"automatic\"",
+      "required": false,
+      "description": "`automatic`: arrow keys select as they move (best when panels are cheap).\n`manual`: arrow keys move focus, Enter or Space selects."
+    },
+    {
+      "name": "onSelectionChange",
+      "type": "(key: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "placement",
+      "type": "\"start\" | \"top\"",
+      "default": "\"top\"",
+      "required": false,
+      "description": "Tabs on top, or a vertical list at the start."
+    },
+    {
+      "name": "radius",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "selectedKey",
+      "type": "string",
+      "required": false,
+      "description": "Controlled selected tab id."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"light\" | \"bordered\" | \"solid\" | \"underlined\"",
+      "default": "\"solid\"",
+      "required": false,
+      "description": ""
     }
   ],
   "Textarea": [
@@ -2076,7 +2669,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"bordered\" | \"faded\" | \"underlined\"",
+      "type": "\"bordered\" | \"flat\" | \"faded\" | \"underlined\"",
       "default": "\"flat\"",
       "required": false,
       "description": ""
@@ -2205,14 +2798,14 @@
     },
     {
       "name": "trigger",
-      "type": "\"hover\" | \"focus\" | \"click\"",
+      "type": "\"click\" | \"hover\" | \"focus\"",
       "default": "\"hover\"",
       "required": false,
       "description": "What opens it: \"hover\" (hover + keyboard focus), \"focus\" only, or \"click\" (toggle)."
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"solid\" | \"bordered\" | \"shadow\" | \"light\"",
+      "type": "\"light\" | \"bordered\" | \"shadow\" | \"flat\" | \"solid\"",
       "default": "\"solid\"",
       "required": false,
       "description": ""

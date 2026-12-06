@@ -69,6 +69,36 @@
       "id": "dark-mode"
     }
   ],
+  "accordion": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Multiple open",
+      "id": "multiple-open"
+    },
+    {
+      "title": "Variants",
+      "id": "variants"
+    },
+    {
+      "title": "Subtitle and start content",
+      "id": "subtitle-and-start-content"
+    },
+    {
+      "title": "Compact and disabled",
+      "id": "compact-and-disabled"
+    },
+    {
+      "title": "Accessibility",
+      "id": "accessibility"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "alert": [
     {
       "title": "Basic Usage",
@@ -402,6 +432,32 @@
       "id": "api-reference"
     }
   ],
+  "dropdown": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Icons, descriptions and sections",
+      "id": "icons-descriptions-and-sections"
+    },
+    {
+      "title": "Single selection",
+      "id": "single-selection"
+    },
+    {
+      "title": "Multiple selection",
+      "id": "multiple-selection"
+    },
+    {
+      "title": "Disabled items",
+      "id": "disabled-items"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "empty": [
     {
       "title": "Basic Usage",
@@ -568,6 +624,58 @@
     {
       "title": "Placement, Scrolling and Backdrop",
       "id": "placement-scrolling-and-backdrop"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "pagination": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Many pages",
+      "id": "many-pages"
+    },
+    {
+      "title": "Controlled",
+      "id": "controlled"
+    },
+    {
+      "title": "Variants",
+      "id": "variants"
+    },
+    {
+      "title": "Colors and sizes",
+      "id": "colors-and-sizes"
+    },
+    {
+      "title": "Siblings and boundaries",
+      "id": "siblings-and-boundaries"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "popover": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "With a form",
+      "id": "with-a-form"
+    },
+    {
+      "title": "Placement",
+      "id": "placement"
+    },
+    {
+      "title": "On hover",
+      "id": "on-hover"
     },
     {
       "title": "API Reference",
@@ -813,6 +921,40 @@
     {
       "title": "Disabled",
       "id": "disabled"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "tabs": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Variants",
+      "id": "variants"
+    },
+    {
+      "title": "Colors",
+      "id": "colors"
+    },
+    {
+      "title": "Controlled",
+      "id": "controlled"
+    },
+    {
+      "title": "Vertical",
+      "id": "vertical"
+    },
+    {
+      "title": "Disabled tab and full width",
+      "id": "disabled-tab-and-full-width"
+    },
+    {
+      "title": "Sizes",
+      "id": "sizes"
     },
     {
       "title": "API Reference",

@@ -292,7 +292,7 @@ const Tabs: React.FC<TabsProps> = ({
                     : variant === "light"
                       ? "text-foreground"
                       : selectedText[color]
-                  : "text-default-500 hover:text-default-700",
+                  : "text-default-600 hover:text-foreground",
                 !usable && "cursor-not-allowed opacity-50",
                 classNames?.tab,
               )}
