@@ -1,0 +1,273 @@
+import { useState } from "react";
+import { Avatar, Chip, Pagination, Table } from "sabled";
+import type { SortDescriptor, TableColumn } from "sabled";
+import { Callout, Example, PropTable, Section } from "../../components/DocComponents";
+
+interface Member {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+  status: "active" | "invited" | "suspended";
+  joined: string;
+}
+
+const members: Member[] = [
+  {
+    id: "1",
+    name: "Ada Lovelace",
+    email: "ada@example.com",
+    role: "Owner",
+    status: "active",
+    joined: "2024-02-10",
+  },
+  {
+    id: "2",
+    name: "Grace Hopper",
+    email: "grace@example.com",
+    role: "Admin",
+    status: "active",
+    joined: "2024-05-21",
+  },
+  {
+    id: "3",
+    name: "Alan Turing",
+    email: "alan@example.com",
+    role: "Developer",
+    status: "invited",
+    joined: "2025-01-03",
+  },
+  {
+    id: "4",
+    name: "Katherine Johnson",
+    email: "katherine@example.com",
+    role: "Analyst",
+    status: "active",
+    joined: "2024-11-17",
+  },
+  {
+    id: "5",
+    name: "Dennis Ritchie",
+    email: "dennis@example.com",
+    role: "Developer",
+    status: "suspended",
+    joined: "2023-09-08",
+  },
+  {
+    id: "6",
+    name: "Margaret Hamilton",
+    email: "margaret@example.com",
+    role: "Admin",
+    status: "active",
+    joined: "2025-03-29",
+  },
+];
+
+const statusColor = { active: "success", invited: "warning", suspended: "danger" } as const;
+
+const columns: TableColumn<Member>[] = [
+  {
+    key: "name",
+    title: "Member",
+    sortable: true,
+    render: (m) => (
+      <div className="flex items-center gap-3">
+        <Avatar name={m.name} size="sm" />
+        <div className="flex flex-col">
+          <span className="font-medium">{m.name}</span>
+          <span className="text-tiny text-default-600">{m.email}</span>
+        </div>
+      </div>
+    ),
+  },
+  { key: "role", title: "Role", sortable: true },
+  {
+    key: "status",
+    title: "Status",
+    render: (m) => (
+      <Chip size="sm" variant="flat" color={statusColor[m.status]} className="capitalize">
+        {m.status}
+      </Chip>
+    ),
+  },
+  { key: "joined", title: "Joined", sortable: true, align: "end" },
+];
+
+const Selectable = () => {
+  const [selected, setSelected] = useState<string[]>(["2"]);
+  return (
+    <div className="flex w-full flex-col gap-3">
+      <Table
+        aria-label="Team members"
+        columns={columns}
+        data={members.slice(0, 4)}
+        selectionMode="multiple"
+        selectedKeys={selected}
+        onSelectionChange={setSelected}
+        disabledKeys={["1"]}
+      />
+      <p className="text-sm text-ink-muted">
+        Selected: <code>{selected.join(", ") || "none"}</code>
+      </p>
+    </div>
+  );
+};
+
+const PAGE = 3;
+const Paged = () => {
+  const [page, setPage] = useState(1);
+  const [sort, setSort] = useState<SortDescriptor>({ column: "joined", direction: "descending" });
+  // sort the whole list, then cut the page (here on the client; usually on the server)
+  const sorted = [...members].sort((a, b) => {
+    const k = sort.column as keyof Member;
+    const r = String(a[k]).localeCompare(String(b[k]));
+    return sort.direction === "ascending" ? r : -r;
+  });
+  return (
+    <div className="flex w-full flex-col items-center gap-4">
+      <Table
+        aria-label="Members, paged"
+        columns={columns}
+        data={sorted.slice((page - 1) * PAGE, page * PAGE)}
+        sortDescriptor={sort}
+        onSortChange={(s) => {
+          setSort(s);
+          setPage(1);
+        }}
+        manualSort
+      />
+      <Pagination total={Math.ceil(members.length / PAGE)} page={page} onChange={setPage} />
+    </div>
+  );
+};
+
+const Loading = () => {
+  const [loading, setLoading] = useState(true);
+  return (
+    <div className="flex w-full flex-col gap-3">
+      <label className="flex items-center gap-2 text-sm text-ink-muted">
+        <input type="checkbox" checked={loading} onChange={(e) => setLoading(e.target.checked)} />
+        Loading
+      </label>
+      <Table
+        aria-label="Invoices"
+        columns={[
+          { key: "number", title: "Invoice" },
+          { key: "amount", title: "Amount", align: "end" },
+        ]}
+        data={[]}
+        isLoading={loading}
+        emptyContent="No invoices yet. They appear here after your first payment."
+      />
+    </div>
+  );
+};
+
+const TableDocs = () => (
+  <div>
+    <Section title="Basic Usage">
+      <Example
+        code={`const columns: TableColumn<Member>[] = [
+  {
+    key: "name",
+    title: "Member",
+    sortable: true,
+    render: (m) => <User name={m.name} email={m.email} />,
+  },
+  { key: "role", title: "Role", sortable: true },
+  { key: "status", title: "Status", render: (m) => <Chip color={statusColor[m.status]}>{m.status}</Chip> },
+  { key: "joined", title: "Joined", sortable: true, align: "end" },
+];
+
+<Table aria-label="Team members" columns={columns} data={members} />`}
+      >
+        <Table aria-label="Team members" columns={columns} data={members} />
+      </Example>
+      <p className="leading-relaxed text-ink-muted">
+        A column shows <code>row[key]</code> unless you pass <code>dataIndex</code> or{" "}
+        <code>render</code>. Rows are keyed by their <code>key</code> or <code>id</code> field, or
+        by <code>rowKey</code>. On narrow screens the table scrolls sideways and becomes a Tab stop
+        so keyboard users can scroll it too.
+      </p>
+    </Section>
+
+    <Section title="Sorting">
+      <p className="leading-relaxed text-ink-muted">
+        Mark columns <code>sortable</code> (or give a <code>sorter</code> function) and the header
+        becomes a button. Values compare as numbers, dates or text with natural number order.
+        Headers report their state with <code>aria-sort</code>.
+      </p>
+      <Callout title="Sorting on the server">
+        Pass <code>manualSort</code> and the table only reports <code>onSortChange</code>: fetch the
+        sorted rows yourself. The paging example below works this way.
+      </Callout>
+    </Section>
+
+    <Section title="Selection">
+      <Example
+        code={`const [selected, setSelected] = useState(["2"]);
+
+<Table
+  aria-label="Team members"
+  columns={columns}
+  data={members}
+  selectionMode="multiple"
+  selectedKeys={selected}
+  onSelectionChange={setSelected}
+  disabledKeys={["1"]}
+/>`}
+      >
+        <Selectable />
+      </Example>
+      <p className="leading-relaxed text-ink-muted">
+        Clicking a row toggles it (links and buttons inside cells keep working). The header checkbox
+        selects every row that can be selected, and shows a dash when only some are. Use{" "}
+        <code>onRowAction</code> instead to open a row.
+      </p>
+    </Section>
+
+    <Section title="With pagination">
+      <Example
+        code={`<Table
+  aria-label="Members"
+  columns={columns}
+  data={pageOfRows}
+  sortDescriptor={sort}
+  onSortChange={(s) => { setSort(s); setPage(1); }}
+  manualSort
+/>
+<Pagination total={pageCount} page={page} onChange={setPage} />`}
+      >
+        <Paged />
+      </Example>
+    </Section>
+
+    <Section title="Loading and empty">
+      <Example
+        code={`<Table
+  aria-label="Invoices"
+  columns={columns}
+  data={invoices}
+  isLoading={isLoading}
+  emptyContent="No invoices yet. They appear here after your first payment."
+/>`}
+      >
+        <Loading />
+      </Example>
+    </Section>
+
+    <Section title="Striped and compact">
+      <Example
+        code={`<Table aria-label="Members" columns={columns} data={members} isStriped isCompact />`}
+      >
+        <Table aria-label="Members, compact" columns={columns} data={members} isStriped isCompact />
+      </Example>
+    </Section>
+
+    <Section title="API Reference">
+      <PropTable of="Table" />
+    </Section>
+  </div>
+);
+
+export default TableDocs;

@@ -27,6 +27,11 @@ const PAGES = [
   "upload",
   "drawer",
   "notification",
+  "date-picker",
+  "form",
+  "table",
+  "tree",
+  "steps",
 ];
 
 for (const theme of ["light", "dark"] as const) {

@@ -306,6 +306,66 @@
       "description": ""
     }
   ],
+  "AvatarGroup": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "`<Avatar>` elements."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Names the group for screen readers, e.g. \"Project members\"."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isGrid",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Lay avatars side by side with a gap instead of overlapping."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "5",
+      "required": false,
+      "description": "Most avatars shown; the rest become a \"+N\" count."
+    },
+    {
+      "name": "radius",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+      "default": "\"full\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "renderCount",
+      "type": "(count: number) => ReactNode",
+      "required": false,
+      "description": "Draw the \"+N\" yourself."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": "Size for every avatar in the group."
+    },
+    {
+      "name": "total",
+      "type": "number",
+      "required": false,
+      "description": "The real number of people, when you only pass some of them."
+    }
+  ],
   "Badge": [
     {
       "name": "className",
@@ -421,7 +481,6 @@
     {
       "name": "color",
       "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
-      "default": "\"default\"",
       "required": false,
       "description": ""
     },
@@ -495,7 +554,6 @@
     {
       "name": "radius",
       "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
-      "default": "\"md\"",
       "required": false,
       "description": ""
     },
@@ -508,7 +566,6 @@
     {
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
-      "default": "\"md\"",
       "required": false,
       "description": ""
     },
@@ -540,9 +597,66 @@
     {
       "name": "variant",
       "type": "\"bordered\" | \"shadow\" | \"flat\" | \"solid\" | \"faded\" | \"ghost\"",
-      "default": "\"solid\"",
       "required": false,
       "description": ""
+    }
+  ],
+  "ButtonGroup": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Names the group for screen readers, e.g. \"Text alignment\"."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isAttached",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Join the buttons into one bar. With `false` they keep a small gap."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"horizontal\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "radius",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"bordered\" | \"shadow\" | \"flat\" | \"solid\" | \"faded\" | \"ghost\"",
+      "required": false,
+      "description": "Defaults for every Button inside; a Button's own prop still wins."
     }
   ],
   "Card": [
@@ -658,7 +772,6 @@
     {
       "name": "color",
       "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
-      "default": "\"primary\"",
       "required": false,
       "description": ""
     },
@@ -717,9 +830,111 @@
     {
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\" | \"small\" | \"medium\" | \"large\"",
-      "default": "\"md\"",
       "required": false,
       "description": ""
+    }
+  ],
+  "CheckboxGroup": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "`<Checkbox value=\"…\">` elements."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<CheckboxGroupSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts (`className` styles the outer element)."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "string[]",
+      "default": "[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "errorMessage",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isInvalid",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isRequired",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Form name shared by every checkbox (one entry per checked box is submitted)."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"vertical\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "string[]",
+      "required": false,
+      "description": "Controlled list of checked values."
     }
   ],
   "Chip": [
@@ -920,6 +1135,250 @@
       "name": "width",
       "type": "string | number",
       "default": "400",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Calendar": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "autoFocus",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Move focus to the selected (or today's) date when shown."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultMonth",
+      "type": "Date",
+      "required": false,
+      "description": "Month shown first when there is no value (defaults to today's)."
+    },
+    {
+      "name": "defaultValue",
+      "type": "null | Date",
+      "default": "null",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "firstDayOfWeek",
+      "type": "number",
+      "required": false,
+      "description": "0 = Sunday … 6 = Saturday. Defaults to the locale's."
+    },
+    {
+      "name": "isDateUnavailable",
+      "type": "(date: Date) => boolean",
+      "required": false,
+      "description": "Return true for dates that can't be picked, e.g. weekends or booked days."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "description": "Locale for month and weekday names (defaults to the browser's)."
+    },
+    {
+      "name": "maxValue",
+      "type": "Date",
+      "required": false,
+      "description": "Latest date that can be picked."
+    },
+    {
+      "name": "minValue",
+      "type": "Date",
+      "required": false,
+      "description": "Earliest date that can be picked."
+    },
+    {
+      "name": "onChange",
+      "type": "(date: Date) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "null | Date",
+      "required": false,
+      "description": "Controlled selected date; `null` is none."
+    }
+  ],
+  "DatePicker": [
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<DatePickerSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts (`className` styles the outer element)."
+    },
+    {
+      "name": "defaultMonth",
+      "type": "Date",
+      "required": false,
+      "description": "Month shown first when there is no value (defaults to today's)."
+    },
+    {
+      "name": "defaultValue",
+      "type": "null | Date",
+      "default": "null",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "errorMessage",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "firstDayOfWeek",
+      "type": "number",
+      "required": false,
+      "description": "0 = Sunday … 6 = Saturday. Defaults to the locale's."
+    },
+    {
+      "name": "formatOptions",
+      "type": "DateTimeFormatOptions",
+      "default": "{ year: \"numeric\", month: \"short\", day: \"numeric\" }",
+      "required": false,
+      "description": "How the date is written in the field."
+    },
+    {
+      "name": "isClearable",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Show a button that empties the field."
+    },
+    {
+      "name": "isDateUnavailable",
+      "type": "(date: Date) => boolean",
+      "required": false,
+      "description": "Return true for dates that can't be picked, e.g. weekends or booked days."
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isInvalid",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isOpen",
+      "type": "boolean",
+      "required": false,
+      "description": "Controlled open state of the calendar."
+    },
+    {
+      "name": "isRequired",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "description": "Locale for month and weekday names (defaults to the browser's)."
+    },
+    {
+      "name": "maxValue",
+      "type": "Date",
+      "required": false,
+      "description": "Latest date that can be picked."
+    },
+    {
+      "name": "minValue",
+      "type": "Date",
+      "required": false,
+      "description": "Earliest date that can be picked."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Form name; submits the date as `YYYY-MM-DD`."
+    },
+    {
+      "name": "onChange",
+      "type": "(date: Date | null) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "Select a date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "null | Date",
+      "required": false,
+      "description": "Controlled date; `null` is empty."
+    },
+    {
+      "name": "variant",
+      "type": "\"bordered\" | \"flat\" | \"faded\"",
+      "default": "\"flat\"",
       "required": false,
       "description": ""
     }
@@ -1194,6 +1653,32 @@
       "type": "ReactNode",
       "required": false,
       "description": ""
+    }
+  ],
+  "Form": [
+    {
+      "name": "onReset",
+      "type": "(event: FormEvent<HTMLFormElement>) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onSubmit",
+      "type": "(values: FormValues, event: FormEvent<HTMLFormElement>) => unknown",
+      "required": false,
+      "description": "Called with the values once everything is valid. Return a promise to show\nsubmit buttons as loading until it settles."
+    },
+    {
+      "name": "validate",
+      "type": "(values: FormValues) => void | FormErrors | Promise<void | FormErrors>",
+      "required": false,
+      "description": "Your own checks, after the built-in ones (`isRequired`, `type=\"email\"`, `pattern`…)."
+    },
+    {
+      "name": "validationErrors",
+      "type": "FormErrors",
+      "required": false,
+      "description": "Errors from elsewhere, e.g. the server. Each clears when its field is edited."
     }
   ],
   "Input": [
@@ -2308,6 +2793,12 @@
       "description": ""
     },
     {
+      "name": "errorMessage",
+      "type": "string",
+      "required": false,
+      "description": "Alias of `errorText`, matching the other fields."
+    },
+    {
       "name": "errorText",
       "type": "string",
       "required": false,
@@ -2345,6 +2836,13 @@
       "default": "false",
       "required": false,
       "description": "Alias of `error`, matching Input/Textarea."
+    },
+    {
+      "name": "isRequired",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Must have a value before a `<Form>` submits."
     },
     {
       "name": "label",
@@ -2386,6 +2884,12 @@
       "default": "false",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Form name; the selected value(s) are submitted under it."
     },
     {
       "name": "noOptionsText",
@@ -2697,6 +3201,73 @@
       "description": ""
     }
   ],
+  "Steps": [
+    {
+      "name": "items",
+      "type": "StepItem[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "Progress",
+      "required": false,
+      "description": "Names the list for screen readers."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<StepsSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts (`className` styles the outer element)."
+    },
+    {
+      "name": "current",
+      "type": "number",
+      "required": false,
+      "description": "Index of the current step (controlled)."
+    },
+    {
+      "name": "defaultCurrent",
+      "type": "number",
+      "default": "0",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onChange",
+      "type": "(index: number) => void",
+      "required": false,
+      "description": "Makes steps clickable: called with the index of the step chosen."
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"horizontal\"",
+      "required": false,
+      "description": "`horizontal` stacks vertically on narrow screens."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "status",
+      "type": "\"error\" | \"process\" | \"finish\"",
+      "default": "\"process\"",
+      "required": false,
+      "description": "State of the current step: `error` marks it red, `finish` marks it done."
+    }
+  ],
   "Switch": [
     {
       "name": "children",
@@ -2779,6 +3350,157 @@
       "type": "ReactNode",
       "required": false,
       "description": "Content inside the thumb; a function gets the current state."
+    }
+  ],
+  "Table": [
+    {
+      "name": "columns",
+      "type": "TableColumn<T>[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "data",
+      "type": "T[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Names the table for screen readers (or use `caption`)."
+    },
+    {
+      "name": "caption",
+      "type": "ReactNode",
+      "required": false,
+      "description": "A visible title above the table."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<TableSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts (`className` styles the outer element)."
+    },
+    {
+      "name": "defaultSelectedKeys",
+      "type": "string[]",
+      "default": "[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultSortDescriptor",
+      "type": "null | SortDescriptor",
+      "default": "null",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabledKeys",
+      "type": "string[]",
+      "default": "[]",
+      "required": false,
+      "description": "Rows that can't be selected."
+    },
+    {
+      "name": "emptyContent",
+      "type": "ReactNode",
+      "default": "No data",
+      "required": false,
+      "description": "Shown when there are no rows."
+    },
+    {
+      "name": "isCompact",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isHeaderSticky",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Keep the header visible while the rows scroll (give the table a max height)."
+    },
+    {
+      "name": "isLoading",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isStriped",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "manualSort",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Don't sort `data` here: you sort it (e.g. on the server) in `onSortChange`."
+    },
+    {
+      "name": "onRowAction",
+      "type": "(key: string, row: T) => void",
+      "required": false,
+      "description": "Called when a row is clicked (when rows aren't selectable) or Enter is pressed on it."
+    },
+    {
+      "name": "onSelectionChange",
+      "type": "(keys: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onSortChange",
+      "type": "(sort: SortDescriptor) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "removeWrapper",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Drop the card around the table."
+    },
+    {
+      "name": "rowKey",
+      "type": "string | number | symbol | (row: T) => string",
+      "required": false,
+      "description": "Field (or function) giving each row a unique key. Defaults to `key`, then `id`."
+    },
+    {
+      "name": "selectedKeys",
+      "type": "string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "selectionMode",
+      "type": "\"single\" | \"multiple\" | \"none\"",
+      "default": "\"none\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "sortDescriptor",
+      "type": "null | SortDescriptor",
+      "required": false,
+      "description": "Controlled sort."
     }
   ],
   "Tab": [
@@ -3183,6 +3905,115 @@
       "default": "\"solid\"",
       "required": false,
       "description": ""
+    }
+  ],
+  "Tree": [
+    {
+      "name": "data",
+      "type": "TreeNode[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Names the tree for screen readers."
+    },
+    {
+      "name": "aria-labelledby",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "checkable",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Show checkboxes; checking a parent checks everything under it."
+    },
+    {
+      "name": "checkedKeys",
+      "type": "string[]",
+      "required": false,
+      "description": "Fully checked nodes, parents included."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<TreeSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts (`className` styles the outer element)."
+    },
+    {
+      "name": "defaultCheckedKeys",
+      "type": "string[]",
+      "default": "[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultExpandedKeys",
+      "type": "string[]",
+      "default": "[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultSelectedKeys",
+      "type": "string[]",
+      "default": "[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "expandedKeys",
+      "type": "string[]",
+      "required": false,
+      "description": "Controlled list of expanded node keys."
+    },
+    {
+      "name": "onAction",
+      "type": "(key: string) => void",
+      "required": false,
+      "description": "Enter or double click on a node, e.g. to open a file."
+    },
+    {
+      "name": "onCheckedChange",
+      "type": "(keys: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onExpandedChange",
+      "type": "(keys: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onSelectionChange",
+      "type": "(keys: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "selectedKeys",
+      "type": "string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "selectionMode",
+      "type": "\"single\" | \"multiple\" | \"none\"",
+      "default": "\"single\"",
+      "required": false,
+      "description": "How many nodes can be selected."
     }
   ],
   "Upload": [

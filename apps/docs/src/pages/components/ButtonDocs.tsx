@@ -1,4 +1,4 @@
-import { Button } from "sabled";
+import { Button, ButtonGroup } from "sabled";
 import {
   CodeBlock,
   DemoBox,
@@ -302,6 +302,54 @@ const ButtonDocs = () => {
         </Example>
       </Section>
 
+      <Section title="Button Group">
+        <p className="leading-relaxed text-ink-muted">
+          <code>ButtonGroup</code> joins related buttons into one bar and hands them its variant,
+          color and size; a button's own prop still wins. Give the group an <code>aria-label</code>{" "}
+          so screen readers know what the buttons are for.
+        </p>
+        <Example
+          className="flex flex-col items-start gap-4"
+          code={`<ButtonGroup aria-label="Text alignment" variant="bordered">
+  <Button>Left</Button>
+  <Button>Center</Button>
+  <Button>Right</Button>
+</ButtonGroup>
+
+<ButtonGroup aria-label="Merge" color="primary">
+  <Button>Merge</Button>
+  <Button isIconOnly aria-label="More merge options"><ChevronDown /></Button>
+</ButtonGroup>
+
+<ButtonGroup aria-label="View" isAttached={false} variant="flat">…</ButtonGroup>`}
+        >
+          <ButtonGroup aria-label="Text alignment" variant="bordered">
+            <Button>Left</Button>
+            <Button>Center</Button>
+            <Button>Right</Button>
+          </ButtonGroup>
+          <ButtonGroup aria-label="Merge" color="primary">
+            <Button>Merge</Button>
+            <Button isIconOnly aria-label="More merge options">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden>
+                <path
+                  d="M4 6l4 4 4-4"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </Button>
+          </ButtonGroup>
+          <ButtonGroup aria-label="View" isAttached={false} variant="flat">
+            <Button>Day</Button>
+            <Button>Week</Button>
+            <Button>Month</Button>
+          </ButtonGroup>
+        </Example>
+      </Section>
+
       <Section title="API Reference">
         <PropTable
           of="Button"
@@ -368,6 +416,7 @@ const ButtonDocs = () => {
             },
           ]}
         />
+        <PropTable of="ButtonGroup" />
       </Section>
     </div>
   );

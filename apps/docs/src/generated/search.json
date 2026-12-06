@@ -249,6 +249,10 @@
       "id": "as-a-link"
     },
     {
+      "title": "Button Group",
+      "id": "button-group"
+    },
+    {
       "title": "API Reference",
       "id": "api-reference"
     }
@@ -334,6 +338,10 @@
       "id": "controlled"
     },
     {
+      "title": "Group",
+      "id": "group"
+    },
+    {
       "title": "API Reference",
       "id": "api-reference"
     }
@@ -404,6 +412,40 @@
     {
       "title": "Practical Example",
       "id": "practical-example"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "datepicker": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Controlled",
+      "id": "controlled"
+    },
+    {
+      "title": "Limits and unavailable days",
+      "id": "limits-and-unavailable-days"
+    },
+    {
+      "title": "Format and locale",
+      "id": "format-and-locale"
+    },
+    {
+      "title": "Variants and states",
+      "id": "variants-and-states"
+    },
+    {
+      "title": "Calendar on its own",
+      "id": "calendar-on-its-own"
+    },
+    {
+      "title": "Accessibility",
+      "id": "accessibility"
     },
     {
       "title": "API Reference",
@@ -496,6 +538,28 @@
     {
       "title": "Custom image",
       "id": "custom-image"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "form": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Your own rules",
+      "id": "your-own-rules"
+    },
+    {
+      "title": "Server errors",
+      "id": "server-errors"
+    },
+    {
+      "title": "Custom fields",
+      "id": "custom-fields"
     },
     {
       "title": "API Reference",
@@ -997,6 +1061,28 @@
       "id": "api-reference"
     }
   ],
+  "steps": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Navigable",
+      "id": "navigable"
+    },
+    {
+      "title": "Status and orientation",
+      "id": "status-and-orientation"
+    },
+    {
+      "title": "Accessibility",
+      "id": "accessibility"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "switch": [
     {
       "title": "Basic Usage",
@@ -1029,6 +1115,36 @@
     {
       "title": "Disabled",
       "id": "disabled"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "table": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Sorting",
+      "id": "sorting"
+    },
+    {
+      "title": "Selection",
+      "id": "selection"
+    },
+    {
+      "title": "With pagination",
+      "id": "with-pagination"
+    },
+    {
+      "title": "Loading and empty",
+      "id": "loading-and-empty"
+    },
+    {
+      "title": "Striped and compact",
+      "id": "striped-and-compact"
     },
     {
       "title": "API Reference",
@@ -1158,6 +1274,28 @@
     {
       "title": "Controlled",
       "id": "controlled"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "tree": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Checkboxes",
+      "id": "checkboxes"
+    },
+    {
+      "title": "Multiple selection",
+      "id": "multiple-selection"
+    },
+    {
+      "title": "Accessibility",
+      "id": "accessibility"
     },
     {
       "title": "API Reference",

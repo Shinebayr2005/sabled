@@ -66,6 +66,31 @@ for (const theme of ["light", "dark"] as const) {
       await expect(region.getByText("File deleted")).toBeHidden();
     });
 
+    test("date picker calendar passes axe and picks with the keyboard", async ({ page }) => {
+      await openDocs(page, "date-picker", theme);
+      const trigger = page.getByRole("button", { name: /^Due date/ });
+      await trigger.click();
+      const dialog = page.getByRole("dialog", { name: "Choose due date" });
+      await expect(dialog).toBeVisible();
+      const focused = dialog.locator("button:focus");
+      await expect(focused).toHaveAttribute("aria-current", "date");
+      expect(await axe(page)).toEqual([]);
+      await page.keyboard.press("ArrowRight");
+      await page.keyboard.press("Enter");
+      await expect(dialog).toBeHidden();
+      await expect(trigger).toBeFocused();
+      await expect(trigger).not.toContainText("Select a date");
+    });
+
+    test("form shows field errors and focuses the first", async ({ page }) => {
+      await openDocs(page, "form", theme);
+      await page.getByRole("button", { name: "Create account" }).click();
+      const name = page.getByRole("textbox", { name: /Full name/ });
+      await expect(name).toBeFocused();
+      await expect(name).toHaveAttribute("aria-invalid", "true");
+      expect(await axe(page)).toEqual([]);
+    });
+
     test("tabs cursor follows the selection", async ({ page }) => {
       await openDocs(page, "tabs", theme);
       const list = page.getByRole("tablist", { name: "Dashboard" });

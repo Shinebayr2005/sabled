@@ -126,10 +126,22 @@ export const groups: DocGroup[] = [
         () => import("./pages/components/SliderDocs"),
       ),
       c(
+        "date-picker",
+        "DatePicker",
+        "A field that opens a keyboard-friendly calendar, with limits, unavailable days and locales.",
+        () => import("./pages/components/DatePickerDocs"),
+      ),
+      c(
         "upload",
         "Upload",
         "Pick or drop files, check them, and upload them with progress and retry.",
         () => import("./pages/components/UploadDocs"),
+      ),
+      c(
+        "form",
+        "Form",
+        "Validate on submit with built-in checks, your own rules or server errors, and get plain values.",
+        () => import("./pages/components/FormDocs"),
       ),
     ],
   },
@@ -196,6 +208,18 @@ export const groups: DocGroup[] = [
         "Show and hide sections of related content, one or several at a time.",
         () => import("./pages/components/AccordionDocs"),
       ),
+      c(
+        "table",
+        "Table",
+        "Rows of data with sorting, row selection, and loading and empty states.",
+        () => import("./pages/components/TableDocs"),
+      ),
+      c(
+        "tree",
+        "Tree",
+        "A nested list that opens and closes, with selection and cascading checkboxes.",
+        () => import("./pages/components/TreeDocs"),
+      ),
     ],
   },
   {
@@ -212,6 +236,12 @@ export const groups: DocGroup[] = [
         "Pagination",
         "Move through a long list split into pages.",
         () => import("./pages/components/PaginationDocs"),
+      ),
+      c(
+        "steps",
+        "Steps",
+        "Show progress through a sequence, such as a checkout or setup wizard.",
+        () => import("./pages/components/StepsDocs"),
       ),
       c(
         "dropdown",

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Checkbox } from "sabled";
+import { Checkbox, CheckboxGroup } from "sabled";
 import { Example, PropTable, Section, SubSection } from "../../components/DocComponents";
 
 const CheckboxDocs = () => {
@@ -96,6 +96,51 @@ const CheckboxDocs = () => {
         </Example>
       </Section>
 
+      <Section title="Group">
+        <p className="leading-relaxed text-ink-muted">
+          <code>CheckboxGroup</code> holds one answer made of several options. Its value is the list
+          of checked <code>value</code>s, and it shares its label, name, color and disabled or
+          invalid state with the checkboxes inside.
+        </p>
+        <Example
+          className="grid gap-8 sm:grid-cols-2"
+          code={`<CheckboxGroup
+  label="Notify me about"
+  description="We'll never send more than one email a day."
+  defaultValue={["mentions"]}
+  onChange={setTopics}
+>
+  <Checkbox value="mentions" label="Mentions" />
+  <Checkbox value="replies" label="Replies" />
+  <Checkbox value="releases" label="New releases" />
+</CheckboxGroup>
+
+<CheckboxGroup label="Days" orientation="horizontal" isInvalid errorMessage="Pick at least one day">
+  …
+</CheckboxGroup>`}
+        >
+          <CheckboxGroup
+            label="Notify me about"
+            description="We'll never send more than one email a day."
+            defaultValue={["mentions"]}
+          >
+            <Checkbox value="mentions" label="Mentions" />
+            <Checkbox value="replies" label="Replies" />
+            <Checkbox value="releases" label="New releases" />
+          </CheckboxGroup>
+          <CheckboxGroup
+            label="Days"
+            orientation="horizontal"
+            isInvalid
+            errorMessage="Pick at least one day"
+          >
+            <Checkbox value="mon" label="Mon" />
+            <Checkbox value="tue" label="Tue" />
+            <Checkbox value="wed" label="Wed" />
+          </CheckboxGroup>
+        </Example>
+      </Section>
+
       <Section title="API Reference">
         <PropTable
           of="Checkbox"
@@ -168,6 +213,7 @@ const CheckboxDocs = () => {
             },
           ]}
         />
+        <PropTable of="CheckboxGroup" />
       </Section>
     </div>
   );

@@ -1,4 +1,4 @@
-import { Avatar } from "sabled";
+import { Avatar, AvatarGroup } from "sabled";
 import { CodeBlock, Example, PropTable, Section } from "../../components/DocComponents";
 
 const AvatarDocs = () => {
@@ -132,21 +132,43 @@ const AvatarDocs = () => {
       </Section>
 
       <Section title="Avatar Group">
+        <p className="leading-relaxed text-ink-muted">
+          <code>AvatarGroup</code> overlaps the avatars with a ring in the page colour, and turns
+          the people past <code>max</code> into a count. Pass <code>total</code> when you only load
+          the first few.
+        </p>
         <Example
-          className="flex"
-          code={`<div className="flex -space-x-3">
-  <Avatar name="John" className="border-2 border-white" />
-  <Avatar name="Jane" className="border-2 border-white" />
-  <Avatar name="Bob" className="border-2 border-white" />
-  <Avatar name="+5" className="border-2 border-white" />
-</div>`}
+          className="flex flex-col items-start gap-5"
+          code={`<AvatarGroup max={4} aria-label="Project members">
+  <Avatar name="Ada Lovelace" color="primary" />
+  <Avatar name="Grace Hopper" color="success" />
+  <Avatar src="/people/alan.jpg" alt="Alan Turing" />
+  <Avatar name="Katherine Johnson" color="warning" />
+  <Avatar name="Margaret Hamilton" />
+  <Avatar name="Dennis Ritchie" />
+</AvatarGroup>
+
+<AvatarGroup size="sm" total={128} max={3}>…</AvatarGroup>
+<AvatarGroup isGrid>…</AvatarGroup>`}
         >
-          <div className="flex -space-x-3">
-            <Avatar name="John" className="border-2 border-panel" />
-            <Avatar name="Jane" className="border-2 border-panel" />
-            <Avatar name="Bob" className="border-2 border-panel" />
-            <Avatar name="+5" className="border-2 border-panel" color="default" />
-          </div>
+          <AvatarGroup max={4} aria-label="Project members">
+            <Avatar name="Ada Lovelace" color="primary" />
+            <Avatar name="Grace Hopper" color="success" />
+            <Avatar name="Alan Turing" color="secondary" />
+            <Avatar name="Katherine Johnson" color="warning" />
+            <Avatar name="Margaret Hamilton" />
+            <Avatar name="Dennis Ritchie" />
+          </AvatarGroup>
+          <AvatarGroup size="sm" total={128} max={3} aria-label="Followers">
+            <Avatar name="Ada Lovelace" color="primary" />
+            <Avatar name="Grace Hopper" color="success" />
+            <Avatar name="Alan Turing" color="secondary" />
+          </AvatarGroup>
+          <AvatarGroup isGrid aria-label="Reviewers">
+            <Avatar name="Ada Lovelace" color="primary" />
+            <Avatar name="Grace Hopper" color="success" />
+            <Avatar name="Alan Turing" color="secondary" />
+          </AvatarGroup>
         </Example>
       </Section>
 
@@ -200,6 +222,7 @@ const AvatarDocs = () => {
             { name: "alt", type: "string", default: "-", description: "Image alt text" },
           ]}
         />
+        <PropTable of="AvatarGroup" />
       </Section>
     </div>
   );
