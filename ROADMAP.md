@@ -154,7 +154,7 @@ Console алдаа, хэвтээ overflow аль ч хуудсанд алга. �
 - [x] Controlled / uncontrolled тест бүх input-д, `onValueChange`, `onClear`, Input clear бодит event илгээдэг (0.4.1)
 - [x] Imperative host: нэг React root, Modal + confirm нэг scroll-lock, scrollbar нөхөлт (0.4.1)
 - [x] Docs props хүснэгт TS төрлөөс автоматаар (`react-docgen-typescript`) (0.4.1)
-- [ ] Компонент бүрийг antd + HeroUI-тэй харьцуулж, дутуу prop/төлөв/a11y-г нөхөх
+- [x] Компонент бүрийг antd + HeroUI-тэй харьцуулж, дутуу prop/төлөв/a11y-г нөхөх (2 дахь шат 2026-12-07)
   - [x] Button: `isIconOnly`, `isLoading`, `href` (холбоос болж рендерлэнэ)
   - [x] Input: password харах/нуух товч, `showCount` + `maxLength`
   - [x] Checkbox: `label` ReactNode
@@ -162,9 +162,16 @@ Console алдаа, хэвтээ overflow аль ч хуудсанд алга. �
   - [x] Tooltip: Escape-ээр хаагдана (WCAG 1.4.13), controlled `isOpen`/`defaultOpen`/`onOpenChange`, `trigger` (hover/focus/click), `offset`
   - [x] Modal: `placement` (center/top), `scrollBehavior` (inside/outside), `backdrop` (opaque/blur/transparent)
   - [x] Spinner: children-ийг бүрхэх горим (antd Spin), `delay`, `role="status"` (a11y)
-  - Шинэ дэд компонент (CheckboxGroup, AvatarGroup, ButtonGroup) → 0.6
+  - Шинэ дэд компонент (CheckboxGroup, AvatarGroup, ButtonGroup) → 0.5.0-д гарсан
+  - [x] Card: `title`/`extra`/`cover`, `isLoading`, `isDisabled`; Avatar: `icon`, `getInitials`, src солигдоход дахин оролдоно
+  - [x] Textarea: `isClearable`, `maxRows` үед autosize; Input: `isClearable` alias; Checkbox: label-ийг `children`-ээс (SSR алдааг зассан)
+  - [x] RadioGroup/CheckboxGroup: `options`, `onValueChange`; Select: `onValueChange`, `onOpenChange`, `maxTagCount`, Home/End
+  - [x] confirm(): ReactNode `title`/`content`, `maskClosable`, `showCancel`; message(): `key`
+  - [x] Spinner, Button, notification(): `classNames`
 
 ### Алхам 8 — Бүх шинэ компонент → **v0.6.0**
+
+> Тэмдэглэл: Wave 1–4 нь төлөвлөснөөс өөрөөр **v0.5.0** болж 2026-12-06-нд npm-д гарсан. Дараагийн минор (энэ шатны бэхжүүлэлт + docs) нь **v0.6.0** болно (`.changeset/older-components-gaps.md`).
 
 Бүгдийг нэг минор хувилбарт. Компонент бүр antd + HeroUI-ийн давуу талыг хослуулна (HeroUI-ийн үзэмж/DX, antd-ийн баялаг функц/оновчлол).
 
@@ -210,9 +217,13 @@ Console алдаа, хэвтээ overflow аль ч хуудсанд алга. �
 
 ### Docs сайжруулалт (алхам бүртэй зэрэгцээ)
 
-- [ ] Props table-ийг TS төрлөөс автоматаар, live playground
-- [ ] Хайлт (⌘K), Монгол/Англи
-- [ ] Docs-ийг Vercel/Netlify-д тусад нь deploy (Root Directory = `apps/docs`)
+- [x] Props table-ийг TS төрлөөс автоматаар (0.4.1)
+- [x] Live playground: удирдлага TS төрлөөс автоматаар, код шууд шинэчлэгдэнэ (17 хуудас)
+- [x] Хайлт (⌘K)
+- [x] Монгол/Англи: docs-ийн хүрээ (header, sidebar, хайлт, TOC, товчнууд), хуудасны тайлбар, нийтлэг гарчгууд, гарын авлагын 3 хуудас
+- [ ] Компонент хуудсуудын тайлбар текстийг Монгол руу орчуулах (одоогоор англиар)
+- [x] Deploy тохиргоо: `apps/docs/vercel.json`, `apps/docs/netlify.toml` (Root/Base directory = `apps/docs`)
+- [ ] Vercel/Netlify дээр сайтаа үүсгэж холбох (эзэмшигч өөрөө хийнэ)
 
 ### 1.0 — төлөвлөсөн бүх зүйл дууссан үед
 
@@ -220,12 +231,14 @@ Console алдаа, хэвтээ overflow аль ч хуудсанд алга. �
 
 ## 4. Компонент бүрийн “Done” шалгуур
 
-- [ ] Зөвхөн семантик токен, light + dark зөв
-- [ ] `variant / color / size / radius / classNames` бүрэн
-- [ ] Keyboard бүрэн, axe 0 зөрчил, `prefers-reduced-motion`
-- [ ] `forwardRef`, SSR аюулгүй, controlled + uncontrolled
-- [ ] Unit + visual тест, docs хуудас + playground
-- [ ] size-limit төсөвт багтсан
+Автомат шалгалт: `test/done-criteria.test.tsx` (ref + axe, 33 компонент), `test/ssr.test.tsx` (node орчинд `renderToString`, 39 тохиолдол), e2e `theme.spec.ts` (light/dark axe + contrast).
+
+- [x] Зөвхөн семантик токен, light + dark зөв (ганц үл хамаарах: Switch-ийн thumb санаатайгаар цагаан)
+- [x] `classNames` бүх компонентод; `variant / color / size / radius` утга учиртай газар бүрт
+- [x] Keyboard, axe 0 зөрчил, `prefers-reduced-motion` (base.css-д бүх компонентод нэг дүрэм, spinner эргэсээр)
+- [x] `forwardRef` DOM элемент рендерлэдэг бүх компонентод (Popover/Dropdown/Tooltip нь trigger-ээ ороодог тул хамаарахгүй, Table generic), SSR аюулгүй, controlled + uncontrolled
+- [x] Unit + e2e тест, docs хуудас; playground 17 компонентод
+- [x] size-limit төсөвт багтсан
 
 ## 5. Хэмжих үзүүлэлт
 
@@ -246,4 +259,7 @@ Console алдаа, хэвтээ overflow аль ч хуудсанд алга. �
 
 ## Дараагийн алхам
 
-0.4.1 гарсны дараа: **компонент бүрийг antd + HeroUI-тэй харьцуулж** дутуу prop/төлөв/a11y-г нөхөх (0.4.x), дараа нь **Алхам 8 — v0.6.0** шинэ компонентууд.
+1. **v0.6.0 гаргах:** `npm run version-packages` (changeset → 0.6.0), CHANGELOG шалгах, `npm run release`.
+2. Docs-ийг Vercel/Netlify дээр холбох.
+3. Компонент хуудсуудын текстийг Монгол руу орчуулах, үлдсэн хуудсуудад playground нэмэх.
+4. 1.0: API тогтворжуулах (давхар нэр: `clearable`/`isClearable`, `disabled`/`isDisabled`, `loading`/`isLoading`, Select-ийн `small/medium/large` → нэгийг нь deprecate хийх), бодит төсөлд шалгах.
