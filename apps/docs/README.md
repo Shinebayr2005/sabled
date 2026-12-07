@@ -1,73 +1,39 @@
-# React + TypeScript + Vite
+# sabled docs
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The documentation site for [sabled](https://www.npmjs.com/package/sabled). It is built with Vite and renders the library's real, built package from `packages/sabled`.
 
-Currently, two official plugins are available:
+## Develop
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+From the repository root:
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+```sh
+npm install
+npm run build   # build the library once (the docs import its dist)
+npm run dev     # docs at http://localhost:5173
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+`npm run dev` regenerates the prop tables and the search index from the library's TypeScript types (`scripts/gen-props.mjs`, `scripts/gen-search.mjs`).
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
+## Deploy
 
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+The site is a static single-page app with real paths (`/components/button`). Every host must serve `index.html` for paths that are not files. The library must be built before the docs.
+
+### Vercel
+
+1. Import the repository and set **Root Directory** to `apps/docs`.
+2. Leave the framework preset alone. `vercel.json` sets the install and build commands, the output folder, the SPA rewrite and long caching for `/assets`.
+
+### Netlify
+
+1. Import the repository and set **Base directory** to `apps/docs`.
+2. `netlify.toml` sets the build command, the `dist` publish folder, Node 20, the SPA redirect and asset caching.
+
+### Anything else
+
+```sh
+npm ci
+npm run build
+npm run build -w sabled-docs   # output: apps/docs/dist
 ```
+
+Serve `apps/docs/dist`, falling back to `index.html` for unknown paths.
