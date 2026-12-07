@@ -13,3 +13,18 @@
 
 /* Helper classes that earlier versions shipped as plain CSS; keep emitting them */
 @source inline("text-tiny text-small text-medium rounded-small rounded-medium rounded-large shadow-small shadow-medium shadow-large bg-content1 text-content1-foreground border-divider text-primary-foreground bg-secondary text-secondary-foreground bg-success text-success-foreground bg-warning text-warning-foreground bg-danger text-danger-foreground");
+
+/*
+ * Reduced motion for every component at once: transitions and entrance
+ * animations finish at once. Loading spinners keep turning (they carry
+ * meaning) and a few components fine-tune this in their own styles.css.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .sb,
+  .sb *:not(.animate-spin, [role="status"] *) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

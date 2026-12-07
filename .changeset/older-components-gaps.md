@@ -18,3 +18,4 @@ The older components catch up with antd and HeroUI.
 - CheckboxGroup: an `options` list and `onValueChange`.
 - Input: `isClearable`, an alias of `clearable`.
 - Button and notification(): `classNames`.
+- Reduced motion now covers every component: transitions and entrance animations finish at once, while loading spinners keep turning.
