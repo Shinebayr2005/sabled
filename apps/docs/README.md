@@ -21,7 +21,7 @@ The site is a static single-page app with real paths (`/components/button`). Eve
 ### Vercel
 
 1. Import the repository and set **Root Directory** to `apps/docs`.
-2. Leave the framework preset alone. `vercel.json` sets the install and build commands, the output folder, the SPA rewrite and long caching for `/assets`.
+2. Leave the framework preset alone. `vercel.json` sets the install and build commands, the output folder, the SPA rewrite (static files are served first) and long caching for `/assets`.
 
 ### Netlify
 
