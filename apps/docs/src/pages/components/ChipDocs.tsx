@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Avatar, Chip } from "sabled";
+import { Playground } from "../../components/Playground";
 import { Example, PropTable, Section } from "../../components/DocComponents";
 
 const colors = ["default", "primary", "secondary", "success", "warning", "danger"] as const;
@@ -32,6 +33,15 @@ const Filters = () => {
 
 const ChipDocs = () => (
   <div>
+    <Section title="Playground">
+      <Playground
+        of="Chip"
+        component={Chip as never}
+        include={["variant", "color", "size", "radius", "isDisabled"]}
+        children="Chip"
+      />
+    </Section>
+
     <Section title="Basic Usage">
       <Example className="flex flex-wrap gap-2" code={`<Chip>Draft</Chip>`}>
         <Chip>Draft</Chip>

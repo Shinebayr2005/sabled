@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { NumberInput } from "sabled";
+import { Playground } from "../../components/Playground";
 import { Example, PropTable, Section } from "../../components/DocComponents";
 
 const Controlled = () => {
@@ -16,6 +17,25 @@ const Controlled = () => {
 
 const NumberInputDocs = () => (
   <div>
+    <Section title="Playground">
+      <Playground
+        of="NumberInput"
+        component={NumberInput as never}
+        include={[
+          "variant",
+          "size",
+          "radius",
+          "hideStepper",
+          "isInvalid",
+          "isDisabled",
+          "isReadOnly",
+        ]}
+        fixedProps={{ label: "Quantity", defaultValue: 2, min: 0, max: 10 }}
+        fixedCode={['label="Quantity"', "defaultValue={2}", "min={0}", "max={10}"]}
+        frame={(node) => <div className="w-full max-w-xs">{node}</div>}
+      />
+    </Section>
+
     <Section title="Basic Usage">
       <Example
         className="max-w-xs"

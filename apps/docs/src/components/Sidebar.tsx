@@ -3,6 +3,7 @@ import { groups } from "../nav";
 import { Link } from "./Link";
 import { iconButton, Logo } from "./Header";
 import { CloseIcon } from "./icons";
+import { groupTitle, pageTitle, useLang, useT } from "../i18n";
 
 interface SidebarProps {
   path: string;
@@ -11,38 +12,45 @@ interface SidebarProps {
   onClose: () => void;
 }
 
-const NavList = ({ path, onNavigate }: { path: string; onNavigate?: () => void }) => (
-  <nav aria-label="Documentation" className="flex flex-col gap-6 pb-10">
-    {groups.map((group) => (
-      <div key={group.title}>
-        <h2 className="mb-1.5 px-3 text-xs font-semibold text-ink">{group.title}</h2>
-        <ul className="flex flex-col gap-px">
-          {group.pages.map((page) => {
-            const active = page.path === path;
-            return (
-              <li key={page.id}>
-                <Link
-                  href={page.path}
-                  onClick={onNavigate}
-                  aria-current={active ? "page" : undefined}
-                  className={`relative flex items-center rounded-md px-3 py-1.5 text-[0.8125rem] transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${
-                    active
-                      ? "bg-accent-soft font-medium text-accent-ink"
-                      : "text-ink-muted hover:bg-sunken hover:text-ink"
-                  }`}
-                >
-                  {page.title}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    ))}
-  </nav>
-);
+const NavList = ({ path, onNavigate }: { path: string; onNavigate?: () => void }) => {
+  const lang = useLang();
+  const t = useT();
+  return (
+    <nav aria-label={t("nav.docs")} className="flex flex-col gap-6 pb-10">
+      {groups.map((group) => (
+        <div key={group.title}>
+          <h2 className="mb-1.5 px-3 text-xs font-semibold text-ink">
+            {groupTitle(lang, group.title)}
+          </h2>
+          <ul className="flex flex-col gap-px">
+            {group.pages.map((page) => {
+              const active = page.path === path;
+              return (
+                <li key={page.id}>
+                  <Link
+                    href={page.path}
+                    onClick={onNavigate}
+                    aria-current={active ? "page" : undefined}
+                    className={`relative flex items-center rounded-md px-3 py-1.5 text-[0.8125rem] transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${
+                      active
+                        ? "bg-accent-soft font-medium text-accent-ink"
+                        : "text-ink-muted hover:bg-sunken hover:text-ink"
+                    }`}
+                  >
+                    {pageTitle(lang, page.id, page.title)}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </nav>
+  );
+};
 
 const Sidebar = ({ path, open, onClose }: SidebarProps) => {
+  const t = useT();
   const drawerRef = useRef<HTMLDivElement>(null);
 
   // Drawer: Escape closes it, focus moves in, and the page behind can't scroll.
@@ -92,7 +100,7 @@ const Sidebar = ({ path, open, onClose }: SidebarProps) => {
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close navigation"
+              aria-label={t("nav.close")}
               className={`${iconButton} -mr-2`}
             >
               <CloseIcon size={18} />

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Pagination } from "sabled";
+import { Playground } from "../../components/Playground";
 import { Example, PropTable, Section } from "../../components/DocComponents";
 
 const Controlled = () => {
@@ -16,6 +17,16 @@ const Controlled = () => {
 
 const PaginationDocs = () => (
   <div>
+    <Section title="Playground">
+      <Playground
+        of="Pagination"
+        component={Pagination as never}
+        include={["variant", "color", "size", "radius", "isCompact", "showControls", "isDisabled"]}
+        fixedProps={{ total: 10, defaultPage: 3 }}
+        fixedCode={["total={10}", "defaultPage={3}"]}
+      />
+    </Section>
+
     <Section title="Basic Usage">
       <Example code={`<Pagination total={10} />`}>
         <Pagination total={10} />

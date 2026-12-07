@@ -206,7 +206,7 @@
     },
     {
       "name": "variant",
-      "type": "\"bordered\" | \"flat\" | \"solid\"",
+      "type": "\"flat\" | \"bordered\" | \"solid\"",
       "default": "\"flat\"",
       "required": false,
       "description": ""
@@ -245,6 +245,19 @@
       "type": "ReactNode",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "getInitials",
+      "type": "(name: string) => string",
+      "default": "(name: string) =>\n  name\n    .trim()\n    .split(/\\s+/)\n    .slice(0, 2)\n    .map((word) => Array.from(word)[0] ?? \"\")\n    .join(\"\")\n    .toUpperCase()",
+      "required": false,
+      "description": "Custom initials from `name` (default: first letters of the first two words)."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Icon shown when there is no image and no name (replaces the default person icon)."
     },
     {
       "name": "imgProps",
@@ -464,7 +477,7 @@
     },
     {
       "name": "variant",
-      "type": "\"bordered\" | \"shadow\" | \"flat\" | \"solid\" | \"faded\"",
+      "type": "\"flat\" | \"bordered\" | \"shadow\" | \"solid\" | \"faded\"",
       "default": "\"solid\"",
       "required": false,
       "description": ""
@@ -477,6 +490,12 @@
       "default": "",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<ButtonSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts (the button itself takes `className`)."
     },
     {
       "name": "color",
@@ -596,7 +615,7 @@
     },
     {
       "name": "variant",
-      "type": "\"bordered\" | \"shadow\" | \"flat\" | \"solid\" | \"faded\" | \"ghost\"",
+      "type": "\"flat\" | \"bordered\" | \"shadow\" | \"solid\" | \"faded\" | \"ghost\"",
       "required": false,
       "description": ""
     }
@@ -654,7 +673,7 @@
     },
     {
       "name": "variant",
-      "type": "\"bordered\" | \"shadow\" | \"flat\" | \"solid\" | \"faded\" | \"ghost\"",
+      "type": "\"flat\" | \"bordered\" | \"shadow\" | \"solid\" | \"faded\" | \"ghost\"",
       "required": false,
       "description": "Defaults for every Button inside; a Button's own prop still wins."
     }
@@ -674,11 +693,23 @@
       "description": "Extra classes for inner parts."
     },
     {
+      "name": "cover",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Media shown edge to edge above the header, e.g. an image."
+    },
+    {
       "name": "disableAnimation",
       "type": "boolean",
       "default": "false",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "extra",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Content at the right end of the header, e.g. a link or action."
     },
     {
       "name": "footer",
@@ -697,7 +728,7 @@
       "name": "header",
       "type": "ReactNode",
       "required": false,
-      "description": ""
+      "description": "Custom header content. Overrides `title` / `extra`."
     },
     {
       "name": "isBlurred",
@@ -705,6 +736,13 @@
       "default": "false",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "isDisabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Dims the card and blocks presses."
     },
     {
       "name": "isFooterBlurred",
@@ -721,6 +759,13 @@
       "description": ""
     },
     {
+      "name": "isLoading",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Shows a placeholder in place of the body and sets `aria-busy`."
+    },
+    {
       "name": "isPressable",
       "type": "boolean",
       "default": "false",
@@ -729,7 +774,7 @@
     },
     {
       "name": "onClick",
-      "type": "() => void",
+      "type": "(event: KeyboardEvent<HTMLDivElement> | MouseEvent<HTMLDivElement, MouseEvent>) => void",
       "required": false,
       "description": ""
     },
@@ -755,14 +800,26 @@
       "description": ""
     },
     {
+      "name": "title",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Header title (antd style). Rendered with `extra` on the right."
+    },
+    {
       "name": "variant",
-      "type": "\"bordered\" | \"shadow\" | \"flat\" | \"faded\"",
+      "type": "\"flat\" | \"bordered\" | \"shadow\" | \"faded\"",
       "default": "\"flat\"",
       "required": false,
       "description": ""
     }
   ],
   "Checkbox": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Label content, like Radio and Switch (`label` wins when both are set)."
+    },
     {
       "name": "classNames",
       "type": "Partial<Record<CheckboxSlot, string>>",
@@ -838,7 +895,7 @@
     {
       "name": "children",
       "type": "ReactNode",
-      "required": true,
+      "required": false,
       "description": "`<Checkbox value=\"…\">` elements."
     },
     {
@@ -916,6 +973,18 @@
       "type": "(value: string[]) => void",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string[]) => void",
+      "required": false,
+      "description": "Same as `onChange`; matches the other form components."
+    },
+    {
+      "name": "options",
+      "type": "(string | CheckboxGroupOption)[]",
+      "required": false,
+      "description": "Render checkboxes from data instead of children (antd style). Strings use the same text as value and label."
     },
     {
       "name": "orientation",
@@ -1005,7 +1074,7 @@
     },
     {
       "name": "variant",
-      "type": "\"bordered\" | \"flat\" | \"solid\" | \"dot\"",
+      "type": "\"flat\" | \"bordered\" | \"solid\" | \"dot\"",
       "default": "\"flat\"",
       "required": false,
       "description": ""
@@ -1034,7 +1103,7 @@
     },
     {
       "name": "cancelVariant",
-      "type": "\"bordered\" | \"shadow\" | \"flat\" | \"solid\" | \"faded\" | \"ghost\"",
+      "type": "\"flat\" | \"bordered\" | \"shadow\" | \"solid\" | \"faded\" | \"ghost\"",
       "default": "\"flat\"",
       "required": false,
       "description": ""
@@ -1075,14 +1144,14 @@
     },
     {
       "name": "confirmVariant",
-      "type": "\"bordered\" | \"shadow\" | \"flat\" | \"solid\" | \"faded\" | \"ghost\"",
+      "type": "\"flat\" | \"bordered\" | \"shadow\" | \"solid\" | \"faded\" | \"ghost\"",
       "default": "\"solid\"",
       "required": false,
       "description": ""
     },
     {
       "name": "content",
-      "type": "string",
+      "type": "ReactNode",
       "required": false,
       "description": ""
     },
@@ -1091,6 +1160,13 @@
       "type": "ReactNode",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "maskClosable",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Close (cancel) when the backdrop is clicked. Defaults to `closable`."
     },
     {
       "name": "onCancel",
@@ -1112,6 +1188,13 @@
       "description": ""
     },
     {
+      "name": "showCancel",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Show the cancel button. Set false for an acknowledge-only dialog."
+    },
+    {
       "name": "showIcon",
       "type": "boolean",
       "default": "true",
@@ -1120,7 +1203,7 @@
     },
     {
       "name": "title",
-      "type": "string",
+      "type": "ReactNode",
       "required": false,
       "description": ""
     },
@@ -1377,7 +1460,7 @@
     },
     {
       "name": "variant",
-      "type": "\"bordered\" | \"flat\" | \"faded\"",
+      "type": "\"flat\" | \"bordered\" | \"faded\"",
       "default": "\"flat\"",
       "required": false,
       "description": ""
@@ -1728,6 +1811,13 @@
       "description": ""
     },
     {
+      "name": "isClearable",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Same as `clearable`, matching HeroUI and Textarea."
+    },
+    {
       "name": "isDisabled",
       "type": "boolean",
       "default": "false",
@@ -1809,7 +1899,7 @@
     },
     {
       "name": "variant",
-      "type": "\"bordered\" | \"flat\" | \"faded\" | \"underlined\"",
+      "type": "\"flat\" | \"bordered\" | \"faded\" | \"underlined\"",
       "default": "\"flat\"",
       "required": false,
       "description": ""
@@ -2199,7 +2289,7 @@
     },
     {
       "name": "variant",
-      "type": "\"bordered\" | \"flat\" | \"faded\"",
+      "type": "\"flat\" | \"bordered\" | \"faded\"",
       "default": "\"flat\"",
       "required": false,
       "description": ""
@@ -2308,7 +2398,7 @@
     },
     {
       "name": "variant",
-      "type": "\"light\" | \"bordered\" | \"flat\"",
+      "type": "\"flat\" | \"light\" | \"bordered\"",
       "default": "\"flat\"",
       "required": false,
       "description": ""
@@ -2543,7 +2633,7 @@
     },
     {
       "name": "variant",
-      "type": "\"light\" | \"bordered\" | \"flat\" | \"solid\"",
+      "type": "\"flat\" | \"light\" | \"bordered\" | \"solid\"",
       "required": false,
       "description": ""
     }
@@ -2594,124 +2684,12 @@
     },
     {
       "name": "variant",
-      "type": "\"light\" | \"bordered\" | \"flat\" | \"solid\" | \"ghost\" | \"soft\" | \"outline-filled\"",
+      "type": "\"flat\" | \"light\" | \"bordered\" | \"solid\" | \"ghost\" | \"soft\" | \"outline-filled\"",
       "required": false,
       "description": ""
     }
   ],
-  "RadioGroup": [
-    {
-      "name": "className",
-      "type": "string",
-      "default": "",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "classNames",
-      "type": "Partial<Record<RadioGroupSlot, string>>",
-      "required": false,
-      "description": "Extra classes for inner parts."
-    },
-    {
-      "name": "color",
-      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
-      "default": "\"primary\"",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "defaultValue",
-      "type": "string",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "description",
-      "type": "string",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "disabled",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "errorMessage",
-      "type": "string",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "isDisabled",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": "Alias of `disabled`, matching the other form components."
-    },
-    {
-      "name": "isInvalid",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "isRequired",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "label",
-      "type": "string",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "name",
-      "type": "string",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "onChange",
-      "type": "(value: string) => void",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "orientation",
-      "type": "\"horizontal\" | \"vertical\"",
-      "default": "\"vertical\"",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "size",
-      "type": "\"sm\" | \"md\" | \"lg\"",
-      "default": "\"md\"",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "value",
-      "type": "string",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "variant",
-      "type": "\"light\" | \"bordered\" | \"flat\" | \"solid\" | \"ghost\" | \"soft\" | \"outline-filled\"",
-      "default": "\"solid\"",
-      "required": false,
-      "description": ""
-    }
-  ],
+  "RadioGroup": [],
   "Select": [
     {
       "name": "options",
@@ -2865,6 +2843,12 @@
       "description": ""
     },
     {
+      "name": "maxTagCount",
+      "type": "number",
+      "required": false,
+      "description": "With `multiple`: how many selected labels to show before \"+N\"."
+    },
+    {
       "name": "maxWidth",
       "type": "string | number",
       "default": "100%",
@@ -2903,6 +2887,18 @@
       "type": "(value: string | number | (string | number)[]) => void",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(isOpen: boolean) => void",
+      "required": false,
+      "description": "Called when the list opens or closes."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string | number | (string | number)[]) => void",
+      "required": false,
+      "description": "Same as `onChange`; matches the other form components."
     },
     {
       "name": "placeholder",
@@ -3160,6 +3156,12 @@
       "description": ""
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<SpinnerSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts."
+    },
+    {
       "name": "color",
       "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
       "default": "\"primary\"",
@@ -3195,7 +3197,7 @@
     },
     {
       "name": "variant",
-      "type": "\"dots\" | \"pulse\" | \"spinner\" | \"bars\"",
+      "type": "\"spinner\" | \"dots\" | \"pulse\" | \"bars\"",
       "default": "\"spinner\"",
       "required": false,
       "description": ""
@@ -3659,13 +3661,13 @@
     },
     {
       "name": "description",
-      "type": "string",
+      "type": "ReactNode",
       "required": false,
       "description": ""
     },
     {
       "name": "errorMessage",
-      "type": "string",
+      "type": "ReactNode",
       "required": false,
       "description": ""
     },
@@ -3675,6 +3677,13 @@
       "default": "false",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "isClearable",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Show a button that empties the field."
     },
     {
       "name": "isDisabled",
@@ -3706,7 +3715,7 @@
     },
     {
       "name": "label",
-      "type": "string",
+      "type": "ReactNode",
       "required": false,
       "description": ""
     },
@@ -3728,6 +3737,12 @@
       "default": "3",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "onClear",
+      "type": "() => void",
+      "required": false,
+      "description": "Called after the clear button empties the field."
     },
     {
       "name": "onValueChange",
@@ -3765,7 +3780,7 @@
     },
     {
       "name": "variant",
-      "type": "\"bordered\" | \"flat\" | \"faded\" | \"underlined\"",
+      "type": "\"flat\" | \"bordered\" | \"faded\" | \"underlined\"",
       "default": "\"flat\"",
       "required": false,
       "description": ""
@@ -3901,7 +3916,7 @@
     },
     {
       "name": "variant",
-      "type": "\"light\" | \"bordered\" | \"shadow\" | \"flat\" | \"solid\"",
+      "type": "\"flat\" | \"light\" | \"bordered\" | \"shadow\" | \"solid\"",
       "default": "\"solid\"",
       "required": false,
       "description": ""

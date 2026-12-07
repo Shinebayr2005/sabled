@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Switch } from "sabled";
+import { Playground } from "../../components/Playground";
 import { Callout, Example, PropTable, Section } from "../../components/DocComponents";
 
 const Saving = () => {
@@ -42,6 +43,15 @@ const MoonIcon = () => (
 
 const SwitchDocs = () => (
   <div>
+    <Section title="Playground">
+      <Playground
+        of="Switch"
+        component={Switch as never}
+        include={["color", "size", "isLoading", "isDisabled"]}
+        children="Wi-Fi"
+      />
+    </Section>
+
     <Section title="Basic Usage">
       <Example
         className="flex flex-col gap-4"

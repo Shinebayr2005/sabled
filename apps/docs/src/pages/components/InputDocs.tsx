@@ -1,9 +1,35 @@
 import { Input } from "sabled";
+import { Playground } from "../../components/Playground";
 import { Example, PropTable, Section, SubSection } from "../../components/DocComponents";
 
 const InputDocs = () => {
   return (
     <div>
+      <Section title="Playground">
+        <Playground
+          of="Input"
+          component={Input as never}
+          include={[
+            "variant",
+            "color",
+            "size",
+            "radius",
+            "label",
+            "description",
+            "errorMessage",
+            "isInvalid",
+            "isDisabled",
+            "isReadOnly",
+            "isRequired",
+            "isClearable",
+          ]}
+          initial={{ label: "Email" }}
+          fixedProps={{ placeholder: "you@example.com" }}
+          fixedCode={['placeholder="you@example.com"']}
+          frame={(node) => <div className="w-full max-w-xs">{node}</div>}
+        />
+      </Section>
+
       <Section title="Basic Usage">
         <Example
           className="space-y-4 max-w-md"

@@ -1,9 +1,21 @@
 import { Badge, Avatar } from "sabled";
+import { Playground } from "../../components/Playground";
 import { Example, PropTable, Section } from "../../components/DocComponents";
 
 const BadgeDocs = () => {
   return (
     <div>
+      <Section title="Playground">
+        <Playground
+          childrenCode={`<Avatar name="Jane Doe" />`}
+          of="Badge"
+          component={Badge as never}
+          include={["variant", "color", "size", "placement", "isDot", "showOutline", "isInvisible"]}
+          fixedProps={{ content: "5", children: <Avatar name="Jane Doe" /> }}
+          fixedCode={['content="5"']}
+        />
+      </Section>
+
       <Section title="Basic Usage">
         <Example
           className="flex flex-wrap gap-4"

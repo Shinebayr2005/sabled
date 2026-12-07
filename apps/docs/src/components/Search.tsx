@@ -1,4 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useT, type UiKey } from "../i18n";
 import searchIndex from "../generated/search.json";
 import generatedProps from "../generated/props.json";
 import { pages, groupOf } from "../nav";
@@ -75,11 +76,16 @@ const score = (entry: Entry, words: string[]) => {
   return total + (entry.kind === "page" ? 3 : entry.kind === "section" ? 1 : 0);
 };
 
-const KIND_LABEL = { page: "Pages", section: "Sections", prop: "Props" } as const;
+const KIND_LABEL: Record<"page" | "section" | "prop", UiKey> = {
+  page: "search.pages",
+  section: "search.sections",
+  prop: "search.props",
+};
 const isMac = () => /Mac|iPhone|iPad/.test(navigator.platform);
 
 /** Header button + ⌘K / Ctrl+K / "/" shortcut that opens the search dialog. */
 const Search = () => {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const shortcut = useMemo(() => (isMac() ? "⌘K" : "Ctrl K"), []);
 
@@ -109,7 +115,7 @@ const Search = () => {
         className="group flex h-9 w-full max-w-xs items-center gap-2 rounded-lg border border-line bg-sunken pl-3 pr-1.5 text-sm text-ink-faint transition-colors hover:border-line-strong hover:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent max-md:size-9 max-md:justify-center max-md:border-transparent max-md:bg-transparent max-md:p-0"
       >
         <SearchIcon size={16} className="shrink-0" />
-        <span className="flex-1 text-left max-md:sr-only">Search docs…</span>
+        <span className="flex-1 text-left max-md:sr-only">{t("search.button")}</span>
         <kbd className="rounded-md border border-line bg-canvas px-1.5 py-0.5 font-sans text-[0.7rem] font-medium text-ink-faint max-md:hidden">
           {shortcut}
         </kbd>
@@ -120,6 +126,7 @@ const Search = () => {
 };
 
 const SearchDialog = ({ onClose }: { onClose: () => void }) => {
+  const t = useT();
   const entries = useMemo(() => buildEntries(), []);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
@@ -202,7 +209,7 @@ const SearchDialog = ({ onClose }: { onClose: () => void }) => {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Search documentation"
+        aria-label={t("search.label")}
         className="relative flex max-h-[min(36rem,76vh)] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-line bg-panel shadow-2xl"
       >
         <div className="flex items-center gap-3 border-b border-line px-4">
@@ -214,8 +221,8 @@ const SearchDialog = ({ onClose }: { onClose: () => void }) => {
             aria-controls={listId}
             aria-activedescendant={flat.length ? optionId(active) : undefined}
             aria-autocomplete="list"
-            aria-label="Search"
-            placeholder="Search components, sections and props…"
+            aria-label={t("search.label")}
+            placeholder={t("search.placeholder")}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -235,18 +242,18 @@ const SearchDialog = ({ onClose }: { onClose: () => void }) => {
           ref={listRef}
           id={listId}
           role="listbox"
-          aria-label="Results"
+          aria-label={t("search.results")}
           className="flex-1 overflow-y-auto p-2"
         >
           {flat.length === 0 && (
             <li role="presentation" className="px-3 py-10 text-center text-sm text-ink-muted">
-              No results for “{query}”
+              {t("search.empty")} “{query}”
             </li>
           )}
           {grouped.map((group) => (
             <li key={group.kind} role="presentation">
               <div className="px-3 pb-1 pt-3 text-xs font-medium text-ink-faint">
-                {KIND_LABEL[group.kind]}
+                {t(KIND_LABEL[group.kind])}
               </div>
               <ul role="presentation">
                 {group.items.map((entry) => {
@@ -301,12 +308,12 @@ const SearchDialog = ({ onClose }: { onClose: () => void }) => {
 
         <div className="flex items-center gap-4 border-t border-line px-4 py-2.5 text-[0.7rem] text-ink-faint">
           <span>
-            <kbd className="font-sans">↑</kbd> <kbd className="font-sans">↓</kbd> to move
+            <kbd className="font-sans">↑</kbd> <kbd className="font-sans">↓</kbd> {t("search.move")}
           </span>
           <span>
-            <kbd className="font-sans">Enter</kbd> to open
+            <kbd className="font-sans">Enter</kbd> {t("search.open")}
           </span>
-          <span className="ml-auto">{flat.length} results</span>
+          <span className="ml-auto">{t("search.count", { n: flat.length })}</span>
         </div>
       </div>
     </div>

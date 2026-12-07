@@ -1,8 +1,21 @@
 import { Divider } from "sabled";
+import { Playground } from "../../components/Playground";
 import { Example, PropTable, Section } from "../../components/DocComponents";
 
 const DividerDocs = () => (
   <div>
+    <Section title="Playground">
+      <Playground
+        of="Divider"
+        component={Divider as never}
+        include={["orientation", "variant", "labelPlacement"]}
+        children="OR"
+        frame={(node) => (
+          <div className="flex h-24 w-full max-w-sm items-center justify-center">{node}</div>
+        )}
+      />
+    </Section>
+
     <Section title="Basic Usage">
       <Example
         code={`<p>Account</p>

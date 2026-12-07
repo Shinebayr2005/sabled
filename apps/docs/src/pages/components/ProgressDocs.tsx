@@ -1,9 +1,32 @@
 import { Progress } from "sabled";
+import { Playground } from "../../components/Playground";
 import { CodeBlock, Example, PropTable, Section } from "../../components/DocComponents";
 
 const ProgressDocs = () => {
   return (
     <div>
+      <Section title="Playground">
+        <Playground
+          of="Progress"
+          component={Progress as never}
+          include={[
+            "variant",
+            "color",
+            "size",
+            "radius",
+            "label",
+            "showValueLabel",
+            "isIndeterminate",
+            "isStriped",
+            "isDisabled",
+          ]}
+          initial={{ label: "Uploading" }}
+          fixedProps={{ value: 60 }}
+          fixedCode={["value={60}"]}
+          frame={(node) => <div className="w-full max-w-sm">{node}</div>}
+        />
+      </Section>
+
       <Section title="Basic Usage">
         <Example
           className="space-y-4"

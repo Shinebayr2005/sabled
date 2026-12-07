@@ -13,6 +13,7 @@ import {
   type ThemeRadius,
 } from "sabled";
 import { CodeBlock, DemoBox, Section } from "../components/DocComponents";
+import { useTx } from "../i18n";
 
 const DEFAULTS = {
   primary: "#006fee",
@@ -86,13 +87,14 @@ ${[
 ].join("\n")}
 });`;
 
+  const tx = useTx();
   return (
     <div>
       <Section title="Theme builder">
         <div className="grid gap-6 md:grid-cols-[260px_1fr]">
           <div className="space-y-5">
             <div>
-              <p className="text-sm font-medium text-ink mb-2">Presets</p>
+              <p className="text-sm font-medium text-ink mb-2">{tx("Presets", "Бэлэн загвар")}</p>
               <div className="flex flex-wrap gap-2">
                 {PRESETS.map((p) => (
                   <Button
@@ -108,7 +110,7 @@ ${[
             </div>
 
             <div className="space-y-2">
-              <p className="text-sm font-medium text-ink">Colors</p>
+              <p className="text-sm font-medium text-ink">{tx("Colors", "Өнгө")}</p>
               {(Object.keys(colors) as (keyof Colors)[]).map((key) => (
                 <label key={key} className="flex items-center gap-3 text-sm text-ink">
                   <input
@@ -124,7 +126,7 @@ ${[
             </div>
 
             <div>
-              <p className="text-sm font-medium text-ink mb-2">Radius</p>
+              <p className="text-sm font-medium text-ink mb-2">{tx("Radius", "Радиус")}</p>
               <div className="flex gap-2">
                 {RADII.map((r) => (
                   <Button
@@ -142,7 +144,7 @@ ${[
             </div>
 
             <div>
-              <p className="text-sm font-medium text-ink mb-2">Mode</p>
+              <p className="text-sm font-medium text-ink mb-2">{tx("Mode", "Горим")}</p>
               <div className="flex gap-2">
                 {(["light", "dark"] as const).map((m) => (
                   <Button
@@ -200,8 +202,10 @@ ${[
 
       <Section title="With CSS only">
         <p className="text-ink-muted mb-4">
-          Every color is a CSS variable, and its 50–900 shades are derived from it. Override them in
-          your own stylesheet; it wins over sabled&apos;s defaults.
+          {tx(
+            "Every color is a CSS variable, and its 50–900 shades are derived from it. Override them in your own stylesheet; it wins over sabled's defaults.",
+            "Өнгө бүр CSS хувьсагч бөгөөд 50–900 өнгөний түвшин үүнээс гаргагдана. Өөрийн стильд дарж бичихэд sabled-ийн анхдагч утгаас давуу эрхтэй.",
+          )}
         </p>
         <CodeBlock
           language="css"
@@ -215,9 +219,18 @@ ${[
 
       <Section title="Styling inner parts (classNames)">
         <p className="text-ink-muted mb-4">
-          <code>className</code> styles a component&apos;s main element. To style its inner parts,
-          pass <code>classNames</code> with one entry per slot. Your Tailwind classes win over
-          sabled&apos;s defaults.
+          {tx(
+            <>
+              <code>className</code> styles a component&apos;s main element. To style its inner
+              parts, pass <code>classNames</code> with one entry per slot. Your Tailwind classes win
+              over sabled&apos;s defaults.
+            </>,
+            <>
+              <code>className</code> нь компонентын үндсэн элементийг стильдэнэ. Дотоод хэсгүүдийг
+              стильдэхийн тулд slot бүрт нэг утгатай <code>classNames</code> дамжуулна. Таны
+              Tailwind класс sabled-ийн анхдагчаас давуу эрхтэй.
+            </>,
+          )}
         </p>
         <DemoBox className="grid gap-4 sm:grid-cols-2">
           <Input
@@ -253,18 +266,26 @@ ${[
           />
         </div>
         <p className="text-ink-muted mt-4 text-sm">
-          Slots per component: Input/Textarea (base, label, inputWrapper, input, startContent,
-          endContent, clearButton, helper), Select (base, label, trigger, value, listbox, option,
-          helper), Checkbox, Radio, RadioGroup, Card (base, header, body, footer), Modal (backdrop,
-          base, header, title, closeButton, body, footer), Avatar, Badge, Progress, Tooltip (base,
-          content, arrow), confirm() and message().
+          {tx(
+            "Every component takes classNames; the slots each one has are listed in its API table and show up in your editor's autocomplete.",
+            "Бүх компонент classNames авна. Тус бүрийн slot-ууд нь API хүснэгтэд байгаа бөгөөд editor-ийн autocomplete-д харагдана.",
+          )}
         </p>
       </Section>
 
       <Section title="Dark mode">
         <p className="text-ink-muted mb-4">
-          Dark mode is opt-in. Add <code>class="dark"</code> (or <code>data-theme="dark"</code>) to{" "}
-          <code>&lt;html&gt;</code> or any container, or call <code>setTheme</code>.
+          {tx(
+            <>
+              Dark mode is opt-in. Add <code>class="dark"</code> (or <code>data-theme="dark"</code>)
+              to <code>&lt;html&gt;</code> or any container, or call <code>setTheme</code>.
+            </>,
+            <>
+              Бараан горимыг өөрөө асаана. <code>&lt;html&gt;</code> эсвэл дурын container-т{" "}
+              <code>class="dark"</code> (эсвэл <code>data-theme="dark"</code>) нэмэх, эсвэл{" "}
+              <code>setTheme</code> дуудна.
+            </>,
+          )}
         </p>
         <CodeBlock
           code={`setTheme({ mode: "dark" });              // whole page

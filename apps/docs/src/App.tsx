@@ -7,20 +7,24 @@ import { PageFooter, PageHeader } from "./components/PageChrome";
 import { findPage, legacyPath } from "./nav";
 import { scrollToHash, useLegacyHashRedirect, usePath } from "./router";
 import { Link } from "./components/Link";
+import { useT } from "./i18n";
 
-const NotFound = () => (
-  <div className="py-24 text-center">
-    <p className="font-mono text-sm text-ink-faint">404</p>
-    <h1 className="mt-2 text-2xl font-semibold text-ink">This page doesn't exist</h1>
-    <p className="mt-2 text-ink-muted">It may have moved when the docs were reorganised.</p>
-    <Link
-      href="/"
-      className="mt-6 inline-flex h-9 items-center rounded-lg bg-ink px-4 text-sm font-medium text-canvas"
-    >
-      Back to the docs
-    </Link>
-  </div>
-);
+const NotFound = () => {
+  const t = useT();
+  return (
+    <div className="py-24 text-center">
+      <p className="font-mono text-sm text-ink-faint">404</p>
+      <h1 className="mt-2 text-2xl font-semibold text-ink">{t("404.title")}</h1>
+      <p className="mt-2 text-ink-muted">{t("404.body")}</p>
+      <Link
+        href="/"
+        className="mt-6 inline-flex h-9 items-center rounded-lg bg-ink px-4 text-sm font-medium text-canvas"
+      >
+        {t("404.home")}
+      </Link>
+    </div>
+  );
+};
 
 /** Placeholder while a page's code loads (keeps the layout from jumping). */
 const PageSkeleton = () => (

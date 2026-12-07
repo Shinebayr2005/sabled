@@ -101,6 +101,10 @@
   ],
   "alert": [
     {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
       "title": "Basic Usage",
       "id": "basic-usage"
     },
@@ -130,6 +134,10 @@
     }
   ],
   "avatar": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -164,6 +172,10 @@
     }
   ],
   "badge": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -202,6 +214,10 @@
     }
   ],
   "button": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -259,6 +275,10 @@
   ],
   "card": [
     {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
       "title": "Basic Usage",
       "id": "basic-usage"
     },
@@ -302,6 +322,10 @@
     }
   ],
   "checkbox": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -347,6 +371,10 @@
     }
   ],
   "chip": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -453,6 +481,10 @@
     }
   ],
   "divider": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -567,6 +599,10 @@
     }
   ],
   "input": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -744,6 +780,10 @@
   ],
   "numberinput": [
     {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
       "title": "Basic Usage",
       "id": "basic-usage"
     },
@@ -773,6 +813,10 @@
     }
   ],
   "pagination": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -825,6 +869,10 @@
     }
   ],
   "progress": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -995,6 +1043,10 @@
   ],
   "slider": [
     {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
       "title": "Basic Usage",
       "id": "basic-usage"
     },
@@ -1024,6 +1076,10 @@
     }
   ],
   "spinner": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -1084,6 +1140,10 @@
     }
   ],
   "switch": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -1187,6 +1247,10 @@
   ],
   "textarea": [
     {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
       "title": "Basic Usage",
       "id": "basic-usage"
     },
@@ -1227,6 +1291,10 @@
     }
   ],
   "tooltip": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
     {
       "title": "Basic Usage",
       "id": "basic-usage"

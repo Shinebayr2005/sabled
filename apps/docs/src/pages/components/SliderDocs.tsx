@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Slider } from "sabled";
+import { Playground } from "../../components/Playground";
 import type { SliderValue } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
 
@@ -18,6 +19,17 @@ const Controlled = () => {
 
 const SliderDocs = () => (
   <div>
+    <Section title="Playground">
+      <Playground
+        of="Slider"
+        component={Slider as never}
+        include={["color", "size", "showValue", "showSteps", "showTooltip", "isDisabled"]}
+        fixedProps={{ label: "Volume", defaultValue: 40, step: 10 }}
+        fixedCode={['label="Volume"', "defaultValue={40}", "step={10}"]}
+        frame={(node) => <div className="w-full max-w-sm">{node}</div>}
+      />
+    </Section>
+
     <Section title="Basic Usage">
       <Example className="max-w-md" code={`<Slider label="Volume" defaultValue={30} />`}>
         <Slider label="Volume" defaultValue={30} />

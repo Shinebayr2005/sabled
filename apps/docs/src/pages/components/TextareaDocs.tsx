@@ -1,9 +1,32 @@
 import { Textarea } from "sabled";
+import { Playground } from "../../components/Playground";
 import { Example, PropTable, Section, SubSection } from "../../components/DocComponents";
 
 const TextareaDocs = () => {
   return (
     <div>
+      <Section title="Playground">
+        <Playground
+          of="Textarea"
+          component={Textarea as never}
+          include={[
+            "variant",
+            "color",
+            "size",
+            "radius",
+            "resize",
+            "isInvalid",
+            "isDisabled",
+            "isReadOnly",
+            "isRequired",
+            "isClearable",
+          ]}
+          fixedProps={{ label: "Message", placeholder: "Write something…" }}
+          fixedCode={['label="Message"', 'placeholder="Write something…"']}
+          frame={(node) => <div className="w-full max-w-sm">{node}</div>}
+        />
+      </Section>
+
       <Section title="Basic Usage">
         <Example
           className="space-y-4 max-w-md"

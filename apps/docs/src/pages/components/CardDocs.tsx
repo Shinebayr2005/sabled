@@ -1,9 +1,32 @@
 import { Card, Button } from "sabled";
+import { Playground } from "../../components/Playground";
 import { Example, PropTable, Section, SubSection } from "../../components/DocComponents";
 
 const CardDocs = () => {
   return (
     <div>
+      <Section title="Playground">
+        <Playground
+          of="Card"
+          component={Card as never}
+          include={[
+            "variant",
+            "shadow",
+            "radius",
+            "size",
+            "isHoverable",
+            "isPressable",
+            "isBlurred",
+            "isLoading",
+            "isDisabled",
+          ]}
+          children="Cards group content and actions about one subject."
+          fixedProps={{ title: "Card title" }}
+          fixedCode={['title="Card title"']}
+          frame={(node) => <div className="w-full max-w-sm">{node}</div>}
+        />
+      </Section>
+
       <Section title="Basic Usage">
         <Example
           code={`<Card>

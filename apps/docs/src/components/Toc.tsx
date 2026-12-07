@@ -1,4 +1,5 @@
 import { useEffect, useState, type RefObject } from "react";
+import { useLang, useT } from "../i18n";
 import { Link } from "./Link";
 import { ArrowUpIcon } from "./icons";
 
@@ -67,13 +68,15 @@ function useActiveId(headings: Heading[]) {
 }
 
 const Toc = ({ root, pageKey }: { root: RefObject<HTMLElement | null>; pageKey: string }) => {
-  const headings = useHeadings(root, pageKey);
+  const t = useT();
+  const lang = useLang();
+  const headings = useHeadings(root, `${pageKey}:${lang}`);
   const active = useActiveId(headings);
   if (headings.length < 2) return null;
 
   return (
-    <nav aria-label="On this page" className="text-[0.8125rem]">
-      <h2 className="mb-3 text-xs font-semibold text-ink">On this page</h2>
+    <nav aria-label={t("toc.title")} className="text-[0.8125rem]">
+      <h2 className="mb-3 text-xs font-semibold text-ink">{t("toc.title")}</h2>
       <ul className="flex flex-col border-l border-line">
         {headings.map((h) => {
           const isActive = h.id === active;
@@ -101,7 +104,7 @@ const Toc = ({ root, pageKey }: { root: RefObject<HTMLElement | null>; pageKey: 
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         className="mt-5 inline-flex items-center gap-1.5 text-ink-faint transition-colors hover:text-ink"
       >
-        <ArrowUpIcon size={14} /> Back to top
+        <ArrowUpIcon size={14} /> {t("toc.top")}
       </button>
     </nav>
   );

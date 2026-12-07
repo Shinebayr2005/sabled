@@ -3,6 +3,7 @@ import { Tooltip } from "sabled";
 import { version } from "sabled/package.json";
 import { Link } from "./Link";
 import { REPO } from "../nav";
+import { setLang, useLang, useT } from "../i18n";
 import { CloseIcon, GitHubIcon, MenuIcon, MoonIcon, NpmIcon, SunIcon } from "./icons";
 
 const THEME_KEY = "sabled-docs-theme";
@@ -52,13 +53,15 @@ interface HeaderProps {
 
 const Header = ({ menuOpen, onMenuClick, children }: HeaderProps) => {
   const [dark, toggleDark] = useDocsTheme();
+  const t = useT();
+  const lang = useLang();
   return (
     <header className="sticky top-0 z-40 h-(--header-h) border-b border-line bg-canvas/85 backdrop-blur-md supports-[backdrop-filter]:bg-canvas/70">
       <div className="mx-auto flex h-full max-w-[96rem] items-center gap-3 px-4 sm:px-6">
         <button
           type="button"
           onClick={onMenuClick}
-          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          aria-label={menuOpen ? t("nav.close") : t("nav.open")}
           aria-expanded={menuOpen}
           aria-controls="docs-sidebar"
           className={`${iconButton} -ml-2 lg:hidden`}
@@ -79,11 +82,21 @@ const Header = ({ menuOpen, onMenuClick, children }: HeaderProps) => {
         <div className="flex flex-1 justify-end md:justify-center">{children}</div>
 
         <nav aria-label="Site" className="flex items-center gap-0.5">
-          <HeaderIcon label={dark ? "Light mode" : "Dark mode"}>
+          <HeaderIcon label={t("lang.switch")}>
+            <button
+              type="button"
+              onClick={() => setLang(lang === "mn" ? "en" : "mn")}
+              aria-label={`${lang === "mn" ? "EN" : "МН"}: ${t("lang.switch")}`}
+              className={`${iconButton} w-auto px-2 font-mono text-xs font-semibold`}
+            >
+              {lang === "mn" ? "EN" : "МН"}
+            </button>
+          </HeaderIcon>
+          <HeaderIcon label={dark ? t("theme.light") : t("theme.dark")}>
             <button
               type="button"
               onClick={toggleDark}
-              aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+              aria-label={dark ? t("theme.light") : t("theme.dark")}
               aria-pressed={dark}
               className={iconButton}
             >

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Checkbox, CheckboxGroup } from "sabled";
+import { Playground } from "../../components/Playground";
 import { Example, PropTable, Section, SubSection } from "../../components/DocComponents";
 
 const CheckboxDocs = () => {
@@ -7,6 +8,15 @@ const CheckboxDocs = () => {
 
   return (
     <div>
+      <Section title="Playground">
+        <Playground
+          of="Checkbox"
+          component={Checkbox as never}
+          include={["color", "size", "indeterminate", "isInvalid", "isDisabled"]}
+          children="Accept the terms"
+        />
+      </Section>
+
       <Section title="Basic Usage">
         <Example
           className="space-y-4"

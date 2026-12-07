@@ -3,6 +3,7 @@ import generatedProps from "../generated/props.json";
 import { usePageDark } from "../theme";
 import { Link } from "./Link";
 import { CheckIcon, CopyIcon, HashIcon, MoonIcon, SunIcon } from "./icons";
+import { heading, useLang, useT } from "../i18n";
 
 // One pass over the source; each match becomes a coloured span. Working on raw
 // text (instead of chained regex replaces on HTML) means a rule can never match
@@ -44,6 +45,7 @@ const toolButton =
 
 /** Copy-to-clipboard button with a short "Copied" confirmation. */
 const CopyButton = ({ text, className = "" }: { text: string; className?: string }) => {
+  const t = useT();
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -67,7 +69,11 @@ const CopyButton = ({ text, className = "" }: { text: string; className?: string
         <CopyIcon size={14} />
       )}
       <span aria-live="polite" className="max-sm:sr-only">
-        {status === "copied" ? "Copied" : status === "failed" ? "Copy failed" : "Copy"}
+        {status === "copied"
+          ? t("code.copied")
+          : status === "failed"
+            ? t("code.failed")
+            : t("code.copy")}
       </span>
     </button>
   );
@@ -76,7 +82,8 @@ const CopyButton = ({ text, className = "" }: { text: string; className?: string
 const COLLAPSE_AFTER = 12; // lines
 
 /** Highlighted code. Long snippets start collapsed with a "Show all" toggle. */
-const CodeView = ({ code, framed }: { code: string; framed: boolean }) => {
+export const CodeView = ({ code, framed }: { code: string; framed: boolean }) => {
+  const t = useT();
   const trimmed = code.replace(/^\n+|\s+$/g, "");
   const lines = trimmed.split("\n").length;
   const long = lines > COLLAPSE_AFTER;
@@ -116,7 +123,7 @@ const CodeView = ({ code, framed }: { code: string; framed: boolean }) => {
             onClick={() => setExpanded((e) => !e)}
             className={toolButton}
           >
-            {expanded ? "Show less" : `Show all ${lines} lines`}
+            {expanded ? t("code.showLess") : t("code.showAll", { n: lines })}
           </button>
         </div>
       )}
@@ -151,6 +158,7 @@ interface ExampleProps {
  * because a sabled app's dark mode is just a `dark` class on any ancestor.
  */
 export const Example = ({ children, code, className = "" }: ExampleProps) => {
+  const t = useT();
   const pageDark = usePageDark();
   const [flipped, setFlipped] = useState(false);
   const dark = flipped ? !pageDark : pageDark;
@@ -162,7 +170,7 @@ export const Example = ({ children, code, className = "" }: ExampleProps) => {
           <button
             type="button"
             onClick={() => setFlipped((f) => !f)}
-            aria-label={dark ? "Show this example in light mode" : "Show this example in dark mode"}
+            aria-label={dark ? t("example.light") : t("example.dark")}
             aria-pressed={flipped}
             className="absolute right-2 top-2 inline-flex size-7 items-center justify-center rounded-md text-ink-faint transition-colors hover:bg-sunken hover:text-ink focus-visible:outline-2 focus-visible:outline-accent"
           >
@@ -257,6 +265,7 @@ const Code = ({
  * (name, type, default, description) so nothing scrolls sideways.
  */
 export const PropTable = ({ props: manual = [], of }: PropTableProps) => {
+  const t = useT();
   const rows = mergeRows(of, manual);
   return (
     <div className="my-5">
@@ -267,16 +276,16 @@ export const PropTable = ({ props: manual = [], of }: PropTableProps) => {
           <thead className="bg-sunken text-xs text-ink-muted">
             <tr>
               <th scope="col" className="w-[24%] px-4 py-2.5 font-medium">
-                Prop
+                {t("props.prop")}
               </th>
               <th scope="col" className="w-[34%] px-4 py-2.5 font-medium">
-                Type
+                {t("props.type")}
               </th>
               <th scope="col" className="w-[14%] px-4 py-2.5 font-medium">
-                Default
+                {t("props.default")}
               </th>
               <th scope="col" className="px-4 py-2.5 font-medium">
-                Description
+                {t("props.description")}
               </th>
             </tr>
           </thead>
@@ -286,8 +295,11 @@ export const PropTable = ({ props: manual = [], of }: PropTableProps) => {
                 <td className="px-4 py-3">
                   <Code>{p.name}</Code>
                   {p.required && (
-                    <span className="ml-1 text-xs text-red-600 dark:text-red-400" title="Required">
-                      *<span className="sr-only"> (required)</span>
+                    <span
+                      className="ml-1 text-xs text-red-600 dark:text-red-400"
+                      title={t("props.required")}
+                    >
+                      *<span className="sr-only"> ({t("props.required")})</span>
                     </span>
                   )}
                 </td>
@@ -318,11 +330,13 @@ export const PropTable = ({ props: manual = [], of }: PropTableProps) => {
             <div className="flex flex-wrap items-baseline gap-x-2">
               <Code>{p.name}</Code>
               {p.required && (
-                <span className="text-xs text-red-600 dark:text-red-400">required</span>
+                <span className="text-xs text-red-600 dark:text-red-400">
+                  {t("props.required")}
+                </span>
               )}
               {p.default && (
                 <span className="text-xs text-ink-faint">
-                  default <Code tone="faint">{p.default}</Code>
+                  {t("props.default")} <Code tone="faint">{p.default}</Code>
                 </span>
               )}
             </div>
@@ -385,18 +399,21 @@ const AnchorHeading = ({
 }) => {
   const id = slug(title);
   const Tag = level === 2 ? "h2" : "h3";
+  const lang = useLang();
+  const t = useT();
+  const label = heading(lang, title);
   return (
-    <Tag id={id} data-toc-label={title} className={`group ${className}`}>
+    <Tag id={id} data-toc-label={label} className={`group ${className}`}>
       <Link
         href={`#${id}`}
         className="relative inline-flex items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
-        {title}
+        {label}
         <HashIcon
           size={level === 2 ? 16 : 14}
           className="text-ink-faint opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"
         />
-        <span className="sr-only">Link to this section</span>
+        <span className="sr-only">{t("heading.link")}</span>
       </Link>
     </Tag>
   );

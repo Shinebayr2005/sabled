@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Button, Spinner } from "sabled";
+import { Playground } from "../../components/Playground";
 
 const WrapDemo = () => {
   const [loading, setLoading] = useState(true);
@@ -27,6 +28,14 @@ import { Example, PropTable, Section } from "../../components/DocComponents";
 const SpinnerDocs = () => {
   return (
     <div>
+      <Section title="Playground">
+        <Playground
+          of="Spinner"
+          component={Spinner as never}
+          include={["variant", "color", "size", "label"]}
+        />
+      </Section>
+
       <Section title="Basic Usage">
         <Example className="flex items-center gap-8" code={`<Spinner />`}>
           <Spinner />

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Alert, Button } from "sabled";
+import { Playground } from "../../components/Playground";
 import { Example, PropTable, Section } from "../../components/DocComponents";
 
 const colors = ["default", "primary", "secondary", "success", "warning", "danger"] as const;
@@ -24,6 +25,17 @@ const Closable = () => {
 
 const AlertDocs = () => (
   <div>
+    <Section title="Playground">
+      <Playground
+        of="Alert"
+        component={Alert as never}
+        include={["variant", "color", "radius", "hideIcon", "isClosable"]}
+        fixedProps={{ title: "Heads up", description: "Your trial ends in 3 days." }}
+        fixedCode={['title="Heads up"', 'description="Your trial ends in 3 days."']}
+        frame={(node) => <div className="w-full max-w-md">{node}</div>}
+      />
+    </Section>
+
     <Section title="Basic Usage">
       <Example
         code={`<Alert

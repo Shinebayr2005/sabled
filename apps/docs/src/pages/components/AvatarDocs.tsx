@@ -1,9 +1,19 @@
 import { Avatar, AvatarGroup } from "sabled";
+import { Playground } from "../../components/Playground";
 import { CodeBlock, Example, PropTable, Section } from "../../components/DocComponents";
 
 const AvatarDocs = () => {
   return (
     <div>
+      <Section title="Playground">
+        <Playground
+          of="Avatar"
+          component={Avatar as never}
+          include={["size", "radius", "color", "name", "src", "isBordered", "isDisabled"]}
+          initial={{ name: "Ada Lovelace" }}
+        />
+      </Section>
+
       <Section title="Basic Usage">
         <Example
           className="flex flex-wrap gap-4 items-center"

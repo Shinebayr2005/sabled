@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Tooltip, Button } from "sabled";
+import { Playground } from "../../components/Playground";
 
 const ControlledTooltip = () => {
   const [open, setOpen] = useState(false);
@@ -17,6 +18,20 @@ import { Example, PropTable, Section } from "../../components/DocComponents";
 const TooltipDocs = () => {
   return (
     <div>
+      <Section title="Playground">
+        <Playground
+          childrenCode={`<Button variant="bordered">Hover me</Button>`}
+          of="Tooltip"
+          component={Tooltip as never}
+          include={["placement", "color", "size", "variant", "showArrow", "trigger"]}
+          fixedProps={{
+            content: "I am a tooltip",
+            children: <Button variant="bordered">Hover me</Button>,
+          }}
+          fixedCode={['content="I am a tooltip"']}
+        />
+      </Section>
+
       <Section title="Basic Usage">
         <Example
           className="flex gap-4"

@@ -1,4 +1,5 @@
 import { Button, ButtonGroup } from "sabled";
+import { Playground } from "../../components/Playground";
 import {
   CodeBlock,
   DemoBox,
@@ -11,6 +12,25 @@ import {
 const ButtonDocs = () => {
   return (
     <div>
+      <Section title="Playground">
+        <Playground
+          of="Button"
+          component={Button as never}
+          include={[
+            "variant",
+            "color",
+            "size",
+            "radius",
+            "isLoading",
+            "isDisabled",
+            "isIconOnly",
+            "fullWidth",
+          ]}
+          initial={{ color: "primary" }}
+          children="Button"
+        />
+      </Section>
+
       <Section title="Basic Usage">
         <Example
           className="flex flex-wrap gap-4"
