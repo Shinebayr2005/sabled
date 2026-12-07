@@ -1,6 +1,6 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React from "react";
+import React, { forwardRef } from "react";
 
 type ProgressVariant = "solid" | "bordered" | "light" | "flat";
 type ProgressSize = "sm" | "md" | "lg";
@@ -43,7 +43,7 @@ interface CircularProgressProps extends BaseProgressProps {
 type ProgressProps =
   (LinearProgressProps & { type?: "linear" }) | (CircularProgressProps & { type: "circular" });
 
-const Progress: React.FC<ProgressProps> = (props) => {
+const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(props, ref) {
   const {
     value = 0,
     minValue = 0,
@@ -233,6 +233,7 @@ const Progress: React.FC<ProgressProps> = (props) => {
 
     return (
       <div
+        ref={ref}
         className={`sb inline-flex items-center justify-center ${className} ${
           isDisabled ? "opacity-50" : ""
         }`}
@@ -304,6 +305,7 @@ const Progress: React.FC<ProgressProps> = (props) => {
 
   return (
     <div
+      ref={ref}
       className={`sb ${isVertical ? "h-full w-fit" : "w-full"} ${className} ${
         isDisabled ? "opacity-50" : ""
       } ${classNames?.base ?? ""}`}
@@ -391,6 +393,8 @@ const Progress: React.FC<ProgressProps> = (props) => {
       </div>
     </div>
   );
-};
+});
+
+Progress.displayName = "Progress";
 
 export default Progress;

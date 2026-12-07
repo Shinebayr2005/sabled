@@ -1,46 +1,39 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React, { useState, createContext, useContext, useId } from "react";
+import React, { useState, useId } from "react";
 import { useFormField } from "../form/context";
+import Radio from "./Radio";
 
-type RadioGroupOrientation = "horizontal" | "vertical";
-type RadioGroupSize = "sm" | "md" | "lg";
-type RadioGroupColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
-type RadioGroupVariant =
-  "solid" | "bordered" | "light" | "ghost" | "flat" | "soft" | "outline-filled";
+import {
+  RadioGroupContext,
+  type RadioGroupColor,
+  type RadioGroupContextType,
+  type RadioGroupOrientation,
+  type RadioGroupSize,
+  type RadioGroupVariant,
+} from "./context";
 
-interface RadioGroupContextType {
-  value?: string;
-  onChange?: (value: string) => void;
-  name: string;
-  size?: RadioGroupSize;
-  color?: RadioGroupColor;
-  variant?: RadioGroupVariant;
-  disabled?: boolean;
-  isInvalid?: boolean;
-  isRequired?: boolean;
-}
-
-const RadioGroupContext = createContext<RadioGroupContextType | null>(null);
-
-/** Group context, or null when the Radio is used on its own. */
-export const useOptionalRadioGroup = () => useContext(RadioGroupContext);
-
-export const useRadioGroup = () => {
-  const context = useContext(RadioGroupContext);
-  if (!context) {
-    throw new Error("useRadioGroup must be used within RadioGroup");
-  }
-  return context;
-};
+export { useOptionalRadioGroup, useRadioGroup } from "./context";
 
 /** Inner parts of RadioGroup that `classNames` can style. */
 export type RadioGroupSlot = "base" | "label" | "wrapper" | "description" | "errorMessage";
 
+/** An item of RadioGroup's `options` list. */
+export interface RadioGroupOption {
+  value: string;
+  label: React.ReactNode;
+  description?: string;
+  isDisabled?: boolean;
+}
+
 interface RadioGroupProps {
   /** Extra classes for inner parts. */
   classNames?: Partial<Record<RadioGroupSlot, string>>;
-  children: React.ReactNode;
+  children?: React.ReactNode;
+  /** Render radios from data instead of children (antd style). Strings use the same text as value and label. */
+  options?: Array<string | RadioGroupOption>;
+  /** Same as `onChange`; matches the other form components. */
+  onValueChange?: (value: string) => void;
   value?: string;
   defaultValue?: string;
   onChange?: (value: string) => void;
@@ -54,9 +47,9 @@ interface RadioGroupProps {
   isDisabled?: boolean;
   isInvalid?: boolean;
   isRequired?: boolean;
-  label?: string;
-  description?: string;
-  errorMessage?: string;
+  label?: React.ReactNode;
+  description?: React.ReactNode;
+  errorMessage?: React.ReactNode;
   className?: string;
 }
 
@@ -65,6 +58,8 @@ const RadioGroup: React.FC<RadioGroupProps> = ({
   value,
   defaultValue,
   onChange,
+  onValueChange,
+  options,
   name,
   orientation = "vertical",
   size = "md",
@@ -98,6 +93,7 @@ const RadioGroup: React.FC<RadioGroupProps> = ({
       setInternalValue(newValue);
     }
     onChange?.(newValue);
+    onValueChange?.(newValue);
   };
 
   const contextValue: RadioGroupContextType = {
@@ -188,6 +184,19 @@ const RadioGroup: React.FC<RadioGroupProps> = ({
               .join(" ") || undefined
           }
         >
+          {options?.map((option) => {
+            const o = typeof option === "string" ? { value: option, label: option } : option;
+            return (
+              <Radio
+                key={o.value}
+                value={o.value}
+                description={o.description}
+                isDisabled={o.isDisabled}
+              >
+                {o.label}
+              </Radio>
+            );
+          })}
           {children}
         </div>
 

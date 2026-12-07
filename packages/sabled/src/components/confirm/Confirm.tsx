@@ -11,8 +11,8 @@ export type ConfirmSlot =
 export interface ConfirmProps {
   /** Extra classes for inner parts. */
   classNames?: Partial<Record<ConfirmSlot, string>>;
-  title?: string;
-  content?: string;
+  title?: React.ReactNode;
+  content?: React.ReactNode;
   /**
    * Called when the user confirms. Return a promise to keep the dialog open
    * with a loading confirm button until it settles; if it rejects, the
@@ -35,6 +35,10 @@ export interface ConfirmProps {
   icon?: React.ReactNode;
   type?: "default" | "danger" | "warning" | "info";
   closable?: boolean;
+  /** Close (cancel) when the backdrop is clicked. Defaults to `closable`. */
+  maskClosable?: boolean;
+  /** Show the cancel button. Set false for an acknowledge-only dialog. */
+  showCancel?: boolean;
 }
 
 const Confirm: React.FC<ConfirmProps> = ({
@@ -56,6 +60,8 @@ const Confirm: React.FC<ConfirmProps> = ({
   icon,
   type = "default",
   closable = true,
+  maskClosable = closable,
+  showCancel = true,
   afterClose,
 }) => {
   const [visible, setVisible] = useState(false);
@@ -197,7 +203,7 @@ const Confirm: React.FC<ConfirmProps> = ({
         aria-hidden="true"
         className="absolute inset-0"
         style={{ touchAction: "none" }}
-        onClick={closable ? cancel : undefined}
+        onClick={maskClosable ? cancel : undefined}
         onWheel={(e) => e.preventDefault()}
         onTouchMove={(e) => e.preventDefault()}
       />
@@ -239,28 +245,30 @@ const Confirm: React.FC<ConfirmProps> = ({
               </h3>
             )}
             {content && (
-              <p
+              <div
                 id={contentId}
                 className={`sb text-default-700 mb-6 leading-relaxed ${classNames?.content ?? ""}`}
               >
                 {content}
-              </p>
+              </div>
             )}
           </div>
         </div>
 
         <div className={`flex justify-end space-x-3 mt-6 ${classNames?.actions ?? ""}`}>
+          {showCancel && (
+            <Button
+              data-autofocus={type === "danger" ? true : undefined}
+              onClick={() => cancel()}
+              color={cancelColor}
+              variant={cancelVariant}
+              disabled={loading}
+            >
+              {cancelText}
+            </Button>
+          )}
           <Button
-            data-autofocus={type === "danger" ? true : undefined}
-            onClick={() => cancel()}
-            color={cancelColor}
-            variant={cancelVariant}
-            disabled={loading}
-          >
-            {cancelText}
-          </Button>
-          <Button
-            data-autofocus={type !== "danger" ? true : undefined}
+            data-autofocus={type !== "danger" || !showCancel ? true : undefined}
             onClick={() => confirm()}
             variant={confirmVariant}
             color={finalConfirmColor}

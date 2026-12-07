@@ -19,6 +19,11 @@ let isProcessingQueue = false;
 
 // Enhanced configuration
 interface MessageConfig {
+  /**
+   * Identifies a message. Calling message() again with the same key updates
+   * the one already showing instead of stacking a new one.
+   */
+  key?: string | number;
   text?: string;
   description?: string;
   type?: "success" | "error" | "info" | "warning" | "loading";
@@ -58,7 +63,10 @@ const VALID_POSITIONS: ValidPosition[] = [
 ];
 
 const defaultConfig: Required<
-  Omit<MessageConfig, "text" | "description" | "action" | "onClose" | "className" | "classNames">
+  Omit<
+    MessageConfig,
+    "key" | "text" | "description" | "action" | "onClose" | "className" | "classNames"
+  >
 > = {
   type: "info",
   variant: "default",
@@ -194,6 +202,15 @@ const message = (config: MessageConfig) => {
   if (!config || typeof config !== "object") {
     console.warn("Invalid message config provided");
     return -1;
+  }
+
+  if (config.key !== undefined) {
+    for (const [existingId, existing] of messageConfigs) {
+      if (existing.key === config.key) {
+        updateMessage(existingId, config);
+        return existingId;
+      }
+    }
   }
 
   const mergedConfig = { ...defaultConfig, ...config };

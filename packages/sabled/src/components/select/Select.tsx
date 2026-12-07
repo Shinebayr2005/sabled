@@ -1,6 +1,15 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React, { useState, useRef, useEffect, useMemo, useCallback, useId } from "react";
+import React, {
+  forwardRef,
+  useState,
+  useRef,
+  useEffect,
+  useMemo,
+  useCallback,
+  useId,
+  useImperativeHandle,
+} from "react";
 import { useFormField } from "../form/context";
 import { useLatest } from "../../hooks/useLatest";
 import { toLegacySize, type SbLegacySize, type SbSize } from "../../utils/props";
@@ -62,46 +71,58 @@ export interface SelectProps {
   id?: string;
   "aria-label"?: string;
   "aria-describedby"?: string;
+  /** Same as `onChange`; matches the other form components. */
+  onValueChange?: (value: string | number | (string | number)[]) => void;
+  /** Called when the list opens or closes. */
+  onOpenChange?: (isOpen: boolean) => void;
+  /** With `multiple`: how many selected labels to show before "+N". */
+  maxTagCount?: number;
 }
 
-const Select: React.FC<SelectProps> = ({
-  options,
-  value,
-  defaultValue,
-  onChange,
-  placeholder = "Select an option...",
-  disabled: disabledProp = false,
-  isDisabled = false,
-  error: errorProp = false,
-  isInvalid: isInvalidProp = false,
-  size: sizeProp = "md",
-  variant = "outlined",
-  color = "default",
-  label,
-  helperText,
-  errorText: errorTextProp,
-  errorMessage,
-  name,
-  isRequired = false,
-  fullWidth = false,
-  searchable = false,
-  clearable = false,
-  multiple = false,
-  loading = false,
-  maxHeight = 240,
-  dropdownWidth = "auto",
-  placement = "auto",
-  renderOption,
-  noOptionsText = "No options found",
-  className = "",
-  dropdownClassName = "",
-  classNames,
-  minWidth = 100,
-  maxWidth = "100%",
-  id,
-  "aria-label": ariaLabel,
-  "aria-describedby": ariaDescribedBy,
-}) => {
+const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
+  {
+    options,
+    value,
+    defaultValue,
+    onChange,
+    placeholder = "Select an option...",
+    disabled: disabledProp = false,
+    isDisabled = false,
+    error: errorProp = false,
+    isInvalid: isInvalidProp = false,
+    size: sizeProp = "md",
+    variant = "outlined",
+    color = "default",
+    label,
+    helperText,
+    errorText: errorTextProp,
+    errorMessage,
+    name,
+    isRequired = false,
+    fullWidth = false,
+    searchable = false,
+    clearable = false,
+    multiple = false,
+    loading = false,
+    maxHeight = 240,
+    dropdownWidth = "auto",
+    placement = "auto",
+    renderOption,
+    noOptionsText = "No options found",
+    className = "",
+    dropdownClassName = "",
+    classNames,
+    minWidth = 100,
+    maxWidth = "100%",
+    id,
+    "aria-label": ariaLabel,
+    "aria-describedby": ariaDescribedBy,
+    onValueChange,
+    onOpenChange,
+    maxTagCount,
+  },
+  ref,
+) {
   const size = toLegacySize<SbLegacySize>(sizeProp);
   const disabled = disabledProp || isDisabled;
   const field = useFormField(name);
@@ -113,6 +134,13 @@ const Select: React.FC<SelectProps> = ({
   const isControlled = value !== undefined;
 
   const [isOpen, setIsOpen] = useState(false);
+  const onOpenChangeRef = useLatest(onOpenChange);
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (wasOpen.current === isOpen) return;
+    wasOpen.current = isOpen;
+    onOpenChangeRef.current?.(isOpen);
+  }, [isOpen, onOpenChangeRef]);
   const [internalValue, setInternalValue] = useState(() => {
     if (multiple) {
       return (defaultValue as (string | number)[]) || [];
@@ -125,6 +153,7 @@ const Select: React.FC<SelectProps> = ({
 
   const selectRef = useRef<HTMLDivElement>(null);
   const comboboxRef = useRef<HTMLDivElement>(null);
+  useImperativeHandle(ref, () => comboboxRef.current as HTMLDivElement);
 
   const generatedId = useId();
   const baseId = id ?? generatedId;
@@ -171,13 +200,17 @@ const Select: React.FC<SelectProps> = ({
   const displayValue = useMemo(() => {
     if (multiple && Array.isArray(selectedOption)) {
       if (selectedOption.length === 0) return "";
+      if (maxTagCount !== undefined && selectedOption.length > maxTagCount) {
+        const shown = selectedOption.slice(0, Math.max(0, maxTagCount)).map((o) => o.label);
+        return [...shown, `+${selectedOption.length - shown.length}`].join(", ");
+      }
       if (selectedOption.length === 1) return selectedOption[0].label;
       if (selectedOption.length === 2)
         return `${selectedOption[0].label}, ${selectedOption[1].label}`;
       return `${selectedOption[0].label} and ${selectedOption.length - 1} others`;
     }
     return selectedOption ? (selectedOption as SelectOption).label : "";
-  }, [selectedOption, multiple]);
+  }, [selectedOption, multiple, maxTagCount]);
 
   const sizeClasses = {
     small: "px-3 py-2 text-sm min-h-[36px]",
@@ -275,8 +308,9 @@ const Select: React.FC<SelectProps> = ({
       setHighlightedIndex(-1);
       clearField.current();
       onChange?.(newValue);
+      onValueChange?.(newValue);
     },
-    [currentValue, multiple, isControlled, onChange, clearField],
+    [currentValue, multiple, isControlled, onChange, onValueChange, clearField],
   );
 
   // Keyboard navigation
@@ -310,6 +344,13 @@ const Select: React.FC<SelectProps> = ({
             }
           } else {
             setIsOpen(!isOpen);
+          }
+          break;
+        case "Home":
+        case "End":
+          if (isOpen && filteredOptions.length > 0) {
+            e.preventDefault();
+            setHighlightedIndex(e.key === "Home" ? 0 : filteredOptions.length - 1);
           }
           break;
         case "Escape":
@@ -362,8 +403,9 @@ const Select: React.FC<SelectProps> = ({
 
       clearField.current();
       onChange?.(newValue);
+      onValueChange?.(newValue);
     },
-    [multiple, isControlled, onChange, clearField],
+    [multiple, isControlled, onChange, onValueChange, clearField],
   );
 
   const handleToggle = useCallback(() => {
@@ -921,6 +963,8 @@ const Select: React.FC<SelectProps> = ({
       )}
     </div>
   );
-};
+});
+
+Select.displayName = "Select";
 
 export default Select;

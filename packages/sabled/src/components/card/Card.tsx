@@ -1,16 +1,16 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React from "react";
+import React, { forwardRef } from "react";
 
 export type CardVariant = "flat" | "faded" | "bordered" | "shadow";
 export type CardSize = "sm" | "md" | "lg";
 export type CardRadius = "none" | "sm" | "md" | "lg" | "xl";
 
 /** Inner parts of Card that `classNames` can style. */
-export type CardSlot = "base" | "header" | "body" | "footer";
+export type CardSlot = "base" | "cover" | "header" | "title" | "extra" | "body" | "footer";
 
-export interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onClick"> {
-  children: React.ReactNode;
+export interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onClick" | "title"> {
+  children?: React.ReactNode;
   variant?: CardVariant;
   size?: CardSize;
   radius?: CardRadius;
@@ -19,8 +19,19 @@ export interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "o
   isPressable?: boolean;
   isBlurred?: boolean;
   isFooterBlurred?: boolean;
-  onClick?: () => void;
+  onClick?: (event: React.MouseEvent<HTMLDivElement> | React.KeyboardEvent<HTMLDivElement>) => void;
+  /** Custom header content. Overrides `title` / `extra`. */
   header?: React.ReactNode;
+  /** Header title (antd style). Rendered with `extra` on the right. */
+  title?: React.ReactNode;
+  /** Content at the right end of the header, e.g. a link or action. */
+  extra?: React.ReactNode;
+  /** Media shown edge to edge above the header, e.g. an image. */
+  cover?: React.ReactNode;
+  /** Shows a placeholder in place of the body and sets `aria-busy`. */
+  isLoading?: boolean;
+  /** Dims the card and blocks presses. */
+  isDisabled?: boolean;
   /** Extra classes for inner parts. */
   classNames?: Partial<Record<CardSlot, string>>;
   footer?: React.ReactNode;
@@ -29,25 +40,34 @@ export interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "o
   disableAnimation?: boolean;
 }
 
-const Card: React.FC<CardProps> = ({
-  children,
-  variant = "flat",
-  size = "md",
-  radius = "lg",
-  className = "",
-  classNames,
-  isHoverable = false,
-  isPressable = false,
-  isBlurred = false,
-  isFooterBlurred = false,
-  onClick,
-  header,
-  footer,
-  shadow = "sm",
-  fullWidth = false,
-  disableAnimation = false,
-  ...rest
-}) => {
+const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
+  {
+    children,
+    variant = "flat",
+    size = "md",
+    radius = "lg",
+    className = "",
+    classNames,
+    isHoverable = false,
+    isPressable = false,
+    isBlurred = false,
+    isFooterBlurred = false,
+    onClick,
+    header,
+    footer,
+    shadow = "sm",
+    fullWidth = false,
+    disableAnimation = false,
+    title,
+    extra,
+    cover,
+    isLoading = false,
+    isDisabled = false,
+    ...rest
+  },
+  ref,
+) {
+  const pressable = isPressable && !isDisabled;
   const sizeClasses = {
     sm: "p-3",
     md: "p-4",
@@ -82,7 +102,7 @@ const Card: React.FC<CardProps> = ({
       ? "hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
       : "";
 
-  const pressableClasses = isPressable
+  const pressableClasses = pressable
     ? "cursor-pointer active:scale-[0.97] transition-transform duration-150"
     : "";
 
@@ -91,6 +111,9 @@ const Card: React.FC<CardProps> = ({
   return (
     <div
       {...rest}
+      ref={ref}
+      aria-busy={isLoading || undefined}
+      aria-disabled={isDisabled || undefined}
       className={`sb 
         overflow-hidden
         ${fullWidth ? "w-full" : ""}
@@ -100,26 +123,39 @@ const Card: React.FC<CardProps> = ({
         ${hoverClasses}
         ${pressableClasses}
         ${blurClasses}
+        ${isDisabled ? "opacity-50 pointer-events-none" : ""}
         ${className}
         ${classNames?.base ?? ""}
       `
         .replace(/\s+/g, " ")
         .trim()}
       role={isPressable ? "button" : rest.role}
-      tabIndex={isPressable ? 0 : rest.tabIndex}
-      onClick={isPressable ? onClick : undefined}
-      onKeyDown={
-        isPressable
-          ? (e: React.KeyboardEvent<HTMLDivElement>) => {
-              // Enter / Space activate it like a native button
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                e.currentTarget.click();
-              }
-            }
-          : rest.onKeyDown
-      }
+      tabIndex={pressable ? 0 : isPressable ? -1 : rest.tabIndex}
+      onClick={pressable ? onClick : undefined}
+      onKeyDown={(e: React.KeyboardEvent<HTMLDivElement>) => {
+        rest.onKeyDown?.(e);
+        // Enter / Space activate it like a native button
+        if (pressable && !e.defaultPrevented && (e.key === "Enter" || e.key === " ")) {
+          e.preventDefault();
+          onClick?.(e);
+        }
+      }}
     >
+      {cover && <div className={`overflow-hidden ${classNames?.cover ?? ""}`}>{cover}</div>}
+      {!header && (title || extra) && (
+        <div
+          className={`flex items-center justify-between gap-3 border-b border-default-200/80 px-4 py-3 bg-default-50/50 ${classNames?.header ?? ""}`}
+        >
+          {title && (
+            <div
+              className={`min-w-0 truncate font-semibold text-foreground ${classNames?.title ?? ""}`}
+            >
+              {title}
+            </div>
+          )}
+          {extra && <div className={`shrink-0 text-sm ${classNames?.extra ?? ""}`}>{extra}</div>}
+        </div>
+      )}
       {header && (
         <div
           className={`border-b border-default-200/80 px-4 py-3 ${isFooterBlurred ? "backdrop-blur-md bg-content1/70" : "bg-default-50/50"} ${classNames?.header ?? ""}`}
@@ -128,7 +164,17 @@ const Card: React.FC<CardProps> = ({
         </div>
       )}
 
-      <div className={`${sizeClasses[size]} ${classNames?.body ?? ""}`}>{children}</div>
+      <div className={`${sizeClasses[size]} ${classNames?.body ?? ""}`}>
+        {isLoading ? (
+          <div className="flex flex-col gap-2.5" aria-hidden="true">
+            <div className="h-3 w-2/5 rounded-full bg-default-200 motion-safe:animate-pulse" />
+            <div className="h-3 w-full rounded-full bg-default-200 motion-safe:animate-pulse" />
+            <div className="h-3 w-4/5 rounded-full bg-default-200 motion-safe:animate-pulse" />
+          </div>
+        ) : (
+          children
+        )}
+      </div>
 
       {footer && (
         <div
@@ -139,6 +185,8 @@ const Card: React.FC<CardProps> = ({
       )}
     </div>
   );
-};
+});
+
+Card.displayName = "Card";
 
 export default Card;

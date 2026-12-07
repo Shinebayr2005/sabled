@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useId, useImperativeHandle, useRef } from "react";
-import { useOptionalRadioGroup } from "./RadioGroup";
+import { useOptionalRadioGroup } from "./context";
 
 export type RadioSize = "sm" | "md" | "lg";
 export type RadioColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";

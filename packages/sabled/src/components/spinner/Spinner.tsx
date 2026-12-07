@@ -1,12 +1,17 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React, { useEffect, useRef, useState } from "react";
+import React, { forwardRef, useEffect, useRef, useState } from "react";
 
 type SpinnerSize = "xs" | "sm" | "md" | "lg" | "xl";
 type SpinnerVariant = "dots" | "spinner" | "pulse" | "bars";
 type SpinnerColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 
+/** Inner parts of Spinner that `classNames` can style. */
+export type SpinnerSlot = "base" | "label" | "wrapper" | "content" | "overlay";
+
 interface SpinnerProps {
+  /** Extra classes for inner parts. */
+  classNames?: Partial<Record<SpinnerSlot, string>>;
   size?: SpinnerSize;
   variant?: SpinnerVariant;
   color?: SpinnerColor;
@@ -22,17 +27,21 @@ interface SpinnerProps {
   "aria-label"?: string;
 }
 
-const Spinner: React.FC<SpinnerProps> = ({
-  size = "md",
-  variant = "spinner",
-  color = "primary",
-  className = "",
-  label,
-  children,
-  spinning = true,
-  delay = 0,
-  "aria-label": ariaLabel = "Loading",
-}) => {
+const Spinner = forwardRef<HTMLDivElement, SpinnerProps>(function Spinner(
+  {
+    size = "md",
+    variant = "spinner",
+    color = "primary",
+    className = "",
+    label,
+    children,
+    spinning = true,
+    delay = 0,
+    "aria-label": ariaLabel = "Loading",
+    classNames,
+  },
+  ref,
+) {
   // `delay`: only start showing once spinning has lasted this long.
   const [delayed, setDelayed] = useState(delay > 0);
   useEffect(() => {
@@ -156,14 +165,21 @@ const Spinner: React.FC<SpinnerProps> = ({
 
   const indicator = (
     <div
+      ref={children === undefined ? ref : undefined}
       role="status"
       aria-label={label ? undefined : ariaLabel}
-      className={`sb inline-flex flex-col items-center ${className}`}
+      className={`sb inline-flex flex-col items-center ${className} ${classNames?.base ?? ""}`}
     >
       <span aria-hidden="true" className="contents">
         {renderSpinner()}
       </span>
-      {label && <span className={`mt-2 text-sm ${colorClasses[color]} font-medium`}>{label}</span>}
+      {label && (
+        <span
+          className={`mt-2 text-sm ${colorClasses[color]} font-medium ${classNames?.label ?? ""}`}
+        >
+          {label}
+        </span>
+      )}
     </div>
   );
 
@@ -171,18 +187,28 @@ const Spinner: React.FC<SpinnerProps> = ({
 
   // Wrapper mode (antd Spin): dim the content and centre the spinner over it.
   return (
-    <div className="sb relative" aria-busy={active || undefined}>
+    <div
+      ref={ref}
+      className={`sb relative ${classNames?.wrapper ?? ""}`}
+      aria-busy={active || undefined}
+    >
       <div
-        className={`transition-opacity duration-200 ${active ? "opacity-50 pointer-events-none select-none" : ""}`}
+        className={`transition-opacity duration-200 ${active ? "opacity-50 pointer-events-none select-none" : ""} ${classNames?.content ?? ""}`}
         ref={contentRef}
       >
         {children}
       </div>
       {active && (
-        <div className="absolute inset-0 flex items-center justify-center">{indicator}</div>
+        <div
+          className={`absolute inset-0 flex items-center justify-center ${classNames?.overlay ?? ""}`}
+        >
+          {indicator}
+        </div>
       )}
     </div>
   );
-};
+});
+
+Spinner.displayName = "Spinner";
 
 export default Spinner;

@@ -1,6 +1,6 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React from "react";
+import React, { forwardRef } from "react";
 
 export type BadgeVariant = "solid" | "flat" | "faded" | "shadow" | "bordered";
 export type BadgeColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
@@ -33,24 +33,27 @@ export interface BadgeProps {
   showZero?: boolean;
 }
 
-const Badge: React.FC<BadgeProps> = ({
-  children,
-  variant = "solid",
-  color = "default",
-  size = "md",
-  radius = "md",
-  className = "",
-  classNames,
-  content,
-  showOutline = false,
-  isOneChar = false,
-  isDot: isDotProp = false,
-  placement = "top-right",
-  isInvisible = false,
-  disableAnimation = false,
-  max,
-  showZero = true,
-}) => {
+const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
+  {
+    children,
+    variant = "solid",
+    color = "default",
+    size = "md",
+    radius = "md",
+    className = "",
+    classNames,
+    content,
+    showOutline = false,
+    isOneChar = false,
+    isDot: isDotProp = false,
+    placement = "top-right",
+    isInvisible = false,
+    disableAnimation = false,
+    max,
+    showZero = true,
+  },
+  ref,
+) {
   // An empty string renders a dot (HeroUI behaviour), e.g. an "online" indicator.
   const isDot = isDotProp || content === "";
 
@@ -148,7 +151,10 @@ const Badge: React.FC<BadgeProps> = ({
   // If badge is used as wrapper (with children)
   if (children && content !== undefined) {
     return (
-      <div className={`relative inline-flex z-10 ${classNames?.base ?? ""}`}>
+      <div
+        ref={ref as React.Ref<HTMLDivElement>}
+        className={`relative inline-flex z-10 ${classNames?.base ?? ""}`}
+      >
         {children}
         {!hidden && (
           <span
@@ -178,6 +184,7 @@ const Badge: React.FC<BadgeProps> = ({
   if (hidden) return null;
   return (
     <span
+      ref={ref as React.Ref<HTMLSpanElement>}
       className={`sb 
         ${baseClasses}
         ${isOneChar && !isDot ? oneCharClasses[size] : sizeClasses[size]}
@@ -193,6 +200,8 @@ const Badge: React.FC<BadgeProps> = ({
       {!isDot && badgeContent}
     </span>
   );
-};
+});
+
+Badge.displayName = "Badge";
 
 export default Badge;

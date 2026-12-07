@@ -1,6 +1,14 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React, { forwardRef, useId, useState } from "react";
+import React, {
+  forwardRef,
+  useEffect,
+  useId,
+  useImperativeHandle,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { useFormField } from "../form/context";
 
 export type TextareaVariant = "flat" | "faded" | "bordered" | "underlined";
@@ -8,8 +16,11 @@ export type TextareaSize = "sm" | "md" | "lg";
 export type TextareaColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 export type TextareaRadius = "none" | "sm" | "md" | "lg" | "full";
 
+// useLayoutEffect warns during server rendering; it only matters in the browser.
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
 /** Inner parts of Textarea that `classNames` can style. */
-export type TextareaSlot = "base" | "label" | "textarea" | "helper" | "counter";
+export type TextareaSlot = "base" | "label" | "textarea" | "clearButton" | "helper" | "counter";
 
 export interface TextareaProps extends Omit<
   React.TextareaHTMLAttributes<HTMLTextAreaElement>,
@@ -19,9 +30,13 @@ export interface TextareaProps extends Omit<
   size?: TextareaSize;
   color?: TextareaColor;
   radius?: TextareaRadius;
-  label?: string;
-  description?: string;
-  errorMessage?: string;
+  label?: React.ReactNode;
+  description?: React.ReactNode;
+  errorMessage?: React.ReactNode;
+  /** Show a button that empties the field. */
+  isClearable?: boolean;
+  /** Called after the clear button empties the field. */
+  onClear?: () => void;
   isInvalid?: boolean;
   isRequired?: boolean;
   isDisabled?: boolean;
@@ -63,6 +78,8 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       defaultValue,
       onChange,
       onValueChange,
+      isClearable = false,
+      onClear,
       classNames,
       onFocus,
       onBlur,
@@ -73,6 +90,8 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
   ) => {
     // inside a <Form>, the form can mark this field invalid by its name
     const field = useFormField(props.name);
+    const innerRef = useRef<HTMLTextAreaElement>(null);
+    useImperativeHandle(ref, () => innerRef.current as HTMLTextAreaElement);
     const isInvalid = isInvalidProp || !!field.error;
     const errorMessage = field.error ?? errorMessageProp;
     const [focused, setFocused] = useState(false);
@@ -177,6 +196,44 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       onValueChange?.(newValue);
     };
 
+    // Grow with the content between minRows and maxRows (when maxRows is set).
+    useIsomorphicLayoutEffect(() => {
+      const el = innerRef.current;
+      if (!el || !maxRows) return;
+      const cs = getComputedStyle(el);
+      const line = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.5 || 20;
+      const extra =
+        parseFloat(cs.paddingTop) +
+        parseFloat(cs.paddingBottom) +
+        parseFloat(cs.borderTopWidth) +
+        parseFloat(cs.borderBottomWidth);
+      el.style.height = "auto";
+      const max = line * maxRows + extra;
+      const min = line * minRows + extra;
+      const next = Math.min(
+        Math.max(
+          el.scrollHeight + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth),
+          min,
+        ),
+        max,
+      );
+      el.style.height = `${next}px`;
+      el.style.overflowY = el.scrollHeight > next ? "auto" : "hidden";
+    }, [currentValue, maxRows, minRows]);
+
+    const clear = () => {
+      const el = innerRef.current;
+      if (el) {
+        // Fire a real input event so onChange and form libraries see the change.
+        const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set;
+        setter?.call(el, "");
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.focus();
+      }
+      onClear?.();
+    };
+    const showClear = isClearable && !isDisabled && !isReadOnly && charCount > 0;
+
     const textareaClasses = `
     w-full
     font-medium
@@ -211,32 +268,43 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           </label>
         )}
 
-        <textarea
-          ref={ref}
-          id={textareaId}
-          value={currentValue}
-          onChange={handleChange}
-          aria-invalid={isInvalid || undefined}
-          aria-describedby={description || showError ? helperId : undefined}
-          disabled={isDisabled}
-          readOnly={isReadOnly}
-          required={isRequired}
-          rows={minRows}
-          maxLength={maxLength}
-          className={`sb ${textareaClasses} ${classNames?.textarea ?? ""}`}
-          style={{
-            maxHeight: maxRows ? `${maxRows * 1.5}rem` : undefined,
-          }}
-          {...props}
-          onFocus={(e) => {
-            setFocused(true);
-            onFocus?.(e);
-          }}
-          onBlur={(e) => {
-            setFocused(false);
-            onBlur?.(e);
-          }}
-        />
+        <div className="relative">
+          <textarea
+            ref={innerRef}
+            id={textareaId}
+            value={currentValue}
+            onChange={handleChange}
+            aria-invalid={isInvalid || undefined}
+            aria-describedby={description || showError ? helperId : undefined}
+            disabled={isDisabled}
+            readOnly={isReadOnly}
+            required={isRequired}
+            rows={minRows}
+            maxLength={maxLength}
+            className={`sb ${textareaClasses} ${showClear || isClearable ? "pr-9" : ""} ${classNames?.textarea ?? ""}`}
+            {...props}
+            onFocus={(e) => {
+              setFocused(true);
+              onFocus?.(e);
+            }}
+            onBlur={(e) => {
+              setFocused(false);
+              onBlur?.(e);
+            }}
+          />
+          {showClear && (
+            <button
+              type="button"
+              aria-label="Clear"
+              onClick={clear}
+              className={`sb absolute right-2 top-2 inline-flex h-6 w-6 items-center justify-center rounded-full text-default-500 hover:bg-default-100 hover:text-default-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${classNames?.clearButton ?? ""}`}
+            >
+              <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4" aria-hidden="true">
+                <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" />
+              </svg>
+            </button>
+          )}
+        </div>
 
         <div className="flex justify-between items-start mt-1.5">
           <div

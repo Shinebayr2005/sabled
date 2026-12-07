@@ -1,6 +1,6 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React, { useState } from "react";
+import React, { forwardRef, useEffect, useState } from "react";
 
 export type AvatarSize = "sm" | "md" | "lg";
 export type AvatarRadius = "none" | "sm" | "md" | "lg" | "full";
@@ -25,25 +25,45 @@ export interface AvatarProps {
   showFallback?: boolean;
   fallback?: React.ReactNode;
   imgProps?: React.ImgHTMLAttributes<HTMLImageElement>;
+  /** Icon shown when there is no image and no name (replaces the default person icon). */
+  icon?: React.ReactNode;
+  /** Custom initials from `name` (default: first letters of the first two words). */
+  getInitials?: (name: string) => string;
 }
 
-const Avatar: React.FC<AvatarProps> = ({
-  src,
-  alt = "",
-  size = "md",
-  radius = "full",
-  color = "default",
-  name,
-  className = "",
-  classNames,
-  onClick,
-  isBordered = false,
-  isDisabled = false,
-  showFallback = true,
-  fallback,
-  imgProps,
-}) => {
+const defaultInitials = (name: string) =>
+  name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => Array.from(word)[0] ?? "")
+    .join("")
+    .toUpperCase();
+
+const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
+  {
+    src,
+    alt = "",
+    size = "md",
+    radius = "full",
+    color = "default",
+    name,
+    className = "",
+    classNames,
+    onClick,
+    isBordered = false,
+    isDisabled = false,
+    showFallback = true,
+    fallback,
+    imgProps,
+    icon,
+    getInitials = defaultInitials,
+  },
+  ref,
+) {
   const [imgError, setImgError] = useState(false);
+  // A new src gets a fresh try, even after the previous one failed.
+  useEffect(() => setImgError(false), [src]);
 
   const sizeClasses = {
     sm: "w-8 h-8 text-xs",
@@ -79,15 +99,6 @@ const Avatar: React.FC<AvatarProps> = ({
     danger: "ring-danger-500",
   };
 
-  const getInitials = (name: string) => {
-    return name
-      .split(" ")
-      .map((word) => word.charAt(0))
-      .join("")
-      .substring(0, 2)
-      .toUpperCase();
-  };
-
   const handleImageError = () => {
     setImgError(true);
   };
@@ -97,6 +108,7 @@ const Avatar: React.FC<AvatarProps> = ({
 
   return (
     <div
+      ref={ref}
       className={`sb 
         relative inline-flex items-center justify-center
         font-medium select-none overflow-hidden
@@ -148,6 +160,11 @@ const Avatar: React.FC<AvatarProps> = ({
                 {getInitials(name)}
               </span>
             )) ||
+            (showFallback && icon && (
+              <span aria-hidden className="inline-flex items-center justify-center">
+                {icon}
+              </span>
+            )) ||
             (showFallback && (
               <svg
                 className="w-2/3 h-2/3 text-current"
@@ -162,6 +179,8 @@ const Avatar: React.FC<AvatarProps> = ({
       )}
     </div>
   );
-};
+});
+
+Avatar.displayName = "Avatar";
 
 export default Avatar;
