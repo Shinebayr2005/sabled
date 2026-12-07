@@ -1,6 +1,6 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React, { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import React, { forwardRef, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 
@@ -123,26 +123,29 @@ const icon = {
 };
 
 /** Pick or drop files, check them, and upload them with progress. */
-const Upload: React.FC<UploadProps> = ({
-  fileList,
-  defaultFileList = [],
-  onChange,
-  upload,
-  accept,
-  multiple = false,
-  maxSize,
-  maxCount,
-  validate,
-  variant = "dropzone",
-  label,
-  description,
-  listType = "text",
-  hideList = false,
-  isDisabled = false,
-  name,
-  className,
-  classNames,
-}) => {
+const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
+  {
+    fileList,
+    defaultFileList = [],
+    onChange,
+    upload,
+    accept,
+    multiple = false,
+    maxSize,
+    maxCount,
+    validate,
+    variant = "dropzone",
+    label,
+    description,
+    listType = "text",
+    hideList = false,
+    isDisabled = false,
+    name,
+    className,
+    classNames,
+  },
+  ref,
+) {
   const [files, setFiles] = useControllable(fileList, defaultFileList, onChange);
   // the newest list, also written by handlers between renders (async uploads patch it)
   const latest = useRef(files);
@@ -299,7 +302,7 @@ const Upload: React.FC<UploadProps> = ({
   );
 
   return (
-    <div className={cx("sb flex w-full flex-col gap-3", className, classNames?.base)}>
+    <div ref={ref} className={cx("sb flex w-full flex-col gap-3", className, classNames?.base)}>
       <input
         ref={inputRef}
         type="file"
@@ -479,6 +482,8 @@ const Upload: React.FC<UploadProps> = ({
       </span>
     </div>
   );
-};
+});
+
+Upload.displayName = "Upload";
 
 export default Upload;

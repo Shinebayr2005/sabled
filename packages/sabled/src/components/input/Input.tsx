@@ -37,6 +37,8 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
   endContent?: React.ReactNode;
   fullWidth?: boolean;
   clearable?: boolean;
+  /** Same as `clearable`, matching HeroUI and Textarea. */
+  isClearable?: boolean;
   /** With `type="password"`: show an eye button that reveals the text. */
   showPasswordToggle?: boolean;
   /** Show "12/50" under the field; needs `maxLength`. */
@@ -66,7 +68,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
       startContent,
       endContent,
       fullWidth = false,
-      clearable = false,
+      clearable: clearableProp = false,
+      isClearable = false,
       showPasswordToggle = true,
       showCharCount = false,
       type,
@@ -107,6 +110,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     const showError = isInvalid && errorMessage;
     const charCount = String(currentValue).length;
     const showCounter = showCharCount && maxLength !== undefined;
+    const clearable = clearableProp || isClearable;
     const canClear = clearable && hasValue && !isDisabled && !isReadOnly;
     const currentColor = isInvalid ? "danger" : color;
 

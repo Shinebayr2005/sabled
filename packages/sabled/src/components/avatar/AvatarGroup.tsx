@@ -1,6 +1,6 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React from "react";
+import React, { forwardRef } from "react";
 import { cx } from "../../utils/cx";
 import type { AvatarProps, AvatarRadius, AvatarSize } from "./Avatar";
 
@@ -38,17 +38,20 @@ const radiusClass: Record<AvatarRadius, string> = {
 };
 
 /** A row of avatars that overlap, with a count for the people that don't fit. */
-const AvatarGroup: React.FC<AvatarGroupProps> = ({
-  children,
-  max = 5,
-  total,
-  size = "md",
-  radius = "full",
-  isGrid = false,
-  renderCount,
-  "aria-label": ariaLabel,
-  className,
-}) => {
+const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(function AvatarGroup(
+  {
+    children,
+    max = 5,
+    total,
+    size = "md",
+    radius = "full",
+    isGrid = false,
+    renderCount,
+    "aria-label": ariaLabel,
+    className,
+  },
+  ref,
+) {
   const items = React.Children.toArray(children).filter(
     React.isValidElement,
   ) as React.ReactElement<AvatarProps>[];
@@ -59,6 +62,7 @@ const AvatarGroup: React.FC<AvatarGroupProps> = ({
 
   return (
     <div
+      ref={ref}
       role="group"
       aria-label={ariaLabel}
       className={cx("sb flex items-center", isGrid ? "flex-wrap gap-2" : "", className)}
@@ -90,6 +94,8 @@ const AvatarGroup: React.FC<AvatarGroupProps> = ({
         ))}
     </div>
   );
-};
+});
+
+AvatarGroup.displayName = "AvatarGroup";
 
 export default AvatarGroup;

@@ -25,7 +25,13 @@ export interface NotificationOptions {
   closable?: boolean;
   onClose?: () => void;
   className?: string;
+  /** Extra classes for inner parts. */
+  classNames?: Partial<Record<NotificationSlot, string>>;
 }
+
+/** Inner parts of a notification that `classNames` can style. */
+export type NotificationSlot =
+  "base" | "icon" | "content" | "title" | "description" | "actions" | "closeButton";
 
 export interface NotificationConfig {
   placement?: NotificationPlacement;
@@ -236,10 +242,11 @@ const Card = ({ item }: { item: Item }) => {
       className={cx(
         "sb-notification pointer-events-auto flex w-[min(24rem,calc(100vw-2rem))] items-start gap-3 rounded-xl border border-default-200 bg-content1 p-4 text-small text-foreground shadow-lg",
         item.className,
+        item.classNames?.base,
       )}
     >
       {item.icon !== null && (
-        <span className={cx("mt-px flex shrink-0", iconColor[type])}>
+        <span className={cx("mt-px flex shrink-0", iconColor[type], item.classNames?.icon)}>
           {item.icon ?? (
             <svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden>
               {icons[type]}
@@ -247,19 +254,28 @@ const Card = ({ item }: { item: Item }) => {
           )}
         </span>
       )}
-      <div className="min-w-0 flex-1">
-        <div className="font-semibold leading-5">{item.title}</div>
+      <div className={cx("min-w-0 flex-1", item.classNames?.content)}>
+        <div className={cx("font-semibold leading-5", item.classNames?.title)}>{item.title}</div>
         {item.description && (
-          <div className="mt-1 leading-5 text-default-600">{item.description}</div>
+          <div className={cx("mt-1 leading-5 text-default-600", item.classNames?.description)}>
+            {item.description}
+          </div>
         )}
-        {item.action && <div className="mt-3 flex flex-wrap gap-2">{item.action}</div>}
+        {item.action && (
+          <div className={cx("mt-3 flex flex-wrap gap-2", item.classNames?.actions)}>
+            {item.action}
+          </div>
+        )}
       </div>
       {item.closable && (
         <button
           type="button"
           aria-label="Close notification"
           onClick={() => startExit(item.key)}
-          className="-mr-1 -mt-1 inline-flex size-7 shrink-0 items-center justify-center rounded-md text-default-500 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"
+          className={cx(
+            "-mr-1 -mt-1 inline-flex size-7 shrink-0 items-center justify-center rounded-md text-default-500 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus",
+            item.classNames?.closeButton,
+          )}
         >
           <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden>
             <path d="M4.5 4.5l7 7m0-7l-7 7" {...stroke} />

@@ -1,6 +1,6 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React from "react";
+import React, { forwardRef } from "react";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 
@@ -69,18 +69,21 @@ const cross = (
 );
 
 /** Show where someone is in a sequence of steps, such as a checkout or a setup wizard. */
-const Steps: React.FC<StepsProps> = ({
-  items,
-  current: currentProp,
-  defaultCurrent = 0,
-  onChange,
-  status = "process",
-  orientation = "horizontal",
-  size = "md",
-  "aria-label": ariaLabel = "Progress",
-  className,
-  classNames,
-}) => {
+const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
+  {
+    items,
+    current: currentProp,
+    defaultCurrent = 0,
+    onChange,
+    status = "process",
+    orientation = "horizontal",
+    size = "md",
+    "aria-label": ariaLabel = "Progress",
+    className,
+    classNames,
+  },
+  ref,
+) {
   const [current, setCurrent] = useControllable(currentProp, defaultCurrent, onChange);
   const vertical = orientation === "vertical";
   const dot = size === "sm" ? "size-6 text-tiny" : "size-8 text-small";
@@ -89,7 +92,7 @@ const Steps: React.FC<StepsProps> = ({
     i < current ? "finish" : i > current ? "wait" : status;
 
   return (
-    <nav aria-label={ariaLabel} className={cx("sb w-full", className, classNames?.base)}>
+    <nav ref={ref} aria-label={ariaLabel} className={cx("sb w-full", className, classNames?.base)}>
       <ol
         className={cx(
           "m-0 flex list-none p-0",
@@ -189,6 +192,8 @@ const Steps: React.FC<StepsProps> = ({
       </ol>
     </nav>
   );
-};
+});
+
+Steps.displayName = "Steps";
 
 export default Steps;

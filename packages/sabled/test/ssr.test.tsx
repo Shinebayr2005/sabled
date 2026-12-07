@@ -1,0 +1,170 @@
+// @vitest-environment node
+// "Done" criterion: SSR safe. Every public component renders to a string on
+// the server (no window / document) without throwing.
+import React from "react";
+import { renderToString } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import {
+  Accordion,
+  AccordionItem,
+  Alert,
+  Avatar,
+  AvatarGroup,
+  Badge,
+  Button,
+  ButtonGroup,
+  Calendar,
+  Card,
+  Checkbox,
+  CheckboxGroup,
+  Chip,
+  DatePicker,
+  Divider,
+  Drawer,
+  Dropdown,
+  Empty,
+  Form,
+  Input,
+  Modal,
+  NumberInput,
+  Pagination,
+  Popover,
+  Progress,
+  Radio,
+  RadioGroup,
+  Select,
+  Skeleton,
+  Slider,
+  Spinner,
+  Steps,
+  Switch,
+  Tab,
+  Table,
+  Tabs,
+  Textarea,
+  Tooltip,
+  Tree,
+  Upload,
+} from "../src";
+
+const cases: Array<[string, React.ReactElement]> = [
+  [
+    "Accordion",
+    <Accordion key="a">
+      <AccordionItem id="a" title="A">
+        x
+      </AccordionItem>
+    </Accordion>,
+  ],
+  ["Alert", <Alert title="Hi" />],
+  ["Avatar", <Avatar name="Ada Lovelace" />],
+  [
+    "AvatarGroup",
+    <AvatarGroup max={1}>
+      <Avatar name="A" />
+      <Avatar name="B" />
+    </AvatarGroup>,
+  ],
+  [
+    "Badge",
+    <Badge content="3">
+      <span>x</span>
+    </Badge>,
+  ],
+  ["Button", <Button>Go</Button>],
+  [
+    "ButtonGroup",
+    <ButtonGroup>
+      <Button>A</Button>
+      <Button>B</Button>
+    </ButtonGroup>,
+  ],
+  ["Calendar", <Calendar aria-label="Date" />],
+  [
+    "Card",
+    <Card title="T" extra="E">
+      Body
+    </Card>,
+  ],
+  ["Checkbox", <Checkbox>Ok</Checkbox>],
+  [
+    "CheckboxGroup",
+    <CheckboxGroup label="G">
+      <Checkbox value="a">a</Checkbox>
+    </CheckboxGroup>,
+  ],
+  ["Chip", <Chip>Tag</Chip>],
+  ["DatePicker", <DatePicker label="Due" />],
+  ["Divider", <Divider />],
+  [
+    "Drawer",
+    <Drawer isOpen onClose={() => {}} title="D">
+      x
+    </Drawer>,
+  ],
+  [
+    "Dropdown",
+    <Dropdown items={[{ key: "a", label: "A" }]}>
+      <Button>Menu</Button>
+    </Dropdown>,
+  ],
+  ["Empty", <Empty />],
+  [
+    "Form",
+    <Form>
+      <Input name="n" label="Name" />
+    </Form>,
+  ],
+  ["Input", <Input label="Name" clearable />],
+  [
+    "Modal",
+    <Modal isOpen onClose={() => {}} title="M">
+      x
+    </Modal>,
+  ],
+  ["NumberInput", <NumberInput label="Qty" defaultValue={1} />],
+  ["Pagination", <Pagination total={5} />],
+  [
+    "Popover",
+    <Popover content="c">
+      <Button>Open</Button>
+    </Popover>,
+  ],
+  ["Progress", <Progress value={30} aria-label="p" />],
+  ["Radio", <RadioGroup label="R" options={["a", "b"]} />],
+  ["Radio (alone)", <Radio value="a">A</Radio>],
+  ["Select", <Select aria-label="S" options={[{ value: "a", label: "A" }]} />],
+  ["Skeleton", <Skeleton lines={2} />],
+  ["Slider", <Slider label="V" defaultValue={20} />],
+  ["Spinner", <Spinner label="Wait" />],
+  ["Steps", <Steps items={[{ title: "A" }, { title: "B" }]} current={0} />],
+  ["Switch", <Switch>On</Switch>],
+  ["Table", <Table aria-label="T" columns={[{ key: "n", title: "N" }]} data={[{ n: "x" }]} />],
+  [
+    "Tabs",
+    <Tabs aria-label="T">
+      <Tab id="a" title="A">
+        x
+      </Tab>
+    </Tabs>,
+  ],
+  ["Textarea", <Textarea label="Note" maxRows={4} isClearable defaultValue="x" />],
+  [
+    "Tooltip",
+    <Tooltip content="tip">
+      <button>t</button>
+    </Tooltip>,
+  ],
+  ["Tree", <Tree aria-label="T" data={[{ key: "a", label: "A" }]} />],
+  ["Upload", <Upload />],
+];
+
+describe("SSR", () => {
+  it("runs without a DOM", () => {
+    expect(typeof document).toBe("undefined");
+  });
+
+  it.each(cases)("%s renders on the server", (_name, ui) => {
+    expect(() => renderToString(ui)).not.toThrow();
+  });
+});

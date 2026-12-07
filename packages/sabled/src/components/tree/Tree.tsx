@@ -1,6 +1,6 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React, { useMemo, useRef, useState } from "react";
+import React, { forwardRef, useMemo, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 
@@ -78,25 +78,28 @@ const Chevron = ({ open }: { open: boolean }) => (
 );
 
 /** A nested list that opens and closes, for folders, categories or an org chart. */
-const Tree: React.FC<TreeProps> = ({
-  data,
-  expandedKeys,
-  defaultExpandedKeys = [],
-  onExpandedChange,
-  selectionMode = "single",
-  selectedKeys,
-  defaultSelectedKeys = [],
-  onSelectionChange,
-  checkable = false,
-  checkedKeys,
-  defaultCheckedKeys = [],
-  onCheckedChange,
-  onAction,
-  "aria-label": ariaLabel,
-  "aria-labelledby": ariaLabelledby,
-  className,
-  classNames,
-}) => {
+const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
+  {
+    data,
+    expandedKeys,
+    defaultExpandedKeys = [],
+    onExpandedChange,
+    selectionMode = "single",
+    selectedKeys,
+    defaultSelectedKeys = [],
+    onSelectionChange,
+    checkable = false,
+    checkedKeys,
+    defaultCheckedKeys = [],
+    onCheckedChange,
+    onAction,
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledby,
+    className,
+    classNames,
+  },
+  ref,
+) {
   const [expanded, setExpanded] = useControllable(
     expandedKeys,
     defaultExpandedKeys,
@@ -270,6 +273,7 @@ const Tree: React.FC<TreeProps> = ({
 
   return (
     <div
+      ref={ref}
       role="tree"
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledby}
@@ -374,6 +378,8 @@ const Tree: React.FC<TreeProps> = ({
       })}
     </div>
   );
-};
+});
+
+Tree.displayName = "Tree";
 
 export default Tree;

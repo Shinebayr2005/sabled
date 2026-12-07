@@ -1,6 +1,6 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React, { useEffect, useRef, useState } from "react";
+import React, { forwardRef, useEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 
@@ -73,21 +73,24 @@ const Arrow = ({ dir }: { dir: "prev" | "next" }) => (
 );
 
 /** A month grid for picking a date, fully keyboard operable. */
-const Calendar: React.FC<CalendarProps> = ({
-  value,
-  defaultValue = null,
-  onChange,
-  minValue,
-  maxValue,
-  isDateUnavailable,
-  locale,
-  firstDayOfWeek,
-  defaultMonth,
-  autoFocus = false,
-  isDisabled = false,
-  "aria-label": ariaLabel,
-  className,
-}) => {
+const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
+  {
+    value,
+    defaultValue = null,
+    onChange,
+    minValue,
+    maxValue,
+    isDateUnavailable,
+    locale,
+    firstDayOfWeek,
+    defaultMonth,
+    autoFocus = false,
+    isDisabled = false,
+    "aria-label": ariaLabel,
+    className,
+  },
+  ref,
+) {
   const [selected, setSelected] = useControllable<Date | null>(
     value,
     defaultValue,
@@ -196,6 +199,7 @@ const Calendar: React.FC<CalendarProps> = ({
 
   return (
     <div
+      ref={ref}
       role="group"
       aria-label={ariaLabel ?? monthLabel}
       className={cx("sb inline-flex w-[17.5rem] flex-col gap-2 text-small", className)}
@@ -293,6 +297,8 @@ const Calendar: React.FC<CalendarProps> = ({
       </table>
     </div>
   );
-};
+});
+
+Calendar.displayName = "Calendar";
 
 export default Calendar;

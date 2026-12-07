@@ -187,7 +187,13 @@ describe("Select", () => {
 
   it("maxTagCount shows the first labels and +N", () => {
     render(
-      <Select aria-label="Fruit" multiple options={options} defaultValue={["a", "b", "c"]} maxTagCount={1} />,
+      <Select
+        aria-label="Fruit"
+        multiple
+        options={options}
+        defaultValue={["a", "b", "c"]}
+        maxTagCount={1}
+      />,
     );
     expect(screen.getByText("Apple, +2")).toBeInTheDocument();
   });

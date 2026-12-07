@@ -4,4 +4,5 @@ export type {
   NotificationConfig,
   NotificationType,
   NotificationPlacement,
+  NotificationSlot,
 } from "./Notification";

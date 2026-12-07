@@ -1,10 +1,11 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React, { useId } from "react";
+import React, { forwardRef, useId } from "react";
 import { useFormField } from "../form/context";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import { CheckboxGroupContext } from "./context";
+import Checkbox from "./Checkbox";
 import type { SbColor, SbSize } from "../../utils/props";
 
 /** Inner parts of CheckboxGroup that `classNames` can style. */
@@ -12,7 +13,11 @@ export type CheckboxGroupSlot = "base" | "label" | "wrapper" | "description" | "
 
 export interface CheckboxGroupProps {
   /** `<Checkbox value="…">` elements. */
-  children: React.ReactNode;
+  children?: React.ReactNode;
+  /** Render checkboxes from data instead of children (antd style). Strings use the same text as value and label. */
+  options?: Array<string | CheckboxGroupOption>;
+  /** Same as `onChange`; matches the other form components. */
+  onValueChange?: (value: string[]) => void;
   /** Controlled list of checked values. */
   value?: string[];
   defaultValue?: string[];
@@ -33,29 +38,44 @@ export interface CheckboxGroupProps {
   classNames?: Partial<Record<CheckboxGroupSlot, string>>;
 }
 
+/** An item of CheckboxGroup's `options` list. */
+export interface CheckboxGroupOption {
+  value: string;
+  label: React.ReactNode;
+  isDisabled?: boolean;
+}
+
 /** Several checkboxes for one question, whose value is the list of checked options. */
-const CheckboxGroup: React.FC<CheckboxGroupProps> = ({
-  children,
-  value,
-  defaultValue = [],
-  onChange,
-  name,
-  label,
-  description,
-  errorMessage: errorMessageProp,
-  isInvalid: isInvalidProp = false,
-  isDisabled = false,
-  isRequired = false,
-  orientation = "vertical",
-  color,
-  size,
-  className,
-  classNames,
-}) => {
+const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function CheckboxGroup(
+  {
+    children,
+    value,
+    defaultValue = [],
+    onChange,
+    onValueChange,
+    options,
+    name,
+    label,
+    description,
+    errorMessage: errorMessageProp,
+    isInvalid: isInvalidProp = false,
+    isDisabled = false,
+    isRequired = false,
+    orientation = "vertical",
+    color,
+    size,
+    className,
+    classNames,
+  },
+  ref,
+) {
   const field = useFormField(name);
   const isInvalid = isInvalidProp || !!field.error;
   const errorMessage = field.error ?? errorMessageProp;
-  const [current, setCurrent] = useControllable(value, defaultValue, onChange);
+  const [current, setCurrent] = useControllable(value, defaultValue, (next: string[]) => {
+    onChange?.(next);
+    onValueChange?.(next);
+  });
   const id = useId();
   const labelId = `${id}-label`;
   const descriptionId = `${id}-description`;
@@ -76,6 +96,7 @@ const CheckboxGroup: React.FC<CheckboxGroupProps> = ({
       value={{ value: current, toggle, name, color, size, isDisabled, isInvalid }}
     >
       <div
+        ref={ref}
         role="group"
         aria-labelledby={label ? labelId : undefined}
         aria-describedby={describedBy}
@@ -109,6 +130,14 @@ const CheckboxGroup: React.FC<CheckboxGroupProps> = ({
             classNames?.wrapper,
           )}
         >
+          {options?.map((option) => {
+            const o = typeof option === "string" ? { value: option, label: option } : option;
+            return (
+              <Checkbox key={o.value} value={o.value} isDisabled={o.isDisabled}>
+                {o.label}
+              </Checkbox>
+            );
+          })}
           {children}
         </div>
         {showError && (
@@ -122,6 +151,8 @@ const CheckboxGroup: React.FC<CheckboxGroupProps> = ({
       </div>
     </CheckboxGroupContext.Provider>
   );
-};
+});
+
+CheckboxGroup.displayName = "CheckboxGroup";
 
 export default CheckboxGroup;

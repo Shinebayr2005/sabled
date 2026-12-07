@@ -1,6 +1,6 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React from "react";
+import React, { forwardRef } from "react";
 import { cx } from "../../utils/cx";
 import { ButtonGroupContext } from "./context";
 import type { ButtonColor, ButtonRadius, ButtonSize, ButtonVariant } from "./Button";
@@ -32,35 +32,43 @@ const overlap = {
 };
 
 /** Buttons that belong together, sharing variant, color and size, optionally joined. */
-const ButtonGroup: React.FC<ButtonGroupProps> = ({
-  children,
-  variant,
-  color,
-  size,
-  radius,
-  isDisabled,
-  isAttached = true,
-  orientation = "horizontal",
-  "aria-label": ariaLabel,
-  className,
-}) => (
-  <ButtonGroupContext.Provider value={{ variant, color, size, radius, isDisabled }}>
-    <div
-      role="group"
-      aria-label={ariaLabel}
-      className={cx(
-        "sb inline-flex",
-        orientation === "vertical" ? "flex-col" : "flex-row",
-        // the focused button's ring sits above its neighbours
-        "[&>*]:relative [&>*:focus-visible]:z-10 [&>*:hover]:z-[1]",
-        isAttached ? attached[orientation] : "gap-2",
-        isAttached && (variant === "bordered" || variant === "faded") && overlap[orientation],
-        className,
-      )}
-    >
-      {children}
-    </div>
-  </ButtonGroupContext.Provider>
-);
+const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(function ButtonGroup(
+  {
+    children,
+    variant,
+    color,
+    size,
+    radius,
+    isDisabled,
+    isAttached = true,
+    orientation = "horizontal",
+    "aria-label": ariaLabel,
+    className,
+  },
+  ref,
+) {
+  return (
+    <ButtonGroupContext.Provider value={{ variant, color, size, radius, isDisabled }}>
+      <div
+        ref={ref}
+        role="group"
+        aria-label={ariaLabel}
+        className={cx(
+          "sb inline-flex",
+          orientation === "vertical" ? "flex-col" : "flex-row",
+          // the focused button's ring sits above its neighbours
+          "[&>*]:relative [&>*:focus-visible]:z-10 [&>*:hover]:z-[1]",
+          isAttached ? attached[orientation] : "gap-2",
+          isAttached && (variant === "bordered" || variant === "faded") && overlap[orientation],
+          className,
+        )}
+      >
+        {children}
+      </div>
+    </ButtonGroupContext.Provider>
+  );
+});
+
+ButtonGroup.displayName = "ButtonGroup";
 
 export default ButtonGroup;

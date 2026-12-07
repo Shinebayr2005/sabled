@@ -1,6 +1,14 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React, { useCallback, useEffect, useId, useRef, useState } from "react";
+import React, {
+  forwardRef,
+  useImperativeHandle,
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import { toLegacySize } from "../../utils/props";
 import { lockScroll, unlockScroll } from "../../utils/scrollLock";
 import { useFocusTrap } from "../../hooks/useFocusTrap";
@@ -31,24 +39,28 @@ export interface ModalProps {
   backdrop?: "blur" | "opaque" | "transparent";
 }
 
-const Modal: React.FC<ModalProps> = ({
-  isOpen,
-  onClose,
-  title,
-  children,
-  footer,
-  size: sizeProp = "md",
-  closeOnOverlayClick = true,
-  closeOnEscape = true,
-  showCloseButton = true,
-  placement = "center",
-  scrollBehavior = "inside",
-  backdrop = "blur",
-  className = "",
-  classNames,
-}) => {
+const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
+  {
+    isOpen,
+    onClose,
+    title,
+    children,
+    footer,
+    size: sizeProp = "md",
+    closeOnOverlayClick = true,
+    closeOnEscape = true,
+    showCloseButton = true,
+    placement = "center",
+    scrollBehavior = "inside",
+    backdrop = "blur",
+    className = "",
+    classNames,
+  },
+  ref,
+) {
   const size = toLegacySize<"small" | "medium" | "large" | "xlarge">(sizeProp);
   const modalRef = useRef<HTMLDivElement>(null);
+  useImperativeHandle(ref, () => modalRef.current as HTMLDivElement);
   const [isVisible, setIsVisible] = useState(isOpen);
   // true = "out" pose (scaled down, transparent); the enter animation flips it
   const [isAnimating, setIsAnimating] = useState(true);
@@ -248,6 +260,8 @@ const Modal: React.FC<ModalProps> = ({
       </div>
     </div>
   );
-};
+});
+
+Modal.displayName = "Modal";
 
 export default Modal;

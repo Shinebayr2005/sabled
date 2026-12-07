@@ -18,6 +18,8 @@ export interface CheckboxProps extends Omit<
   size?: CheckboxSize;
   color?: CheckboxColor;
   label?: React.ReactNode;
+  /** Label content, like Radio and Switch (`label` wins when both are set). */
+  children?: React.ReactNode;
   indeterminate?: boolean;
   error?: boolean;
   /** Alias of `error`. */
@@ -37,7 +39,8 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     {
       size: sizeOwn,
       color: colorOwn,
-      label,
+      label: labelProp,
+      children,
       indeterminate = false,
       error: errorProp = false,
       isInvalid = false,
@@ -56,6 +59,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     },
     ref,
   ) => {
+    const label = labelProp ?? children;
     // inside a CheckboxGroup, the group owns checked state, name and look
     const group = useCheckboxGroup();
     const own = props.value === undefined ? undefined : String(props.value);

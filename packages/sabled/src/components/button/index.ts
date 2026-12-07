@@ -1,4 +1,11 @@
 export { default as Button } from "./Button";
-export type { ButtonProps, ButtonVariant, ButtonColor, ButtonSize, ButtonRadius } from "./Button";
+export type {
+  ButtonProps,
+  ButtonVariant,
+  ButtonColor,
+  ButtonSize,
+  ButtonRadius,
+  ButtonSlot,
+} from "./Button";
 export { default as ButtonGroup } from "./ButtonGroup";
 export type { ButtonGroupProps } from "./ButtonGroup";

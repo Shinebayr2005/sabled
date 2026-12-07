@@ -1,6 +1,6 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React, { useState, useId } from "react";
+import React, { forwardRef, useState, useId } from "react";
 import { useFormField } from "../form/context";
 import Radio from "./Radio";
 
@@ -53,28 +53,31 @@ interface RadioGroupProps {
   className?: string;
 }
 
-const RadioGroup: React.FC<RadioGroupProps> = ({
-  children,
-  value,
-  defaultValue,
-  onChange,
-  onValueChange,
-  options,
-  name,
-  orientation = "vertical",
-  size = "md",
-  color = "primary",
-  variant = "solid",
-  disabled: disabledProp = false,
-  isDisabled = false,
-  isInvalid: isInvalidProp = false,
-  isRequired = false,
-  label,
-  description,
-  errorMessage: errorMessageProp,
-  className = "",
-  classNames,
-}) => {
+const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGroup(
+  {
+    children,
+    value,
+    defaultValue,
+    onChange,
+    onValueChange,
+    options,
+    name,
+    orientation = "vertical",
+    size = "md",
+    color = "primary",
+    variant = "solid",
+    disabled: disabledProp = false,
+    isDisabled = false,
+    isInvalid: isInvalidProp = false,
+    isRequired = false,
+    label,
+    description,
+    errorMessage: errorMessageProp,
+    className = "",
+    classNames,
+  },
+  ref,
+) {
   const disabled = disabledProp || isDisabled;
   const field = useFormField(name);
   const isInvalid = isInvalidProp || !!field.error;
@@ -135,7 +138,7 @@ const RadioGroup: React.FC<RadioGroupProps> = ({
 
   return (
     <RadioGroupContext.Provider value={contextValue}>
-      <div className={`sb w-full ${className} ${classNames?.base ?? ""}`}>
+      <div ref={ref} className={`sb w-full ${className} ${classNames?.base ?? ""}`}>
         {/* Group Label */}
         {label && (
           <div className="mb-4">
@@ -219,6 +222,8 @@ const RadioGroup: React.FC<RadioGroupProps> = ({
       </div>
     </RadioGroupContext.Provider>
   );
-};
+});
+
+RadioGroup.displayName = "RadioGroup";
 
 export default RadioGroup;

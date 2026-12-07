@@ -13,3 +13,8 @@ The older components catch up with antd and HeroUI.
 - Select: `onValueChange`, `onOpenChange`, `maxTagCount`, and Home/End in the list.
 - confirm(): `title` and `content` accept nodes. New `maskClosable` and `showCancel`.
 - message(): `key` updates a message that is already showing instead of adding another.
+- Every component that renders an element now forwards its ref: Accordion, Calendar, DatePicker, Pagination, Slider, Steps, Tabs, Tree, Upload, Modal and Drawer (to the dialog), and the Avatar, Button, Checkbox and Radio groups.
+- Checkbox takes its label from `children`, like Radio and Switch. Before this, `<Checkbox>Label</Checkbox>` broke server rendering.
+- CheckboxGroup: an `options` list and `onValueChange`.
+- Input: `isClearable`, an alias of `clearable`.
+- Button and notification(): `classNames`.

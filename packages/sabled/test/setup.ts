@@ -2,7 +2,11 @@ import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
 import { afterEach } from "vitest";
 
+// Node-environment tests (SSR) have no DOM to clean up.
+const hasDom = typeof window !== "undefined";
+
 afterEach(() => {
+  if (!hasDom) return;
   cleanup();
   document.body.innerHTML = "";
   document.body.removeAttribute("style");
@@ -10,4 +14,4 @@ afterEach(() => {
 });
 
 // jsdom doesn't implement scrolling; Confirm/Modal restore scroll position on close.
-window.scrollTo = (() => {}) as typeof window.scrollTo;
+if (hasDom) window.scrollTo = (() => {}) as typeof window.scrollTo;

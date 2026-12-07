@@ -1,6 +1,6 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, { forwardRef, useImperativeHandle, useEffect, useId, useRef, useState } from "react";
 import Portal from "../../utils/Portal";
 import { cx } from "../../utils/cx";
 import { lockScroll, unlockScroll } from "../../utils/scrollLock";
@@ -72,22 +72,25 @@ const backdropClass: Record<DrawerBackdrop, string> = {
 };
 
 /** A panel that slides in from an edge, for details, filters or a form beside the page. */
-const Drawer: React.FC<DrawerProps> = ({
-  isOpen,
-  onClose,
-  title,
-  children,
-  footer,
-  placement = "right",
-  size = "md",
-  backdrop = "opaque",
-  closeOnOverlayClick = true,
-  closeOnEscape = true,
-  showCloseButton = true,
-  "aria-label": ariaLabel,
-  className,
-  classNames,
-}) => {
+const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
+  {
+    isOpen,
+    onClose,
+    title,
+    children,
+    footer,
+    placement = "right",
+    size = "md",
+    backdrop = "opaque",
+    closeOnOverlayClick = true,
+    closeOnEscape = true,
+    showCloseButton = true,
+    "aria-label": ariaLabel,
+    className,
+    classNames,
+  },
+  ref,
+) {
   // mounted: in the DOM; shown: in its open pose (drives the transition)
   const [mounted, setMounted] = useState(isOpen);
   const [shown, setShown] = useState(false);
@@ -99,6 +102,7 @@ const Drawer: React.FC<DrawerProps> = ({
   }
 
   const panelRef = useRef<HTMLDivElement>(null);
+  useImperativeHandle(ref, () => panelRef.current as HTMLDivElement);
   const titleId = useId();
   const onCloseRef = useLatest(onClose);
   useFocusTrap(panelRef, mounted && isOpen);
@@ -225,6 +229,8 @@ const Drawer: React.FC<DrawerProps> = ({
       </div>
     </Portal>
   );
-};
+});
+
+Drawer.displayName = "Drawer";
 
 export default Drawer;

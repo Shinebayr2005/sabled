@@ -1,6 +1,6 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React, { useId, useRef, useState } from "react";
+import React, { forwardRef, useId, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 
@@ -79,21 +79,24 @@ const itemVariant: Record<AccordionVariant, string> = {
 };
 
 /** Show and hide sections of related content, one or several at a time. */
-const Accordion: React.FC<AccordionProps> = ({
-  children,
-  selectionMode = "single",
-  expandedKeys,
-  defaultExpandedKeys = [],
-  onExpandedChange,
-  variant = "light",
-  isCompact = false,
-  isDisabled = false,
-  keepContentMounted = false,
-  headingLevel = 3,
-  hideIndicator = false,
-  className,
-  classNames,
-}) => {
+const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
+  {
+    children,
+    selectionMode = "single",
+    expandedKeys,
+    defaultExpandedKeys = [],
+    onExpandedChange,
+    variant = "light",
+    isCompact = false,
+    isDisabled = false,
+    keepContentMounted = false,
+    headingLevel = 3,
+    hideIndicator = false,
+    className,
+    classNames,
+  },
+  ref,
+) {
   const items = React.Children.toArray(children)
     .filter(
       (c): c is React.ReactElement<AccordionItemProps> =>
@@ -139,6 +142,7 @@ const Accordion: React.FC<AccordionProps> = ({
 
   return (
     <div
+      ref={ref}
       className={cx(
         "sb w-full",
         baseVariant[variant],
@@ -235,6 +239,8 @@ const Accordion: React.FC<AccordionProps> = ({
       })}
     </div>
   );
-};
+});
+
+Accordion.displayName = "Accordion";
 
 export default Accordion;

@@ -86,11 +86,16 @@ export interface ButtonProps extends Omit<
   className?: string;
   startContent?: React.ReactNode;
   endContent?: React.ReactNode;
+  /** Extra classes for inner parts (the button itself takes `className`). */
+  classNames?: Partial<Record<ButtonSlot, string>>;
   type?: "button" | "submit" | "reset";
   style?: React.CSSProperties;
   fullWidth?: boolean;
   disableAnimation?: boolean;
 }
+
+/** Inner parts of Button that `classNames` can style. */
+export type ButtonSlot = "spinner" | "startContent" | "endContent";
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
@@ -112,6 +117,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       className = "",
       startContent,
       endContent,
+      classNames,
       type = "button",
       style,
       fullWidth = false,
@@ -281,14 +287,21 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
         {/* Loading Spinner */}
         {loading && (
-          <span className={isIconOnly ? "" : "mr-2"} aria-hidden="true">
+          <span
+            className={`${isIconOnly ? "" : "mr-2"} ${classNames?.spinner ?? ""}`}
+            aria-hidden="true"
+          >
             <span className="block w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
           </span>
         )}
 
         {/* Start Content */}
         {!(isIconOnly && loading) && startContent && (
-          <span className={`${children ? "mr-2" : ""} flex items-center`}>{startContent}</span>
+          <span
+            className={`${children ? "mr-2" : ""} flex items-center ${classNames?.startContent ?? ""}`}
+          >
+            {startContent}
+          </span>
         )}
 
         {/* Button Content */}
@@ -296,7 +309,11 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
         {/* End Content */}
         {endContent && (
-          <span className={`${children ? "ml-2" : ""} flex items-center`}>{endContent}</span>
+          <span
+            className={`${children ? "ml-2" : ""} flex items-center ${classNames?.endContent ?? ""}`}
+          >
+            {endContent}
+          </span>
         )}
       </>
     );

@@ -89,7 +89,7 @@
       "name": "whole library (esm)",
       "path": "dist/esm/index.js",
       "import": "*",
-      "limit": "59.5 kB"
+      "limit": "60.5 kB"
     },
     {
       "name": "Button only",
@@ -233,7 +233,7 @@
       "name": "CheckboxGroup only",
       "path": "dist/esm/index.js",
       "import": "{ CheckboxGroup }",
-      "limit": "3.35 kB"
+      "limit": "4.2 kB"
     },
     {
       "name": "AvatarGroup only",
@@ -250,7 +250,7 @@
     {
       "name": "cjs bundle",
       "path": "dist/index.cjs.js",
-      "limit": "59.5 kB"
+      "limit": "60.5 kB"
     }
   ],
   "repository": {

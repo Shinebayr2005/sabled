@@ -1,6 +1,6 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React, { useId, useRef } from "react";
+import React, { forwardRef, useId, useRef } from "react";
 import { useFormField } from "../form/context";
 import Portal from "../../utils/Portal";
 import { cx } from "../../utils/cx";
@@ -72,33 +72,36 @@ const iso = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 /** A field that opens a calendar to pick a date. */
-const DatePicker: React.FC<DatePickerProps> = ({
-  value,
-  defaultValue = null,
-  onChange,
-  label,
-  description,
-  errorMessage: errorMessageProp,
-  placeholder = "Select a date",
-  formatOptions = { year: "numeric", month: "short", day: "numeric" },
-  isInvalid: isInvalidProp = false,
-  isDisabled = false,
-  isRequired = false,
-  isClearable = true,
-  name,
-  variant = "flat",
-  size = "md",
-  isOpen,
-  onOpenChange,
-  minValue,
-  maxValue,
-  isDateUnavailable,
-  locale,
-  firstDayOfWeek,
-  defaultMonth,
-  className,
-  classNames,
-}) => {
+const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePicker(
+  {
+    value,
+    defaultValue = null,
+    onChange,
+    label,
+    description,
+    errorMessage: errorMessageProp,
+    placeholder = "Select a date",
+    formatOptions = { year: "numeric", month: "short", day: "numeric" },
+    isInvalid: isInvalidProp = false,
+    isDisabled = false,
+    isRequired = false,
+    isClearable = true,
+    name,
+    variant = "flat",
+    size = "md",
+    isOpen,
+    onOpenChange,
+    minValue,
+    maxValue,
+    isDateUnavailable,
+    locale,
+    firstDayOfWeek,
+    defaultMonth,
+    className,
+    classNames,
+  },
+  ref,
+) {
   const field = useFormField(name);
   const isInvalid = isInvalidProp || !!field.error;
   const errorMessage = field.error ?? errorMessageProp;
@@ -128,7 +131,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
   const text = date ? new Intl.DateTimeFormat(locale, formatOptions).format(date) : null;
 
   return (
-    <div className={cx("sb flex flex-col", className, classNames?.base)}>
+    <div ref={ref} className={cx("sb flex flex-col", className, classNames?.base)}>
       {label && (
         <span
           id={labelId}
@@ -275,6 +278,8 @@ const DatePicker: React.FC<DatePickerProps> = ({
       )}
     </div>
   );
-};
+});
+
+DatePicker.displayName = "DatePicker";
 
 export default DatePicker;

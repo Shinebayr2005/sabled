@@ -1,6 +1,6 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React, { useId, useRef, useState } from "react";
+import React, { forwardRef, useId, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import type { SbColor, SbSize } from "../../utils/props";
@@ -77,29 +77,32 @@ const ring: Record<SliderColor, string> = {
 const decimals = (n: number) => (String(n).split(".")[1] ?? "").length;
 
 /** Pick a number, or a range, by dragging along a track. */
-const Slider: React.FC<SliderProps> = ({
-  value,
-  defaultValue,
-  onChange,
-  onChangeEnd,
-  min = 0,
-  max = 100,
-  step = 1,
-  label,
-  showValue = true,
-  formatOptions,
-  marks,
-  showSteps = false,
-  showTooltip = false,
-  color = "primary",
-  size = "md",
-  isDisabled = false,
-  thumbLabels = ["Minimum", "Maximum"],
-  "aria-label": ariaLabel,
-  name,
-  className,
-  classNames,
-}) => {
+const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
+  {
+    value,
+    defaultValue,
+    onChange,
+    onChangeEnd,
+    min = 0,
+    max = 100,
+    step = 1,
+    label,
+    showValue = true,
+    formatOptions,
+    marks,
+    showSteps = false,
+    showTooltip = false,
+    color = "primary",
+    size = "md",
+    isDisabled = false,
+    thumbLabels = ["Minimum", "Maximum"],
+    "aria-label": ariaLabel,
+    name,
+    className,
+    classNames,
+  },
+  ref,
+) {
   const [current, setCurrent] = useControllable<SliderValue>(value, defaultValue ?? min, onChange);
   const range = Array.isArray(current);
   const values: number[] = range ? current : [current];
@@ -199,6 +202,7 @@ const Slider: React.FC<SliderProps> = ({
 
   return (
     <div
+      ref={ref}
       className={cx(
         "sb flex w-full flex-col gap-2",
         isDisabled && "opacity-50",
@@ -322,6 +326,8 @@ const Slider: React.FC<SliderProps> = ({
       {name && values.map((v, i) => <input key={i} type="hidden" name={name} value={v} />)}
     </div>
   );
-};
+});
+
+Slider.displayName = "Slider";
 
 export default Slider;

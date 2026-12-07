@@ -1,6 +1,6 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React, { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import React, { forwardRef, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import type { SbColor, SbSize } from "../../utils/props";
@@ -117,24 +117,27 @@ const lineText: Record<TabsColor, string> = {
 };
 
 /** Switch between views of related content without leaving the page. */
-const Tabs: React.FC<TabsProps> = ({
-  children,
-  selectedKey,
-  defaultSelectedKey,
-  onSelectionChange,
-  variant = "solid",
-  color = "default",
-  size = "md",
-  radius = "md",
-  placement = "top",
-  fullWidth = false,
-  isDisabled = false,
-  keyboardActivation = "automatic",
-  keepMounted = false,
-  "aria-label": ariaLabel,
-  className,
-  classNames,
-}) => {
+const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
+  {
+    children,
+    selectedKey,
+    defaultSelectedKey,
+    onSelectionChange,
+    variant = "solid",
+    color = "default",
+    size = "md",
+    radius = "md",
+    placement = "top",
+    fullWidth = false,
+    isDisabled = false,
+    keyboardActivation = "automatic",
+    keepMounted = false,
+    "aria-label": ariaLabel,
+    className,
+    classNames,
+  },
+  ref,
+) {
   const tabs = React.Children.toArray(children).filter(
     (c): c is React.ReactElement<TabProps> => React.isValidElement(c) && c.type === Tab,
   );
@@ -227,6 +230,7 @@ const Tabs: React.FC<TabsProps> = ({
 
   return (
     <div
+      ref={ref}
       className={cx(
         "sb flex",
         vertical ? "flex-row items-start gap-4" : "flex-col gap-3",
@@ -324,6 +328,8 @@ const Tabs: React.FC<TabsProps> = ({
       })}
     </div>
   );
-};
+});
+
+Tabs.displayName = "Tabs";
 
 export default Tabs;

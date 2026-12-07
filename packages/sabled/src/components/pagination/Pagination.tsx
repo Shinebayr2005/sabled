@@ -1,6 +1,6 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React from "react";
+import React, { forwardRef } from "react";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import type { SbColor, SbSize } from "../../utils/props";
@@ -108,24 +108,27 @@ const Icon = ({ d }: { d: string }) => (
 );
 
 /** Move through a long list split into pages. */
-const Pagination: React.FC<PaginationProps> = ({
-  total,
-  page: pageProp,
-  defaultPage = 1,
-  onChange,
-  siblings = 1,
-  boundaries = 1,
-  showControls = true,
-  isCompact = false,
-  variant = "flat",
-  color = "primary",
-  size = "md",
-  radius = "md",
-  isDisabled = false,
-  "aria-label": ariaLabel = "Pagination",
-  className,
-  classNames,
-}) => {
+const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
+  {
+    total,
+    page: pageProp,
+    defaultPage = 1,
+    onChange,
+    siblings = 1,
+    boundaries = 1,
+    showControls = true,
+    isCompact = false,
+    variant = "flat",
+    color = "primary",
+    size = "md",
+    radius = "md",
+    isDisabled = false,
+    "aria-label": ariaLabel = "Pagination",
+    className,
+    classNames,
+  },
+  ref,
+) {
   const pages = Math.max(1, Math.floor(total));
   const [raw, setPage] = useControllable(pageProp, defaultPage, onChange);
   const page = Math.min(Math.max(1, raw), pages);
@@ -145,7 +148,7 @@ const Pagination: React.FC<PaginationProps> = ({
   const idle = cx("text-default-700", variantClass[variant]);
 
   return (
-    <nav aria-label={ariaLabel} className={cx("sb", className, classNames?.base)}>
+    <nav ref={ref} aria-label={ariaLabel} className={cx("sb", className, classNames?.base)}>
       <ul
         className={cx(
           "m-0 flex list-none items-center p-0",
@@ -233,6 +236,8 @@ const Pagination: React.FC<PaginationProps> = ({
       </ul>
     </nav>
   );
-};
+});
+
+Pagination.displayName = "Pagination";
 
 export default Pagination;
