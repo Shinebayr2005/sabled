@@ -21,7 +21,7 @@ const PaginationDocs = () => (
       <Playground
         of="Pagination"
         component={Pagination as never}
-        include={["variant", "color", "size", "radius", "isCompact", "showControls", "isDisabled"]}
+        include={["variant", "color", "size", "radius", "compact", "showControls", "disabled"]}
         fixedProps={{ total: 10, defaultPage: 3 }}
         fixedCode={["total={10}", "defaultPage={3}"]}
       />
@@ -59,12 +59,12 @@ const PaginationDocs = () => (
         code={`<Pagination total={10} variant="flat" />
 <Pagination total={10} variant="bordered" />
 <Pagination total={10} variant="light" />
-<Pagination total={10} isCompact variant="bordered" />`}
+<Pagination total={10} compact variant="bordered" />`}
       >
         <Pagination total={10} variant="flat" />
         <Pagination total={10} variant="bordered" />
         <Pagination total={10} variant="light" />
-        <Pagination total={10} isCompact variant="bordered" />
+        <Pagination total={10} compact variant="bordered" />
       </Example>
     </Section>
 

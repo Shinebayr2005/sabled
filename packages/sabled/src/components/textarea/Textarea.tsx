@@ -10,6 +10,7 @@ import React, {
   useState,
 } from "react";
 import { useFormField } from "../form/context";
+import { renamed } from "../../utils/deprecate";
 
 export type TextareaVariant = "flat" | "faded" | "bordered" | "underlined";
 export type TextareaSize = "sm" | "md" | "lg";
@@ -34,12 +35,22 @@ export interface TextareaProps extends Omit<
   description?: React.ReactNode;
   errorMessage?: React.ReactNode;
   /** Show a button that empties the field. */
+  clearable?: boolean;
+  /** @deprecated Use `clearable`. Removed in 1.0. */
   isClearable?: boolean;
   /** Called after the clear button empties the field. */
   onClear?: () => void;
+  invalid?: boolean;
+  /** @deprecated Use `invalid`. Removed in 1.0. */
   isInvalid?: boolean;
+  required?: boolean;
+  /** @deprecated Use `required`. Removed in 1.0. */
   isRequired?: boolean;
+  disabled?: boolean;
+  /** @deprecated Use `disabled`. Removed in 1.0. */
   isDisabled?: boolean;
+  readOnly?: boolean;
+  /** @deprecated Use `readOnly`. Removed in 1.0. */
   isReadOnly?: boolean;
   fullWidth?: boolean;
   resize?: "none" | "vertical" | "horizontal" | "both";
@@ -63,10 +74,14 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       label,
       description,
       errorMessage: errorMessageProp,
-      isInvalid: isInvalidProp = false,
-      isRequired = false,
-      isDisabled = false,
-      isReadOnly = false,
+      invalid: rawIsInvalidProp = false,
+      isInvalid: legacyIsInvalid,
+      required: rawIsRequired = false,
+      isRequired: legacyIsRequired,
+      disabled: rawIsDisabled = false,
+      isDisabled: legacyIsDisabled,
+      readOnly: rawIsReadOnly = false,
+      isReadOnly: legacyIsReadOnly,
       fullWidth = false,
       resize = "vertical",
       maxLength,
@@ -78,7 +93,8 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       defaultValue,
       onChange,
       onValueChange,
-      isClearable = false,
+      clearable: rawIsClearable = false,
+      isClearable: legacyIsClearable,
       onClear,
       classNames,
       onFocus,
@@ -88,6 +104,41 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     },
     ref,
   ) => {
+    const isInvalidProp = renamed(
+      "Textarea",
+      "isInvalid",
+      "invalid",
+      legacyIsInvalid,
+      rawIsInvalidProp,
+    );
+    const isRequired = renamed(
+      "Textarea",
+      "isRequired",
+      "required",
+      legacyIsRequired,
+      rawIsRequired,
+    );
+    const isDisabled = renamed(
+      "Textarea",
+      "isDisabled",
+      "disabled",
+      legacyIsDisabled,
+      rawIsDisabled,
+    );
+    const isReadOnly = renamed(
+      "Textarea",
+      "isReadOnly",
+      "readOnly",
+      legacyIsReadOnly,
+      rawIsReadOnly,
+    );
+    const isClearable = renamed(
+      "Textarea",
+      "isClearable",
+      "clearable",
+      legacyIsClearable,
+      rawIsClearable,
+    );
     // inside a <Form>, the form can mark this field invalid by its name
     const field = useFormField(props.name);
     const innerRef = useRef<HTMLTextAreaElement>(null);

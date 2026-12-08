@@ -16,9 +16,9 @@ const ProgressDocs = () => {
             "radius",
             "label",
             "showValueLabel",
-            "isIndeterminate",
-            "isStriped",
-            "isDisabled",
+            "indeterminate",
+            "striped",
+            "disabled",
           ]}
           initial={{ label: "Uploading" }}
           fixedProps={{ value: 60 }}
@@ -91,27 +91,27 @@ const ProgressDocs = () => {
       </Section>
 
       <Section title="Striped">
-        <Example className="space-y-4" code={`<Progress value={60} isStriped />`}>
-          <Progress value={60} isStriped />
-          <Progress value={60} isStriped color="primary" />
-          <Progress value={60} isStriped color="success" />
+        <Example className="space-y-4" code={`<Progress value={60} striped />`}>
+          <Progress value={60} striped />
+          <Progress value={60} striped color="primary" />
+          <Progress value={60} striped color="success" />
         </Example>
       </Section>
 
       <Section title="Indeterminate">
         <Example
           className="space-y-4"
-          code={`<Progress isIndeterminate color="primary" />
-<Progress isIndeterminate color="secondary" />`}
+          code={`<Progress indeterminate color="primary" />
+<Progress indeterminate color="secondary" />`}
         >
-          <Progress isIndeterminate color="primary" />
-          <Progress isIndeterminate color="secondary" />
+          <Progress indeterminate color="primary" />
+          <Progress indeterminate color="secondary" />
         </Example>
         <div className="mt-4">
           <p className="text-ink-muted mb-2">
             Use indeterminate progress when the completion percentage is unknown.
           </p>
-          <CodeBlock code={`<Progress isIndeterminate color="primary" />`} />
+          <CodeBlock code={`<Progress indeterminate color="primary" />`} />
         </div>
       </Section>
 
@@ -178,13 +178,13 @@ const ProgressDocs = () => {
             },
             { name: "valueLabel", type: "string", default: "-", description: "Custom value label" },
             {
-              name: "isStriped",
+              name: "striped",
               type: "boolean",
               default: "false",
               description: "Show striped pattern",
             },
             {
-              name: "isIndeterminate",
+              name: "indeterminate",
               type: "boolean",
               default: "false",
               description: "Show indeterminate animation",

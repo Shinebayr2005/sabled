@@ -3,6 +3,7 @@ import "./styles.css";
 import React, { forwardRef, useRef } from "react";
 import { useButtonGroup } from "./context";
 import { useFormSubmitting } from "../form/context";
+import { renamed } from "../../utils/deprecate";
 
 /** Most ripples kept alive at once, so spam-clicking stays cheap. */
 const MAX_RIPPLES = 3;
@@ -69,12 +70,15 @@ export interface ButtonProps extends Omit<
   size?: ButtonSize;
   radius?: ButtonRadius;
   disabled?: boolean;
-  /** Alias of `disabled`, matching the form components. */
+  /** @deprecated Use `disabled`. Removed in 1.0. */
   isDisabled?: boolean;
+  /** Shows a spinner and blocks presses. */
   loading?: boolean;
-  /** Alias of `loading` (HeroUI name). */
+  /** @deprecated Use `loading`. Removed in 1.0. */
   isLoading?: boolean;
   /** Square button for a single icon. Give it an `aria-label`. */
+  iconOnly?: boolean;
+  /** @deprecated Use `iconOnly`. Removed in 1.0. */
   isIconOnly?: boolean;
   /** Render a link (`<a>`) styled as a button. */
   href?: string;
@@ -105,11 +109,12 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       color: colorProp,
       size: sizeProp,
       radius: radiusProp,
-      disabled: disabledProp = false,
-      isDisabled: isDisabledProp = false,
-      loading: loadingProp = false,
-      isLoading = false,
-      isIconOnly = false,
+      disabled: rawDisabledProp = false,
+      isDisabled: legacyIsDisabled,
+      loading: rawLoadingProp = false,
+      isLoading: legacyIsLoading,
+      iconOnly: rawIsIconOnly = false,
+      isIconOnly: legacyIsIconOnly,
       href,
       target,
       rel,
@@ -126,17 +131,25 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref,
   ) => {
+    const disabledProp = renamed(
+      "Button",
+      "isDisabled",
+      "disabled",
+      legacyIsDisabled,
+      rawDisabledProp,
+    );
+    const loadingProp = renamed("Button", "isLoading", "loading", legacyIsLoading, rawLoadingProp);
+    const isIconOnly = renamed("Button", "isIconOnly", "iconOnly", legacyIsIconOnly, rawIsIconOnly);
     // inside a ButtonGroup, unset props come from the group
     const group = useButtonGroup();
     const variant = variantProp ?? group?.variant ?? "solid";
     const color = colorProp ?? group?.color ?? "default";
     const size = sizeProp ?? group?.size ?? "md";
     const radius = radiusProp ?? group?.radius ?? "md";
-    const isDisabled = isDisabledProp || !!group?.isDisabled;
-    const disabled = disabledProp || isDisabled;
+    const disabled = disabledProp || !!group?.isDisabled;
     // a submit button shows loading while its <Form>'s async onSubmit runs
     const submitting = useFormSubmitting();
-    const loading = loadingProp || isLoading || (type === "submit" && submitting);
+    const loading = loadingProp || (type === "submit" && submitting);
     const rippleLayerRef = useRef<HTMLSpanElement>(null);
     const { onPointerDown, ...buttonProps } = rest;
 

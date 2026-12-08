@@ -30,12 +30,12 @@ const Signup = () => {
           message.success("Account created");
         }}
       >
-        <Input label="Full name" name="name" isRequired autoComplete="name" />
-        <Input label="Email" name="email" type="email" isRequired autoComplete="email" />
+        <Input label="Full name" name="name" required autoComplete="name" />
+        <Input label="Email" name="email" type="email" required autoComplete="email" />
         <Select
           label="Team size"
           name="size"
-          isRequired
+          required
           fullWidth
           options={[
             { value: "1", label: "Just me" },
@@ -43,7 +43,7 @@ const Signup = () => {
             { value: "11+", label: "11 or more" },
           ]}
         />
-        <RadioGroup label="Plan" name="plan" isRequired orientation="horizontal">
+        <RadioGroup label="Plan" name="plan" required orientation="horizontal">
           <Radio value="free">Free</Radio>
           <Radio value="pro">Pro</Radio>
         </RadioGroup>
@@ -112,7 +112,7 @@ const Server = () => {
       <Input
         label="Username"
         name="username"
-        isRequired
+        required
         description='Try "admin"'
         pattern="[a-zA-Z0-9_]{3,}"
       />
@@ -133,10 +133,10 @@ const FormDocs = () => (
     await api.signUp(values); // the submit button shows loading meanwhile
   }}
 >
-  <Input label="Full name" name="name" isRequired />
-  <Input label="Email" name="email" type="email" isRequired />
-  <Select label="Team size" name="size" isRequired options={sizes} />
-  <RadioGroup label="Plan" name="plan" isRequired>
+  <Input label="Full name" name="name" required />
+  <Input label="Email" name="email" type="email" required />
+  <Select label="Team size" name="size" required options={sizes} />
+  <RadioGroup label="Plan" name="plan" required>
     <Radio value="free">Free</Radio>
     <Radio value="pro">Pro</Radio>
   </RadioGroup>
@@ -147,7 +147,7 @@ const FormDocs = () => (
         <Signup />
       </Example>
       <Callout tone="tip" title="Validation without a schema">
-        Give fields a <code>name</code> and the usual rules (<code>isRequired</code>,{" "}
+        Give fields a <code>name</code> and the usual rules (<code>required</code>,{" "}
         <code>type="email"</code>, <code>pattern</code>, <code>maxLength</code>). On submit, Form
         runs the browser's checks, shows each message under its field in the browser's language, and
         focuses the first problem. A field's message clears as soon as it's edited.
@@ -196,7 +196,7 @@ const FormDocs = () => (
     if (!res.ok) setErrors(res.errors); // { username: "That username is taken" }
   }}
 >
-  <Input label="Username" name="username" isRequired pattern="[a-zA-Z0-9_]{3,}" />
+  <Input label="Username" name="username" required pattern="[a-zA-Z0-9_]{3,}" />
   <Textarea label="Bio" name="bio" maxLength={160} showCharCount />
   <Button type="submit" color="primary">Save profile</Button>
 </Form>`}

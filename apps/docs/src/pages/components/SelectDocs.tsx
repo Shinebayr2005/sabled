@@ -43,8 +43,8 @@ const SelectDocs = () => {
             "multiple",
             "searchable",
             "clearable",
-            "isInvalid",
-            "isDisabled",
+            "invalid",
+            "disabled",
           ]}
           fixedCode={['label="Framework"', "options={options}"]}
           frame={(n) => <div className="w-full max-w-xs">{n}</div>}
@@ -203,16 +203,16 @@ const SelectDocs = () => {
             code={`<Select
   options={options}
   label="Framework"
-  error
-  errorText="Please select a framework"
+  invalid
+  errorMessage="Please select a framework"
   placeholder="Select a framework"
 />`}
           >
             <Select
               options={options}
               label="Framework"
-              error
-              errorText="Please select a framework"
+              invalid
+              errorMessage="Please select a framework"
               placeholder="Select a framework"
             />
           </Example>
@@ -305,7 +305,12 @@ const SelectDocs = () => {
               default: "false",
               description: "Disable the select",
             },
-            { name: "error", type: "boolean", default: "false", description: "Show error state" },
+            {
+              name: "invalid",
+              type: "boolean",
+              default: "false",
+              description: "Show the invalid state",
+            },
             {
               name: "loading",
               type: "boolean",

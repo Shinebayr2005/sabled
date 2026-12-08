@@ -24,9 +24,9 @@ const DatePickerDocs = () => (
       <Playground
         of="DatePicker"
         component={DatePicker as never}
-        include={["variant", "size", "isClearable", "isRequired", "isInvalid", "isDisabled"]}
-        fixedProps={{ label: "Due date", errorMessage: "Pick a date" }}
-        fixedCode={['label="Due date"']}
+        include={["variant", "size", "clearable", "required", "invalid", "disabled"]}
+        fixedProps={{ label: "Start date", errorMessage: "Pick a date" }}
+        fixedCode={['label="Start date"']}
         frame={(n) => <div className="w-full max-w-xs">{n}</div>}
       />
     </Section>
@@ -92,12 +92,12 @@ const DatePickerDocs = () => (
       <Example
         className="grid gap-4 sm:grid-cols-3"
         code={`<DatePicker variant="bordered" label="Bordered" />
-<DatePicker label="Start" isRequired isInvalid errorMessage="Pick a start date" />
-<DatePicker label="Locked" isDisabled defaultValue={new Date()} />`}
+<DatePicker label="Start" required invalid errorMessage="Pick a start date" />
+<DatePicker label="Locked" disabled defaultValue={new Date()} />`}
       >
         <DatePicker variant="bordered" label="Bordered" />
-        <DatePicker label="Start" isRequired isInvalid errorMessage="Pick a start date" />
-        <DatePicker label="Locked" isDisabled defaultValue={today} />
+        <DatePicker label="Start" required invalid errorMessage="Pick a start date" />
+        <DatePicker label="Locked" disabled defaultValue={today} />
       </Example>
     </Section>
 

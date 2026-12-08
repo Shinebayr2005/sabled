@@ -40,7 +40,7 @@ const InviteDemo = () => {
         value={email}
         onValueChange={setEmail}
         clearable
-        isInvalid={!email.includes("@")}
+        invalid={!email.includes("@")}
         errorMessage={tx("Enter an email address", "Имэйл хаяг оруулна уу")}
       />
       <Select
@@ -50,7 +50,7 @@ const InviteDemo = () => {
         onChange={(v) => setRole(String(v))}
       />
       <div>
-        <Button color="primary" onClick={invite} isDisabled={!email.includes("@")}>
+        <Button color="primary" onClick={invite} disabled={!email.includes("@")}>
           {tx("Send invitation", "Урилга илгээх")}
         </Button>
       </div>

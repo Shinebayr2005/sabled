@@ -2,6 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useId, useImperativeHandle, useRef } from "react";
 import { useOptionalRadioGroup } from "./context";
+import { renamed } from "../../utils/deprecate";
 
 export type RadioSize = "sm" | "md" | "lg";
 export type RadioColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
@@ -20,6 +21,8 @@ interface RadioProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "
   color?: RadioColor;
   variant?: RadioVariant;
   description?: string;
+  disabled?: boolean;
+  /** @deprecated Use `disabled`. Removed in 1.0. */
   isDisabled?: boolean;
   className?: string;
 }
@@ -33,7 +36,8 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
       color,
       variant,
       description,
-      isDisabled,
+      disabled: rawIsDisabled,
+      isDisabled: legacyIsDisabled,
       className = "",
       classNames,
       onChange,
@@ -42,6 +46,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
     },
     ref,
   ) => {
+    const isDisabled = renamed("Radio", "isDisabled", "disabled", legacyIsDisabled, rawIsDisabled);
     const inputRef = useRef<HTMLInputElement>(null);
     useImperativeHandle(ref, () => inputRef.current as HTMLInputElement);
     const generatedId = useId();

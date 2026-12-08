@@ -1,6 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
+import { renamed } from "../../utils/deprecate";
 
 type ProgressVariant = "solid" | "bordered" | "light" | "flat";
 type ProgressSize = "sm" | "md" | "lg";
@@ -21,7 +22,11 @@ interface BaseProgressProps {
   radius?: ProgressRadius;
   variant?: ProgressVariant;
   className?: string;
+  indeterminate?: boolean;
+  /** @deprecated Use `indeterminate`. Removed in 1.0. */
   isIndeterminate?: boolean;
+  disabled?: boolean;
+  /** @deprecated Use `disabled`. Removed in 1.0. */
   isDisabled?: boolean;
   label?: string;
   showValueLabel?: boolean;
@@ -31,6 +36,8 @@ interface BaseProgressProps {
 
 interface LinearProgressProps extends BaseProgressProps {
   orientation?: "horizontal" | "vertical";
+  striped?: boolean;
+  /** @deprecated Use `striped`. Removed in 1.0. */
   isStriped?: boolean;
   disableAnimation?: boolean;
 }
@@ -54,13 +61,23 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
     variant = "solid",
     className = "",
     classNames,
-    isIndeterminate = false,
-    isDisabled = false,
+    indeterminate = false,
+    isIndeterminate: legacyIsIndeterminate,
+    disabled = false,
+    isDisabled: legacyIsDisabled,
     label,
     showValueLabel = false,
     valueLabel,
     type = "linear",
   } = props;
+  const isIndeterminate = renamed(
+    "Progress",
+    "isIndeterminate",
+    "indeterminate",
+    legacyIsIndeterminate,
+    indeterminate,
+  );
+  const isDisabled = renamed("Progress", "isDisabled", "disabled", legacyIsDisabled, disabled);
 
   const clampedValue = Math.min(maxValue, Math.max(minValue, value));
   const percentage = ((clampedValue - minValue) / (maxValue - minValue)) * 100;
@@ -297,9 +314,11 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
   // Linear Progress
   const {
     orientation = "horizontal",
-    isStriped = false,
+    striped = false,
+    isStriped: legacyIsStriped,
     disableAnimation = false,
   } = props as LinearProgressProps;
+  const isStriped = renamed("Progress", "isStriped", "striped", legacyIsStriped, striped);
   const heightClasses = getSizeClasses() as string;
   const isVertical = orientation === "vertical";
 

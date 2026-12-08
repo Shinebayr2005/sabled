@@ -96,7 +96,7 @@ describe("classNames slots", () => {
   it("Modal", () => {
     render(
       <Modal
-        isOpen
+        open
         onClose={() => {}}
         title="T"
         footer="F"

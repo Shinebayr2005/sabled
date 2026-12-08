@@ -98,7 +98,7 @@ const cases: Array<[string, React.ReactElement]> = [
   ["Divider", <Divider />],
   [
     "Drawer",
-    <Drawer isOpen onClose={() => {}} title="D">
+    <Drawer open onClose={() => {}} title="D">
       x
     </Drawer>,
   ],
@@ -118,7 +118,7 @@ const cases: Array<[string, React.ReactElement]> = [
   ["Input", <Input label="Name" clearable />],
   [
     "Modal",
-    <Modal isOpen onClose={() => {}} title="M">
+    <Modal open onClose={() => {}} title="M">
       x
     </Modal>,
   ],
@@ -148,7 +148,7 @@ const cases: Array<[string, React.ReactElement]> = [
       </Tab>
     </Tabs>,
   ],
-  ["Textarea", <Textarea label="Note" maxRows={4} isClearable defaultValue="x" />],
+  ["Textarea", <Textarea label="Note" maxRows={4} clearable defaultValue="x" />],
   [
     "Tooltip",
     <Tooltip content="tip">

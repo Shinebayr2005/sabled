@@ -39,7 +39,7 @@ const UploadDocs = () => (
       <Playground
         of="Upload"
         component={Upload as never}
-        include={["variant", "listType", "multiple", "hideList", "isDisabled"]}
+        include={["variant", "listType", "multiple", "hideList", "disabled"]}
         fixedProps={{ upload: fakeUpload, description: "Any file; names with “fail” fail" }}
         fixedCode={["upload={upload}"]}
         frame={(n) => <div className="w-full max-w-md">{n}</div>}

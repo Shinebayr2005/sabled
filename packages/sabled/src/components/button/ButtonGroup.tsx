@@ -4,6 +4,7 @@ import React, { forwardRef } from "react";
 import { cx } from "../../utils/cx";
 import { ButtonGroupContext } from "./context";
 import type { ButtonColor, ButtonRadius, ButtonSize, ButtonVariant } from "./Button";
+import { renamed } from "../../utils/deprecate";
 
 export interface ButtonGroupProps {
   children: React.ReactNode;
@@ -12,8 +13,12 @@ export interface ButtonGroupProps {
   color?: ButtonColor;
   size?: ButtonSize;
   radius?: ButtonRadius;
+  disabled?: boolean;
+  /** @deprecated Use `disabled`. Removed in 1.0. */
   isDisabled?: boolean;
   /** Join the buttons into one bar. With `false` they keep a small gap. */
+  attached?: boolean;
+  /** @deprecated Use `attached`. Removed in 1.0. */
   isAttached?: boolean;
   orientation?: "horizontal" | "vertical";
   /** Names the group for screen readers, e.g. "Text alignment". */
@@ -39,14 +44,30 @@ const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(function Button
     color,
     size,
     radius,
-    isDisabled,
-    isAttached = true,
+    disabled: rawIsDisabled,
+    isDisabled: legacyIsDisabled,
+    attached: rawIsAttached = true,
+    isAttached: legacyIsAttached,
     orientation = "horizontal",
     "aria-label": ariaLabel,
     className,
   },
   ref,
 ) {
+  const isDisabled = renamed(
+    "ButtonGroup",
+    "isDisabled",
+    "disabled",
+    legacyIsDisabled,
+    rawIsDisabled,
+  );
+  const isAttached = renamed(
+    "ButtonGroup",
+    "isAttached",
+    "attached",
+    legacyIsAttached,
+    rawIsAttached,
+  );
   return (
     <ButtonGroupContext.Provider value={{ variant, color, size, radius, isDisabled }}>
       <div

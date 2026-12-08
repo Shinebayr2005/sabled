@@ -6,7 +6,7 @@ const ControlledTooltip = () => {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Tooltip content="I follow the switch" isOpen={open} onOpenChange={setOpen} offset={12}>
+      <Tooltip content="I follow the switch" open={open} onOpenChange={setOpen} offset={12}>
         <Button variant="flat">Target</Button>
       </Tooltip>
       <Button onClick={() => setOpen(!open)}>{open ? "Hide" : "Show"}</Button>
@@ -267,8 +267,8 @@ const TooltipDocs = () => {
       </Section>
 
       <Section title="Disabled">
-        <Example code={`<Tooltip content="Hidden" isDisabled>...</Tooltip>`}>
-          <Tooltip content="You won't see this" isDisabled>
+        <Example code={`<Tooltip content="Hidden" disabled>...</Tooltip>`}>
+          <Tooltip content="You won't see this" disabled>
             <Button variant="bordered">Tooltip Disabled</Button>
           </Tooltip>
         </Example>
@@ -298,7 +298,7 @@ const TooltipDocs = () => {
           className="flex flex-wrap items-center gap-4"
           code={`const [open, setOpen] = useState(false);
 
-<Tooltip content="I follow the switch" isOpen={open} onOpenChange={setOpen} offset={12}>
+<Tooltip content="I follow the switch" open={open} onOpenChange={setOpen} offset={12}>
   <Button variant="flat">Target</Button>
 </Tooltip>
 <Button onClick={() => setOpen(!open)}>{open ? "Hide" : "Show"}</Button>`}
@@ -353,7 +353,7 @@ const TooltipDocs = () => {
             { name: "closeDelay", type: "number", default: "100", description: "Hide delay in ms" },
             { name: "maxWidth", type: "string", default: '"210px"', description: "Maximum width" },
             {
-              name: "isDisabled",
+              name: "disabled",
               type: "boolean",
               default: "false",
               description: "Disable tooltip",

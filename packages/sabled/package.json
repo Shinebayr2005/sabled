@@ -89,37 +89,37 @@
       "name": "whole library (esm)",
       "path": "dist/esm/index.js",
       "import": "*",
-      "limit": "60.5 kB"
+      "limit": "61.15 kB"
     },
     {
       "name": "Button only",
       "path": "dist/esm/index.js",
       "import": "{ Button }",
-      "limit": "5.65 kB"
+      "limit": "5.85 kB"
     },
     {
       "name": "message() only",
       "path": "dist/esm/index.js",
       "import": "{ message }",
-      "limit": "8.5 kB"
+      "limit": "8.6 kB"
     },
     {
       "name": "Switch only",
       "path": "dist/esm/index.js",
       "import": "{ Switch }",
-      "limit": "3.9 kB"
+      "limit": "4.1 kB"
     },
     {
       "name": "Chip only",
       "path": "dist/esm/index.js",
       "import": "{ Chip }",
-      "limit": "3.55 kB"
+      "limit": "3.7 kB"
     },
     {
       "name": "Alert only",
       "path": "dist/esm/index.js",
       "import": "{ Alert }",
-      "limit": "3.65 kB"
+      "limit": "3.85 kB"
     },
     {
       "name": "Divider only",
@@ -131,7 +131,7 @@
       "name": "Skeleton only",
       "path": "dist/esm/index.js",
       "import": "{ Skeleton }",
-      "limit": "2.75 kB"
+      "limit": "2.9 kB"
     },
     {
       "name": "Empty only",
@@ -143,61 +143,61 @@
       "name": "Tabs only",
       "path": "dist/esm/index.js",
       "import": "{ Tabs }",
-      "limit": "4.65 kB"
+      "limit": "4.85 kB"
     },
     {
       "name": "Accordion only",
       "path": "dist/esm/index.js",
       "import": "{ Accordion }",
-      "limit": "4.1 kB"
+      "limit": "4.3 kB"
     },
     {
       "name": "Pagination only",
       "path": "dist/esm/index.js",
       "import": "{ Pagination }",
-      "limit": "4.1 kB"
+      "limit": "4.3 kB"
     },
     {
       "name": "Popover only",
       "path": "dist/esm/index.js",
       "import": "{ Popover }",
-      "limit": "4.4 kB"
+      "limit": "4.55 kB"
     },
     {
       "name": "Dropdown only",
       "path": "dist/esm/index.js",
       "import": "{ Dropdown }",
-      "limit": "5.45 kB"
+      "limit": "5.65 kB"
     },
     {
       "name": "Drawer only",
       "path": "dist/esm/index.js",
       "import": "{ Drawer }",
-      "limit": "4.9 kB"
+      "limit": "5.15 kB"
     },
     {
       "name": "notification() only",
       "path": "dist/esm/index.js",
       "import": "{ notification }",
-      "limit": "4.85 kB"
+      "limit": "4.95 kB"
     },
     {
       "name": "NumberInput only",
       "path": "dist/esm/index.js",
       "import": "{ NumberInput }",
-      "limit": "5.15 kB"
+      "limit": "5.4 kB"
     },
     {
       "name": "Slider only",
       "path": "dist/esm/index.js",
       "import": "{ Slider }",
-      "limit": "4.8 kB"
+      "limit": "5 kB"
     },
     {
       "name": "Upload only",
       "path": "dist/esm/index.js",
       "import": "{ Upload }",
-      "limit": "5.8 kB"
+      "limit": "5.95 kB"
     },
     {
       "name": "Form only",
@@ -209,48 +209,48 @@
       "name": "Table only",
       "path": "dist/esm/index.js",
       "import": "{ Table }",
-      "limit": "5.3 kB"
+      "limit": "5.5 kB"
     },
     {
       "name": "DatePicker only",
       "path": "dist/esm/index.js",
       "import": "{ DatePicker }",
-      "limit": "6.95 kB"
+      "limit": "7.25 kB"
     },
     {
       "name": "Steps only",
       "path": "dist/esm/index.js",
       "import": "{ Steps }",
-      "limit": "3.95 kB"
+      "limit": "4.2 kB"
     },
     {
       "name": "Tree only",
       "path": "dist/esm/index.js",
       "import": "{ Tree }",
-      "limit": "4.65 kB"
+      "limit": "4.85 kB"
     },
     {
       "name": "CheckboxGroup only",
       "path": "dist/esm/index.js",
       "import": "{ CheckboxGroup }",
-      "limit": "4.2 kB"
+      "limit": "4.6 kB"
     },
     {
       "name": "AvatarGroup only",
       "path": "dist/esm/index.js",
       "import": "{ AvatarGroup }",
-      "limit": "3.25 kB"
+      "limit": "3.55 kB"
     },
     {
       "name": "ButtonGroup only",
       "path": "dist/esm/index.js",
       "import": "{ ButtonGroup }",
-      "limit": "4.1 kB"
+      "limit": "4.3 kB"
     },
     {
       "name": "cjs bundle",
       "path": "dist/index.cjs.js",
-      "limit": "60.5 kB"
+      "limit": "61.25 kB"
     }
   ],
   "repository": {

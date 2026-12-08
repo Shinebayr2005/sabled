@@ -12,6 +12,7 @@ import React, {
 import { toLegacySize } from "../../utils/props";
 import { lockScroll, unlockScroll } from "../../utils/scrollLock";
 import { useFocusTrap } from "../../hooks/useFocusTrap";
+import { legacySize, renamed } from "../../utils/deprecate";
 
 /** Inner parts of Modal that `classNames` can style. */
 export type ModalSlot =
@@ -22,7 +23,9 @@ export interface ModalProps {
   className?: string;
   /** Extra classes for inner parts. */
   classNames?: Partial<Record<ModalSlot, string>>;
-  isOpen: boolean;
+  open?: boolean;
+  /** @deprecated Use `open`. Removed in 1.0. */
+  isOpen?: boolean;
   onClose: () => void;
   title?: React.ReactNode;
   children: React.ReactNode;
@@ -41,7 +44,8 @@ export interface ModalProps {
 
 const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
   {
-    isOpen,
+    open: rawIsOpen = false,
+    isOpen: legacyIsOpen,
     onClose,
     title,
     children,
@@ -58,7 +62,8 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
   },
   ref,
 ) {
-  const size = toLegacySize<"small" | "medium" | "large" | "xlarge">(sizeProp);
+  const isOpen = renamed("Modal", "isOpen", "open", legacyIsOpen, rawIsOpen);
+  const size = toLegacySize<"small" | "medium" | "large" | "xlarge">(legacySize("Modal", sizeProp));
   const modalRef = useRef<HTMLDivElement>(null);
   useImperativeHandle(ref, () => modalRef.current as HTMLDivElement);
   const [isVisible, setIsVisible] = useState(isOpen);

@@ -10,7 +10,7 @@ const FiltersDrawer = () => {
     <>
       <Button onClick={() => setOpen(true)}>Filters</Button>
       <Drawer
-        isOpen={open}
+        open={open}
         onClose={() => setOpen(false)}
         title="Filters"
         footer={
@@ -62,7 +62,7 @@ const PlacementDemo = () => {
         </Button>
       ))}
       <Drawer
-        isOpen={placement !== null}
+        open={placement !== null}
         onClose={() => setPlacement(null)}
         placement={placement ?? "right"}
         size="sm"
@@ -84,7 +84,7 @@ const SettingsDrawer = () => {
         Edit profile
       </Button>
       <Drawer
-        isOpen={open}
+        open={open}
         onClose={() => setOpen(false)}
         title="Edit profile"
         size="lg"
@@ -118,7 +118,7 @@ const DrawerPlay = (props: Record<string, unknown>) => {
       <Button onClick={() => setOpen(true)}>Open drawer</Button>
       <Drawer
         {...props}
-        isOpen={open}
+        open={open}
         onClose={() => setOpen(false)}
         title="Notifications"
         footer={
@@ -127,7 +127,7 @@ const DrawerPlay = (props: Record<string, unknown>) => {
           </Button>
         }
       >
-        <Switch defaultSelected>Comments on my posts</Switch>
+        <Switch defaultChecked>Comments on my posts</Switch>
         <Switch>Weekly summary</Switch>
       </Drawer>
     </>
@@ -141,7 +141,7 @@ const DrawerDocs = () => (
         of="Drawer"
         component={DrawerPlay as never}
         include={["placement", "size", "backdrop", "showCloseButton", "closeOnOverlayClick"]}
-        fixedCode={["isOpen={open}", "onClose={() => setOpen(false)}", 'title="Notifications"']}
+        fixedCode={["open={open}", "onClose={() => setOpen(false)}", 'title="Notifications"']}
         childrenCode="…"
       />
     </Section>
@@ -152,7 +152,7 @@ const DrawerDocs = () => (
 
 <Button onClick={() => setOpen(true)}>Filters</Button>
 <Drawer
-  isOpen={open}
+  open={open}
   onClose={() => setOpen(false)}
   title="Filters"
   footer={
@@ -195,7 +195,7 @@ const DrawerDocs = () => (
       </p>
       <Example
         code={`<Drawer
-  isOpen={open}
+  open={open}
   onClose={() => setOpen(false)}
   title="Edit profile"
   size="lg"

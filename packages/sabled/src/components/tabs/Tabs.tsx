@@ -4,6 +4,7 @@ import React, { forwardRef, useEffect, useId, useLayoutEffect, useRef, useState 
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import type { SbColor, SbSize } from "../../utils/props";
+import { itemDisabled, renamed } from "../../utils/deprecate";
 
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
@@ -23,6 +24,8 @@ export interface TabProps {
   title: React.ReactNode;
   /** Panel content. */
   children?: React.ReactNode;
+  disabled?: boolean;
+  /** @deprecated Use `disabled`. Removed in 1.0. */
   isDisabled?: boolean;
   /** Accessible name when `title` is only an icon. */
   "aria-label"?: string;
@@ -48,6 +51,8 @@ export interface TabsProps {
   placement?: TabsPlacement;
   /** Stretch the tab list to the full width. */
   fullWidth?: boolean;
+  disabled?: boolean;
+  /** @deprecated Use `disabled`. Removed in 1.0. */
   isDisabled?: boolean;
   /**
    * `automatic`: arrow keys select as they move (best when panels are cheap).
@@ -129,7 +134,8 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
     radius = "md",
     placement = "top",
     fullWidth = false,
-    isDisabled = false,
+    disabled: rawIsDisabled = false,
+    isDisabled: legacyIsDisabled,
     keyboardActivation = "automatic",
     keepMounted = false,
     "aria-label": ariaLabel,
@@ -138,11 +144,12 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
   },
   ref,
 ) {
+  const isDisabled = renamed("Tabs", "isDisabled", "disabled", legacyIsDisabled, rawIsDisabled);
   const tabs = React.Children.toArray(children).filter(
     (c): c is React.ReactElement<TabProps> => React.isValidElement(c) && c.type === Tab,
   );
   const items = tabs.map((t) => t.props);
-  const enabled = (t: TabProps) => !isDisabled && !t.isDisabled;
+  const enabled = (t: TabProps) => !isDisabled && !itemDisabled("Tab", t);
   const firstKey = items.find(enabled)?.id ?? items[0]?.id ?? "";
 
   const [selected, setSelected] = useControllable(

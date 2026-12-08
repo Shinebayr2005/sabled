@@ -25,7 +25,7 @@ const MessageDocs = () => {
             "variant",
             "position",
             "size",
-            "rounded",
+            "radius",
             "showProgress",
             "bordered",
             "closable",

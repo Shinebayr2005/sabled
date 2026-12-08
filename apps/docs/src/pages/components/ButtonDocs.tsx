@@ -21,9 +21,9 @@ const ButtonDocs = () => {
             "color",
             "size",
             "radius",
-            "isLoading",
-            "isDisabled",
-            "isIconOnly",
+            "loading",
+            "disabled",
+            "iconOnly",
             "fullWidth",
           ]}
           initial={{ color: "primary" }}
@@ -250,14 +250,14 @@ const ButtonDocs = () => {
       <Section title="Icon Only">
         <Example
           className="flex flex-wrap items-center gap-4"
-          code={`<Button isIconOnly aria-label="Settings" variant="flat">
+          code={`<Button iconOnly aria-label="Settings" variant="flat">
   <GearIcon />
 </Button>
-<Button isIconOnly aria-label="Saving" color="primary" isLoading>
+<Button iconOnly aria-label="Saving" color="primary" loading>
   <GearIcon />
 </Button>`}
         >
-          <Button isIconOnly aria-label="Settings" variant="flat">
+          <Button iconOnly aria-label="Settings" variant="flat">
             <svg
               width="18"
               height="18"
@@ -271,7 +271,7 @@ const ButtonDocs = () => {
               <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
             </svg>
           </Button>
-          <Button isIconOnly aria-label="Settings" color="primary" radius="full">
+          <Button iconOnly aria-label="Settings" color="primary" radius="full">
             <svg
               width="18"
               height="18"
@@ -285,7 +285,7 @@ const ButtonDocs = () => {
               <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
             </svg>
           </Button>
-          <Button isIconOnly aria-label="Saving" color="primary" isLoading>
+          <Button iconOnly aria-label="Saving" color="primary" loading>
             <svg
               width="18"
               height="18"
@@ -316,7 +316,7 @@ const ButtonDocs = () => {
           <Button href="https://github.com/Shinebayr2005/sabled" target="_blank" variant="bordered">
             GitHub
           </Button>
-          <Button href="/components/button" isDisabled>
+          <Button href="/components/button" disabled>
             Disabled link
           </Button>
         </Example>
@@ -338,10 +338,10 @@ const ButtonDocs = () => {
 
 <ButtonGroup aria-label="Merge" color="primary">
   <Button>Merge</Button>
-  <Button isIconOnly aria-label="More merge options"><ChevronDown /></Button>
+  <Button iconOnly aria-label="More merge options"><ChevronDown /></Button>
 </ButtonGroup>
 
-<ButtonGroup aria-label="View" isAttached={false} variant="flat">…</ButtonGroup>`}
+<ButtonGroup aria-label="View" attached={false} variant="flat">…</ButtonGroup>`}
         >
           <ButtonGroup aria-label="Text alignment" variant="bordered">
             <Button>Left</Button>
@@ -350,7 +350,7 @@ const ButtonDocs = () => {
           </ButtonGroup>
           <ButtonGroup aria-label="Merge" color="primary">
             <Button>Merge</Button>
-            <Button isIconOnly aria-label="More merge options">
+            <Button iconOnly aria-label="More merge options">
               <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden>
                 <path
                   d="M4 6l4 4 4-4"
@@ -362,7 +362,7 @@ const ButtonDocs = () => {
               </svg>
             </Button>
           </ButtonGroup>
-          <ButtonGroup aria-label="View" isAttached={false} variant="flat">
+          <ButtonGroup aria-label="View" attached={false} variant="flat">
             <Button>Day</Button>
             <Button>Week</Button>
             <Button>Month</Button>

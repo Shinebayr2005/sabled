@@ -16,12 +16,12 @@ const Wizard = () => {
     <div className="flex w-full flex-col gap-6">
       <Steps items={checkout} current={step} onChange={setStep} aria-label="Checkout" />
       <div className="flex gap-2">
-        <Button variant="flat" isDisabled={step === 0} onClick={() => setStep(step - 1)}>
+        <Button variant="flat" disabled={step === 0} onClick={() => setStep(step - 1)}>
           Back
         </Button>
         <Button
           color="primary"
-          isDisabled={step === checkout.length}
+          disabled={step === checkout.length}
           onClick={() => setStep(step + 1)}
         >
           {step >= checkout.length - 1 ? "Place order" : "Continue"}
@@ -66,7 +66,7 @@ const StepsDocs = () => (
     <Section title="Navigable">
       <p className="leading-relaxed text-ink-muted">
         With <code>onChange</code> each step becomes a button, so people can go back to a step
-        they've done. Mark steps that can't be reached yet with <code>isDisabled</code>.
+        they've done. Mark steps that can't be reached yet with <code>disabled</code>.
       </p>
       <Example
         code={`const [step, setStep] = useState(1);

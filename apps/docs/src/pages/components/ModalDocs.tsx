@@ -30,25 +30,25 @@ const ModalOptionsDemo = () => {
       <Button variant="flat" onClick={() => setDemo("transparent")}>
         backdrop="transparent"
       </Button>
-      <Modal isOpen={demo === "top"} onClose={close} title="Near the top" placement="top">
+      <Modal open={demo === "top"} onClose={close} title="Near the top" placement="top">
         <p className="text-ink-muted">Good for command palettes and search.</p>
       </Modal>
-      <Modal isOpen={demo === "inside"} onClose={close} title="Body scrolls">
+      <Modal open={demo === "inside"} onClose={close} title="Body scrolls">
         {paragraphs}
       </Modal>
       <Modal
-        isOpen={demo === "outside"}
+        open={demo === "outside"}
         onClose={close}
         title="Page scrolls"
         scrollBehavior="outside"
       >
         {paragraphs}
       </Modal>
-      <Modal isOpen={demo === "opaque"} onClose={close} title="Opaque backdrop" backdrop="opaque">
+      <Modal open={demo === "opaque"} onClose={close} title="Opaque backdrop" backdrop="opaque">
         <p className="text-ink-muted">Dimmed, without blur.</p>
       </Modal>
       <Modal
-        isOpen={demo === "transparent"}
+        open={demo === "transparent"}
         onClose={close}
         title="Transparent backdrop"
         backdrop="transparent"
@@ -68,7 +68,7 @@ const ModalPlay = (props: Record<string, unknown>) => {
       <Button onClick={() => setOpen(true)}>Open modal</Button>
       <Modal
         {...props}
-        isOpen={open}
+        open={open}
         onClose={() => setOpen(false)}
         title="Modal Title"
         footer={
@@ -97,7 +97,7 @@ const ModalDocs = () => {
           of="Modal"
           component={ModalPlay as never}
           include={["size", "placement", "backdrop", "scrollBehavior", "showCloseButton"]}
-          fixedCode={["isOpen={isOpen}", "onClose={() => setIsOpen(false)}", 'title="Modal Title"']}
+          fixedCode={["open={isOpen}", "onClose={() => setIsOpen(false)}", 'title="Modal Title"']}
           childrenCode="…"
         />
       </Section>
@@ -109,7 +109,7 @@ const ModalDocs = () => {
 <Button onClick={() => setIsOpen(true)}>Open Modal</Button>
 
 <Modal 
-  isOpen={isOpen} 
+  open={isOpen} 
   onClose={() => setIsOpen(false)}
   title="Modal Title"
 >
@@ -119,7 +119,7 @@ const ModalDocs = () => {
           <Button color="primary" onClick={() => setIsOpen(true)}>
             Open Modal
           </Button>
-          <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} title="Modal Title">
+          <Modal open={isOpen} onClose={() => setIsOpen(false)} title="Modal Title">
             <p className="text-ink-muted">
               This is a basic modal with some content. Click outside or press Escape to close.
             </p>
@@ -148,7 +148,7 @@ const ModalDocs = () => {
             </Button>
           ))}
           <Modal
-            isOpen={sizeOpen}
+            open={sizeOpen}
             onClose={() => setSizeOpen(false)}
             title={`${modalSize.charAt(0).toUpperCase() + modalSize.slice(1)} Modal`}
             size={modalSize}
@@ -163,7 +163,7 @@ const ModalDocs = () => {
       <Section title="With Footer">
         <Example
           code={`<Modal 
-  isOpen={isOpen} 
+  open={isOpen} 
   onClose={() => setIsOpen(false)}
   title="Confirm Action"
   footer={
@@ -180,7 +180,7 @@ const ModalDocs = () => {
             Open Modal with Footer
           </Button>
           <Modal
-            isOpen={footerOpen}
+            open={footerOpen}
             onClose={() => setFooterOpen(false)}
             title="Confirm Action"
             footer={
@@ -235,11 +235,11 @@ const ModalDocs = () => {
       <Section title="Placement, Scrolling and Backdrop">
         <Example
           className="flex flex-wrap items-center gap-4"
-          code={`<Modal isOpen={isOpen} onClose={close} title="Top" placement="top" />
-<Modal isOpen={isOpen} onClose={close} title="Long" scrollBehavior="outside">
+          code={`<Modal open={isOpen} onClose={close} title="Top" placement="top" />
+<Modal open={isOpen} onClose={close} title="Long" scrollBehavior="outside">
   {longContent}
 </Modal>
-<Modal isOpen={isOpen} onClose={close} title="Opaque" backdrop="opaque" />`}
+<Modal open={isOpen} onClose={close} title="Opaque" backdrop="opaque" />`}
         >
           <ModalOptionsDemo />
         </Example>
@@ -250,7 +250,7 @@ const ModalDocs = () => {
           of="Modal"
           props={[
             {
-              name: "isOpen",
+              name: "open",
               type: "boolean",
               default: "false",
               description: "Controls modal visibility",

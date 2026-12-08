@@ -3,12 +3,15 @@ import "./styles.css";
 import React, { forwardRef, useMemo, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
+import { itemDisabled } from "../../utils/deprecate";
 
 export interface TreeNode {
   key: string;
   label: React.ReactNode;
   children?: TreeNode[];
   icon?: React.ReactNode;
+  disabled?: boolean;
+  /** @deprecated Use `disabled`. Removed in 1.0. */
   isDisabled?: boolean;
   /** Plain text for type-ahead when `label` isn't a string. */
   textValue?: string;
@@ -169,7 +172,7 @@ const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
     const on = checkState.get(node.key) !== true;
     const leaves = new Set([...checkedSet].filter((k) => !index.get(k)?.node.children?.length));
     const mark = (n: TreeNode) => {
-      if (n.isDisabled && n !== node) return; // disabled branches keep their state
+      if (itemDisabled("Tree", n) && n !== node) return; // disabled branches keep their state
       if (n.children?.length) n.children.forEach(mark);
       else if (on) leaves.add(n.key);
       else leaves.delete(n.key);
@@ -197,7 +200,7 @@ const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
 
   // single: pick one; multiple: each press toggles that node
   const select = (node: TreeNode) => {
-    if (selectionMode === "none" || node.isDisabled) return;
+    if (selectionMode === "none" || itemDisabled("Tree", node)) return;
     if (selectionMode === "single") {
       if (!(selected.length === 1 && selected[0] === node.key)) setSelected([node.key]);
     } else {
@@ -246,12 +249,12 @@ const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
         focus(rows[rows.length - 1].node.key);
         break;
       case "Enter":
-        if (node.isDisabled) break;
+        if (itemDisabled("Tree", node)) break;
         select(node);
         onAction?.(node.key);
         break;
       case " ":
-        if (node.isDisabled) break;
+        if (itemDisabled("Tree", node)) break;
         if (checkable) toggleCheck(node);
         else select(node);
         break;
@@ -301,16 +304,16 @@ const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
             aria-expanded={hasKids ? isOpen : undefined}
             aria-selected={selectionMode === "none" ? undefined : isSelected}
             aria-checked={checkable ? state : undefined}
-            aria-disabled={node.isDisabled || undefined}
+            aria-disabled={itemDisabled("Tree", node) || undefined}
             onKeyDown={(e) => onKeyDown(e, row, i)}
             onFocus={() => setFocusKey(node.key)}
             onClick={() => {
               setFocusKey(node.key);
-              if (node.isDisabled) return;
+              if (itemDisabled("Tree", node)) return;
               if (checkable && selectionMode === "none") toggleCheck(node);
               else select(node);
             }}
-            onDoubleClick={() => !node.isDisabled && onAction?.(node.key)}
+            onDoubleClick={() => !itemDisabled("Tree", node) && onAction?.(node.key)}
             style={{ paddingInlineStart: `${(level - 1) * 1.25 + 0.25}rem` }}
             className={cx(
               "flex h-8 cursor-pointer select-none items-center gap-1.5 rounded-md pe-2 outline-none transition-colors",
@@ -318,7 +321,7 @@ const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
               isSelected
                 ? "bg-primary/10 text-primary-700"
                 : "text-foreground hover:bg-default-100",
-              node.isDisabled && "cursor-not-allowed opacity-50 hover:bg-transparent",
+              itemDisabled("Tree", node) && "cursor-not-allowed opacity-50 hover:bg-transparent",
               classNames?.item,
             )}
           >
@@ -343,7 +346,7 @@ const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
                 onClick={(e) => {
                   e.stopPropagation();
                   setFocusKey(node.key);
-                  if (!node.isDisabled) toggleCheck(node);
+                  if (!itemDisabled("Tree", node)) toggleCheck(node);
                 }}
                 className={cx(
                   "flex size-4 shrink-0 items-center justify-center rounded border-2 transition-colors",

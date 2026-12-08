@@ -54,6 +54,8 @@ const out = {};
 for (const doc of parser.parse(files)) {
   if (!/^[A-Z]/.test(doc.displayName)) continue; // skip hooks such as useRadioGroup
   out[doc.displayName] = Object.values(doc.props)
+    // renamed props kept until 1.0 stay out of the tables and playgrounds
+    .filter((p) => !p.tags?.deprecated && !p.description?.startsWith("@deprecated"))
     .map((p) => ({
       name: p.name,
       type: typeOf(p.type),

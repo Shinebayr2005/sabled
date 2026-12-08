@@ -32,7 +32,7 @@ const AccordionDocs = () => (
       <Playground
         of="Accordion"
         component={Accordion as never}
-        include={["variant", "selectionMode", "isCompact", "hideIndicator", "isDisabled"]}
+        include={["variant", "selectionMode", "compact", "hideIndicator", "disabled"]}
         fixedProps={{ children: items }}
         childrenCode={`
   <AccordionItem id="shipping" title="How long does shipping take?">…</AccordionItem>
@@ -119,16 +119,16 @@ const AccordionDocs = () => (
 
     <Section title="Compact and disabled">
       <Example
-        code={`<Accordion isCompact>
+        code={`<Accordion compact>
   <AccordionItem id="a" title="Account">…</AccordionItem>
-  <AccordionItem id="b" title="Billing" isDisabled>…</AccordionItem>
+  <AccordionItem id="b" title="Billing" disabled>…</AccordionItem>
 </Accordion>`}
       >
-        <Accordion isCompact>
+        <Accordion compact>
           <AccordionItem id="a" title="Account">
             Name, email and password.
           </AccordionItem>
-          <AccordionItem id="b" title="Billing" isDisabled>
+          <AccordionItem id="b" title="Billing" disabled>
             Plan and invoices.
           </AccordionItem>
           <AccordionItem id="c" title="Sessions">

@@ -6,12 +6,9 @@ import { Button, Checkbox, Modal, Radio, RadioGroup, Select, Spinner } from "../
 const options = [{ value: "a", label: "Apple" }];
 
 describe("shared size names (sm/md/lg) everywhere", () => {
-  it("Select accepts sm/md/lg and the legacy names alike", () => {
-    const { rerender } = render(<Select options={options} placeholder="Pick" size="sm" />);
-    const sm = screen.getByRole("combobox").className;
-    rerender(<Select options={options} placeholder="Pick" size="small" />);
-    expect(screen.getByRole("combobox").className).toBe(sm);
-    expect(sm).toContain("min-h-[36px]");
+  it("Select accepts sm/md/lg", () => {
+    render(<Select options={options} placeholder="Pick" size="sm" />);
+    expect(screen.getByRole("combobox").className).toContain("min-h-[36px]");
   });
 
   it("Checkbox accepts sm/lg", () => {
@@ -21,7 +18,7 @@ describe("shared size names (sm/md/lg) everywhere", () => {
 
   it("Modal accepts xl", () => {
     render(
-      <Modal isOpen onClose={() => {}} title="Wide" size="xl">
+      <Modal open onClose={() => {}} title="Wide" size="xl">
         Body
       </Modal>,
     );
@@ -52,13 +49,13 @@ describe("full color set", () => {
   });
 });
 
-describe("isDisabled / isInvalid work on every form component", () => {
-  it("Button, Checkbox and Select honour isDisabled", () => {
+describe("disabled / invalid work on every form component", () => {
+  it("Button, Checkbox and Select honour disabled", () => {
     render(
       <>
-        <Button isDisabled>Btn</Button>
-        <Checkbox label="Chk" isDisabled />
-        <Select options={options} placeholder="Sel" isDisabled />
+        <Button disabled>Btn</Button>
+        <Checkbox label="Chk" disabled />
+        <Select options={options} placeholder="Sel" disabled />
       </>,
     );
     expect(screen.getByRole("button", { name: "Btn" })).toBeDisabled();
@@ -68,7 +65,7 @@ describe("isDisabled / isInvalid work on every form component", () => {
 
   it("RadioGroup honours isDisabled", () => {
     render(
-      <RadioGroup name="g" label="Plan" isDisabled>
+      <RadioGroup name="g" label="Plan" disabled>
         <Radio value="a">A</Radio>
       </RadioGroup>,
     );
@@ -78,8 +75,8 @@ describe("isDisabled / isInvalid work on every form component", () => {
   it("Checkbox and Select honour isInvalid", () => {
     render(
       <>
-        <Checkbox label="Chk" isInvalid />
-        <Select options={options} placeholder="Sel" isInvalid />
+        <Checkbox label="Chk" invalid />
+        <Select options={options} placeholder="Sel" invalid />
       </>,
     );
     expect(screen.getByRole("checkbox")).toHaveAttribute("aria-invalid", "true");

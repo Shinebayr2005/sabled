@@ -2,6 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
 import { cx } from "../../utils/cx";
+import { renamed } from "../../utils/deprecate";
 
 export type SkeletonAnimation = "pulse" | "wave" | "none";
 export type SkeletonRadius = "none" | "sm" | "md" | "lg" | "full";
@@ -11,6 +12,8 @@ export type SkeletonSlot = "base" | "line";
 
 export interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Show the real content (`children`) instead of the placeholder. */
+  loaded?: boolean;
+  /** @deprecated Use `loaded`. Removed in 1.0. */
   isLoaded?: boolean;
   /**
    * Draw a paragraph of this many text lines (the last one shorter).
@@ -48,7 +51,8 @@ const animationClass: Record<SkeletonAnimation, string> = {
 const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
   (
     {
-      isLoaded = false,
+      loaded: rawIsLoaded = false,
+      isLoaded: legacyIsLoaded,
       lines,
       circle = false,
       animation = "pulse",
@@ -61,6 +65,7 @@ const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
     },
     ref,
   ) => {
+    const isLoaded = renamed("Skeleton", "isLoaded", "loaded", legacyIsLoaded, rawIsLoaded);
     if (isLoaded) return <>{children}</>;
 
     // One announcement is enough: extra blocks can pass label="" to stay silent.

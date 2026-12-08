@@ -6,6 +6,7 @@ import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import { useDismiss } from "../../hooks/useDismiss";
 import { useFloating, type FloatingPlacement } from "../../hooks/useFloating";
+import { renamed } from "../../utils/deprecate";
 
 export type PopoverPlacement = FloatingPlacement;
 export type PopoverTrigger = "click" | "hover";
@@ -22,6 +23,8 @@ export interface PopoverProps {
   /** Heading of the popover; also its accessible name. */
   title?: React.ReactNode;
   /** Controlled open state. */
+  open?: boolean;
+  /** @deprecated Use `open`. Removed in 1.0. */
   isOpen?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -36,6 +39,8 @@ export interface PopoverProps {
   radius?: PopoverRadius;
   /** Draw an arrow pointing at the trigger. */
   showArrow?: boolean;
+  disabled?: boolean;
+  /** @deprecated Use `disabled`. Removed in 1.0. */
   isDisabled?: boolean;
   /** Accessible name when there is no `title`. */
   "aria-label"?: string;
@@ -66,7 +71,8 @@ const Popover: React.FC<PopoverProps> = ({
   children,
   content,
   title,
-  isOpen,
+  open: rawIsOpen,
+  isOpen: legacyIsOpen,
   defaultOpen = false,
   onOpenChange,
   placement = "bottom",
@@ -75,11 +81,14 @@ const Popover: React.FC<PopoverProps> = ({
   closeDelay = 150,
   radius = "md",
   showArrow = false,
-  isDisabled = false,
+  disabled: rawIsDisabled = false,
+  isDisabled: legacyIsDisabled,
   "aria-label": ariaLabel,
   className,
   classNames,
 }) => {
+  const isOpen = renamed("Popover", "isOpen", "open", legacyIsOpen, rawIsOpen);
+  const isDisabled = renamed("Popover", "isDisabled", "disabled", legacyIsDisabled, rawIsDisabled);
   const [open, setOpen] = useControllable(isOpen, defaultOpen, onOpenChange);
   const visible = open && !isDisabled;
   const triggerRef = useRef<HTMLSpanElement>(null);

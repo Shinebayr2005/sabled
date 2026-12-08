@@ -42,7 +42,7 @@ describe("shared scroll lock", () => {
 
   it("a confirm opened over a Modal keeps the page locked until both close", async () => {
     const { rerender } = render(
-      <Modal isOpen onClose={() => {}} title="M">
+      <Modal open onClose={() => {}} title="M">
         Body
       </Modal>,
     );
@@ -55,7 +55,7 @@ describe("shared scroll lock", () => {
     await answer!;
     expect(document.body.style.overflow).toBe("hidden"); // modal still open
     rerender(
-      <Modal isOpen={false} onClose={() => {}} title="M">
+      <Modal open={false} onClose={() => {}} title="M">
         Body
       </Modal>,
     );

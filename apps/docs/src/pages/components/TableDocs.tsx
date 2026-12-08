@@ -157,7 +157,7 @@ const Loading = () => {
           { key: "amount", title: "Amount", align: "end" },
         ]}
         data={[]}
-        isLoading={loading}
+        loading={loading}
         emptyContent="No invoices yet. They appear here after your first payment."
       />
     </div>
@@ -170,7 +170,7 @@ const TableDocs = () => (
       <Playground
         of="Table"
         component={Table as never}
-        include={["selectionMode", "isStriped", "isCompact", "isLoading", "removeWrapper"]}
+        include={["selectionMode", "striped", "compact", "loading", "removeWrapper"]}
         fixedProps={{ "aria-label": "Team members", columns, data: members.slice(0, 4) }}
         fixedCode={['aria-label="Team members"', "columns={columns}", "data={members}"]}
         frame={(n) => <div className="w-full">{n}</div>}
@@ -260,7 +260,7 @@ const TableDocs = () => (
   aria-label="Invoices"
   columns={columns}
   data={invoices}
-  isLoading={isLoading}
+  loading={isLoading}
   emptyContent="No invoices yet. They appear here after your first payment."
 />`}
       >
@@ -270,9 +270,9 @@ const TableDocs = () => (
 
     <Section title="Striped and compact">
       <Example
-        code={`<Table aria-label="Members" columns={columns} data={members} isStriped isCompact />`}
+        code={`<Table aria-label="Members" columns={columns} data={members} striped compact />`}
       >
-        <Table aria-label="Members, compact" columns={columns} data={members} isStriped isCompact />
+        <Table aria-label="Members, compact" columns={columns} data={members} striped compact />
       </Example>
     </Section>
 

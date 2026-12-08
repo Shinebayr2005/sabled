@@ -1,6 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
+import { renamed } from "../../utils/deprecate";
 
 export type CardVariant = "flat" | "faded" | "bordered" | "shadow";
 export type CardSize = "sm" | "md" | "lg";
@@ -15,9 +16,17 @@ export interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "o
   size?: CardSize;
   radius?: CardRadius;
   className?: string;
+  hoverable?: boolean;
+  /** @deprecated Use `hoverable`. Removed in 1.0. */
   isHoverable?: boolean;
+  pressable?: boolean;
+  /** @deprecated Use `pressable`. Removed in 1.0. */
   isPressable?: boolean;
+  blurred?: boolean;
+  /** @deprecated Use `blurred`. Removed in 1.0. */
   isBlurred?: boolean;
+  footerBlurred?: boolean;
+  /** @deprecated Use `footerBlurred`. Removed in 1.0. */
   isFooterBlurred?: boolean;
   onClick?: (event: React.MouseEvent<HTMLDivElement> | React.KeyboardEvent<HTMLDivElement>) => void;
   /** Custom header content. Overrides `title` / `extra`. */
@@ -29,8 +38,12 @@ export interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "o
   /** Media shown edge to edge above the header, e.g. an image. */
   cover?: React.ReactNode;
   /** Shows a placeholder in place of the body and sets `aria-busy`. */
+  loading?: boolean;
+  /** @deprecated Use `loading`. Removed in 1.0. */
   isLoading?: boolean;
   /** Dims the card and blocks presses. */
+  disabled?: boolean;
+  /** @deprecated Use `disabled`. Removed in 1.0. */
   isDisabled?: boolean;
   /** Extra classes for inner parts. */
   classNames?: Partial<Record<CardSlot, string>>;
@@ -48,10 +61,14 @@ const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
     radius = "lg",
     className = "",
     classNames,
-    isHoverable = false,
-    isPressable = false,
-    isBlurred = false,
-    isFooterBlurred = false,
+    hoverable: rawIsHoverable = false,
+    isHoverable: legacyIsHoverable,
+    pressable: rawIsPressable = false,
+    isPressable: legacyIsPressable,
+    blurred: rawIsBlurred = false,
+    isBlurred: legacyIsBlurred,
+    footerBlurred: rawIsFooterBlurred = false,
+    isFooterBlurred: legacyIsFooterBlurred,
     onClick,
     header,
     footer,
@@ -61,12 +78,38 @@ const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
     title,
     extra,
     cover,
-    isLoading = false,
-    isDisabled = false,
+    loading: rawIsLoading = false,
+    isLoading: legacyIsLoading,
+    disabled: rawIsDisabled = false,
+    isDisabled: legacyIsDisabled,
     ...rest
   },
   ref,
 ) {
+  const isHoverable = renamed(
+    "Card",
+    "isHoverable",
+    "hoverable",
+    legacyIsHoverable,
+    rawIsHoverable,
+  );
+  const isPressable = renamed(
+    "Card",
+    "isPressable",
+    "pressable",
+    legacyIsPressable,
+    rawIsPressable,
+  );
+  const isBlurred = renamed("Card", "isBlurred", "blurred", legacyIsBlurred, rawIsBlurred);
+  const isFooterBlurred = renamed(
+    "Card",
+    "isFooterBlurred",
+    "footerBlurred",
+    legacyIsFooterBlurred,
+    rawIsFooterBlurred,
+  );
+  const isLoading = renamed("Card", "isLoading", "loading", legacyIsLoading, rawIsLoading);
+  const isDisabled = renamed("Card", "isDisabled", "disabled", legacyIsDisabled, rawIsDisabled);
   const pressable = isPressable && !isDisabled;
   const sizeClasses = {
     sm: "p-3",

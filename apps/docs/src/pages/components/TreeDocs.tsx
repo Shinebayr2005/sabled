@@ -67,7 +67,7 @@ const permissions: TreeNode[] = [
     children: [
       { key: "projects.view", label: "View" },
       { key: "projects.edit", label: "Edit" },
-      { key: "projects.delete", label: "Delete", isDisabled: true },
+      { key: "projects.delete", label: "Delete", disabled: true },
     ],
   },
   {
@@ -157,7 +157,7 @@ const TreeDocs = () => (
         <Explorer />
       </Example>
       <p className="leading-relaxed text-ink-muted">
-        Each node is <code>{"{ key, label, children?, icon?, isDisabled? }"}</code>. Arrow keys move
+        Each node is <code>{"{ key, label, children?, icon?, disabled? }"}</code>. Arrow keys move
         and open folders, Home and End jump to the ends, Enter selects (and calls{" "}
         <code>onAction</code>), and typing a letter jumps to the next matching node.
       </p>

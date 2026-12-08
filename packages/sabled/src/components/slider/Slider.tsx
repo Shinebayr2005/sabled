@@ -4,6 +4,7 @@ import React, { forwardRef, useId, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import type { SbColor, SbSize } from "../../utils/props";
+import { renamed } from "../../utils/deprecate";
 
 export type SliderValue = number | [number, number];
 export type SliderColor = SbColor;
@@ -43,6 +44,8 @@ export interface SliderProps {
   showTooltip?: boolean;
   color?: SliderColor;
   size?: SliderSize;
+  disabled?: boolean;
+  /** @deprecated Use `disabled`. Removed in 1.0. */
   isDisabled?: boolean;
   /** Accessible names of the thumbs for a range (defaults to "Minimum" and "Maximum"). */
   thumbLabels?: [string, string];
@@ -94,7 +97,8 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
     showTooltip = false,
     color = "primary",
     size = "md",
-    isDisabled = false,
+    disabled: rawIsDisabled = false,
+    isDisabled: legacyIsDisabled,
     thumbLabels = ["Minimum", "Maximum"],
     "aria-label": ariaLabel,
     name,
@@ -103,6 +107,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
   },
   ref,
 ) {
+  const isDisabled = renamed("Slider", "isDisabled", "disabled", legacyIsDisabled, rawIsDisabled);
   const [current, setCurrent] = useControllable<SliderValue>(value, defaultValue ?? min, onChange);
   const range = Array.isArray(current);
   const values: number[] = range ? current : [current];

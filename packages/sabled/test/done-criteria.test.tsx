@@ -84,7 +84,7 @@ const cases: Array<[string, (ref: AnyRef) => React.ReactElement]> = [
   [
     "Drawer",
     (ref) => (
-      <Drawer ref={ref} isOpen onClose={() => {}} title="D">
+      <Drawer ref={ref} open onClose={() => {}} title="D">
         x
       </Drawer>
     ),
@@ -94,7 +94,7 @@ const cases: Array<[string, (ref: AnyRef) => React.ReactElement]> = [
   [
     "Modal",
     (ref) => (
-      <Modal ref={ref} isOpen onClose={() => {}} title="M">
+      <Modal ref={ref} open onClose={() => {}} title="M">
         x
       </Modal>
     ),
@@ -153,9 +153,9 @@ describe("shared naming", () => {
     expect(screen.getByRole("checkbox", { name: "Accept" })).toBeInTheDocument();
   });
 
-  it("Input isClearable is the same as clearable", () => {
+  it("Input clearable is the same as clearable", () => {
     const onClear = vi.fn();
-    render(<Input aria-label="Name" defaultValue="x" isClearable onClear={onClear} />);
+    render(<Input aria-label="Name" defaultValue="x" clearable onClear={onClear} />);
     fireEvent.click(screen.getByRole("button", { name: /clear/i }));
     expect(onClear).toHaveBeenCalled();
     expect(screen.getByRole("textbox")).toHaveValue("");
@@ -166,7 +166,7 @@ describe("shared naming", () => {
     render(
       <CheckboxGroup
         label="Toppings"
-        options={["Cheese", { value: "ham", label: "Ham", isDisabled: true }]}
+        options={["Cheese", { value: "ham", label: "Ham", disabled: true }]}
         onValueChange={onValueChange}
       />,
     );

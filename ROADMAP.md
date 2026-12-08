@@ -229,23 +229,26 @@ Console алдаа, хэвтээ overflow аль ч хуудсанд алга. �
 
 **Зарчим: үлдсэн хувилбар = 0.6.0 → (0.6.x patch) → 1.0.0.** 0.7-г нээхгүй. 0.6.0 npm-д хараахан гараагүй тул deprecation-уудыг түүнд нэмж, deprecation-ий хугацааг тусдаа минор хувилбаргүйгээр 0.6.x дотор өнгөрөөнө. 1.0.0 бол цорын ганц breaking хувилбар.
 
-#### 0.6.0-д нэмэх: API нэгтгэл (breaking биш)
+#### ✅ 0.6.0-д нэмэх: API нэгтгэл (breaking биш)
 
-Хуучин нэр ажилласаар байна. Харин JSDoc-д `@deprecated`, dev горимд нэг удаа `console.warn` гарна (production bundle-д орохгүй: `process.env.NODE_ENV` шалгалт). Нэг жижиг `warnOnce()` util бүгдэд хэрэглэгдэнэ.
+**Нэршлийн зарчим (хэрэглэгчийн шийдвэр, 2026-12-08): хамгийн олон хүний хэрэглэдэг нэрийг сонгоно.** HTML болон MUI, antd, Mantine, Radix, Chakra v3 нь `disabled`, `loading`, `required`, `readOnly`, `open`, `checked` гэж бичдэг. `is` угтвартай нэрийг зөвхөн HeroUI/React Aria хэрэглэдэг. Тиймээс **boolean prop `is`-ээр эхлэхгүй**. Үл хамаарах зүйл: функц (`isDateUnavailable`).
 
-| Хаана                            | Хуучин (deprecate)                                                     | Шинэ (үлдэх)                                                                         |
-| -------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Button                           | `disabled`, `loading`                                                  | `isDisabled`, `isLoading`                                                            |
-| Input                            | `clearable`                                                            | `isClearable`                                                                        |
-| Select                           | `disabled`, `clearable`, `loading`, `error`, `helperText`, `errorText` | `isDisabled`, `isClearable`, `isLoading`, `isInvalid`, `description`, `errorMessage` |
-| Checkbox                         | `error`, `helperText`, `errorText`                                     | `isInvalid`, `description`, `errorMessage`                                           |
-| RadioGroup                       | `disabled`                                                             | `isDisabled`                                                                         |
-| Select, Checkbox, Modal, Message | `size="small/medium/large/xlarge"`                                     | `sm/md/lg/xl`                                                                        |
-| Select                           | `variant="outlined/filled/standard/ghost"`                             | `bordered/flat/underlined/faded` (Input-тэй ижил)                                    |
-| Radio                            | `variant="ghost/soft/outline-filled"`                                  | Checkbox/Switch-тэй ижил багц                                                        |
-| Message                          | `rounded`, `bordered`, `variant="default/minimal/outlined/ghost"`      | `radius`, `variant="flat/solid/bordered"` (Alert-тэй ижил)                           |
+Хуучин нэр 0.6.x-д ажилласаар байна: JSDoc `@deprecated` (IDE дээр зураастай харагдана), dev горимд prop тус бүр нэг удаа `console.warn` (`utils/deprecate.ts`, production-д гарахгүй). Docs-ийн хүснэгт, playground-д зөвхөн шинэ нэр харагдана. Тест: хуучин нэр `test/deprecations.test.tsx`-ээс өөр газар хэрэглэгдвэл тест унана.
 
-Мөн: docs-ийн props generator RadioGroup болон `notification()`-ийн төрлийг уншдаг болох (одоо хоосон). Docs-ийн жишээ бүр шинэ нэрийг ашиглах. CHANGELOG-д "1.0-д хасагдана" жагсаалт.
+| Хуучин (deprecated)                                                      | Шинэ                                                    |
+| ------------------------------------------------------------------------ | ------------------------------------------------------- |
+| `isDisabled`, `isRequired`, `isReadOnly`, `isInvalid`                    | `disabled`, `required`, `readOnly`, `invalid`           |
+| `isLoading`, `isClearable`, `isOpen`                                     | `loading`, `clearable`, `open`                          |
+| Switch `isSelected`, `defaultSelected`                                   | `checked`, `defaultChecked`                             |
+| `isCompact`, `isStriped`, `isBordered`, `isClosable`, `isVisible` и т.м. | `compact`, `striped`, `bordered`, `closable`, `visible` |
+| Select, Checkbox `error`, `helperText`, `errorText`                      | `invalid`, `description`, `errorMessage`                |
+| message() `rounded`                                                      | `radius`                                                |
+| `size="small/medium/large/xlarge"`                                       | `sm/md/lg/xl`                                           |
+| Item-ийн `isDisabled` (Dropdown, Tree, Steps, options)                   | `disabled`                                              |
+
+Түр зардал: alias-ууд компонент бүрт +0.1–0.4 kB, бүх сан +0.65 kB (brotli). size-limit төсвийг яг төдийхнөөр нэмсэн, 1.0-д буцааж бууруулна.
+
+**Үлдсэн (0.6.0-аас өмнө шийдэх):** variant-ын утгууд. Input/Textarea `flat/bordered/faded/underlined` (HeroUI), Select `outlined/filled/standard/ghost` (MUI), Radio, Message өөр өөр. Хамгийн олон хэрэглэгддэг нь `outlined/filled/underlined` (MUI + antd). Нэг багцад оруулах.
 
 #### 0.6.x: бодит хэрэглээ (зөвхөн patch)
 
@@ -255,7 +258,7 @@ Console алдаа, хэвтээ overflow аль ч хуудсанд алга. �
 
 #### 1.0.0: тогтворжуулах (цорын ганц breaking)
 
-- [ ] Deprecated бүх нэр, утгыг хасах (dev warning-ийн util-ыг хамт)
+- [ ] Deprecated бүх нэр, утгыг хасах (dev warning-ийн util-ыг хамт), size-limit төсвийг буцааж бууруулах
 - [ ] Нийтийн API-г түгжих: `exports`-ийн жагсаалт, export хийсэн төрлүүд, CSS хувьсагчийн нэр (`--sb-*`) баримтжуулсан
 - [ ] Migration guide (docs хуудас): 0.x → 1.0, хуучин → шинэ нэрийн хүснэгт
 - [ ] semver амлалт: 1.x дотор breaking хийхгүй, deprecation дор хаяж нэг минор хугацаатай
@@ -291,7 +294,7 @@ Console алдаа, хэвтээ overflow аль ч хуудсанд алга. �
 
 ## Дараагийн алхам
 
-1. **0.6.0-д API нэгтгэл нэмэх** (дээрх хүснэгт): `warnOnce` util, alias бүрийг шинэ нэр рүү, docs-ийн жишээг шинэ нэр рүү. Changeset-ийг шинэчилж CHANGELOG-ийг дахин үүсгэх.
+1. ✅ Prop нэр нэгтгэл (`is`-гүй нэрс). Үлдсэн: variant-ын утгыг нэгтгэх (`outlined/filled/underlined`).
 2. **v0.6.0 гаргах:** CHANGELOG шалгах, `npm run release`.
 3. Docs-ийг Vercel/Netlify дээр холбох, компонент хуудсуудыг Монгол руу орчуулах.
 4. 0.6.x: бодит апп-д шалгах, patch-ууд.

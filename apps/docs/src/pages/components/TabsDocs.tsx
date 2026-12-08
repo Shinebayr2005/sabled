@@ -41,9 +41,9 @@ const TabsDocs = () => (
       <Playground
         of="Tabs"
         component={Tabs as never}
-        include={["variant", "color", "size", "radius", "placement", "fullWidth", "isDisabled"]}
-        fixedProps={{ "aria-label": "Dashboard", children: basic }}
-        fixedCode={['aria-label="Dashboard"']}
+        include={["variant", "color", "size", "radius", "placement", "fullWidth", "disabled"]}
+        fixedProps={{ "aria-label": "Project", children: basic }}
+        fixedCode={['aria-label="Project"']}
         childrenCode={`
   <Tab id="overview" title="Overview">…</Tab>
   <Tab id="analytics" title="Analytics">…</Tab>
@@ -148,14 +148,14 @@ const TabsDocs = () => (
         code={`<Tabs aria-label="Plan" fullWidth>
   <Tab id="monthly" title="Monthly" />
   <Tab id="yearly" title="Yearly" />
-  <Tab id="lifetime" title="Lifetime" isDisabled />
+  <Tab id="lifetime" title="Lifetime" disabled />
 </Tabs>`}
       >
         <div className="w-full max-w-md">
           <Tabs aria-label="Plan" fullWidth>
             <Tab id="monthly" title="Monthly" />
             <Tab id="yearly" title="Yearly" />
-            <Tab id="lifetime" title="Lifetime" isDisabled />
+            <Tab id="lifetime" title="Lifetime" disabled />
           </Tabs>
         </div>
       </Example>

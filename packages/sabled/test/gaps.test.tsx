@@ -5,9 +5,9 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { Badge, Button, Checkbox, Input, Modal, Spinner, Tooltip } from "../src";
 
 describe("Button", () => {
-  it("isIconOnly makes a square button", () => {
+  it("iconOnly makes a square button", () => {
     render(
-      <Button isIconOnly aria-label="Settings">
+      <Button iconOnly aria-label="Settings">
         ⚙
       </Button>,
     );
@@ -16,10 +16,10 @@ describe("Button", () => {
     expect(btn.className).not.toContain("px-4");
   });
 
-  it("isLoading is an alias of loading", () => {
+  it("loading shows a spinner and blocks clicks", () => {
     const onClick = vi.fn();
     render(
-      <Button isLoading onClick={onClick}>
+      <Button loading onClick={onClick}>
         Save
       </Button>,
     );
@@ -28,9 +28,9 @@ describe("Button", () => {
     expect(btn).toHaveAttribute("aria-busy", "true");
   });
 
-  it("isIconOnly + loading shows only the spinner", () => {
+  it("iconOnly + loading shows only the spinner", () => {
     render(
-      <Button isIconOnly loading aria-label="Save">
+      <Button iconOnly loading aria-label="Save">
         <span data-testid="icon">💾</span>
       </Button>,
     );
@@ -61,7 +61,7 @@ describe("Button", () => {
   it("a disabled link is inert", () => {
     const onClick = vi.fn();
     render(
-      <Button href="/x" isDisabled onClick={onClick}>
+      <Button href="/x" disabled onClick={onClick}>
         Off
       </Button>,
     );
@@ -153,16 +153,16 @@ describe("Tooltip", () => {
       vi.advanceTimersByTime(ms);
     });
 
-  it("isOpen controls visibility", () => {
+  it("open controls visibility", () => {
     vi.useFakeTimers();
     const { rerender } = render(
-      <Tooltip content="Hint" isOpen>
+      <Tooltip content="Hint" open>
         <button type="button">T</button>
       </Tooltip>,
     );
     expect(screen.getByRole("tooltip")).toHaveTextContent("Hint");
     rerender(
-      <Tooltip content="Hint" isOpen={false}>
+      <Tooltip content="Hint" open={false}>
         <button type="button">T</button>
       </Tooltip>,
     );
@@ -175,7 +175,7 @@ describe("Tooltip", () => {
     vi.useFakeTimers();
     const onOpenChange = vi.fn();
     render(
-      <Tooltip content="Hint" isOpen={false} onOpenChange={onOpenChange} delay={0}>
+      <Tooltip content="Hint" open={false} onOpenChange={onOpenChange} delay={0}>
         <button type="button">T</button>
       </Tooltip>,
     );
@@ -231,7 +231,7 @@ describe("Modal", () => {
 
   it("defaults: centred, body scrolls inside", () => {
     render(
-      <Modal isOpen onClose={() => {}} title="T">
+      <Modal open onClose={() => {}} title="T">
         body
       </Modal>,
     );
@@ -242,7 +242,7 @@ describe("Modal", () => {
 
   it('placement="top" and scrollBehavior="outside"', () => {
     render(
-      <Modal isOpen onClose={() => {}} title="T" placement="top" scrollBehavior="outside">
+      <Modal open onClose={() => {}} title="T" placement="top" scrollBehavior="outside">
         body
       </Modal>,
     );
@@ -254,7 +254,7 @@ describe("Modal", () => {
 
   it("title accepts React content and still labels the dialog", () => {
     render(
-      <Modal isOpen onClose={() => {}} title={<span>Rich title</span>}>
+      <Modal open onClose={() => {}} title={<span>Rich title</span>}>
         body
       </Modal>,
     );

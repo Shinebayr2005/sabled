@@ -2,6 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useId, useImperativeHandle, useRef, useState } from "react";
 import { useFormField } from "../form/context";
+import { renamed } from "../../utils/deprecate";
 
 export type InputVariant = "flat" | "faded" | "bordered" | "underlined";
 export type InputSize = "sm" | "md" | "lg";
@@ -29,15 +30,23 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
   label?: string;
   description?: string;
   errorMessage?: string;
+  invalid?: boolean;
+  /** @deprecated Use `invalid`. Removed in 1.0. */
   isInvalid?: boolean;
+  required?: boolean;
+  /** @deprecated Use `required`. Removed in 1.0. */
   isRequired?: boolean;
+  disabled?: boolean;
+  /** @deprecated Use `disabled`. Removed in 1.0. */
   isDisabled?: boolean;
+  readOnly?: boolean;
+  /** @deprecated Use `readOnly`. Removed in 1.0. */
   isReadOnly?: boolean;
   startContent?: React.ReactNode;
   endContent?: React.ReactNode;
   fullWidth?: boolean;
   clearable?: boolean;
-  /** Same as `clearable`, matching HeroUI and Textarea. */
+  /** @deprecated Use `clearable`. Removed in 1.0. */
   isClearable?: boolean;
   /** With `type="password"`: show an eye button that reveals the text. */
   showPasswordToggle?: boolean;
@@ -61,15 +70,19 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
       label,
       description,
       errorMessage: errorMessageProp,
-      isInvalid: isInvalidProp = false,
-      isRequired = false,
-      isDisabled = false,
-      isReadOnly = false,
+      invalid: rawIsInvalidProp = false,
+      isInvalid: legacyIsInvalid,
+      required: rawIsRequired = false,
+      isRequired: legacyIsRequired,
+      disabled: rawIsDisabled = false,
+      isDisabled: legacyIsDisabled,
+      readOnly: rawIsReadOnly = false,
+      isReadOnly: legacyIsReadOnly,
       startContent,
       endContent,
       fullWidth = false,
-      clearable: clearableProp = false,
-      isClearable = false,
+      clearable: rawClearableProp = false,
+      isClearable: legacyIsClearable,
       showPasswordToggle = true,
       showCharCount = false,
       type,
@@ -88,6 +101,23 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     },
     ref,
   ) => {
+    const isInvalidProp = renamed(
+      "Input",
+      "isInvalid",
+      "invalid",
+      legacyIsInvalid,
+      rawIsInvalidProp,
+    );
+    const isRequired = renamed("Input", "isRequired", "required", legacyIsRequired, rawIsRequired);
+    const isDisabled = renamed("Input", "isDisabled", "disabled", legacyIsDisabled, rawIsDisabled);
+    const isReadOnly = renamed("Input", "isReadOnly", "readOnly", legacyIsReadOnly, rawIsReadOnly);
+    const clearableProp = renamed(
+      "Input",
+      "isClearable",
+      "clearable",
+      legacyIsClearable,
+      rawClearableProp,
+    );
     // inside a <Form>, the form can mark this field invalid by its name
     const field = useFormField(props.name);
     const isInvalid = isInvalidProp || !!field.error;
@@ -110,7 +140,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     const showError = isInvalid && errorMessage;
     const charCount = String(currentValue).length;
     const showCounter = showCharCount && maxLength !== undefined;
-    const clearable = clearableProp || isClearable;
+    const clearable = clearableProp;
     const canClear = clearable && hasValue && !isDisabled && !isReadOnly;
     const currentColor = isInvalid ? "danger" : color;
 

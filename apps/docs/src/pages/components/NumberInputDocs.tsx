@@ -21,15 +21,7 @@ const NumberInputDocs = () => (
       <Playground
         of="NumberInput"
         component={NumberInput as never}
-        include={[
-          "variant",
-          "size",
-          "radius",
-          "hideStepper",
-          "isInvalid",
-          "isDisabled",
-          "isReadOnly",
-        ]}
+        include={["variant", "size", "radius", "hideStepper", "invalid", "disabled", "readOnly"]}
         fixedProps={{ label: "Quantity", defaultValue: 2, min: 0, max: 10 }}
         fixedCode={['label="Quantity"', "defaultValue={2}", "min={0}", "max={10}"]}
         frame={(node) => <div className="w-full max-w-xs">{node}</div>}
@@ -132,17 +124,17 @@ const NumberInputDocs = () => (
       <Example
         className="grid gap-4 sm:grid-cols-3"
         code={`<NumberInput label="Seats" description="Up to 20 per team." max={20} />
-<NumberInput label="Age" isInvalid errorMessage="You must be 18 or older." defaultValue={16} />
-<NumberInput label="Locked" isDisabled defaultValue={5} />`}
+<NumberInput label="Age" invalid errorMessage="You must be 18 or older." defaultValue={16} />
+<NumberInput label="Locked" disabled defaultValue={5} />`}
       >
         <NumberInput label="Seats" description="Up to 20 per team." max={20} defaultValue={5} />
         <NumberInput
           label="Age"
-          isInvalid
+          invalid
           errorMessage="You must be 18 or older."
           defaultValue={16}
         />
-        <NumberInput label="Locked" isDisabled defaultValue={5} />
+        <NumberInput label="Locked" disabled defaultValue={5} />
       </Example>
     </Section>
 

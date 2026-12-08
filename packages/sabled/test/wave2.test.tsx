@@ -14,7 +14,7 @@ const TabsDemo = (props: Partial<React.ComponentProps<typeof Tabs>>) => (
     <Tab id="billing" title="Billing">
       Billing panel
     </Tab>
-    <Tab id="team" title="Team" isDisabled>
+    <Tab id="team" title="Team" disabled>
       Team panel
     </Tab>
     <Tab id="security" title="Security">
@@ -78,7 +78,7 @@ const AccordionDemo = (props: Partial<React.ComponentProps<typeof Accordion>>) =
     <AccordionItem id="returns" title="Returns">
       30-day returns.
     </AccordionItem>
-    <AccordionItem id="warranty" title="Warranty" isDisabled>
+    <AccordionItem id="warranty" title="Warranty" disabled>
       Two years.
     </AccordionItem>
   </Accordion>
@@ -212,7 +212,7 @@ describe("Popover", () => {
 const items = [
   { key: "edit", label: "Edit", shortcut: "⌘E" },
   { key: "duplicate", label: "Duplicate" },
-  { key: "archive", label: "Archive", isDisabled: true },
+  { key: "archive", label: "Archive", disabled: true },
   { type: "divider" as const },
   { key: "delete", label: "Delete", color: "danger" as const },
 ];

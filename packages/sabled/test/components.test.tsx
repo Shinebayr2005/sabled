@@ -150,13 +150,13 @@ describe("Radio", () => {
 describe("Modal", () => {
   it("renders a labelled dialog when open and survives closing", () => {
     const { rerender } = render(
-      <Modal isOpen onClose={() => {}} title="Settings">
+      <Modal open onClose={() => {}} title="Settings">
         Content
       </Modal>,
     );
     expect(screen.getByRole("dialog", { name: "Settings" })).toBeInTheDocument();
     rerender(
-      <Modal isOpen={false} onClose={() => {}} title="Settings">
+      <Modal open={false} onClose={() => {}} title="Settings">
         Content
       </Modal>,
     );
@@ -181,8 +181,8 @@ describe("Checkbox color", () => {
     expect(screen.getByRole("checkbox")).toHaveClass(cls);
   });
 
-  it("error state overrides color", () => {
-    render(<Checkbox label="x" color="success" error />);
+  it("invalid state overrides color", () => {
+    render(<Checkbox label="x" color="success" invalid />);
     expect(screen.getByRole("checkbox")).toHaveClass("accent-danger-500");
   });
 });
@@ -201,7 +201,7 @@ describe("Progress value label", () => {
 
 describe("Avatar isBordered", () => {
   it("uses a visible, color-matched ring", () => {
-    render(<Avatar name="Jane Doe" color="danger" isBordered />);
+    render(<Avatar name="Jane Doe" color="danger" bordered />);
     const el = screen.getByText("JD").parentElement!;
     expect(el).toHaveClass("ring-2", "ring-danger-500");
     expect(el).not.toHaveClass("ring-white");
@@ -220,9 +220,9 @@ describe("Badge", () => {
     expect(dot).toBeEmptyDOMElement();
   });
 
-  it("isOneChar makes the badge as wide as it is tall", () => {
+  it("oneChar makes the badge as wide as it is tall", () => {
     const { container } = render(
-      <Badge content="5" isOneChar>
+      <Badge content="5" oneChar>
         <span>Inbox</span>
       </Badge>,
     );
@@ -277,7 +277,7 @@ describe("clickable Avatar / pressable Card are keyboard buttons", () => {
   it("pressable Card activates with Enter", async () => {
     const onClick = vi.fn();
     render(
-      <Card isPressable onClick={onClick}>
+      <Card pressable onClick={onClick}>
         Body
       </Card>,
     );

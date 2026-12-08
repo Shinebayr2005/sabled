@@ -15,6 +15,7 @@ import { useLatest } from "../../hooks/useLatest";
 import { toLegacySize, type SbLegacySize, type SbSize } from "../../utils/props";
 import Portal from "../../utils/Portal";
 import { useAnchorRect } from "../../hooks/useAnchorRect";
+import { legacySize, renamed } from "../../utils/deprecate";
 
 interface SelectOption {
   value: string | number;
@@ -37,22 +38,31 @@ export interface SelectProps {
   onChange?: (value: string | number | (string | number)[]) => void;
   placeholder?: string;
   disabled?: boolean;
-  /** Alias of `disabled`, matching Input/Textarea. */
+  /** @deprecated Use `disabled`. Removed in 1.0. */
   isDisabled?: boolean;
+  /** @deprecated Use `invalid`. Removed in 1.0. */
   error?: boolean;
-  /** Alias of `error`, matching Input/Textarea. */
+  /** Marks the field as invalid: red styling and `aria-invalid`. */
+  invalid?: boolean;
+  /** @deprecated Use `invalid`. Removed in 1.0. */
   isInvalid?: boolean;
   size?: SbSize | SbLegacySize;
   variant?: "outlined" | "filled" | "standard" | "ghost";
   color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger";
   label?: string;
+  /** Help text under the field. */
+  description?: string;
+  /** @deprecated Use `description`. Removed in 1.0. */
   helperText?: string;
-  errorText?: string;
-  /** Alias of `errorText`, matching the other fields. */
+  /** Shown under the field when `invalid`. */
   errorMessage?: string;
+  /** @deprecated Use `errorMessage`. Removed in 1.0. */
+  errorText?: string;
   /** Form name; the selected value(s) are submitted under it. */
   name?: string;
   /** Must have a value before a `<Form>` submits. */
+  required?: boolean;
+  /** @deprecated Use `required`. Removed in 1.0. */
   isRequired?: boolean;
   fullWidth?: boolean;
   searchable?: boolean;
@@ -86,19 +96,22 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
     defaultValue,
     onChange,
     placeholder = "Select an option...",
-    disabled: disabledProp = false,
-    isDisabled = false,
-    error: errorProp = false,
-    isInvalid: isInvalidProp = false,
+    disabled: rawDisabledProp = false,
+    isDisabled: legacyIsDisabled,
+    error: legacyError,
+    invalid: rawIsInvalidProp = false,
+    isInvalid: legacyIsInvalid,
     size: sizeProp = "md",
     variant = "outlined",
     color = "default",
     label,
-    helperText,
-    errorText: errorTextProp,
+    description,
+    helperText: legacyHelperText,
     errorMessage,
+    errorText: legacyErrorText,
     name,
-    isRequired = false,
+    required: rawIsRequired = false,
+    isRequired: legacyIsRequired,
     fullWidth = false,
     searchable = false,
     clearable = false,
@@ -123,13 +136,30 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
   },
   ref,
 ) {
-  const size = toLegacySize<SbLegacySize>(sizeProp);
-  const disabled = disabledProp || isDisabled;
+  const disabledProp = renamed(
+    "Select",
+    "isDisabled",
+    "disabled",
+    legacyIsDisabled,
+    rawDisabledProp,
+  );
+  const isInvalidProp = renamed(
+    "Select",
+    "error",
+    "invalid",
+    legacyError,
+    renamed("Select", "isInvalid", "invalid", legacyIsInvalid, rawIsInvalidProp),
+  );
+  const isRequired = renamed("Select", "isRequired", "required", legacyIsRequired, rawIsRequired);
+  const helperText = renamed("Select", "helperText", "description", legacyHelperText, description);
+  const size = toLegacySize<SbLegacySize>(legacySize("Select", sizeProp));
+  const disabled = disabledProp;
   const field = useFormField(name);
   const clearField = useLatest(field.clear);
   const isInvalid = isInvalidProp || !!field.error;
-  const errorText = field.error ?? errorTextProp ?? errorMessage;
-  const error = errorProp || isInvalid;
+  const errorText =
+    field.error ?? renamed("Select", "errorText", "errorMessage", legacyErrorText, errorMessage);
+  const error = isInvalid;
   // Determine if component is controlled
   const isControlled = value !== undefined;
 

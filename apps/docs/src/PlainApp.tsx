@@ -62,7 +62,7 @@ export default function PlainApp() {
         <Badge content="5" color="danger">
           <Avatar name="Jane Doe" />
         </Badge>
-        <Avatar name="Bo Li" color="primary" isBordered />
+        <Avatar name="Bo Li" color="primary" bordered />
         <Spinner />
         <Tooltip content="Tooltip text">
           <Button variant="ghost">Hover me</Button>
@@ -90,7 +90,7 @@ export default function PlainApp() {
       </section>
 
       <Modal
-        isOpen={open}
+        open={open}
         onClose={() => setOpen(false)}
         title="Modal title"
         footer={<Button onClick={() => setOpen(false)}>Close</Button>}

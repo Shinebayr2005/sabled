@@ -37,7 +37,7 @@ const ChipDocs = () => (
       <Playground
         of="Chip"
         component={Chip as never}
-        include={["variant", "color", "size", "radius", "isDisabled"]}
+        include={["variant", "color", "size", "radius", "disabled"]}
         children="Chip"
       />
     </Section>

@@ -23,7 +23,7 @@ const SliderDocs = () => (
       <Playground
         of="Slider"
         component={Slider as never}
-        include={["color", "size", "showValue", "showSteps", "showTooltip", "isDisabled"]}
+        include={["color", "size", "showValue", "showSteps", "showTooltip", "disabled"]}
         fixedProps={{ label: "Volume", defaultValue: 40, step: 10 }}
         fixedCode={['label="Volume"', "defaultValue={40}", "step={10}"]}
         frame={(node) => <div className="w-full max-w-sm">{node}</div>}
@@ -114,7 +114,7 @@ const SliderDocs = () => (
         <Slider label="Default, small" color="default" size="sm" defaultValue={25} />
         <Slider label="Success, medium" color="success" defaultValue={50} />
         <Slider label="Danger, large" color="danger" size="lg" defaultValue={75} />
-        <Slider label="Disabled" isDisabled defaultValue={40} />
+        <Slider label="Disabled" disabled defaultValue={40} />
       </Example>
     </Section>
 

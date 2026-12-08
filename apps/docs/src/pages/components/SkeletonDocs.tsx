@@ -9,14 +9,14 @@ const ProfileCard = () => {
     <div className="flex w-full max-w-sm flex-col gap-4">
       <Card className="w-full p-4">
         <div className="flex items-center gap-3">
-          <Skeleton isLoaded={loaded} circle label="Loading profile">
+          <Skeleton loaded={loaded} circle label="Loading profile">
             <Avatar name="Ada Lovelace" />
           </Skeleton>
           <div className="flex flex-1 flex-col gap-1.5">
-            <Skeleton isLoaded={loaded} label="" className="w-fit">
+            <Skeleton loaded={loaded} label="" className="w-fit">
               <p className="text-sm font-semibold">Ada Lovelace</p>
             </Skeleton>
-            <Skeleton isLoaded={loaded} label="" className="w-fit">
+            <Skeleton loaded={loaded} label="" className="w-fit">
               <p className="text-sm text-default-500">Analyst, Engine team</p>
             </Skeleton>
           </div>
@@ -37,7 +37,7 @@ const SkeletonDocs = () => (
       <Playground
         of="Skeleton"
         component={Skeleton as never}
-        include={["animation", "radius", "circle", "isLoaded"]}
+        include={["animation", "radius", "circle", "loaded"]}
         fixedProps={{ className: "w-fit", children: <Button color="primary">Get started</Button> }}
         fixedCode={['className="w-fit"']}
         childrenCode='<Button color="primary">Get started</Button>'
@@ -61,20 +61,19 @@ const SkeletonDocs = () => (
 
     <Section title="Wrapping content">
       <p className="leading-relaxed text-ink-muted">
-        Wrap the real content and toggle <code className="prose-code">isLoaded</code>. The
-        placeholder takes the content's exact size, so nothing jumps when it arrives. Only one block
-        needs a <code className="prose-code">label</code>; pass{" "}
-        <code className="prose-code">label=""</code> to the others so a screen reader says “Loading”
-        once.
+        Wrap the real content and toggle <code className="prose-code">loaded</code>. The placeholder
+        takes the content's exact size, so nothing jumps when it arrives. Only one block needs a{" "}
+        <code className="prose-code">label</code>; pass <code className="prose-code">label=""</code>{" "}
+        to the others so a screen reader says “Loading” once.
       </p>
       <Example
-        code={`<Skeleton isLoaded={loaded} circle label="Loading profile">
+        code={`<Skeleton loaded={loaded} circle label="Loading profile">
   <Avatar name="Ada Lovelace" />
 </Skeleton>
-<Skeleton isLoaded={loaded} label="" className="w-fit">
+<Skeleton loaded={loaded} label="" className="w-fit">
   <p>Ada Lovelace</p>
 </Skeleton>
-<Skeleton isLoaded={loaded} label="" className="w-fit">
+<Skeleton loaded={loaded} label="" className="w-fit">
   <p>Analyst, Engine team</p>
 </Skeleton>`}
       >

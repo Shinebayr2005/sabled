@@ -16,7 +16,7 @@ const DrawerDemo = (props: Partial<React.ComponentProps<typeof Drawer>>) => {
     <>
       <button onClick={() => setOpen(true)}>Open filters</button>
       <Drawer
-        isOpen={open}
+        open={open}
         onClose={() => setOpen(false)}
         title="Filters"
         footer={<button onClick={() => setOpen(false)}>Apply</button>}
@@ -52,7 +52,7 @@ describe("Drawer", () => {
   it("closes from the close button and the backdrop, unless disabled", async () => {
     const onClose = vi.fn();
     const { rerender } = render(
-      <Drawer isOpen onClose={onClose} title="Details">
+      <Drawer open onClose={onClose} title="Details">
         Body
       </Drawer>,
     );
@@ -62,7 +62,7 @@ describe("Drawer", () => {
     await userEvent.click(backdrop);
     expect(onClose).toHaveBeenCalledTimes(2);
     rerender(
-      <Drawer isOpen onClose={onClose} title="Details" closeOnOverlayClick={false}>
+      <Drawer open onClose={onClose} title="Details" closeOnOverlayClick={false}>
         Body
       </Drawer>,
     );
@@ -72,7 +72,7 @@ describe("Drawer", () => {
 
   it("slides from the chosen edge", () => {
     render(
-      <Drawer isOpen onClose={() => {}} aria-label="Menu" placement="left" size="sm">
+      <Drawer open onClose={() => {}} aria-label="Menu" placement="left" size="sm">
         Body
       </Drawer>,
     );
@@ -293,7 +293,7 @@ describe("Slider", () => {
   });
 
   it("is not focusable when disabled", () => {
-    render(<Slider aria-label="Off" isDisabled />);
+    render(<Slider aria-label="Off" disabled />);
     const thumb = screen.getByRole("slider");
     expect(thumb).toHaveAttribute("tabindex", "-1");
     expect(thumb).toHaveAttribute("aria-disabled", "true");

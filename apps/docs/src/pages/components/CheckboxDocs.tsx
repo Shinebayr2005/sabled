@@ -12,7 +12,7 @@ const CheckboxDocs = () => {
         <Playground
           of="Checkbox"
           component={Checkbox as never}
-          include={["color", "size", "indeterminate", "isInvalid", "isDisabled"]}
+          include={["color", "size", "indeterminate", "invalid", "disabled"]}
           children="Accept the terms"
         />
       </Section>
@@ -80,9 +80,9 @@ const CheckboxDocs = () => {
         <SubSection title="Error State">
           <Example
             className="space-y-3"
-            code={`<Checkbox error errorText="This field is required" label="With error" />`}
+            code={`<Checkbox invalid errorMessage="This field is required" label="With error" />`}
           >
-            <Checkbox error errorText="This field is required" label="With error" />
+            <Checkbox invalid errorMessage="This field is required" label="With error" />
           </Example>
         </SubSection>
       </Section>
@@ -125,7 +125,7 @@ const CheckboxDocs = () => {
   <Checkbox value="releases" label="New releases" />
 </CheckboxGroup>
 
-<CheckboxGroup label="Days" orientation="horizontal" isInvalid errorMessage="Pick at least one day">
+<CheckboxGroup label="Days" orientation="horizontal" invalid errorMessage="Pick at least one day">
   …
 </CheckboxGroup>`}
         >
@@ -141,7 +141,7 @@ const CheckboxDocs = () => {
           <CheckboxGroup
             label="Days"
             orientation="horizontal"
-            isInvalid
+            invalid
             errorMessage="Pick at least one day"
           >
             <Checkbox value="mon" label="Mon" />
@@ -198,19 +198,19 @@ const CheckboxDocs = () => {
               description: "Shows indeterminate state",
             },
             {
-              name: "error",
+              name: "invalid",
               type: "boolean",
               default: "false",
               description: "Shows error styling",
             },
             {
-              name: "helperText",
+              name: "description",
               type: "string",
               default: "-",
               description: "Helper text below checkbox",
             },
             {
-              name: "errorText",
+              name: "errorMessage",
               type: "string",
               default: "-",
               description: "Error message to display",

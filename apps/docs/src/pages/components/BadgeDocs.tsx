@@ -10,7 +10,7 @@ const BadgeDocs = () => {
           childrenCode={`<Avatar name="Jane Doe" />`}
           of="Badge"
           component={Badge as never}
-          include={["variant", "color", "size", "placement", "isDot", "showOutline", "isInvisible"]}
+          include={["variant", "color", "size", "placement", "dot", "showOutline", "invisible"]}
           fixedProps={{ content: "5", children: <Avatar name="Jane Doe" /> }}
           fixedCode={['content="5"']}
         />
@@ -270,7 +270,7 @@ const BadgeDocs = () => {
               description: "Border radius",
             },
             {
-              name: "isInvisible",
+              name: "invisible",
               type: "boolean",
               default: "false",
               description: "Hide the badge",

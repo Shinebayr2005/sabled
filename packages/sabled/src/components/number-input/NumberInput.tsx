@@ -6,6 +6,7 @@ import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import { useLatest } from "../../hooks/useLatest";
 import type { SbSize } from "../../utils/props";
+import { renamed } from "../../utils/deprecate";
 
 export type NumberInputVariant = "flat" | "bordered" | "faded";
 export type NumberInputSize = SbSize;
@@ -36,9 +37,17 @@ export interface NumberInputProps extends Omit<
   label?: React.ReactNode;
   description?: React.ReactNode;
   errorMessage?: React.ReactNode;
+  invalid?: boolean;
+  /** @deprecated Use `invalid`. Removed in 1.0. */
   isInvalid?: boolean;
+  disabled?: boolean;
+  /** @deprecated Use `disabled`. Removed in 1.0. */
   isDisabled?: boolean;
+  readOnly?: boolean;
+  /** @deprecated Use `readOnly`. Removed in 1.0. */
   isReadOnly?: boolean;
+  required?: boolean;
+  /** @deprecated Use `required`. Removed in 1.0. */
   isRequired?: boolean;
   /** Hide the + and − buttons (the arrow keys still work). */
   hideStepper?: boolean;
@@ -105,10 +114,14 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
       label,
       description,
       errorMessage: errorMessageProp,
-      isInvalid: isInvalidProp = false,
-      isDisabled = false,
-      isReadOnly = false,
-      isRequired = false,
+      invalid: rawIsInvalidProp = false,
+      isInvalid: legacyIsInvalid,
+      disabled: rawIsDisabled = false,
+      isDisabled: legacyIsDisabled,
+      readOnly: rawIsReadOnly = false,
+      isReadOnly: legacyIsReadOnly,
+      required: rawIsRequired = false,
+      isRequired: legacyIsRequired,
       hideStepper = false,
       startContent,
       endContent,
@@ -126,6 +139,34 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
     },
     ref,
   ) => {
+    const isInvalidProp = renamed(
+      "NumberInput",
+      "isInvalid",
+      "invalid",
+      legacyIsInvalid,
+      rawIsInvalidProp,
+    );
+    const isDisabled = renamed(
+      "NumberInput",
+      "isDisabled",
+      "disabled",
+      legacyIsDisabled,
+      rawIsDisabled,
+    );
+    const isReadOnly = renamed(
+      "NumberInput",
+      "isReadOnly",
+      "readOnly",
+      legacyIsReadOnly,
+      rawIsReadOnly,
+    );
+    const isRequired = renamed(
+      "NumberInput",
+      "isRequired",
+      "required",
+      legacyIsRequired,
+      rawIsRequired,
+    );
     const field = useFormField(props.name);
     const isInvalid = isInvalidProp || !!field.error;
     const errorMessage = field.error ?? errorMessageProp;

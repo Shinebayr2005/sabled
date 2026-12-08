@@ -9,7 +9,7 @@ const AvatarDocs = () => {
         <Playground
           of="Avatar"
           component={Avatar as never}
-          include={["size", "radius", "color", "name", "src", "isBordered", "isDisabled"]}
+          include={["size", "radius", "color", "name", "src", "bordered", "disabled"]}
           initial={{ name: "Ada Lovelace" }}
         />
       </Section>
@@ -82,11 +82,11 @@ const AvatarDocs = () => {
       </Section>
 
       <Section title="Bordered">
-        <Example className="flex flex-wrap gap-4" code={`<Avatar name="JD" isBordered />`}>
-          <Avatar name="JD" isBordered />
-          <Avatar name="JD" isBordered color="primary" />
-          <Avatar name="JD" isBordered color="success" />
-          <Avatar name="JD" isBordered color="danger" />
+        <Example className="flex flex-wrap gap-4" code={`<Avatar name="JD" bordered />`}>
+          <Avatar name="JD" bordered />
+          <Avatar name="JD" bordered color="primary" />
+          <Avatar name="JD" bordered color="success" />
+          <Avatar name="JD" bordered color="danger" />
         </Example>
       </Section>
 
@@ -159,7 +159,7 @@ const AvatarDocs = () => {
 </AvatarGroup>
 
 <AvatarGroup size="sm" total={128} max={3}>…</AvatarGroup>
-<AvatarGroup isGrid>…</AvatarGroup>`}
+<AvatarGroup grid>…</AvatarGroup>`}
         >
           <AvatarGroup max={4} aria-label="Project members">
             <Avatar name="Ada Lovelace" color="primary" />
@@ -174,7 +174,7 @@ const AvatarDocs = () => {
             <Avatar name="Grace Hopper" color="success" />
             <Avatar name="Alan Turing" color="secondary" />
           </AvatarGroup>
-          <AvatarGroup isGrid aria-label="Reviewers">
+          <AvatarGroup grid aria-label="Reviewers">
             <Avatar name="Ada Lovelace" color="primary" />
             <Avatar name="Grace Hopper" color="success" />
             <Avatar name="Alan Turing" color="secondary" />
@@ -212,13 +212,13 @@ const AvatarDocs = () => {
               description: "Border radius",
             },
             {
-              name: "isBordered",
+              name: "bordered",
               type: "boolean",
               default: "false",
               description: "Show ring border around avatar",
             },
             {
-              name: "isDisabled",
+              name: "disabled",
               type: "boolean",
               default: "false",
               description: "Disables the avatar",

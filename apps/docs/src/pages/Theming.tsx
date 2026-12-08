@@ -190,7 +190,7 @@ ${[
               <Badge content="3" color="danger">
                 <Avatar name="Jane Doe" color="primary" />
               </Badge>
-              <Avatar name="Bo Li" color="secondary" isBordered />
+              <Avatar name="Bo Li" color="secondary" bordered />
             </div>
             <Progress value={65} color="primary" label="Progress" showValueLabel />
           </div>

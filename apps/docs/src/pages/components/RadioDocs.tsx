@@ -21,7 +21,7 @@ const RadioDocs = () => {
               options: ["vertical", "horizontal"],
               fallback: "vertical",
             },
-            { name: "isDisabled", kind: "boolean", fallback: false },
+            { name: "disabled", kind: "boolean", fallback: false },
           ]}
           fixedProps={{
             label: "Plan",
@@ -183,7 +183,7 @@ const RadioDocs = () => {
         <Example
           code={`<RadioGroup label="Disabled options">
   <Radio value="1">Enabled option</Radio>
-  <Radio value="2" isDisabled>
+  <Radio value="2" disabled>
     Disabled option
   </Radio>
   <Radio value="3">Another enabled</Radio>
@@ -191,7 +191,7 @@ const RadioDocs = () => {
         >
           <RadioGroup label="Disabled options">
             <Radio value="1">Enabled option</Radio>
-            <Radio value="2" isDisabled>
+            <Radio value="2" disabled>
               Disabled option
             </Radio>
             <Radio value="3">Another enabled</Radio>
@@ -224,7 +224,7 @@ const RadioDocs = () => {
               description: "Layout direction",
             },
             {
-              name: "isDisabled",
+              name: "disabled",
               type: "boolean",
               default: "false",
               description: "Disables all radios",
@@ -247,7 +247,7 @@ const RadioDocs = () => {
             },
             { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "The size" },
             {
-              name: "isDisabled",
+              name: "disabled",
               type: "boolean",
               default: "false",
               description: "Disables the radio",

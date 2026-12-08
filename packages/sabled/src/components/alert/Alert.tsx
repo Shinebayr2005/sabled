@@ -3,6 +3,7 @@ import "./styles.css";
 import React, { forwardRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import type { SbColor } from "../../utils/props";
+import { renamed } from "../../utils/deprecate";
 
 export type AlertColor = SbColor;
 export type AlertVariant = "flat" | "solid" | "bordered";
@@ -25,9 +26,13 @@ export interface AlertProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "
   /** A button or link shown at the end, e.g. "Retry". */
   action?: React.ReactNode;
   /** Show a close button. The alert hides itself unless `isVisible` is controlled. */
+  closable?: boolean;
+  /** @deprecated Use `closable`. Removed in 1.0. */
   isClosable?: boolean;
   onClose?: () => void;
   /** Control visibility yourself (pair with `onClose`). */
+  visible?: boolean;
+  /** @deprecated Use `visible`. Removed in 1.0. */
   isVisible?: boolean;
   /** Accessible name of the close button. */
   closeLabel?: string;
@@ -126,9 +131,11 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
       icon,
       hideIcon = false,
       action,
-      isClosable = false,
+      closable: rawIsClosable = false,
+      isClosable: legacyIsClosable,
       onClose,
-      isVisible,
+      visible: rawIsVisible,
+      isVisible: legacyIsVisible,
       closeLabel = "Close",
       className,
       classNames,
@@ -137,6 +144,8 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
     },
     ref,
   ) => {
+    const isClosable = renamed("Alert", "isClosable", "closable", legacyIsClosable, rawIsClosable);
+    const isVisible = renamed("Alert", "isVisible", "visible", legacyIsVisible, rawIsVisible);
     const [open, setOpen] = useState(true);
     if (!(isVisible ?? open)) return null;
 

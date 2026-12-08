@@ -3,6 +3,7 @@ import "./styles.css";
 import React, { forwardRef, useId, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
+import { itemDisabled, renamed } from "../../utils/deprecate";
 
 export type AccordionVariant = "light" | "bordered" | "splitted" | "shadow";
 export type AccordionSelectionMode = "single" | "multiple";
@@ -21,6 +22,8 @@ export interface AccordionItemProps {
   startContent?: React.ReactNode;
   /** Panel content. */
   children?: React.ReactNode;
+  disabled?: boolean;
+  /** @deprecated Use `disabled`. Removed in 1.0. */
   isDisabled?: boolean;
 }
 
@@ -40,7 +43,11 @@ export interface AccordionProps {
   onExpandedChange?: (keys: string[]) => void;
   variant?: AccordionVariant;
   /** Less padding, for dense layouts. */
+  compact?: boolean;
+  /** @deprecated Use `compact`. Removed in 1.0. */
   isCompact?: boolean;
+  disabled?: boolean;
+  /** @deprecated Use `disabled`. Removed in 1.0. */
   isDisabled?: boolean;
   /** Mount every panel up front (by default a panel mounts the first time it opens). */
   keepContentMounted?: boolean;
@@ -87,8 +94,10 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
     defaultExpandedKeys = [],
     onExpandedChange,
     variant = "light",
-    isCompact = false,
-    isDisabled = false,
+    compact: rawIsCompact = false,
+    isCompact: legacyIsCompact,
+    disabled: rawIsDisabled = false,
+    isDisabled: legacyIsDisabled,
     keepContentMounted = false,
     headingLevel = 3,
     hideIndicator = false,
@@ -97,6 +106,14 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
   },
   ref,
 ) {
+  const isCompact = renamed("Accordion", "isCompact", "compact", legacyIsCompact, rawIsCompact);
+  const isDisabled = renamed(
+    "Accordion",
+    "isDisabled",
+    "disabled",
+    legacyIsDisabled,
+    rawIsDisabled,
+  );
   const items = React.Children.toArray(children)
     .filter(
       (c): c is React.ReactElement<AccordionItemProps> =>
@@ -120,7 +137,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
   // Up/Down/Home/End move between headers (WAI-ARIA accordion pattern)
   const onKeyDown = (e: React.KeyboardEvent, index: number) => {
     const usable = items
-      .map((it, i) => (!isDisabled && !it.isDisabled ? i : -1))
+      .map((it, i) => (!isDisabled && !itemDisabled("AccordionItem", it) ? i : -1))
       .filter((i) => i >= 0);
     const pos = usable.indexOf(index);
     const target =
@@ -153,7 +170,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
     >
       {items.map((it, i) => {
         const isOpen = open.includes(it.id);
-        const disabled = isDisabled || it.isDisabled;
+        const disabled = isDisabled || itemDisabled("AccordionItem", it);
         const triggerId = `${baseId}-trigger-${it.id}`;
         const panelId = `${baseId}-panel-${it.id}`;
         return (

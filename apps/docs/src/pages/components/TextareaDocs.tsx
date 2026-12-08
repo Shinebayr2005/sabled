@@ -15,11 +15,11 @@ const TextareaDocs = () => {
             "size",
             "radius",
             "resize",
-            "isInvalid",
-            "isDisabled",
-            "isReadOnly",
-            "isRequired",
-            "isClearable",
+            "invalid",
+            "disabled",
+            "readOnly",
+            "required",
+            "clearable",
           ]}
           fixedProps={{ label: "Message", placeholder: "Write something…" }}
           fixedCode={['label="Message"', 'placeholder="Write something…"']}
@@ -70,18 +70,18 @@ const TextareaDocs = () => {
         <SubSection title="Required">
           <Example
             className="max-w-md"
-            code={`<Textarea label="Bio" isRequired placeholder="Tell us about yourself" />`}
+            code={`<Textarea label="Bio" required placeholder="Tell us about yourself" />`}
           >
-            <Textarea label="Bio" isRequired placeholder="Tell us about yourself" />
+            <Textarea label="Bio" required placeholder="Tell us about yourself" />
           </Example>
         </SubSection>
 
         <SubSection title="Disabled">
           <Example
             className="max-w-md"
-            code={`<Textarea label="Disabled" isDisabled placeholder="Cannot edit" />`}
+            code={`<Textarea label="Disabled" disabled placeholder="Cannot edit" />`}
           >
-            <Textarea label="Disabled" isDisabled placeholder="Cannot edit" />
+            <Textarea label="Disabled" disabled placeholder="Cannot edit" />
           </Example>
         </SubSection>
 
@@ -90,14 +90,14 @@ const TextareaDocs = () => {
             className="max-w-md"
             code={`<Textarea
   label="Comment"
-  isInvalid
+  invalid
   errorMessage="Comment must be at least 10 characters"
   placeholder="Enter your comment"
 />`}
           >
             <Textarea
               label="Comment"
-              isInvalid
+              invalid
               errorMessage="Comment must be at least 10 characters"
               placeholder="Enter your comment"
             />
@@ -147,19 +147,19 @@ const TextareaDocs = () => {
               description: "Error message to display",
             },
             {
-              name: "isInvalid",
+              name: "invalid",
               type: "boolean",
               default: "false",
               description: "Shows error state",
             },
             {
-              name: "isRequired",
+              name: "required",
               type: "boolean",
               default: "false",
               description: "Marks as required",
             },
             {
-              name: "isDisabled",
+              name: "disabled",
               type: "boolean",
               default: "false",
               description: "Disables the textarea",

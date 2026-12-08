@@ -12,7 +12,7 @@ function ModalHarness() {
         Open
       </button>
       <button type="button">Behind</button>
-      <Modal isOpen={open} onClose={() => setOpen(false)} title="Settings">
+      <Modal open={open} onClose={() => setOpen(false)} title="Settings">
         <input aria-label="Name" />
         <button type="button">Save</button>
       </Modal>

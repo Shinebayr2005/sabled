@@ -9,6 +9,7 @@ import { useDismiss } from "../../hooks/useDismiss";
 import { useFloating } from "../../hooks/useFloating";
 import Calendar, { type CalendarProps } from "./Calendar";
 import type { SbSize } from "../../utils/props";
+import { renamed } from "../../utils/deprecate";
 
 export type DatePickerVariant = "flat" | "bordered" | "faded";
 
@@ -29,16 +30,26 @@ export interface DatePickerProps extends Pick<
   placeholder?: string;
   /** How the date is written in the field. */
   formatOptions?: Intl.DateTimeFormatOptions;
+  invalid?: boolean;
+  /** @deprecated Use `invalid`. Removed in 1.0. */
   isInvalid?: boolean;
+  disabled?: boolean;
+  /** @deprecated Use `disabled`. Removed in 1.0. */
   isDisabled?: boolean;
+  required?: boolean;
+  /** @deprecated Use `required`. Removed in 1.0. */
   isRequired?: boolean;
   /** Show a button that empties the field. */
+  clearable?: boolean;
+  /** @deprecated Use `clearable`. Removed in 1.0. */
   isClearable?: boolean;
   /** Form name; submits the date as `YYYY-MM-DD`. */
   name?: string;
   variant?: DatePickerVariant;
   size?: SbSize;
   /** Controlled open state of the calendar. */
+  open?: boolean;
+  /** @deprecated Use `open`. Removed in 1.0. */
   isOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
   className?: string;
@@ -82,14 +93,19 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
     errorMessage: errorMessageProp,
     placeholder = "Select a date",
     formatOptions = { year: "numeric", month: "short", day: "numeric" },
-    isInvalid: isInvalidProp = false,
-    isDisabled = false,
-    isRequired = false,
-    isClearable = true,
+    invalid: rawIsInvalidProp = false,
+    isInvalid: legacyIsInvalid,
+    disabled: rawIsDisabled = false,
+    isDisabled: legacyIsDisabled,
+    required: rawIsRequired = false,
+    isRequired: legacyIsRequired,
+    clearable: rawIsClearable = true,
+    isClearable: legacyIsClearable,
     name,
     variant = "flat",
     size = "md",
-    isOpen,
+    open: rawIsOpen,
+    isOpen: legacyIsOpen,
     onOpenChange,
     minValue,
     maxValue,
@@ -102,6 +118,35 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
   },
   ref,
 ) {
+  const isInvalidProp = renamed(
+    "DatePicker",
+    "isInvalid",
+    "invalid",
+    legacyIsInvalid,
+    rawIsInvalidProp,
+  );
+  const isDisabled = renamed(
+    "DatePicker",
+    "isDisabled",
+    "disabled",
+    legacyIsDisabled,
+    rawIsDisabled,
+  );
+  const isRequired = renamed(
+    "DatePicker",
+    "isRequired",
+    "required",
+    legacyIsRequired,
+    rawIsRequired,
+  );
+  const isClearable = renamed(
+    "DatePicker",
+    "isClearable",
+    "clearable",
+    legacyIsClearable,
+    rawIsClearable,
+  );
+  const isOpen = renamed("DatePicker", "isOpen", "open", legacyIsOpen, rawIsOpen);
   const field = useFormField(name);
   const isInvalid = isInvalidProp || !!field.error;
   const errorMessage = field.error ?? errorMessageProp;

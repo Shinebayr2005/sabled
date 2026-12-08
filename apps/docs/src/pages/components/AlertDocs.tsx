@@ -12,8 +12,8 @@ const Closable = () => {
       color="success"
       title="Changes saved"
       description="Your profile is now visible to your team."
-      isClosable
-      isVisible={visible}
+      closable
+      visible={visible}
       onClose={() => setVisible(false)}
     />
   ) : (
@@ -29,7 +29,7 @@ const AlertDocs = () => (
       <Playground
         of="Alert"
         component={Alert as never}
-        include={["variant", "color", "radius", "hideIcon", "isClosable"]}
+        include={["variant", "color", "radius", "hideIcon", "closable"]}
         fixedProps={{ title: "Heads up", description: "Your trial ends in 3 days." }}
         fixedCode={['title="Heads up"', 'description="Your trial ends in 3 days."']}
         frame={(node) => <div className="w-full max-w-md">{node}</div>}
@@ -109,10 +109,9 @@ const AlertDocs = () => (
 
     <Section title="Closable">
       <p className="leading-relaxed text-ink-muted">
-        With <code className="prose-code">isClosable</code> the alert hides itself. Pass{" "}
-        <code className="prose-code">isVisible</code> and{" "}
-        <code className="prose-code">onClose</code> to control it yourself, for example to remember
-        that it was dismissed.
+        With <code className="prose-code">closable</code> the alert hides itself. Pass{" "}
+        <code className="prose-code">visible</code> and <code className="prose-code">onClose</code>{" "}
+        to control it yourself, for example to remember that it was dismissed.
       </p>
       <Example
         code={`const [visible, setVisible] = useState(true);
@@ -121,8 +120,8 @@ const AlertDocs = () => (
   color="success"
   title="Changes saved"
   description="Your profile is now visible to your team."
-  isClosable
-  isVisible={visible}
+  closable
+  visible={visible}
   onClose={() => setVisible(false)}
 />`}
       >

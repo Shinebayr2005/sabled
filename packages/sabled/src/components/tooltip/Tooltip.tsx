@@ -3,6 +3,7 @@ import "./styles.css";
 import React, { useState, useRef, useEffect, useId } from "react";
 import Portal from "../../utils/Portal";
 import { useAnchorRect } from "../../hooks/useAnchorRect";
+import { renamed } from "../../utils/deprecate";
 
 type TooltipPlacement = "top" | "bottom" | "left" | "right";
 type TooltipAnimation = "scale" | "fade" | "slide" | "bounce";
@@ -28,11 +29,15 @@ interface TooltipProps {
   variant?: TooltipVariant;
   size?: TooltipSize;
   className?: string;
+  disabled?: boolean;
+  /** @deprecated Use `disabled`. Removed in 1.0. */
   isDisabled?: boolean;
   maxWidth?: string;
   animationDuration?: number;
   exitDuration?: number;
   /** Controlled open state. */
+  open?: boolean;
+  /** @deprecated Use `open`. Removed in 1.0. */
   isOpen?: boolean;
   /** Initial open state when uncontrolled. */
   defaultOpen?: boolean;
@@ -57,16 +62,20 @@ const Tooltip: React.FC<TooltipProps> = ({
   size = "md",
   className = "",
   classNames,
-  isDisabled = false,
+  disabled: rawIsDisabled = false,
+  isDisabled: legacyIsDisabled,
   maxWidth = "210px",
   animationDuration,
   exitDuration,
-  isOpen,
+  open: rawIsOpen,
+  isOpen: legacyIsOpen,
   defaultOpen = false,
   onOpenChange,
   trigger = "hover",
   offset = 8,
 }) => {
+  const isDisabled = renamed("Tooltip", "isDisabled", "disabled", legacyIsDisabled, rawIsDisabled);
+  const isOpen = renamed("Tooltip", "isOpen", "open", legacyIsOpen, rawIsOpen);
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
   const open = !isDisabled && (isOpen ?? internalOpen);
   const setOpen = (next: boolean) => {

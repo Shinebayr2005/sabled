@@ -3,6 +3,7 @@ import "./styles.css";
 import React, { forwardRef } from "react";
 import { cx } from "../../utils/cx";
 import type { SbColor, SbSize } from "../../utils/props";
+import { renamed } from "../../utils/deprecate";
 
 export type ChipVariant = "solid" | "flat" | "bordered" | "dot";
 export type ChipColor = SbColor;
@@ -28,6 +29,8 @@ export interface ChipProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, "
   onClose?: (e: React.MouseEvent<HTMLButtonElement>) => void;
   /** Accessible name of the close button. */
   closeLabel?: string;
+  disabled?: boolean;
+  /** @deprecated Use `disabled`. Removed in 1.0. */
   isDisabled?: boolean;
   /** Extra classes for inner parts (`className` styles the chip itself). */
   classNames?: Partial<Record<ChipSlot, string>>;
@@ -109,55 +112,59 @@ const Chip = forwardRef<HTMLSpanElement, ChipProps>(
       avatar,
       onClose,
       closeLabel = "Remove",
-      isDisabled = false,
+      disabled: rawIsDisabled = false,
+      isDisabled: legacyIsDisabled,
       className,
       classNames,
       ...props
     },
     ref,
-  ) => (
-    <span
-      ref={ref}
-      aria-disabled={isDisabled || undefined}
-      className={cx(
-        "sb inline-flex max-w-full shrink-0 items-center whitespace-nowrap font-medium",
-        sizeClass[size],
-        radiusClass[radius],
-        variant === "dot"
-          ? "border-2 border-default-200 text-foreground"
-          : variantClass[variant][color],
-        isDisabled && "pointer-events-none opacity-50",
-        className,
-        classNames?.base,
-      )}
-      {...props}
-    >
-      {avatar && <span className={cx("flex shrink-0", avatarSize[size])}>{avatar}</span>}
-      {variant === "dot" && (
-        <span
-          aria-hidden
-          className={cx("size-2 shrink-0 rounded-full", dotClass[color], classNames?.dot)}
-        />
-      )}
-      {startContent}
-      <span className={cx("truncate", classNames?.content)}>{children}</span>
-      {endContent}
-      {onClose && (
-        <button
-          type="button"
-          aria-label={closeLabel}
-          disabled={isDisabled}
-          onClick={onClose}
-          className={cx(
-            "-mr-1 inline-flex shrink-0 items-center justify-center rounded-full p-0.5 opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-focus",
-            classNames?.closeButton,
-          )}
-        >
-          <CloseIcon />
-        </button>
-      )}
-    </span>
-  ),
+  ) => {
+    const isDisabled = renamed("Chip", "isDisabled", "disabled", legacyIsDisabled, rawIsDisabled);
+    return (
+      <span
+        ref={ref}
+        aria-disabled={isDisabled || undefined}
+        className={cx(
+          "sb inline-flex max-w-full shrink-0 items-center whitespace-nowrap font-medium",
+          sizeClass[size],
+          radiusClass[radius],
+          variant === "dot"
+            ? "border-2 border-default-200 text-foreground"
+            : variantClass[variant][color],
+          isDisabled && "pointer-events-none opacity-50",
+          className,
+          classNames?.base,
+        )}
+        {...props}
+      >
+        {avatar && <span className={cx("flex shrink-0", avatarSize[size])}>{avatar}</span>}
+        {variant === "dot" && (
+          <span
+            aria-hidden
+            className={cx("size-2 shrink-0 rounded-full", dotClass[color], classNames?.dot)}
+          />
+        )}
+        {startContent}
+        <span className={cx("truncate", classNames?.content)}>{children}</span>
+        {endContent}
+        {onClose && (
+          <button
+            type="button"
+            aria-label={closeLabel}
+            disabled={isDisabled}
+            onClick={onClose}
+            className={cx(
+              "-mr-1 inline-flex shrink-0 items-center justify-center rounded-full p-0.5 opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-focus",
+              classNames?.closeButton,
+            )}
+          >
+            <CloseIcon />
+          </button>
+        )}
+      </span>
+    );
+  },
 );
 
 Chip.displayName = "Chip";

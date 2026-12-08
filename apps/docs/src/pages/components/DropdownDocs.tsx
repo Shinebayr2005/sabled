@@ -58,7 +58,7 @@ const DropdownDocs = () => (
       <Playground
         of="Dropdown"
         component={Dropdown as never}
-        include={["placement", "selectionMode", "isDisabled"]}
+        include={["placement", "selectionMode", "disabled"]}
         fixedProps={{
           items: [
             { key: "new", label: "New file", shortcut: "⌘N" },
@@ -66,10 +66,10 @@ const DropdownDocs = () => (
             { type: "divider" },
             { key: "delete", label: "Delete file", color: "danger" },
           ],
-          children: <Button>Actions</Button>,
+          children: <Button>File</Button>,
         }}
         fixedCode={["items={items}"]}
-        childrenCode="<Button>Actions</Button>"
+        childrenCode="<Button>File</Button>"
       />
     </Section>
 
@@ -232,7 +232,7 @@ const DropdownDocs = () => (
         code={`<Dropdown
   items={[
     { key: "edit", label: "Edit" },
-    { key: "archive", label: "Archive", isDisabled: true },
+    { key: "archive", label: "Archive", disabled: true },
     { key: "delete", label: "Delete", color: "danger" },
   ]}
 >
@@ -242,7 +242,7 @@ const DropdownDocs = () => (
         <Dropdown
           items={[
             { key: "edit", label: "Edit" },
-            { key: "archive", label: "Archive", isDisabled: true },
+            { key: "archive", label: "Archive", disabled: true },
             { key: "delete", label: "Delete", color: "danger" },
           ]}
         >
@@ -274,7 +274,7 @@ const DropdownDocs = () => (
             type: '"default" | "danger"',
             description: "danger for destructive actions.",
           },
-          { name: "isDisabled", type: "boolean", description: "Shown but can't be chosen." },
+          { name: "disabled", type: "boolean", description: "Shown but can't be chosen." },
           {
             name: "textValue",
             type: "string",

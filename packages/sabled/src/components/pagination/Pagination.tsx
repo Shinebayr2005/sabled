@@ -4,6 +4,7 @@ import React, { forwardRef } from "react";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import type { SbColor, SbSize } from "../../utils/props";
+import { renamed } from "../../utils/deprecate";
 
 export type PaginationVariant = "flat" | "bordered" | "light";
 export type PaginationColor = SbColor;
@@ -28,11 +29,15 @@ export interface PaginationProps {
   /** Show Previous and Next buttons. */
   showControls?: boolean;
   /** Join the buttons into one group. */
+  compact?: boolean;
+  /** @deprecated Use `compact`. Removed in 1.0. */
   isCompact?: boolean;
   variant?: PaginationVariant;
   color?: PaginationColor;
   size?: PaginationSize;
   radius?: PaginationRadius;
+  disabled?: boolean;
+  /** @deprecated Use `disabled`. Removed in 1.0. */
   isDisabled?: boolean;
   /** Accessible name of the navigation landmark. */
   "aria-label"?: string;
@@ -117,18 +122,28 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
     siblings = 1,
     boundaries = 1,
     showControls = true,
-    isCompact = false,
+    compact: rawIsCompact = false,
+    isCompact: legacyIsCompact,
     variant = "flat",
     color = "primary",
     size = "md",
     radius = "md",
-    isDisabled = false,
+    disabled: rawIsDisabled = false,
+    isDisabled: legacyIsDisabled,
     "aria-label": ariaLabel = "Pagination",
     className,
     classNames,
   },
   ref,
 ) {
+  const isCompact = renamed("Pagination", "isCompact", "compact", legacyIsCompact, rawIsCompact);
+  const isDisabled = renamed(
+    "Pagination",
+    "isDisabled",
+    "disabled",
+    legacyIsDisabled,
+    rawIsDisabled,
+  );
   const pages = Math.max(1, Math.floor(total));
   const [raw, setPage] = useControllable(pageProp, defaultPage, onChange);
   const page = Math.min(Math.max(1, raw), pages);

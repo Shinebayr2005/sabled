@@ -17,11 +17,11 @@ const InputDocs = () => {
             "label",
             "description",
             "errorMessage",
-            "isInvalid",
-            "isDisabled",
-            "isReadOnly",
-            "isRequired",
-            "isClearable",
+            "invalid",
+            "disabled",
+            "readOnly",
+            "required",
+            "clearable",
           ]}
           initial={{ label: "Email" }}
           fixedProps={{ placeholder: "you@example.com" }}
@@ -101,27 +101,27 @@ const InputDocs = () => {
         <SubSection title="Required">
           <Example
             className="max-w-md"
-            code={`<Input label="Required Field" isRequired placeholder="This field is required" />`}
+            code={`<Input label="Required Field" required placeholder="This field is required" />`}
           >
-            <Input label="Required Field" isRequired placeholder="This field is required" />
+            <Input label="Required Field" required placeholder="This field is required" />
           </Example>
         </SubSection>
 
         <SubSection title="Disabled">
           <Example
             className="max-w-md"
-            code={`<Input label="Disabled" isDisabled placeholder="This input is disabled" />`}
+            code={`<Input label="Disabled" disabled placeholder="This input is disabled" />`}
           >
-            <Input label="Disabled" isDisabled placeholder="This input is disabled" />
+            <Input label="Disabled" disabled placeholder="This input is disabled" />
           </Example>
         </SubSection>
 
         <SubSection title="Read Only">
           <Example
             className="max-w-md"
-            code={`<Input label="Read Only" isReadOnly value="This value cannot be changed" />`}
+            code={`<Input label="Read Only" readOnly value="This value cannot be changed" />`}
           >
-            <Input label="Read Only" isReadOnly value="This value cannot be changed" />
+            <Input label="Read Only" readOnly value="This value cannot be changed" />
           </Example>
         </SubSection>
 
@@ -130,14 +130,14 @@ const InputDocs = () => {
             className="max-w-md"
             code={`<Input
   label="Email"
-  isInvalid
+  invalid
   errorMessage="Please enter a valid email address"
   placeholder="Invalid input"
 />`}
           >
             <Input
               label="Email"
-              isInvalid
+              invalid
               errorMessage="Please enter a valid email address"
               placeholder="Invalid input"
             />
@@ -274,25 +274,25 @@ const InputDocs = () => {
               description: "Error message to display",
             },
             {
-              name: "isInvalid",
+              name: "invalid",
               type: "boolean",
               default: "false",
               description: "Shows error state",
             },
             {
-              name: "isRequired",
+              name: "required",
               type: "boolean",
               default: "false",
               description: "Marks field as required",
             },
             {
-              name: "isDisabled",
+              name: "disabled",
               type: "boolean",
               default: "false",
               description: "Disables the input",
             },
             {
-              name: "isReadOnly",
+              name: "readOnly",
               type: "boolean",
               default: "false",
               description: "Makes input read-only",

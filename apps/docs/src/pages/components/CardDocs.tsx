@@ -14,11 +14,11 @@ const CardDocs = () => {
             "shadow",
             "radius",
             "size",
-            "isHoverable",
-            "isPressable",
-            "isBlurred",
-            "isLoading",
-            "isDisabled",
+            "hoverable",
+            "pressable",
+            "blurred",
+            "loading",
+            "disabled",
           ]}
           children="Cards group content and actions about one subject."
           fixedProps={{ title: "Card title" }}
@@ -145,12 +145,12 @@ const CardDocs = () => {
       <Section title="Interactive Cards">
         <SubSection title="Hoverable">
           <Example
-            code={`<Card isHoverable className="max-w-sm p-4">
+            code={`<Card hoverable className="max-w-sm p-4">
   <h4 className="font-semibold mb-2">Hover me</h4>
   <p className="text-sm text-gray-600">This card lifts on hover</p>
 </Card>`}
           >
-            <Card isHoverable className="max-w-sm p-4">
+            <Card hoverable className="max-w-sm p-4">
               <h4 className="font-semibold mb-2">Hover me</h4>
               <p className="text-sm text-ink-muted">This card lifts on hover</p>
             </Card>
@@ -159,12 +159,12 @@ const CardDocs = () => {
 
         <SubSection title="Pressable">
           <Example
-            code={`<Card isPressable onClick={() => alert('Clicked!')}>
+            code={`<Card pressable onClick={() => alert('Clicked!')}>
   <h4>Click me</h4>
   <p>This card is clickable</p>
 </Card>`}
           >
-            <Card isPressable onClick={() => alert("Card clicked!")} className="max-w-sm p-4">
+            <Card pressable onClick={() => alert("Card clicked!")} className="max-w-sm p-4">
               <h4 className="font-semibold mb-2">Click me</h4>
               <p className="text-sm text-ink-muted">This card is clickable</p>
             </Card>
@@ -212,14 +212,14 @@ const CardDocs = () => {
       <Section title="Blurred Card">
         <Example
           className="bg-linear-to-r from-purple-400 to-pink-400 p-8 rounded-xl"
-          code={`<Card isBlurred className="max-w-sm p-4">
+          code={`<Card blurred className="max-w-sm p-4">
   <h4 className="font-semibold mb-2">Blurred Card</h4>
   <p className="text-sm text-gray-600">
     This card has a blur effect that shows the background through.
   </p>
 </Card>`}
         >
-          <Card isBlurred className="max-w-sm p-4">
+          <Card blurred className="max-w-sm p-4">
             <h4 className="font-semibold mb-2">Blurred Card</h4>
             <p className="text-sm text-ink-muted">
               This card has a blur effect that shows the background through.
@@ -257,19 +257,19 @@ const CardDocs = () => {
               description: "Shadow size for shadow variant",
             },
             {
-              name: "isHoverable",
+              name: "hoverable",
               type: "boolean",
               default: "false",
               description: "Adds hover animation",
             },
             {
-              name: "isPressable",
+              name: "pressable",
               type: "boolean",
               default: "false",
               description: "Makes card clickable",
             },
             {
-              name: "isBlurred",
+              name: "blurred",
               type: "boolean",
               default: "false",
               description: "Adds backdrop blur",

@@ -3,6 +3,7 @@ import "./styles.css";
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
+import { renamed } from "../../utils/deprecate";
 
 export type SortDirection = "ascending" | "descending";
 
@@ -54,12 +55,20 @@ export interface TableProps<T> {
   disabledKeys?: string[];
   /** Called when a row is clicked (when rows aren't selectable) or Enter is pressed on it. */
   onRowAction?: (key: string, row: T) => void;
+  loading?: boolean;
+  /** @deprecated Use `loading`. Removed in 1.0. */
   isLoading?: boolean;
   /** Shown when there are no rows. */
   emptyContent?: React.ReactNode;
+  striped?: boolean;
+  /** @deprecated Use `striped`. Removed in 1.0. */
   isStriped?: boolean;
+  compact?: boolean;
+  /** @deprecated Use `compact`. Removed in 1.0. */
   isCompact?: boolean;
   /** Keep the header visible while the rows scroll (give the table a max height). */
+  stickyHeader?: boolean;
+  /** @deprecated Use `stickyHeader`. Removed in 1.0. */
   isHeaderSticky?: boolean;
   /** Drop the card around the table. */
   removeWrapper?: boolean;
@@ -116,15 +125,29 @@ function Table<T extends object>({
   onSelectionChange,
   disabledKeys = [],
   onRowAction,
-  isLoading = false,
+  loading: rawIsLoading = false,
+  isLoading: legacyIsLoading,
   emptyContent = "No data",
-  isStriped = false,
-  isCompact = false,
-  isHeaderSticky = false,
+  striped: rawIsStriped = false,
+  isStriped: legacyIsStriped,
+  compact: rawIsCompact = false,
+  isCompact: legacyIsCompact,
+  stickyHeader: rawIsHeaderSticky = false,
+  isHeaderSticky: legacyIsHeaderSticky,
   removeWrapper = false,
   className,
   classNames,
 }: TableProps<T>) {
+  const isLoading = renamed("SortIcon", "isLoading", "loading", legacyIsLoading, rawIsLoading);
+  const isStriped = renamed("SortIcon", "isStriped", "striped", legacyIsStriped, rawIsStriped);
+  const isCompact = renamed("SortIcon", "isCompact", "compact", legacyIsCompact, rawIsCompact);
+  const isHeaderSticky = renamed(
+    "SortIcon",
+    "isHeaderSticky",
+    "stickyHeader",
+    legacyIsHeaderSticky,
+    rawIsHeaderSticky,
+  );
   const [sort, setSort] = useControllable<SortDescriptor | null>(
     sortDescriptor,
     defaultSortDescriptor,

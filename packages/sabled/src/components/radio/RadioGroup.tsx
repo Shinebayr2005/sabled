@@ -12,8 +12,7 @@ import {
   type RadioGroupSize,
   type RadioGroupVariant,
 } from "./context";
-
-export { useOptionalRadioGroup, useRadioGroup } from "./context";
+import { itemDisabled, renamed } from "../../utils/deprecate";
 
 /** Inner parts of RadioGroup that `classNames` can style. */
 export type RadioGroupSlot = "base" | "label" | "wrapper" | "description" | "errorMessage";
@@ -23,10 +22,12 @@ export interface RadioGroupOption {
   value: string;
   label: React.ReactNode;
   description?: string;
+  disabled?: boolean;
+  /** @deprecated Use `disabled`. Removed in 1.0. */
   isDisabled?: boolean;
 }
 
-interface RadioGroupProps {
+export interface RadioGroupProps {
   /** Extra classes for inner parts. */
   classNames?: Partial<Record<RadioGroupSlot, string>>;
   children?: React.ReactNode;
@@ -43,9 +44,13 @@ interface RadioGroupProps {
   color?: RadioGroupColor;
   variant?: RadioGroupVariant;
   disabled?: boolean;
-  /** Alias of `disabled`, matching the other form components. */
+  /** @deprecated Use `disabled`. Removed in 1.0. */
   isDisabled?: boolean;
+  invalid?: boolean;
+  /** @deprecated Use `invalid`. Removed in 1.0. */
   isInvalid?: boolean;
+  required?: boolean;
+  /** @deprecated Use `required`. Removed in 1.0. */
   isRequired?: boolean;
   label?: React.ReactNode;
   description?: React.ReactNode;
@@ -66,10 +71,12 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGro
     size = "md",
     color = "primary",
     variant = "solid",
-    disabled: disabledProp = false,
-    isDisabled = false,
-    isInvalid: isInvalidProp = false,
-    isRequired = false,
+    disabled: rawDisabledProp = false,
+    isDisabled: legacyIsDisabled,
+    invalid: rawIsInvalidProp = false,
+    isInvalid: legacyIsInvalid,
+    required: rawIsRequired = false,
+    isRequired: legacyIsRequired,
     label,
     description,
     errorMessage: errorMessageProp,
@@ -78,7 +85,28 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGro
   },
   ref,
 ) {
-  const disabled = disabledProp || isDisabled;
+  const disabledProp = renamed(
+    "RadioGroup",
+    "isDisabled",
+    "disabled",
+    legacyIsDisabled,
+    rawDisabledProp,
+  );
+  const isInvalidProp = renamed(
+    "RadioGroup",
+    "isInvalid",
+    "invalid",
+    legacyIsInvalid,
+    rawIsInvalidProp,
+  );
+  const isRequired = renamed(
+    "RadioGroup",
+    "isRequired",
+    "required",
+    legacyIsRequired,
+    rawIsRequired,
+  );
+  const disabled = disabledProp;
   const field = useFormField(name);
   const isInvalid = isInvalidProp || !!field.error;
   const errorMessage = field.error ?? errorMessageProp;
@@ -194,7 +222,7 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGro
                 key={o.value}
                 value={o.value}
                 description={o.description}
-                isDisabled={o.isDisabled}
+                disabled={itemDisabled("RadioGroup", o)}
               >
                 {o.label}
               </Radio>

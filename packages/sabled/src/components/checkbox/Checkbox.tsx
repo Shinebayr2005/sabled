@@ -4,6 +4,7 @@ import React, { forwardRef, useEffect, useId, useImperativeHandle, useRef } from
 import { useCheckboxGroup } from "./context";
 import { useFormField } from "../form/context";
 import { toLegacySize, type SbColor, type SbLegacySize, type SbSize } from "../../utils/props";
+import { legacySize, renamed } from "../../utils/deprecate";
 
 export type CheckboxSize = SbSize | SbLegacySize;
 export type CheckboxColor = SbColor;
@@ -21,16 +22,26 @@ export interface CheckboxProps extends Omit<
   /** Label content, like Radio and Switch (`label` wins when both are set). */
   children?: React.ReactNode;
   indeterminate?: boolean;
+  /** Marks the checkbox as invalid: red styling and `aria-invalid`. */
+  invalid?: boolean;
+  /** @deprecated Use `invalid`. Removed in 1.0. */
   error?: boolean;
-  /** Alias of `error`. */
+  /** @deprecated Use `invalid`. Removed in 1.0. */
   isInvalid?: boolean;
-  /** Alias of `disabled`. */
+  disabled?: boolean;
+  /** @deprecated Use `disabled`. Removed in 1.0. */
   isDisabled?: boolean;
   /** Called with the new checked state (simpler than onChange's event). */
   onValueChange?: (checked: boolean) => void;
   /** Extra classes for inner parts (`className` styles the input itself). */
   classNames?: Partial<Record<CheckboxSlot, string>>;
+  /** Help text under the label. */
+  description?: React.ReactNode;
+  /** Shown under the label when `invalid`. */
+  errorMessage?: React.ReactNode;
+  /** @deprecated Use `description`. Removed in 1.0. */
   helperText?: string;
+  /** @deprecated Use `errorMessage`. Removed in 1.0. */
   errorText?: string;
 }
 
@@ -42,16 +53,19 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       label: labelProp,
       children,
       indeterminate = false,
-      error: errorProp = false,
-      isInvalid = false,
-      isDisabled = false,
+      error: legacyError,
+      invalid: rawIsInvalid = false,
+      isInvalid: legacyIsInvalid,
+      disabled: rawIsDisabled = false,
+      isDisabled: legacyIsDisabled,
+      description,
+      errorMessage: errorMessageProp,
       onValueChange,
       onChange,
       classNames,
-      helperText,
-      errorText,
+      helperText: legacyHelperText,
+      errorText: legacyErrorText,
       className = "",
-      disabled: disabledProp = false,
       checked: checkedOwn,
       name,
       id,
@@ -59,17 +73,45 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     },
     ref,
   ) => {
+    const isInvalid = renamed(
+      "Checkbox",
+      "error",
+      "invalid",
+      legacyError,
+      renamed("Checkbox", "isInvalid", "invalid", legacyIsInvalid, rawIsInvalid),
+    );
+    const helperText = renamed(
+      "Checkbox",
+      "helperText",
+      "description",
+      legacyHelperText,
+      description,
+    );
+    const errorText = renamed(
+      "Checkbox",
+      "errorText",
+      "errorMessage",
+      legacyErrorText,
+      errorMessageProp,
+    );
+    const isDisabled = renamed(
+      "Checkbox",
+      "isDisabled",
+      "disabled",
+      legacyIsDisabled,
+      rawIsDisabled,
+    );
     const label = labelProp ?? children;
     // inside a CheckboxGroup, the group owns checked state, name and look
     const group = useCheckboxGroup();
     const own = props.value === undefined ? undefined : String(props.value);
     const checked = group && own !== undefined ? group.value.includes(own) : checkedOwn;
     const color = colorOwn ?? group?.color ?? "primary";
-    const size = toLegacySize<SbLegacySize>(sizeOwn ?? group?.size ?? "md");
+    const size = toLegacySize<SbLegacySize>(legacySize("Checkbox", sizeOwn) ?? group?.size ?? "md");
     // on its own inside a <Form> (e.g. "I accept the terms"), it shows its own error
     const field = useFormField(group ? undefined : name);
-    const error = errorProp || isInvalid || !!group?.isInvalid || !!field.error;
-    const disabled = disabledProp || isDisabled || !!group?.isDisabled;
+    const error = isInvalid || !!group?.isInvalid || !!field.error;
+    const disabled = isDisabled || !!group?.isDisabled;
     const innerRef = useRef<HTMLInputElement>(null);
     useImperativeHandle(ref, () => innerRef.current as HTMLInputElement);
 

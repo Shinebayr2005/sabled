@@ -3,6 +3,7 @@ import "./styles.css";
 import React, { forwardRef, useId, useState } from "react";
 import { cx } from "../../utils/cx";
 import type { SbColor, SbSize } from "../../utils/props";
+import { renamed } from "../../utils/deprecate";
 
 export type SwitchColor = SbColor;
 export type SwitchSize = SbSize;
@@ -19,15 +20,23 @@ export interface SwitchProps extends Omit<
   /** Smaller text under the label. */
   description?: React.ReactNode;
   /** Controlled on/off state. `checked` works too. */
+  checked?: boolean;
+  /** @deprecated Use `checked`. Removed in 1.0. */
   isSelected?: boolean;
   /** Initial state when uncontrolled. `defaultChecked` works too. */
+  defaultChecked?: boolean;
+  /** @deprecated Use `defaultChecked`. Removed in 1.0. */
   defaultSelected?: boolean;
   /** Called with the new state (simpler than onChange's event). */
   onValueChange?: (selected: boolean) => void;
   color?: SwitchColor;
   size?: SwitchSize;
+  disabled?: boolean;
+  /** @deprecated Use `disabled`. Removed in 1.0. */
   isDisabled?: boolean;
   /** Shows a spinner in the thumb and ignores clicks, e.g. while saving. */
+  loading?: boolean;
+  /** @deprecated Use `loading`. Removed in 1.0. */
   isLoading?: boolean;
   /** Content inside the thumb; a function gets the current state. */
   thumbIcon?: React.ReactNode | ((selected: boolean) => React.ReactNode);
@@ -75,17 +84,21 @@ const Switch = forwardRef<HTMLInputElement, SwitchProps>(
     {
       children,
       description,
-      isSelected,
+      checked: rawIsSelected,
+      isSelected: legacyIsSelected,
       checked,
-      defaultSelected,
+      defaultChecked: rawDefaultSelected,
+      defaultSelected: legacyDefaultSelected,
       defaultChecked,
       onValueChange,
       onChange,
       color = "primary",
       size = "md",
-      isDisabled = false,
+      disabled: rawIsDisabled = false,
+      isDisabled: legacyIsDisabled,
       disabled,
-      isLoading = false,
+      loading: rawIsLoading = false,
+      isLoading: legacyIsLoading,
       thumbIcon,
       startContent,
       endContent,
@@ -96,6 +109,16 @@ const Switch = forwardRef<HTMLInputElement, SwitchProps>(
     },
     ref,
   ) => {
+    const isSelected = renamed("Switch", "isSelected", "checked", legacyIsSelected, rawIsSelected);
+    const defaultSelected = renamed(
+      "Switch",
+      "defaultSelected",
+      "defaultChecked",
+      legacyDefaultSelected,
+      rawDefaultSelected,
+    );
+    const isDisabled = renamed("Switch", "isDisabled", "disabled", legacyIsDisabled, rawIsDisabled);
+    const isLoading = renamed("Switch", "isLoading", "loading", legacyIsLoading, rawIsLoading);
     const [inner, setInner] = useState(Boolean(defaultSelected ?? defaultChecked));
     const controlled = isSelected ?? checked;
     const selected = controlled ?? inner;

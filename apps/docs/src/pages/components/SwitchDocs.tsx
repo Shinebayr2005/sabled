@@ -14,7 +14,7 @@ const Saving = () => {
     }, 900);
   };
   return (
-    <Switch isSelected={on} isLoading={saving} onValueChange={change}>
+    <Switch checked={on} loading={saving} onValueChange={change}>
       Email digests
     </Switch>
   );
@@ -47,7 +47,7 @@ const SwitchDocs = () => (
       <Playground
         of="Switch"
         component={Switch as never}
-        include={["color", "size", "isLoading", "isDisabled"]}
+        include={["color", "size", "loading", "disabled"]}
         children="Wi-Fi"
       />
     </Section>
@@ -55,10 +55,10 @@ const SwitchDocs = () => (
     <Section title="Basic Usage">
       <Example
         className="flex flex-col gap-4"
-        code={`<Switch defaultSelected>Wi-Fi</Switch>
+        code={`<Switch defaultChecked>Wi-Fi</Switch>
 <Switch>Bluetooth</Switch>`}
       >
-        <Switch defaultSelected>Wi-Fi</Switch>
+        <Switch defaultChecked>Wi-Fi</Switch>
         <Switch>Bluetooth</Switch>
       </Example>
       <Callout title="Switch or Checkbox?">
@@ -71,7 +71,7 @@ const SwitchDocs = () => (
       <Example
         code={`const [enabled, setEnabled] = useState(false);
 
-<Switch isSelected={enabled} onValueChange={setEnabled}>
+<Switch checked={enabled} onValueChange={setEnabled}>
   Two-factor authentication
 </Switch>`}
       >
@@ -94,15 +94,15 @@ const SwitchDocs = () => (
     <Section title="Colors">
       <Example
         className="flex flex-wrap gap-6"
-        code={`<Switch defaultSelected color="default" aria-label="Default" />
-<Switch defaultSelected color="primary" aria-label="Primary" />
-<Switch defaultSelected color="secondary" aria-label="Secondary" />
-<Switch defaultSelected color="success" aria-label="Success" />
-<Switch defaultSelected color="warning" aria-label="Warning" />
-<Switch defaultSelected color="danger" aria-label="Danger" />`}
+        code={`<Switch defaultChecked color="default" aria-label="Default" />
+<Switch defaultChecked color="primary" aria-label="Primary" />
+<Switch defaultChecked color="secondary" aria-label="Secondary" />
+<Switch defaultChecked color="success" aria-label="Success" />
+<Switch defaultChecked color="warning" aria-label="Warning" />
+<Switch defaultChecked color="danger" aria-label="Danger" />`}
       >
         {(["default", "primary", "secondary", "success", "warning", "danger"] as const).map((c) => (
-          <Switch key={c} defaultSelected color={c} aria-label={c} />
+          <Switch key={c} defaultChecked color={c} aria-label={c} />
         ))}
       </Example>
     </Section>
@@ -110,17 +110,17 @@ const SwitchDocs = () => (
     <Section title="Sizes">
       <Example
         className="flex flex-wrap items-center gap-6"
-        code={`<Switch size="sm" defaultSelected>Small</Switch>
-<Switch size="md" defaultSelected>Medium</Switch>
-<Switch size="lg" defaultSelected>Large</Switch>`}
+        code={`<Switch size="sm" defaultChecked>Small</Switch>
+<Switch size="md" defaultChecked>Medium</Switch>
+<Switch size="lg" defaultChecked>Large</Switch>`}
       >
-        <Switch size="sm" defaultSelected>
+        <Switch size="sm" defaultChecked>
           Small
         </Switch>
-        <Switch size="md" defaultSelected>
+        <Switch size="md" defaultChecked>
           Medium
         </Switch>
-        <Switch size="lg" defaultSelected>
+        <Switch size="lg" defaultChecked>
           Large
         </Switch>
       </Example>
@@ -128,8 +128,8 @@ const SwitchDocs = () => (
 
     <Section title="Loading">
       <p className="leading-relaxed text-ink-muted">
-        While the change is being saved, <code className="prose-code">isLoading</code> shows a
-        spinner in the thumb and ignores clicks, so the switch never shows a state the server hasn't
+        While the change is being saved, <code className="prose-code">loading</code> shows a spinner
+        in the thumb and ignores clicks, so the switch never shows a state the server hasn't
         accepted.
       </p>
       <Example
@@ -143,7 +143,7 @@ async function change(next) {
   setSaving(false);
 }
 
-<Switch isSelected={on} isLoading={saving} onValueChange={change}>
+<Switch checked={on} loading={saving} onValueChange={change}>
   Email digests
 </Switch>`}
       >
@@ -173,11 +173,11 @@ async function change(next) {
     <Section title="Disabled">
       <Example
         className="flex flex-col gap-4"
-        code={`<Switch isDisabled>Managed by your organization</Switch>
-<Switch isDisabled defaultSelected>Backups</Switch>`}
+        code={`<Switch disabled>Managed by your organization</Switch>
+<Switch disabled defaultChecked>Backups</Switch>`}
       >
-        <Switch isDisabled>Managed by your organization</Switch>
-        <Switch isDisabled defaultSelected>
+        <Switch disabled>Managed by your organization</Switch>
+        <Switch disabled defaultChecked>
           Backups
         </Switch>
       </Example>
@@ -199,7 +199,7 @@ const ControlledDemo = () => {
   const [enabled, setEnabled] = useState(false);
   return (
     <div className="flex flex-col gap-2">
-      <Switch isSelected={enabled} onValueChange={setEnabled}>
+      <Switch checked={enabled} onValueChange={setEnabled}>
         Two-factor authentication
       </Switch>
       <p className="text-sm text-ink-muted">{enabled ? "On" : "Off"}</p>

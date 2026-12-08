@@ -7,7 +7,7 @@ const ShareForm = () => {
   const [open, setOpen] = useState(false);
   return (
     <Popover
-      isOpen={open}
+      open={open}
       onOpenChange={setOpen}
       title="Invite to project"
       placement="bottom-start"
@@ -37,14 +37,14 @@ const PopoverDocs = () => (
       <Playground
         of="Popover"
         component={Popover as never}
-        include={["placement", "trigger", "radius", "showArrow", "isDisabled"]}
+        include={["placement", "trigger", "radius", "showArrow", "disabled"]}
         fixedProps={{
-          title: "Storage",
+          title: "Plan usage",
           content: "You've used 8.2 GB of 10 GB.",
-          children: <Button>Details</Button>,
+          children: <Button>Usage</Button>,
         }}
-        fixedCode={['title="Storage"', 'content="You\'ve used 8.2 GB of 10 GB."']}
-        childrenCode="<Button>Details</Button>"
+        fixedCode={['title="Plan usage"', 'content="You\'ve used 8.2 GB of 10 GB."']}
+        childrenCode="<Button>Usage</Button>"
       />
     </Section>
 
@@ -76,7 +76,7 @@ const PopoverDocs = () => (
         code={`const [open, setOpen] = useState(false);
 
 <Popover
-  isOpen={open}
+  open={open}
   onOpenChange={setOpen}
   title="Invite to project"
   placement="bottom-start"

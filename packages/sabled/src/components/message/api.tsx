@@ -34,6 +34,8 @@ interface MessageConfig {
   size?: "sm" | "md" | "lg" | "small" | "medium" | "large";
   showIcon?: boolean;
   bordered?: boolean;
+  radius?: "none" | "sm" | "md" | "lg" | "xl" | "full";
+  /** @deprecated Use `radius`. Removed in 1.0. */
   rounded?: "none" | "sm" | "md" | "lg" | "xl" | "full";
   maxCount?: number;
   pauseOnHover?: boolean;
@@ -65,7 +67,7 @@ const VALID_POSITIONS: ValidPosition[] = [
 const defaultConfig: Required<
   Omit<
     MessageConfig,
-    "key" | "text" | "description" | "action" | "onClose" | "className" | "classNames"
+    "key" | "text" | "description" | "action" | "onClose" | "className" | "classNames" | "rounded"
   >
 > = {
   type: "info",
@@ -73,10 +75,10 @@ const defaultConfig: Required<
   duration: 4000,
   position: "top-right",
   closable: true,
-  size: "medium",
+  size: "md",
   showIcon: true,
   bordered: false,
-  rounded: "lg",
+  radius: "lg",
   maxCount: 5,
   pauseOnHover: true,
   showProgress: false,

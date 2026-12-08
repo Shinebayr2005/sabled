@@ -49,16 +49,16 @@ describe("Card", () => {
     expect(screen.getByAltText("cover")).toBeInTheDocument();
   });
 
-  it("isLoading hides the body and sets aria-busy", () => {
-    const { container } = render(<Card isLoading>Secret</Card>);
+  it("loading hides the body and sets aria-busy", () => {
+    const { container } = render(<Card loading>Secret</Card>);
     expect(screen.queryByText("Secret")).toBeNull();
     expect(container.firstChild).toHaveAttribute("aria-busy", "true");
   });
 
-  it("isDisabled blocks presses on a pressable card", () => {
+  it("disabled blocks presses on a pressable card", () => {
     const onClick = vi.fn();
     render(
-      <Card isPressable isDisabled onClick={onClick}>
+      <Card pressable disabled onClick={onClick}>
         Go
       </Card>,
     );
@@ -72,7 +72,7 @@ describe("Card", () => {
   it("Enter on a pressable card calls onClick once", () => {
     const onClick = vi.fn();
     render(
-      <Card isPressable onClick={onClick}>
+      <Card pressable onClick={onClick}>
         Go
       </Card>,
     );
@@ -116,14 +116,14 @@ describe("Spinner", () => {
 });
 
 describe("Textarea", () => {
-  it("isClearable empties the field and calls onClear + onValueChange", () => {
+  it("clearable empties the field and calls onClear + onValueChange", () => {
     const onClear = vi.fn();
     const onValueChange = vi.fn();
     render(
       <Textarea
         aria-label="Note"
         defaultValue="hello"
-        isClearable
+        clearable
         onClear={onClear}
         onValueChange={onValueChange}
       />,
@@ -148,7 +148,7 @@ describe("RadioGroup", () => {
     render(
       <RadioGroup
         label="Plan"
-        options={["Free", { value: "pro", label: "Pro", isDisabled: true }]}
+        options={["Free", { value: "pro", label: "Pro", disabled: true }]}
         onValueChange={onValueChange}
       />,
     );

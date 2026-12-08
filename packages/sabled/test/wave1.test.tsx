@@ -37,7 +37,7 @@ describe("Skeleton", () => {
     expect(hidden).toHaveAttribute("aria-hidden", "true");
 
     rerender(
-      <Skeleton isLoaded>
+      <Skeleton loaded>
         <p>Ada Lovelace</p>
       </Skeleton>,
     );
@@ -81,7 +81,7 @@ describe("Chip", () => {
 
   it("disables the close button", () => {
     render(
-      <Chip onClose={() => {}} isDisabled>
+      <Chip onClose={() => {}} disabled>
         Tag
       </Chip>,
     );
@@ -112,18 +112,18 @@ describe("Alert", () => {
 
   it("closes itself when uncontrolled", async () => {
     const onClose = vi.fn();
-    render(<Alert title="Saved" isClosable onClose={onClose} />);
+    render(<Alert title="Saved" closable onClose={onClose} />);
     await userEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(onClose).toHaveBeenCalled();
     expect(screen.queryByText("Saved")).toBeNull();
   });
 
-  it("stays when isVisible is controlled", async () => {
+  it("stays when visible is controlled", async () => {
     const Controlled = () => {
       const [visible, setVisible] = useState(true);
       return (
         <>
-          <Alert title="Saved" isClosable isVisible={visible} onClose={() => {}} />
+          <Alert title="Saved" closable visible={visible} onClose={() => {}} />
           <button onClick={() => setVisible(false)}>hide</button>
         </>
       );
@@ -175,7 +175,7 @@ describe("Switch", () => {
   });
 
   it("toggles with Space", async () => {
-    render(<Switch defaultSelected>Dark mode</Switch>);
+    render(<Switch defaultChecked>Dark mode</Switch>);
     await userEvent.tab();
     const sw = screen.getByRole("switch", { name: "Dark mode" });
     expect(sw).toHaveFocus();
@@ -183,10 +183,10 @@ describe("Switch", () => {
     expect(sw).not.toBeChecked();
   });
 
-  it("follows isSelected when controlled", async () => {
+  it("follows checked when controlled", async () => {
     const onValueChange = vi.fn();
     render(
-      <Switch isSelected={false} onValueChange={onValueChange}>
+      <Switch checked={false} onValueChange={onValueChange}>
         Sync
       </Switch>,
     );
@@ -199,10 +199,10 @@ describe("Switch", () => {
     const onValueChange = vi.fn();
     render(
       <>
-        <Switch isLoading onValueChange={onValueChange}>
+        <Switch loading onValueChange={onValueChange}>
           Saving
         </Switch>
-        <Switch isDisabled onValueChange={onValueChange}>
+        <Switch disabled onValueChange={onValueChange}>
           Locked
         </Switch>
       </>,
@@ -230,7 +230,7 @@ describe("wave 1 passes axe", () => {
         <Chip onClose={() => {}} variant="dot" color="success">
           Online
         </Chip>
-        <Alert color="warning" title="Low storage" isClosable action={<Button>Manage</Button>} />
+        <Alert color="warning" title="Low storage" closable action={<Button>Manage</Button>} />
         <Empty title="No projects" description="Create one to get started." />
         <Switch description="Applies to all devices">Notifications</Switch>
       </div>,

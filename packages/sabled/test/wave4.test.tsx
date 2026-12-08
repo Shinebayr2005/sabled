@@ -45,7 +45,7 @@ describe("ButtonGroup", () => {
 
   it("disables every button", () => {
     render(
-      <ButtonGroup isDisabled>
+      <ButtonGroup disabled>
         <Button>One</Button>
         <Button>Two</Button>
       </ButtonGroup>,
@@ -106,7 +106,7 @@ describe("CheckboxGroup", () => {
 
   it("shares name, disabled and invalid with its checkboxes", () => {
     render(
-      <CheckboxGroup label="Days" name="days" isDisabled isInvalid errorMessage="Pick one">
+      <CheckboxGroup label="Days" name="days" disabled invalid errorMessage="Pick one">
         <Checkbox value="mon" label="Mon" />
       </CheckboxGroup>,
     );
@@ -149,7 +149,7 @@ describe("Steps", () => {
     const onChange = vi.fn();
     render(
       <Steps
-        items={[...stepItems.slice(0, 3), { title: "Done", isDisabled: true }]}
+        items={[...stepItems.slice(0, 3), { title: "Done", disabled: true }]}
         defaultCurrent={2}
         onChange={onChange}
       />,
@@ -349,7 +349,7 @@ describe("Table", () => {
       <Table aria-label="People" columns={columns} data={[]} emptyContent="No people yet" />,
     );
     expect(screen.getByText("No people yet")).toBeInTheDocument();
-    rerender(<Table aria-label="People" columns={columns} data={[]} isLoading />);
+    rerender(<Table aria-label="People" columns={columns} data={[]} loading />);
     expect(screen.getByText("Loading…")).toBeInTheDocument();
     expect(screen.getByRole("table")).toHaveAttribute("aria-busy", "true");
   });
@@ -468,12 +468,12 @@ const SignUp = ({
   validate?: (v: FormValues) => Record<string, string> | void;
 }) => (
   <Form onSubmit={onSubmit} validationErrors={validationErrors} validate={validate}>
-    <Input label="Email" name="email" type="email" isRequired />
+    <Input label="Email" name="email" type="email" required />
     <NumberInput label="Age" name="age" />
     <Select
       label="Plan"
       name="plan"
-      isRequired
+      required
       options={[
         { value: "free", label: "Free" },
         { value: "pro", label: "Pro" },
@@ -483,7 +483,7 @@ const SignUp = ({
       <Checkbox value="news" label="News" />
       <Checkbox value="tips" label="Tips" />
     </CheckboxGroup>
-    <RadioGroup label="Contact" name="contact" isRequired>
+    <RadioGroup label="Contact" name="contact" required>
       <Radio value="mail">Mail</Radio>
       <Radio value="phone">Phone</Radio>
     </RadioGroup>

@@ -19,7 +19,7 @@
       "description": "Panel content."
     },
     {
-      "name": "isDisabled",
+      "name": "disabled",
       "type": "boolean",
       "default": "false",
       "required": false,
@@ -58,11 +58,25 @@
       "description": "Extra classes for inner parts (`className` styles the outer element)."
     },
     {
+      "name": "compact",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Less padding, for dense layouts."
+    },
+    {
       "name": "defaultExpandedKeys",
       "type": "string[]",
       "default": "[]",
       "required": false,
       "description": "Initially open item ids when uncontrolled."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
     },
     {
       "name": "expandedKeys",
@@ -83,20 +97,6 @@
       "default": "false",
       "required": false,
       "description": "Hide the chevron."
-    },
-    {
-      "name": "isCompact",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": "Less padding, for dense layouts."
-    },
-    {
-      "name": "isDisabled",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
     },
     {
       "name": "keepContentMounted",
@@ -140,6 +140,13 @@
       "description": "Extra classes for inner parts (`className` styles the alert itself)."
     },
     {
+      "name": "closable",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Show a close button. The alert hides itself unless `isVisible` is controlled."
+    },
+    {
       "name": "closeLabel",
       "type": "string",
       "default": "Close",
@@ -173,19 +180,6 @@
       "description": "Replace the icon that matches `color`."
     },
     {
-      "name": "isClosable",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": "Show a close button. The alert hides itself unless `isVisible` is controlled."
-    },
-    {
-      "name": "isVisible",
-      "type": "boolean",
-      "required": false,
-      "description": "Control visibility yourself (pair with `onClose`)."
-    },
-    {
       "name": "onClose",
       "type": "() => void",
       "required": false,
@@ -210,6 +204,12 @@
       "default": "\"flat\"",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "visible",
+      "type": "boolean",
+      "required": false,
+      "description": "Control visibility yourself (pair with `onClose`)."
     }
   ],
   "Avatar": [
@@ -217,6 +217,13 @@
       "name": "alt",
       "type": "string",
       "default": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "bordered",
+      "type": "boolean",
+      "default": "false",
       "required": false,
       "description": ""
     },
@@ -237,6 +244,13 @@
       "name": "color",
       "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
       "default": "\"default\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
       "required": false,
       "description": ""
     },
@@ -262,20 +276,6 @@
     {
       "name": "imgProps",
       "type": "ImgHTMLAttributes<HTMLImageElement>",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "isBordered",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "isDisabled",
-      "type": "boolean",
-      "default": "false",
       "required": false,
       "description": ""
     },
@@ -339,7 +339,7 @@
       "description": ""
     },
     {
-      "name": "isGrid",
+      "name": "grid",
       "type": "boolean",
       "default": "false",
       "required": false,
@@ -414,21 +414,14 @@
       "description": ""
     },
     {
-      "name": "isDot",
+      "name": "dot",
       "type": "boolean",
       "default": "false",
       "required": false,
       "description": ""
     },
     {
-      "name": "isInvisible",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "isOneChar",
+      "name": "invisible",
       "type": "boolean",
       "default": "false",
       "required": false,
@@ -439,6 +432,13 @@
       "type": "number",
       "required": false,
       "description": "Numbers above this show as \"max+\", e.g. `max={99}` turns 120 into \"99+\"."
+    },
+    {
+      "name": "oneChar",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
     },
     {
       "name": "placement",
@@ -537,32 +537,18 @@
       "description": "Render a link (`<a>`) styled as a button."
     },
     {
-      "name": "isDisabled",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": "Alias of `disabled`, matching the form components."
-    },
-    {
-      "name": "isIconOnly",
+      "name": "iconOnly",
       "type": "boolean",
       "default": "false",
       "required": false,
       "description": "Square button for a single icon. Give it an `aria-label`."
     },
     {
-      "name": "isLoading",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": "Alias of `loading` (HeroUI name)."
-    },
-    {
       "name": "loading",
       "type": "boolean",
       "default": "false",
       "required": false,
-      "description": ""
+      "description": "Shows a spinner and blocks presses."
     },
     {
       "name": "onClick",
@@ -628,6 +614,13 @@
       "description": "Names the group for screen readers, e.g. \"Text alignment\"."
     },
     {
+      "name": "attached",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Join the buttons into one bar. With `false` they keep a small gap."
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false,
@@ -640,14 +633,7 @@
       "description": ""
     },
     {
-      "name": "isAttached",
-      "type": "boolean",
-      "default": "true",
-      "required": false,
-      "description": "Join the buttons into one bar. With `false` they keep a small gap."
-    },
-    {
-      "name": "isDisabled",
+      "name": "disabled",
       "type": "boolean",
       "required": false,
       "description": ""
@@ -680,6 +666,13 @@
   ],
   "Card": [
     {
+      "name": "blurred",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "className",
       "type": "string",
       "default": "",
@@ -706,6 +699,13 @@
       "description": ""
     },
     {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Dims the card and blocks presses."
+    },
+    {
       "name": "extra",
       "type": "ReactNode",
       "required": false,
@@ -714,6 +714,13 @@
     {
       "name": "footer",
       "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "footerBlurred",
+      "type": "boolean",
+      "default": "false",
       "required": false,
       "description": ""
     },
@@ -731,50 +738,29 @@
       "description": "Custom header content. Overrides `title` / `extra`."
     },
     {
-      "name": "isBlurred",
+      "name": "hoverable",
       "type": "boolean",
       "default": "false",
       "required": false,
       "description": ""
     },
     {
-      "name": "isDisabled",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": "Dims the card and blocks presses."
-    },
-    {
-      "name": "isFooterBlurred",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "isHoverable",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "isLoading",
+      "name": "loading",
       "type": "boolean",
       "default": "false",
       "required": false,
       "description": "Shows a placeholder in place of the body and sets `aria-busy`."
     },
     {
-      "name": "isPressable",
-      "type": "boolean",
-      "default": "false",
+      "name": "onClick",
+      "type": "(event: KeyboardEvent<HTMLDivElement> | MouseEvent<HTMLDivElement, MouseEvent>) => void",
       "required": false,
       "description": ""
     },
     {
-      "name": "onClick",
-      "type": "(event: KeyboardEvent<HTMLDivElement> | MouseEvent<HTMLDivElement, MouseEvent>) => void",
+      "name": "pressable",
+      "type": "boolean",
+      "default": "false",
       "required": false,
       "description": ""
     },
@@ -833,23 +819,23 @@
       "description": ""
     },
     {
-      "name": "error",
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Help text under the label."
+    },
+    {
+      "name": "disabled",
       "type": "boolean",
       "default": "false",
       "required": false,
       "description": ""
     },
     {
-      "name": "errorText",
-      "type": "string",
+      "name": "errorMessage",
+      "type": "ReactNode",
       "required": false,
-      "description": ""
-    },
-    {
-      "name": "helperText",
-      "type": "string",
-      "required": false,
-      "description": ""
+      "description": "Shown under the label when `invalid`."
     },
     {
       "name": "indeterminate",
@@ -859,18 +845,11 @@
       "description": ""
     },
     {
-      "name": "isDisabled",
+      "name": "invalid",
       "type": "boolean",
       "default": "false",
       "required": false,
-      "description": "Alias of `disabled`."
-    },
-    {
-      "name": "isInvalid",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": "Alias of `error`."
+      "description": "Marks the checkbox as invalid: red styling and `aria-invalid`."
     },
     {
       "name": "label",
@@ -930,27 +909,20 @@
       "description": ""
     },
     {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "errorMessage",
       "type": "ReactNode",
       "required": false,
       "description": ""
     },
     {
-      "name": "isDisabled",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "isInvalid",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "isRequired",
+      "name": "invalid",
       "type": "boolean",
       "default": "false",
       "required": false,
@@ -990,6 +962,13 @@
       "name": "orientation",
       "type": "\"horizontal\" | \"vertical\"",
       "default": "\"vertical\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": "false",
       "required": false,
       "description": ""
     },
@@ -1034,17 +1013,17 @@
       "description": ""
     },
     {
-      "name": "endContent",
-      "type": "ReactNode",
-      "required": false,
-      "description": "Shown after the text (before the close button)."
-    },
-    {
-      "name": "isDisabled",
+      "name": "disabled",
       "type": "boolean",
       "default": "false",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "endContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown after the text (before the close button)."
     },
     {
       "name": "onClose",
@@ -1256,6 +1235,13 @@
       "description": ""
     },
     {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "firstDayOfWeek",
       "type": "number",
       "required": false,
@@ -1266,13 +1252,6 @@
       "type": "(date: Date) => boolean",
       "required": false,
       "description": "Return true for dates that can't be picked, e.g. weekends or booked days."
-    },
-    {
-      "name": "isDisabled",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
     },
     {
       "name": "locale",
@@ -1319,6 +1298,13 @@
       "description": "Extra classes for inner parts (`className` styles the outer element)."
     },
     {
+      "name": "clearable",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Show a button that empties the field."
+    },
+    {
       "name": "defaultMonth",
       "type": "Date",
       "required": false,
@@ -1334,6 +1320,13 @@
     {
       "name": "description",
       "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
       "required": false,
       "description": ""
     },
@@ -1357,44 +1350,17 @@
       "description": "How the date is written in the field."
     },
     {
-      "name": "isClearable",
+      "name": "invalid",
       "type": "boolean",
-      "default": "true",
+      "default": "false",
       "required": false,
-      "description": "Show a button that empties the field."
+      "description": ""
     },
     {
       "name": "isDateUnavailable",
       "type": "(date: Date) => boolean",
       "required": false,
       "description": "Return true for dates that can't be picked, e.g. weekends or booked days."
-    },
-    {
-      "name": "isDisabled",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "isInvalid",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "isOpen",
-      "type": "boolean",
-      "required": false,
-      "description": "Controlled open state of the calendar."
-    },
-    {
-      "name": "isRequired",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
     },
     {
       "name": "label",
@@ -1439,9 +1405,22 @@
       "description": ""
     },
     {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": "Controlled open state of the calendar."
+    },
+    {
       "name": "placeholder",
       "type": "string",
       "default": "Select a date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": "false",
       "required": false,
       "description": ""
     },
@@ -1503,12 +1482,6 @@
   ],
   "Drawer": [
     {
-      "name": "isOpen",
-      "type": "boolean",
-      "required": true,
-      "description": ""
-    },
-    {
       "name": "onClose",
       "type": "() => void",
       "required": true,
@@ -1558,6 +1531,13 @@
       "type": "ReactNode",
       "required": false,
       "description": "Actions at the bottom, e.g. Cancel and Save."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
     },
     {
       "name": "placement",
@@ -1640,17 +1620,11 @@
       "description": ""
     },
     {
-      "name": "isDisabled",
+      "name": "disabled",
       "type": "boolean",
       "default": "false",
       "required": false,
       "description": ""
-    },
-    {
-      "name": "isOpen",
-      "type": "boolean",
-      "required": false,
-      "description": "Controlled open state."
     },
     {
       "name": "offset",
@@ -1676,6 +1650,12 @@
       "type": "(keys: string[]) => void",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": "Controlled open state."
     },
     {
       "name": "placement",
@@ -1792,6 +1772,13 @@
       "description": ""
     },
     {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "endContent",
       "type": "ReactNode",
       "required": false,
@@ -1811,35 +1798,7 @@
       "description": ""
     },
     {
-      "name": "isClearable",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": "Same as `clearable`, matching HeroUI and Textarea."
-    },
-    {
-      "name": "isDisabled",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "isInvalid",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "isReadOnly",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "isRequired",
+      "name": "invalid",
       "type": "boolean",
       "default": "false",
       "required": false,
@@ -1867,6 +1826,20 @@
       "name": "radius",
       "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
       "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "readOnly",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": "false",
       "required": false,
       "description": ""
     },
@@ -2010,7 +1983,7 @@
       "description": ""
     },
     {
-      "name": "rounded",
+      "name": "radius",
       "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\" | \"xl\"",
       "default": "\"lg\"",
       "required": false,
@@ -2059,12 +2032,6 @@
   ],
   "Modal": [
     {
-      "name": "isOpen",
-      "type": "boolean",
-      "required": true,
-      "description": ""
-    },
-    {
       "name": "onClose",
       "type": "() => void",
       "required": true,
@@ -2107,6 +2074,13 @@
     {
       "name": "footer",
       "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "false",
       "required": false,
       "description": ""
     },
@@ -2166,6 +2140,13 @@
       "description": ""
     },
     {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "endContent",
       "type": "ReactNode",
       "required": false,
@@ -2191,28 +2172,7 @@
       "description": "Hide the + and − buttons (the arrow keys still work)."
     },
     {
-      "name": "isDisabled",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "isInvalid",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "isReadOnly",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "isRequired",
+      "name": "invalid",
       "type": "boolean",
       "default": "false",
       "required": false,
@@ -2258,6 +2218,20 @@
       "name": "radius",
       "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
       "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "readOnly",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": "false",
       "required": false,
       "description": ""
     },
@@ -2336,6 +2310,13 @@
       "description": ""
     },
     {
+      "name": "compact",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Join the buttons into one group."
+    },
+    {
       "name": "defaultPage",
       "type": "number",
       "default": "1",
@@ -2343,14 +2324,7 @@
       "description": "Initial page when uncontrolled."
     },
     {
-      "name": "isCompact",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": "Join the buttons into one group."
-    },
-    {
-      "name": "isDisabled",
+      "name": "disabled",
       "type": "boolean",
       "default": "false",
       "required": false,
@@ -2450,17 +2424,11 @@
       "description": ""
     },
     {
-      "name": "isDisabled",
+      "name": "disabled",
       "type": "boolean",
       "default": "false",
       "required": false,
       "description": ""
-    },
-    {
-      "name": "isOpen",
-      "type": "boolean",
-      "required": false,
-      "description": "Controlled open state."
     },
     {
       "name": "offset",
@@ -2474,6 +2442,12 @@
       "type": "(open: boolean) => void",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": "Controlled open state."
     },
     {
       "name": "placement",
@@ -2536,25 +2510,19 @@
       "description": ""
     },
     {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "formatOptions",
       "type": "NumberFormatOptions",
       "required": false,
       "description": ""
     },
     {
-      "name": "isDisabled",
-      "type": "boolean",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "isIndeterminate",
-      "type": "boolean",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "isStriped",
+      "name": "indeterminate",
       "type": "boolean",
       "required": false,
       "description": ""
@@ -2598,6 +2566,12 @@
     {
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "striped",
+      "type": "boolean",
       "required": false,
       "description": ""
     },
@@ -2671,7 +2645,7 @@
       "description": ""
     },
     {
-      "name": "isDisabled",
+      "name": "disabled",
       "type": "boolean",
       "required": false,
       "description": ""
@@ -2689,7 +2663,124 @@
       "description": ""
     }
   ],
-  "RadioGroup": [],
+  "RadioGroup": [
+    {
+      "name": "className",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<RadioGroupSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"primary\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "errorMessage",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "required": false,
+      "description": "Same as `onChange`; matches the other form components."
+    },
+    {
+      "name": "options",
+      "type": "(string | RadioGroupOption)[]",
+      "required": false,
+      "description": "Render radios from data instead of children (antd style). Strings use the same text as value and label."
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"vertical\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"flat\" | \"light\" | \"bordered\" | \"solid\" | \"ghost\" | \"soft\" | \"outline-filled\"",
+      "default": "\"solid\"",
+      "required": false,
+      "description": ""
+    }
+  ],
   "Select": [
     {
       "name": "options",
@@ -2743,6 +2834,12 @@
       "description": ""
     },
     {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "Help text under the field."
+    },
+    {
       "name": "disabled",
       "type": "boolean",
       "default": "false",
@@ -2764,34 +2861,15 @@
       "description": ""
     },
     {
-      "name": "error",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
-    },
-    {
       "name": "errorMessage",
       "type": "string",
       "required": false,
-      "description": "Alias of `errorText`, matching the other fields."
-    },
-    {
-      "name": "errorText",
-      "type": "string",
-      "required": false,
-      "description": ""
+      "description": "Shown under the field when `invalid`."
     },
     {
       "name": "fullWidth",
       "type": "boolean",
       "default": "false",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "helperText",
-      "type": "string",
       "required": false,
       "description": ""
     },
@@ -2802,25 +2880,11 @@
       "description": ""
     },
     {
-      "name": "isDisabled",
+      "name": "invalid",
       "type": "boolean",
       "default": "false",
       "required": false,
-      "description": "Alias of `disabled`, matching Input/Textarea."
-    },
-    {
-      "name": "isInvalid",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": "Alias of `error`, matching Input/Textarea."
-    },
-    {
-      "name": "isRequired",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": "Must have a value before a `<Form>` submits."
+      "description": "Marks the field as invalid: red styling and `aria-invalid`."
     },
     {
       "name": "label",
@@ -2921,6 +2985,13 @@
       "description": ""
     },
     {
+      "name": "required",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Must have a value before a `<Form>` submits."
+    },
+    {
       "name": "searchable",
       "type": "boolean",
       "default": "false",
@@ -2970,13 +3041,6 @@
       "description": "Extra classes for inner parts (`className` styles the outer element)."
     },
     {
-      "name": "isLoaded",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": "Show the real content (`children`) instead of the placeholder."
-    },
-    {
       "name": "label",
       "type": "string",
       "default": "Loading",
@@ -2988,6 +3052,13 @@
       "type": "number",
       "required": false,
       "description": "Draw a paragraph of this many text lines (the last one shorter).\nWithout it, size the block with `className` or wrap the content it stands for."
+    },
+    {
+      "name": "loaded",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Show the real content (`children`) instead of the placeholder."
     },
     {
       "name": "radius",
@@ -3029,17 +3100,17 @@
       "description": "Initial value when uncontrolled; pass a pair for a range."
     },
     {
-      "name": "formatOptions",
-      "type": "NumberFormatOptions",
-      "required": false,
-      "description": "How values are written (label, tooltip, screen readers), e.g. currency."
-    },
-    {
-      "name": "isDisabled",
+      "name": "disabled",
       "type": "boolean",
       "default": "false",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "formatOptions",
+      "type": "NumberFormatOptions",
+      "required": false,
+      "description": "How values are written (label, tooltip, screen readers), e.g. currency."
     },
     {
       "name": "label",
@@ -3272,6 +3343,12 @@
   ],
   "Switch": [
     {
+      "name": "checked",
+      "type": "boolean",
+      "required": false,
+      "description": "Controlled on/off state. `checked` works too."
+    },
+    {
       "name": "children",
       "type": "ReactNode",
       "required": false,
@@ -3291,7 +3368,7 @@
       "description": ""
     },
     {
-      "name": "defaultSelected",
+      "name": "defaultChecked",
       "type": "boolean",
       "required": false,
       "description": "Initial state when uncontrolled. `defaultChecked` works too."
@@ -3303,30 +3380,24 @@
       "description": "Smaller text under the label."
     },
     {
-      "name": "endContent",
-      "type": "ReactNode",
-      "required": false,
-      "description": "Shown in the track when off."
-    },
-    {
-      "name": "isDisabled",
+      "name": "disabled",
       "type": "boolean",
       "default": "false",
       "required": false,
       "description": ""
     },
     {
-      "name": "isLoading",
+      "name": "endContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown in the track when off."
+    },
+    {
+      "name": "loading",
       "type": "boolean",
       "default": "false",
       "required": false,
       "description": "Shows a spinner in the thumb and ignores clicks, e.g. while saving."
-    },
-    {
-      "name": "isSelected",
-      "type": "boolean",
-      "required": false,
-      "description": "Controlled on/off state. `checked` works too."
     },
     {
       "name": "onValueChange",
@@ -3392,6 +3463,13 @@
       "description": "Extra classes for inner parts (`className` styles the outer element)."
     },
     {
+      "name": "compact",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "defaultSelectedKeys",
       "type": "string[]",
       "default": "[]",
@@ -3420,28 +3498,7 @@
       "description": "Shown when there are no rows."
     },
     {
-      "name": "isCompact",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "isHeaderSticky",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": "Keep the header visible while the rows scroll (give the table a max height)."
-    },
-    {
-      "name": "isLoading",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "isStriped",
+      "name": "loading",
       "type": "boolean",
       "default": "false",
       "required": false,
@@ -3503,6 +3560,20 @@
       "type": "null | SortDescriptor",
       "required": false,
       "description": "Controlled sort."
+    },
+    {
+      "name": "stickyHeader",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Keep the header visible while the rows scroll (give the table a max height)."
+    },
+    {
+      "name": "striped",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
     }
   ],
   "Tab": [
@@ -3531,7 +3602,7 @@
       "description": "Panel content."
     },
     {
-      "name": "isDisabled",
+      "name": "disabled",
       "type": "boolean",
       "default": "false",
       "required": false,
@@ -3577,18 +3648,18 @@
       "description": "Initially selected tab id when uncontrolled (defaults to the first enabled tab)."
     },
     {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "fullWidth",
       "type": "boolean",
       "default": "false",
       "required": false,
       "description": "Stretch the tab list to the full width."
-    },
-    {
-      "name": "isDisabled",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
     },
     {
       "name": "keepMounted",
@@ -3653,6 +3724,13 @@
       "description": "Extra classes for inner parts."
     },
     {
+      "name": "clearable",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Show a button that empties the field."
+    },
+    {
       "name": "color",
       "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
       "default": "\"default\"",
@@ -3662,6 +3740,13 @@
     {
       "name": "description",
       "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
       "required": false,
       "description": ""
     },
@@ -3679,35 +3764,7 @@
       "description": ""
     },
     {
-      "name": "isClearable",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": "Show a button that empties the field."
-    },
-    {
-      "name": "isDisabled",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "isInvalid",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "isReadOnly",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "isRequired",
+      "name": "invalid",
       "type": "boolean",
       "default": "false",
       "required": false,
@@ -3754,6 +3811,20 @@
       "name": "radius",
       "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
       "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "readOnly",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": "false",
       "required": false,
       "description": ""
     },
@@ -3848,23 +3919,17 @@
       "description": ""
     },
     {
-      "name": "exitDuration",
-      "type": "number",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "isDisabled",
+      "name": "disabled",
       "type": "boolean",
       "default": "false",
       "required": false,
       "description": ""
     },
     {
-      "name": "isOpen",
-      "type": "boolean",
+      "name": "exitDuration",
+      "type": "number",
       "required": false,
-      "description": "Controlled open state."
+      "description": ""
     },
     {
       "name": "maxWidth",
@@ -3885,6 +3950,12 @@
       "type": "(open: boolean) => void",
       "required": false,
       "description": "Called when the tooltip wants to open or close (hover, focus, click, Escape)."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": "Controlled open state."
     },
     {
       "name": "placement",
@@ -4064,6 +4135,13 @@
       "description": "Hint under the label, e.g. \"PNG or JPG, up to 5 MB\"."
     },
     {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "fileList",
       "type": "UploadFile[]",
       "required": false,
@@ -4075,13 +4153,6 @@
       "default": "false",
       "required": false,
       "description": "Hide the file list (e.g. when you render your own)."
-    },
-    {
-      "name": "isDisabled",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
     },
     {
       "name": "label",

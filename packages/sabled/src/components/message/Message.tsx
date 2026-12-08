@@ -2,6 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { useEffect, useState, useRef, useMemo } from "react";
 import { toLegacySize } from "../../utils/props";
+import { legacySize, renamed } from "../../utils/deprecate";
 
 /** Inner parts of Message that `classNames` can style. */
 export type MessageSlot = "base" | "icon" | "title" | "description" | "action" | "closeButton";
@@ -24,6 +25,8 @@ export interface MessageProps {
   position?: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top" | "bottom";
   showIcon?: boolean;
   bordered?: boolean;
+  radius?: "none" | "sm" | "md" | "lg" | "xl" | "full";
+  /** @deprecated Use `radius`. Removed in 1.0. */
   rounded?: "none" | "sm" | "md" | "lg" | "xl" | "full";
   pauseOnHover?: boolean;
   showProgress?: boolean;
@@ -53,13 +56,15 @@ const Message: React.FC<MessageProps> = ({
   position = "top-right",
   showIcon = true,
   bordered = false,
-  rounded = "lg",
+  radius: rawRadius = "lg",
+  rounded: legacyRounded,
   pauseOnHover = true,
   showProgress = false,
   action,
   persistent: persistentProp = false,
 }) => {
-  const size = toLegacySize<"small" | "medium" | "large">(sizeProp);
+  const size = toLegacySize<"small" | "medium" | "large">(legacySize("Message", sizeProp));
+  const rounded = renamed("message", "rounded", "radius", legacyRounded, rawRadius);
   // "loading" looks like info, shows a spinner and stays until updated/closed.
   const type = kind === "loading" ? "info" : kind;
   const persistent = persistentProp || kind === "loading";
