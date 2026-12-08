@@ -218,7 +218,7 @@ Console алдаа, хэвтээ overflow аль ч хуудсанд алга. �
 ### Docs сайжруулалт (алхам бүртэй зэрэгцээ)
 
 - [x] Props table-ийг TS төрлөөс автоматаар (0.4.1)
-- [x] Live playground: удирдлага TS төрлөөс автоматаар, код шууд шинэчлэгдэнэ (17 хуудас)
+- [x] Live playground: удирдлага TS төрлөөс автоматаар, код шууд шинэчлэгдэнэ (35 хуудас; `confirm()`/`message()`/`notification()` нь дуудлагын кодоор). Form-д харагдах prop байхгүй тул зөвхөн жишээнүүдтэй
 - [x] Хайлт (⌘K)
 - [x] Монгол/Англи: docs-ийн хүрээ (header, sidebar, хайлт, TOC, товчнууд), хуудасны тайлбар, нийтлэг гарчгууд, гарын авлагын 3 хуудас
 - [ ] Компонент хуудсуудын тайлбар текстийг Монгол руу орчуулах (одоогоор англиар)
@@ -227,7 +227,39 @@ Console алдаа, хэвтээ overflow аль ч хуудсанд алга. �
 
 ### 1.0 — төлөвлөсөн бүх зүйл дууссан үед
 
-0.4.x бэхжүүлэлт + 0.6 бүх компонент дууссаны дараа API-г тогтворжуулж (deprecation-ууд арилгах), бодит төсөлд шалгагдсан үед **1.0**.
+**Зарчим: үлдсэн хувилбар = 0.6.0 → (0.6.x patch) → 1.0.0.** 0.7-г нээхгүй. 0.6.0 npm-д хараахан гараагүй тул deprecation-уудыг түүнд нэмж, deprecation-ий хугацааг тусдаа минор хувилбаргүйгээр 0.6.x дотор өнгөрөөнө. 1.0.0 бол цорын ганц breaking хувилбар.
+
+#### 0.6.0-д нэмэх: API нэгтгэл (breaking биш)
+
+Хуучин нэр ажилласаар байна. Харин JSDoc-д `@deprecated`, dev горимд нэг удаа `console.warn` гарна (production bundle-д орохгүй: `process.env.NODE_ENV` шалгалт). Нэг жижиг `warnOnce()` util бүгдэд хэрэглэгдэнэ.
+
+| Хаана                            | Хуучин (deprecate)                                                     | Шинэ (үлдэх)                                                                         |
+| -------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Button                           | `disabled`, `loading`                                                  | `isDisabled`, `isLoading`                                                            |
+| Input                            | `clearable`                                                            | `isClearable`                                                                        |
+| Select                           | `disabled`, `clearable`, `loading`, `error`, `helperText`, `errorText` | `isDisabled`, `isClearable`, `isLoading`, `isInvalid`, `description`, `errorMessage` |
+| Checkbox                         | `error`, `helperText`, `errorText`                                     | `isInvalid`, `description`, `errorMessage`                                           |
+| RadioGroup                       | `disabled`                                                             | `isDisabled`                                                                         |
+| Select, Checkbox, Modal, Message | `size="small/medium/large/xlarge"`                                     | `sm/md/lg/xl`                                                                        |
+| Select                           | `variant="outlined/filled/standard/ghost"`                             | `bordered/flat/underlined/faded` (Input-тэй ижил)                                    |
+| Radio                            | `variant="ghost/soft/outline-filled"`                                  | Checkbox/Switch-тэй ижил багц                                                        |
+| Message                          | `rounded`, `bordered`, `variant="default/minimal/outlined/ghost"`      | `radius`, `variant="flat/solid/bordered"` (Alert-тэй ижил)                           |
+
+Мөн: docs-ийн props generator RadioGroup болон `notification()`-ийн төрлийг уншдаг болох (одоо хоосон). Docs-ийн жишээ бүр шинэ нэрийг ашиглах. CHANGELOG-д "1.0-д хасагдана" жагсаалт.
+
+#### 0.6.x: бодит хэрэглээ (зөвхөн patch)
+
+- [ ] Бодит апп-д (жишээ нь өөрийн нэг төсөл, эсвэл `examples/` дээр dashboard + form хуудас) бүх компонентыг ашиглаж, олдсон алдааг patch-аар засах
+- [ ] Docs deploy хийгдсэн, компонент хуудсуудын текст Монгол руу орчуулагдсан
+- [ ] Deprecation warning-гүйгээр examples болон docs ажилладаг (тест: warning гарвал CI унана)
+
+#### 1.0.0: тогтворжуулах (цорын ганц breaking)
+
+- [ ] Deprecated бүх нэр, утгыг хасах (dev warning-ийн util-ыг хамт)
+- [ ] Нийтийн API-г түгжих: `exports`-ийн жагсаалт, export хийсэн төрлүүд, CSS хувьсагчийн нэр (`--sb-*`) баримтжуулсан
+- [ ] Migration guide (docs хуудас): 0.x → 1.0, хуучин → шинэ нэрийн хүснэгт
+- [ ] semver амлалт: 1.x дотор breaking хийхгүй, deprecation дор хаяж нэг минор хугацаатай
+- Танилцуулах (landing) хуудас 1.0-ийн дараа
 
 ## 4. Компонент бүрийн “Done” шалгуур
 
@@ -237,7 +269,7 @@ Console алдаа, хэвтээ overflow аль ч хуудсанд алга. �
 - [x] `classNames` бүх компонентод; `variant / color / size / radius` утга учиртай газар бүрт
 - [x] Keyboard, axe 0 зөрчил, `prefers-reduced-motion` (base.css-д бүх компонентод нэг дүрэм, spinner эргэсээр)
 - [x] `forwardRef` DOM элемент рендерлэдэг бүх компонентод (Popover/Dropdown/Tooltip нь trigger-ээ ороодог тул хамаарахгүй, Table generic), SSR аюулгүй, controlled + uncontrolled
-- [x] Unit + e2e тест, docs хуудас; playground 17 компонентод
+- [x] Unit + e2e тест, docs хуудас; playground 35 компонентод
 - [x] size-limit төсөвт багтсан
 
 ## 5. Хэмжих үзүүлэлт
@@ -259,7 +291,8 @@ Console алдаа, хэвтээ overflow аль ч хуудсанд алга. �
 
 ## Дараагийн алхам
 
-1. **v0.6.0 гаргах:** `npm run version-packages` (changeset → 0.6.0), CHANGELOG шалгах, `npm run release`.
-2. Docs-ийг Vercel/Netlify дээр холбох.
-3. Компонент хуудсуудын текстийг Монгол руу орчуулах, үлдсэн хуудсуудад playground нэмэх.
-4. 1.0: API тогтворжуулах (давхар нэр: `clearable`/`isClearable`, `disabled`/`isDisabled`, `loading`/`isLoading`, Select-ийн `small/medium/large` → нэгийг нь deprecate хийх), бодит төсөлд шалгах.
+1. **0.6.0-д API нэгтгэл нэмэх** (дээрх хүснэгт): `warnOnce` util, alias бүрийг шинэ нэр рүү, docs-ийн жишээг шинэ нэр рүү. Changeset-ийг шинэчилж CHANGELOG-ийг дахин үүсгэх.
+2. **v0.6.0 гаргах:** CHANGELOG шалгах, `npm run release`.
+3. Docs-ийг Vercel/Netlify дээр холбох, компонент хуудсуудыг Монгол руу орчуулах.
+4. 0.6.x: бодит апп-д шалгах, patch-ууд.
+5. **1.0.0:** deprecated-ийг хасах, migration guide.
