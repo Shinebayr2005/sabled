@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button, Steps } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Playground } from "../../components/Playground";
 
 const checkout = [
   { title: "Cart", description: "3 items" },
@@ -32,6 +33,17 @@ const Wizard = () => {
 
 const StepsDocs = () => (
   <div>
+    <Section title="Playground">
+      <Playground
+        of="Steps"
+        component={Steps as never}
+        include={["orientation", "size", "status"]}
+        fixedProps={{ items: checkout, current: 1, "aria-label": "Checkout" }}
+        fixedCode={["items={items}", "current={1}"]}
+        frame={(n) => <div className="w-full">{n}</div>}
+      />
+    </Section>
+
     <Section title="Basic Usage">
       <Example
         code={`<Steps

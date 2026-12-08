@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Tree } from "sabled";
 import type { TreeNode } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Playground } from "../../components/Playground";
 
 const folder = (
   <svg viewBox="0 0 16 16" width="16" height="16" fill="none">
@@ -122,6 +123,25 @@ const Permissions = () => {
 
 const TreeDocs = () => (
   <div>
+    <Section title="Playground">
+      <Playground
+        of="Tree"
+        component={Tree as never}
+        include={["selectionMode", "checkable"]}
+        fixedProps={{
+          "aria-label": "Files",
+          data: files,
+          defaultExpandedKeys: ["src", "components"],
+        }}
+        fixedCode={[
+          'aria-label="Files"',
+          "data={files}",
+          'defaultExpandedKeys={["src", "components"]}',
+        ]}
+        frame={(n) => <div className="w-full max-w-xs">{n}</div>}
+      />
+    </Section>
+
     <Section title="Basic Usage">
       <Example
         code={`const [selected, setSelected] = useState(["button"]);

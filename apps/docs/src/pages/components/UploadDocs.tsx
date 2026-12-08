@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Upload } from "sabled";
 import type { UploadContext, UploadFile } from "sabled";
 import { Callout, Example, PropTable, Section } from "../../components/DocComponents";
+import { Playground } from "../../components/Playground";
 
 /** Pretend upload for the demos: ticks up over ~2 s, and fails for names with "fail". */
 const fakeUpload = (file: File, { onProgress, signal }: UploadContext) =>
@@ -34,6 +35,17 @@ const Controlled = () => {
 
 const UploadDocs = () => (
   <div>
+    <Section title="Playground">
+      <Playground
+        of="Upload"
+        component={Upload as never}
+        include={["variant", "listType", "multiple", "hideList", "isDisabled"]}
+        fixedProps={{ upload: fakeUpload, description: "Any file; names with “fail” fail" }}
+        fixedCode={["upload={upload}"]}
+        frame={(n) => <div className="w-full max-w-md">{n}</div>}
+      />
+    </Section>
+
     <Section title="Basic Usage">
       <Example
         code={`<Upload

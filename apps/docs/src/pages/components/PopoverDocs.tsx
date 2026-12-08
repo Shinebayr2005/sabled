@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button, Input, Popover } from "sabled";
 import { Callout, Example, PropTable, Section } from "../../components/DocComponents";
+import { Playground } from "../../components/Playground";
 
 const ShareForm = () => {
   const [open, setOpen] = useState(false);
@@ -32,6 +33,21 @@ const ShareForm = () => {
 
 const PopoverDocs = () => (
   <div>
+    <Section title="Playground">
+      <Playground
+        of="Popover"
+        component={Popover as never}
+        include={["placement", "trigger", "radius", "showArrow", "isDisabled"]}
+        fixedProps={{
+          title: "Storage",
+          content: "You've used 8.2 GB of 10 GB.",
+          children: <Button>Details</Button>,
+        }}
+        fixedCode={['title="Storage"', 'content="You\'ve used 8.2 GB of 10 GB."']}
+        childrenCode="<Button>Details</Button>"
+      />
+    </Section>
+
     <Section title="Basic Usage">
       <Example
         code={`<Popover

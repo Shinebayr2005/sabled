@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button, Dropdown, message } from "sabled";
 import { Callout, Example, PropTable, Section } from "../../components/DocComponents";
+import { Playground } from "../../components/Playground";
 
 const Icon = ({ d }: { d: string }) => (
   <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden>
@@ -53,6 +54,25 @@ const Columns = () => {
 
 const DropdownDocs = () => (
   <div>
+    <Section title="Playground">
+      <Playground
+        of="Dropdown"
+        component={Dropdown as never}
+        include={["placement", "selectionMode", "isDisabled"]}
+        fixedProps={{
+          items: [
+            { key: "new", label: "New file", shortcut: "⌘N" },
+            { key: "copy", label: "Copy link", shortcut: "⌘C" },
+            { type: "divider" },
+            { key: "delete", label: "Delete file", color: "danger" },
+          ],
+          children: <Button>Actions</Button>,
+        }}
+        fixedCode={["items={items}"]}
+        childrenCode="<Button>Actions</Button>"
+      />
+    </Section>
+
     <Section title="Basic Usage">
       <Example
         code={`<Dropdown

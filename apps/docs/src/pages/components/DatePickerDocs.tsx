@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Calendar, DatePicker } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Playground } from "../../components/Playground";
 
 const today = new Date();
 const inDays = (n: number) => new Date(today.getFullYear(), today.getMonth(), today.getDate() + n);
@@ -19,6 +20,17 @@ const Controlled = () => {
 
 const DatePickerDocs = () => (
   <div>
+    <Section title="Playground">
+      <Playground
+        of="DatePicker"
+        component={DatePicker as never}
+        include={["variant", "size", "isClearable", "isRequired", "isInvalid", "isDisabled"]}
+        fixedProps={{ label: "Due date", errorMessage: "Pick a date" }}
+        fixedCode={['label="Due date"']}
+        frame={(n) => <div className="w-full max-w-xs">{n}</div>}
+      />
+    </Section>
+
     <Section title="Basic Usage">
       <Example className="max-w-xs" code={`<DatePicker label="Due date" />`}>
         <DatePicker label="Due date" />

@@ -1,5 +1,20 @@
 import { confirm, message, Button } from "sabled";
 import { Callout, Example, PropTable, Section } from "../../components/DocComponents";
+import { Playground } from "../../components/Playground";
+
+const ConfirmPlay = (props: Record<string, unknown>) => (
+  <Button
+    onClick={() =>
+      confirm({
+        title: "Delete this file?",
+        content: "It will be moved to the trash.",
+        ...props,
+      })
+    }
+  >
+    Open confirm
+  </Button>
+);
 
 const ConfirmDocs = () => {
   return (
@@ -8,6 +23,26 @@ const ConfirmDocs = () => {
         Call <code className="prose-code">confirm()</code> from any event handler and await the
         answer. sabled mounts the dialog for you and removes it when it closes.
       </Callout>
+
+      <Section title="Playground">
+        <Playground
+          of="Confirm"
+          call="confirm"
+          component={ConfirmPlay as never}
+          include={[
+            "type",
+            "confirmColor",
+            "confirmVariant",
+            "showIcon",
+            "showCancel",
+            "closable",
+            "maskClosable",
+            "confirmText",
+            "cancelText",
+          ]}
+          fixedCode={['title: "Delete this file?"', 'content: "It will be moved to the trash."']}
+        />
+      </Section>
 
       <Section title="Basic Usage">
         <Example

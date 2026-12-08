@@ -1,8 +1,18 @@
 import { Button, Card, Empty } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Playground } from "../../components/Playground";
 
 const EmptyDocs = () => (
   <div>
+    <Section title="Playground">
+      <Playground
+        of="Empty"
+        component={Empty as never}
+        include={["size", "title", "description"]}
+        initial={{ title: "No projects yet" }}
+      />
+    </Section>
+
     <Section title="Basic Usage">
       <Example code={`<Empty />`}>
         <Empty />

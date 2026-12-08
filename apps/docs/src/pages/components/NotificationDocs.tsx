@@ -1,6 +1,7 @@
 import { Button, notification } from "sabled";
 import type { NotificationPlacement } from "sabled";
 import { Callout, Example, PropTable, Section } from "../../components/DocComponents";
+import { Playground } from "../../components/Playground";
 
 const placements: NotificationPlacement[] = [
   "top-left",
@@ -30,12 +31,37 @@ const deploy = () => {
   );
 };
 
+const NotificationPlay = (props: Record<string, unknown>) => (
+  <Button onClick={() => notification(props as { title: string })}>Show notification</Button>
+);
+
 const NotificationDocs = () => (
   <div>
     <Callout tone="tip" title="No provider, no state">
       Import <code className="prose-code">notification</code> and call it from any event handler.
       The first call adds the notification area to the page for you.
     </Callout>
+
+    <Section title="Playground">
+      <Playground
+        of="Notification"
+        call="notification"
+        component={NotificationPlay as never}
+        include={[]}
+        extraControls={[
+          { name: "type", kind: "enum", options: ["info", "success", "warning", "error"] },
+          { name: "title", kind: "text" },
+          { name: "description", kind: "text" },
+          { name: "placement", kind: "enum", options: placements, fallback: "top-right" },
+          { name: "closable", kind: "boolean", fallback: true },
+        ]}
+        initial={{
+          type: "success",
+          title: "Payment received",
+          description: "Invoice #1042 is paid.",
+        }}
+      />
+    </Section>
 
     <Section title="Basic Usage">
       <Example

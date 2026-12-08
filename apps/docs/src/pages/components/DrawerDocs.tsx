@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button, Checkbox, Drawer, Input, Select, Slider, Switch } from "sabled";
 import type { DrawerPlacement } from "sabled";
 import { Callout, Example, PropTable, Section } from "../../components/DocComponents";
+import { Playground } from "../../components/Playground";
 
 const FiltersDrawer = () => {
   const [open, setOpen] = useState(false);
@@ -110,8 +111,41 @@ const SettingsDrawer = () => {
   );
 };
 
+const DrawerPlay = (props: Record<string, unknown>) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Open drawer</Button>
+      <Drawer
+        {...props}
+        isOpen={open}
+        onClose={() => setOpen(false)}
+        title="Notifications"
+        footer={
+          <Button color="primary" onClick={() => setOpen(false)}>
+            Done
+          </Button>
+        }
+      >
+        <Switch defaultSelected>Comments on my posts</Switch>
+        <Switch>Weekly summary</Switch>
+      </Drawer>
+    </>
+  );
+};
+
 const DrawerDocs = () => (
   <div>
+    <Section title="Playground">
+      <Playground
+        of="Drawer"
+        component={DrawerPlay as never}
+        include={["placement", "size", "backdrop", "showCloseButton", "closeOnOverlayClick"]}
+        fixedCode={["isOpen={open}", "onClose={() => setOpen(false)}", 'title="Notifications"']}
+        childrenCode="…"
+      />
+    </Section>
+
     <Section title="Basic Usage">
       <Example
         code={`const [open, setOpen] = useState(false);

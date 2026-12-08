@@ -1,12 +1,37 @@
 import { useState } from "react";
 import { Radio, RadioGroup } from "sabled";
 import { Example, PropTable, Section, SubSection } from "../../components/DocComponents";
+import { Playground } from "../../components/Playground";
 
 const RadioDocs = () => {
   const [selected, setSelected] = useState("react");
 
   return (
     <div>
+      <Section title="Playground">
+        <Playground
+          of="Radio"
+          tag="RadioGroup"
+          component={RadioGroup as never}
+          include={["color", "size", "variant"]}
+          extraControls={[
+            {
+              name: "orientation",
+              kind: "enum",
+              options: ["vertical", "horizontal"],
+              fallback: "vertical",
+            },
+            { name: "isDisabled", kind: "boolean", fallback: false },
+          ]}
+          fixedProps={{
+            label: "Plan",
+            defaultValue: "pro",
+            options: ["Free", "Pro", "Team"].map((l) => ({ label: l, value: l.toLowerCase() })),
+          }}
+          fixedCode={['label="Plan"', "options={plans}"]}
+        />
+      </Section>
+
       <Section title="Basic Usage">
         <Example
           code={`<RadioGroup label="Select your favorite framework">

@@ -13,7 +13,7 @@ interface PropRow {
 
 type Value = string | boolean | undefined;
 
-type Control =
+export type Control =
   | { name: string; kind: "enum"; options: string[]; fallback?: string }
   | { name: string; kind: "boolean"; fallback: boolean }
   | { name: string; kind: "text"; fallback?: string };
@@ -27,6 +27,9 @@ const literalUnion = (type: string): string[] | null => {
   return parts.map((p) => p.slice(1, -1));
 };
 
+/** Old spellings kept for compatibility (small/medium/large) stay out of the controls. */
+const LEGACY = new Set(["small", "medium", "large", "xlarge"]);
+
 const unquote = (v?: string) => (v ? v.replace(/^["']|["']$/g, "") : undefined);
 
 /** Builds a control for each listed prop from the library's TypeScript types. */
@@ -37,7 +40,13 @@ const controlsFor = (of: string, include: string[]): Control[] => {
     const row = rows.find((r) => r.name === name);
     if (!row) continue;
     const union = literalUnion(row.type.replace(/\s*\|\s*undefined$/, ""));
-    if (union) out.push({ name, kind: "enum", options: union, fallback: unquote(row.default) });
+    if (union)
+      out.push({
+        name,
+        kind: "enum",
+        options: union.includes("md") ? union.filter((o) => !LEGACY.has(o)) : union,
+        fallback: unquote(row.default),
+      });
     else if (row.type === "boolean")
       out.push({ name, kind: "boolean", fallback: row.default === "true" });
     else out.push({ name, kind: "text", fallback: unquote(row.default) });
@@ -50,6 +59,30 @@ const attr = (name: string, value: Value, fallback: Value) => {
   if (value === true) return name;
   if (value === false) return `${name}={false}`;
   return `${name}="${value}"`;
+};
+
+/** `fn({ a: "x", b: true })` for imperative APIs such as confirm(). */
+const toCall = (
+  fn: string,
+  values: Record<string, Value>,
+  controls: Control[],
+  fixed: string[] = [],
+) => {
+  const entries = [
+    ...fixed,
+    ...controls
+      .filter((c) => {
+        const v = values[c.name];
+        return v !== undefined && v !== "" && v !== c.fallback;
+      })
+      .map((c) => {
+        const v = values[c.name];
+        const key = /^[A-Za-z_$][\w$]*$/.test(c.name) ? c.name : JSON.stringify(c.name);
+        return `${key}: ${typeof v === "string" ? JSON.stringify(v) : String(v)}`;
+      }),
+  ];
+  if (!entries.length) return `${fn}({})`;
+  return `${fn}({\n  ${entries.join(",\n  ")},\n})`;
 };
 
 /** JSX for the current values: only the props that differ from the default. */
@@ -93,6 +126,15 @@ interface PlaygroundProps {
   frame?: (node: ReactNode) => ReactNode;
   /** Children as shown in the code when they are elements in fixedProps. */
   childrenCode?: string;
+  /** Controls for props the type data does not cover, e.g. an options object. */
+  extraControls?: Control[];
+  /**
+   * Show the code as a function call, e.g. "confirm" → `confirm({ ... })`.
+   * fixedCode entries are then object entries such as `title: "Delete?"`.
+   */
+  call?: string;
+  /** JSX tag in the code when it differs from `of`, e.g. controls from Radio, tag RadioGroup. */
+  tag?: string;
 }
 
 const segBase =
@@ -113,9 +155,15 @@ export const Playground = ({
   fixedCode = [],
   frame = (n) => n,
   childrenCode,
+  extraControls,
+  call,
+  tag,
 }: PlaygroundProps) => {
   const t = useT();
-  const controls = useMemo(() => controlsFor(of, include), [of, include]);
+  const controls = useMemo(
+    () => [...controlsFor(of, include), ...(extraControls ?? [])],
+    [of, include, extraControls],
+  );
   const [values, setValues] = useState<Record<string, Value>>(() => {
     const v: Record<string, Value> = {};
     for (const c of controls) v[c.name] = initial[c.name] ?? c.fallback;
@@ -131,7 +179,9 @@ export const Playground = ({
   const live: Record<string, unknown> = { ...fixedProps };
   for (const [k, v] of Object.entries(values)) if (v !== undefined && v !== "") live[k] = v;
 
-  const code = toCode(of, values, controls, text ?? childrenCode, fixedCode);
+  const code = call
+    ? toCall(call, values, controls, fixedCode)
+    : toCode(tag ?? of, values, controls, text ?? childrenCode, fixedCode);
   if (text !== undefined) live.children = text;
 
   return (

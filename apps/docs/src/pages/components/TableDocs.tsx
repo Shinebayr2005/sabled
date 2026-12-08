@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Avatar, Chip, Pagination, Table } from "sabled";
 import type { SortDescriptor, TableColumn } from "sabled";
 import { Callout, Example, PropTable, Section } from "../../components/DocComponents";
+import { Playground } from "../../components/Playground";
 
 interface Member {
   id: string;
@@ -165,6 +166,17 @@ const Loading = () => {
 
 const TableDocs = () => (
   <div>
+    <Section title="Playground">
+      <Playground
+        of="Table"
+        component={Table as never}
+        include={["selectionMode", "isStriped", "isCompact", "isLoading", "removeWrapper"]}
+        fixedProps={{ "aria-label": "Team members", columns, data: members.slice(0, 4) }}
+        fixedCode={['aria-label="Team members"', "columns={columns}", "data={members}"]}
+        frame={(n) => <div className="w-full">{n}</div>}
+      />
+    </Section>
+
     <Section title="Basic Usage">
       <Example
         code={`const columns: TableColumn<Member>[] = [

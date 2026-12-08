@@ -1,5 +1,6 @@
 import { Accordion, AccordionItem, Avatar } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Playground } from "../../components/Playground";
 
 const faq = [
   {
@@ -27,6 +28,20 @@ const items = faq.map((f) => (
 
 const AccordionDocs = () => (
   <div>
+    <Section title="Playground">
+      <Playground
+        of="Accordion"
+        component={Accordion as never}
+        include={["variant", "selectionMode", "isCompact", "hideIndicator", "isDisabled"]}
+        fixedProps={{ children: items }}
+        childrenCode={`
+  <AccordionItem id="shipping" title="How long does shipping take?">…</AccordionItem>
+  <AccordionItem id="returns" title="Can I return an item?">…</AccordionItem>
+`}
+        frame={(n) => <div className="w-full max-w-lg">{n}</div>}
+      />
+    </Section>
+
     <Section title="Basic Usage">
       <Example
         code={`<Accordion>

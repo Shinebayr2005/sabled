@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Tab, Tabs } from "sabled";
 import { Callout, Example, PropTable, Section } from "../../components/DocComponents";
+import { Playground } from "../../components/Playground";
 
 const Panel = ({ children }: { children: ReactNode }) => (
   <p className="text-sm leading-relaxed text-ink-muted">{children}</p>
@@ -36,6 +37,21 @@ const Controlled = () => {
 
 const TabsDocs = () => (
   <div>
+    <Section title="Playground">
+      <Playground
+        of="Tabs"
+        component={Tabs as never}
+        include={["variant", "color", "size", "radius", "placement", "fullWidth", "isDisabled"]}
+        fixedProps={{ "aria-label": "Dashboard", children: basic }}
+        fixedCode={['aria-label="Dashboard"']}
+        childrenCode={`
+  <Tab id="overview" title="Overview">…</Tab>
+  <Tab id="analytics" title="Analytics">…</Tab>
+`}
+        frame={(n) => <div className="w-full max-w-lg">{n}</div>}
+      />
+    </Section>
+
     <Section title="Basic Usage">
       <Example
         code={`<Tabs aria-label="Dashboard">

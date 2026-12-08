@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Avatar, Button, Card, Skeleton } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Playground } from "../../components/Playground";
 
 const ProfileCard = () => {
   const [loaded, setLoaded] = useState(false);
@@ -32,6 +33,17 @@ const ProfileCard = () => {
 
 const SkeletonDocs = () => (
   <div>
+    <Section title="Playground">
+      <Playground
+        of="Skeleton"
+        component={Skeleton as never}
+        include={["animation", "radius", "circle", "isLoaded"]}
+        fixedProps={{ className: "w-fit", children: <Button color="primary">Get started</Button> }}
+        fixedCode={['className="w-fit"']}
+        childrenCode='<Button color="primary">Get started</Button>'
+      />
+    </Section>
+
     <Section title="Basic Usage">
       <p className="leading-relaxed text-ink-muted">
         Size a block with <code className="prose-code">className</code>, or draw a paragraph with{" "}

@@ -1,5 +1,6 @@
 import { Select } from "sabled";
 import { Example, PropTable, Section, SubSection } from "../../components/DocComponents";
+import { Playground } from "../../components/Playground";
 
 const options = [
   { value: "react", label: "React" },
@@ -23,9 +24,33 @@ const optionsWithDesc = [
   },
 ];
 
+/** Remounts when `multiple` flips, since the value changes shape. */
+const SelectPlay = (props: Record<string, unknown>) => (
+  <Select key={String(props.multiple)} label="Framework" options={options} {...props} />
+);
+
 const SelectDocs = () => {
   return (
     <div>
+      <Section title="Playground">
+        <Playground
+          of="Select"
+          component={SelectPlay as never}
+          include={[
+            "variant",
+            "color",
+            "size",
+            "multiple",
+            "searchable",
+            "clearable",
+            "isInvalid",
+            "isDisabled",
+          ]}
+          fixedCode={['label="Framework"', "options={options}"]}
+          frame={(n) => <div className="w-full max-w-xs">{n}</div>}
+        />
+      </Section>
+
       <Section title="Basic Usage">
         <Example
           className="space-y-4 max-w-md"

@@ -1,5 +1,10 @@
 import { message, Button } from "sabled";
 import { Callout, Example, PropTable, Section, SubSection } from "../../components/DocComponents";
+import { Playground } from "../../components/Playground";
+
+const MessagePlay = (props: Record<string, unknown>) => (
+  <Button onClick={() => message(props)}>Show message</Button>
+);
 
 const MessageDocs = () => {
   return (
@@ -8,6 +13,26 @@ const MessageDocs = () => {
         Import <code className="prose-code">message</code> and call it from any event handler. There
         is nothing to mount or configure.
       </Callout>
+
+      <Section title="Playground">
+        <Playground
+          of="Message"
+          call="message"
+          component={MessagePlay as never}
+          include={[
+            "type",
+            "text",
+            "variant",
+            "position",
+            "size",
+            "rounded",
+            "showProgress",
+            "bordered",
+            "closable",
+          ]}
+          initial={{ type: "success", text: "Changes saved" }}
+        />
+      </Section>
 
       <Section title="Basic Usage">
         <Example

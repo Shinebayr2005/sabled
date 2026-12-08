@@ -59,6 +59,29 @@ const ModalOptionsDemo = () => {
   );
 };
 import { CodeBlock, Example, PropTable, Section, SubSection } from "../../components/DocComponents";
+import { Playground } from "../../components/Playground";
+
+const ModalPlay = (props: Record<string, unknown>) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Open modal</Button>
+      <Modal
+        {...props}
+        isOpen={open}
+        onClose={() => setOpen(false)}
+        title="Modal Title"
+        footer={
+          <Button color="primary" onClick={() => setOpen(false)}>
+            Got it
+          </Button>
+        }
+      >
+        <p>Change the controls, then open the modal again to see the difference.</p>
+      </Modal>
+    </>
+  );
+};
 
 const ModalDocs = () => {
   // One state per demo: sharing it would open every demo modal at once
@@ -69,6 +92,16 @@ const ModalDocs = () => {
 
   return (
     <div>
+      <Section title="Playground">
+        <Playground
+          of="Modal"
+          component={ModalPlay as never}
+          include={["size", "placement", "backdrop", "scrollBehavior", "showCloseButton"]}
+          fixedCode={["isOpen={isOpen}", "onClose={() => setIsOpen(false)}", 'title="Modal Title"']}
+          childrenCode="…"
+        />
+      </Section>
+
       <Section title="Basic Usage">
         <Example
           code={`const [isOpen, setIsOpen] = useState(false);
