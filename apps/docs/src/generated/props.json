@@ -1151,6 +1151,57 @@
       "description": "Controlled list of checked values."
     }
   ],
+  "CheckboxCard": [
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "addon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown on the right, e.g. a price."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"title\" | \"indicator\" | \"description\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown on the left, e.g. an icon or logo."
+    },
+    {
+      "name": "indicator",
+      "type": "\"none\" | \"start\" | \"end\"",
+      "default": "\"end\"",
+      "required": false,
+      "description": "Where the check box sits. `none` hides it (the border alone shows the state)."
+    },
+    {
+      "name": "onCheckedChange",
+      "type": "(checked: boolean) => void",
+      "required": false,
+      "description": ""
+    }
+  ],
   "Chip": [
     {
       "name": "avatar",
@@ -1221,6 +1272,83 @@
       "name": "variant",
       "type": "\"flat\" | \"outlined\" | \"solid\" | \"dot\"",
       "default": "\"flat\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "ChipGroup": [
+    {
+      "name": "options",
+      "type": "(string | ChipOption)[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "checkmark",
+      "type": "boolean",
+      "required": false,
+      "description": "Show a check mark in selected chips. Default true."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "null | string | string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string | null) => void | (value: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "null | string | string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"flat\" | \"outlined\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "CloseButton": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible name. Default \"Close\"."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
       "required": false,
       "description": ""
     }
@@ -1462,6 +1590,68 @@
       "default": "\"xl\"",
       "required": false,
       "description": "Maximum width: sm 40rem, md 48rem, lg 64rem, xl 80rem (default), full = no limit."
+    }
+  ],
+  "CopyButton": [
+    {
+      "name": "value",
+      "type": "string | () => string",
+      "required": true,
+      "description": "Text to copy, or a function that returns it at click time."
+    },
+    {
+      "name": "children",
+      "type": "(state: { copied: boolean; }) => ReactNode",
+      "required": false,
+      "description": "Custom content; receives whether the copy just happened."
+    },
+    {
+      "name": "copiedLabel",
+      "type": "string",
+      "default": "Copied",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Copy",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onCopy",
+      "type": "(value: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "showLabel",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Show \"Copy\" / \"Copied\" next to the icon."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "timeout",
+      "type": "number",
+      "default": "1500",
+      "required": false,
+      "description": "How long the check mark stays, in ms. Default 1500."
+    },
+    {
+      "name": "variant",
+      "type": "\"flat\" | \"outlined\" | \"ghost\"",
+      "default": "\"ghost\"",
+      "required": false,
+      "description": ""
     }
   ],
   "Calendar": [
@@ -1981,6 +2171,40 @@
       "description": ""
     }
   ],
+  "Fieldset": [
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"content\" | \"description\" | \"legend\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "gap",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": "Space between the fields. Default md."
+    },
+    {
+      "name": "legend",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"bordered\" | \"filled\" | \"plain\"",
+      "default": "\"bordered\"",
+      "required": false,
+      "description": "`bordered` draws a box around the group; `plain` only spaces it."
+    }
+  ],
   "Flex": [
     {
       "name": "align",
@@ -2320,6 +2544,24 @@
       "name": "variant",
       "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\"",
       "default": "\"filled\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "InputAddon": [
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "InputGroup": [
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
       "required": false,
       "description": ""
     }
@@ -3343,6 +3585,57 @@
       "description": ""
     }
   ],
+  "RadioCard": [
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "addon",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"title\" | \"indicator\" | \"description\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "indicator",
+      "type": "\"none\" | \"start\" | \"end\"",
+      "default": "\"end\"",
+      "required": false,
+      "description": ""
+    }
+  ],
   "ScrollArea": [
     {
       "name": "aria-label",
@@ -3388,6 +3681,73 @@
       "default": "\"hover\"",
       "required": false,
       "description": "`hover` (default) shows the thin scrollbar on hover only; `always` keeps it."
+    }
+  ],
+  "SegmentedControl": [
+    {
+      "name": "options",
+      "type": "(string | SegmentedOption)[]",
+      "required": true,
+      "description": "Strings, or objects with a label, icon or disabled flag."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"default\"",
+      "required": false,
+      "description": "Colour of the selected segment. `default` is a raised white/grey pill."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Form field name: a hidden input carries the value."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "radius",
+      "type": "\"md\" | \"full\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": ""
     }
   ],
   "Select": [
@@ -4694,6 +5054,138 @@
       "name": "variant",
       "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\"",
       "default": "\"filled\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Toggle": [
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"default\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultPressed",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "iconOnly",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Square button for a single icon (give it an `aria-label`)."
+    },
+    {
+      "name": "onPressedChange",
+      "type": "(pressed: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "pressed",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"flat\" | \"outlined\" | \"ghost\"",
+      "default": "\"flat\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "ToggleGroupItem": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "iconOnly",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Square button for a single icon (give it an `aria-label`)."
+    }
+  ],
+  "ToggleGroup": [
+    {
+      "name": "attached",
+      "type": "boolean",
+      "required": false,
+      "description": "Join the items into one bar (shared border, no gaps). Default true."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "null | string | string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string | null) => void | (value: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "description": "In single mode, refuse to un-press the last pressed item."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "type",
+      "type": "\"single\" | \"multiple\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "null | string | string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"flat\" | \"outlined\" | \"ghost\"",
       "required": false,
       "description": ""
     }

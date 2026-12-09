@@ -1,0 +1,31 @@
+/* Utilities used by this component only (see styles/base.css). */
+@layer theme, base, components, utilities;
+@reference "../../styles/theme.css";
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+@source "../toggle/toggleStyles.ts";
+
+/* Attached: square inner corners, overlap shared borders. */
+@layer utilities {
+  .sb-toggle-group-attached[data-orientation="horizontal"] > :not(:first-child) {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+    margin-inline-start: -2px;
+  }
+  .sb-toggle-group-attached[data-orientation="horizontal"] > :not(:last-child) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+  .sb-toggle-group-attached[data-orientation="vertical"] > :not(:first-child) {
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+    margin-block-start: -2px;
+  }
+  .sb-toggle-group-attached[data-orientation="vertical"] > :not(:last-child) {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+  .sb-toggle-group-attached > [aria-pressed="true"] {
+    z-index: 1;
+  }
+}

@@ -89,7 +89,7 @@
       "name": "whole library (esm)",
       "path": "dist/esm/index.js",
       "import": "*",
-      "limit": "72.9 kB"
+      "limit": "77.9 kB"
     },
     {
       "name": "Button only",
@@ -263,7 +263,7 @@
       "name": "Text only",
       "path": "dist/esm/index.js",
       "import": "{ Text }",
-      "limit": "4.2 kB"
+      "limit": "4.4 kB"
     },
     {
       "name": "Splitter only",
@@ -275,12 +275,12 @@
       "name": "CodeBlock only",
       "path": "dist/esm/index.js",
       "import": "{ CodeBlock }",
-      "limit": "4.7 kB"
+      "limit": "5.1 kB"
     },
     {
       "name": "cjs bundle",
       "path": "dist/index.cjs.js",
-      "limit": "72.85 kB"
+      "limit": "78 kB"
     }
   ],
   "repository": {

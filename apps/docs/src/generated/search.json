@@ -388,6 +388,20 @@
       "id": "api-reference"
     }
   ],
+  "checkboxcard": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "In a group",
+      "id": "in-a-group"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "checkbox": [
     {
       "title": "Playground",
@@ -475,6 +489,30 @@
       "id": "api-reference"
     }
   ],
+  "chipgroup": [
+    {
+      "title": "Multiple",
+      "id": "multiple"
+    },
+    {
+      "title": "Single, outlined",
+      "id": "single-outlined"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "closebutton": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "code": [
     {
       "title": "Inline code",
@@ -553,6 +591,24 @@
     {
       "title": "Page layout",
       "id": "page-layout"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "copybutton": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Inside a field",
+      "id": "inside-a-field"
+    },
+    {
+      "title": "Custom content",
+      "id": "custom-content"
     },
     {
       "title": "API Reference",
@@ -699,6 +755,24 @@
     {
       "title": "Custom image",
       "id": "custom-image"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "fieldset": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Variants",
+      "id": "variants"
+    },
+    {
+      "title": "Disabled",
+      "id": "disabled"
     },
     {
       "title": "API Reference",
@@ -855,6 +929,20 @@
     {
       "title": "Character Count",
       "id": "character-count"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "inputgroup": [
+    {
+      "title": "Addons",
+      "id": "addons"
+    },
+    {
+      "title": "With a button or select",
+      "id": "with-a-button-or-select"
     },
     {
       "title": "API Reference",
@@ -1205,6 +1293,20 @@
       "id": "api-reference"
     }
   ],
+  "radiocard": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Side by side",
+      "id": "side-by-side"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "radio": [
     {
       "title": "Playground",
@@ -1261,6 +1363,20 @@
     {
       "title": "Horizontal",
       "id": "horizontal"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "segmentedcontrol": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "Icons and disabled options",
+      "id": "icons-and-disabled-options"
     },
     {
       "title": "API Reference",
@@ -1703,6 +1819,52 @@
     {
       "title": "Copyable",
       "id": "copyable"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "toggle": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "Icon only",
+      "id": "icon-only"
+    },
+    {
+      "title": "Colors",
+      "id": "colors"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "togglegroup": [
+    {
+      "title": "Single",
+      "id": "single"
+    },
+    {
+      "title": "Multiple",
+      "id": "multiple"
+    },
+    {
+      "title": "Layout",
+      "id": "layout"
+    },
+    {
+      "title": "Separate items",
+      "id": "separate-items",
+      "parent": "Layout"
+    },
+    {
+      "title": "Vertical",
+      "id": "vertical",
+      "parent": "Layout"
     },
     {
       "title": "API Reference",

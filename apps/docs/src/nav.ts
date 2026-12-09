@@ -207,6 +207,36 @@ export const groups: DocGroup[] = [
         () => import("./pages/components/ButtonDocs"),
       ),
       c(
+        "close-button",
+        "CloseButton",
+        "The × button for dialogs, banners and tags, named for screen readers.",
+        () => import("./pages/components/CloseButtonDocs"),
+      ),
+      c(
+        "copy-button",
+        "CopyButton",
+        "Copy a value to the clipboard with a check mark and a spoken confirmation.",
+        () => import("./pages/components/CopyButtonDocs"),
+      ),
+      c(
+        "toggle",
+        "Toggle",
+        "A button that stays pressed, like Bold in a toolbar.",
+        () => import("./pages/components/ToggleDocs"),
+      ),
+      c(
+        "toggle-group",
+        "ToggleGroup",
+        "A row of toggles: one pressed at a time or several, with arrow-key focus.",
+        () => import("./pages/components/ToggleGroupDocs"),
+      ),
+      c(
+        "segmented-control",
+        "SegmentedControl",
+        "Pick one of a few options on a pill bar with a sliding thumb.",
+        () => import("./pages/components/SegmentedControlDocs"),
+      ),
+      c(
         "input",
         "Input",
         "Single-line text field with label, helper text, validation, clear button and password toggle.",
@@ -231,11 +261,29 @@ export const groups: DocGroup[] = [
         () => import("./pages/components/CheckboxDocs"),
       ),
       c(
+        "checkbox-card",
+        "CheckboxCard",
+        "Large selectable cards backed by real checkboxes, alone or in a group.",
+        () => import("./pages/components/CheckboxCardDocs"),
+      ),
+      c(
         "radio",
         "Radio",
         "Choose exactly one option from a group, navigated with the arrow keys.",
         () => import("./pages/components/RadioDocs"),
         "RadioGroup",
+      ),
+      c(
+        "radio-card",
+        "RadioCard",
+        "Plan and option pickers as cards, with radio keyboard behaviour.",
+        () => import("./pages/components/RadioCardDocs"),
+      ),
+      c(
+        "chip-group",
+        "ChipGroup",
+        "Filter chips: choose one or several tags from a set.",
+        () => import("./pages/components/ChipGroupDocs"),
       ),
       c(
         "switch",
@@ -266,6 +314,18 @@ export const groups: DocGroup[] = [
         "Upload",
         "Pick or drop files, check them, and upload them with progress and retry.",
         () => import("./pages/components/UploadDocs"),
+      ),
+      c(
+        "fieldset",
+        "Fieldset",
+        "A titled group of fields that can be disabled at once.",
+        () => import("./pages/components/FieldsetDocs"),
+      ),
+      c(
+        "input-group",
+        "InputGroup",
+        "Join inputs, addons, selects and buttons into one bar.",
+        () => import("./pages/components/InputGroupDocs"),
       ),
       c(
         "form",

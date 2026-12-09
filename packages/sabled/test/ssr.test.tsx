@@ -47,6 +47,7 @@ import {
   Upload,
 } from "../src";
 import * as S from "../src";
+import { waveB } from "./wave-b-cases";
 
 const cases: Array<[string, React.ReactElement]> = [
   [
@@ -212,6 +213,8 @@ const cases: Array<[string, React.ReactElement]> = [
   ],
   ["VisuallyHidden", <S.VisuallyHidden>x</S.VisuallyHidden>],
 ];
+
+cases.push(...Object.entries(waveB).map(([n, f]) => [n, f({})] as [string, React.ReactElement]));
 
 describe("SSR", () => {
   it("runs without a DOM", () => {

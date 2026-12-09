@@ -83,3 +83,13 @@ export const fieldRing: Record<FieldColor, string> = {
   warning: "focus-visible:ring-2 focus-visible:ring-warning-500/20",
   danger: "focus-visible:ring-2 focus-visible:ring-danger-500/20",
 };
+
+/** The same ring for a box whose focusable control sits inside it. */
+export const fieldRingWithin: Record<FieldColor, string> = {
+  default: "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-default-500/20",
+  primary: "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary/20",
+  secondary: "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-secondary-500/20",
+  success: "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-success-500/20",
+  warning: "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-warning-500/20",
+  danger: "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-danger-500/20",
+};

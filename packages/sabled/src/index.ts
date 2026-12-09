@@ -35,6 +35,16 @@ export * from "./components/slider";
 export * from "./components/upload";
 export * from "./components/date-picker";
 export * from "./components/form";
+export * from "./components/close-button";
+export * from "./components/copy-button";
+export * from "./components/toggle";
+export * from "./components/toggle-group";
+export * from "./components/segmented-control";
+export * from "./components/checkbox-card";
+export * from "./components/radio-card";
+export * from "./components/chip-group";
+export * from "./components/fieldset";
+export * from "./components/input-group";
 
 // Data display
 export * from "./components/avatar";

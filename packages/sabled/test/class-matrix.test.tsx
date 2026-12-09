@@ -10,6 +10,7 @@ import { describe, it, expect } from "vitest";
 import { render, cleanup, fireEvent, act } from "@testing-library/react";
 import props from "../../../apps/docs/src/generated/props.json";
 import * as S from "../src";
+import { waveB } from "./wave-b-cases";
 import { findConflicts } from "./classConflicts";
 
 type Row = { name: string; type?: string };
@@ -21,6 +22,7 @@ const opts = [
 ];
 
 const BASE: Record<string, Factory> = {
+  ...waveB,
   Accordion: (p) => (
     <S.Accordion {...p} defaultExpandedKeys={["a"]}>
       <S.AccordionItem key="a" id="a" title="A">

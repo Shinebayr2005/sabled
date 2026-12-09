@@ -584,7 +584,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
           )}
         </span>
 
-        <div className="flex items-center gap-1 flex-shrink-0">
+        <div className="-my-1 flex items-center gap-1 flex-shrink-0">
           {clearable && hasValue && !loading && (
             <button
               onClick={handleClear}

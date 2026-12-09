@@ -52,6 +52,16 @@ const PAGES = [
   "mark",
   "list",
   "visually-hidden",
+  "close-button",
+  "copy-button",
+  "toggle",
+  "toggle-group",
+  "segmented-control",
+  "checkbox-card",
+  "radio-card",
+  "chip-group",
+  "fieldset",
+  "input-group",
 ];
 
 for (const theme of ["light", "dark"] as const) {
