@@ -90,7 +90,7 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
 
   const colorClasses = {
     default: "bg-default-100 text-default-600",
-    primary: "bg-primary/10 text-primary",
+    primary: "bg-primary/10 text-primary-600",
     secondary: "bg-secondary-100 text-secondary-600",
     success: "bg-success-100 text-success-700",
     warning: "bg-warning-100 text-warning-700",

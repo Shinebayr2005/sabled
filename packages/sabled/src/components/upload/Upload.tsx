@@ -353,7 +353,7 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
                 <>
                   {dragging ? "Drop to upload" : "Drop files here or "}
                   {!dragging && (
-                    <span className="text-primary underline underline-offset-4">browse</span>
+                    <span className="text-primary-600 underline underline-offset-4">browse</span>
                   )}
                 </>
               )}

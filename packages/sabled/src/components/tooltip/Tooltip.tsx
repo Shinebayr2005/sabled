@@ -131,49 +131,49 @@ const Tooltip: React.FC<TooltipProps> = ({
     const colorMap = {
       default: {
         solid: "bg-default-800 text-default-50 border-default-700",
-        outlined: "bg-content1 text-default-800 border-default-300 border-2",
+        outlined: "bg-content1 text-default-800 border-default-300",
         light: "bg-default-100 text-default-800 border-default-200",
         flat: "bg-default-100 text-default-800 border border-default-200",
         shadow: "bg-content1 text-default-800 border-default-200 shadow-lg",
       },
       primary: {
         solid: "bg-primary text-primary-foreground border-primary",
-        outlined: "bg-content1 text-primary border-primary border-2",
-        light: "bg-primary/10 text-primary border-primary/20",
-        flat: "bg-primary/10 text-primary border border-primary/20",
-        shadow: "bg-content1 text-primary border-primary/20 shadow-lg shadow-primary/25",
+        outlined: "bg-content1 text-primary-600 border-primary",
+        light: "bg-primary/10 text-primary-600 border-primary/20",
+        flat: "bg-primary/10 text-primary-600 border border-primary/20",
+        shadow: "bg-content1 text-primary-600 border-primary/20 shadow-lg shadow-primary/25",
       },
       secondary: {
         solid: "bg-secondary text-secondary-foreground border-secondary",
-        outlined: "bg-content1 text-secondary border-secondary border-2",
-        light: "bg-secondary/10 text-secondary border-secondary/20",
-        flat: "bg-secondary/10 text-secondary border border-secondary/20",
-        shadow: "bg-content1 text-secondary border-secondary/20 shadow-lg",
+        outlined: "bg-content1 text-secondary-600 border-secondary",
+        light: "bg-secondary/10 text-secondary-600 border-secondary/20",
+        flat: "bg-secondary/10 text-secondary-600 border border-secondary/20",
+        shadow: "bg-content1 text-secondary-600 border-secondary/20 shadow-lg",
       },
       success: {
         solid: "bg-success text-success-foreground border-success",
-        outlined: "bg-content1 text-success-600 border-success-600 border-2",
+        outlined: "bg-content1 text-success-600 border-success-600",
         light: "bg-success-100 text-success-600 border-success-200",
         flat: "bg-success-100 text-success-600 border border-success-200",
         shadow: "bg-content1 text-success-600 border-success-200 shadow-lg shadow-success-500/25",
       },
       warning: {
         solid: "bg-warning text-warning-foreground border-warning",
-        outlined: "bg-content1 text-warning-600 border-warning-600 border-2",
+        outlined: "bg-content1 text-warning-600 border-warning-600",
         light: "bg-warning-100 text-warning-600 border-warning-200",
         flat: "bg-warning-100 text-warning-600 border border-warning-200",
         shadow: "bg-content1 text-warning-600 border-warning-200 shadow-lg shadow-warning-500/25",
       },
       danger: {
         solid: "bg-danger text-danger-foreground border-danger",
-        outlined: "bg-content1 text-danger-600 border-danger-600 border-2",
+        outlined: "bg-content1 text-danger-600 border-danger-600",
         light: "bg-danger-100 text-danger-600 border-danger-200",
         flat: "bg-danger-100 text-danger-600 border border-danger-200",
         shadow: "bg-content1 text-danger-600 border-danger-200 shadow-lg shadow-danger-500/25",
       },
       info: {
         solid: "bg-info text-info-foreground border-info",
-        outlined: "bg-content1 text-info-600 border-info-600 border-2",
+        outlined: "bg-content1 text-info-600 border-info-600",
         light: "bg-info-100 text-info-600 border-info-200",
         flat: "bg-info-100 text-info-600 border border-info-200",
         shadow: "bg-content1 text-info-600 border-info-200 shadow-lg shadow-info-500/25",
@@ -229,7 +229,7 @@ const Tooltip: React.FC<TooltipProps> = ({
     const borderColor = bodyClasses
       .filter((c) => /^border-(?!\d|[trblxy]-)/.test(c) && c !== "border")
       .join(" ");
-    const wide = bodyClasses.includes("border-2");
+    const wide = variant === "outlined";
     const edgeMap = {
       top: wide ? "border-r-2 border-b-2" : "border-r border-b",
       bottom: wide ? "border-t-2 border-l-2" : "border-t border-l",
@@ -477,7 +477,7 @@ const Tooltip: React.FC<TooltipProps> = ({
               {renderArrow()}
               <div
                 className={`
-                rounded-lg backdrop-blur-sm border break-words relative z-10
+                rounded-lg backdrop-blur-sm ${variant === "outlined" ? "border-2" : "border"} break-words relative z-10
                 ${getColorClasses()}
                 ${getSizeClasses()}
                 ${classNames?.content ?? ""}

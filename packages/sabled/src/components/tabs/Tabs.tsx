@@ -72,10 +72,13 @@ export interface TabsProps {
 }
 
 const sizeClass: Record<TabsSize, string> = {
-  sm: "h-7 px-2.5 text-tiny",
-  md: "h-8 px-3 text-small",
-  lg: "h-9 px-4 text-medium",
+  sm: "h-7 text-tiny",
+  md: "h-8 text-small",
+  lg: "h-9 text-medium",
 };
+const padClass: Record<TabsSize, string> = { sm: "px-2.5", md: "px-3", lg: "px-4" };
+// vertical underlined tabs leave room for the line on the left
+const padEnd: Record<TabsSize, string> = { sm: "pr-2.5", md: "pr-3", lg: "pr-4" };
 const radiusClass: Record<TabsRadius, string> = {
   none: "rounded-none",
   sm: "rounded-sm",
@@ -117,8 +120,8 @@ const lineColor: Record<TabsColor, string> = {
 };
 const lineText: Record<TabsColor, string> = {
   default: "text-foreground",
-  primary: "text-primary",
-  secondary: "text-secondary",
+  primary: "text-primary-600",
+  secondary: "text-secondary-600",
   success: "text-success-600",
   warning: "text-warning-600",
   danger: "text-danger",
@@ -302,10 +305,10 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
                 "relative z-10 inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap font-medium outline-none transition-colors",
                 "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
                 sizeClass[size],
-                radiusClass[radius],
+                underlined && vertical ? `pl-4 ${padEnd[size]}` : padClass[size],
+                underlined ? "rounded-none" : radiusClass[radius],
                 fullWidth && !vertical && "flex-1",
                 vertical && "justify-start",
-                underlined && (vertical ? "rounded-none pl-4" : "rounded-none"),
                 isSel
                   ? underlined
                     ? lineText[color]

@@ -8,7 +8,8 @@ const options = [{ value: "a", label: "Apple" }];
 describe("shared size names (sm/md/lg) everywhere", () => {
   it("Select accepts sm/md/lg", () => {
     render(<Select options={options} placeholder="Pick" size="sm" />);
-    expect(screen.getByRole("combobox").className).toContain("min-h-[36px]");
+    // same height as Input size="sm"
+    expect(screen.getByRole("combobox")).toHaveClass("min-h-8");
   });
 
   it("Checkbox accepts sm/lg", () => {

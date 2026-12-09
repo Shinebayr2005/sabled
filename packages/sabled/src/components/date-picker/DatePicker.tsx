@@ -74,8 +74,10 @@ const variantClass = (variant: DatePickerVariant, invalid: boolean, open: boolea
     }[variant];
   return {
     filled: cx(
-      "border-2 border-transparent",
-      open ? "bg-content1 border-default-400" : "bg-default-100 hover:bg-default-200",
+      "border-2",
+      open
+        ? "bg-content1 border-default-400"
+        : "border-transparent bg-default-100 hover:bg-default-200",
     ),
     outlined: cx("border-2", open ? "border-default-500" : "border-default-300"),
     faded: cx("border bg-default-50", open ? "border-default-400" : "border-default-200"),

@@ -314,7 +314,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
           )}
         >
           {startContent && (
-            <span className="flex items-center pl-3 text-default-500">{startContent}</span>
+            <span className="flex items-center pl-3 text-default-600">{startContent}</span>
           )}
           <input
             ref={ref}
@@ -373,7 +373,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
             {...props}
           />
           {endContent && (
-            <span className="flex items-center pr-3 text-default-500">{endContent}</span>
+            <span className="flex items-center pr-3 text-default-600">{endContent}</span>
           )}
           {!hideStepper && (
             <div className="flex w-7 shrink-0 flex-col border-l border-default-200">

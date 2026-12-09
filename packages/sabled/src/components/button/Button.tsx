@@ -191,32 +191,32 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       },
       primary: {
         solid: "bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary/80",
-        flat: "bg-primary/10 text-primary hover:bg-primary/20 active:bg-primary/30",
-        faded: "bg-primary/5 text-primary border border-primary/20 hover:bg-primary/10",
+        flat: "bg-primary/10 text-primary-700 hover:bg-primary/20 active:bg-primary/30",
+        faded: "bg-primary/5 text-primary-700 border border-primary/20 hover:bg-primary/10",
         shadow:
           "bg-primary text-primary-foreground shadow-lg shadow-primary/25 hover:shadow-primary/40",
-        outlined: "bg-transparent text-primary border-2 border-primary hover:border-primary/80",
-        ghost: "bg-transparent text-primary hover:bg-primary/10",
+        outlined: "bg-transparent text-primary-700 border-2 border-primary hover:border-primary/80",
+        ghost: "bg-transparent text-primary-700 hover:bg-primary/10",
       },
       secondary: {
         solid: "bg-secondary text-secondary-foreground hover:bg-secondary active:bg-secondary/80",
-        flat: "bg-secondary/10 text-secondary hover:bg-secondary/20 active:bg-secondary/30",
-        faded: "bg-secondary/5 text-secondary border border-secondary/20 hover:bg-secondary/10",
+        flat: "bg-secondary/10 text-secondary-700 hover:bg-secondary/20 active:bg-secondary/30",
+        faded: "bg-secondary/5 text-secondary-700 border border-secondary/20 hover:bg-secondary/10",
         shadow:
           "bg-secondary text-secondary-foreground shadow-lg shadow-secondary/25 hover:shadow-secondary/40",
         outlined:
-          "bg-transparent text-secondary border-2 border-secondary/30 hover:border-secondary/40",
-        ghost: "bg-transparent text-secondary hover:bg-secondary/5",
+          "bg-transparent text-secondary-700 border-2 border-secondary/30 hover:border-secondary/40",
+        ghost: "bg-transparent text-secondary-700 hover:bg-secondary/5",
       },
       success: {
         solid: "bg-success text-success-foreground hover:bg-success/90 active:bg-success/80",
         flat: "bg-success-100 text-success-700 hover:bg-success-200 active:bg-success-300",
-        faded: "bg-success-50 text-success-600 border border-success-200 hover:bg-success-100",
+        faded: "bg-success-50 text-success-700 border border-success-200 hover:bg-success-100",
         shadow:
           "bg-success text-success-foreground shadow-lg shadow-success/25 hover:shadow-success/40",
         outlined:
-          "bg-transparent text-success-600 border-2 border-success-300 hover:border-success-400",
-        ghost: "bg-transparent text-success-600 hover:bg-success-50",
+          "bg-transparent text-success-700 border-2 border-success-300 hover:border-success-400",
+        ghost: "bg-transparent text-success-700 hover:bg-success-50",
       },
       warning: {
         solid: "bg-warning text-warning-foreground hover:bg-warning/90 active:bg-warning/80",
@@ -231,12 +231,12 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       danger: {
         solid: "bg-danger text-danger-foreground hover:bg-danger/90 active:bg-danger/80",
         flat: "bg-danger-100 text-danger-700 hover:bg-danger-200 active:bg-danger-300",
-        faded: "bg-danger-50 text-danger-600 border border-danger-200 hover:bg-danger-100",
+        faded: "bg-danger-50 text-danger-700 border border-danger-200 hover:bg-danger-100",
         shadow:
           "bg-danger text-danger-foreground shadow-lg shadow-danger/25 hover:shadow-danger/40",
         outlined:
-          "bg-transparent text-danger-600 border-2 border-danger-300 hover:border-danger-400",
-        ghost: "bg-transparent text-danger-600 hover:bg-danger-50",
+          "bg-transparent text-danger-700 border-2 border-danger-300 hover:border-danger-400",
+        ghost: "bg-transparent text-danger-700 hover:bg-danger-50",
       },
     };
 
@@ -313,7 +313,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
             className={`${isIconOnly ? "" : "mr-2"} ${classNames?.spinner ?? ""}`}
             aria-hidden="true"
           >
-            <span className="block w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
+            <span className="block w-4 h-4 border-2 border-x-current border-b-current border-t-transparent rounded-full animate-spin" />
           </span>
         )}
 

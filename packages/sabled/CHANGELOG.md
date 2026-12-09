@@ -51,6 +51,16 @@
 
   `isDateUnavailable` keeps its name: it is a function, not a flag. Modal and Drawer take `open` instead of the required `isOpen`.
 
+### Patch Changes
+
+- Visual fixes found in a review of every docs page:
+
+  - Input: an icon or prefix (`startContent`, `endContent`) no longer covers the text. The padding follows the adornment's real width, so `https://` or a unit fits too.
+  - Underlined fields (Input, Textarea) no longer draw a box when focused.
+  - Select looks the same as Input: same variants, colours, heights (32/40/48 px) and label. Its default variant is now `filled`, like Input, so the two line up in a form. It is no longer narrower than its label when the placeholder is short.
+  - Primary and secondary text on tinted backgrounds (flat, faded, outlined, ghost and light variants) meets WCAG AA contrast in dark mode, and success/warning flat buttons do in light mode.
+  - Loading spinners in Button, Switch and message() keep their gap whatever CSS the page loads; Tooltip, Tabs, Steps, Radio and DatePicker no longer combine classes that fight over the same edge, which could change their look depending on the app's own Tailwind CSS.
+
 ## 0.5.0
 
 ### Minor Changes

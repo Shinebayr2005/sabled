@@ -70,8 +70,8 @@ const Spinner = forwardRef<HTMLDivElement, SpinnerProps>(function Spinner(
 
   const colorClasses = {
     default: "text-default-600",
-    primary: "text-primary",
-    secondary: "text-secondary",
+    primary: "text-primary-600",
+    secondary: "text-secondary-600",
     danger: "text-danger-500",
     success: "text-success-500",
     warning: "text-warning-500",

@@ -446,7 +446,7 @@ const Message: React.FC<MessageProps> = ({
         <div className={`${iconStyles.icon} ${classNames?.icon ?? ""}`}>
           {kind === "loading" ? (
             <span
-              className="block h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent"
+              className="block h-4 w-4 animate-spin rounded-full border-2 border-x-current border-b-current border-t-transparent"
               aria-hidden="true"
             />
           ) : (

@@ -119,8 +119,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
           },
           outlined: {
             base: "border-2 border-default-300/70 bg-content1 shadow-sm backdrop-blur-sm",
-            checked:
-              "border-default-700 bg-default-50/80 ring-2 ring-default-500/40 shadow-md border-default-600",
+            checked: "border-default-700 bg-default-50/80 ring-2 ring-default-500/40 shadow-md",
             hover:
               "hover:bg-default-50/60 hover:border-default-600 hover:shadow-sm active:scale-[0.98] transition-all duration-200 ease-in-out",
             dot: "bg-default-700",

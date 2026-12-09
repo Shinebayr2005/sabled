@@ -184,7 +184,7 @@ const Switch = forwardRef<HTMLInputElement, SwitchProps>(
             )}
           >
             {isLoading ? (
-              <span className="block size-[60%] animate-spin rounded-full border-2 border-current border-t-transparent" />
+              <span className="block size-[60%] animate-spin rounded-full border-2 border-x-current border-b-current border-t-transparent" />
             ) : (
               icon
             )}

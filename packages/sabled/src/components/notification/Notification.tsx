@@ -184,7 +184,7 @@ const icons: Record<NotificationType, React.ReactNode> = {
   ),
 };
 const iconColor: Record<NotificationType, string> = {
-  info: "text-primary",
+  info: "text-primary-600",
   success: "text-success-600",
   warning: "text-warning-600",
   error: "text-danger",

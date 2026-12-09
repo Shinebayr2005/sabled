@@ -50,48 +50,22 @@ const RadioDocs = () => {
 
       <Section title="Colors">
         <Example
-          className="space-y-4"
-          code={`<RadioGroup defaultValue="default">
-  <Radio value="default" color="default">
-    Default
-  </Radio>
-  <Radio value="primary" color="primary">
-    Primary
-  </Radio>
-  <Radio value="secondary" color="secondary">
-    Secondary
-  </Radio>
-  <Radio value="success" color="success">
-    Success
-  </Radio>
-  <Radio value="warning" color="warning">
-    Warning
-  </Radio>
-  <Radio value="danger" color="danger">
-    Danger
-  </Radio>
-</RadioGroup>`}
+          className="flex flex-wrap gap-x-8 gap-y-4"
+          code={`{["default", "primary", "secondary", "success", "warning", "danger"].map((color) => (
+  <RadioGroup key={color} aria-label={color} color={color} defaultValue="on">
+    <Radio value="on">{color}</Radio>
+  </RadioGroup>
+))}`}
         >
-          <RadioGroup defaultValue="default">
-            <Radio value="default" color="default">
-              Default
-            </Radio>
-            <Radio value="primary" color="primary">
-              Primary
-            </Radio>
-            <Radio value="secondary" color="secondary">
-              Secondary
-            </Radio>
-            <Radio value="success" color="success">
-              Success
-            </Radio>
-            <Radio value="warning" color="warning">
-              Warning
-            </Radio>
-            <Radio value="danger" color="danger">
-              Danger
-            </Radio>
-          </RadioGroup>
+          {(["default", "primary", "secondary", "success", "warning", "danger"] as const).map(
+            (color) => (
+              <RadioGroup key={color} aria-label={color} color={color} defaultValue="on">
+                <Radio value="on" className="capitalize">
+                  {color}
+                </Radio>
+              </RadioGroup>
+            ),
+          )}
         </Example>
       </Section>
 

@@ -154,7 +154,7 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
                         : state === "wait"
                           ? "text-default-500"
                           : "text-foreground",
-                      clickable && "group-hover:text-primary",
+                      clickable && "group-hover:text-primary-600",
                       classNames?.title,
                     )}
                   >
@@ -180,11 +180,12 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
                     "shrink-0 rounded-full transition-colors",
                     i < current ? "bg-primary" : "bg-default-200",
                     // vertical: a line under the circle; horizontal: fills the gap to the next step
-                    vertical
-                      ? "my-1 min-h-6 w-0.5"
-                      : "my-1 min-h-6 w-0.5 sm:mx-0 sm:my-0 sm:h-0.5 sm:min-h-0 sm:w-auto sm:min-w-6 sm:flex-1",
-                    size === "sm" ? "ms-[11px] sm:mt-[11px]" : "ms-[15px] sm:mt-[15px]",
-                    !vertical && "sm:ms-0",
+                    "my-1 min-h-6 w-0.5",
+                    size === "sm" ? "ms-[11px]" : "ms-[15px]",
+                    // from sm up a horizontal line runs level with the circles' centres
+                    !vertical &&
+                      "sm:ms-0 sm:me-0 sm:mb-0 sm:h-0.5 sm:min-h-0 sm:w-auto sm:min-w-6 sm:flex-1",
+                    !vertical && (size === "sm" ? "sm:mt-[11px]" : "sm:mt-[15px]"),
                     classNames?.connector,
                   )}
                 />

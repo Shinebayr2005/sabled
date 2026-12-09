@@ -184,8 +184,11 @@ export const Playground = ({
   return (
     <div className="my-5 overflow-hidden rounded-xl border border-line">
       <div className="grid lg:grid-cols-[1fr_17rem]">
-        <div className={`${dark ? "dark" : ""} relative`} data-theme={dark ? "dark" : "light"}>
-          <div className="preview-canvas relative flex min-h-56 items-center justify-center px-5 py-10 sm:px-8">
+        <div
+          className={`${dark ? "dark" : ""} relative flex flex-col`}
+          data-theme={dark ? "dark" : "light"}
+        >
+          <div className="preview-canvas relative flex min-h-56 flex-1 items-center justify-center px-5 py-10 sm:px-8">
             <button
               type="button"
               onClick={() => setFlipped((f) => !f)}

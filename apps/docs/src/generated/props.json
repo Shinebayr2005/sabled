@@ -3014,9 +3014,9 @@
     {
       "name": "variant",
       "type": "\"outlined\" | \"filled\" | \"underlined\" | \"borderless\"",
-      "default": "\"outlined\"",
+      "default": "\"filled\"",
       "required": false,
-      "description": "Border (default), tinted background, underline only, or no border."
+      "description": "Same looks as Input: tinted (default), bordered, underline only, or no border."
     }
   ],
   "Skeleton": [

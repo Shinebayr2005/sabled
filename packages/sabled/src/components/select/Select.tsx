@@ -17,6 +17,7 @@ import Portal from "../../utils/Portal";
 import { useAnchorRect } from "../../hooks/useAnchorRect";
 import { legacySize, renamed, renamedValue } from "../../utils/deprecate";
 import { SELECT_RENAMES } from "../../utils/renames";
+import { fieldClasses, fieldRing } from "../../utils/fieldStyles";
 
 interface SelectOption {
   value: string | number;
@@ -52,7 +53,7 @@ export interface SelectProps {
   /** @deprecated Use `invalid`. Removed in 1.0. */
   isInvalid?: boolean;
   size?: SbSize | SbLegacySize;
-  /** Border (default), tinted background, underline only, or no border. */
+  /** Same looks as Input: tinted (default), bordered, underline only, or no border. */
   variant?: SelectVariant | LegacySelectVariant;
   color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger";
   label?: string;
@@ -108,7 +109,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
     invalid: rawIsInvalidProp = false,
     isInvalid: legacyIsInvalid,
     size: sizeProp = "md",
-    variant: rawVariant = "outlined",
+    variant: rawVariant = "filled",
     color = "default",
     label,
     description,
@@ -255,72 +256,12 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
   }, [selectedOption, multiple, maxTagCount]);
 
   const sizeClasses = {
-    small: "px-3 py-2 text-sm min-h-[36px]",
-    medium: "px-4 py-3 text-base min-h-[44px]",
-    large: "px-5 py-4 text-lg min-h-[52px]",
+    // same heights and text as Input, so a Select lines up with the fields next to it
+    small: "px-3 py-1.5 text-sm min-h-8",
+    medium: "px-3 py-2 text-sm min-h-10",
+    large: "px-4 py-2.5 text-base min-h-12",
   };
-
-  const getColorClasses = () => {
-    const baseColor = error ? "danger" : color;
-
-    const colorMap = {
-      default: {
-        outlined: `border-default-300 focus:border-default-500 focus:ring-default-500/20`,
-        filled: `bg-default-100 focus:bg-default-50 border-default-300`,
-        underlined: `border-b-default-300 focus:border-b-default-500`,
-        borderless: `border-transparent focus:border-default-300 focus:ring-default-500/20`,
-      },
-      primary: {
-        outlined: `border-default-300 focus:border-primary-500 focus:ring-primary-500/20`,
-        filled: `bg-primary-50 focus:bg-primary-50 border-primary-200 focus:border-primary-500`,
-        underlined: `border-b-default-300 focus:border-b-primary-500`,
-        borderless: `border-transparent focus:border-primary-300 focus:ring-primary-500/20`,
-      },
-      secondary: {
-        outlined: `border-default-300 focus:border-secondary-500 focus:ring-secondary-500/20`,
-        filled: `bg-secondary-50 focus:bg-secondary-50 border-secondary-200 focus:border-secondary-500`,
-        underlined: `border-b-default-300 focus:border-b-secondary-500`,
-        borderless: `border-transparent focus:border-secondary-300 focus:ring-secondary-500/20`,
-      },
-      danger: {
-        outlined: `border-danger-300 focus:border-danger-500 focus:ring-danger-500/20`,
-        filled: `bg-danger-50 focus:bg-danger-50 border-danger-300`,
-        underlined: `border-b-danger-300 focus:border-b-danger-500`,
-        borderless: `border-transparent focus:border-danger-300 focus:ring-danger-500/20`,
-      },
-      success: {
-        outlined: `border-success-300 focus:border-success-500 focus:ring-success-500/20`,
-        filled: `bg-success-50 focus:bg-success-50 border-success-300`,
-        underlined: `border-b-success-300 focus:border-b-success-500`,
-        borderless: `border-transparent focus:border-success-300 focus:ring-success-500/20`,
-      },
-      warning: {
-        outlined: `border-warning-300 focus:border-warning-500 focus:ring-warning-500/20`,
-        filled: `bg-warning-50 focus:bg-warning-50 border-warning-300`,
-        underlined: `border-b-warning-300 focus:border-b-warning-500`,
-        borderless: `border-transparent focus:border-warning-300 focus:ring-warning-500/20`,
-      },
-    };
-
-    return colorMap[baseColor][variant];
-  };
-
-  const getVariantClasses = () => {
-    const baseClasses = "transition-all duration-200 ease-in-out";
-
-    switch (variant) {
-      case "outlined":
-        return `${baseClasses} border rounded-lg focus:ring-2 focus:ring-opacity-20 shadow-sm hover:shadow-md`;
-      case "filled":
-        return `${baseClasses} border border-transparent rounded-lg focus:ring-2 focus:ring-opacity-20 shadow-sm`;
-      case "underlined":
-        return `${baseClasses} border-0 border-b-2 rounded-none bg-transparent focus:ring-0`;
-      case "borderless":
-        return `${baseClasses} border rounded-lg focus:ring-2 focus:ring-opacity-20 bg-transparent hover:bg-default-50`;
-      default:
-        return baseClasses;
-    }
-  };
+  const labelSize = { small: "text-xs", medium: "text-sm", large: "text-base" };
 
   const handleSelect = useCallback(
     (optionValue: string | number) => {
@@ -515,17 +456,20 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
     // Use Input component's sizing system
     const sizeClasses = {
       small: {
-        input: "px-3 py-1.5 text-sm min-h-8",
+        input: "py-1.5 text-sm min-h-8",
+        endEdge: "pr-3",
         startPadding: "pl-9",
         endPadding: "pr-9",
       },
       medium: {
-        input: "px-3 py-2 text-sm min-h-10",
+        input: "py-2 text-sm min-h-10",
+        endEdge: "pr-3",
         startPadding: "pl-10",
         endPadding: "pr-10",
       },
       large: {
-        input: "px-4 py-3 text-base min-h-12",
+        input: "py-3 text-base min-h-12",
+        endEdge: "pr-4",
         startPadding: "pl-12",
         endPadding: "pr-12",
       },
@@ -540,85 +484,21 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
       full: "rounded-full",
     };
 
-    // The search input borrows Input's classes (keyed by its internal look names)
-    const variantMapping: Record<SelectVariant, "flat" | "faded" | "bordered" | "underlined"> = {
-      outlined: "flat",
-      filled: "faded",
-      underlined: "underlined",
-      borderless: "bordered",
-    };
-
-    const inputVariant = variantMapping[variant] || "flat";
     const currentColor = error ? "danger" : color;
-
-    // Input component's color classes
-    const colorClasses: Record<string, Record<string, string>> = {
-      default: {
-        flat: "bg-default-100 hover:bg-default-200 border-transparent focus:bg-content1 focus:border-default-400",
-        faded: "bg-default-50 border-default-200 focus:border-default-400 focus:bg-content1",
-        bordered: "bg-transparent border-default-300 focus:border-default-400",
-        underlined:
-          "bg-transparent border-b-2 border-default-300 rounded-none focus:border-default-400",
-      },
-      primary: {
-        flat: "bg-primary/5 hover:bg-primary/10 border-transparent focus:bg-content1 focus:border-primary",
-        faded: "bg-primary/5 border-primary/20 focus:border-primary focus:bg-content1",
-        bordered: "bg-transparent border-primary/30 focus:border-primary",
-        underlined: "bg-transparent border-b-2 border-primary/30 rounded-none focus:border-primary",
-      },
-      secondary: {
-        flat: "bg-secondary-50 hover:bg-secondary-100 border-transparent focus:bg-content1 focus:border-secondary-500",
-        faded: "bg-secondary-50 border-secondary-200 focus:border-secondary-500 focus:bg-content1",
-        bordered: "bg-transparent border-secondary-300 focus:border-secondary-500",
-        underlined:
-          "bg-transparent border-b-2 border-secondary-300 rounded-none focus:border-secondary-500",
-      },
-      success: {
-        flat: "bg-success-50 hover:bg-success-100 border-transparent focus:bg-content1 focus:border-success-500",
-        faded: "bg-success-50 border-success-200 focus:border-success-500 focus:bg-content1",
-        bordered: "bg-transparent border-success-300 focus:border-success-500",
-        underlined:
-          "bg-transparent border-b-2 border-success-300 rounded-none focus:border-success-500",
-      },
-      warning: {
-        flat: "bg-warning-50 hover:bg-warning-100 border-transparent focus:bg-content1 focus:border-warning-500",
-        faded: "bg-warning-50 border-warning-200 focus:border-warning-500 focus:bg-content1",
-        bordered: "bg-transparent border-warning-300 focus:border-warning-500",
-        underlined:
-          "bg-transparent border-b-2 border-warning-300 rounded-none focus:border-warning-500",
-      },
-      danger: {
-        flat: "bg-danger-50 hover:bg-danger-100 border-transparent focus:bg-content1 focus:border-danger-500",
-        faded: "bg-danger-50 border-danger-200 focus:border-danger-500 focus:bg-content1",
-        bordered: "bg-transparent border-danger-300 focus:border-danger-500",
-        underlined:
-          "bg-transparent border-b-2 border-danger-300 rounded-none focus:border-danger-500",
-      },
-    };
-
-    // Input component's focus ring classes
-    const focusRingClasses: Record<string, string> = {
-      default: "focus:ring-default-500/20",
-      primary: "focus:ring-primary/20",
-      secondary: "focus:ring-secondary-500/20",
-      success: "focus:ring-success-500/20",
-      warning: "focus:ring-warning-500/20",
-      danger: "focus:ring-danger-500/20",
-    };
 
     return `
       w-full
       font-medium
       placeholder-default-500
       transition-all duration-200
-      focus:outline-none focus:ring-2 focus:ring-offset-0
+      focus:outline-none
       disabled:opacity-50 disabled:cursor-not-allowed
       ${sizeClasses[size].input}
       ${sizeClasses[size].startPadding}
-      ${searchTerm ? sizeClasses[size].endPadding : ""}
-      ${inputVariant !== "underlined" ? radiusClasses.md : ""}
-      ${colorClasses[currentColor]?.[inputVariant] || colorClasses.default.flat}
-      ${focusRingClasses[currentColor] || focusRingClasses.default}
+      ${searchTerm ? sizeClasses[size].endPadding : sizeClasses[size].endEdge}
+      ${radiusClasses.md}
+      ${fieldClasses(currentColor, "faded", false)}
+      ${fieldRing[currentColor]}
     `
       .replace(/\s+/g, " ")
       .trim();
@@ -661,7 +541,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
         // named through aria-labelledby instead.
         <span
           id={labelId}
-          className={`block text-sm font-medium mb-2 ${labelColor} transition-colors duration-200 ${classNames?.label ?? ""}`}
+          className={`block ${labelSize[size]} font-medium mb-1.5 ${labelColor} transition-colors duration-200 ${classNames?.label ?? ""}`}
         >
           {label}
           {isRequired && (
@@ -675,10 +555,11 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
       <div
         className={`
           ${sizeClasses[size]}
-          ${getVariantClasses()}
-          ${getColorClasses()}
-          ${disabled ? "opacity-50 cursor-not-allowed bg-default-50" : "cursor-pointer"}
-          ${fullWidth ? "w-full" : ""}
+          ${fieldClasses(error ? "danger" : color, variant, focused || isOpen)}
+          ${variant === "underlined" ? "rounded-none" : `rounded-md ${fieldRing[error ? "danger" : color]}`}
+          transition-all duration-200
+          ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}
+          ${fullWidth ? "w-full" : "min-w-48"}
           flex items-center justify-between
           outline-none
           ${className}

@@ -10,6 +10,7 @@ import React, {
   useState,
 } from "react";
 import { useFormField } from "../form/context";
+import { fieldClasses, fieldRing } from "../../utils/fieldStyles";
 import { renamed, renamedValue } from "../../utils/deprecate";
 import { FIELD_RENAMES } from "../../utils/renames";
 
@@ -167,17 +168,20 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 
     const sizeClasses = {
       sm: {
-        textarea: "px-3 py-2 text-sm min-h-[60px]",
+        textarea: "pl-3 py-2 text-sm min-h-[60px]",
+        endEdge: "pr-3",
         label: "text-xs",
         description: "text-xs mt-1",
       },
       md: {
-        textarea: "px-3 py-2.5 text-sm min-h-[80px]",
+        textarea: "pl-3 py-2.5 text-sm min-h-[80px]",
+        endEdge: "pr-3",
         label: "text-sm",
         description: "text-sm mt-1.5",
       },
       lg: {
-        textarea: "px-4 py-3 text-base min-h-[100px]",
+        textarea: "pl-4 py-3 text-base min-h-[100px]",
+        endEdge: "pr-4",
         label: "text-base",
         description: "text-sm mt-2",
       },
@@ -196,54 +200,6 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       vertical: "resize-y",
       horizontal: "resize-x",
       both: "resize",
-    };
-
-    const colorClasses = {
-      default: {
-        filled: `border-2 ${focused ? "bg-content1 border-default-400" : "bg-default-100 hover:bg-default-200 border-transparent"}`,
-        faded: `bg-default-50 border ${focused ? "border-default-400 bg-content1" : "border-default-200"}`,
-        outlined: `bg-transparent border-2 ${focused ? "border-default-400" : "border-default-300"}`,
-        underlined: `bg-transparent border-b-2 rounded-none ${focused ? "border-default-400" : "border-default-300"}`,
-      },
-      primary: {
-        filled: `border-2 ${focused ? "bg-content1 border-primary" : "bg-primary/5 hover:bg-primary/10 border-transparent"}`,
-        faded: `bg-primary/5 border ${focused ? "border-primary bg-content1" : "border-primary/20"}`,
-        outlined: `bg-transparent border-2 ${focused ? "border-primary" : "border-primary/30"}`,
-        underlined: `bg-transparent border-b-2 rounded-none ${focused ? "border-primary" : "border-primary/30"}`,
-      },
-      secondary: {
-        filled: `border-2 ${focused ? "bg-content1 border-secondary-500" : "bg-secondary-50 hover:bg-secondary-100 border-transparent"}`,
-        faded: `bg-secondary-50 border ${focused ? "border-secondary-500 bg-content1" : "border-secondary-200"}`,
-        outlined: `bg-transparent border-2 ${focused ? "border-secondary-500" : "border-secondary-300"}`,
-        underlined: `bg-transparent border-b-2 rounded-none ${focused ? "border-secondary-500" : "border-secondary-300"}`,
-      },
-      success: {
-        filled: `border-2 ${focused ? "bg-content1 border-success-500" : "bg-success-50 hover:bg-success-100 border-transparent"}`,
-        faded: `bg-success-50 border ${focused ? "border-success-500 bg-content1" : "border-success-200"}`,
-        outlined: `bg-transparent border-2 ${focused ? "border-success-500" : "border-success-300"}`,
-        underlined: `bg-transparent border-b-2 rounded-none ${focused ? "border-success-500" : "border-success-300"}`,
-      },
-      warning: {
-        filled: `border-2 ${focused ? "bg-content1 border-warning-500" : "bg-warning-50 hover:bg-warning-100 border-transparent"}`,
-        faded: `bg-warning-50 border ${focused ? "border-warning-500 bg-content1" : "border-warning-200"}`,
-        outlined: `bg-transparent border-2 ${focused ? "border-warning-500" : "border-warning-300"}`,
-        underlined: `bg-transparent border-b-2 rounded-none ${focused ? "border-warning-500" : "border-warning-300"}`,
-      },
-      danger: {
-        filled: `border-2 ${focused ? "bg-content1 border-danger-500" : "bg-danger-50 hover:bg-danger-100 border-transparent"}`,
-        faded: `bg-danger-50 border ${focused ? "border-danger-500 bg-content1" : "border-danger-200"}`,
-        outlined: `bg-transparent border-2 ${focused ? "border-danger-500" : "border-danger-300"}`,
-        underlined: `bg-transparent border-b-2 rounded-none ${focused ? "border-danger-500" : "border-danger-300"}`,
-      },
-    };
-
-    const focusRingClasses = {
-      default: "focus:ring-default-500/20",
-      primary: "focus:ring-primary/20",
-      secondary: "focus:ring-secondary-500/20",
-      success: "focus:ring-success-500/20",
-      warning: "focus:ring-warning-500/20",
-      danger: "focus:ring-danger-500/20",
     };
 
     const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -299,13 +255,13 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     font-medium
     placeholder-default-500
     transition-all duration-200
-    focus:outline-none focus:ring-2 focus:ring-offset-0
+    focus:outline-none
+    ${variant === "underlined" ? "" : fieldRing[currentColor]}
     disabled:opacity-50 disabled:cursor-not-allowed
     read-only:cursor-default
     ${sizeClasses[size].textarea}
     ${variant !== "underlined" ? radiusClasses[radius] : ""}
-    ${colorClasses[currentColor][variant]}
-    ${focusRingClasses[currentColor]}
+    ${fieldClasses(currentColor, variant, focused)}
     ${resizeClasses[resize]}
   `
       .replace(/\s+/g, " ")
@@ -341,7 +297,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
             required={isRequired}
             rows={minRows}
             maxLength={maxLength}
-            className={`sb ${textareaClasses} ${showClear || isClearable ? "pr-9" : ""} ${classNames?.textarea ?? ""}`}
+            className={`sb ${textareaClasses} ${showClear || isClearable ? "pr-9" : sizeClasses[size].endEdge} ${classNames?.textarea ?? ""}`}
             {...props}
             onFocus={(e) => {
               setFocused(true);
