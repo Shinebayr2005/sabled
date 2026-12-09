@@ -627,11 +627,53 @@ const Principles = () => {
 /* Closing call to action and footer                                   */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Nested focus rings: rounded outlines growing out from the call to action,
+ * the way a focus-visible ring sits around a control. Corners soften as the
+ * rings grow; now and then an accent ring travels outwards.
+ */
+const RINGS = Array.from({ length: 18 }, (_, i) => {
+  const grow = i * 46;
+  return { w: 380 + grow * 2, h: 132 + grow * 2, r: 66 + i * 30 };
+});
+
+const FocusRings = () => (
+  <svg
+    aria-hidden="true"
+    className="focus-rings pointer-events-none absolute"
+    viewBox="0 0 1600 900"
+  >
+    {RINGS.map(({ w, h, r }, i) => (
+      <rect
+        key={i}
+        x={800 - w / 2}
+        y={450 - h / 2}
+        width={w}
+        height={h}
+        rx={Math.min(r, h / 2)}
+        className={i % 4 === 3 ? "ring ring-strong" : "ring"}
+      />
+    ))}
+    {[0, 1, 2].map((k) => (
+      <rect
+        key={`p${k}`}
+        x={800 - RINGS[0].w / 2}
+        y={450 - RINGS[0].h / 2}
+        width={RINGS[0].w}
+        height={RINGS[0].h}
+        rx={RINGS[0].h / 2}
+        className="ring-pulse"
+        style={{ animationDelay: `${k * 2.4}s` }}
+      />
+    ))}
+  </svg>
+);
+
 const Closing = () => {
   const tx = useTx();
   return (
     <section className="relative overflow-hidden border-t border-line">
-      <div aria-hidden="true" className="landing-grid pointer-events-none absolute inset-0" />
+      <FocusRings />
       <div className="relative mx-auto max-w-[80rem] px-5 py-28 text-center sm:px-8 lg:py-40">
         <h2 className="mx-auto max-w-[16ch] text-[clamp(2.6rem,7vw,6rem)] font-semibold leading-[0.95] tracking-[-0.055em] text-ink">
           {tx("Ship the interface. Skip the setup.", "Интерфейсээ гарга. Тохиргоог алгас.")}

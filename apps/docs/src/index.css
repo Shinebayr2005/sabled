@@ -207,15 +207,6 @@ body {
 /* ------------------------------------------------------------------ */
 
 /* Fine grid that fades out towards the edges */
-.landing-grid {
-  background-image:
-    linear-gradient(to right, var(--d-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--d-line) 1px, transparent 1px);
-  background-size: 4rem 4rem;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
-  opacity: 0.55;
-}
-
 .landing-glow {
   background:
     radial-gradient(40rem 22rem at 18% -10%, rgb(99 102 241 / 0.22), transparent 70%),
@@ -711,6 +702,62 @@ a:focus-visible > .sabled-mark .mark-eyes {
 @media (prefers-reduced-motion: reduce) {
   a:hover > .sabled-mark .mark-eyes,
   a:focus-visible > .sabled-mark .mark-eyes {
+    animation: none;
+  }
+}
+
+/* Closing section: nested focus rings around the call to action */
+.focus-rings {
+  /* real pixel size, centred, so the rings keep their shape at any width */
+  left: 50%;
+  top: 50%;
+  width: 1600px;
+  height: 900px;
+  translate: -50% -50%;
+  mask-image: radial-gradient(ellipse 60% 75% at 50% 50%, #000 20%, transparent 78%);
+}
+.focus-rings .ring {
+  fill: none;
+  stroke: var(--d-line-strong);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.7;
+}
+.focus-rings .ring-strong {
+  stroke: color-mix(in oklab, var(--d-accent) 45%, var(--d-line-strong));
+  stroke-dasharray: 2 6;
+  opacity: 1;
+}
+.focus-rings .ring-pulse {
+  fill: none;
+  stroke: var(--d-accent);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: ring-out 7.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+@media (max-width: 47.99rem) {
+  .focus-rings {
+    scale: 0.5;
+  }
+}
+@keyframes ring-out {
+  0% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(3.2, 6);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .focus-rings .ring-pulse {
     animation: none;
   }
 }
