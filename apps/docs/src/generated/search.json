@@ -735,6 +735,20 @@
       "id": "api-reference"
     }
   ],
+  "editable": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Controls and multiline",
+      "id": "controls-and-multiline"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "empty": [
     {
       "title": "Playground",
@@ -791,6 +805,28 @@
     {
       "title": "Wrapping",
       "id": "wrapping"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "floatbutton": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Shapes",
+      "id": "shapes"
+    },
+    {
+      "title": "Group",
+      "id": "group"
+    },
+    {
+      "title": "Back to top",
+      "id": "back-to-top"
     },
     {
       "title": "API Reference",
@@ -1127,6 +1163,20 @@
       "id": "api-reference"
     }
   ],
+  "nativeselect": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "Groups",
+      "id": "groups"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "notification": [
     {
       "title": "Playground",
@@ -1219,6 +1269,24 @@
     {
       "title": "Siblings and boundaries",
       "id": "siblings-and-boundaries"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "pininput": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "Completing",
+      "id": "completing"
+    },
+    {
+      "title": "Error",
+      "id": "error"
     },
     {
       "title": "API Reference",
@@ -1355,6 +1423,24 @@
       "id": "radio-api"
     }
   ],
+  "rating": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "With labels",
+      "id": "with-labels"
+    },
+    {
+      "title": "Custom symbol",
+      "id": "custom-symbol"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "scrollarea": [
     {
       "title": "Playground",
@@ -1363,6 +1449,20 @@
     {
       "title": "Horizontal",
       "id": "horizontal"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "searchinput": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Button, shortcut and loading",
+      "id": "button-shortcut-and-loading"
     },
     {
       "title": "API Reference",
@@ -1752,6 +1852,20 @@
     {
       "title": "Sizes",
       "id": "sizes"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "tagsinput": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Limits and validation",
+      "id": "limits-and-validation"
     },
     {
       "title": "API Reference",

@@ -1,0 +1,165 @@
+import "../../styles/base.css";
+import "./styles.css";
+import React, { forwardRef, useId, useState } from "react";
+import { cx } from "../../utils/cx";
+import { useControllable } from "../../hooks/useControllable";
+import type { SbColor, SbSize } from "../../utils/props";
+
+export interface RatingProps extends Omit<
+  React.HTMLAttributes<HTMLDivElement>,
+  "onChange" | "defaultValue" | "color"
+> {
+  value?: number;
+  defaultValue?: number;
+  onValueChange?: (value: number) => void;
+  /** Number of symbols. Default 5. */
+  count?: number;
+  /** Allow halves (2.5). */
+  allowHalf?: boolean;
+  /** Clicking the current value again clears it. Default true. */
+  allowClear?: boolean;
+  readOnly?: boolean;
+  disabled?: boolean;
+  size?: SbSize;
+  color?: SbColor | "warning";
+  /** Custom symbol (default a star). Gets filled with the colour. */
+  icon?: React.ReactNode;
+  /** Words for each value, read out and shown as a tooltip, e.g. ["Bad", …, "Great"]. */
+  labels?: string[];
+  /** Form field name. */
+  name?: string;
+  "aria-label"?: string;
+}
+
+const px: Record<SbSize, number> = { sm: 16, md: 22, lg: 30 };
+const fill: Record<SbColor, string> = {
+  default: "text-default-700",
+  primary: "text-primary",
+  secondary: "text-secondary",
+  success: "text-success",
+  warning: "text-warning",
+  danger: "text-danger",
+};
+
+const Star = ({ size }: { size: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+    <path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z" />
+  </svg>
+);
+
+/**
+ * Star rating. Keyboard: arrows change the value (by halves with
+ * `allowHalf`), Home/End jump; screen readers hear "3 of 5" (a slider).
+ */
+const Rating = forwardRef<HTMLDivElement, RatingProps>(
+  (
+    {
+      value,
+      defaultValue = 0,
+      onValueChange,
+      count = 5,
+      allowHalf = false,
+      allowClear = true,
+      readOnly = false,
+      disabled = false,
+      size = "md",
+      color = "warning",
+      icon,
+      labels,
+      name,
+      className,
+      onKeyDown,
+      "aria-label": ariaLabel = "Rating",
+      ...props
+    },
+    ref,
+  ) => {
+    const [val, setVal] = useControllable(value, defaultValue, onValueChange);
+    const [hover, setHover] = useState<number | null>(null);
+    const id = useId();
+    const step = allowHalf ? 0.5 : 1;
+    const shown = hover ?? val;
+    const interactive = !readOnly && !disabled;
+    const s = px[size];
+    const label = (v: number) => labels?.[Math.ceil(v) - 1] ?? `${v} of ${count}`;
+
+    const pick = (v: number) => {
+      if (!interactive) return;
+      setVal(allowClear && v === val ? 0 : v);
+    };
+    const at = (e: React.MouseEvent<HTMLElement>, i: number) => {
+      if (!allowHalf) return i + 1;
+      const r = e.currentTarget.getBoundingClientRect();
+      const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+      const left = e.clientX - r.left < r.width / 2;
+      return i + ((rtl ? !left : left) ? 0.5 : 1);
+    };
+
+    return (
+      <div
+        ref={ref}
+        role={interactive ? "slider" : "img"}
+        tabIndex={interactive ? 0 : undefined}
+        aria-label={interactive ? ariaLabel : `${ariaLabel}: ${label(val)}`}
+        aria-valuemin={interactive ? 0 : undefined}
+        aria-valuemax={interactive ? count : undefined}
+        aria-valuenow={interactive ? val : undefined}
+        aria-valuetext={interactive ? label(val) : undefined}
+        aria-disabled={disabled || undefined}
+        aria-readonly={readOnly || undefined}
+        onKeyDown={(e) => {
+          onKeyDown?.(e);
+          if (!interactive) return;
+          const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+          const up = ["ArrowUp", rtl ? "ArrowLeft" : "ArrowRight"];
+          const down = ["ArrowDown", rtl ? "ArrowRight" : "ArrowLeft"];
+          let next: number | null = null;
+          if (up.includes(e.key)) next = Math.min(count, val + step);
+          else if (down.includes(e.key)) next = Math.max(0, val - step);
+          else if (e.key === "Home") next = 0;
+          else if (e.key === "End") next = count;
+          if (next === null) return;
+          e.preventDefault();
+          setVal(next);
+        }}
+        onMouseLeave={() => setHover(null)}
+        className={cx(
+          "sb inline-flex items-center gap-0.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+          disabled && "opacity-50",
+          interactive && "cursor-pointer",
+          className,
+        )}
+        {...props}
+      >
+        {Array.from({ length: count }, (_, i) => {
+          const part = Math.max(0, Math.min(1, shown - i));
+          return (
+            <span
+              key={i}
+              aria-hidden
+              title={interactive && labels ? labels[i] : undefined}
+              onMouseMove={interactive ? (e) => setHover(at(e, i)) : undefined}
+              onClick={interactive ? (e) => pick(at(e, i)) : undefined}
+              className={cx(
+                "relative inline-flex text-default-200 transition-transform duration-150 dark:text-default-300",
+                interactive && "hover:scale-110",
+              )}
+              style={{ width: s, height: s }}
+            >
+              {icon ?? <Star size={s} />}
+              <span
+                className={cx("absolute inset-y-0 start-0 overflow-hidden", fill[color])}
+                style={{ width: `${part * 100}%` }}
+              >
+                {icon ?? <Star size={s} />}
+              </span>
+            </span>
+          );
+        })}
+        {name && <input type="hidden" id={id} name={name} value={val} />}
+      </div>
+    );
+  },
+);
+Rating.displayName = "Rating";
+export default Rating;

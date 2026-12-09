@@ -40,4 +40,22 @@ export const waveB: Record<string, (p: P) => React.ReactElement> = {
       <S.Input aria-label="Domain" />
     </S.InputGroup>
   ),
+  FloatButton: (p) => <S.FloatButton aria-label="Help" icon="?" {...p} />,
+  FloatButtonGroup: (p) => (
+    <S.FloatButtonGroup trigger defaultOpen {...p}>
+      <S.FloatButton aria-label="Chat" icon="c" />
+    </S.FloatButtonGroup>
+  ),
+  SearchInput: (p) => <S.SearchInput aria-label="Search docs" {...p} />,
+  PinInput: (p) => <S.PinInput label="Code" length={4} {...p} />,
+  Rating: (p) => <S.Rating defaultValue={3} {...p} />,
+  Editable: (p) => <S.Editable defaultValue="Title" {...p} />,
+  NativeSelect: (p) => (
+    <S.NativeSelect
+      label="Country"
+      options={["Mongolia", { group: "Asia", options: ["Japan"] }]}
+      {...p}
+    />
+  ),
+  TagsInput: (p) => <S.TagsInput label="Tags" defaultValue={["a"]} {...p} />,
 };

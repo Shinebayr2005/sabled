@@ -45,6 +45,13 @@ export * from "./components/radio-card";
 export * from "./components/chip-group";
 export * from "./components/fieldset";
 export * from "./components/input-group";
+export * from "./components/float-button";
+export * from "./components/search-input";
+export * from "./components/pin-input";
+export * from "./components/rating";
+export * from "./components/editable";
+export * from "./components/native-select";
+export * from "./components/tags-input";
 
 // Data display
 export * from "./components/avatar";

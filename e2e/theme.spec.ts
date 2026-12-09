@@ -62,6 +62,13 @@ const PAGES = [
   "chip-group",
   "fieldset",
   "input-group",
+  "float-button",
+  "search-input",
+  "pin-input",
+  "tags-input",
+  "editable",
+  "native-select",
+  "rating",
 ];
 
 for (const theme of ["light", "dark"] as const) {

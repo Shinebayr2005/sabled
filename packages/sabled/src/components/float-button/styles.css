@@ -1,0 +1,19 @@
+/* Utilities used by this component only (see styles/base.css). */
+@layer theme, base, components, utilities;
+@reference "../../styles/theme.css";
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .sb-fb-menu {
+      animation: sb-fb-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+  @keyframes sb-fb-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.95);
+    }
+  }
+}

@@ -237,10 +237,40 @@ export const groups: DocGroup[] = [
         () => import("./pages/components/SegmentedControlDocs"),
       ),
       c(
+        "float-button",
+        "FloatButton",
+        "Buttons that float in a corner, grouped behind a trigger, and back to top.",
+        () => import("./pages/components/FloatButtonDocs"),
+      ),
+      c(
         "input",
         "Input",
         "Single-line text field with label, helper text, validation, clear button and password toggle.",
         () => import("./pages/components/InputDocs"),
+      ),
+      c(
+        "search-input",
+        "SearchInput",
+        "A search field with Enter to search, clear, a search button or a shortcut hint.",
+        () => import("./pages/components/SearchInputDocs"),
+      ),
+      c(
+        "pin-input",
+        "PinInput",
+        "One-time code boxes with paste, SMS autofill and onComplete.",
+        () => import("./pages/components/PinInputDocs"),
+      ),
+      c(
+        "tags-input",
+        "TagsInput",
+        "Type to add tags, paste lists, limit and validate them.",
+        () => import("./pages/components/TagsInputDocs"),
+      ),
+      c(
+        "editable",
+        "Editable",
+        "Click-to-edit text such as titles; Enter saves, Escape cancels.",
+        () => import("./pages/components/EditableDocs"),
       ),
       c(
         "textarea",
@@ -253,6 +283,12 @@ export const groups: DocGroup[] = [
         "Select",
         "Pick one or many options from a list, with search, groups and full keyboard support.",
         () => import("./pages/components/SelectDocs"),
+      ),
+      c(
+        "native-select",
+        "NativeSelect",
+        "The browser's own select, styled like every other field.",
+        () => import("./pages/components/NativeSelectDocs"),
       ),
       c(
         "checkbox",
@@ -302,6 +338,12 @@ export const groups: DocGroup[] = [
         "Slider",
         "Pick a number or a range by dragging along a track, with marks and formatted values.",
         () => import("./pages/components/SliderDocs"),
+      ),
+      c(
+        "rating",
+        "Rating",
+        "Star rating with halves, labels, custom symbols and keyboard support.",
+        () => import("./pages/components/RatingDocs"),
       ),
       c(
         "date-picker",

@@ -2131,6 +2131,95 @@
       "description": ""
     }
   ],
+  "Editable": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "Edit text",
+      "required": false,
+      "description": "Accessible name of the field (and of the edit button)."
+    },
+    {
+      "name": "controls",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Show check / cross buttons while editing."
+    },
+    {
+      "name": "defaultEditing",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Start in edit mode."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "multiline",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Multi-line: a textarea; Enter adds a line, Ctrl/⌘+Enter saves."
+    },
+    {
+      "name": "onCancel",
+      "type": "(previous: string) => void",
+      "required": false,
+      "description": "Called when editing is cancelled (Escape)."
+    },
+    {
+      "name": "onEditingChange",
+      "type": "(editing: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "required": false,
+      "description": "Called with the saved text (Enter, blur or the check button)."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "Click to edit",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "submitOnBlur",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Save when the field loses focus. Default true."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
   "Empty": [
     {
       "name": "children",
@@ -2270,6 +2359,209 @@
       "default": "\"false\"",
       "required": false,
       "description": "`true` wraps; `\"reverse\"` wraps upwards."
+    }
+  ],
+  "FloatButtonGroup": [
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"primary\"",
+      "required": false,
+      "description": "Colour of the trigger. Default primary."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "offset",
+      "type": "[number, number]",
+      "default": "[24, 24]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "position",
+      "type": "\"top-start\" | \"bottom-start\" | \"top-end\" | \"bottom-end\"",
+      "default": "\"bottom-end\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "trigger",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Collapse behind one button that opens the group on click."
+    },
+    {
+      "name": "triggerIcon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Icon of the trigger (default a plus that turns into ×)."
+    },
+    {
+      "name": "triggerLabel",
+      "type": "string",
+      "default": "Actions",
+      "required": false,
+      "description": "Accessible name of the trigger. Default \"Actions\"."
+    }
+  ],
+  "BackTop": [
+    {
+      "name": "badge",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Small dot or number in the corner. Decorative: put the count in `aria-label` too, e.g. \"Chat, 3 unread\"."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"primary\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Short text under the icon (square shape) or beside it (when `extended`)."
+    },
+    {
+      "name": "extended",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Pill with icon and text side by side."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "Render as a link."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "offset",
+      "type": "[number, number]",
+      "default": "[24, 24]",
+      "required": false,
+      "description": "Distance from the corner: [x, y] in px. Default [24, 24]."
+    },
+    {
+      "name": "onClick",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "position",
+      "type": "\"top-start\" | \"bottom-start\" | \"top-end\" | \"bottom-end\"",
+      "default": "\"bottom-end\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "shape",
+      "type": "\"circle\" | \"square\"",
+      "default": "\"circle\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "target",
+      "type": "() => HTMLElement | Window | null",
+      "required": false,
+      "description": "Element to watch and scroll (default the window)."
+    },
+    {
+      "name": "visibilityHeight",
+      "type": "number",
+      "default": "400",
+      "required": false,
+      "description": "Show after scrolling this far, in px. Default 400."
+    }
+  ],
+  "FloatButton": [
+    {
+      "name": "badge",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Small dot or number in the corner. Decorative: put the count in `aria-label` too, e.g. \"Chat, 3 unread\"."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"primary\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Short text under the icon (square shape) or beside it (when `extended`)."
+    },
+    {
+      "name": "extended",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Pill with icon and text side by side."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "Render as a link."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "offset",
+      "type": "[number, number]",
+      "default": "[24, 24]",
+      "required": false,
+      "description": "Distance from the corner: [x, y] in px. Default [24, 24]."
+    },
+    {
+      "name": "position",
+      "type": "\"top-start\" | \"bottom-start\" | \"top-end\" | \"bottom-end\"",
+      "default": "\"bottom-end\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "shape",
+      "type": "\"circle\" | \"square\"",
+      "default": "\"circle\"",
+      "required": false,
+      "description": ""
     }
   ],
   "Form": [
@@ -2655,7 +2947,7 @@
     },
     {
       "name": "marker",
-      "type": "\"none\" | \"decimal\" | \"circle\" | \"disc\" | \"square\" | \"alpha\" | \"roman\"",
+      "type": "\"none\" | \"decimal\" | \"circle\" | \"square\" | \"disc\" | \"alpha\" | \"roman\"",
       "required": false,
       "description": "Marker style. Defaults to `disc` (or `decimal` when ordered); `none` hides it."
     },
@@ -2923,6 +3215,92 @@
       "description": ""
     }
   ],
+  "NativeSelect": [
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"label\" | \"select\" | \"helper\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"default\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "errorMessage",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown instead of the description when `invalid` (or when a surrounding Form reports an error)."
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Stretch to the width of the container."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "options",
+      "type": "(string | NativeSelectOption | NativeSelectGroup)[]",
+      "required": false,
+      "description": "Strings, objects or `{ group, options }` for an optgroup. Or pass <option> children."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "radius",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\" | \"borderless\"",
+      "default": "\"filled\"",
+      "required": false,
+      "description": ""
+    }
+  ],
   "NumberInput": [
     {
       "name": "classNames",
@@ -3178,6 +3556,147 @@
       "name": "variant",
       "type": "\"flat\" | \"light\" | \"outlined\"",
       "default": "\"flat\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "PinInput": [
+    {
+      "name": "autoFocus",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"default\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "errorMessage",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "groupSize",
+      "type": "number",
+      "required": false,
+      "description": "Put a gap after this many boxes, e.g. 3 for \"123 456\"."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "length",
+      "type": "number",
+      "default": "6",
+      "required": false,
+      "description": "Number of boxes. Default 6."
+    },
+    {
+      "name": "mask",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Show dots instead of the characters."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Form field name: a hidden input carries the joined value."
+    },
+    {
+      "name": "onComplete",
+      "type": "(value: string) => void",
+      "required": false,
+      "description": "Called once every box is filled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "○",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "radius",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "type",
+      "type": "\"numeric\" | \"alphanumeric\"",
+      "default": "\"numeric\"",
+      "required": false,
+      "description": "`numeric` (default) accepts digits; `alphanumeric` letters too."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\" | \"borderless\"",
+      "default": "\"outlined\"",
       "required": false,
       "description": ""
     }
@@ -3636,6 +4155,101 @@
       "description": ""
     }
   ],
+  "Rating": [
+    {
+      "name": "allowClear",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Clicking the current value again clears it. Default true."
+    },
+    {
+      "name": "allowHalf",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Allow halves (2.5)."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "Rating",
+      "required": false,
+      "description": "Defines a string value that labels the current element."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"warning\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "default": "5",
+      "required": false,
+      "description": "Number of symbols. Default 5."
+    },
+    {
+      "name": "defaultValue",
+      "type": "number",
+      "default": "0",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Custom symbol (default a star). Gets filled with the colour."
+    },
+    {
+      "name": "labels",
+      "type": "string[]",
+      "required": false,
+      "description": "Words for each value, read out and shown as a tooltip, e.g. [\"Bad\", …, \"Great\"]."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Form field name."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: number) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "readOnly",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "required": false,
+      "description": ""
+    }
+  ],
   "ScrollArea": [
     {
       "name": "aria-label",
@@ -3681,6 +4295,149 @@
       "default": "\"hover\"",
       "required": false,
       "description": "`hover` (default) shows the thin scrollbar on hover only; `always` keeps it."
+    }
+  ],
+  "SearchInput": [
+    {
+      "name": "classNames",
+      "type": "Partial<Record<InputSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts, e.g. { label: \"uppercase\", input: \"font-mono\" }."
+    },
+    {
+      "name": "clearable",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "endContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "errorMessage",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Spinner in place of the search icon while results load."
+    },
+    {
+      "name": "onClear",
+      "type": "() => void",
+      "required": false,
+      "description": "Called after the clear button empties the field."
+    },
+    {
+      "name": "onSearch",
+      "type": "(value: string) => void",
+      "required": false,
+      "description": "Called on Enter, on the search button and when cleared (with \"\")."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "required": false,
+      "description": "Called with the new text on every change (simpler than onChange's event)."
+    },
+    {
+      "name": "radius",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "readOnly",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "searchButton",
+      "type": "string | false | true",
+      "default": "false",
+      "required": false,
+      "description": "Show a search button at the end; a string sets its text."
+    },
+    {
+      "name": "shortcut",
+      "type": "string",
+      "required": false,
+      "description": "Shortcut hint shown at the end, e.g. \"/\" or \"⌘K\"."
+    },
+    {
+      "name": "showCharCount",
+      "type": "boolean",
+      "required": false,
+      "description": "Show \"12/50\" under the field; needs `maxLength`."
+    },
+    {
+      "name": "showPasswordToggle",
+      "type": "boolean",
+      "required": false,
+      "description": "With `type=\"password\"`: show an eye button that reveals the text."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"flat\" | \"outlined\" | \"bordered\" | \"faded\" | \"filled\" | \"underlined\"",
+      "required": false,
+      "description": ""
     }
   ],
   "SegmentedControl": [
@@ -4817,6 +5574,133 @@
       "name": "variant",
       "type": "\"light\" | \"outlined\" | \"solid\" | \"underlined\"",
       "default": "\"solid\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "TagsInput": [
+    {
+      "name": "addOnBlur",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Add the typed text when the field loses focus. Default true."
+    },
+    {
+      "name": "allowDuplicates",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Allow the same tag twice."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"input\" | \"label\" | \"helper\" | \"field\" | \"tag\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "clearable",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Show a button that removes every tag."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"default\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "string[]",
+      "default": "[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "errorMessage",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown instead of the description when `invalid` (or when a surrounding Form reports an error)."
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Stretch to the width of the container."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "description": "Most tags allowed."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "radius",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "separators",
+      "type": "string[]",
+      "default": "[\",\"]",
+      "required": false,
+      "description": "Keys (besides Enter) that turn the typed text into a tag. Default [\",\"]."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "validate",
+      "type": "(tag: string, tags: string[]) => string | boolean",
+      "required": false,
+      "description": "Return false (or a reason string) to refuse a tag."
+    },
+    {
+      "name": "value",
+      "type": "string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\" | \"borderless\"",
+      "default": "\"filled\"",
       "required": false,
       "description": ""
     }

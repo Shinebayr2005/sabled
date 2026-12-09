@@ -1,0 +1,143 @@
+import "../../styles/base.css";
+import "./styles.css";
+import React, { forwardRef, useId, useState } from "react";
+import { cx } from "../../utils/cx";
+import { Icon } from "../../utils/icons";
+import { useFormField } from "../form/context";
+import { FieldFrame, fieldBox, type FieldBaseProps } from "../../utils/field";
+
+export interface NativeSelectOption {
+  value: string;
+  label: React.ReactNode;
+  disabled?: boolean;
+}
+export interface NativeSelectGroup {
+  group: string;
+  options: (string | NativeSelectOption)[];
+}
+
+export interface NativeSelectProps
+  extends
+    Omit<React.SelectHTMLAttributes<HTMLSelectElement>, "size" | "color" | "multiple">,
+    FieldBaseProps {
+  /** Strings, objects or `{ group, options }` for an optgroup. Or pass <option> children. */
+  options?: (string | NativeSelectOption | NativeSelectGroup)[];
+  placeholder?: string;
+  onValueChange?: (value: string) => void;
+  classNames?: Partial<Record<"base" | "label" | "select" | "helper", string>>;
+}
+
+const opt = (o: string | NativeSelectOption) => {
+  const x = typeof o === "string" ? { value: o, label: o } : o;
+  return (
+    <option key={x.value} value={x.value} disabled={x.disabled}>
+      {x.label as string}
+    </option>
+  );
+};
+
+/**
+ * The browser's own select, styled like the other fields. Best on phones
+ * (the system picker) and for long, simple lists; no JavaScript popup.
+ */
+const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
+  (
+    {
+      options,
+      placeholder,
+      label,
+      description,
+      errorMessage,
+      invalid: invalidProp = false,
+      required = false,
+      disabled = false,
+      size = "md",
+      variant = "filled",
+      color = "default",
+      radius = "md",
+      fullWidth = true,
+      onChange,
+      onValueChange,
+      className,
+      classNames,
+      id: idProp,
+      name,
+      children,
+      ...props
+    },
+    ref,
+  ) => {
+    const auto = useId();
+    const id = idProp ?? auto;
+    const field = useFormField(name);
+    const invalid = invalidProp || !!field.error;
+    const [focused, setFocused] = useState(false);
+    const helperId = `${id}-h`;
+    const hasHelper = !!description || (invalid && !!(field.error ?? errorMessage));
+    return (
+      <FieldFrame
+        label={label}
+        description={description}
+        errorMessage={field.error ?? errorMessage}
+        invalid={invalid}
+        required={required}
+        size={size}
+        htmlFor={id}
+        helperId={helperId}
+        fullWidth={fullWidth}
+        className={className}
+        classNames={classNames}
+      >
+        <div
+          className={cx(
+            "relative",
+            fieldBox({ size, variant, color, radius, focused, invalid, disabled, padded: false }),
+          )}
+        >
+          <select
+            ref={ref}
+            id={id}
+            name={name}
+            disabled={disabled}
+            required={required}
+            aria-invalid={invalid || undefined}
+            aria-describedby={hasHelper ? helperId : undefined}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
+            onChange={(e) => {
+              field.clear();
+              onChange?.(e);
+              onValueChange?.(e.target.value);
+            }}
+            className={cx(
+              "sb h-full min-h-[inherit] w-full cursor-pointer appearance-none bg-transparent ps-3 pe-9 font-medium text-foreground outline-none disabled:cursor-not-allowed",
+              classNames?.select,
+            )}
+            {...props}
+          >
+            {placeholder !== undefined && (
+              <option value="" disabled={required}>
+                {placeholder}
+              </option>
+            )}
+            {options?.map((o) =>
+              typeof o === "object" && "group" in o ? (
+                <optgroup key={o.group} label={o.group}>
+                  {o.options.map(opt)}
+                </optgroup>
+              ) : (
+                opt(o)
+              ),
+            )}
+            {children}
+          </select>
+          <span className="pointer-events-none absolute end-3 text-default-500">
+            <Icon name="chevronDown" size={16} />
+          </span>
+        </div>
+      </FieldFrame>
+    );
+  },
+);
+NativeSelect.displayName = "NativeSelect";
+export default NativeSelect;

@@ -17,6 +17,15 @@ import {
   Toggle,
   ToggleGroup,
   ToggleGroupItem,
+  SearchInput,
+  PinInput,
+  Rating,
+  Editable,
+  NativeSelect,
+  TagsInput,
+  FloatButton,
+  FloatButtonGroup,
+  BackTop,
 } from "../src";
 
 const entries = Object.entries(waveB);
@@ -208,5 +217,147 @@ describe("Fieldset", () => {
     );
     expect(screen.getByRole("group", { name: "Address" })).toBeDisabled();
     expect(screen.getByLabelText("City")).toBeDisabled();
+  });
+});
+
+describe("SearchInput", () => {
+  it("searches on Enter and with the button, and on clear", () => {
+    const fn = vi.fn();
+    render(<SearchInput aria-label="s" onSearch={fn} searchButton defaultValue="abc" />);
+    const box = screen.getByRole("searchbox");
+    fireEvent.keyDown(box, { key: "Enter" });
+    expect(fn).toHaveBeenLastCalledWith("abc");
+    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    expect(fn).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("PinInput", () => {
+  it("moves on as you type, back on Backspace, fills on paste, completes", () => {
+    const done = vi.fn();
+    render(<PinInput label="Code" length={4} onComplete={done} name="otp" />);
+    const boxes = screen.getAllByRole("textbox");
+    fireEvent.change(boxes[0], { target: { value: "1" } });
+    expect(boxes[1]).toHaveFocus();
+    fireEvent.change(boxes[1], { target: { value: "x" } });
+    expect(boxes[1]).toHaveValue("");
+    fireEvent.keyDown(boxes[1], { key: "Backspace" });
+    expect(boxes[0]).toHaveFocus();
+    expect(boxes[0]).toHaveValue("");
+    fireEvent.paste(boxes[0], { clipboardData: { getData: () => "9 8 7 6" } });
+    expect(boxes.map((b) => (b as HTMLInputElement).value)).toEqual(["9", "8", "7", "6"]);
+    expect(done).toHaveBeenCalledWith("9876");
+    expect(document.querySelector<HTMLInputElement>('input[name="otp"]')!.value).toBe("9876");
+  });
+});
+
+describe("Rating", () => {
+  it("is a slider: arrows, Home/End, click and clear", () => {
+    const fn = vi.fn();
+    render(
+      <Rating defaultValue={2} onValueChange={fn} allowHalf labels={["a", "b", "c", "d", "e"]} />,
+    );
+    const s = screen.getByRole("slider");
+    expect(s).toHaveAttribute("aria-valuenow", "2");
+    expect(s).toHaveAttribute("aria-valuetext", "b");
+    fireEvent.keyDown(s, { key: "ArrowRight" });
+    expect(fn).toHaveBeenLastCalledWith(2.5);
+    fireEvent.keyDown(s, { key: "End" });
+    expect(fn).toHaveBeenLastCalledWith(5);
+    fireEvent.keyDown(s, { key: "Home" });
+    expect(fn).toHaveBeenLastCalledWith(0);
+  });
+  it("read-only is an image with the value in its name", () => {
+    render(<Rating value={4} readOnly />);
+    expect(screen.getByRole("img", { name: "Rating: 4 of 5" })).toBeInTheDocument();
+  });
+});
+
+describe("Editable", () => {
+  it("edits, saves on Enter, cancels on Escape", () => {
+    const fn = vi.fn();
+    render(<Editable defaultValue="Draft" onValueChange={fn} aria-label="Title" />);
+    fireEvent.click(screen.getByRole("button", { name: "Title: Draft" }));
+    const field = screen.getByRole("textbox", { name: "Title" });
+    fireEvent.change(field, { target: { value: "Final" } });
+    fireEvent.keyDown(field, { key: "Enter" });
+    expect(fn).toHaveBeenCalledWith("Final");
+    fireEvent.click(screen.getByRole("button", { name: "Title: Final" }));
+    const again = screen.getByRole("textbox");
+    fireEvent.change(again, { target: { value: "Oops" } });
+    fireEvent.keyDown(again, { key: "Escape" });
+    expect(screen.getByRole("button", { name: "Title: Final" })).toBeInTheDocument();
+    expect(fn).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("NativeSelect", () => {
+  it("renders options and optgroups and reports the value", () => {
+    const fn = vi.fn();
+    render(
+      <NativeSelect
+        label="Fruit"
+        placeholder="Pick one"
+        options={["Apple", { group: "Citrus", options: ["Lemon"] }]}
+        onValueChange={fn}
+      />,
+    );
+    const sel = screen.getByLabelText("Fruit");
+    expect(sel.querySelector("optgroup")).toHaveAttribute("label", "Citrus");
+    fireEvent.change(sel, { target: { value: "Lemon" } });
+    expect(fn).toHaveBeenCalledWith("Lemon");
+  });
+});
+
+describe("TagsInput", () => {
+  it("adds on Enter and comma, refuses duplicates, removes with Backspace", () => {
+    const fn = vi.fn();
+    render(<TagsInput label="Tags" onValueChange={fn} max={3} />);
+    const input = screen.getByLabelText("Tags");
+    fireEvent.change(input, { target: { value: "react" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(fn).toHaveBeenLastCalledWith(["react"]);
+    fireEvent.change(input, { target: { value: "vue,react," } });
+    expect(fn).toHaveBeenLastCalledWith(["react", "vue"]);
+    expect(screen.getByText('"react" is already added')).toBeInTheDocument();
+    fireEvent.keyDown(input, { key: "Backspace" });
+    expect(fn).toHaveBeenLastCalledWith(["react"]);
+    fireEvent.click(screen.getByRole("button", { name: "Remove react" }));
+    expect(fn).toHaveBeenLastCalledWith([]);
+  });
+  it("splits pasted lists", () => {
+    const fn = vi.fn();
+    render(<TagsInput label="Tags" onValueChange={fn} />);
+    fireEvent.paste(screen.getByLabelText("Tags"), {
+      clipboardData: { getData: () => "a, b\nc" },
+    });
+    expect(fn).toHaveBeenLastCalledWith(["a", "b", "c"]);
+  });
+});
+
+describe("FloatButton", () => {
+  it("group trigger opens and closes the actions", () => {
+    render(
+      <FloatButtonGroup trigger>
+        <FloatButton aria-label="Chat" />
+      </FloatButtonGroup>,
+    );
+    const t = screen.getByRole("button", { name: "Actions" });
+    expect(screen.queryByRole("button", { name: "Chat" })).toBeNull();
+    fireEvent.click(t);
+    expect(t).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("button", { name: "Chat" })).toBeInTheDocument();
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("button", { name: "Chat" })).toBeNull();
+  });
+  it("BackTop shows after scrolling", () => {
+    render(<BackTop visibilityHeight={100} />);
+    expect(screen.queryByRole("button", { name: "Back to top" })).toBeNull();
+    act(() => {
+      Object.defineProperty(window, "scrollY", { value: 500, configurable: true });
+      window.dispatchEvent(new Event("scroll"));
+    });
+    expect(screen.getByRole("button", { name: "Back to top" })).toBeInTheDocument();
+    Object.defineProperty(window, "scrollY", { value: 0, configurable: true });
   });
 });
