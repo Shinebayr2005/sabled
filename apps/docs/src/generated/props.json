@@ -1904,13 +1904,6 @@
       "description": ""
     },
     {
-      "name": "bordered",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
-    },
-    {
       "name": "className",
       "type": "string",
       "default": "",
@@ -2001,7 +1994,7 @@
       "type": "boolean",
       "default": "false",
       "required": false,
-      "description": ""
+      "description": "A thin bar along the bottom that empties until the message closes. Pauses with the timer."
     },
     {
       "name": "size",
@@ -3026,13 +3019,6 @@
       "default": "\"pulse\"",
       "required": false,
       "description": ""
-    },
-    {
-      "name": "circle",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": "A circle, e.g. for an avatar. Size it with `className` (`size-10`)."
     },
     {
       "name": "classNames",

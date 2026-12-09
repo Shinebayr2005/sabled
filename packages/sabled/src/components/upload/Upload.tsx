@@ -23,7 +23,7 @@ export interface UploadFile {
   progress?: number;
   /** Why it failed, shown under the name. */
   error?: string;
-  /** Preview or remote URL (set by `upload`'s return value, or for images in picture mode). */
+  /** Remote URL, from `upload`'s return value or your own list. Picture mode previews picked images locally. */
   url?: string;
   /** The original File, when it was picked in this session. */
   file?: File;
@@ -165,7 +165,9 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
   }, [files]);
   const inputRef = useRef<HTMLInputElement>(null);
   const controllers = useRef(new Map<string, AbortController>());
-  const objectUrls = useRef(new Set<string>());
+  // local previews by file id, made on first need so switching listType later still shows them
+  const previews = useRef(new Map<string, string>());
+  const [broken, setBroken] = useState<ReadonlySet<string>>(() => new Set());
   const [dragging, setDragging] = useState(false);
   const [announcement, setAnnouncement] = useState("");
   const hintId = useId();
@@ -173,7 +175,7 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
   // stop uploads and free previews when unmounted
   useEffect(() => {
     const ctrls = controllers.current;
-    const urls = objectUrls.current;
+    const urls = previews.current;
     return () => {
       ctrls.forEach((c) => c.abort());
       urls.forEach((u) => URL.revokeObjectURL(u));
@@ -232,23 +234,12 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
     const items: UploadFile[] = chosen.map((file) => {
       const why = reason(file) ?? (room <= 0 ? `Only ${maxCount} files allowed` : undefined);
       if (!why) room--;
-      let url: string | undefined;
-      if (
-        !why &&
-        listType === "picture" &&
-        isImage(file.type, file.name) &&
-        typeof URL.createObjectURL === "function"
-      ) {
-        url = URL.createObjectURL(file);
-        objectUrls.current.add(url);
-      }
       return {
         id: newId(),
         name: file.name,
         size: file.size,
         type: file.type,
         file,
-        url,
         status: why ? "error" : upload ? "uploading" : "done",
         progress: why || !upload ? undefined : 0,
         error: why,
@@ -266,9 +257,10 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
     controllers.current.get(id)?.abort();
     controllers.current.delete(id);
     const gone = latest.current.find((f) => f.id === id);
-    if (gone?.url && objectUrls.current.has(gone.url)) {
-      URL.revokeObjectURL(gone.url);
-      objectUrls.current.delete(gone.url);
+    const blob = previews.current.get(id);
+    if (blob) {
+      URL.revokeObjectURL(blob);
+      previews.current.delete(id);
     }
     const next = latest.current.filter((f) => f.id !== id);
     latest.current = next;
@@ -276,6 +268,18 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
       setFiles(next);
       if (gone) setAnnouncement(`${gone.name} removed`);
     }
+  };
+
+  const thumb = (f: UploadFile): string | undefined => {
+    if (!isImage(f.type, f.name)) return undefined;
+    const local = previews.current.get(f.id);
+    if (local) return local;
+    if (f.file && typeof URL.createObjectURL === "function") {
+      const made = URL.createObjectURL(f.file);
+      previews.current.set(f.id, made);
+      return made;
+    }
+    return f.url;
   };
 
   const retry = (f: UploadFile) => {
@@ -393,6 +397,7 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
         <ul className={cx("m-0 flex list-none flex-col gap-2 p-0", classNames?.list)}>
           {files.map((f) => {
             const failed = f.status === "error";
+            const src = listType === "picture" && !broken.has(f.id) ? thumb(f) : undefined;
             return (
               <li
                 key={f.id}
@@ -402,10 +407,11 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
                   classNames?.item,
                 )}
               >
-                {listType === "picture" && f.url && isImage(f.type, f.name) ? (
+                {src ? (
                   <img
-                    src={f.url}
+                    src={src}
                     alt=""
+                    onError={() => setBroken((b) => new Set(b).add(f.id))}
                     className="size-14 shrink-0 rounded-md border border-default-200 object-cover"
                   />
                 ) : (

@@ -1,6 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
+import Checkbox from "../checkbox/Checkbox";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import { renamed } from "../../utils/deprecate";
@@ -270,16 +271,13 @@ function Table<T extends object>({
               {selectable && (
                 <th scope="col" className={cx("w-10 first:rounded-s-lg", cellPad)}>
                   {selectionMode === "multiple" ? (
-                    <input
-                      type="checkbox"
+                    <Checkbox
+                      size="sm"
                       aria-label="Select all rows"
                       checked={allSelected}
-                      ref={(el) => {
-                        if (el) el.indeterminate = someSelected;
-                      }}
+                      indeterminate={someSelected}
                       disabled={enabledKeys.length === 0}
                       onChange={toggleAll}
-                      className="size-4 cursor-pointer accent-primary align-middle"
                     />
                   ) : (
                     <span className="sr-only">Selected</span>
@@ -401,22 +399,32 @@ function Table<T extends object>({
                   >
                     {selectable && (
                       <td className={cx("w-10", cellPad)}>
-                        <input
-                          type={selectionMode === "single" ? "radio" : "checkbox"}
-                          name={selectionMode === "single" ? groupName : undefined}
-                          aria-label={`Select ${rowLabel(row)}`}
-                          checked={isSelected}
-                          disabled={isDisabled}
-                          onChange={() => toggleRow(key)}
-                          onClick={(e) => {
-                            // a second click on the selected radio clears it
-                            if (selectionMode === "single" && isSelected) {
-                              e.preventDefault();
-                              toggleRow(key);
-                            }
-                          }}
-                          className="size-4 cursor-pointer accent-primary align-middle disabled:cursor-not-allowed"
-                        />
+                        {selectionMode === "single" ? (
+                          <input
+                            type="radio"
+                            name={groupName}
+                            aria-label={`Select ${rowLabel(row)}`}
+                            checked={isSelected}
+                            disabled={isDisabled}
+                            onChange={() => toggleRow(key)}
+                            onClick={(e) => {
+                              // a second click on the selected radio clears it
+                              if (isSelected) {
+                                e.preventDefault();
+                                toggleRow(key);
+                              }
+                            }}
+                            className="m-0 block size-4 cursor-pointer appearance-none rounded-full border-2 border-default-300 bg-transparent transition-[border-width,border-color] duration-150 hover:border-default-400 checked:border-[5px] checked:border-primary checked:hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed"
+                          />
+                        ) : (
+                          <Checkbox
+                            size="sm"
+                            aria-label={`Select ${rowLabel(row)}`}
+                            checked={isSelected}
+                            disabled={isDisabled}
+                            onChange={() => toggleRow(key)}
+                          />
+                        )}
                       </td>
                     )}
                     {columns.map((col) => (
