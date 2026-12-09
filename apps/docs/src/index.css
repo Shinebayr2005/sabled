@@ -833,3 +833,12 @@ a:focus-visible > .sabled-mark .mark-eyes {
     animation: none;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Theme switch: the new theme grows out of the toggle (Header.tsx)    */
+/* ------------------------------------------------------------------ */
+[data-theme-switch]::view-transition-old(root),
+[data-theme-switch]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

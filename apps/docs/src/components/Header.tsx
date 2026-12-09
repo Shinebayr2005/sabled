@@ -1,4 +1,5 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { Tooltip } from "sabled";
 import { version } from "sabled/package.json";
 import { Link } from "./Link";
@@ -21,7 +22,37 @@ const useDocsTheme = () => {
       /* storage unavailable: theme just won't persist */
     }
   }, [dark]);
-  return [dark, () => setDark((d) => !d)] as const;
+  // the new theme spreads out from the button as a circle (View Transitions);
+  // browsers without them, and reduced motion, just switch
+  const toggle = (e: MouseEvent<HTMLElement>) => {
+    const next = !document.documentElement.classList.contains("dark");
+    const apply = () => {
+      document.documentElement.classList.toggle("dark", next);
+      flushSync(() => setDark(next));
+    };
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduce) return apply();
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const y = r.top + r.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.documentElement.dataset.themeSwitch = "";
+    const vt = document.startViewTransition(apply);
+    vt.ready
+      .then(() =>
+        document.documentElement.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          {
+            duration: 560,
+            easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+            pseudoElement: "::view-transition-new(root)",
+          },
+        ),
+      )
+      .catch(() => {});
+    vt.finished.finally(() => delete document.documentElement.dataset.themeSwitch);
+  };
+  return [dark, toggle] as const;
 };
 
 export const iconButton =
