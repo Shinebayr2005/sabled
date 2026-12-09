@@ -3,6 +3,10 @@
  * and their focused state, by variant and colour. Shared so every field
  * looks the same next to the others.
  *
+ * Tints are see-through (`/10`), not the 50 shade: in dark mode the 50
+ * shade mixes towards black and turned a field on a grey panel into a
+ * black hole.
+ *
  * The components' styles.css files @source this file, so these classes
  * are generated in each of their stylesheets.
  */
@@ -31,9 +35,9 @@ export function fieldClasses(color: FieldColor, variant: FieldVariant, focused: 
       }`,
     },
     secondary: {
-      filled: `border-2 ${focused ? "bg-content1 border-secondary-500" : "bg-secondary-50 hover:bg-secondary-100 border-transparent"}`,
-      faded: `bg-secondary-50 border ${
-        focused ? "border-secondary-500 bg-content1" : "border-secondary-200"
+      filled: `border-2 ${focused ? "bg-content1 border-secondary-500" : "bg-secondary-500/10 hover:bg-secondary-500/15 border-transparent"}`,
+      faded: `bg-secondary-500/5 border ${
+        focused ? "border-secondary-500 bg-content1" : "border-secondary-500/30"
       }`,
       outlined: `bg-transparent border-2 ${focused ? "border-secondary-500" : "border-secondary-300"}`,
       underlined: `bg-transparent border-b-2 rounded-none ${
@@ -41,17 +45,17 @@ export function fieldClasses(color: FieldColor, variant: FieldVariant, focused: 
       }`,
     },
     success: {
-      filled: `border-2 ${focused ? "bg-content1 border-success-500" : "bg-success-50 hover:bg-success-100 border-transparent"}`,
-      faded: `bg-success-50 border ${focused ? "border-success-500 bg-content1" : "border-success-200"}`,
+      filled: `border-2 ${focused ? "bg-content1 border-success-500" : "bg-success-500/10 hover:bg-success-500/15 border-transparent"}`,
+      faded: `bg-success-500/5 border ${focused ? "border-success-500 bg-content1" : "border-success-500/30"}`,
       outlined: `bg-transparent border-2 ${focused ? "border-success-500" : "border-success-300"}`,
       underlined: `bg-transparent border-b-2 rounded-none ${
         focused ? "border-success-500" : "border-success-300"
       }`,
     },
     warning: {
-      filled: `border-2 ${focused ? "bg-content1 border-warning-500" : "bg-warning-50 hover:bg-warning-100 border-transparent"}`,
-      faded: `bg-warning-50 border ${
-        focused ? "border-warning-500 bg-content1" : "border-warning-200"
+      filled: `border-2 ${focused ? "bg-content1 border-warning-500" : "bg-warning-500/10 hover:bg-warning-500/15 border-transparent"}`,
+      faded: `bg-warning-500/5 border ${
+        focused ? "border-warning-500 bg-content1" : "border-warning-500/30"
       }`,
       outlined: `bg-transparent border-2 ${focused ? "border-warning-500" : "border-warning-300"}`,
       underlined: `bg-transparent border-b-2 rounded-none ${
@@ -59,8 +63,8 @@ export function fieldClasses(color: FieldColor, variant: FieldVariant, focused: 
       }`,
     },
     danger: {
-      filled: `border-2 ${focused ? "bg-content1 border-danger-500" : "bg-danger-50 hover:bg-danger-100 border-transparent"}`,
-      faded: `bg-danger-50 border ${focused ? "border-danger-500 bg-content1" : "border-danger-200"}`,
+      filled: `border-2 ${focused ? "bg-content1 border-danger-500" : "bg-danger-500/10 hover:bg-danger-500/15 border-transparent"}`,
+      faded: `bg-danger-500/5 border ${focused ? "border-danger-500 bg-content1" : "border-danger-500/30"}`,
       outlined: `bg-transparent border-2 ${focused ? "border-danger-500" : "border-danger-300"}`,
       underlined: `bg-transparent border-b-2 rounded-none ${
         focused ? "border-danger-500" : "border-danger-300"

@@ -213,7 +213,9 @@
 
 .dark,
 [data-theme="dark"] {
-  --sb-tint: #000000;
+  /* Light shades (50–400) mix towards the usual dark surface, not black:
+     black made bg-danger-50 and friends darker than the panel they sit on. */
+  --sb-tint: #18181b;
   --sb-shade: #ffffff;
   --color-default-50: #18181b;
   --color-default-100: #27272a;
