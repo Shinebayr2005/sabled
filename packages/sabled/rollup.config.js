@@ -48,7 +48,9 @@ const plugins = (ts) => [
   commonjs(),
   typescript(ts),
   css(),
-  terser(),
+  // one worker: terser's worker-thread pool crashed the Windows release
+  // build now and then (0xC0000005 access violation)
+  terser({ maxWorkers: 1 }),
   useClient(),
 ];
 
