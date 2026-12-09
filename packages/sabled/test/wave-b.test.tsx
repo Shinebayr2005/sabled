@@ -1,7 +1,7 @@
 // Wave B (1.0): buttons and form additions.
 import React, { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { axeViolations } from "./axe";
 import { waveB } from "./wave-b-cases";
 import {
@@ -26,6 +26,12 @@ import {
   FloatButton,
   FloatButtonGroup,
   BackTop,
+  Combobox,
+  Autocomplete,
+  Mentions,
+  TreeSelect,
+  Cascader,
+  Transfer,
 } from "../src";
 
 const entries = Object.entries(waveB);
@@ -359,5 +365,190 @@ describe("FloatButton", () => {
     });
     expect(screen.getByRole("button", { name: "Back to top" })).toBeInTheDocument();
     Object.defineProperty(window, "scrollY", { value: 0, configurable: true });
+  });
+});
+
+describe("Combobox", () => {
+  const fruits = ["Apple", "Banana", { value: "cherry", label: "Cherry", disabled: true }, "Date"];
+  it("filters, moves with arrows (skipping disabled) and picks with Enter", () => {
+    const fn = vi.fn();
+    render(<Combobox label="Fruit" options={fruits} onValueChange={fn} name="f" />);
+    const box = screen.getByRole("combobox", { name: "Fruit" });
+    fireEvent.focus(box);
+    expect(box).toHaveAttribute("aria-expanded", "true");
+    fireEvent.change(box, { target: { value: "an" } });
+    expect(screen.getAllByRole("option").map((o) => o.textContent)).toEqual(["Banana"]);
+    fireEvent.change(box, { target: { value: "" } });
+    fireEvent.keyDown(box, { key: "ArrowDown" });
+    fireEvent.keyDown(box, { key: "ArrowDown" });
+    expect(box.getAttribute("aria-activedescendant")).toBe(screen.getAllByRole("option")[3].id);
+    fireEvent.keyDown(box, { key: "Enter" });
+    expect(fn).toHaveBeenLastCalledWith("Date");
+    expect(box).toHaveValue("Date");
+    expect(box).toHaveAttribute("aria-expanded", "false");
+    expect(document.querySelector<HTMLInputElement>('input[name="f"]')!.value).toBe("Date");
+  });
+  it("strict mode snaps unknown text back on blur; Escape closes", () => {
+    render(<Combobox label="Fruit" options={fruits} defaultValue="Apple" />);
+    const box = screen.getByRole("combobox");
+    fireEvent.focus(box);
+    fireEvent.change(box, { target: { value: "zzz" } });
+    expect(screen.getByText("No results")).toBeInTheDocument();
+    fireEvent.keyDown(box, { key: "Escape" });
+    expect(box).toHaveAttribute("aria-expanded", "false");
+    expect(box).toHaveValue("Apple");
+    fireEvent.change(box, { target: { value: "qq" } });
+    fireEvent.blur(box);
+    expect(box).toHaveValue("Apple");
+  });
+  it("Autocomplete keeps free text", () => {
+    const fn = vi.fn();
+    render(<Autocomplete label="City" options={["Paris"]} onValueChange={fn} />);
+    const box = screen.getByRole("combobox");
+    fireEvent.focus(box);
+    fireEvent.change(box, { target: { value: "Ulaanbaatar" } });
+    fireEvent.blur(box);
+    expect(fn).toHaveBeenLastCalledWith("Ulaanbaatar");
+    expect(box).toHaveValue("Ulaanbaatar");
+  });
+  it("clicking an option picks it", () => {
+    const fn = vi.fn();
+    render(<Combobox label="Fruit" options={fruits} onValueChange={fn} />);
+    fireEvent.focus(screen.getByRole("combobox"));
+    fireEvent.click(screen.getByRole("option", { name: "Banana" }));
+    expect(fn).toHaveBeenCalledWith("Banana");
+  });
+});
+
+describe("Mentions", () => {
+  it("suggests after @ and inserts with Enter", () => {
+    const fn = vi.fn();
+    render(<Mentions label="Comment" options={["ana", "bat", "bold"]} onValueChange={fn} />);
+    const area = screen.getByRole("textbox", { name: "Comment" }) as HTMLTextAreaElement;
+    fireEvent.change(area, { target: { value: "hi @b", selectionStart: 5 } });
+    expect(area).toHaveAttribute("aria-controls");
+    expect(screen.getAllByRole("option").map((o) => o.textContent)).toEqual(["bat", "bold"]);
+    fireEvent.keyDown(area, { key: "ArrowDown" });
+    fireEvent.keyDown(area, { key: "Enter" });
+    expect(fn).toHaveBeenLastCalledWith("hi @bold ");
+    expect(area).not.toHaveAttribute("aria-controls");
+  });
+  it("ignores @ inside a word", () => {
+    render(<Mentions label="Comment" options={["ana"]} />);
+    const area = screen.getByRole("textbox");
+    fireEvent.change(area, { target: { value: "me@a", selectionStart: 4 } });
+    expect(area).not.toHaveAttribute("aria-controls");
+  });
+});
+
+const raf = () => act(() => new Promise((r) => requestAnimationFrame(() => r(undefined))));
+
+describe("TreeSelect", () => {
+  const data = [
+    {
+      key: "fruit",
+      label: "Fruit",
+      children: [
+        { key: "apple", label: "Apple" },
+        { key: "pear", label: "Pear" },
+      ],
+    },
+    { key: "veg", label: "Vegetable" },
+  ];
+  it("single: opens, picks a node, closes and shows it", async () => {
+    const fn = vi.fn();
+    render(<TreeSelect label="Food" data={data} onValueChange={fn} expandAll name="food" />);
+    const trigger = screen.getByRole("combobox", { name: "Food" });
+    expect(trigger).toHaveAttribute("aria-haspopup", "tree");
+    fireEvent.click(trigger);
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
+    fireEvent.click(screen.getByText("Pear"));
+    expect(fn).toHaveBeenCalledWith("pear");
+    expect(trigger).toHaveTextContent("Pear");
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(document.querySelector<HTMLInputElement>('input[name="food"]')!.value).toBe("pear");
+  });
+  it("search narrows the tree", () => {
+    render(<TreeSelect label="Food" data={data} searchable />);
+    fireEvent.click(screen.getByRole("combobox"));
+    fireEvent.change(screen.getByRole("textbox", { name: "Search" }), { target: { value: "app" } });
+    expect(screen.getByText("Apple")).toBeInTheDocument();
+    expect(screen.queryByText("Vegetable")).toBeNull();
+    expect(screen.queryByText("Pear")).toBeNull();
+  });
+  it("multiple: checkboxes; the value keeps leaves", () => {
+    const fn = vi.fn();
+    render(<TreeSelect label="Food" data={data} multiple onValueChange={fn} expandAll />);
+    fireEvent.click(screen.getByRole("combobox"));
+    const fruit = screen.getAllByRole("treeitem")[0];
+    expect(fruit).toHaveAttribute("aria-checked", "false");
+    fireEvent.click(fruit);
+    const last = fn.mock.calls[fn.mock.calls.length - 1][0] as string[];
+    expect(last).toEqual(expect.arrayContaining(["apple", "pear"]));
+    expect(screen.getByRole("combobox")).toHaveTextContent("Apple, Pear");
+  });
+});
+
+describe("Cascader", () => {
+  const places = [
+    {
+      value: "asia",
+      label: "Asia",
+      children: [
+        { value: "mn", label: "Mongolia", children: [{ value: "ub", label: "Ulaanbaatar" }] },
+        { value: "jp", label: "Japan", disabled: true },
+      ],
+    },
+    { value: "eu", label: "Europe", children: [{ value: "de", label: "Germany" }] },
+  ];
+  it("clicks through columns and picks a leaf", () => {
+    const fn = vi.fn();
+    render(<Cascader label="Place" options={places} onValueChange={fn} />);
+    const trigger = screen.getByRole("combobox", { name: "Place" });
+    fireEvent.click(trigger);
+    fireEvent.click(screen.getByRole("option", { name: "Asia" }));
+    expect(screen.getAllByRole("listbox")).toHaveLength(2);
+    fireEvent.click(screen.getByRole("option", { name: "Mongolia" }));
+    fireEvent.click(screen.getByRole("option", { name: "Ulaanbaatar" }));
+    expect(fn).toHaveBeenCalledWith(["asia", "mn", "ub"], expect.any(Array));
+    expect(trigger).toHaveTextContent("Asia / Mongolia / Ulaanbaatar");
+  });
+  it("keyboard: arrows move, Right opens, Left goes back, Enter picks", async () => {
+    const fn = vi.fn();
+    render(<Cascader label="Place" options={places} onValueChange={fn} />);
+    fireEvent.click(screen.getByRole("combobox"));
+    await raf();
+    const asia = screen.getByRole("option", { name: "Asia" });
+    expect(asia).toHaveFocus();
+    fireEvent.keyDown(asia, { key: "ArrowDown" });
+    expect(screen.getByRole("option", { name: "Europe" })).toHaveFocus();
+    fireEvent.keyDown(screen.getByRole("option", { name: "Europe" }), { key: "ArrowRight" });
+    await raf();
+    const de = screen.getByRole("option", { name: "Germany" });
+    expect(de).toHaveFocus();
+    fireEvent.keyDown(de, { key: "Enter" });
+    expect(fn).toHaveBeenCalledWith(["eu", "de"], expect.any(Array));
+  });
+  it("changeOnSelect commits parents", () => {
+    const fn = vi.fn();
+    render(<Cascader label="Place" options={places} changeOnSelect onValueChange={fn} />);
+    fireEvent.click(screen.getByRole("combobox"));
+    fireEvent.click(screen.getByRole("option", { name: "Europe" }));
+    expect(fn).toHaveBeenCalledWith(["eu"], expect.any(Array));
+  });
+});
+
+describe("Transfer", () => {
+  it("moves ticked items across and back", () => {
+    const fn = vi.fn();
+    render(<Transfer options={["a", "b", "c"]} defaultValue={["c"]} onValueChange={fn} name="t" />);
+    const [left, right] = screen.getAllByRole("region");
+    fireEvent.click(within(left).getByRole("checkbox", { name: "a" }));
+    fireEvent.click(screen.getByRole("button", { name: /Move 1 to Selected/ }));
+    expect(fn).toHaveBeenLastCalledWith(["c", "a"]);
+    expect(within(right).getByText("a")).toBeInTheDocument();
+    fireEvent.click(within(right).getByRole("checkbox", { name: "Select all" }));
+    fireEvent.click(screen.getByRole("button", { name: /Move 2 to Available/ }));
+    expect(fn).toHaveBeenLastCalledWith([]);
   });
 });

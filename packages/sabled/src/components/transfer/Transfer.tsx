@@ -1,0 +1,265 @@
+import "../../styles/base.css";
+import "./styles.css";
+import React, { forwardRef, useId, useMemo, useState } from "react";
+import { cx } from "../../utils/cx";
+import { Icon } from "../../utils/icons";
+import { useControllable } from "../../hooks/useControllable";
+import Checkbox from "../checkbox/Checkbox";
+import {
+  defaultFilter,
+  toOption,
+  type ListOption,
+  type ListOptionInput,
+} from "../../utils/listbox";
+
+export interface TransferProps extends Omit<
+  React.HTMLAttributes<HTMLDivElement>,
+  "onChange" | "defaultValue"
+> {
+  /** Every item, on either side. */
+  options: ListOptionInput[];
+  /** Values on the right (the chosen side). */
+  value?: string[];
+  defaultValue?: string[];
+  onValueChange?: (value: string[]) => void;
+  /** Titles of the two lists. Default ["Available", "Selected"]. */
+  titles?: [React.ReactNode, React.ReactNode];
+  /** Search fields above each list. */
+  searchable?: boolean;
+  filter?: (option: ListOption, query: string) => boolean;
+  /** List height in px. Default 240. */
+  height?: number;
+  disabled?: boolean;
+  renderItem?: (option: ListOption) => React.ReactNode;
+  /** Form field name: one hidden input per chosen value. */
+  name?: string;
+}
+
+interface PaneProps {
+  title: React.ReactNode;
+  items: ListOption[];
+  checked: Set<string>;
+  setChecked: (s: Set<string>) => void;
+  searchable: boolean;
+  filter: (o: ListOption, q: string) => boolean;
+  height: number;
+  disabled: boolean;
+  renderItem?: (o: ListOption) => React.ReactNode;
+  onMoveOne: (v: string) => void;
+}
+
+function Pane({
+  title,
+  items,
+  checked,
+  setChecked,
+  searchable,
+  filter,
+  height,
+  disabled,
+  renderItem,
+  onMoveOne,
+}: PaneProps) {
+  const [q, setQ] = useState("");
+  const id = useId();
+  const shown = q ? items.filter((o) => filter(o, q)) : items;
+  const pickable = shown.filter((o) => !o.disabled);
+  const n = pickable.filter((o) => checked.has(o.value)).length;
+  const all = n > 0 && n === pickable.length;
+  return (
+    <section
+      aria-labelledby={`${id}-t`}
+      className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-default-200 bg-content1"
+    >
+      <header className="flex items-center gap-2 border-b border-default-200 px-3 py-2">
+        <Checkbox
+          size="sm"
+          aria-label="Select all"
+          checked={all}
+          indeterminate={n > 0 && !all}
+          disabled={disabled || pickable.length === 0}
+          onValueChange={(on) => {
+            const next = new Set(checked);
+            for (const o of pickable) {
+              if (on) next.add(o.value);
+              else next.delete(o.value);
+            }
+            setChecked(next);
+          }}
+        />
+        <span id={`${id}-t`} className="flex-1 text-sm font-medium text-foreground">
+          {title}
+        </span>
+        <span className="text-xs text-default-500 tabular-nums">
+          {n ? `${n}/` : ""}
+          {items.length}
+        </span>
+      </header>
+      {searchable && (
+        <div className="border-b border-default-200 p-2">
+          <label className="flex items-center gap-2 rounded-lg bg-default-100 px-2.5">
+            <Icon name="search" size={14} className="text-default-500" />
+            <input
+              type="search"
+              aria-label={`Search ${typeof title === "string" ? title : "list"}`}
+              value={q}
+              disabled={disabled}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Search…"
+              className="sb h-8 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-default-500"
+            />
+          </label>
+        </div>
+      )}
+      <ul className="overflow-auto p-1" style={{ height }}>
+        {shown.length === 0 && (
+          <li className="flex h-full items-center justify-center text-sm text-default-400">
+            {q ? "No results" : "Empty"}
+          </li>
+        )}
+        {shown.map((o) => (
+          <li
+            key={o.value}
+            onDoubleClick={() => !disabled && !o.disabled && onMoveOne(o.value)}
+            className="rounded-lg px-2 py-1.5 hover:bg-default-100"
+          >
+            <Checkbox
+              size="sm"
+              checked={checked.has(o.value)}
+              disabled={disabled || o.disabled}
+              onValueChange={(on) => {
+                const next = new Set(checked);
+                if (on) next.add(o.value);
+                else next.delete(o.value);
+                setChecked(next);
+              }}
+            >
+              {renderItem ? (
+                renderItem(o)
+              ) : (
+                <span className="flex flex-col">
+                  <span>{o.label}</span>
+                  {o.description && (
+                    <span className="text-xs text-default-500">{o.description}</span>
+                  )}
+                </span>
+              )}
+            </Checkbox>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/**
+ * Two lists side by side: tick items and move them across. For picking
+ * permissions, columns or team members from a long list.
+ */
+const Transfer = forwardRef<HTMLDivElement, TransferProps>(
+  (
+    {
+      options: raw,
+      value,
+      defaultValue = [],
+      onValueChange,
+      titles = ["Available", "Selected"],
+      searchable = false,
+      filter,
+      height = 240,
+      disabled = false,
+      renderItem,
+      name,
+      className,
+      ...props
+    },
+    ref,
+  ) => {
+    const options = useMemo(() => raw.map(toOption), [raw]);
+    const [chosen, setChosen] = useControllable(value, defaultValue, onValueChange);
+    const [left, setLeft] = useState<Set<string>>(new Set());
+    const [right, setRight] = useState<Set<string>>(new Set());
+    const inRight = new Set(chosen);
+    const source = options.filter((o) => !inRight.has(o.value));
+    // keep the order the caller chose for the right side
+    const target = chosen
+      .map((v) => options.find((o) => o.value === v))
+      .filter((o): o is ListOption => !!o);
+
+    const toRight = (vals: Iterable<string>) => {
+      setChosen([...chosen, ...[...vals].filter((v) => !inRight.has(v))]);
+      setLeft(new Set());
+    };
+    const toLeft = (vals: Iterable<string>) => {
+      const out = new Set(vals);
+      setChosen(chosen.filter((v) => !out.has(v)));
+      setRight(new Set());
+    };
+    const leftPick = [...left].filter((v) => !inRight.has(v));
+    const rightPick = [...right].filter((v) => inRight.has(v));
+    const btn =
+      "sb inline-flex size-8 items-center justify-center rounded-lg border border-default-200 bg-content1 text-default-700 transition-colors hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-40";
+
+    return (
+      <div
+        ref={ref}
+        className={cx("sb flex w-full items-stretch gap-3 max-sm:flex-col", className)}
+        {...props}
+      >
+        <Pane
+          title={titles[0]}
+          items={source}
+          checked={left}
+          setChecked={setLeft}
+          searchable={searchable}
+          filter={filter ?? defaultFilter}
+          height={height}
+          disabled={disabled}
+          renderItem={renderItem}
+          onMoveOne={(v) => toRight([v])}
+        />
+        <div className="flex items-center justify-center gap-2 sm:flex-col">
+          <button
+            type="button"
+            className={btn}
+            aria-label={`Move ${leftPick.length || ""} to ${typeof titles[1] === "string" ? titles[1] : "selected"}`.replace(
+              "  ",
+              " ",
+            )}
+            disabled={disabled || leftPick.length === 0}
+            onClick={() => toRight(leftPick)}
+          >
+            <Icon name="chevronRight" size={16} className="max-sm:rotate-90 rtl:rotate-180" />
+          </button>
+          <button
+            type="button"
+            className={btn}
+            aria-label={`Move ${rightPick.length || ""} to ${typeof titles[0] === "string" ? titles[0] : "available"}`.replace(
+              "  ",
+              " ",
+            )}
+            disabled={disabled || rightPick.length === 0}
+            onClick={() => toLeft(rightPick)}
+          >
+            <Icon name="chevronLeft" size={16} className="max-sm:rotate-90 rtl:rotate-180" />
+          </button>
+        </div>
+        <Pane
+          title={titles[1]}
+          items={target}
+          checked={right}
+          setChecked={setRight}
+          searchable={searchable}
+          filter={filter ?? defaultFilter}
+          height={height}
+          disabled={disabled}
+          renderItem={renderItem}
+          onMoveOne={(v) => toLeft([v])}
+        />
+        {name && chosen.map((v) => <input key={v} type="hidden" name={name} value={v} />)}
+      </div>
+    );
+  },
+);
+Transfer.displayName = "Transfer";
+export default Transfer;

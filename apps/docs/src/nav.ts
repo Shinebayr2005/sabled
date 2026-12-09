@@ -279,6 +279,12 @@ export const groups: DocGroup[] = [
         () => import("./pages/components/TextareaDocs"),
       ),
       c(
+        "mentions",
+        "Mentions",
+        "A textarea that suggests people or tags after @ or #.",
+        () => import("./pages/components/MentionsDocs"),
+      ),
+      c(
         "select",
         "Select",
         "Pick one or many options from a list, with search, groups and full keyboard support.",
@@ -289,6 +295,30 @@ export const groups: DocGroup[] = [
         "NativeSelect",
         "The browser's own select, styled like every other field.",
         () => import("./pages/components/NativeSelectDocs"),
+      ),
+      c(
+        "combobox",
+        "Combobox",
+        "Type to filter options; strict or free text (Autocomplete), groups and async.",
+        () => import("./pages/components/ComboboxDocs"),
+      ),
+      c(
+        "tree-select",
+        "TreeSelect",
+        "A select whose options are a tree, with search and checkboxes.",
+        () => import("./pages/components/TreeSelectDocs"),
+      ),
+      c(
+        "cascader",
+        "Cascader",
+        "Pick a path through nested options, one column per level.",
+        () => import("./pages/components/CascaderDocs"),
+      ),
+      c(
+        "transfer",
+        "Transfer",
+        "Move items between two lists with search and select-all.",
+        () => import("./pages/components/TransferDocs"),
       ),
       c(
         "checkbox",

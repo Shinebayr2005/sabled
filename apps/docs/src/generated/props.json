@@ -950,6 +950,163 @@
       "description": ""
     }
   ],
+  "Cascader": [
+    {
+      "name": "options",
+      "type": "CascaderOption[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "changeOnSelect",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Allow picking a parent, not only a leaf."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "clearable",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "string[]",
+      "default": "[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "errorMessage",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown instead of the description when `invalid` (or when a surrounding Form reports an error)."
+    },
+    {
+      "name": "expandTrigger",
+      "type": "\"click\" | \"hover\"",
+      "default": "\"click\"",
+      "required": false,
+      "description": "Open the next column on hover instead of click."
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "required": false,
+      "description": "Stretch to the width of the container."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string[], options: CascaderOption[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "radius",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "separator",
+      "type": "string",
+      "default": "/",
+      "required": false,
+      "description": "Text between levels in the field. Default \" / \"."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "string[]",
+      "required": false,
+      "description": "Path of values from the top level, e.g. [\"asia\", \"mn\", \"ub\"]."
+    },
+    {
+      "name": "variant",
+      "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\" | \"borderless\"",
+      "required": false,
+      "description": ""
+    }
+  ],
   "Center": [
     {
       "name": "as",
@@ -1423,6 +1580,325 @@
       "name": "color",
       "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
       "default": "\"default\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Autocomplete": [
+    {
+      "name": "options",
+      "type": "ListOptionInput[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"listbox\" | \"input\" | \"label\" | \"field\" | \"helper\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "clearable",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"default\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "null | string",
+      "default": "null",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "emptyText",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "errorMessage",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown instead of the description when `invalid` (or when a surrounding Form reports an error)."
+    },
+    {
+      "name": "filter",
+      "type": "false | (option: ListOption, query: string) => boolean",
+      "required": false,
+      "description": "Custom matcher, or `false` to show every option (when the server filters)."
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Stretch to the width of the container."
+    },
+    {
+      "name": "inputValue",
+      "type": "string",
+      "required": false,
+      "description": "Text in the field. Control it to load options from a server as the person types."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onInputChange",
+      "type": "(text: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string | null) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "openOnFocus",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Open the list when the field gets focus. Default true."
+    },
+    {
+      "name": "radius",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "renderOption",
+      "type": "(option: ListOption, state: { active: boolean; selected: boolean; }) => ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "startContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "null | string",
+      "required": false,
+      "description": "Selected option value (or, with `allowCustomValue`, any text)."
+    },
+    {
+      "name": "variant",
+      "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\" | \"borderless\"",
+      "default": "\"filled\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Combobox": [
+    {
+      "name": "options",
+      "type": "ListOptionInput[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "allowCustomValue",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Keep typed text that matches no option as the value (an Autocomplete)."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"listbox\" | \"input\" | \"label\" | \"field\" | \"helper\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "clearable",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"default\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "null | string",
+      "default": "null",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "emptyText",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "errorMessage",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown instead of the description when `invalid` (or when a surrounding Form reports an error)."
+    },
+    {
+      "name": "filter",
+      "type": "false | (option: ListOption, query: string) => boolean",
+      "required": false,
+      "description": "Custom matcher, or `false` to show every option (when the server filters)."
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Stretch to the width of the container."
+    },
+    {
+      "name": "inputValue",
+      "type": "string",
+      "required": false,
+      "description": "Text in the field. Control it to load options from a server as the person types."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onInputChange",
+      "type": "(text: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string | null) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "openOnFocus",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Open the list when the field gets focus. Default true."
+    },
+    {
+      "name": "radius",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "renderOption",
+      "type": "(option: ListOption, state: { active: boolean; selected: boolean; }) => ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "startContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "null | string",
+      "required": false,
+      "description": "Selected option value (or, with `allowCustomValue`, any text)."
+    },
+    {
+      "name": "variant",
+      "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\" | \"borderless\"",
+      "default": "\"filled\"",
       "required": false,
       "description": ""
     }
@@ -2981,6 +3457,145 @@
       "description": "Highlight colour. Default `warning` (a marker-pen yellow)."
     }
   ],
+  "Mentions": [
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"listbox\" | \"label\" | \"textarea\" | \"field\" | \"helper\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"default\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "emptyText",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "errorMessage",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown instead of the description when `invalid` (or when a surrounding Form reports an error)."
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Stretch to the width of the container."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onInsert",
+      "type": "(option: ListOption, trigger: string) => void",
+      "required": false,
+      "description": "Called after an option is inserted."
+    },
+    {
+      "name": "onSearch",
+      "type": "(query: string, trigger: string) => void",
+      "required": false,
+      "description": "Called when the person types after a trigger (load options from a server here)."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "options",
+      "type": "ListOptionInput[]",
+      "default": "[]",
+      "required": false,
+      "description": "People, tags or anything to insert. Per trigger with `optionsFor`."
+    },
+    {
+      "name": "optionsFor",
+      "type": "(trigger: string, query: string) => ListOptionInput[]",
+      "required": false,
+      "description": "Options for a given trigger, e.g. \"@\" → users, \"#\" → channels."
+    },
+    {
+      "name": "radius",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "rows",
+      "type": "number",
+      "default": "3",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "triggers",
+      "type": "string[]",
+      "default": "[\"@\"]",
+      "required": false,
+      "description": "Characters that open the list. Default [\"@\"]."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\" | \"borderless\"",
+      "default": "\"filled\"",
+      "required": false,
+      "description": ""
+    }
+  ],
   "Message": [
     {
       "name": "id",
@@ -3801,7 +4416,7 @@
     },
     {
       "name": "trigger",
-      "type": "\"hover\" | \"click\"",
+      "type": "\"click\" | \"hover\"",
       "default": "\"click\"",
       "required": false,
       "description": "Open on click (default) or on hover and focus."
@@ -5595,7 +6210,7 @@
     },
     {
       "name": "classNames",
-      "type": "Partial<Record<\"base\" | \"input\" | \"label\" | \"helper\" | \"field\" | \"tag\", string>>",
+      "type": "Partial<Record<\"base\" | \"input\" | \"label\" | \"field\" | \"helper\" | \"tag\", string>>",
       "required": false,
       "description": ""
     },
@@ -6197,7 +6812,7 @@
     },
     {
       "name": "trigger",
-      "type": "\"hover\" | \"click\" | \"focus\"",
+      "type": "\"click\" | \"hover\" | \"focus\"",
       "default": "\"hover\"",
       "required": false,
       "description": "What opens it: \"hover\" (hover + keyboard focus), \"focus\" only, or \"click\" (toggle)."
@@ -6208,6 +6823,79 @@
       "default": "\"solid\"",
       "required": false,
       "description": ""
+    }
+  ],
+  "Transfer": [
+    {
+      "name": "options",
+      "type": "ListOptionInput[]",
+      "required": true,
+      "description": "Every item, on either side."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string[]",
+      "default": "[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "filter",
+      "type": "(option: ListOption, query: string) => boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "default": "240",
+      "required": false,
+      "description": "List height in px. Default 240."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Form field name: one hidden input per chosen value."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "renderItem",
+      "type": "(option: ListOption) => ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "searchable",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Search fields above each list."
+    },
+    {
+      "name": "titles",
+      "type": "[ReactNode, ReactNode]",
+      "default": "[\"Available\", \"Selected\"]",
+      "required": false,
+      "description": "Titles of the two lists. Default [\"Available\", \"Selected\"]."
+    },
+    {
+      "name": "value",
+      "type": "string[]",
+      "required": false,
+      "description": "Values on the right (the chosen side)."
     }
   ],
   "Tree": [
@@ -6317,6 +7005,170 @@
       "default": "\"single\"",
       "required": false,
       "description": "How many nodes can be selected."
+    }
+  ],
+  "TreeSelect": [
+    {
+      "name": "data",
+      "type": "TreeNode[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "clearable",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultExpandedKeys",
+      "type": "string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "null | string | string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "emptyText",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "errorMessage",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown instead of the description when `invalid` (or when a surrounding Form reports an error)."
+    },
+    {
+      "name": "expandAll",
+      "type": "boolean",
+      "required": false,
+      "description": "Expand every branch when the panel opens."
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "required": false,
+      "description": "Stretch to the width of the container."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "required": false,
+      "description": "Pick several with checkboxes; the value holds checked leaves."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string | null) => void | (value: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "radius",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "searchable",
+      "type": "boolean",
+      "required": false,
+      "description": "Show a search field that filters the tree."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "null | string | string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\" | \"borderless\"",
+      "required": false,
+      "description": ""
     }
   ],
   "Upload": [

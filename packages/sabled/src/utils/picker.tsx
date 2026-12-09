@@ -1,0 +1,209 @@
+/**
+ * The field-plus-popup frame of the pickers (TreeSelect, Cascader,
+ * ColorPicker, TimePicker, range and month pickers): a button-like box that
+ * shows the value, opens a floating panel, moves focus into it and back.
+ * Internal.
+ */
+import React, { useEffect, useId, useRef } from "react";
+import { cx } from "./cx";
+import { Icon } from "./icons";
+import { FieldFrame, fieldBox, type FieldBaseProps } from "./field";
+import { FloatingPanel } from "./FloatingPanel";
+import { useLatest } from "../hooks/useLatest";
+import type { FloatingPlacement } from "../hooks/useFloating";
+
+export interface PickerFieldProps extends FieldBaseProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  /** What the box shows; falls back to the placeholder when empty. */
+  display?: React.ReactNode;
+  placeholder?: React.ReactNode;
+  /** Shows the clear button when given and there is a value. */
+  onClear?: () => void;
+  hasValue?: boolean;
+  /** aria-haspopup of the trigger. */
+  popup?: "listbox" | "tree" | "dialog" | "grid";
+  icon?: React.ReactNode;
+  placement?: FloatingPlacement;
+  matchWidth?: boolean;
+  /** Element inside the panel to focus when it opens (default: first focusable). */
+  initialFocus?: () => HTMLElement | null | undefined;
+  panelClassName?: string;
+  panelLabel?: string;
+  id?: string;
+  name?: string;
+  /** Hidden inputs for forms. */
+  formValue?: string | string[];
+  className?: string;
+  classNames?: Partial<Record<"base" | "label" | "trigger" | "panel" | "helper", string>>;
+  children: React.ReactNode;
+}
+
+const FOCUSABLE =
+  'button:not([disabled]), [href], input:not([disabled]):not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])';
+
+export function PickerField({
+  open,
+  onOpenChange,
+  display,
+  placeholder = "Select…",
+  onClear,
+  hasValue = false,
+  popup = "dialog",
+  icon,
+  placement = "bottom-start",
+  matchWidth = false,
+  initialFocus,
+  panelClassName,
+  panelLabel,
+  label,
+  description,
+  errorMessage,
+  invalid = false,
+  required = false,
+  disabled = false,
+  size = "md",
+  variant = "filled",
+  color = "default",
+  radius = "md",
+  fullWidth = true,
+  id: idProp,
+  name,
+  formValue,
+  className,
+  classNames,
+  children,
+}: PickerFieldProps) {
+  const auto = useId();
+  const id = idProp ?? auto;
+  const box = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const wasOpen = useRef(false);
+  const focusTarget = useLatest(initialFocus);
+
+  useEffect(() => {
+    if (open) {
+      wasOpen.current = true;
+      const raf = requestAnimationFrame(() => {
+        const el =
+          focusTarget.current?.() ??
+          panel.current?.querySelector<HTMLElement>(FOCUSABLE) ??
+          panel.current;
+        el?.focus({ preventScroll: true });
+      });
+      return () => cancelAnimationFrame(raf);
+    }
+    if (wasOpen.current) {
+      wasOpen.current = false;
+      if (!box.current?.contains(document.activeElement)) trigger.current?.focus();
+    }
+  }, [open, focusTarget]);
+
+  const panelId = `${id}-panel`;
+  return (
+    <FieldFrame
+      label={label}
+      description={description}
+      errorMessage={errorMessage}
+      invalid={invalid}
+      required={required}
+      size={size}
+      htmlFor={id}
+      helperId={`${id}-h`}
+      fullWidth={fullWidth}
+      className={className}
+      classNames={classNames}
+    >
+      <div
+        ref={box}
+        className={cx(
+          fieldBox({
+            size,
+            variant,
+            color,
+            radius,
+            focused: open,
+            invalid,
+            disabled,
+            padded: false,
+          }),
+          "relative",
+        )}
+      >
+        <button
+          ref={trigger}
+          id={id}
+          type="button"
+          role="combobox"
+          aria-haspopup={popup}
+          aria-expanded={open}
+          aria-controls={open ? panelId : undefined}
+          aria-invalid={invalid || undefined}
+          aria-required={required || undefined}
+          aria-describedby={description || invalid ? `${id}-h` : undefined}
+          disabled={disabled}
+          onClick={() => onOpenChange(!open)}
+          onKeyDown={(e) => {
+            if ((e.key === "ArrowDown" || e.key === "ArrowUp") && !open) {
+              e.preventDefault();
+              onOpenChange(true);
+            }
+          }}
+          className={cx(
+            "sb flex h-full min-h-[inherit] w-full min-w-0 items-center gap-2 bg-transparent ps-3 pe-16 text-start font-medium outline-none disabled:cursor-not-allowed",
+            classNames?.trigger,
+          )}
+        >
+          {icon && <span className="shrink-0 text-default-500">{icon}</span>}
+          <span className={cx("min-w-0 flex-1 truncate", !hasValue && "text-default-600")}>
+            {hasValue ? display : placeholder}
+          </span>
+        </button>
+        <span className="pointer-events-none absolute end-3 flex items-center gap-1">
+          {onClear && hasValue && !disabled && (
+            <button
+              type="button"
+              aria-label="Clear"
+              onClick={(e) => {
+                e.stopPropagation();
+                onClear();
+                trigger.current?.focus();
+              }}
+              className="sb pointer-events-auto inline-flex size-5 items-center justify-center rounded text-default-400 hover:text-default-700"
+            >
+              <Icon name="close" size={14} />
+            </button>
+          )}
+          <Icon
+            name="chevronDown"
+            size={16}
+            className={cx(
+              "text-default-500 transition-transform duration-200",
+              open && "rotate-180",
+            )}
+          />
+        </span>
+        {name &&
+          (Array.isArray(formValue) ? formValue : formValue != null ? [formValue] : []).map(
+            (v, i) => <input key={i} type="hidden" name={name} value={v} />,
+          )}
+      </div>
+      <FloatingPanel
+        ref={panel}
+        id={panelId}
+        role={popup === "dialog" ? "dialog" : undefined}
+        aria-label={panelLabel ?? (typeof label === "string" ? label : undefined)}
+        tabIndex={-1}
+        open={open}
+        anchor={box}
+        placement={placement}
+        matchWidth={matchWidth}
+        onDismiss={() => onOpenChange(false)}
+        className={cx("outline-none", panelClassName, classNames?.panel)}
+      >
+        {children}
+      </FloatingPanel>
+    </FieldFrame>
+  );
+}

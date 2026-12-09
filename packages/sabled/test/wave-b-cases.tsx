@@ -58,4 +58,22 @@ export const waveB: Record<string, (p: P) => React.ReactElement> = {
     />
   ),
   TagsInput: (p) => <S.TagsInput label="Tags" defaultValue={["a"]} {...p} />,
+  Combobox: (p) => <S.Combobox label="Fruit" options={["Apple", "Banana"]} {...p} />,
+  Autocomplete: (p) => <S.Autocomplete label="City" options={["Paris", "Rome"]} {...p} />,
+  Mentions: (p) => <S.Mentions label="Comment" options={["ana", "bat"]} {...p} />,
+  TreeSelect: (p) => (
+    <S.TreeSelect
+      label="Folder"
+      data={[{ key: "a", label: "A", children: [{ key: "a1", label: "A1" }] }]}
+      {...p}
+    />
+  ),
+  Cascader: (p) => (
+    <S.Cascader
+      label="Place"
+      options={[{ value: "mn", label: "Mongolia", children: [{ value: "ub", label: "UB" }] }]}
+      {...p}
+    />
+  ),
+  Transfer: (p) => <S.Transfer options={["a", "b", "c"]} defaultValue={["b"]} {...p} />,
 };

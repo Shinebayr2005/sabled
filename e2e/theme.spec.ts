@@ -69,6 +69,11 @@ const PAGES = [
   "editable",
   "native-select",
   "rating",
+  "combobox",
+  "mentions",
+  "tree-select",
+  "cascader",
+  "transfer",
 ];
 
 for (const theme of ["light", "dark"] as const) {

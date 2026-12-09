@@ -52,6 +52,11 @@ export * from "./components/rating";
 export * from "./components/editable";
 export * from "./components/native-select";
 export * from "./components/tags-input";
+export * from "./components/combobox";
+export * from "./components/mentions";
+export * from "./components/tree-select";
+export * from "./components/cascader";
+export * from "./components/transfer";
 
 // Data display
 export * from "./components/avatar";

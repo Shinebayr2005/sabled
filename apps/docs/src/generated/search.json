@@ -374,6 +374,20 @@
       "id": "api-reference"
     }
   ],
+  "cascader": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Hover and pick any level",
+      "id": "hover-and-pick-any-level"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "center": [
     {
       "title": "Basic Usage",
@@ -539,6 +553,24 @@
       "title": "CodeBlock",
       "id": "codeblock",
       "parent": "API Reference"
+    }
+  ],
+  "combobox": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "Controlled, with groups",
+      "id": "controlled-with-groups"
+    },
+    {
+      "title": "Autocomplete",
+      "id": "autocomplete"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
     }
   ],
   "confirm": [
@@ -1061,6 +1093,20 @@
     {
       "title": "Colors",
       "id": "colors"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "mentions": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Several triggers",
+      "id": "several-triggers"
     },
     {
       "title": "API Reference",
@@ -2043,6 +2089,16 @@
       "id": "api-reference"
     }
   ],
+  "transfer": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "tree": [
     {
       "title": "Playground",
@@ -2063,6 +2119,20 @@
     {
       "title": "Accessibility",
       "id": "accessibility"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "treeselect": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Multiple with search",
+      "id": "multiple-with-search"
     },
     {
       "title": "API Reference",
