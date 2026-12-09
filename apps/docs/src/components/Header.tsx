@@ -45,29 +45,35 @@ export const Logo = () => (
 );
 
 interface HeaderProps {
-  menuOpen: boolean;
-  onMenuClick: () => void;
+  menuOpen?: boolean;
+  onMenuClick?: () => void;
+  /** The front page: no sidebar to open, and links into the docs instead. */
+  landing?: boolean;
   /** Extra controls between the logo and the icons (e.g. search). */
   children?: ReactNode;
 }
 
-const Header = ({ menuOpen, onMenuClick, children }: HeaderProps) => {
+const Header = ({ menuOpen = false, onMenuClick, landing = false, children }: HeaderProps) => {
   const [dark, toggleDark] = useDocsTheme();
   const t = useT();
   const lang = useLang();
   return (
     <header className="sticky top-0 z-40 h-(--header-h) border-b border-line bg-canvas/85 backdrop-blur-md supports-[backdrop-filter]:bg-canvas/70">
-      <div className="mx-auto flex h-full max-w-[96rem] items-center gap-3 px-4 sm:px-6">
-        <button
-          type="button"
-          onClick={onMenuClick}
-          aria-label={menuOpen ? t("nav.close") : t("nav.open")}
-          aria-expanded={menuOpen}
-          aria-controls="docs-sidebar"
-          className={`${iconButton} -ml-2 lg:hidden`}
-        >
-          {menuOpen ? <CloseIcon size={18} /> : <MenuIcon size={18} />}
-        </button>
+      <div
+        className={`mx-auto flex h-full items-center gap-3 ${landing ? "max-w-[80rem] px-5 sm:px-8" : "max-w-[96rem] px-4 sm:px-6"}`}
+      >
+        {!landing && (
+          <button
+            type="button"
+            onClick={onMenuClick}
+            aria-label={menuOpen ? t("nav.close") : t("nav.open")}
+            aria-expanded={menuOpen}
+            aria-controls="docs-sidebar"
+            className={`${iconButton} -ml-2 lg:hidden`}
+          >
+            {menuOpen ? <CloseIcon size={18} /> : <MenuIcon size={18} />}
+          </button>
+        )}
 
         <Logo />
         <a
@@ -79,6 +85,22 @@ const Header = ({ menuOpen, onMenuClick, children }: HeaderProps) => {
           v{version}
         </a>
 
+        {landing && (
+          <nav aria-label={t("nav.docs")} className="ml-4 hidden items-center gap-1 md:flex">
+            <Link
+              href="/docs"
+              className="rounded-md px-3 py-1.5 text-sm text-ink-muted transition-colors hover:text-ink"
+            >
+              {t("landing.docs")}
+            </Link>
+            <Link
+              href="/components/button"
+              className="rounded-md px-3 py-1.5 text-sm text-ink-muted transition-colors hover:text-ink"
+            >
+              {t("landing.components")}
+            </Link>
+          </nav>
+        )}
         <div className="flex flex-1 justify-end md:justify-center">{children}</div>
 
         <nav aria-label="Site" className="flex items-center gap-0.5">

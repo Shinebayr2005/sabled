@@ -90,11 +90,11 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
 
   const colorClasses = {
     default: "bg-default-100 text-default-600",
-    primary: "bg-primary/10 text-primary-600",
-    secondary: "bg-secondary-100 text-secondary-600",
+    primary: "bg-primary/10 text-primary-700",
+    secondary: "bg-secondary-100 text-secondary-700",
     success: "bg-success-100 text-success-700",
     warning: "bg-warning-100 text-warning-700",
-    danger: "bg-danger-100 text-danger-600",
+    danger: "bg-danger-100 text-danger-700",
   };
 
   // Colored ring with a gap (ring-offset), as in HeroUI. A white ring was

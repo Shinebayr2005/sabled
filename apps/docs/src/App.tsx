@@ -1,4 +1,4 @@
-import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Header from "./components/Header";
 import Search from "./components/Search";
 import Sidebar from "./components/Sidebar";
@@ -26,6 +26,8 @@ const NotFound = () => {
   );
 };
 
+const Landing = lazy(() => import("./pages/Landing"));
+
 /** Placeholder while a page's code loads (keeps the layout from jumping). */
 const PageSkeleton = () => (
   <div aria-hidden="true" className="animate-pulse space-y-4 motion-reduce:animate-none">
@@ -50,12 +52,38 @@ function App() {
     setMenuOpen(false);
   }
   // ...update the title, and honour a #section on first load.
+  const landing = path === "/";
   useEffect(() => {
-    document.title = page ? `${page.title} · sabled` : "Not found · sabled";
-  }, [page]);
+    document.title = landing
+      ? "sabled · React components that style themselves"
+      : page
+        ? `${page.title} · sabled`
+        : "Not found · sabled";
+  }, [page, landing]);
   useEffect(() => {
     if (window.location.hash) scrollToHash(window.location.hash);
   }, []);
+
+  if (landing) {
+    return (
+      <div className="min-h-dvh">
+        <a
+          href="#content"
+          className="fixed left-3 top-3 z-[60] -translate-y-16 rounded-lg bg-ink px-3 py-2 text-sm font-medium text-canvas transition-transform focus:translate-y-0"
+        >
+          Skip to content
+        </a>
+        <Header landing>
+          <Search />
+        </Header>
+        <main id="content" tabIndex={-1} className="outline-none">
+          <Suspense fallback={<div className="min-h-dvh" />}>
+            <Landing />
+          </Suspense>
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-dvh">

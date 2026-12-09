@@ -45,7 +45,7 @@ export const groups: DocGroup[] = [
       {
         id: "introduction",
         title: "Introduction",
-        path: "/",
+        path: "/docs",
         description:
           "Accessible React components that style themselves: no provider, no CSS import, no setup.",
         Page: lazy(() => import("./pages/Introduction")),

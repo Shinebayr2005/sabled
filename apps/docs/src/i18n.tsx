@@ -44,6 +44,8 @@ const ui = {
   "nav.open": { en: "Open navigation", mn: "Цэс нээх" },
   "nav.close": { en: "Close navigation", mn: "Цэс хаах" },
   "nav.docs": { en: "Documentation", mn: "Баримт бичиг" },
+  "landing.docs": { en: "Docs", mn: "Баримт" },
+  "landing.components": { en: "Components", mn: "Компонентууд" },
   "theme.light": { en: "Switch to light mode", mn: "Цайвар горим руу шилжих" },
   "theme.dark": { en: "Switch to dark mode", mn: "Бараан горим руу шилжих" },
   "lang.switch": { en: "Монгол хэл рүү шилжих", mn: "Switch to English" },
