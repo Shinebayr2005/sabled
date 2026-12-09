@@ -175,8 +175,8 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
     >
       {/* Grows with tall content (scrollBehavior="outside"), so the overlay scrolls. */}
       <div
-        className={`relative flex min-h-full justify-center p-4 ${
-          placement === "top" ? "items-start sm:pt-16" : "items-center"
+        className={`relative flex min-h-full justify-center ${
+          placement === "top" ? "items-start px-4 pb-4 max-sm:pt-4 sm:pt-16" : "items-center p-4"
         }`}
       >
         {/* Backdrop: mouse users can click outside to close; keyboard users have Escape. */}

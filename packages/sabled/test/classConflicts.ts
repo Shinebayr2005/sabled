@@ -7,6 +7,11 @@
  * matches sabled's element). So the result changes from app to app: the
  * Input icon overlapping the placeholder was `px-3` beating `pl-10`.
  * Components must use classes that don't overlap (`pl-10 pr-3`).
+ *
+ * A breakpoint variant counts as overlapping its plain class too: in
+ * `flex-col sm:flex-row` the app's own `.flex-col` can beat `sm:flex-row`
+ * (Steps stayed vertical in a wide card). Split the range instead:
+ * `max-sm:flex-col sm:flex-row`.
  */
 
 const SIDES: Record<string, string[]> = {
@@ -69,8 +74,21 @@ function parts(utility: string): [family: string, parts: string[]] | null {
     const width = rest === undefined || /^\d+$/.test(rest) || /^\[\d/.test(rest);
     return [width ? "border-width" : "border-color", SIDES[m[1] ?? ""]];
   }
+  // single-property families (the "part" is the whole property)
+  if (/^flex-(row|col)(-reverse)?$/.test(u)) return ["flex-direction", ["*"]];
+  if (/^flex-(\d|auto|initial|none|\[)/.test(u)) return ["flex", ["*"]];
+  if (/^items-/.test(u)) return ["align-items", ["*"]];
+  if (/^justify-(start|end|center|between|around|evenly|stretch|normal)$/.test(u))
+    return ["justify-content", ["*"]];
+  m = /^gap-(?:([xy])-)?/.exec(u);
+  if (m) return ["gap", m[1] ? [m[1]] : ["x", "y"]];
+  m = /^(min-|max-)?(w|h|size)-/.exec(u);
+  if (m) return [`${m[1] ?? ""}size`, m[2] === "size" ? ["w", "h"] : [m[2]]];
   return null;
 }
+
+/** `sm:`, `max-lg:`, `min-[40rem]:`: a variant that only picks a screen width. */
+const BREAKPOINT = /^((max-)?(sm|md|lg|xl|2xl)|(min|max)-\[[^\]]+\]):$/;
 
 /** Splits `hover:md:px-3` into its variant (`hover:md:`) and utility (`px-3`). */
 function split(cls: string): [string, string] {
@@ -87,19 +105,21 @@ function split(cls: string): [string, string] {
 
 /** Overlapping pairs in one class list, e.g. ["px-3 / pl-10"]. */
 export function conflictsIn(className: string): string[] {
-  const seen = new Map<string, { cls: string; parts: string[] }[]>();
+  const found: { cls: string; variant: string; family: string; parts: string[] }[] = [];
   const out: string[] = [];
   for (const cls of new Set(className.split(/\s+/).filter(Boolean))) {
     const [variant, utility] = split(cls);
     const p = parts(utility);
     if (!p) continue;
-    const key = `${variant}|${p[0]}`;
-    const list = seen.get(key) ?? [];
-    for (const other of list) {
-      if (other.parts.some((x) => p[1].includes(x))) out.push(`${other.cls} / ${cls}`);
+    for (const other of found) {
+      if (other.family !== p[0]) continue;
+      const clash =
+        other.variant === variant ||
+        (other.variant === "" && BREAKPOINT.test(variant)) ||
+        (variant === "" && BREAKPOINT.test(other.variant));
+      if (clash && other.parts.some((x) => p[1].includes(x))) out.push(`${other.cls} / ${cls}`);
     }
-    list.push({ cls, parts: p[1] });
-    seen.set(key, list);
+    found.push({ cls, variant, family: p[0], parts: p[1] });
   }
   return out;
 }

@@ -99,7 +99,9 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
       <ol
         className={cx(
           "m-0 flex list-none p-0",
-          vertical ? "flex-col" : "flex-col gap-0 sm:flex-row sm:gap-3",
+          // responsive pairs never overlap (max-sm: / sm:), so an app's own
+          // .flex-col or .w-0.5 can't override the sm: half
+          vertical ? "flex-col" : "max-sm:flex-col sm:flex-row sm:gap-3",
         )}
       >
         {items.map((item, i) => {
@@ -112,7 +114,9 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
               key={i}
               className={cx(
                 "relative flex",
-                vertical ? "flex-col" : "flex-col sm:min-w-0 sm:flex-row sm:items-start sm:gap-3",
+                vertical
+                  ? "flex-col"
+                  : "max-sm:flex-col sm:min-w-0 sm:flex-row sm:items-start sm:gap-3",
                 !last && !vertical && "sm:flex-1",
                 classNames?.item,
               )}
@@ -179,13 +183,16 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
                   className={cx(
                     "shrink-0 rounded-full transition-colors",
                     i < current ? "bg-primary" : "bg-default-200",
-                    // vertical: a line under the circle; horizontal: fills the gap to the next step
-                    "my-1 min-h-6 w-0.5",
-                    size === "sm" ? "ms-[11px]" : "ms-[15px]",
-                    // from sm up a horizontal line runs level with the circles' centres
-                    !vertical &&
-                      "sm:ms-0 sm:me-0 sm:mb-0 sm:h-0.5 sm:min-h-0 sm:w-auto sm:min-w-6 sm:flex-1",
-                    !vertical && (size === "sm" ? "sm:mt-[11px]" : "sm:mt-[15px]"),
+                    // vertical: a line under the circle; horizontal: fills the gap to the
+                    // next step, level with the circles' centres (from sm up)
+                    vertical
+                      ? cx("my-1 min-h-6 w-0.5", size === "sm" ? "ms-[11px]" : "ms-[15px]")
+                      : cx(
+                          "max-sm:my-1 max-sm:min-h-6 max-sm:w-0.5 sm:h-0.5 sm:min-w-6 sm:flex-1",
+                          size === "sm"
+                            ? "max-sm:ms-[11px] sm:mt-[11px]"
+                            : "max-sm:ms-[15px] sm:mt-[15px]",
+                        ),
                     classNames?.connector,
                   )}
                 />

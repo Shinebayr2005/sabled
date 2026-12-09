@@ -302,13 +302,13 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
               onClick={() => setSelected(t.id)}
               onKeyDown={(e) => onKeyDown(e, i)}
               className={cx(
-                "relative z-10 inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap font-medium outline-none transition-colors",
+                "relative z-10 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-medium outline-none transition-colors",
                 "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
                 sizeClass[size],
                 underlined && vertical ? `pl-4 ${padEnd[size]}` : padClass[size],
                 underlined ? "rounded-none" : radiusClass[radius],
                 fullWidth && !vertical && "flex-1",
-                vertical && "justify-start",
+                vertical ? "justify-start" : "justify-center",
                 isSel
                   ? underlined
                     ? lineText[color]

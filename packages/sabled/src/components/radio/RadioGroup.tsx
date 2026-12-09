@@ -147,8 +147,9 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGro
   };
 
   const orientationClasses = {
-    horizontal: "flex flex-row flex-wrap gap-4",
-    vertical: "flex flex-col gap-3",
+    // gap comes from the line below only: two gap classes would fight
+    horizontal: "flex flex-row flex-wrap",
+    vertical: "flex flex-col",
   };
 
   const variantSpacing = {
