@@ -2,7 +2,6 @@
 // pictures of them. Everything in the showcase is live and can be themed.
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
-  Alert,
   Avatar,
   AvatarGroup,
   Button,
@@ -20,6 +19,7 @@ import {
   setTheme,
 } from "sabled";
 import pkg from "sabled/package.json";
+import HeroField from "../components/HeroField";
 import { Link } from "../components/Link";
 import { CheckIcon, CopyIcon } from "../components/icons";
 import { pages, REPO } from "../nav";
@@ -111,53 +111,17 @@ const SelfStyling = ({ children }: { children: string }) => (
   </span>
 );
 
-/** A few live components floating beside the headline (wide screens only). */
-const HeroCluster = () => {
-  const tx = useTx();
-  return (
-    <div
-      aria-hidden="true"
-      inert
-      className="hero-cluster pointer-events-none absolute right-8 top-[19rem] hidden w-[22rem] xl:block"
-    >
-      <div className="float-a rounded-2xl border border-line bg-panel/90 p-3 shadow-2xl shadow-black/20 backdrop-blur">
-        <Alert
-          color="success"
-          variant="flat"
-          title={tx("Deployed to production", "Production руу гарлаа")}
-          description={tx("Build 1.4.2 is live.", "1.4.2 build ажиллаж байна.")}
-        />
-      </div>
-      <div className="float-b ml-16 mt-4 flex items-center gap-3 rounded-2xl border border-line bg-panel/90 p-4 shadow-2xl shadow-black/20 backdrop-blur">
-        <Progress aria-label="Upload" value={72} color="primary" size="sm" className="flex-1" />
-        <span className="font-mono text-xs text-ink-muted">72%</span>
-      </div>
-      <div className="float-c mt-4 flex gap-2 rounded-2xl border border-line bg-panel/90 p-3 shadow-2xl shadow-black/20 backdrop-blur">
-        <Chip color="primary" variant="flat" size="sm">
-          {tx("accessible", "хүртээмжтэй")}
-        </Chip>
-        <Chip color="secondary" variant="flat" size="sm">
-          {tx("typed", "төрөлжсөн")}
-        </Chip>
-        <Chip variant="outlined" size="sm">
-          ~6 kB
-        </Chip>
-      </div>
-    </div>
-  );
-};
-
 const Hero = () => {
   const tx = useTx();
+  const area = useRef<HTMLElement>(null);
   return (
-    <section className="relative overflow-hidden">
-      <div aria-hidden="true" className="landing-grid pointer-events-none absolute inset-0" />
+    <section ref={area} className="relative overflow-hidden">
+      <HeroField area={area} />
       <div
         aria-hidden="true"
         className="landing-glow pointer-events-none absolute inset-x-0 top-0 h-[40rem]"
       />
       <div className="relative mx-auto max-w-[80rem] px-5 pb-16 pt-16 sm:px-8 sm:pt-24 lg:pb-24 lg:pt-32">
-        <HeroCluster />
         <Link
           href="/installation"
           className="inline-flex items-center gap-2 rounded-full border border-line bg-panel/70 py-1 pl-1 pr-3 text-xs text-ink-muted backdrop-blur transition-colors hover:border-line-strong hover:text-ink"
@@ -196,6 +160,12 @@ const Hero = () => {
             </Link>
           </div>
         </div>
+        <p
+          aria-hidden="true"
+          className="hero-hint mt-14 hidden font-mono text-[0.7rem] uppercase tracking-[0.18em] text-ink-faint sm:block"
+        >
+          {tx("Move the cursor · click to send a wave", "Курсороо хөдөлгө · товшоод долгион илгээ")}
+        </p>
       </div>
     </section>
   );

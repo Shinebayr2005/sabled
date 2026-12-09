@@ -54,3 +54,18 @@ test("the introduction moved to /docs and the header links there", async ({ page
   await expect(page).toHaveURL(/\/docs$/);
   await expect(page.locator("main h1")).toHaveText("Introduction");
 });
+
+test("the hero field is decorative and a click sends a wave through it", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("sabled-docs-theme", "light"));
+  await page.goto("/");
+  const field = page.locator(".hero-field");
+  await expect(field).toHaveAttribute("aria-hidden", "true");
+  const states = () =>
+    field
+      .locator(".field-raw .field-cell")
+      .evaluateAll((cells) => cells.map((c) => (c as HTMLElement).dataset.on).join());
+  const before = await states();
+  const box = (await page.locator("main section").first().boundingBox())!;
+  await page.mouse.click(box.x + box.width * 0.8, box.y + box.height * 0.4);
+  await expect.poll(states, { timeout: 3000 }).not.toBe(before);
+});

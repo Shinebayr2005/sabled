@@ -325,28 +325,366 @@ body {
   }
 }
 
-/* Hero cluster drifts gently */
-.float-a {
-  animation: float 7s ease-in-out infinite;
+/* ------------------------------------------------------------------ */
+/* Hero field: unstyled HTML that styles itself under the cursor       */
+/* ------------------------------------------------------------------ */
+
+.hero-field {
+  --x: 70%;
+  --y: 50%;
+  --rx: 0px;
+  --ry: 0px;
+  --rr: -1000px;
+  --spot: 230px;
+  /* quieter on the left, where the headline is, and towards the bottom */
+  mask-image:
+    linear-gradient(to right, rgb(0 0 0 / 0.35) 0%, rgb(0 0 0 / 0.55) 40%, #000 72%),
+    linear-gradient(to bottom, transparent, #000 4rem, #000 70%, transparent);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
 }
-.float-b {
-  animation: float 8s 0.6s ease-in-out infinite;
+
+/* soft accent glow under the brush and along the ring */
+.hero-field::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle calc(var(--spot) * 1.15) at var(--x) var(--y),
+      color-mix(in oklab, var(--d-accent) 16%, transparent),
+      transparent 75%
+    ),
+    radial-gradient(
+      circle at var(--rx) var(--ry),
+      transparent calc(var(--rr) - 70px),
+      color-mix(in oklab, var(--d-accent) 22%, transparent) var(--rr),
+      transparent calc(var(--rr) + 6px)
+    );
 }
-.float-c {
-  animation: float 9s 1.2s ease-in-out infinite;
+
+.field-layer {
+  position: absolute;
+  inset: -1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  grid-auto-rows: 4.5rem;
+  place-items: center;
+  overflow: hidden;
+  user-select: none;
 }
-@keyframes float {
-  50% {
-    transform: translateY(-10px);
+
+/* The styled copy shows inside the spotlight and the ring... */
+.field-styled {
+  mask-image:
+    radial-gradient(circle var(--spot) at var(--x) var(--y), #000 62%, transparent 82%),
+    radial-gradient(
+      circle at var(--rx) var(--ry),
+      transparent calc(var(--rr) - 120px),
+      #000 calc(var(--rr) - 30px),
+      #000 var(--rr),
+      transparent calc(var(--rr) + 10px)
+    );
+}
+/* ...and the raw copy everywhere else */
+.field-raw {
+  opacity: 0.32;
+  mask-image:
+    radial-gradient(circle var(--spot) at var(--x) var(--y), transparent 62%, #000 82%),
+    radial-gradient(
+      circle at var(--rx) var(--ry),
+      #000 calc(var(--rr) - 120px),
+      transparent calc(var(--rr) - 30px),
+      transparent var(--rr),
+      #000 calc(var(--rr) + 10px)
+    );
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+
+.field-cell > * {
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    color 0.3s;
+}
+.field-cell i {
+  display: block;
+}
+
+/* --- Raw: what the browser draws with no CSS ------------------------ */
+.field-raw {
+  --raw-bg: #efefef;
+  --raw-field: #ffffff;
+  --raw-border: #767676;
+  --raw-text: #000000;
+  --raw-accent: #0075ff;
+  --raw-link: #0000ee;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 15px;
+  color: var(--raw-text);
+}
+.dark .field-raw {
+  --raw-bg: #3b3b3b;
+  --raw-field: #3b3b3b;
+  --raw-border: #858585;
+  --raw-text: #e8e8e8;
+  --raw-accent: #99c8ff;
+  --raw-link: #9e9eff;
+}
+.field-raw .f-btn,
+.field-raw .f-select,
+.field-raw .f-input {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  border: 1px solid var(--raw-border);
+  border-radius: 2px;
+  padding: 1px 6px;
+  background: var(--raw-bg);
+}
+.field-raw .f-input {
+  width: 8.5rem;
+  background: var(--raw-field);
+  color: #757575;
+}
+.field-raw .f-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.field-raw .f-select i::after {
+  content: "▾";
+  font-style: normal;
+}
+.field-raw .f-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.field-raw .f-check,
+.field-raw .f-switch {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--raw-border);
+  border-radius: 2px;
+  background: var(--raw-field);
+}
+.field-raw .f-radio {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--raw-border);
+  border-radius: 50%;
+  background: var(--raw-field);
+}
+.field-raw [data-on="true"] .f-check,
+.field-raw [data-on="true"] .f-switch {
+  background: var(--raw-accent);
+  border-color: var(--raw-accent);
+}
+.field-raw [data-on="true"] .f-radio {
+  box-shadow: inset 0 0 0 3px var(--raw-field);
+  background: var(--raw-accent);
+  border-color: var(--raw-accent);
+}
+.field-raw .f-slider,
+.field-raw .f-progress {
+  position: relative;
+  display: block;
+  width: 7.5rem;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--raw-bg);
+  border: 1px solid #b2b2b2;
+}
+.field-raw .f-slider i {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--v) * 100%);
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--raw-accent);
+  transition: left 0.4s;
+}
+.field-raw .f-progress {
+  height: 12px;
+  overflow: hidden;
+}
+.field-raw .f-progress i {
+  height: 100%;
+  width: calc(var(--v) * 100%);
+  background: var(--raw-accent);
+  transition: width 0.4s;
+}
+.field-raw .f-link {
+  color: var(--raw-link);
+  text-decoration: underline;
+}
+
+/* --- Styled: the same controls as sabled draws them ----------------- */
+.field-styled {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--d-ink);
+}
+.field-styled .f-btn {
+  padding: 0.5rem 0.95rem;
+  border-radius: 0.65rem;
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 6px 18px -6px rgb(79 70 229 / 0.6);
+}
+.field-styled .f-input,
+.field-styled .f-select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 8.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.65rem;
+  background: color-mix(in oklab, var(--d-ink) 8%, transparent);
+  color: var(--d-ink-faint);
+}
+.field-styled .f-select {
+  color: var(--d-ink);
+}
+.field-styled .f-select i {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  opacity: 0.6;
+}
+.field-styled .f-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.field-styled .f-check,
+.field-styled .f-radio {
+  position: relative;
+  display: inline-block;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 2px solid var(--d-line-strong);
+  border-radius: 0.35rem;
+}
+.field-styled .f-radio {
+  border-radius: 50%;
+}
+.field-styled [data-on="true"] .f-check {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.field-styled [data-on="true"] .f-check::after {
+  content: "";
+  position: absolute;
+  left: 0.32rem;
+  top: 0.12rem;
+  width: 0.3rem;
+  height: 0.55rem;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(45deg);
+}
+.field-styled [data-on="true"] .f-radio {
+  border-color: var(--color-primary);
+  box-shadow: inset 0 0 0 3px var(--d-canvas);
+  background: var(--color-primary);
+}
+.field-styled .f-switch {
+  position: relative;
+  display: block;
+  width: 2.6rem;
+  height: 1.45rem;
+  border-radius: 999px;
+  background: var(--d-line-strong);
+  transition: background-color 0.3s;
+}
+.field-styled .f-switch i {
+  position: absolute;
+  top: 0.15rem;
+  left: 0.15rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+  transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.field-styled [data-on="true"] .f-switch {
+  background: var(--color-primary);
+}
+.field-styled [data-on="true"] .f-switch i {
+  transform: translateX(1.15rem);
+}
+.field-styled .f-chip {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-primary) 16%, transparent);
+  color: var(--d-accent-ink);
+}
+.field-styled .f-slider,
+.field-styled .f-progress {
+  position: relative;
+  display: block;
+  width: 7.5rem;
+  height: 0.35rem;
+  border-radius: 999px;
+  background: var(--d-line-strong);
+}
+.field-styled .f-slider {
+  background: linear-gradient(
+    to right,
+    var(--color-primary) calc(var(--v) * 100%),
+    var(--d-line-strong) 0
+  );
+}
+.field-styled .f-slider i {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--v) * 100%);
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: -0.525rem 0 0 -0.525rem;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--color-primary);
+  transition: left 0.4s;
+}
+.field-styled .f-progress {
+  overflow: hidden;
+}
+.field-styled .f-progress i {
+  height: 100%;
+  width: calc(var(--v) * 100%);
+  border-radius: 999px;
+  background: var(--color-primary);
+  transition: width 0.4s;
+}
+.field-styled .f-link {
+  color: var(--d-accent-ink);
+}
+.field-styled .f-link::after {
+  content: " →";
+}
+
+/* Without motion: a fixed spotlight, no transitions */
+@media (prefers-reduced-motion: reduce) {
+  .field-cell > *,
+  .field-cell i {
+    transition: none;
   }
 }
-.hero-cluster {
-  transform: rotate(-3deg);
-}
-@media (prefers-reduced-motion: reduce) {
-  .float-a,
-  .float-b,
-  .float-c {
-    animation: none;
+/* Narrow screens: the text spans the full width, so the field stays faint */
+@media (max-width: 47.99rem) {
+  .hero-field {
+    --spot: 140px;
+    opacity: 0.4;
   }
 }
