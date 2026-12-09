@@ -74,6 +74,12 @@ const PAGES = [
   "tree-select",
   "cascader",
   "transfer",
+  "time-picker",
+  "date-range-picker",
+  "date-time-picker",
+  "month-picker",
+  "color-picker",
+  "angle-slider",
 ];
 
 for (const theme of ["light", "dark"] as const) {

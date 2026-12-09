@@ -61,6 +61,10 @@ export interface CalendarProps {
   isDisabled?: boolean;
   "aria-label"?: string;
   className?: string;
+  /** Range mode (used by DateRangePicker): days from start to end show as selected. */
+  range?: { start: Date | null; end: Date | null };
+  /** Called with the day under the pointer (or focus), for range previews. */
+  onDayHover?: (date: Date | null) => void;
 }
 
 const Arrow = ({ dir }: { dir: "prev" | "next" }) => (
@@ -92,6 +96,8 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
     isDisabled: legacyIsDisabled,
     "aria-label": ariaLabel,
     className,
+    range,
+    onDayHover,
   },
   ref,
 ) {
@@ -102,7 +108,9 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
     onChange as (d: Date | null) => void,
   );
   const [today] = useState(() => startOfDay(new Date()));
-  const [focused, setFocused] = useState(() => startOfDay(selected ?? defaultMonth ?? today));
+  const [focused, setFocused] = useState(() =>
+    startOfDay(range?.start ?? selected ?? defaultMonth ?? today),
+  );
   const gridRef = useRef<HTMLTableElement>(null);
   const moveFocus = useRef(autoFocus);
   const weekStart = firstDayOfWeek ?? weekStartOf(locale);
@@ -135,7 +143,19 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
   const pick = (d: Date) => {
     if (isDisabled || unavailable(d)) return;
     setFocused(d);
-    if (!sameDay(d, selected)) setSelected(d);
+    if (range) onChange?.(d);
+    else if (!sameDay(d, selected)) setSelected(d);
+  };
+  // range: order the ends so a backwards drag still reads start → end
+  const [lo, hi] =
+    range?.start && range.end && range.end < range.start
+      ? [range.end, range.start]
+      : [range?.start ?? null, range?.end ?? null];
+  const place = (d: Date): "start" | "end" | "middle" | null => {
+    if (!range) return null;
+    if (sameDay(d, lo)) return "start";
+    if (sameDay(d, hi)) return "end";
+    return lo && hi && d > lo && d < hi ? "middle" : null;
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -252,25 +272,41 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
             <tr key={w}>
               {week.map((d, i) => {
                 if (!d) return <td key={i} role="gridcell" />;
-                const isSelected = sameDay(d, selected);
+                const where = place(d);
+                const isSelected = range
+                  ? where === "start" || where === "end"
+                  : sameDay(d, selected);
+                const inside = where === "middle";
                 const isToday = sameDay(d, today);
                 const off = isDisabled || unavailable(d);
                 return (
                   <td
                     key={i}
                     role="gridcell"
-                    aria-selected={isSelected || undefined}
-                    className="p-0.5 text-center"
+                    aria-selected={isSelected || inside || undefined}
+                    className={cx(
+                      "p-0.5 text-center",
+                      range &&
+                        (inside || (lo && hi && !sameDay(lo, hi) && isSelected)) &&
+                        "bg-primary/10",
+                      where === "start" && hi && !sameDay(lo, hi) && "rounded-s-lg",
+                      where === "end" && lo && !sameDay(lo, hi) && "rounded-e-lg",
+                    )}
                   >
                     <button
                       type="button"
                       tabIndex={sameDay(d, focused) ? 0 : -1}
+                      data-autofocus={sameDay(d, focused) || undefined}
                       aria-label={dayLabel.format(d)}
                       aria-current={isToday ? "date" : undefined}
                       aria-disabled={off || undefined}
                       onClick={() => pick(d)}
                       onKeyDown={onKeyDown}
-                      onFocus={() => !sameDay(d, focused) && setFocused(d)}
+                      onFocus={() => {
+                        if (!sameDay(d, focused)) setFocused(d);
+                        onDayHover?.(d);
+                      }}
+                      onMouseEnter={onDayHover ? () => onDayHover(d) : undefined}
                       className={cx(
                         "relative inline-flex size-9 items-center justify-center rounded-lg tabular-nums outline-none transition-colors",
                         "focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1",
@@ -278,7 +314,9 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
                           ? "bg-primary font-semibold text-primary-foreground"
                           : off
                             ? "cursor-not-allowed text-default-300 line-through"
-                            : "text-foreground hover:bg-default-100",
+                            : inside
+                              ? "text-primary-700 hover:bg-primary/15 dark:text-primary-300"
+                              : "text-foreground hover:bg-default-100",
                         isToday && !isSelected && "font-semibold text-primary-600",
                       )}
                     >

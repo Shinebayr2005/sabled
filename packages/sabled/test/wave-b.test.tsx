@@ -32,6 +32,15 @@ import {
   TreeSelect,
   Cascader,
   Transfer,
+  TimePicker,
+  DateRangePicker,
+  DateTimePicker,
+  MonthPicker,
+  YearPicker,
+  ColorPicker,
+  ColorInput,
+  AngleSlider,
+  rangePresets,
 } from "../src";
 
 const entries = Object.entries(waveB);
@@ -550,5 +559,143 @@ describe("Transfer", () => {
     fireEvent.click(within(right).getByRole("checkbox", { name: "Select all" }));
     fireEvent.click(screen.getByRole("button", { name: /Move 2 to Available/ }));
     expect(fn).toHaveBeenLastCalledWith([]);
+  });
+});
+
+describe("TimePicker", () => {
+  it("picks hours and minutes and posts HH:mm", () => {
+    const fn = vi.fn();
+    const { container } = render(
+      <TimePicker label="Start" defaultValue="09:30" minuteStep={15} onValueChange={fn} name="t" />,
+    );
+    expect(screen.getByRole("combobox")).toHaveTextContent("09:30");
+    fireEvent.click(screen.getByRole("combobox"));
+    const hours = screen.getByRole("listbox", { name: "Hours" });
+    fireEvent.click(within(hours).getByRole("option", { name: "14" }));
+    expect(fn).toHaveBeenLastCalledWith("14:30");
+    const mins = screen.getByRole("listbox", { name: "Minutes" });
+    expect(within(mins).getAllByRole("option")).toHaveLength(4);
+    fireEvent.keyDown(mins, { key: "ArrowDown" });
+    expect(fn).toHaveBeenLastCalledWith("14:45");
+    expect(container.querySelector<HTMLInputElement>('input[name="t"]')!.value).toBe("14:45");
+  });
+  it("respects minTime and shows a 12-hour clock", () => {
+    render(<TimePicker label="Start" defaultValue="13:05" hour12 minTime="08:00" />);
+    expect(screen.getByRole("combobox")).toHaveTextContent("01:05 PM");
+  });
+});
+
+describe("DateRangePicker", () => {
+  it("picks a start then an end, in either order", () => {
+    const fn = vi.fn();
+    render(
+      <DateRangePicker
+        label="Stay"
+        defaultValue={{ start: new Date(2026, 0, 5), end: new Date(2026, 0, 6) }}
+        onValueChange={fn}
+        locale="en-US"
+      />,
+    );
+    fireEvent.click(screen.getByRole("combobox"));
+    fireEvent.click(screen.getByRole("button", { name: /January 20, 2026/ }));
+    expect(fn).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: /January 12, 2026/ }));
+    const r = fn.mock.calls[0][0];
+    expect([r.start.getDate(), r.end.getDate()]).toEqual([12, 20]);
+  });
+  it("applies a preset", () => {
+    const fn = vi.fn();
+    render(
+      <DateRangePicker label="Stay" presets={[rangePresets.lastDays(7)]} onValueChange={fn} />,
+    );
+    fireEvent.click(screen.getByRole("combobox"));
+    fireEvent.click(screen.getByRole("button", { name: "Last 7 days" }));
+    const r = fn.mock.calls[0][0];
+    expect(Math.round((r.end - r.start) / 86400000)).toBe(6);
+  });
+});
+
+describe("DateTimePicker", () => {
+  it("keeps the time when the day changes", () => {
+    const fn = vi.fn();
+    render(
+      <DateTimePicker
+        label="Meeting"
+        defaultValue={new Date(2026, 0, 5, 14, 30)}
+        onValueChange={fn}
+        locale="en-US"
+      />,
+    );
+    fireEvent.click(screen.getByRole("combobox"));
+    fireEvent.click(screen.getByRole("button", { name: /January 8, 2026/ }));
+    const d: Date = fn.mock.calls[0][0];
+    expect([d.getDate(), d.getHours(), d.getMinutes()]).toEqual([8, 14, 30]);
+  });
+});
+
+describe("MonthPicker / YearPicker", () => {
+  it("picks a month and posts YYYY-MM", () => {
+    const fn = vi.fn();
+    const { container } = render(
+      <MonthPicker
+        label="Month"
+        defaultValue={new Date(2026, 2, 1)}
+        onValueChange={fn}
+        name="m"
+        locale="en-US"
+      />,
+    );
+    fireEvent.click(screen.getByRole("combobox"));
+    fireEvent.click(screen.getByRole("button", { name: "July 2026" }));
+    expect(fn.mock.calls[0][0].getMonth()).toBe(6);
+    expect(container.querySelector<HTMLInputElement>('input[name="m"]')!.value).toBe("2026-07");
+  });
+  it("disables years past maxValue", () => {
+    render(
+      <YearPicker
+        label="Year"
+        maxValue={new Date(2025, 0, 1)}
+        defaultValue={new Date(2024, 0, 1)}
+      />,
+    );
+    fireEvent.click(screen.getByRole("combobox"));
+    expect(screen.getByRole("button", { name: "2026" })).toHaveAttribute("aria-disabled", "true");
+  });
+});
+
+describe("ColorPicker", () => {
+  it("moves hue with the keyboard and accepts hex text", () => {
+    const fn = vi.fn();
+    render(<ColorPicker defaultValue="#ff0000" onValueChange={fn} />);
+    fireEvent.keyDown(screen.getByRole("slider", { name: "Hue" }), {
+      key: "ArrowRight",
+      shiftKey: true,
+    });
+    expect(fn).toHaveBeenLastCalledWith("#ff4000");
+    fireEvent.change(screen.getByRole("textbox", { name: "Hex colour" }), {
+      target: { value: "00ff00" },
+    });
+    expect(fn).toHaveBeenLastCalledWith("#00ff00");
+  });
+  it("picks a swatch", () => {
+    const fn = vi.fn();
+    render(<ColorPicker swatches={["#123456"]} onValueChange={fn} />);
+    fireEvent.click(screen.getByRole("button", { name: "#123456" }));
+    expect(fn).toHaveBeenLastCalledWith("#123456");
+  });
+  it("ColorInput shows the value", () => {
+    render(<ColorInput label="Brand" defaultValue="#abcdef" />);
+    expect(screen.getByRole("combobox")).toHaveTextContent("#abcdef");
+  });
+});
+
+describe("AngleSlider", () => {
+  it("wraps around with arrows", () => {
+    const fn = vi.fn();
+    render(<AngleSlider defaultValue={0} onValueChange={fn} step={5} />);
+    const s = screen.getByRole("slider");
+    fireEvent.keyDown(s, { key: "ArrowLeft" });
+    expect(fn).toHaveBeenLastCalledWith(355);
+    expect(s).toHaveAttribute("aria-valuetext", "355 degrees");
   });
 });

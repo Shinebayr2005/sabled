@@ -148,6 +148,20 @@
       "id": "api-reference"
     }
   ],
+  "angleslider": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Steps, marks and colours",
+      "id": "steps-marks-and-colours"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "appshell": [
     {
       "title": "Basic Usage",
@@ -555,6 +569,24 @@
       "parent": "API Reference"
     }
   ],
+  "colorpicker": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "With opacity",
+      "id": "with-opacity"
+    },
+    {
+      "title": "ColorInput",
+      "id": "colorinput"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "combobox": [
     {
       "title": "Playground",
@@ -679,6 +711,38 @@
     {
       "title": "Accessibility",
       "id": "accessibility"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "daterangepicker": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Presets",
+      "id": "presets"
+    },
+    {
+      "title": "Limits",
+      "id": "limits"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "datetimepicker": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "12-hour clock",
+      "id": "12-hour-clock"
     },
     {
       "title": "API Reference",
@@ -1203,6 +1267,20 @@
     {
       "title": "Placement, Scrolling and Backdrop",
       "id": "placement-scrolling-and-backdrop"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "monthpicker": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "YearPicker",
+      "id": "yearpicker"
     },
     {
       "title": "API Reference",
@@ -1979,6 +2057,24 @@
     {
       "title": "Copyable",
       "id": "copyable"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "timepicker": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "12-hour clock, steps and limits",
+      "id": "12-hour-clock-steps-and-limits"
+    },
+    {
+      "title": "With seconds",
+      "id": "with-seconds"
     },
     {
       "title": "API Reference",

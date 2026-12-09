@@ -89,7 +89,7 @@
       "name": "whole library (esm)",
       "path": "dist/esm/index.js",
       "import": "*",
-      "limit": "89.65 kB"
+      "limit": "96.8 kB"
     },
     {
       "name": "Button only",
@@ -215,7 +215,7 @@
       "name": "DatePicker only",
       "path": "dist/esm/index.js",
       "import": "{ DatePicker }",
-      "limit": "7.8 kB"
+      "limit": "8.1 kB"
     },
     {
       "name": "Steps only",
@@ -280,7 +280,7 @@
     {
       "name": "cjs bundle",
       "path": "dist/index.cjs.js",
-      "limit": "89.8 kB"
+      "limit": "96.75 kB"
     }
   ],
   "repository": {

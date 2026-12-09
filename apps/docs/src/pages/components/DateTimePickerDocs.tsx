@@ -1,0 +1,37 @@
+import { useState } from "react";
+import { DateTimePicker } from "sabled";
+import { Example, PropTable, Section } from "../../components/DocComponents";
+
+const DateTimePickerDocs = () => {
+  const [d, setD] = useState<Date | null>(null);
+  return (
+    <div>
+      <Section title="Basic Usage">
+        <p className="mb-4 text-sm text-ink-muted">
+          A calendar and time columns in one popup. Changing the day keeps the time.
+        </p>
+        <Example
+          className="w-full max-w-xs"
+          code={`const [when, setWhen] = useState<Date | null>(null);
+
+<DateTimePicker label="Meeting" value={when} onValueChange={setWhen} minuteStep={15} />`}
+        >
+          <div className="flex w-full flex-col gap-2">
+            <DateTimePicker label="Meeting" value={d} onValueChange={setD} minuteStep={15} />
+            <span className="text-sm text-ink-muted">Value: {d ? d.toString() : "null"}</span>
+          </div>
+        </Example>
+      </Section>
+      <Section title="12-hour clock">
+        <Example className="w-full max-w-xs" code={`<DateTimePicker label="Deadline" hour12 />`}>
+          <DateTimePicker label="Deadline" hour12 variant="outlined" />
+        </Example>
+      </Section>
+      <Section title="API Reference">
+        <PropTable of="DateTimePicker" />
+      </Section>
+    </div>
+  );
+};
+
+export default DateTimePickerDocs;

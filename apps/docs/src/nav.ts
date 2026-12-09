@@ -370,6 +370,12 @@ export const groups: DocGroup[] = [
         () => import("./pages/components/SliderDocs"),
       ),
       c(
+        "angle-slider",
+        "AngleSlider",
+        "A dial for picking an angle or direction.",
+        () => import("./pages/components/AngleSliderDocs"),
+      ),
+      c(
         "rating",
         "Rating",
         "Star rating with halves, labels, custom symbols and keyboard support.",
@@ -380,6 +386,36 @@ export const groups: DocGroup[] = [
         "DatePicker",
         "A field that opens a keyboard-friendly calendar, with limits, unavailable days and locales.",
         () => import("./pages/components/DatePickerDocs"),
+      ),
+      c(
+        "date-range-picker",
+        "DateRangePicker",
+        "Pick a start and end date, with hover preview, presets and limits.",
+        () => import("./pages/components/DateRangePickerDocs"),
+      ),
+      c(
+        "date-time-picker",
+        "DateTimePicker",
+        "Pick a date and a time in one popup.",
+        () => import("./pages/components/DateTimePickerDocs"),
+      ),
+      c(
+        "time-picker",
+        "TimePicker",
+        "Pick a time of day from hour and minute columns.",
+        () => import("./pages/components/TimePickerDocs"),
+      ),
+      c(
+        "month-picker",
+        "MonthPicker",
+        "Pick a month or a year from a grid.",
+        () => import("./pages/components/MonthPickerDocs"),
+      ),
+      c(
+        "color-picker",
+        "ColorPicker",
+        "Pick a colour with an area, sliders, hex field, swatches and eyedropper.",
+        () => import("./pages/components/ColorPickerDocs"),
       ),
       c(
         "upload",

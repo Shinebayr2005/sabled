@@ -1,0 +1,176 @@
+import "../../styles/base.css";
+import "./styles.css";
+import React, { forwardRef, useImperativeHandle, useRef, useState } from "react";
+import { cx } from "../../utils/cx";
+import { Icon } from "../../utils/icons";
+import { useControllable } from "../../hooks/useControllable";
+import { useFormField } from "../form/context";
+import { PickerField } from "../../utils/picker";
+import type { FieldBaseProps } from "../../utils/field";
+import Calendar from "../date-picker/Calendar";
+import { TimePanel } from "../time-picker/TimePanel";
+
+export interface DateTimePickerProps extends FieldBaseProps {
+  value?: Date | null;
+  defaultValue?: Date | null;
+  onValueChange?: (value: Date | null) => void;
+  withSeconds?: boolean;
+  hour12?: boolean;
+  minuteStep?: number;
+  minValue?: Date;
+  maxValue?: Date;
+  isDateUnavailable?: (date: Date) => boolean;
+  locale?: string;
+  formatOptions?: Intl.DateTimeFormatOptions;
+  placeholder?: string;
+  clearable?: boolean;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** Field name; posts the local date and time as "YYYY-MM-DDTHH:mm(:ss)". */
+  name?: string;
+  id?: string;
+  className?: string;
+}
+
+const pad = (n: number) => String(n).padStart(2, "0");
+const local = (d: Date, s: boolean) =>
+  `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}${s ? `:${pad(d.getSeconds())}` : ""}`;
+
+/** Pick a date and a time in one popup (meetings, deadlines, schedules). */
+const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
+  (
+    {
+      value,
+      defaultValue = null,
+      onValueChange,
+      withSeconds = false,
+      hour12 = false,
+      minuteStep = 1,
+      minValue,
+      maxValue,
+      isDateUnavailable,
+      locale,
+      formatOptions,
+      placeholder = "Pick date and time",
+      clearable = true,
+      open: openProp,
+      onOpenChange,
+      name,
+      ...field
+    },
+    ref,
+  ) => {
+    const [val, setVal] = useControllable(value, defaultValue, onValueChange);
+    const [innerOpen, setInnerOpen] = useState(false);
+    const open = openProp ?? innerOpen;
+    const setOpen = (o: boolean) => {
+      setInnerOpen(o);
+      onOpenChange?.(o);
+    };
+    const root = useRef<HTMLDivElement>(null);
+    useImperativeHandle(ref, () => root.current!, []);
+    const form = useFormField(name);
+    const commit = (d: Date | null) => {
+      form.clear();
+      setVal(d);
+    };
+    const fmt = new Intl.DateTimeFormat(
+      locale,
+      formatOptions ?? {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        ...(withSeconds && { second: "2-digit" }),
+        hour12,
+      },
+    );
+
+    return (
+      <div ref={root} className={cx(field.fullWidth === false ? "inline-block" : "w-full")}>
+        <PickerField
+          {...field}
+          invalid={field.invalid || !!form.error}
+          errorMessage={form.error ?? field.errorMessage}
+          open={open}
+          onOpenChange={setOpen}
+          popup="dialog"
+          icon={<Icon name="calendar" size={16} />}
+          display={val ? fmt.format(val) : null}
+          hasValue={!!val}
+          placeholder={placeholder}
+          onClear={clearable ? () => commit(null) : undefined}
+          name={name}
+          formValue={val ? local(val, withSeconds) : undefined}
+          panelLabel="Choose date and time"
+        >
+          <div className="flex max-sm:flex-col">
+            <div className="p-3">
+              <Calendar
+                value={val}
+                onChange={(d) => {
+                  const base = val ?? new Date(d.getFullYear(), d.getMonth(), d.getDate(), 9, 0);
+                  commit(
+                    new Date(
+                      d.getFullYear(),
+                      d.getMonth(),
+                      d.getDate(),
+                      base.getHours(),
+                      base.getMinutes(),
+                      base.getSeconds(),
+                    ),
+                  );
+                }}
+                minValue={minValue}
+                maxValue={maxValue}
+                isDateUnavailable={isDateUnavailable}
+                locale={locale}
+              />
+            </div>
+            <div className="flex flex-col border-default-200 max-sm:border-t sm:border-s">
+              <TimePanel
+                value={
+                  val
+                    ? {
+                        hours: val.getHours(),
+                        minutes: val.getMinutes(),
+                        seconds: val.getSeconds(),
+                      }
+                    : null
+                }
+                onChange={(t) => {
+                  const d = val ?? new Date();
+                  commit(
+                    new Date(
+                      d.getFullYear(),
+                      d.getMonth(),
+                      d.getDate(),
+                      t.hours,
+                      t.minutes,
+                      t.seconds,
+                    ),
+                  );
+                }}
+                withSeconds={withSeconds}
+                hour12={hour12}
+                minuteStep={minuteStep}
+              />
+              <div className="mt-auto flex justify-end border-t border-default-200 p-2">
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  className="sb rounded-md bg-primary px-3 py-1 text-sm font-medium text-primary-foreground hover:opacity-90"
+                >
+                  OK
+                </button>
+              </div>
+            </div>
+          </div>
+        </PickerField>
+      </div>
+    );
+  },
+);
+DateTimePicker.displayName = "DateTimePicker";
+export default DateTimePicker;

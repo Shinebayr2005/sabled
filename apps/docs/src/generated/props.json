@@ -232,6 +232,87 @@
       "description": "Control visibility yourself (pair with `onClose`)."
     }
   ],
+  "AngleSlider": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "Angle",
+      "required": false,
+      "description": "Defines a string value that labels the current element."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"primary\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "number",
+      "default": "0",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "marks",
+      "type": "number",
+      "required": false,
+      "description": "Tick marks every N degrees (e.g. 45)."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(deg: number) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueCommit",
+      "type": "(deg: number) => void",
+      "required": false,
+      "description": "Called when a drag or key press ends."
+    },
+    {
+      "name": "showValue",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Show the value in the middle. Default true."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "80",
+      "required": false,
+      "description": "Diameter in px. Default 80."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "default": "1",
+      "required": false,
+      "description": "Snap step in degrees. Default 1."
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "required": false,
+      "description": "Angle in degrees, 0-359 (0 points up, clockwise)."
+    }
+  ],
   "AppShell": [
     {
       "name": "aside",
@@ -1584,6 +1665,211 @@
       "description": ""
     }
   ],
+  "ColorInput": [
+    {
+      "name": "alpha",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "clearable",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "null | string",
+      "default": "null",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "errorMessage",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown instead of the description when `invalid` (or when a surrounding Form reports an error)."
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "required": false,
+      "description": "Stretch to the width of the container."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(hex: string | null) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "Pick a colour",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "radius",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "swatches",
+      "type": "string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "null | string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\" | \"borderless\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "ColorPicker": [
+    {
+      "name": "alpha",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Show an opacity slider."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "default": "#6366f1",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "eyeDropper",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Show an eyedropper button where the browser supports it. Default true."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(hex: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueCommit",
+      "type": "(hex: string) => void",
+      "required": false,
+      "description": "Called when a drag ends, for expensive updates."
+    },
+    {
+      "name": "showInput",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Show the hex text field. Default true."
+    },
+    {
+      "name": "swatches",
+      "type": "string[]",
+      "required": false,
+      "description": "Preset colours shown under the sliders."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": "Hex colour, \"#rrggbb\" (or \"#rrggbbaa\" with `alpha`)."
+    }
+  ],
   "Autocomplete": [
     {
       "name": "options",
@@ -2207,6 +2493,18 @@
       "description": ""
     },
     {
+      "name": "onDayHover",
+      "type": "(date: Date | null) => void",
+      "required": false,
+      "description": "Called with the day under the pointer (or focus), for range previews."
+    },
+    {
+      "name": "range",
+      "type": "{ start: Date | null; end: Date | null; }",
+      "required": false,
+      "description": "Range mode (used by DateRangePicker): days from start to end show as selected."
+    },
+    {
       "name": "value",
       "type": "null | Date",
       "required": false,
@@ -2370,6 +2668,362 @@
       "name": "variant",
       "type": "\"outlined\" | \"faded\" | \"filled\"",
       "default": "\"filled\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "DateRangePicker": [
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "clearable",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "null | DateRange",
+      "default": "null",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "errorMessage",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown instead of the description when `invalid` (or when a surrounding Form reports an error)."
+    },
+    {
+      "name": "formatOptions",
+      "type": "DateTimeFormatOptions",
+      "default": "{ year: \"numeric\", month: \"short\", day: \"numeric\" }",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "required": false,
+      "description": "Stretch to the width of the container."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isDateUnavailable",
+      "type": "(date: Date) => boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "maxDays",
+      "type": "number",
+      "required": false,
+      "description": "Longest allowed range in days."
+    },
+    {
+      "name": "maxValue",
+      "type": "Date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "minValue",
+      "type": "Date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Field name; posts `name` as \"YYYY-MM-DD/YYYY-MM-DD\"."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: DateRange | null) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "Start date – End date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "presets",
+      "type": "DateRangePreset[]",
+      "required": false,
+      "description": "Quick picks shown beside the calendar."
+    },
+    {
+      "name": "radius",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "null | DateRange",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\" | \"borderless\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "DateTimePicker": [
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "clearable",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "null | Date",
+      "default": "null",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "errorMessage",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown instead of the description when `invalid` (or when a surrounding Form reports an error)."
+    },
+    {
+      "name": "formatOptions",
+      "type": "DateTimeFormatOptions",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "required": false,
+      "description": "Stretch to the width of the container."
+    },
+    {
+      "name": "hour12",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "isDateUnavailable",
+      "type": "(date: Date) => boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "maxValue",
+      "type": "Date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "minuteStep",
+      "type": "number",
+      "default": "1",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "minValue",
+      "type": "Date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Field name; posts the local date and time as \"YYYY-MM-DDTHH:mm(:ss)\"."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: Date | null) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "Pick date and time",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "radius",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "null | Date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\" | \"borderless\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "withSeconds",
+      "type": "boolean",
+      "default": "false",
       "required": false,
       "description": ""
     }
@@ -3423,7 +4077,7 @@
     },
     {
       "name": "marker",
-      "type": "\"none\" | \"decimal\" | \"circle\" | \"square\" | \"disc\" | \"alpha\" | \"roman\"",
+      "type": "\"none\" | \"decimal\" | \"circle\" | \"alpha\" | \"square\" | \"disc\" | \"roman\"",
       "required": false,
       "description": "Marker style. Defaults to `disc` (or `decimal` when ordered); `none` hides it."
     },
@@ -3826,6 +4480,298 @@
     {
       "name": "title",
       "type": "ReactNode",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "MonthPicker": [
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "clearable",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "null | Date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "errorMessage",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown instead of the description when `invalid` (or when a surrounding Form reports an error)."
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "required": false,
+      "description": "Stretch to the width of the container."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "maxValue",
+      "type": "Date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "minValue",
+      "type": "Date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Field name; posts \"YYYY-MM\" or \"YYYY\"."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: Date | null) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "radius",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "null | Date",
+      "required": false,
+      "description": "First day of the chosen month (MonthPicker) or Jan 1 of the year (YearPicker)."
+    },
+    {
+      "name": "variant",
+      "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\" | \"borderless\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "YearPicker": [
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "clearable",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "null | Date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "errorMessage",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown instead of the description when `invalid` (or when a surrounding Form reports an error)."
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "required": false,
+      "description": "Stretch to the width of the container."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "maxValue",
+      "type": "Date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "minValue",
+      "type": "Date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Field name; posts \"YYYY-MM\" or \"YYYY\"."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: Date | null) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "radius",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "null | Date",
+      "required": false,
+      "description": "First day of the chosen month (MonthPicker) or Jan 1 of the year (YearPicker)."
+    },
+    {
+      "name": "variant",
+      "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\" | \"borderless\"",
       "required": false,
       "description": ""
     }
@@ -6553,6 +7499,224 @@
       "name": "variant",
       "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\"",
       "default": "\"filled\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "TimePanel": [
+    {
+      "name": "onChange",
+      "type": "(t: TimeValue) => void",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "null | TimeValue",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "hour12",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "12-hour clock with AM/PM."
+    },
+    {
+      "name": "isTimeUnavailable",
+      "type": "(t: TimeValue) => boolean",
+      "required": false,
+      "description": "Return true for times that can't be picked."
+    },
+    {
+      "name": "minuteStep",
+      "type": "number",
+      "default": "1",
+      "required": false,
+      "description": "Minute (and second) step, e.g. 15."
+    },
+    {
+      "name": "withSeconds",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "TimePicker": [
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "clearable",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "null | string",
+      "default": "null",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "errorMessage",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown instead of the description when `invalid` (or when a surrounding Form reports an error)."
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "required": false,
+      "description": "Stretch to the width of the container."
+    },
+    {
+      "name": "hour12",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Show a 12-hour clock with AM/PM (the value stays 24-hour)."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "maxTime",
+      "type": "string",
+      "required": false,
+      "description": "Latest time, \"HH:mm\"."
+    },
+    {
+      "name": "minTime",
+      "type": "string",
+      "required": false,
+      "description": "Earliest time, \"HH:mm\"."
+    },
+    {
+      "name": "minuteStep",
+      "type": "number",
+      "default": "1",
+      "required": false,
+      "description": "Minute step, e.g. 5 or 15."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string | null) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "withSeconds ? \"--:--:--\" : \"--:--\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "radius",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "showNow",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Show a \"Now\" button. Default true."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "null | string",
+      "required": false,
+      "description": "\"HH:mm\" or \"HH:mm:ss\" (24-hour), or null."
+    },
+    {
+      "name": "variant",
+      "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\" | \"borderless\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "withSeconds",
+      "type": "boolean",
+      "default": "false",
       "required": false,
       "description": ""
     }

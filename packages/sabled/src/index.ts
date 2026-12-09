@@ -57,6 +57,12 @@ export * from "./components/mentions";
 export * from "./components/tree-select";
 export * from "./components/cascader";
 export * from "./components/transfer";
+export * from "./components/time-picker";
+export * from "./components/date-range-picker";
+export * from "./components/date-time-picker";
+export * from "./components/month-picker";
+export * from "./components/color-picker";
+export * from "./components/angle-slider";
 
 // Data display
 export * from "./components/avatar";

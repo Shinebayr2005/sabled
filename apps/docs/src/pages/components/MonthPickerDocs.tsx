@@ -1,0 +1,34 @@
+import { MonthPicker, YearPicker } from "sabled";
+import { Example, PropTable, Section } from "../../components/DocComponents";
+
+const MonthPickerDocs = () => (
+  <div>
+    <Section title="Basic Usage">
+      <p className="mb-4 text-sm text-ink-muted">
+        Arrow keys move in the grid, Page Up / Page Down change the year.
+      </p>
+      <Example className="w-full max-w-xs" code={`<MonthPicker label="Billing month" />`}>
+        <MonthPicker label="Billing month" />
+      </Example>
+    </Section>
+    <Section title="YearPicker">
+      <Example
+        className="w-full max-w-xs"
+        code={`<YearPicker label="Graduation year" minValue={new Date(1990, 0)} maxValue={new Date()} />`}
+      >
+        <YearPicker
+          label="Graduation year"
+          minValue={new Date(1990, 0)}
+          maxValue={new Date()}
+          variant="outlined"
+        />
+      </Example>
+    </Section>
+    <Section title="API Reference">
+      <PropTable of="MonthPicker" />
+      <PropTable of="YearPicker" />
+    </Section>
+  </div>
+);
+
+export default MonthPickerDocs;

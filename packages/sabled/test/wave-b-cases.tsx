@@ -76,4 +76,20 @@ export const waveB: Record<string, (p: P) => React.ReactElement> = {
     />
   ),
   Transfer: (p) => <S.Transfer options={["a", "b", "c"]} defaultValue={["b"]} {...p} />,
+  TimePicker: (p) => <S.TimePicker label="Start" defaultValue="09:30" {...p} />,
+  DateRangePicker: (p) => (
+    <S.DateRangePicker
+      label="Stay"
+      defaultValue={{ start: new Date(2026, 0, 5), end: new Date(2026, 0, 9) }}
+      {...p}
+    />
+  ),
+  DateTimePicker: (p) => (
+    <S.DateTimePicker label="Meeting" defaultValue={new Date(2026, 0, 5, 14, 30)} {...p} />
+  ),
+  MonthPicker: (p) => <S.MonthPicker label="Month" defaultValue={new Date(2026, 2, 1)} {...p} />,
+  YearPicker: (p) => <S.YearPicker label="Year" defaultValue={new Date(2026, 0, 1)} {...p} />,
+  ColorPicker: (p) => <S.ColorPicker alpha swatches={["#ff0000", "#00ff00"]} {...p} />,
+  ColorInput: (p) => <S.ColorInput label="Brand" defaultValue="#6366f1" {...p} />,
+  AngleSlider: (p) => <S.AngleSlider defaultValue={45} marks={45} {...p} />,
 };
