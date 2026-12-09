@@ -14,8 +14,50 @@ export interface User {
   lastSeen: number; // minutes ago
 }
 
-const FIRST = ["Ada", "Alan", "Grace", "Linus", "Margaret", "Ken", "Barbara", "Dennis", "Radia", "Tim", "Frances", "Edsger", "Katherine", "Guido", "Hedy", "Bjarne", "Annie", "Donald", "Sophie", "Brendan"];
-const LAST = ["Lovelace", "Turing", "Hopper", "Torvalds", "Hamilton", "Thompson", "Liskov", "Ritchie", "Perlman", "Berners-Lee", "Allen", "Dijkstra", "Johnson", "van Rossum", "Lamarr", "Stroustrup", "Easley", "Knuth", "Wilson", "Eich"];
+const FIRST = [
+  "Ada",
+  "Alan",
+  "Grace",
+  "Linus",
+  "Margaret",
+  "Ken",
+  "Barbara",
+  "Dennis",
+  "Radia",
+  "Tim",
+  "Frances",
+  "Edsger",
+  "Katherine",
+  "Guido",
+  "Hedy",
+  "Bjarne",
+  "Annie",
+  "Donald",
+  "Sophie",
+  "Brendan",
+];
+const LAST = [
+  "Lovelace",
+  "Turing",
+  "Hopper",
+  "Torvalds",
+  "Hamilton",
+  "Thompson",
+  "Liskov",
+  "Ritchie",
+  "Perlman",
+  "Berners-Lee",
+  "Allen",
+  "Dijkstra",
+  "Johnson",
+  "van Rossum",
+  "Lamarr",
+  "Stroustrup",
+  "Easley",
+  "Knuth",
+  "Wilson",
+  "Eich",
+];
 const TEAMS = ["Platform", "Design", "Growth", "Support", "Data"];
 const ROLES: Role[] = ["admin", "editor", "editor", "viewer", "viewer", "viewer"];
 const STATUSES: Status[] = ["active", "active", "active", "active", "invited", "suspended"];
@@ -29,7 +71,7 @@ function rng(seed: number) {
 
 export function makeUsers(count = 64): User[] {
   const r = rng(42);
-  const pick = <T,>(xs: T[]) => xs[Math.floor(r() * xs.length)];
+  const pick = <T>(xs: T[]) => xs[Math.floor(r() * xs.length)];
   return Array.from({ length: count }, (_, i) => {
     const first = pick(FIRST);
     const last = pick(LAST);

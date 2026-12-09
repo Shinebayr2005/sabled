@@ -1,4 +1,5 @@
 import "../../styles/base.css";
+import "../../styles/float.css";
 import "./styles.css";
 import React, {
   forwardRef,
@@ -298,7 +299,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
       onChange?.(newValue);
       onValueChange?.(newValue);
     },
-    [currentValue, multiple, isControlled, onChange, onValueChange, clearField],
+    [currentValue, multiple, isControlled, onChange, onValueChange, clearField, loading],
   );
 
   // Keyboard navigation
@@ -509,6 +510,9 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
         </span>
       )}
 
+      {/* keyboard and the combobox role live on this element itself, or on the
+          inline input when searchable (comboProps); a click only opens and focuses */}
+      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
       <div
         className={`
           ${sizeClasses[size]}

@@ -13,18 +13,21 @@ export function usePresence(open: boolean, exitMs = EXIT_MS) {
   // opening shows at once (adjusting state during render, no extra frame)
   if (open && !present) setPresent(true);
 
+  // with reduced motion (or no exit time) it unmounts at once
+  const instant =
+    exitMs <= 0 ||
+    (typeof window !== "undefined" &&
+      !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+  if (!open && present && instant) setPresent(false);
+
   useEffect(() => {
-    if (open || !present) return;
-    const reduced =
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (reduced || exitMs <= 0) {
-      setPresent(false);
-      return;
-    }
+    if (open || !present || instant) return;
     const t = window.setTimeout(() => setPresent(false), exitMs);
     return () => window.clearTimeout(t);
-  }, [open, present, exitMs]);
+  }, [open, present, exitMs, instant]);
 
-  return { mounted: open || present, state: open ? ("open" as const) : ("closed" as const) };
+  return {
+    mounted: open || (present && !instant),
+    state: open ? ("open" as const) : ("closed" as const),
+  };
 }

@@ -20,7 +20,15 @@ import {
   type SortDescriptor,
   type TableColumn,
 } from "sabled";
-import { lastSeenText, makeUsers, ROLE_OPTIONS, TEAM_OPTIONS, type Role, type Status, type User } from "../data";
+import {
+  lastSeenText,
+  makeUsers,
+  ROLE_OPTIONS,
+  TEAM_OPTIONS,
+  type Role,
+  type Status,
+  type User,
+} from "../data";
 
 const PAGE_SIZE = 10;
 
@@ -30,7 +38,13 @@ const statusColor: Record<Status, "success" | "warning" | "danger"> = {
   suspended: "danger",
 };
 
-export default function Users({ query, onQueryChange }: { query: string; onQueryChange: (q: string) => void }) {
+export default function Users({
+  query,
+  onQueryChange,
+}: {
+  query: string;
+  onQueryChange: (q: string) => void;
+}) {
   const [users, setUsers] = useState<User[]>(() => makeUsers());
   const [role, setRole] = useState<string>("all");
   const [onlyActive, setOnlyActive] = useState(false);
@@ -190,13 +204,21 @@ export default function Users({ query, onQueryChange }: { query: string; onQuery
             setRole(String(v));
             setPage(1);
           }}
-          options={[{ value: "all", label: "All roles" }, ...ROLE_OPTIONS.map(({ value, label }) => ({ value, label }))]}
+          options={[
+            { value: "all", label: "All roles" },
+            ...ROLE_OPTIONS.map(({ value, label }) => ({ value, label })),
+          ]}
         />
         <Switch checked={onlyActive} onValueChange={setOnlyActive} size="sm">
           Active only
         </Switch>
         {selected.length > 0 && (
-          <Button color="danger" variant="flat" className="ml-auto" onClick={() => void remove(selected)}>
+          <Button
+            color="danger"
+            variant="flat"
+            className="ml-auto"
+            onClick={() => void remove(selected)}
+          >
             Delete {selected.length}
           </Button>
         )}
@@ -225,7 +247,13 @@ export default function Users({ query, onQueryChange }: { query: string; onQuery
         <p className="text-sm text-zinc-500">
           Page {current} of {pages}
         </p>
-        <Pagination aria-label="Users pages" total={pages} page={current} onChange={setPage} showControls />
+        <Pagination
+          aria-label="Users pages"
+          total={pages}
+          page={current}
+          onChange={setPage}
+          showControls
+        />
       </div>
 
       <UserDrawer
@@ -236,7 +264,9 @@ export default function Users({ query, onQueryChange }: { query: string; onQuery
           setEditing(null);
         }}
         onSave={(u) => {
-          setUsers((us) => (us.some((x) => x.id === u.id) ? us.map((x) => (x.id === u.id ? u : x)) : [u, ...us]));
+          setUsers((us) =>
+            us.some((x) => x.id === u.id) ? us.map((x) => (x.id === u.id ? u : x)) : [u, ...us],
+          );
           message.success(editing ? "Changes saved" : `Invite sent to ${u.email}`);
           setCreating(false);
           setEditing(null);
@@ -263,7 +293,12 @@ function UserDrawer({
     return errors;
   };
   return (
-    <Drawer open={open} onClose={onClose} title={user ? `Edit ${user.name}` : "Invite user"} size="md">
+    <Drawer
+      open={open}
+      onClose={onClose}
+      title={user ? `Edit ${user.name}` : "Invite user"}
+      size="md"
+    >
       <Form
         key={user?.id ?? "new"}
         className="flex flex-col gap-4"
@@ -277,16 +312,44 @@ function UserDrawer({
             role: v.role as Role,
             team: String(v.team),
             status: user?.status ?? "invited",
-            joined: v.joined instanceof Date ? v.joined.toISOString().slice(0, 10) : String(v.joined ?? ""),
+            joined:
+              v.joined instanceof Date
+                ? v.joined.toISOString().slice(0, 10)
+                : String(v.joined ?? ""),
             lastSeen: user?.lastSeen ?? 0,
           });
         }}
       >
-        <Input label="Full name" name="name" required defaultValue={user?.name} autoComplete="off" />
+        <Input
+          label="Full name"
+          name="name"
+          required
+          defaultValue={user?.name}
+          autoComplete="off"
+        />
         <Input label="Email" name="email" type="email" required defaultValue={user?.email} />
-        <Select label="Role" name="role" required fullWidth defaultValue={user?.role} options={ROLE_OPTIONS} />
-        <Select label="Team" name="team" required fullWidth searchable defaultValue={user?.team} options={TEAM_OPTIONS} />
-        <DatePicker label="Start date" name="joined" defaultValue={user ? new Date(user.joined) : null} />
+        <Select
+          label="Role"
+          name="role"
+          required
+          fullWidth
+          defaultValue={user?.role}
+          options={ROLE_OPTIONS}
+        />
+        <Select
+          label="Team"
+          name="team"
+          required
+          fullWidth
+          searchable
+          defaultValue={user?.team}
+          options={TEAM_OPTIONS}
+        />
+        <DatePicker
+          label="Start date"
+          name="joined"
+          defaultValue={user ? new Date(user.joined) : null}
+        />
         <div className="flex justify-end gap-2 pt-2">
           <Button variant="ghost" onClick={onClose}>
             Cancel

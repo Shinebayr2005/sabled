@@ -54,21 +54,40 @@ export default function Settings() {
                 maxCount={1}
                 maxSize={2 * 1024 * 1024}
                 description="PNG or JPG, up to 2 MB"
-                upload={(file) => new Promise((r) => setTimeout(() => r(URL.createObjectURL(file)), 800))}
+                upload={(file) =>
+                  new Promise((r) => setTimeout(() => r(URL.createObjectURL(file)), 800))
+                }
               />
               <div className="grid gap-4 sm:grid-cols-2">
                 <Input label="First name" name="first" defaultValue="Ada" required />
                 <Input label="Last name" name="last" defaultValue="Lovelace" required />
               </div>
-              <Input label="Website" name="site" startContent={<span className="text-sm text-zinc-500">https://</span>} placeholder="acme.dev" />
-              <Textarea label="Bio" name="bio" maxLength={160} showCharCount placeholder="A few words about you" />
+              <Input
+                label="Website"
+                name="site"
+                startContent={<span className="text-sm text-zinc-500">https://</span>}
+                placeholder="acme.dev"
+              />
+              <Textarea
+                label="Bio"
+                name="bio"
+                maxLength={160}
+                showCharCount
+                placeholder="A few words about you"
+              />
               <Select
                 label="Timezone"
                 name="tz"
                 fullWidth
                 searchable
                 defaultValue="Asia/Ulaanbaatar"
-                options={["Asia/Ulaanbaatar", "Asia/Tokyo", "Europe/London", "America/New_York", "America/Los_Angeles"].map((t) => ({ value: t, label: t }))}
+                options={[
+                  "Asia/Ulaanbaatar",
+                  "Asia/Tokyo",
+                  "Europe/London",
+                  "America/New_York",
+                  "America/Los_Angeles",
+                ].map((t) => ({ value: t, label: t }))}
               />
               <div className="flex justify-end">
                 <Button type="submit" color="primary">
@@ -116,7 +135,13 @@ export default function Settings() {
                   </Radio>
                 ))}
               </RadioGroup>
-              <NumberInput label="Seats" defaultValue={20} min={1} max={500} description="$8 per seat each month" />
+              <NumberInput
+                label="Seats"
+                defaultValue={20}
+                min={1}
+                max={500}
+                description="$8 per seat each month"
+              />
               <Slider label="Session timeout (hours)" defaultValue={8} min={1} max={24} />
               <Accordion>
                 <AccordionItem id="danger" title="Danger zone">

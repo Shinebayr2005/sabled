@@ -1,4 +1,5 @@
 import "../../styles/base.css";
+import "../../styles/float.css";
 import "./styles.css";
 import React, { useEffect, useId, useRef } from "react";
 import Portal from "../../utils/Portal";

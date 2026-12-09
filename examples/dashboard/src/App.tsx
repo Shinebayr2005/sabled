@@ -1,5 +1,15 @@
 import { useEffect, useState } from "react";
-import { Avatar, Badge, Button, Dropdown, Input, Tooltip, confirm, message, setTheme } from "sabled";
+import {
+  Avatar,
+  Badge,
+  Button,
+  Dropdown,
+  Input,
+  Tooltip,
+  confirm,
+  message,
+  setTheme,
+} from "sabled";
 import Overview from "./pages/Overview";
 import Settings from "./pages/Settings";
 import Users from "./pages/Users";
@@ -93,7 +103,10 @@ export default function App() {
               onAction={async (key) => {
                 if (key === "settings" || key === "profile") setPage("settings");
                 if (key === "logout") {
-                  const ok = await confirm({ title: "Log out?", content: "You will need to sign in again." });
+                  const ok = await confirm({
+                    title: "Log out?",
+                    content: "You will need to sign in again.",
+                  });
                   if (ok) message.info("Logged out (not really)");
                 }
               }}

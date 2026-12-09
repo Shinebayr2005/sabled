@@ -524,7 +524,7 @@ const Message: React.FC<MessageProps> = ({
                   onClick={action.onClick}
                   className={`sb inline-flex h-7 items-center rounded-md px-2.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${
                     variant === "solid"
-                      ? "bg-white/20 hover:bg-white/30"
+                      ? "bg-current/20 hover:bg-current/30"
                       : "bg-current/10 hover:bg-current/15"
                   } ${classNames?.action ?? ""}`}
                 >

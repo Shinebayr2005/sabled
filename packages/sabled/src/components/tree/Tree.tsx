@@ -164,7 +164,10 @@ const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
   }, [closing]);
   // no grow-in for the rows of the first render
   const [ready, setReady] = useState(false);
-  useEffect(() => setReady(true), []);
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setReady(true));
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   // what is drawn: the real rows plus the ones folding away
   const drawn = useMemo(() => {

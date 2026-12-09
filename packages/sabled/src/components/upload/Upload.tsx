@@ -13,6 +13,27 @@ const IMAGE_EXT = /\.(png|jpe?g|gif|webp|avif|bmp|svg|ico|heic|heif)$/i;
 const isImage = (type: string | undefined, name: string) =>
   (type ?? "").startsWith("image/") || IMAGE_EXT.test(name);
 
+// Local previews of picked images, made on first need (so switching listType
+// later still shows them) and freed when the file is removed or Upload unmounts.
+const previews = new WeakMap<File, string>();
+const freePreview = (file: File) => {
+  const url = previews.get(file);
+  if (url) URL.revokeObjectURL(url);
+  previews.delete(file);
+};
+const thumb = (f: UploadFile): string | undefined => {
+  if (!isImage(f.type, f.name)) return undefined;
+  if (f.file && typeof URL.createObjectURL === "function") {
+    let url = previews.get(f.file);
+    if (!url) {
+      url = URL.createObjectURL(f.file);
+      previews.set(f.file, url);
+    }
+    return url;
+  }
+  return f.url;
+};
+
 export interface UploadFile {
   id: string;
   name: string;
@@ -165,8 +186,6 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
   }, [files]);
   const inputRef = useRef<HTMLInputElement>(null);
   const controllers = useRef(new Map<string, AbortController>());
-  // local previews by file id, made on first need so switching listType later still shows them
-  const previews = useRef(new Map<string, string>());
   const [broken, setBroken] = useState<ReadonlySet<string>>(() => new Set());
   const [dragging, setDragging] = useState(false);
   const [announcement, setAnnouncement] = useState("");
@@ -175,10 +194,10 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
   // stop uploads and free previews when unmounted
   useEffect(() => {
     const ctrls = controllers.current;
-    const urls = previews.current;
+    const list = latest;
     return () => {
       ctrls.forEach((c) => c.abort());
-      urls.forEach((u) => URL.revokeObjectURL(u));
+      list.current.forEach((f) => f.file && freePreview(f.file));
     };
   }, []);
 
@@ -257,29 +276,13 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
     controllers.current.get(id)?.abort();
     controllers.current.delete(id);
     const gone = latest.current.find((f) => f.id === id);
-    const blob = previews.current.get(id);
-    if (blob) {
-      URL.revokeObjectURL(blob);
-      previews.current.delete(id);
-    }
+    if (gone?.file) freePreview(gone.file);
     const next = latest.current.filter((f) => f.id !== id);
     latest.current = next;
     if (!silent) {
       setFiles(next);
       if (gone) setAnnouncement(`${gone.name} removed`);
     }
-  };
-
-  const thumb = (f: UploadFile): string | undefined => {
-    if (!isImage(f.type, f.name)) return undefined;
-    const local = previews.current.get(f.id);
-    if (local) return local;
-    if (f.file && typeof URL.createObjectURL === "function") {
-      const made = URL.createObjectURL(f.file);
-      previews.current.set(f.id, made);
-      return made;
-    }
-    return f.url;
   };
 
   const retry = (f: UploadFile) => {

@@ -60,6 +60,14 @@ export function computePosition(
   return { top, left, side };
 }
 
+/** Write a computed position onto the panel (outside React, so scrolling never re-renders). */
+function apply(el: HTMLElement, p: { top: number; left: number; side: FloatingSide }) {
+  el.style.top = `${p.top}px`;
+  el.style.left = `${p.left}px`;
+  el.style.visibility = "";
+  el.setAttribute("data-side", p.side);
+}
+
 /**
  * Position a portalled floating element next to `anchor`: on the preferred
  * side, flipped to the other side when it doesn't fit, and slid along the
@@ -89,10 +97,7 @@ export function useFloating(
         placement,
         offset,
       );
-      el.style.top = `${p.top}px`;
-      el.style.left = `${p.left}px`;
-      el.style.visibility = "";
-      el.setAttribute("data-side", p.side);
+      apply(el, p);
       setSide(p.side);
     };
     place(); // before paint, so it never flashes at 0,0

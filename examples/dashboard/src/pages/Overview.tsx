@@ -1,4 +1,15 @@
-import { Alert, AvatarGroup, Avatar, Button, Card, Progress, Skeleton, Steps, Tabs, Tab } from "sabled";
+import {
+  Alert,
+  AvatarGroup,
+  Avatar,
+  Button,
+  Card,
+  Progress,
+  Skeleton,
+  Steps,
+  Tabs,
+  Tab,
+} from "sabled";
 import { useEffect, useState } from "react";
 
 const STATS = [
@@ -61,7 +72,14 @@ export default function Overview({ onOpenUsers }: { onOpenUsers: () => void }) {
           />
           <div className="mt-6 flex items-center justify-between">
             <AvatarGroup max={4}>
-              {["Ada Lovelace", "Alan Turing", "Grace Hopper", "Linus Torvalds", "Ken Thompson", "Radia Perlman"].map((n) => (
+              {[
+                "Ada Lovelace",
+                "Alan Turing",
+                "Grace Hopper",
+                "Linus Torvalds",
+                "Ken Thompson",
+                "Radia Perlman",
+              ].map((n) => (
                 <Avatar key={n} name={n} size="sm" />
               ))}
             </AvatarGroup>
