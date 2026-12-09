@@ -211,7 +211,9 @@ const TableDocs = () => (
       </p>
       <Callout title="Sorting on the server">
         Pass <code>manualSort</code> and the table only reports <code>onSortChange</code>: fetch the
-        sorted rows yourself. The paging example below works this way.
+        sorted rows yourself. The paging example below works this way. Use it for client-side
+        paging too: the table only sorts the rows it is given, so sort the whole list first and
+        pass one page.
       </Callout>
     </Section>
 

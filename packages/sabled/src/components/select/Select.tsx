@@ -19,7 +19,7 @@ import { legacySize, renamed, renamedValue } from "../../utils/deprecate";
 import { SELECT_RENAMES } from "../../utils/renames";
 import { fieldClasses, fieldRing } from "../../utils/fieldStyles";
 
-interface SelectOption {
+export interface SelectOption {
   value: string | number;
   label: string;
   disabled?: boolean;

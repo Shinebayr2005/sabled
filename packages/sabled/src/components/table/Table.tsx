@@ -45,7 +45,10 @@ export interface TableProps<T> {
   sortDescriptor?: SortDescriptor | null;
   defaultSortDescriptor?: SortDescriptor | null;
   onSortChange?: (sort: SortDescriptor) => void;
-  /** Don't sort `data` here: you sort it (e.g. on the server) in `onSortChange`. */
+  /**
+   * Don't sort `data` here: you sort it (e.g. on the server) in `onSortChange`.
+   * Needed with paging too, since the table only sorts the rows it is given.
+   */
   manualSort?: boolean;
   selectionMode?: "none" | "single" | "multiple";
   selectedKeys?: string[];

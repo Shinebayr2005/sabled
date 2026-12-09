@@ -3509,7 +3509,7 @@
       "type": "boolean",
       "default": "false",
       "required": false,
-      "description": "Don't sort `data` here: you sort it (e.g. on the server) in `onSortChange`."
+      "description": "Don't sort `data` here: you sort it (e.g. on the server) in `onSortChange`.\nNeeded with paging too, since the table only sorts the rows it is given."
     },
     {
       "name": "onRowAction",

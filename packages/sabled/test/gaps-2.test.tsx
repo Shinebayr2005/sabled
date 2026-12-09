@@ -2,6 +2,7 @@
 import React, { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
+import type { SelectOption } from "../src";
 import {
   Avatar,
   Badge,
@@ -159,7 +160,8 @@ describe("RadioGroup", () => {
 });
 
 describe("Select", () => {
-  const options = [
+  // SelectOption is exported, so apps can type their option lists
+  const options: SelectOption[] = [
     { value: "a", label: "Apple" },
     { value: "b", label: "Banana" },
     { value: "c", label: "Cherry" },
