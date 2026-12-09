@@ -1,5 +1,56 @@
 # sabled
 
+## 0.6.0
+
+### Minor Changes
+
+- a242cbe: The older components catch up with antd and HeroUI.
+
+  - Card, Avatar, Badge, Progress, Spinner and Select forward their ref.
+  - Card: `title`, `extra`, `cover`, `loading` and `disabled`. `onClick` now receives the event.
+  - Avatar: `icon` and `getInitials`. A new `src` is tried again after an earlier image failed, and initials handle extra spaces.
+  - Spinner: `classNames`.
+  - Textarea: `clearable` / `onClear`. With `maxRows` it grows with the text between `minRows` and `maxRows`. `label`, `description` and `errorMessage` accept nodes.
+  - RadioGroup: an `options` list and `onValueChange`.
+  - Select: `onValueChange`, `onOpenChange`, `maxTagCount`, and Home/End in the list.
+  - confirm(): `title` and `content` accept nodes. New `maskClosable` and `showCancel`.
+  - message(): `key` updates a message that is already showing instead of adding another.
+  - Every component that renders an element now forwards its ref: Accordion, Calendar, DatePicker, Pagination, Slider, Steps, Tabs, Tree, Upload, Modal and Drawer (to the dialog), and the Avatar, Button, Checkbox and Radio groups.
+  - Checkbox takes its label from `children`, like Radio and Switch. Before this, `<Checkbox>Label</Checkbox>` broke server rendering.
+  - CheckboxGroup: an `options` list and `onValueChange`.
+  - Button and notification(): `classNames`.
+  - Reduced motion now covers every component: transitions and entrance animations finish at once, while loading spinners keep turning.
+
+- 51c8000: Variant names follow MUI and Ant Design. Old values still work until 1.0 and warn once in development; the look doesn't change.
+
+  | Where                                                                                                    | Old (deprecated)                     | New                          |
+  | -------------------------------------------------------------------------------------------------------- | ------------------------------------ | ---------------------------- |
+  | Button, ButtonGroup, Badge, Chip, Card, Alert, Accordion, Tabs, Pagination, Progress, Tooltip, confirm() | `bordered`                           | `outlined`                   |
+  | Input, Textarea, NumberInput, DatePicker                                                                 | `flat`, `bordered`                   | `filled`, `outlined`         |
+  | Select                                                                                                   | `standard`, `ghost`                  | `underlined`, `borderless`   |
+  | Radio, RadioGroup                                                                                        | `bordered`, `soft`, `outline-filled` | `outlined`, `light`, `solid` |
+
+  Radio's `soft` and `outline-filled` looked almost the same as `light` and `solid`, so they now render as those. Input's default variant is `filled` (same look as before). `flat` on Button, Chip and the other non-field components keeps its name.
+
+- 3ef2aa6: Prop names now follow HTML and the most used React libraries (MUI, Ant Design, Mantine, Radix, Chakra): boolean props have no `is` prefix. The old names still work until 1.0 and log one warning per prop in development, never in production.
+
+  | Old (deprecated)                                                        | New                                                     |
+  | ----------------------------------------------------------------------- | ------------------------------------------------------- |
+  | `isDisabled`, `isRequired`, `isReadOnly`, `isInvalid`                   | `disabled`, `required`, `readOnly`, `invalid`           |
+  | `isLoading`, `isClearable`, `isOpen`                                    | `loading`, `clearable`, `open`                          |
+  | Switch `isSelected`, `defaultSelected`                                  | `checked`, `defaultChecked`                             |
+  | `isCompact`, `isStriped`, `isBordered`, `isClosable`, `isVisible`       | `compact`, `striped`, `bordered`, `closable`, `visible` |
+  | Card `isHoverable`, `isPressable`, `isBlurred`, `isFooterBlurred`       | `hoverable`, `pressable`, `blurred`, `footerBlurred`    |
+  | Button `isIconOnly`, ButtonGroup `isAttached`, AvatarGroup `isGrid`     | `iconOnly`, `attached`, `grid`                          |
+  | Badge `isDot`, `isInvisible`, `isOneChar`                               | `dot`, `invisible`, `oneChar`                           |
+  | Progress `isIndeterminate`, Skeleton `isLoaded`, Table `isHeaderSticky` | `indeterminate`, `loaded`, `stickyHeader`               |
+  | Select and Checkbox `error`, `helperText`, `errorText`                  | `invalid`, `description`, `errorMessage`                |
+  | message() `rounded`                                                     | `radius`                                                |
+  | `size="small" / "medium" / "large" / "xlarge"`                          | `size="sm" / "md" / "lg" / "xl"`                        |
+  | `isDisabled` on items (Dropdown, Tree, Steps, options)                  | `disabled`                                              |
+
+  `isDateUnavailable` keeps its name: it is a function, not a flag. Modal and Drawer take `open` instead of the required `isOpen`.
+
 ## 0.5.0
 
 ### Minor Changes
