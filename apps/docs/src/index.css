@@ -229,6 +229,9 @@ body {
 .self-style-done {
   display: inline-block;
 }
+.self-style-raw::before {
+  content: attr(data-text);
+}
 .self-style-raw {
   position: absolute;
   inset: 0;

@@ -105,9 +105,8 @@ const Reveal = ({ children, className = "" }: { children: ReactNode; className?:
  */
 const SelfStyling = ({ children }: { children: string }) => (
   <span className="self-style relative inline-block">
-    <span aria-hidden="true" className="self-style-raw">
-      {children}
-    </span>
+    {/* drawn by CSS (::before), so the word is in the text only once */}
+    <span aria-hidden="true" className="self-style-raw" data-text={children} />
     <span className="self-style-done">{children}</span>
   </span>
 );
