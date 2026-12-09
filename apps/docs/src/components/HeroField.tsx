@@ -1,6 +1,6 @@
 // The landing hero's background: a field of plain, unstyled HTML controls.
 // Where the cursor is, they turn into styled ones (a spotlight masks the
-// styled copy in and the raw copy out), and a click sends a ring outwards
+// styled copy in and the raw copy out), and a click sends a ring outwards (several can be in flight)
 // that styles everything it passes and flips switches and checkboxes.
 //
 // Purely decorative: aria-hidden and inert. No library, no canvas: two DOM
@@ -149,6 +149,9 @@ const RING_SPEED = 0.55; // px per ms
 // the styled band trailing the ring (keep in step with --trail in index.css):
 // each control stays styled for about a second, then fades back
 const RING_WIDTH = 600;
+// rings in flight at once (keep in step with --rr0…--rr3 in index.css); a click
+// past that reuses the oldest
+const RINGS = 4;
 
 /**
  * @param area the element that receives pointer events (the hero section).
@@ -174,14 +177,14 @@ export default function HeroField({ area }: { area: RefObject<HTMLElement | null
     let tx = x;
     let ty = y;
     let following = false;
-    let ring: { x: number; y: number; t0: number } | null = null;
+    const rings: ({ x: number; y: number; t0: number } | null)[] = Array(RINGS).fill(null);
     let frame = 0;
     let visible = true;
     const t0 = performance.now();
 
     set("--x", x);
     set("--y", y);
-    set("--rr", -2000);
+    for (let i = 0; i < RINGS; i++) set(`--rr${i}`, -2000);
     if (reduce) return;
 
     const tick = (now: number) => {
@@ -194,16 +197,15 @@ export default function HeroField({ area }: { area: RefObject<HTMLElement | null
       y += (ty - y) * 0.14;
       set("--x", x);
       set("--y", y);
-      if (ring) {
+      rings.forEach((ring, i) => {
+        if (!ring) return;
         const rr = (now - ring.t0) * RING_SPEED;
-        set("--rx", ring.x);
-        set("--ry", ring.y);
-        set("--rr", rr);
+        set(`--rr${i}`, rr);
         if (rr > Math.hypot(width, height) + RING_WIDTH) {
-          ring = null;
-          set("--rr", -2000);
+          rings[i] = null;
+          set(`--rr${i}`, -2000);
         }
-      }
+      });
       frame = visible ? requestAnimationFrame(tick) : 0;
     };
     frame = requestAnimationFrame(tick);
@@ -226,7 +228,13 @@ export default function HeroField({ area }: { area: RefObject<HTMLElement | null
       // clicks on links and buttons in the hero do their own thing
       if ((e.target as Element).closest("a, button, input, [role=button]")) return;
       const { px, py } = local(e);
-      ring = { x: px, y: py, t0: performance.now() };
+      // a free slot, else the ring that has travelled furthest
+      let slot = rings.indexOf(null);
+      if (slot < 0) slot = rings.reduce((old, r, i) => (r!.t0 < rings[old]!.t0 ? i : old), 0);
+      rings[slot] = { x: px, y: py, t0: performance.now() };
+      set(`--rx${slot}`, px);
+      set(`--ry${slot}`, py);
+      set(`--rr${slot}`, 0);
       // flip switches, checkboxes and sliders as the ring reaches them
       const all = el.querySelectorAll<HTMLElement>(".field-cell");
       const half = all.length / 2;

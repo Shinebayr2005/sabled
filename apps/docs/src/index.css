@@ -325,9 +325,18 @@ body {
 .hero-field {
   --x: 70%;
   --y: 50%;
-  --rx: 0px;
-  --ry: 0px;
-  --rr: -2000px;
+  --rx0: 0px;
+  --ry0: 0px;
+  --rr0: -2000px;
+  --rx1: 0px;
+  --ry1: 0px;
+  --rr1: -2000px;
+  --rx2: 0px;
+  --ry2: 0px;
+  --rr2: -2000px;
+  --rx3: 0px;
+  --ry3: 0px;
+  --rr3: -2000px;
   --trail: 560px;
   --spot: 230px;
   /* quieter on the left, where the headline is, and towards the bottom */
@@ -350,11 +359,32 @@ body {
       transparent 75%
     ),
     radial-gradient(
-      circle at var(--rx) var(--ry),
-      transparent calc(var(--rr) - var(--trail)),
-      color-mix(in oklab, var(--d-accent) 10%, transparent) calc(var(--rr) - 80px),
-      color-mix(in oklab, var(--d-accent) 22%, transparent) var(--rr),
-      transparent calc(var(--rr) + 6px)
+      circle at var(--rx0) var(--ry0),
+      transparent calc(var(--rr0) - var(--trail)),
+      color-mix(in oklab, var(--d-accent) 10%, transparent) calc(var(--rr0) - 80px),
+      color-mix(in oklab, var(--d-accent) 22%, transparent) var(--rr0),
+      transparent calc(var(--rr0) + 6px)
+    ),
+    radial-gradient(
+      circle at var(--rx1) var(--ry1),
+      transparent calc(var(--rr1) - var(--trail)),
+      color-mix(in oklab, var(--d-accent) 10%, transparent) calc(var(--rr1) - 80px),
+      color-mix(in oklab, var(--d-accent) 22%, transparent) var(--rr1),
+      transparent calc(var(--rr1) + 6px)
+    ),
+    radial-gradient(
+      circle at var(--rx2) var(--ry2),
+      transparent calc(var(--rr2) - var(--trail)),
+      color-mix(in oklab, var(--d-accent) 10%, transparent) calc(var(--rr2) - 80px),
+      color-mix(in oklab, var(--d-accent) 22%, transparent) var(--rr2),
+      transparent calc(var(--rr2) + 6px)
+    ),
+    radial-gradient(
+      circle at var(--rx3) var(--ry3),
+      transparent calc(var(--rr3) - var(--trail)),
+      color-mix(in oklab, var(--d-accent) 10%, transparent) calc(var(--rr3) - 80px),
+      color-mix(in oklab, var(--d-accent) 22%, transparent) var(--rr3),
+      transparent calc(var(--rr3) + 6px)
     );
 }
 
@@ -369,16 +399,37 @@ body {
   user-select: none;
 }
 
-/* The styled copy shows inside the spotlight and the ring... */
+/* The styled copy shows inside the spotlight and each ring (up to 4 at once, see HeroField)... */
 .field-styled {
   mask-image:
     radial-gradient(circle var(--spot) at var(--x) var(--y), #000 62%, transparent 82%),
     radial-gradient(
-      circle at var(--rx) var(--ry),
-      transparent calc(var(--rr) - var(--trail)),
-      #000 calc(var(--rr) - var(--trail) * 0.6),
-      #000 var(--rr),
-      transparent calc(var(--rr) + 14px)
+      circle at var(--rx0) var(--ry0),
+      transparent calc(var(--rr0) - var(--trail)),
+      #000 calc(var(--rr0) - var(--trail) * 0.6),
+      #000 var(--rr0),
+      transparent calc(var(--rr0) + 14px)
+    ),
+    radial-gradient(
+      circle at var(--rx1) var(--ry1),
+      transparent calc(var(--rr1) - var(--trail)),
+      #000 calc(var(--rr1) - var(--trail) * 0.6),
+      #000 var(--rr1),
+      transparent calc(var(--rr1) + 14px)
+    ),
+    radial-gradient(
+      circle at var(--rx2) var(--ry2),
+      transparent calc(var(--rr2) - var(--trail)),
+      #000 calc(var(--rr2) - var(--trail) * 0.6),
+      #000 var(--rr2),
+      transparent calc(var(--rr2) + 14px)
+    ),
+    radial-gradient(
+      circle at var(--rx3) var(--ry3),
+      transparent calc(var(--rr3) - var(--trail)),
+      #000 calc(var(--rr3) - var(--trail) * 0.6),
+      #000 var(--rr3),
+      transparent calc(var(--rr3) + 14px)
     );
 }
 /* ...and the raw copy everywhere else */
@@ -387,11 +438,32 @@ body {
   mask-image:
     radial-gradient(circle var(--spot) at var(--x) var(--y), transparent 62%, #000 82%),
     radial-gradient(
-      circle at var(--rx) var(--ry),
-      #000 calc(var(--rr) - var(--trail)),
-      transparent calc(var(--rr) - var(--trail) * 0.6),
-      transparent var(--rr),
-      #000 calc(var(--rr) + 14px)
+      circle at var(--rx0) var(--ry0),
+      #000 calc(var(--rr0) - var(--trail)),
+      transparent calc(var(--rr0) - var(--trail) * 0.6),
+      transparent var(--rr0),
+      #000 calc(var(--rr0) + 14px)
+    ),
+    radial-gradient(
+      circle at var(--rx1) var(--ry1),
+      #000 calc(var(--rr1) - var(--trail)),
+      transparent calc(var(--rr1) - var(--trail) * 0.6),
+      transparent var(--rr1),
+      #000 calc(var(--rr1) + 14px)
+    ),
+    radial-gradient(
+      circle at var(--rx2) var(--ry2),
+      #000 calc(var(--rr2) - var(--trail)),
+      transparent calc(var(--rr2) - var(--trail) * 0.6),
+      transparent var(--rr2),
+      #000 calc(var(--rr2) + 14px)
+    ),
+    radial-gradient(
+      circle at var(--rx3) var(--ry3),
+      #000 calc(var(--rr3) - var(--trail)),
+      transparent calc(var(--rr3) - var(--trail) * 0.6),
+      transparent var(--rr3),
+      #000 calc(var(--rr3) + 14px)
     );
   mask-composite: intersect;
   -webkit-mask-composite: source-in;
