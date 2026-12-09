@@ -6,6 +6,7 @@ import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import { useDismiss } from "../../hooks/useDismiss";
 import { useFloating, type FloatingPlacement } from "../../hooks/useFloating";
+import { usePresence } from "../../hooks/usePresence";
 import { itemDisabled, renamed } from "../../utils/deprecate";
 
 export type DropdownPlacement = FloatingPlacement;
@@ -126,7 +127,8 @@ const Dropdown: React.FC<DropdownProps> = ({
   const itemRefs = useRef(new Map<string, HTMLDivElement>());
   const id = useId();
   const triggerId = `${id}-trigger`;
-  const { style, side } = useFloating(triggerRef, menuRef, visible, placement, offset);
+  const presence = usePresence(visible);
+  const { style, side } = useFloating(triggerRef, menuRef, presence.mounted, placement, offset);
 
   // flat list of actionable items, in order, for keyboard movement
   const actions: DropdownAction[] = items.flatMap((i) =>
@@ -323,11 +325,12 @@ const Dropdown: React.FC<DropdownProps> = ({
       onKeyDown={onTriggerKeyDown}
     >
       {child}
-      {visible && (
+      {presence.mounted && (
         <Portal>
           <div
             ref={menuRef}
             id={id}
+            data-state={presence.state}
             role="menu"
             tabIndex={-1}
             aria-label={ariaLabel}
@@ -335,7 +338,7 @@ const Dropdown: React.FC<DropdownProps> = ({
             data-side={side}
             onKeyDown={onMenuKeyDown}
             className={cx(
-              "sb sb-dropdown z-[1050] min-w-48 max-w-[min(20rem,calc(100vw-1rem))] rounded-xl border border-default-200 bg-content1 p-1 text-small shadow-lg outline-none",
+              "sb sb-float z-[1050] min-w-48 max-w-[min(20rem,calc(100vw-1rem))] rounded-xl border border-default-200 bg-content1 p-1 text-small shadow-lg outline-none",
               className,
               classNames?.menu,
             )}

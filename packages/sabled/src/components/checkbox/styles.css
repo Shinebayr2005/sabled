@@ -3,3 +3,24 @@
 @reference "../../styles/theme.css";
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "./";
+
+/* The tick draws itself in when checked; the dash fades in when indeterminate. */
+.sb-checkbox-tick path {
+  stroke-dasharray: 14;
+  stroke-dashoffset: 14;
+  transition: stroke-dashoffset 200ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+.sb-checkbox input:checked:not(:indeterminate) ~ .sb-checkbox-tick path {
+  stroke-dashoffset: 0;
+}
+.sb-checkbox-dash {
+  opacity: 0;
+  scale: 0.5;
+  transition:
+    opacity 150ms,
+    scale 150ms;
+}
+.sb-checkbox input:indeterminate ~ .sb-checkbox-dash {
+  opacity: 1;
+  scale: 1;
+}

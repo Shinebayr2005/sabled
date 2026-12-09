@@ -1,6 +1,6 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React, { forwardRef } from "react";
+import React, { forwardRef, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import type { SbColor, SbSize } from "../../utils/props";
@@ -89,13 +89,25 @@ const radiusClass: Record<PaginationRadius, string> = {
   lg: "rounded-lg",
   full: "rounded-full",
 };
-const activeClass: Record<PaginationColor, string> = {
-  default: "bg-default-700 text-default-50",
-  primary: "bg-primary text-primary-foreground",
-  secondary: "bg-secondary text-secondary-foreground",
-  success: "bg-success text-success-foreground",
-  warning: "bg-warning text-warning-foreground",
-  danger: "bg-danger text-danger-foreground",
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+// The current page's colour is a separate cursor that slides between pages;
+// the current button only takes the text colour.
+const cursorClass: Record<PaginationColor, string> = {
+  default: "bg-default-700",
+  primary: "bg-primary",
+  secondary: "bg-secondary",
+  success: "bg-success",
+  warning: "bg-warning",
+  danger: "bg-danger",
+};
+const activeText: Record<PaginationColor, string> = {
+  default: "text-default-50",
+  primary: "text-primary-foreground",
+  secondary: "text-secondary-foreground",
+  success: "text-success-foreground",
+  warning: "text-warning-foreground",
+  danger: "text-danger-foreground",
 };
 const variantClass: Record<PaginationVariant, string> = {
   flat: "bg-default-100 hover:bg-default-200",
@@ -162,6 +174,39 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
   };
   const jump = siblings * 2 + 1;
 
+  // place the cursor on the current page's button; slide only after first paint
+  const listRef = useRef<HTMLUListElement>(null);
+  const [cursor, setCursor] = useState<React.CSSProperties | null>(null);
+  const [animate, setAnimate] = useState(false);
+  useIsomorphicLayoutEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const place = () => {
+      const el = list.querySelector<HTMLElement>("[aria-current='page']");
+      setCursor(
+        el
+          ? {
+              left: el.offsetLeft,
+              top: el.offsetTop,
+              width: el.offsetWidth,
+              height: el.offsetHeight,
+            }
+          : null,
+      );
+    };
+    place();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(place);
+    ro.observe(list);
+    return () => ro.disconnect();
+  }, [page, pages, siblings, boundaries, size, variant, isCompact, showControls]);
+  useEffect(() => {
+    if (cursor && !animate) {
+      const f = requestAnimationFrame(() => setAnimate(true));
+      return () => cancelAnimationFrame(f);
+    }
+  }, [cursor, animate]);
+
   const base = cx(
     "inline-flex items-center justify-center px-2 font-medium tabular-nums outline-none transition-colors",
     "focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
@@ -174,13 +219,29 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
   return (
     <nav ref={ref} aria-label={ariaLabel} className={cx("sb", className, classNames?.base)}>
       <ul
+        ref={listRef}
         className={cx(
-          "m-0 flex list-none items-center p-0",
+          "relative m-0 flex list-none items-center p-0",
           !isCompact && "flex-wrap",
           isCompact ? cx("isolate overflow-hidden", radiusClass[radius]) : "gap-1",
           isCompact && variant === "outlined" && "[&>li:not(:first-child)>*]:-ml-0.5",
         )}
       >
+        {cursor && (
+          <li
+            aria-hidden
+            role="presentation"
+            className={cx(
+              "pointer-events-none absolute z-[1]",
+              animate &&
+                "transition-[left,top,width] duration-300 ease-out motion-reduce:transition-none",
+              isCompact ? "rounded-none" : radiusClass[radius],
+              cursorClass[color],
+              classNames?.cursor,
+            )}
+            style={cursor}
+          />
+        )}
         {showControls && (
           <li>
             <button
@@ -235,7 +296,8 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
                 onClick={() => go(it)}
                 className={cx(
                   base,
-                  current ? cx(activeClass[color], classNames?.cursor) : idle,
+                  // the cursor slides over the other pages; the current number sits above it
+                  current ? cx("relative z-[2]", activeText[color]) : idle,
                   classNames?.item,
                 )}
               >

@@ -2,7 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
 import { cx } from "../../utils/cx";
-import { renamed } from "../../utils/deprecate";
+import { renamed, warnOnce } from "../../utils/deprecate";
 
 export type SkeletonAnimation = "pulse" | "wave" | "none";
 export type SkeletonRadius = "none" | "sm" | "md" | "lg" | "full";
@@ -20,7 +20,7 @@ export interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {
    * Without it, size the block with `className` or wrap the content it stands for.
    */
   lines?: number;
-  /** A circle, e.g. for an avatar. Size it with `className` (`size-10`). */
+  /** @deprecated Use `radius="full"` with a square size (`className="size-10"`). Removed in 1.0. */
   circle?: boolean;
   animation?: SkeletonAnimation;
   radius?: SkeletonRadius;
@@ -54,7 +54,7 @@ const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
       loaded: rawIsLoaded = false,
       isLoaded: legacyIsLoaded,
       lines,
-      circle = false,
+      circle: legacyCircle,
       animation = "pulse",
       radius,
       label = "Loading",
@@ -66,6 +66,12 @@ const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
     ref,
   ) => {
     const isLoaded = renamed("Skeleton", "isLoaded", "loaded", legacyIsLoaded, rawIsLoaded);
+    if (legacyCircle !== undefined)
+      warnOnce(
+        "Skeleton.circle",
+        'Skeleton: `circle` is deprecated, use `radius="full"` with a square size. It will be removed in 1.0.',
+      );
+    const circle = !!legacyCircle;
     if (isLoaded) return <>{children}</>;
 
     // One announcement is enough: extra blocks can pass label="" to stay silent.

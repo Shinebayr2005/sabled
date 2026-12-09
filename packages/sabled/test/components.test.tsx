@@ -171,11 +171,11 @@ describe("axe helper", () => {
 });
 
 describe("Checkbox color", () => {
-  // Native checkboxes ignore `color`; the checked fill comes from accent-color.
+  // The box is drawn by sabled (appearance-none); the colour fills it once checked.
   it.each([
-    ["primary", "accent-primary"],
-    ["success", "accent-success-500"],
-    ["danger", "accent-danger-500"],
+    ["primary", "checked:bg-primary"],
+    ["success", "checked:bg-success"],
+    ["danger", "checked:bg-danger"],
   ] as const)("%s uses %s", (color, cls) => {
     render(<Checkbox label="x" color={color} />);
     expect(screen.getByRole("checkbox")).toHaveClass(cls);
@@ -183,7 +183,7 @@ describe("Checkbox color", () => {
 
   it("invalid state overrides color", () => {
     render(<Checkbox label="x" color="success" invalid />);
-    expect(screen.getByRole("checkbox")).toHaveClass("accent-danger-500");
+    expect(screen.getByRole("checkbox")).toHaveClass("checked:bg-danger");
   });
 });
 

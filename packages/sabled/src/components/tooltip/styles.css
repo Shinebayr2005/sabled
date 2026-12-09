@@ -168,7 +168,7 @@
 }
 
 .tooltip-fade-exit {
-  animation: tooltip-fade-exit 200ms ease-in;
+  animation: tooltip-fade-exit 200ms ease-in forwards;
 }
 
 .tooltip-scale-enter {
@@ -176,7 +176,7 @@
 }
 
 .tooltip-scale-exit {
-  animation: tooltip-scale-exit 200ms ease-in;
+  animation: tooltip-scale-exit 200ms ease-in forwards;
 }
 
 .tooltip-slide-up-enter {
@@ -184,7 +184,7 @@
 }
 
 .tooltip-slide-up-exit {
-  animation: tooltip-slide-up-exit 200ms ease-in;
+  animation: tooltip-slide-up-exit 200ms ease-in forwards;
 }
 
 .tooltip-slide-down-enter {
@@ -192,7 +192,7 @@
 }
 
 .tooltip-slide-down-exit {
-  animation: tooltip-slide-down-exit 200ms ease-in;
+  animation: tooltip-slide-down-exit 200ms ease-in forwards;
 }
 
 .tooltip-slide-left-enter {
@@ -200,7 +200,7 @@
 }
 
 .tooltip-slide-left-exit {
-  animation: tooltip-slide-left-exit 200ms ease-in;
+  animation: tooltip-slide-left-exit 200ms ease-in forwards;
 }
 
 .tooltip-slide-right-enter {
@@ -208,7 +208,7 @@
 }
 
 .tooltip-slide-right-exit {
-  animation: tooltip-slide-right-exit 200ms ease-in;
+  animation: tooltip-slide-right-exit 200ms ease-in forwards;
 }
 
 .tooltip-bounce-enter {
@@ -216,7 +216,7 @@
 }
 
 .tooltip-bounce-exit {
-  animation: tooltip-bounce-exit 200ms ease-in;
+  animation: tooltip-bounce-exit 200ms ease-in forwards;
 }
 
 /* Tooltip Transform Origins for better animations */

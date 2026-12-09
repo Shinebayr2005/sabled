@@ -14,7 +14,8 @@ import { useFormField } from "../form/context";
 import { useLatest } from "../../hooks/useLatest";
 import { toLegacySize, type SbLegacySize, type SbSize } from "../../utils/props";
 import Portal from "../../utils/Portal";
-import { useAnchorRect } from "../../hooks/useAnchorRect";
+import { useFloating } from "../../hooks/useFloating";
+import { usePresence } from "../../hooks/usePresence";
 import { legacySize, renamed, renamedValue } from "../../utils/deprecate";
 import { SELECT_RENAMES } from "../../utils/renames";
 import { fieldClasses, fieldRing } from "../../utils/fieldStyles";
@@ -207,17 +208,20 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const anchorRect = useAnchorRect(comboboxRef, isOpen);
-  // Open upwards when there isn't room below (placement "auto"), derived from
-  // the trigger's position on every render instead of stored in state.
-  const dropdownPosition: "top" | "bottom" =
-    placement !== "auto"
-      ? placement
-      : anchorRect &&
-          window.innerHeight - anchorRect.bottom < maxHeight &&
-          anchorRect.top > window.innerHeight - anchorRect.bottom
-        ? "top"
-        : "bottom";
+  // Busy: nothing can be picked until the options have arrived.
+  if (loading && isOpen) setIsOpen(false);
+  // A search only lasts while the list is open.
+  if (!isOpen && searchTerm) setSearchTerm("");
+  // Stays mounted while the leave animation plays. Positioned under the
+  // trigger (flipped above when there's no room) from the scroll listener.
+  const presence = usePresence(isOpen);
+  const { style: floatStyle, side } = useFloating(
+    comboboxRef,
+    dropdownRef,
+    presence.mounted,
+    placement === "top" ? "top-start" : "bottom-start",
+    4,
+  );
 
   // Get current value (controlled or uncontrolled)
   const currentValue = isControlled ? value : internalValue;
@@ -267,6 +271,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
     (optionValue: string | number) => {
       let newValue: string | number | (string | number)[];
 
+      if (loading) return;
       if (multiple) {
         const currentArray = Array.isArray(currentValue) ? currentValue : [];
         const index = currentArray.indexOf(optionValue);
@@ -300,6 +305,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
       if (disabled) return;
+      if (loading && e.key !== "Tab") return;
 
       switch (e.key) {
         case "ArrowDown":
@@ -331,7 +337,8 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
           break;
         case "Home":
         case "End":
-          if (isOpen && filteredOptions.length > 0) {
+          // in the search box these move the caret
+          if (isOpen && !searchable && filteredOptions.length > 0) {
             e.preventDefault();
             setHighlightedIndex(e.key === "Home" ? 0 : filteredOptions.length - 1);
           }
@@ -345,7 +352,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
           break;
       }
     },
-    [disabled, isOpen, highlightedIndex, filteredOptions, handleSelect],
+    [disabled, loading, searchable, isOpen, highlightedIndex, filteredOptions, handleSelect],
   );
 
   // Handle click outside
@@ -392,14 +399,11 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
   );
 
   const handleToggle = useCallback(() => {
-    if (!disabled) {
-      setIsOpen(!isOpen);
-      if (!isOpen && searchable) {
-        // Focus search input when opening
-        setTimeout(() => inputRef.current?.focus(), 0);
-      }
-    }
-  }, [disabled, isOpen, searchable]);
+    if (disabled || loading) return;
+    // searchable: the search box is the field itself, so keep focus in it
+    if (searchable) inputRef.current?.focus();
+    setIsOpen(!isOpen);
+  }, [disabled, loading, isOpen, searchable]);
 
   // Check if option is selected
   const isOptionSelected = useCallback(
@@ -417,29 +421,15 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
     ? Array.isArray(currentValue) && currentValue.length > 0
     : Boolean(currentValue);
 
-  // Calculate dropdown positioning and width
+  // Width of the list; its position comes from useFloating.
   const getDropdownStyles = () => {
-    // Portalled to <body> and positioned against the trigger, so it can't be
-    // clipped by overflow-hidden ancestors (cards, tables, modals).
-    const styles: React.CSSProperties = { maxHeight, position: "fixed" };
-    const triggerWidth = anchorRect ? `${anchorRect.width}px` : undefined;
-
-    if (anchorRect) {
-      styles.left = anchorRect.left;
-      if (dropdownPosition === "top") {
-        styles.bottom = window.innerHeight - anchorRect.top + 4;
-      } else {
-        styles.top = anchorRect.bottom + 4;
-      }
-    } else {
-      styles.visibility = "hidden";
-    }
-
-    // Handle width
+    const styles: React.CSSProperties = { ...floatStyle, maxHeight };
+    const w = comboboxRef.current?.offsetWidth;
+    const triggerWidth = w ? `${w}px` : undefined;
     if (dropdownWidth === "auto") {
       styles.minWidth = triggerWidth;
       styles.width = "max-content";
-      styles.maxWidth = "400px";
+      styles.maxWidth = "min(400px, calc(100vw - 16px))";
     } else if (typeof dropdownWidth === "number") {
       styles.width = `${dropdownWidth}px`;
     } else if (typeof dropdownWidth === "string" && dropdownWidth !== "full") {
@@ -447,61 +437,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
     } else {
       styles.width = triggerWidth;
     }
-
     return styles;
-  };
-
-  // Get search input styling to match the Input component exactly
-  const getSearchInputClasses = () => {
-    // Use Input component's sizing system
-    const sizeClasses = {
-      small: {
-        input: "py-1.5 text-sm min-h-8",
-        endEdge: "pr-3",
-        startPadding: "pl-9",
-        endPadding: "pr-9",
-      },
-      medium: {
-        input: "py-2 text-sm min-h-10",
-        endEdge: "pr-3",
-        startPadding: "pl-10",
-        endPadding: "pr-10",
-      },
-      large: {
-        input: "py-3 text-base min-h-12",
-        endEdge: "pr-4",
-        startPadding: "pl-12",
-        endPadding: "pr-12",
-      },
-    };
-
-    // Use Input component's radius system
-    const radiusClasses = {
-      none: "rounded-none",
-      sm: "rounded-sm",
-      md: "rounded-md",
-      lg: "rounded-lg",
-      full: "rounded-full",
-    };
-
-    const currentColor = error ? "danger" : color;
-
-    return `
-      w-full
-      font-medium
-      placeholder-default-500
-      transition-all duration-200
-      focus:outline-none
-      disabled:opacity-50 disabled:cursor-not-allowed
-      ${sizeClasses[size].input}
-      ${sizeClasses[size].startPadding}
-      ${searchTerm ? sizeClasses[size].endPadding : sizeClasses[size].endEdge}
-      ${radiusClasses.md}
-      ${fieldClasses(currentColor, "faded", false)}
-      ${fieldRing[currentColor]}
-    `
-      .replace(/\s+/g, " ")
-      .trim();
   };
 
   const labelColor = error
@@ -531,6 +467,27 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
     return styles;
   };
 
+  // ARIA for the combobox: the trigger itself, or the search box inside it
+  const comboProps = {
+    role: "combobox",
+    onKeyDown: handleKeyDown,
+    "aria-expanded": isOpen,
+    "aria-haspopup": "listbox" as const,
+    "aria-controls": isOpen ? listboxId : undefined,
+    "aria-activedescendant":
+      isOpen && highlightedIndex >= 0 ? optionId(highlightedIndex) : undefined,
+    "aria-label": ariaLabel,
+    "aria-labelledby": label && !ariaLabel ? labelId : undefined,
+    "aria-describedby":
+      [ariaDescribedBy, helperText || errorText ? helperId : undefined].filter(Boolean).join(" ") ||
+      undefined,
+    "aria-invalid": error || undefined,
+    "aria-required": isRequired || undefined,
+    "aria-disabled": disabled || undefined,
+    "aria-busy": loading || undefined,
+    id: baseId,
+  };
+
   return (
     <div
       className={`sb relative ${fullWidth ? "w-full" : "inline-block"} ${classNames?.base ?? ""}`}
@@ -555,6 +512,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
       <div
         className={`
           ${sizeClasses[size]}
+          ${searchable ? "cursor-text" : ""}
           ${fieldClasses(error ? "danger" : color, variant, focused || isOpen)}
           ${variant === "underlined" ? "rounded-none" : `rounded-md ${fieldRing[error ? "danger" : color]}`}
           transition-all duration-200
@@ -569,27 +527,8 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
         onClick={handleToggle}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
-        onKeyDown={handleKeyDown}
-        tabIndex={disabled ? -1 : 0}
         ref={comboboxRef}
-        role="combobox"
-        aria-expanded={isOpen}
-        aria-haspopup="listbox"
-        aria-controls={isOpen ? listboxId : undefined}
-        aria-activedescendant={
-          isOpen && highlightedIndex >= 0 ? optionId(highlightedIndex) : undefined
-        }
-        aria-label={ariaLabel}
-        aria-labelledby={label && !ariaLabel ? labelId : undefined}
-        aria-describedby={
-          [ariaDescribedBy, helperText || errorText ? helperId : undefined]
-            .filter(Boolean)
-            .join(" ") || undefined
-        }
-        aria-invalid={error || undefined}
-        aria-required={isRequired || undefined}
-        aria-disabled={disabled || undefined}
-        id={baseId}
+        {...(searchable ? {} : { ...comboProps, tabIndex: disabled ? -1 : 0 })}
       >
         <span
           className={`flex-1 truncate ${displayValue ? "text-default-900" : "text-default-600"} ${classNames?.value ?? ""}`}
@@ -617,6 +556,23 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
               </svg>
               <span className="truncate">Loading...</span>
             </div>
+          ) : searchable ? (
+            <input
+              ref={inputRef}
+              {...comboProps}
+              type="text"
+              autoComplete="off"
+              disabled={disabled}
+              // open: what was typed (the current choice shows as the hint);
+              // closed: the current choice
+              value={isOpen ? searchTerm : displayValue}
+              placeholder={isOpen && displayValue ? displayValue : placeholder}
+              onChange={(e) => {
+                setSearchTerm(e.target.value);
+                if (!isOpen) setIsOpen(true);
+              }}
+              className="w-full min-w-0 truncate bg-transparent p-0 text-inherit outline-none placeholder:text-default-500"
+            />
           ) : (
             <span className="truncate" title={displayValue}>
               {displayValue || placeholder}
@@ -689,80 +645,20 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
         </div>
       </div>
 
-      {isOpen && (
+      {presence.mounted && (
         <Portal>
           <div
             ref={dropdownRef}
-            className={`sb z-[1050] bg-content1 border border-default-200 rounded-lg shadow-xl overflow-hidden backdrop-blur-sm transform transition-all duration-200 ease-out ${
-              isOpen ? "opacity-100 translate-y-0 scale-100" : "opacity-0 -translate-y-1 scale-95"
-            } ${dropdownClassName} ${classNames?.listbox ?? ""}`}
+            data-state={presence.state}
+            data-side={side}
+            className={`sb sb-float z-[1050] flex flex-col bg-content1 border border-default-200 rounded-lg shadow-xl overflow-hidden ${dropdownClassName} ${classNames?.listbox ?? ""}`}
             style={getDropdownStyles()}
             id={listboxId}
             role="listbox"
             aria-multiselectable={multiple}
             aria-labelledby={label ? labelId : undefined}
           >
-            {searchable && (
-              <div className="p-3 border-b border-default-100 bg-default-50/30">
-                <div className="relative flex items-center">
-                  <div
-                    className={`absolute left-3 flex items-center justify-center text-default-500 pointer-events-none z-10 ${
-                      size === "small" ? "text-sm" : size === "medium" ? "text-sm" : "text-base"
-                    }`}
-                  >
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                      />
-                    </svg>
-                  </div>
-                  <input
-                    ref={inputRef}
-                    type="text"
-                    placeholder="Search options..."
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                    className={`sb ${getSearchInputClasses()}`}
-                    onKeyDown={(e) => {
-                      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-                        e.preventDefault();
-                        handleKeyDown(e);
-                      }
-                    }}
-                  />
-                  {searchTerm && (
-                    <div className="absolute right-3 flex items-center justify-center z-10">
-                      <button
-                        type="button"
-                        onClick={() => setSearchTerm("")}
-                        className={`sb ${size === "small" ? "text-sm" : size === "medium" ? "text-sm" : "text-base"} text-default-400 hover:text-default-600 transition-colors p-0.5 rounded flex items-center justify-center`}
-                      >
-                        <svg
-                          width="16"
-                          height="16"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                        >
-                          <line x1="18" y1="6" x2="6" y2="18"></line>
-                          <line x1="6" y1="6" x2="18" y2="18"></line>
-                        </svg>
-                      </button>
-                    </div>
-                  )}
-                </div>
-              </div>
-            )}
-
-            <div
-              className="overflow-auto"
-              style={{ maxHeight: maxHeight - (searchable ? 70 : 0) }}
-              ref={listRef}
-            >
+            <div className="min-h-0 flex-1 overflow-auto" ref={listRef}>
               {filteredOptions.length === 0 ? (
                 <div className="px-4 py-8 text-center">
                   <svg
@@ -802,6 +698,8 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
                       ${classNames?.option ?? ""}
                     `}
                       onClick={() => !option.disabled && handleSelect(option.value)}
+                      // keep focus (and the caret) in the field
+                      onMouseDown={(e) => e.preventDefault()}
                       // Focus normally stays on the combobox (aria-activedescendant);
                       // if an option does get focus, Enter/Space choose it.
                       tabIndex={-1}

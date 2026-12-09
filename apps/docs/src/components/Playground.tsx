@@ -183,7 +183,7 @@ export const Playground = ({
 
   return (
     <div className="my-5 overflow-hidden rounded-xl border border-line">
-      <div className="grid lg:grid-cols-[1fr_17rem]">
+      <div className="grid lg:grid-cols-[minmax(0,1fr)_17rem]">
         <div
           className={`${dark ? "dark" : ""} relative flex flex-col`}
           data-theme={dark ? "dark" : "light"}

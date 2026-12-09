@@ -200,10 +200,12 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
       );
     place();
     if (typeof ResizeObserver === "undefined") return;
+    // the tabs themselves too: with fullWidth they grow while the list keeps its size
     const ro = new ResizeObserver(place);
     ro.observe(list);
+    tabRefs.current.forEach((tab) => ro.observe(tab));
     return () => ro.disconnect();
-  }, [selected, underlined, vertical, items.length]);
+  }, [selected, underlined, vertical, items.length, fullWidth, size, variant]);
   // no slide on first paint, only between tabs
   useEffect(() => {
     if (cursor && !animate) {
@@ -238,7 +240,8 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
   const listClass = cx(
     "relative flex",
     vertical ? "flex-col" : "flex-row",
-    fullWidth && !vertical && "w-full",
+    // without fullWidth the list hugs its tabs (it would stretch in the column otherwise)
+    !vertical && (fullWidth ? "w-full" : "self-start"),
     variant === "solid" && cx("bg-default-100 p-1", listRadius[radius]),
     variant === "outlined" && cx("border-2 border-default-200 p-1", listRadius[radius]),
     underlined && (vertical ? "border-l border-divider" : "border-b border-divider"),

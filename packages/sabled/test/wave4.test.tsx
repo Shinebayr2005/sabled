@@ -435,7 +435,8 @@ describe("DatePicker", () => {
     );
     await userEvent.keyboard("{ArrowRight}{Enter}");
     expect(onChange).toHaveBeenLastCalledWith(new Date(2026, 4, 2));
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    // gone once the leave animation has played
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(trigger).toHaveFocus();
     expect(trigger).toHaveAccessibleName("Check-in May 2, 2026");
     expect(document.querySelector('input[name="checkin"]')).toHaveValue("2026-05-02");
@@ -451,7 +452,8 @@ describe("DatePicker", () => {
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     expect(await axeViolations()).toEqual([]);
     await userEvent.keyboard("{Escape}");
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    // gone once the leave animation has played
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(trigger).toHaveFocus();
   });
 });

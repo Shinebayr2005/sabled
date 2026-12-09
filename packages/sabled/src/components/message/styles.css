@@ -3,3 +3,18 @@
 @reference "../../styles/theme.css";
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "./";
+
+/* showProgress: empties over `duration`, paused with the timer (inline play-state). */
+.sb-message-progress {
+  animation-name: sb-message-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@keyframes sb-message-progress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}

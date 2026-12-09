@@ -7,6 +7,12 @@ import { renamed } from "../../utils/deprecate";
 
 export type UploadStatus = "uploading" | "done" | "error";
 
+// Some systems hand over images with an empty type (webp, heic on Windows),
+// so the extension counts too.
+const IMAGE_EXT = /\.(png|jpe?g|gif|webp|avif|bmp|svg|ico|heic|heif)$/i;
+const isImage = (type: string | undefined, name: string) =>
+  (type ?? "").startsWith("image/") || IMAGE_EXT.test(name);
+
 export interface UploadFile {
   id: string;
   name: string;
@@ -230,7 +236,7 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
       if (
         !why &&
         listType === "picture" &&
-        file.type.startsWith("image/") &&
+        isImage(file.type, file.name) &&
         typeof URL.createObjectURL === "function"
       ) {
         url = URL.createObjectURL(file);
@@ -396,13 +402,17 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
                   classNames?.item,
                 )}
               >
-                {listType === "picture" && f.url && f.type.startsWith("image/") ? (
-                  <img src={f.url} alt="" className="size-10 shrink-0 rounded-md object-cover" />
+                {listType === "picture" && f.url && isImage(f.type, f.name) ? (
+                  <img
+                    src={f.url}
+                    alt=""
+                    className="size-14 shrink-0 rounded-md border border-default-200 object-cover"
+                  />
                 ) : (
                   <span
                     className={cx(
                       "flex shrink-0 items-center justify-center rounded-md",
-                      listType === "picture" ? "size-10 bg-default-100" : "",
+                      listType === "picture" ? "size-14 bg-default-100" : "",
                       failed ? "text-danger-600" : "text-default-500",
                     )}
                   >

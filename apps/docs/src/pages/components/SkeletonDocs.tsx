@@ -9,7 +9,7 @@ const ProfileCard = () => {
     <div className="flex w-full max-w-sm flex-col gap-4">
       <Card className="w-full p-4">
         <div className="flex items-center gap-3">
-          <Skeleton loaded={loaded} circle label="Loading profile">
+          <Skeleton loaded={loaded} radius="full" label="Loading profile">
             <Avatar name="Ada Lovelace" />
           </Skeleton>
           <div className="flex flex-1 flex-col gap-1.5">
@@ -37,7 +37,7 @@ const SkeletonDocs = () => (
       <Playground
         of="Skeleton"
         component={Skeleton as never}
-        include={["animation", "radius", "circle", "loaded"]}
+        include={["animation", "radius", "loaded"]}
         fixedProps={{ className: "w-fit", children: <Button color="primary">Get started</Button> }}
         fixedCode={['className="w-fit"']}
         childrenCode='<Button color="primary">Get started</Button>'
@@ -67,7 +67,7 @@ const SkeletonDocs = () => (
         to the others so a screen reader says “Loading” once.
       </p>
       <Example
-        code={`<Skeleton loaded={loaded} circle label="Loading profile">
+        code={`<Skeleton loaded={loaded} radius="full" label="Loading profile">
   <Avatar name="Ada Lovelace" />
 </Skeleton>
 <Skeleton loaded={loaded} label="" className="w-fit">
@@ -100,11 +100,11 @@ const SkeletonDocs = () => (
     <Section title="Shapes">
       <Example
         className="flex items-center gap-4"
-        code={`<Skeleton circle className="size-12" />
+        code={`<Skeleton radius="full" className="size-12" />
 <Skeleton radius="md" className="h-12 w-20" />
 <Skeleton radius="full" className="h-6 w-24" />`}
       >
-        <Skeleton circle className="size-12" label="" />
+        <Skeleton radius="full" className="size-12" label="" />
         <Skeleton radius="md" className="h-12 w-20" label="" />
         <Skeleton radius="full" className="h-6 w-24" label="" />
       </Example>

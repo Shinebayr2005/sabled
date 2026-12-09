@@ -254,7 +254,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     w-full
     font-medium
     placeholder-default-500
-    transition-all duration-200
+    transition-[color,background-color,border-color,box-shadow] duration-200
     focus:outline-none
     ${variant === "underlined" ? "" : fieldRing[currentColor]}
     disabled:opacity-50 disabled:cursor-not-allowed

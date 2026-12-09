@@ -14,7 +14,7 @@ describe("shared size names (sm/md/lg) everywhere", () => {
 
   it("Checkbox accepts sm/lg", () => {
     render(<Checkbox label="x" size="lg" />);
-    expect(screen.getByRole("checkbox")).toHaveClass("w-6", "h-6");
+    expect(screen.getByRole("checkbox")).toHaveClass("size-6");
   });
 
   it("Modal accepts xl", () => {
@@ -40,8 +40,8 @@ describe("full color set", () => {
         <Checkbox label="w" color="warning" />
       </>,
     );
-    expect(screen.getByLabelText("s")).toHaveClass("accent-secondary");
-    expect(screen.getByLabelText("w")).toHaveClass("accent-warning");
+    expect(screen.getByLabelText("s")).toHaveClass("checked:bg-secondary");
+    expect(screen.getByLabelText("w")).toHaveClass("checked:bg-warning");
   });
 
   it("Spinner supports secondary", () => {

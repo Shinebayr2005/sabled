@@ -1,6 +1,6 @@
 import React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Select, Tooltip } from "../src";
 
@@ -39,7 +39,8 @@ describe("Select dropdown portal", () => {
     await userEvent.click(screen.getByText("Pick"));
     await userEvent.click(await screen.findByRole("option", { name: "Vue" }));
     expect(onChange).toHaveBeenCalledWith("vue");
-    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    // gone once the leave animation has played
+    await waitFor(() => expect(screen.queryByRole("listbox")).not.toBeInTheDocument());
   });
 
   it("clicking outside closes it", async () => {
@@ -52,7 +53,8 @@ describe("Select dropdown portal", () => {
     await userEvent.click(screen.getByText("Pick"));
     await screen.findByRole("listbox");
     await userEvent.click(screen.getByRole("button", { name: "Elsewhere" }));
-    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    // gone once the leave animation has played
+    await waitFor(() => expect(screen.queryByRole("listbox")).not.toBeInTheDocument());
   });
 });
 

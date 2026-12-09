@@ -27,7 +27,6 @@ const MessageDocs = () => {
             "size",
             "radius",
             "showProgress",
-            "bordered",
             "closable",
           ]}
           initial={{ type: "success", text: "Changes saved" }}

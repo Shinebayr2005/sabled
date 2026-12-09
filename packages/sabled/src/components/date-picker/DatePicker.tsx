@@ -7,6 +7,7 @@ import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import { useDismiss } from "../../hooks/useDismiss";
 import { useFloating } from "../../hooks/useFloating";
+import { usePresence } from "../../hooks/usePresence";
 import Calendar, { type CalendarProps } from "./Calendar";
 import type { SbSize } from "../../utils/props";
 import { renamed, renamedValue } from "../../utils/deprecate";
@@ -174,7 +175,8 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
   const labelId = `${id}-label`;
   const valueId = `${id}-value`;
   const helperId = `${id}-helper`;
-  const { style } = useFloating(wrapperRef, panelRef, open, "bottom-start", 6);
+  const presence = usePresence(open);
+  const { style, side } = useFloating(wrapperRef, panelRef, presence.mounted, "bottom-start", 6);
 
   const close = (refocus: boolean) => {
     setOpen(false);
@@ -295,10 +297,12 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
           {helper}
         </p>
       )}
-      {open && (
+      {presence.mounted && (
         <Portal>
           <div
             ref={panelRef}
+            data-state={presence.state}
+            data-side={side}
             role="dialog"
             aria-label={typeof label === "string" ? `Choose ${label.toLowerCase()}` : "Choose date"}
             style={style}
@@ -309,7 +313,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
                 close(false);
             }}
             className={cx(
-              "sb z-[1050] rounded-xl border border-default-200 bg-content1 p-3 text-foreground shadow-lg",
+              "sb sb-float z-[1050] rounded-xl border border-default-200 bg-content1 p-3 text-foreground shadow-lg",
               classNames?.popover,
             )}
           >

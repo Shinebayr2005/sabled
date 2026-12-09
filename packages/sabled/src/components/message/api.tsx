@@ -33,6 +33,7 @@ interface MessageConfig {
   closable?: boolean;
   size?: "sm" | "md" | "lg" | "small" | "medium" | "large";
   showIcon?: boolean;
+  /** @deprecated Use `variant: "outlined"`. Removed in 1.0. */
   bordered?: boolean;
   radius?: "none" | "sm" | "md" | "lg" | "xl" | "full";
   /** @deprecated Use `radius`. Removed in 1.0. */
@@ -67,7 +68,15 @@ const VALID_POSITIONS: ValidPosition[] = [
 const defaultConfig: Required<
   Omit<
     MessageConfig,
-    "key" | "text" | "description" | "action" | "onClose" | "className" | "classNames" | "rounded"
+    | "key"
+    | "text"
+    | "description"
+    | "action"
+    | "onClose"
+    | "className"
+    | "classNames"
+    | "rounded"
+    | "bordered"
   >
 > = {
   type: "info",
@@ -77,7 +86,6 @@ const defaultConfig: Required<
   closable: true,
   size: "md",
   showIcon: true,
-  bordered: false,
   radius: "lg",
   maxCount: 5,
   pauseOnHover: true,

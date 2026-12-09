@@ -126,43 +126,55 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     const errorMessage = field.error ?? errorText;
     const helper = error && errorMessage ? errorMessage : helperText;
 
-    const sizeClasses = {
-      small: "w-4 h-4",
-      medium: "w-5 h-5",
-      large: "w-6 h-6",
+    const box = {
+      small: "size-4 rounded",
+      medium: "size-5 rounded-md",
+      large: "size-6 rounded-md",
+    }[size];
+    const text = { small: "text-sm", medium: "text-sm", large: "text-base" }[size];
+    // the label sits beside the box; helper text lines up under the label
+    const indent = { small: "ms-6", medium: "ms-7", large: "ms-8" }[size];
+
+    // filled box once checked (or indeterminate), with the mark drawn on top
+    const tone = error ? "danger" : color;
+    const fill: Record<string, string> = {
+      default:
+        "checked:border-default-800 checked:bg-default-800 indeterminate:border-default-800 indeterminate:bg-default-800",
+      primary:
+        "checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary",
+      secondary:
+        "checked:border-secondary checked:bg-secondary indeterminate:border-secondary indeterminate:bg-secondary",
+      success:
+        "checked:border-success checked:bg-success indeterminate:border-success indeterminate:bg-success",
+      warning:
+        "checked:border-warning checked:bg-warning indeterminate:border-warning indeterminate:bg-warning",
+      danger:
+        "checked:border-danger checked:bg-danger indeterminate:border-danger indeterminate:bg-danger",
     };
-
-    const getColorClasses = () => {
-      const baseColor = error ? "danger" : color;
-
-      // Native checkboxes take their checked color from `accent-color`, not `color`.
-      const colorMap = {
-        default: "accent-default-600 focus:ring-default-500/20 border-default-300",
-        primary: "accent-primary focus:ring-primary/20 border-default-300",
-        secondary: "accent-secondary focus:ring-secondary/20 border-default-300",
-        warning: "accent-warning focus:ring-warning/20 border-warning-300",
-        danger: "accent-danger-500 focus:ring-danger-500/20 border-danger-300",
-        success: "accent-success-500 focus:ring-success-500/20 border-success-300",
-      };
-
-      return colorMap[baseColor];
+    const mark: Record<string, string> = {
+      default: "text-default-50",
+      primary: "text-primary-foreground",
+      secondary: "text-secondary-foreground",
+      success: "text-success-foreground",
+      warning: "text-warning-foreground",
+      danger: "text-danger-foreground",
     };
 
     const helperColor = error ? "text-danger-600" : "text-default-500";
 
     return (
       <div className={`sb flex flex-col ${classNames?.base ?? ""}`}>
-        <div className="flex items-start">
-          <div className="flex items-center h-5">
+        <div className="flex items-center gap-2">
+          <span className="sb-checkbox relative inline-flex shrink-0">
             <input
               ref={innerRef}
               id={inputId}
               type="checkbox"
-              className={`sb 
-              ${sizeClasses[size]}
-              ${getColorClasses()}
-              ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}
-              rounded border-2 focus:ring-2 focus:ring-opacity-20 transition-all duration-200
+              className={`sb peer m-0 appearance-none border-2 bg-transparent outline-none transition-[background-color,border-color,box-shadow,scale] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:scale-90
+              ${box}
+              ${error ? "border-danger" : "border-default-300 hover:border-default-400"}
+              ${fill[tone]}
+              ${disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"}
               ${className} ${classNames?.input ?? ""}
             `}
               disabled={disabled}
@@ -178,29 +190,51 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
               }}
               {...props}
             />
-          </div>
+            {/* the tick draws itself in (styles.css); the dash shows when indeterminate */}
+            <svg
+              aria-hidden
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2.5}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className={`sb-checkbox-tick pointer-events-none absolute inset-0 m-auto size-[70%] ${mark[tone]}`}
+            >
+              <path d="M3.5 8.5l3 3 6-7" />
+            </svg>
+            <svg
+              aria-hidden
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2.5}
+              strokeLinecap="round"
+              className={`sb-checkbox-dash pointer-events-none absolute inset-0 m-auto size-[70%] ${mark[tone]}`}
+            >
+              <path d="M4 8h8" />
+            </svg>
+          </span>
 
           {label && (
-            <div className="ml-3">
-              <label
-                htmlFor={inputId}
-                className={`
-                text-sm font-medium cursor-pointer
-                ${disabled ? "opacity-50 cursor-not-allowed" : ""}
+            <label
+              htmlFor={inputId}
+              className={`
+                ${text} font-medium select-none
+                ${disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"}
                 ${error ? "text-danger-600" : "text-default-700"}
                 ${classNames?.label ?? ""}
               `}
-              >
-                {label}
-              </label>
-            </div>
+            >
+              {label}
+            </label>
           )}
         </div>
 
         {helper && (
           <p
             id={helperId}
-            className={`sb mt-1 text-sm ${helperColor} ${label ? "ml-8" : ""} ${classNames?.helper ?? ""}`}
+            className={`sb mt-1 text-sm ${helperColor} ${label ? indent : ""} ${classNames?.helper ?? ""}`}
           >
             {helper}
           </p>

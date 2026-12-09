@@ -6,6 +6,7 @@ import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import { useDismiss } from "../../hooks/useDismiss";
 import { useFloating, type FloatingPlacement } from "../../hooks/useFloating";
+import { usePresence } from "../../hooks/usePresence";
 import { renamed } from "../../utils/deprecate";
 
 export type PopoverPlacement = FloatingPlacement;
@@ -95,7 +96,8 @@ const Popover: React.FC<PopoverProps> = ({
   const panelRef = useRef<HTMLDivElement>(null);
   const id = useId();
   const titleId = `${id}-title`;
-  const { style, side } = useFloating(triggerRef, panelRef, visible, placement, offset);
+  const presence = usePresence(visible);
+  const { style, side } = useFloating(triggerRef, panelRef, presence.mounted, placement, offset);
   const hover = trigger === "hover";
 
   const focusTrigger = () =>
@@ -167,11 +169,12 @@ const Popover: React.FC<PopoverProps> = ({
       onBlur={onBlur}
     >
       {child}
-      {visible && (
+      {presence.mounted && (
         <Portal>
           <div
             ref={panelRef}
             id={id}
+            data-state={presence.state}
             role="dialog"
             aria-labelledby={title ? titleId : undefined}
             aria-label={title ? undefined : ariaLabel}
@@ -181,7 +184,7 @@ const Popover: React.FC<PopoverProps> = ({
             onMouseLeave={hover ? leave : undefined}
             onBlur={onBlur}
             className={cx(
-              "sb sb-popover z-[1050] max-w-[min(22rem,calc(100vw-1rem))] border border-default-200 bg-content1 text-small text-foreground shadow-lg outline-none",
+              "sb sb-float z-[1050] max-w-[min(22rem,calc(100vw-1rem))] border border-default-200 bg-content1 text-small text-foreground shadow-lg outline-none",
               radiusClass[radius],
               className,
               classNames?.base,

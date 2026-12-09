@@ -79,22 +79,19 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
           radio: "w-4 h-4",
           dot: "w-1.5 h-1.5",
           text: "text-sm",
-          spacing: "ml-2",
           container: "gap-2",
         },
         md: {
           radio: "w-5 h-5",
           dot: "w-2 h-2",
           text: "text-sm",
-          spacing: "ml-3",
-          container: "gap-3",
+          container: "gap-2",
         },
         lg: {
           radio: "w-6 h-6",
           dot: "w-2.5 h-2.5",
           text: "text-base",
-          spacing: "ml-3",
-          container: "gap-3",
+          container: "gap-2.5",
         },
       };
 
@@ -400,7 +397,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
 
     return (
       <div
-        className={`sb flex items-start ${sizeClasses.container} ${className} ${classNames?.base ?? ""}`}
+        className={`sb inline-flex items-start ${sizeClasses.container} ${className} ${classNames?.base ?? ""}`}
       >
         <div className="relative flex items-center flex-shrink-0">
           {/* Hidden native radio */}
@@ -456,7 +453,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
 
         {/* Label section */}
         {children && (
-          <div className={`${sizeClasses.spacing} flex-1 min-w-0`}>
+          <div className="min-w-0">
             <label
               htmlFor={inputId}
               className={`

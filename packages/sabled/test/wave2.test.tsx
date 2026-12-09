@@ -188,7 +188,8 @@ describe("Popover", () => {
     expect(trigger).toHaveAttribute("aria-controls", dialog.id);
     await waitFor(() => expect(screen.getByRole("button", { name: "Copy link" })).toHaveFocus());
     await userEvent.keyboard("{Escape}");
-    expect(screen.queryByRole("dialog")).toBeNull();
+    // gone once the leave animation has played
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(trigger).toHaveFocus();
   });
 
@@ -205,7 +206,8 @@ describe("Popover", () => {
     await userEvent.click(screen.getByRole("button", { name: "Inside" }));
     expect(screen.getByRole("dialog", { name: "Details" })).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Elsewhere" }));
-    expect(screen.queryByRole("dialog")).toBeNull();
+    // gone once the leave animation has played
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 });
 
@@ -247,7 +249,8 @@ describe("Dropdown", () => {
     expect(screen.getByRole("menuitem", { name: "Duplicate" })).toHaveFocus();
     await userEvent.keyboard("{Enter}");
     expect(onAction).toHaveBeenCalledWith("duplicate");
-    expect(screen.queryByRole("menu")).toBeNull();
+    // gone once the leave animation has played
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
     expect(screen.getByRole("button", { name: "Actions" })).toHaveFocus();
   });
 
@@ -259,7 +262,8 @@ describe("Dropdown", () => {
     );
     await userEvent.click(screen.getByRole("button", { name: "Actions" }));
     await userEvent.keyboard("{Escape}");
-    expect(screen.queryByRole("menu")).toBeNull();
+    // gone once the leave animation has played
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
     expect(screen.getByRole("button", { name: "Actions" })).toHaveFocus();
   });
 

@@ -2,7 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { useEffect, useState, useRef, useMemo } from "react";
 import { toLegacySize } from "../../utils/props";
-import { legacySize, renamed } from "../../utils/deprecate";
+import { legacySize, renamed, warnOnce } from "../../utils/deprecate";
 
 /** Inner parts of Message that `classNames` can style. */
 export type MessageSlot = "base" | "icon" | "title" | "description" | "action" | "closeButton";
@@ -24,11 +24,13 @@ export interface MessageProps {
   style?: React.CSSProperties;
   position?: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top" | "bottom";
   showIcon?: boolean;
+  /** @deprecated Use `variant="outlined"`. Removed in 1.0. */
   bordered?: boolean;
   radius?: "none" | "sm" | "md" | "lg" | "xl" | "full";
   /** @deprecated Use `radius`. Removed in 1.0. */
   rounded?: "none" | "sm" | "md" | "lg" | "xl" | "full";
   pauseOnHover?: boolean;
+  /** A thin bar along the bottom that empties until the message closes. Pauses with the timer. */
   showProgress?: boolean;
   action?: {
     label: string;
@@ -44,7 +46,7 @@ const Message: React.FC<MessageProps> = ({
   text,
   description,
   type: kind,
-  variant = "default",
+  variant: rawVariant = "default",
   duration = 4000,
   onClose,
   onDismiss,
@@ -55,7 +57,7 @@ const Message: React.FC<MessageProps> = ({
   style,
   position = "top-right",
   showIcon = true,
-  bordered = false,
+  bordered,
   radius: rawRadius = "lg",
   rounded: legacyRounded,
   pauseOnHover = true,
@@ -68,12 +70,16 @@ const Message: React.FC<MessageProps> = ({
   // "loading" looks like info, shows a spinner and stays until updated/closed.
   const type = kind === "loading" ? "info" : kind;
   const persistent = persistentProp || kind === "loading";
+  if (bordered !== undefined)
+    warnOnce(
+      "message.bordered",
+      'message: `bordered` is deprecated, use `variant="outlined"`. It will be removed in 1.0.',
+    );
+  const variant = bordered && rawVariant === "default" ? "outlined" : rawVariant;
   const [visible, setVisible] = useState(false);
   const [isExiting, setIsExiting] = useState(false);
-  const [progress, setProgress] = useState(100);
   const [isPaused, setIsPaused] = useState(false);
   const timerRef = useRef<number | undefined>(undefined);
-  const progressTimerRef = useRef<number | undefined>(undefined);
   const startTimeRef = useRef<number | undefined>(undefined);
   const remainingTimeRef = useRef<number>(duration);
   const messageElementRef = useRef<HTMLDivElement>(null);
@@ -129,11 +135,6 @@ const Message: React.FC<MessageProps> = ({
       clearTimeout(timerRef.current);
       timerRef.current = undefined;
     }
-    if (progressTimerRef.current) {
-      cancelAnimationFrame(progressTimerRef.current);
-      progressTimerRef.current = undefined;
-    }
-
     // Let utility handle the animation smoothly
     onClose();
   };
@@ -154,27 +155,6 @@ const Message: React.FC<MessageProps> = ({
         // Use the same handleClose function for consistent animation
         handleCloseRef.current();
       }, remainingTimeRef.current);
-
-      // Progress bar animation
-      if (showProgress) {
-        const startProgress = (remainingTimeRef.current / duration) * 100;
-        setProgress(startProgress);
-
-        const updateProgress = () => {
-          if (isExiting) return; // Stop if exiting
-
-          const elapsed = Date.now() - (startTimeRef.current || 0);
-          const remaining = Math.max(0, remainingTimeRef.current - elapsed);
-          const newProgress = (remaining / duration) * 100;
-          setProgress(newProgress);
-
-          if (remaining > 0 && !isPaused && !isExiting) {
-            progressTimerRef.current = window.requestAnimationFrame(updateProgress);
-          }
-        };
-
-        progressTimerRef.current = window.requestAnimationFrame(updateProgress);
-      }
     };
 
     const pauseTimer = () => {
@@ -182,9 +162,6 @@ const Message: React.FC<MessageProps> = ({
         clearTimeout(timerRef.current);
         const elapsed = Date.now() - (startTimeRef.current || 0);
         remainingTimeRef.current = Math.max(0, remainingTimeRef.current - elapsed);
-      }
-      if (progressTimerRef.current) {
-        cancelAnimationFrame(progressTimerRef.current);
       }
     };
 
@@ -196,9 +173,8 @@ const Message: React.FC<MessageProps> = ({
 
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
-      if (progressTimerRef.current) cancelAnimationFrame(progressTimerRef.current);
     };
-  }, [duration, isPaused, persistent, showProgress, isExiting]);
+  }, [duration, isPaused, persistent, isExiting]);
 
   const handleMouseEnter = () => {
     if (pauseOnHover && !persistent) {
@@ -277,7 +253,7 @@ const Message: React.FC<MessageProps> = ({
     const getBorderStyle = () => {
       if (variant === "minimal" || variant === "ghost") return "";
       if (variant === "outlined") return "border-2";
-      return bordered ? "border-2" : "border-l-4";
+      return "border-l-4";
     };
 
     const borderStyle = getBorderStyle();
@@ -507,11 +483,16 @@ const Message: React.FC<MessageProps> = ({
       aria-describedby={description ? `message-desc-${id}` : undefined}
     >
       {/* Progress bar */}
-      {showProgress && !persistent && (
-        <div className="absolute top-0 left-0 right-0 h-1 bg-overlay/10">
+      {showProgress && !persistent && duration > 0 && (
+        // A CSS animation, paused together with the timer: smooth, and no
+        // re-render per frame.
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 bg-current/10">
           <div
-            className={`h-full transition-all duration-100 ease-linear ${getProgressBarColor()}`}
-            style={{ width: `${progress}%` }}
+            className={`sb-message-progress h-full origin-left ${variant === "solid" ? "bg-current/60" : getProgressBarColor()}`}
+            style={{
+              animationDuration: `${duration}ms`,
+              animationPlayState: isPaused || isExiting ? "paused" : "running",
+            }}
           />
         </div>
       )}
@@ -537,12 +518,19 @@ const Message: React.FC<MessageProps> = ({
               </div>
             )}
             {action && (
-              <button
-                onClick={action.onClick}
-                className={`sb mt-2 text-xs font-medium underline hover:no-underline focus:outline-none focus:ring-2 focus:ring-current focus:ring-opacity-50 rounded ${classNames?.action ?? ""}`}
-              >
-                {action.label}
-              </button>
+              <div className="mt-2.5 flex">
+                <button
+                  type="button"
+                  onClick={action.onClick}
+                  className={`sb inline-flex h-7 items-center rounded-md px-2.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${
+                    variant === "solid"
+                      ? "bg-white/20 hover:bg-white/30"
+                      : "bg-current/10 hover:bg-current/15"
+                  } ${classNames?.action ?? ""}`}
+                >
+                  {action.label}
+                </button>
+              </div>
             )}
           </div>
         </div>

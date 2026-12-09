@@ -91,7 +91,13 @@ const columns: TableColumn<Member>[] = [
       </Chip>
     ),
   },
-  { key: "joined", title: "Joined", sortable: true, align: "end" },
+  {
+    key: "joined",
+    title: "Joined",
+    sortable: true,
+    align: "end",
+    render: (m) => <span className="whitespace-nowrap tabular-nums">{m.joined}</span>,
+  },
 ];
 
 const Selectable = () => {
@@ -188,7 +194,13 @@ const TableDocs = () => (
   },
   { key: "role", title: "Role", sortable: true },
   { key: "status", title: "Status", render: (m) => <Chip color={statusColor[m.status]}>{m.status}</Chip> },
-  { key: "joined", title: "Joined", sortable: true, align: "end" },
+  {
+    key: "joined",
+    title: "Joined",
+    sortable: true,
+    align: "end",
+    render: (m) => <span className="whitespace-nowrap">{m.joined}</span>,
+  },
 ];
 
 <Table aria-label="Team members" columns={columns} data={members} />`}
@@ -211,9 +223,9 @@ const TableDocs = () => (
       </p>
       <Callout title="Sorting on the server">
         Pass <code>manualSort</code> and the table only reports <code>onSortChange</code>: fetch the
-        sorted rows yourself. The paging example below works this way. Use it for client-side
-        paging too: the table only sorts the rows it is given, so sort the whole list first and
-        pass one page.
+        sorted rows yourself. The paging example below works this way. Use it for client-side paging
+        too: the table only sorts the rows it is given, so sort the whole list first and pass one
+        page.
       </Callout>
     </Section>
 

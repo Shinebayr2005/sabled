@@ -48,20 +48,33 @@ export interface SwitchProps extends Omit<
   classNames?: Partial<Record<SwitchSlot, string>>;
 }
 
+// min-width: a track with text in it grows to fit the text
 const track: Record<SwitchSize, string> = {
-  sm: "h-5 w-9",
-  md: "h-6 w-11",
-  lg: "h-7 w-[3.25rem]",
+  sm: "h-5 min-w-9",
+  md: "h-6 min-w-11",
+  lg: "h-7 min-w-[3.25rem]",
 };
 const thumb: Record<SwitchSize, string> = {
   sm: "size-4 text-[0.625rem]",
   md: "size-5 text-tiny",
   lg: "size-6 text-small",
 };
+// the thumb slides with inset-inline-start, so it works for any track width (and RTL)
 const thumbOn: Record<SwitchSize, string> = {
-  sm: "translate-x-4",
-  md: "translate-x-5",
-  lg: "translate-x-6",
+  sm: "start-[calc(100%-1.125rem)]",
+  md: "start-[calc(100%-1.375rem)]",
+  lg: "start-[calc(100%-1.625rem)]",
+};
+// track text keeps clear of the thumb
+const padOn: Record<SwitchSize, string> = {
+  sm: "ps-1.5 pe-[1.375rem]",
+  md: "ps-2 pe-[1.625rem]",
+  lg: "ps-2.5 pe-[1.875rem]",
+};
+const padOff: Record<SwitchSize, string> = {
+  sm: "ps-[1.375rem] pe-1.5",
+  md: "ps-[1.625rem] pe-2",
+  lg: "ps-[1.875rem] pe-2.5",
 };
 const on: Record<SwitchColor, string> = {
   // mid grey in both themes, so the white thumb stays visible
@@ -71,6 +84,17 @@ const on: Record<SwitchColor, string> = {
   success: "bg-success text-success-foreground",
   warning: "bg-warning text-warning-foreground",
   danger: "bg-danger text-danger-foreground",
+};
+// The thumb is white in both themes, so what's drawn on it (icon, spinner)
+// takes the track colour when on and a fixed dark grey when off: a theme
+// token such as default-700 turns light in dark mode and vanished.
+const thumbInk: Record<SwitchColor, string> = {
+  default: "text-[#52525b]",
+  primary: "text-primary",
+  secondary: "text-secondary",
+  success: "text-success",
+  warning: "text-warning",
+  danger: "text-danger",
 };
 const label: Record<SwitchSize, string> = {
   sm: "text-small",
@@ -126,6 +150,7 @@ const Switch = forwardRef<HTMLInputElement, SwitchProps>(
     const autoId = useId();
     const descId = description ? `${id ?? autoId}-desc` : undefined;
     const icon = typeof thumbIcon === "function" ? thumbIcon(selected) : thumbIcon;
+    const hasContent = startContent != null || endContent != null;
 
     return (
       <label
@@ -157,34 +182,51 @@ const Switch = forwardRef<HTMLInputElement, SwitchProps>(
         <span
           aria-hidden
           className={cx(
-            "relative inline-flex shrink-0 items-center rounded-full p-0.5 transition-colors duration-200",
+            "relative inline-flex shrink-0 items-center rounded-full transition-colors duration-200",
             "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus",
             track[size],
             selected ? on[color] : "bg-default-300 text-default-600",
             classNames?.track,
           )}
         >
-          {(startContent || endContent) && (
+          {hasContent && (
+            // both texts share one grid cell, so the track is as wide as the longer one
+            // and keeps its width when it flips
             <span
               className={cx(
-                "absolute inset-y-0 flex items-center text-tiny font-medium",
-                selected ? "left-1.5" : "right-1.5",
+                "grid whitespace-nowrap text-tiny font-medium leading-none transition-[padding] duration-200",
+                selected ? padOn[size] : padOff[size],
               )}
             >
-              {selected ? startContent : endContent}
+              <span
+                className={cx(
+                  "col-start-1 row-start-1 justify-self-start transition-opacity duration-200",
+                  selected ? "opacity-100" : "opacity-0",
+                )}
+              >
+                {startContent}
+              </span>
+              <span
+                className={cx(
+                  "col-start-1 row-start-1 justify-self-end transition-opacity duration-200",
+                  selected ? "opacity-0" : "opacity-100",
+                )}
+              >
+                {endContent}
+              </span>
             </span>
           )}
           <span
             className={cx(
-              // the thumb stays white in both themes, like a physical switch
-              "relative flex items-center justify-center rounded-full bg-[#fff] text-default-700 shadow-sm transition-transform duration-200 motion-reduce:transition-none",
+              "absolute top-0.5 flex items-center justify-center rounded-full bg-[#fff] shadow-sm transition-[inset-inline-start,color] duration-200 ease-out motion-reduce:transition-none",
               thumb[size],
-              selected && thumbOn[size],
+              selected ? cx(thumbOn[size], thumbInk[color]) : "start-0.5 text-[#71717a]",
               classNames?.thumb,
             )}
           >
             {isLoading ? (
-              <span className="block size-[60%] animate-spin rounded-full border-2 border-x-current border-b-current border-t-transparent" />
+              // a thin ring in the thumb, like antd's loading switch
+              <span className="block size-[62%] animate-spin rounded-full border-[1.5px] border-x-current border-b-current border-t-transparent" />
             ) : (
               icon
             )}

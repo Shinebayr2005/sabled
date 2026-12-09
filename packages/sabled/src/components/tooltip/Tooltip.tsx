@@ -2,7 +2,8 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { useState, useRef, useEffect, useId } from "react";
 import Portal from "../../utils/Portal";
-import { useAnchorRect } from "../../hooks/useAnchorRect";
+import { useFloating } from "../../hooks/useFloating";
+import { usePresence } from "../../hooks/usePresence";
 import { renamed, renamedValue } from "../../utils/deprecate";
 import { OUTLINED_RENAMES } from "../../utils/renames";
 
@@ -91,22 +92,27 @@ const Tooltip: React.FC<TooltipProps> = ({
     if (isOpen === undefined) setInternalOpen(next);
     onOpenChange?.(next);
   };
-  const [visible, setVisible] = useState(open);
-  const [isAnimating, setIsAnimating] = useState(false);
-  const [animationPhase, setAnimationPhase] = useState<"enter" | "exit" | "idle">("idle");
-  const mountedRef = useRef(false);
-  const [actualPlacement] = useState<TooltipPlacement>(placement);
   const showTimeoutRef = useRef<number | null>(null);
-  const hideTimeoutRef = useRef<number | null>(null);
-  const animationTimeoutRef = useRef<number | null>(null);
   const closeDelayTimeoutRef = useRef<number | null>(null);
-  const triggerRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLSpanElement>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
   const tooltipId = useId();
+  // Stays mounted while the exit animation plays; positioned (and flipped
+  // when there's no room) straight from the scroll listener.
+  const presence = usePresence(open, exitDuration ?? 150);
+  const visible = presence.mounted;
+  const { style: floatStyle, side } = useFloating(
+    triggerRef,
+    tooltipRef,
+    visible,
+    placement,
+    offset,
+  );
+  const actualPlacement = side as TooltipPlacement;
 
   const getAnimationDuration = (phase: "enter" | "exit") => {
     if (phase === "exit") {
-      return exitDuration || 200;
+      return exitDuration || 150;
     }
 
     if (animationDuration) {
@@ -279,42 +285,6 @@ const Tooltip: React.FC<TooltipProps> = ({
     }
   };
 
-  // Run the enter/exit animation whenever `open` changes, whether it came
-  // from our own triggers or from a controlled `isOpen` prop.
-  useEffect(() => {
-    if (!mountedRef.current) {
-      mountedRef.current = true;
-      return;
-    }
-    /* eslint-disable react-hooks/set-state-in-effect -- syncing the animation with `open` */
-    setIsAnimating(true);
-    setAnimationPhase(open ? "enter" : "exit");
-    if (open) setVisible(true);
-    /* eslint-enable react-hooks/set-state-in-effect */
-    if (open) {
-      if (hideTimeoutRef.current) {
-        clearTimeout(hideTimeoutRef.current);
-        hideTimeoutRef.current = null;
-      }
-      animationTimeoutRef.current = window.setTimeout(() => {
-        setIsAnimating(false);
-        setAnimationPhase("idle");
-      }, getAnimationDuration("enter"));
-    } else {
-      if (animationTimeoutRef.current) {
-        clearTimeout(animationTimeoutRef.current);
-        animationTimeoutRef.current = null;
-      }
-      hideTimeoutRef.current = window.setTimeout(() => {
-        hideTimeoutRef.current = null;
-        setVisible(false);
-        setIsAnimating(false);
-        setAnimationPhase("idle");
-      }, getAnimationDuration("exit"));
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
-
   // Escape always dismisses (WCAG 1.4.13); click-triggered tooltips also
   // close on a press outside the trigger.
   useEffect(() => {
@@ -338,51 +308,11 @@ const Tooltip: React.FC<TooltipProps> = ({
   useEffect(() => {
     return () => {
       if (showTimeoutRef.current) clearTimeout(showTimeoutRef.current);
-      if (hideTimeoutRef.current) clearTimeout(hideTimeoutRef.current);
-      if (animationTimeoutRef.current) clearTimeout(animationTimeoutRef.current);
       if (closeDelayTimeoutRef.current) clearTimeout(closeDelayTimeoutRef.current);
     };
   }, []);
 
-  // The tooltip is portalled to <body> (so overflow-hidden ancestors can't
-  // clip it) and placed against the trigger's viewport rect. `translate` is
-  // used instead of `transform` so it doesn't fight the scale animations.
-  const anchorRect = useAnchorRect(triggerRef, visible);
-  const GAP = offset;
-  const getPositionStyle = (): React.CSSProperties => {
-    if (!anchorRect) return { position: "fixed", visibility: "hidden" };
-    const { top, bottom, left, right, width, height } = anchorRect;
-    switch (actualPlacement) {
-      case "bottom":
-        return {
-          position: "fixed",
-          top: bottom + GAP,
-          left: left + width / 2,
-          translate: "-50% 0",
-        };
-      case "left":
-        return {
-          position: "fixed",
-          top: top + height / 2,
-          left: left - GAP,
-          translate: "-100% -50%",
-        };
-      case "right":
-        return { position: "fixed", top: top + height / 2, left: right + GAP, translate: "0 -50%" };
-      case "top":
-      default:
-        return {
-          position: "fixed",
-          top: top - GAP,
-          left: left + width / 2,
-          translate: "-50% -100%",
-        };
-    }
-  };
-
   const getAnimationClasses = () => {
-    if (!isAnimating) return "";
-
     const baseAnimation = (() => {
       switch (animation) {
         case "scale":
@@ -404,8 +334,7 @@ const Tooltip: React.FC<TooltipProps> = ({
       }
     })();
 
-    const phase = animationPhase === "enter" ? "enter" : "exit";
-    return `${baseAnimation}-${phase}`;
+    return `${baseAnimation}-${presence.state === "open" ? "enter" : "exit"}`;
   };
 
   const getTransformOrigin = () => {
@@ -426,7 +355,7 @@ const Tooltip: React.FC<TooltipProps> = ({
   // Link the tooltip to the element that actually gets focus (the child), not
   // to our wrapper span, so screen readers announce it. Plain text children
   // fall back to the wrapper.
-  const describedBy = visible ? tooltipId : undefined;
+  const describedBy = open ? tooltipId : undefined;
   const childIsElement = React.isValidElement<{ "aria-describedby"?: string }>(children);
   const describedChild = childIsElement
     ? React.cloneElement(children, {
@@ -451,7 +380,7 @@ const Tooltip: React.FC<TooltipProps> = ({
     >
       <span className="inline-block">{describedChild}</span>
 
-      {visible && (
+      {presence.mounted && (
         <Portal>
           <div
             id={tooltipId}
@@ -464,11 +393,13 @@ const Tooltip: React.FC<TooltipProps> = ({
             ${className}
             ${classNames?.base ?? ""}
           `}
+            data-state={presence.state}
+            data-side={side}
             style={{
-              ...getPositionStyle(),
+              ...floatStyle,
               maxWidth: maxWidth,
               animationDuration: `${getAnimationDuration(
-                animationPhase === "idle" ? "enter" : animationPhase,
+                presence.state === "open" ? "enter" : "exit",
               )}ms`,
             }}
             ref={tooltipRef}
