@@ -18,7 +18,11 @@ export interface NotificationOptions {
   icon?: React.ReactNode;
   /** Buttons or links under the text, e.g. "Undo". */
   action?: React.ReactNode;
-  /** Milliseconds before it closes; 0 keeps it until closed. Pauses on hover and focus. */
+  /**
+   * Milliseconds before it closes; 0 keeps it until closed. Pauses on hover
+   * and focus. With an `action`, the default is 10 s instead of 4.5 s, so
+   * there is time to reach "Undo" by keyboard or screen reader.
+   */
   duration?: number;
   placement?: NotificationPlacement;
   /** Show the close button. */
@@ -85,13 +89,19 @@ const ensureViewport = () => {
   mountInHost(viewportEl, <Viewport />);
 };
 
+/** Default time on screen for a notification with an action (e.g. Undo). */
+const ACTION_DURATION = 10000;
+
 function open(options: NotificationOptions): string {
   ensureViewport();
   const key = options.key ?? `sb-n-${++seq}`;
   const placement = options.placement ?? defaults.placement;
   const existing = items.find((i) => i.key === key && !i.exiting);
   const next: Item = {
-    duration: defaults.duration,
+    duration:
+      options.action && defaults.duration > 0
+        ? Math.max(defaults.duration, ACTION_DURATION)
+        : defaults.duration,
     closable: true,
     type: "info",
     ...options,
@@ -287,11 +297,11 @@ const Card = ({ item }: { item: Item }) => {
 };
 
 const stackPosition: Record<NotificationPlacement, string> = {
-  "top-right": "top-4 right-4 items-end",
-  "top-left": "top-4 left-4 items-start",
+  "top-right": "top-4 right-4 items-end flex-col",
+  "top-left": "top-4 left-4 items-start flex-col",
   "bottom-right": "bottom-4 right-4 items-end flex-col-reverse",
   "bottom-left": "bottom-4 left-4 items-start flex-col-reverse",
-  top: "top-4 left-1/2 -translate-x-1/2 items-center",
+  top: "top-4 left-1/2 -translate-x-1/2 items-center flex-col",
   bottom: "bottom-4 left-1/2 -translate-x-1/2 items-center flex-col-reverse",
 };
 
@@ -304,7 +314,7 @@ function Viewport() {
       {placements.map((p) => (
         <div
           key={p}
-          className={cx("pointer-events-none fixed z-[1070] flex flex-col gap-2", stackPosition[p])}
+          className={cx("pointer-events-none fixed z-[1070] flex gap-2", stackPosition[p])}
         >
           {all
             .filter((i) => i.placement === p)

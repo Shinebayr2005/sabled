@@ -124,6 +124,30 @@ describe("notification", () => {
     expect(screen.getAllByRole("status")).toHaveLength(1);
   });
 
+  it("stays longer when it has an action, so Undo can be reached", async () => {
+    notification.config({ duration: 80 });
+    act(() => {
+      notification.info({ title: "Plain" });
+      notification.info({ title: "Deleted", action: <button type="button">Undo</button> });
+    });
+    await screen.findByText("Deleted");
+    await waitFor(() => expect(screen.queryByText("Plain")).not.toBeInTheDocument(), {
+      timeout: 1500,
+    });
+    // the default for an action is at least 10 s; an explicit duration still wins
+    expect(screen.getByRole("button", { name: "Undo" })).toBeInTheDocument();
+    act(() => {
+      notification.info({
+        title: "Short",
+        duration: 50,
+        action: <button type="button">Retry</button>,
+      });
+    });
+    await waitFor(() => expect(screen.queryByText("Short")).not.toBeInTheDocument(), {
+      timeout: 1500,
+    });
+  });
+
   it("closes itself after the duration", async () => {
     act(() => {
       notification.info({ title: "Quick", duration: 50 });
