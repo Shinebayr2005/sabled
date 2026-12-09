@@ -388,6 +388,20 @@
       "id": "api-reference"
     }
   ],
+  "carousel": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Several per view, autoplay",
+      "id": "several-per-view-autoplay"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "cascader": [
     {
       "title": "Basic Usage",
@@ -749,6 +763,24 @@
       "id": "api-reference"
     }
   ],
+  "descriptions": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Bordered, horizontal",
+      "id": "bordered-horizontal"
+    },
+    {
+      "title": "Bordered, vertical",
+      "id": "bordered-vertical"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "divider": [
     {
       "title": "Playground",
@@ -865,6 +897,16 @@
     {
       "title": "Custom image",
       "id": "custom-image"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "eventcalendar": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
     },
     {
       "title": "API Reference",
@@ -995,6 +1037,24 @@
     {
       "title": "Level vs size",
       "id": "level-vs-size"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "image": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Group",
+      "id": "group"
+    },
+    {
+      "title": "Fallback",
+      "id": "fallback"
     },
     {
       "title": "API Reference",
@@ -1157,6 +1217,20 @@
     {
       "title": "Colors",
       "id": "colors"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "marquee": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Reverse and vertical",
+      "id": "reverse-and-vertical"
     },
     {
       "title": "API Reference",
@@ -1479,6 +1553,20 @@
     {
       "title": "Custom Value Format",
       "id": "custom-value-format"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "qrcode": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Colours, levels and a logo",
+      "id": "colours-levels-and-a-logo"
     },
     {
       "title": "API Reference",
@@ -1842,6 +1930,24 @@
       "id": "api-reference"
     }
   ],
+  "statistic": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Formatting",
+      "id": "formatting"
+    },
+    {
+      "title": "Countdown",
+      "id": "countdown"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "steps": [
     {
       "title": "Playground",
@@ -2063,6 +2169,24 @@
       "id": "api-reference"
     }
   ],
+  "timeline": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Alternate sides",
+      "id": "alternate-sides"
+    },
+    {
+      "title": "Icons, dashed, newest first",
+      "id": "icons-dashed-newest-first"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "timepicker": [
     {
       "title": "Basic Usage",
@@ -2277,6 +2401,20 @@
     {
       "title": "Skip link",
       "id": "skip-link"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "watermark": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Several lines, custom angle and gap",
+      "id": "several-lines-custom-angle-and-gap"
     },
     {
       "title": "API Reference",

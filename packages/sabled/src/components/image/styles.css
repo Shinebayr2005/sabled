@@ -1,0 +1,40 @@
+/* Utilities used by this component only (see styles/base.css). */
+@layer theme, base, components, utilities;
+@reference "../../styles/theme.css";
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+
+@layer components {
+  /* the viewer is always dark, whatever the theme */
+  .sb-lightbox {
+    color: #fff;
+    color-scheme: dark;
+  }
+  @keyframes sb-lightbox-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes sb-lightbox-img-in {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+  .sb-lightbox[data-state="open"] {
+    animation: sb-lightbox-in 160ms ease-out;
+  }
+  .sb-lightbox[data-state="closed"] {
+    opacity: 0;
+    transition: opacity 160ms ease-in;
+  }
+  .sb-lightbox-img {
+    animation: sb-lightbox-img-in 200ms ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sb-lightbox,
+    .sb-lightbox-img {
+      animation: none !important;
+    }
+  }
+}

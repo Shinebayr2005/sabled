@@ -63,6 +63,15 @@ export * from "./components/date-time-picker";
 export * from "./components/month-picker";
 export * from "./components/color-picker";
 export * from "./components/angle-slider";
+export * from "./components/descriptions";
+export * from "./components/statistic";
+export * from "./components/timeline";
+export * from "./components/marquee";
+export * from "./components/qr-code";
+export * from "./components/watermark";
+export * from "./components/image";
+export * from "./components/carousel";
+export * from "./components/event-calendar";
 
 // Data display
 export * from "./components/avatar";

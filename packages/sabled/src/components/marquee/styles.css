@@ -1,0 +1,49 @@
+/* Utilities used by this component only (see styles/base.css). */
+@layer theme, base, components, utilities;
+@reference "../../styles/theme.css";
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+
+@layer components {
+  @keyframes sb-marquee-x {
+    to {
+      transform: translateX(calc(-100% - var(--sb-marquee-gap)));
+    }
+  }
+  @keyframes sb-marquee-y {
+    to {
+      transform: translateY(calc(-100% - var(--sb-marquee-gap)));
+    }
+  }
+  .sb-marquee-x {
+    animation: sb-marquee-x var(--sb-marquee-duration) linear infinite;
+  }
+  .sb-marquee-y {
+    animation: sb-marquee-y var(--sb-marquee-duration) linear infinite;
+  }
+  [dir="rtl"] .sb-marquee-x,
+  .sb-marquee-reverse {
+    animation-direction: reverse;
+  }
+  [dir="rtl"] .sb-marquee-reverse {
+    animation-direction: normal;
+  }
+  .sb-marquee-pause:hover .sb-marquee-track,
+  .sb-marquee-pause:focus-within .sb-marquee-track {
+    animation-play-state: paused;
+  }
+  .sb-marquee-fade-x {
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  }
+  .sb-marquee-fade-y {
+    mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sb-marquee-track {
+      animation: none;
+    }
+    .sb-marquee {
+      overflow-x: auto;
+    }
+  }
+}

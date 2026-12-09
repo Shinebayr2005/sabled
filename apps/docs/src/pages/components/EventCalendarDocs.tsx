@@ -1,0 +1,47 @@
+import { useState } from "react";
+import { EventCalendar, type CalendarEvent } from "sabled";
+import { Example, PropTable, Section } from "../../components/DocComponents";
+
+const now = new Date();
+const d = (day: number) => new Date(now.getFullYear(), now.getMonth(), day);
+const events: CalendarEvent[] = [
+  { date: d(2), title: "Sprint planning" },
+  { date: d(4), title: "Design review", color: "secondary" },
+  { date: d(9), title: "Release 1.0", color: "success" },
+  { date: d(9), title: "Blog post", color: "warning" },
+  { date: d(9), title: "Changelog" },
+  { date: d(9), title: "Tweet" },
+  { date: d(15), title: "Offsite", color: "danger" },
+  { date: d(22), title: "Retro", color: "default" },
+];
+
+const EventCalendarDocs = () => {
+  const [picked, setPicked] = useState<string>("—");
+  return (
+    <div>
+      <Section title="Basic Usage">
+        <p className="mb-4 text-sm text-ink-muted">
+          Arrow keys move between days, Page Up / Page Down change the month, Enter selects.
+        </p>
+        <Example
+          className="w-full"
+          code={`<EventCalendar events={events} onEventClick={(e) => …} onValueChange={(day) => …} />`}
+        >
+          <div className="flex w-full flex-col gap-2">
+            <EventCalendar
+              events={events}
+              onEventClick={(e) => setPicked(`event: ${e.title}`)}
+              onValueChange={(day) => setPicked(day.toDateString())}
+            />
+            <span className="text-sm text-ink-muted">Last action: {picked}</span>
+          </div>
+        </Example>
+      </Section>
+      <Section title="API Reference">
+        <PropTable of="EventCalendar" />
+      </Section>
+    </div>
+  );
+};
+
+export default EventCalendarDocs;

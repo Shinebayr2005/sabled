@@ -1031,6 +1031,93 @@
       "description": ""
     }
   ],
+  "Carousel": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": true,
+      "description": "Required: what the carousel shows, e.g. \"Featured products\"."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "One child per slide."
+    },
+    {
+      "name": "arrows",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Previous/next arrows. Default true."
+    },
+    {
+      "name": "autoplay",
+      "type": "number",
+      "required": false,
+      "description": "Advance every N ms. Pauses on hover, focus and with a pause button."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<CarouselSlot, string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultIndex",
+      "type": "number",
+      "default": "0",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "dots",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Dot buttons under the slides. Default true."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "default": "16",
+      "required": false,
+      "description": "Space between slides in px. Default 16."
+    },
+    {
+      "name": "index",
+      "type": "number",
+      "required": false,
+      "description": "Current slide (the first visible one)."
+    },
+    {
+      "name": "loop",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Go back to the start after the last slide."
+    },
+    {
+      "name": "onIndexChange",
+      "type": "(index: number) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"horizontal\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "slidesPerView",
+      "type": "number",
+      "default": "1",
+      "required": false,
+      "description": "Slides visible at once. Default 1."
+    }
+  ],
   "Cascader": [
     {
       "name": "options",
@@ -3028,6 +3115,60 @@
       "description": ""
     }
   ],
+  "Descriptions": [
+    {
+      "name": "items",
+      "type": "DescriptionsItem[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "bordered",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<DescriptionsSlot, string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "columns",
+      "type": "2 | 3 | 4 | 1",
+      "default": "3",
+      "required": false,
+      "description": "Items per row. Default 3 (1 on small screens)."
+    },
+    {
+      "name": "extra",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown at the end of the title row, e.g. an Edit button."
+    },
+    {
+      "name": "layout",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"vertical\"",
+      "required": false,
+      "description": "`horizontal`: label beside the value; `vertical`: label above."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    }
+  ],
   "Divider": [
     {
       "name": "children",
@@ -3388,6 +3529,90 @@
       "type": "ReactNode",
       "required": false,
       "description": ""
+    }
+  ],
+  "EventCalendar": [
+    {
+      "name": "classNames",
+      "type": "Partial<Record<EventCalendarSlot, string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultMonth",
+      "type": "Date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "null | Date",
+      "default": "null",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "events",
+      "type": "CalendarEvent[]",
+      "default": "[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "firstDayOfWeek",
+      "type": "number",
+      "default": "1",
+      "required": false,
+      "description": "0 = Sunday … 6 = Saturday. Default 1 (Monday)."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "maxEvents",
+      "type": "number",
+      "default": "3",
+      "required": false,
+      "description": "Events shown per day before \"+N more\". Default 3."
+    },
+    {
+      "name": "month",
+      "type": "Date",
+      "required": false,
+      "description": "Month shown (any day in it)."
+    },
+    {
+      "name": "onEventClick",
+      "type": "(event: CalendarEvent) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onMonthChange",
+      "type": "(month: Date) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(date: Date) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "renderCell",
+      "type": "(date: Date) => ReactNode",
+      "required": false,
+      "description": "Extra content inside each day cell."
+    },
+    {
+      "name": "value",
+      "type": "null | Date",
+      "required": false,
+      "description": "Selected day."
     }
   ],
   "Fieldset": [
@@ -3836,6 +4061,133 @@
       "description": ""
     }
   ],
+  "ImageGroup": [
+    {
+      "name": "loop",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Wrap from the last image to the first in the viewer. Default true."
+    }
+  ],
+  "Image": [
+    {
+      "name": "alt",
+      "type": "string",
+      "required": true,
+      "description": "Required: describe the image, or \"\" if it is decorative."
+    },
+    {
+      "name": "src",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "caption",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Caption in the viewer."
+    },
+    {
+      "name": "fallback",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown if the image fails to load: a URL or any node."
+    },
+    {
+      "name": "fit",
+      "type": "\"fill\" | \"none\" | \"cover\" | \"contain\" | \"scale-down\"",
+      "default": "\"cover\"",
+      "required": false,
+      "description": "object-fit. Default \"cover\"."
+    },
+    {
+      "name": "placeholder",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Shimmer while loading. Default true."
+    },
+    {
+      "name": "preview",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Click to open a full-screen viewer (or the surrounding ImageGroup)."
+    },
+    {
+      "name": "previewSrc",
+      "type": "string",
+      "required": false,
+      "description": "Larger image for the viewer. Default `src`."
+    },
+    {
+      "name": "radius",
+      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\" | \"xl\"",
+      "default": "\"lg\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "wrapperClassName",
+      "type": "string",
+      "required": false,
+      "description": "Classes for the wrapper (`className` styles the img)."
+    }
+  ],
+  "Lightbox": [
+    {
+      "name": "images",
+      "type": "LightboxImage[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultIndex",
+      "type": "number",
+      "default": "0",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "index",
+      "type": "number",
+      "required": false,
+      "description": "Shown image."
+    },
+    {
+      "name": "loop",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Wrap from the last image to the first. Default true."
+    },
+    {
+      "name": "onIndexChange",
+      "type": "(index: number) => void",
+      "required": false,
+      "description": ""
+    }
+  ],
   "Input": [
     {
       "name": "classNames",
@@ -4111,6 +4463,57 @@
       "description": "Highlight colour. Default `warning` (a marker-pen yellow)."
     }
   ],
+  "Marquee": [
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "30",
+      "required": false,
+      "description": "Seconds for one full loop. Default 30."
+    },
+    {
+      "name": "fade",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Fade the edges. Default true."
+    },
+    {
+      "name": "gap",
+      "type": "string",
+      "default": "2rem",
+      "required": false,
+      "description": "Space between items (CSS length). Default \"2rem\"."
+    },
+    {
+      "name": "pauseOnHover",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Pause while hovered or focused. Default true."
+    },
+    {
+      "name": "repeat",
+      "type": "number",
+      "default": "2",
+      "required": false,
+      "description": "Copies of the content in the track. Default 2."
+    },
+    {
+      "name": "reverse",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Scroll the other way."
+    },
+    {
+      "name": "vertical",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    }
+  ],
   "Mentions": [
     {
       "name": "classNames",
@@ -4343,7 +4746,7 @@
     },
     {
       "name": "priority",
-      "type": "\"normal\" | \"low\" | \"high\"",
+      "type": "\"normal\" | \"high\" | \"low\"",
       "required": false,
       "description": ""
     },
@@ -5494,6 +5897,67 @@
       "type": "\"flat\" | \"light\" | \"outlined\" | \"solid\"",
       "required": false,
       "description": ""
+    }
+  ],
+  "QRCode": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "Text or URL to encode."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Shown to screen readers. Default the encoded value."
+    },
+    {
+      "name": "bgColor",
+      "type": "string",
+      "default": "#fff",
+      "required": false,
+      "description": "Background. Default white, so phones can read it in dark mode too."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "#000",
+      "required": false,
+      "description": "Module colour. Default currentColor."
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "required": false,
+      "description": "An image URL drawn in the middle (a logo)."
+    },
+    {
+      "name": "iconSize",
+      "type": "number",
+      "default": "0.22",
+      "required": false,
+      "description": "Icon size as a fraction of the code. Default 0.22."
+    },
+    {
+      "name": "level",
+      "type": "\"L\" | \"M\" | \"Q\" | \"H\"",
+      "required": false,
+      "description": "Error correction: L 7%, M 15%, Q 25%, H 30%. Default M (H when there is an icon)."
+    },
+    {
+      "name": "margin",
+      "type": "number",
+      "default": "2",
+      "required": false,
+      "description": "Quiet-zone width in modules. Default 2."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "160",
+      "required": false,
+      "description": "Pixel size. Default 160."
     }
   ],
   "Radio": [
@@ -6697,6 +7161,180 @@
       "description": "Let a horizontal stack wrap onto more lines."
     }
   ],
+  "Countdown": [
+    {
+      "name": "target",
+      "type": "number | Date",
+      "required": true,
+      "description": "When the countdown ends (Date or ms timestamp)."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<StatisticSlot, string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "format",
+      "type": "string",
+      "default": "HH:mm:ss",
+      "required": false,
+      "description": "Tokens: D, HH, mm, ss, SSS. Default \"HH:mm:ss\"."
+    },
+    {
+      "name": "formatOptions",
+      "type": "NumberFormatOptions",
+      "required": false,
+      "description": "Extra Intl.NumberFormat options (currency, compact notation…)."
+    },
+    {
+      "name": "invertTrend",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Treat a fall as good (costs, errors)."
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onFinish",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "prefix",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Before the number, e.g. \"$\" or an icon."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "suffix",
+      "type": "ReactNode",
+      "required": false,
+      "description": "After the number, e.g. \"%\" or \"/ 100\"."
+    },
+    {
+      "name": "trendLabel",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Text after the trend, e.g. \"vs last month\"."
+    }
+  ],
+  "Statistic": [
+    {
+      "name": "value",
+      "type": "string | number",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "animate",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Count up from 0 when first shown. Respects reduced motion."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<StatisticSlot, string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "formatOptions",
+      "type": "NumberFormatOptions",
+      "required": false,
+      "description": "Extra Intl.NumberFormat options (currency, compact notation…)."
+    },
+    {
+      "name": "invertTrend",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Treat a fall as good (costs, errors)."
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "precision",
+      "type": "number",
+      "required": false,
+      "description": "Fixed decimals."
+    },
+    {
+      "name": "prefix",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Before the number, e.g. \"$\" or an icon."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "suffix",
+      "type": "ReactNode",
+      "required": false,
+      "description": "After the number, e.g. \"%\" or \"/ 100\"."
+    },
+    {
+      "name": "trend",
+      "type": "number",
+      "required": false,
+      "description": "Change versus a previous period; positive is shown as up."
+    },
+    {
+      "name": "trendLabel",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Text after the trend, e.g. \"vs last month\"."
+    }
+  ],
   "Steps": [
     {
       "name": "items",
@@ -7721,6 +8359,41 @@
       "description": ""
     }
   ],
+  "Timeline": [
+    {
+      "name": "items",
+      "type": "TimelineItem[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<TimelineSlot, string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "dashed",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Dashed line."
+    },
+    {
+      "name": "mode",
+      "type": "\"left\" | \"right\" | \"alternate\"",
+      "default": "\"left\"",
+      "required": false,
+      "description": "`left` (default), `right`, or `alternate` sides."
+    },
+    {
+      "name": "reverse",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Newest first."
+    }
+  ],
   "Toggle": [
     {
       "name": "color",
@@ -7862,7 +8535,7 @@
     },
     {
       "name": "animation",
-      "type": "\"fade\" | \"scale\" | \"slide\" | \"bounce\"",
+      "type": "\"slide\" | \"fade\" | \"scale\" | \"bounce\"",
       "default": "\"scale\"",
       "required": false,
       "description": ""
@@ -8465,6 +9138,69 @@
       "default": "false",
       "required": false,
       "description": "Become visible when focused (for \"Skip to content\" links)."
+    }
+  ],
+  "Watermark": [
+    {
+      "name": "color",
+      "type": "string",
+      "default": "rgba(128,128,128,.18)",
+      "required": false,
+      "description": "CSS colour. Default a faint grey that works on light and dark."
+    },
+    {
+      "name": "content",
+      "type": "string | string[]",
+      "default": "",
+      "required": false,
+      "description": "Text, or several lines."
+    },
+    {
+      "name": "fontSize",
+      "type": "number",
+      "default": "14",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "gap",
+      "type": "[number, number]",
+      "default": "[100, 100]",
+      "required": false,
+      "description": "Gap between marks [x, y] in px. Default [100, 100]."
+    },
+    {
+      "name": "image",
+      "type": "string",
+      "required": false,
+      "description": "An image URL instead of text (use a 2x image for sharpness)."
+    },
+    {
+      "name": "opacity",
+      "type": "number",
+      "default": "1",
+      "required": false,
+      "description": "0-1. Default 1 (the colour already carries the transparency)."
+    },
+    {
+      "name": "rotate",
+      "type": "number",
+      "default": "-22",
+      "required": false,
+      "description": "Degrees. Default -22."
+    },
+    {
+      "name": "size",
+      "type": "[number, number]",
+      "required": false,
+      "description": "Size of one mark [w, h]. Default fits the text, or 120×64 for images."
+    },
+    {
+      "name": "zIndex",
+      "type": "number",
+      "default": "9",
+      "required": false,
+      "description": ""
     }
   ]
 }

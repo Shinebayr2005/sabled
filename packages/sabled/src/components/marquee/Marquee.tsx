@@ -1,0 +1,82 @@
+import "../../styles/base.css";
+import "./styles.css";
+import React, { forwardRef } from "react";
+import { cx } from "../../utils/cx";
+
+export interface MarqueeProps extends React.HTMLAttributes<HTMLDivElement> {
+  children: React.ReactNode;
+  /** Seconds for one full loop. Default 30. */
+  duration?: number;
+  /** Scroll the other way. */
+  reverse?: boolean;
+  vertical?: boolean;
+  /** Pause while hovered or focused. Default true. */
+  pauseOnHover?: boolean;
+  /** Fade the edges. Default true. */
+  fade?: boolean;
+  /** Space between items (CSS length). Default "2rem". */
+  gap?: string;
+  /** Copies of the content in the track. Default 2. */
+  repeat?: number;
+}
+
+/**
+ * Content that scrolls forever (logo walls, tickers). Pure CSS; stops
+ * moving for people who prefer reduced motion. Copies are hidden from
+ * screen readers so the content is read once.
+ */
+const Marquee = forwardRef<HTMLDivElement, MarqueeProps>(
+  (
+    {
+      children,
+      duration = 30,
+      reverse = false,
+      vertical = false,
+      pauseOnHover = true,
+      fade = true,
+      gap = "2rem",
+      repeat = 2,
+      className,
+      style,
+      ...props
+    },
+    ref,
+  ) => (
+    <div
+      ref={ref}
+      className={cx(
+        "sb sb-marquee flex overflow-hidden",
+        vertical ? "flex-col" : "flex-row",
+        pauseOnHover && "sb-marquee-pause",
+        fade && (vertical ? "sb-marquee-fade-y" : "sb-marquee-fade-x"),
+        className,
+      )}
+      style={
+        {
+          "--sb-marquee-gap": gap,
+          "--sb-marquee-duration": `${duration}s`,
+          gap,
+          ...style,
+        } as React.CSSProperties
+      }
+      {...props}
+    >
+      {Array.from({ length: repeat }, (_, i) => (
+        <div
+          key={i}
+          aria-hidden={i > 0 || undefined}
+          className={cx(
+            "sb-marquee-track flex shrink-0 justify-around",
+            vertical ? "flex-col sb-marquee-y" : "flex-row sb-marquee-x",
+            reverse && "sb-marquee-reverse",
+          )}
+          style={{ gap }}
+        >
+          {children}
+        </div>
+      ))}
+    </div>
+  ),
+);
+Marquee.displayName = "Marquee";
+export default Marquee;
