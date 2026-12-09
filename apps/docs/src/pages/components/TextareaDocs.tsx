@@ -41,13 +41,13 @@ const TextareaDocs = () => {
       <Section title="Variants">
         <Example
           className="space-y-4 max-w-md"
-          code={`<Textarea variant="flat" label="Flat" placeholder="Flat variant" />
-<Textarea variant="bordered" label="Bordered" placeholder="Bordered variant" />
+          code={`<Textarea variant="filled" label="Filled" placeholder="Filled variant" />
+<Textarea variant="outlined" label="Outlined" placeholder="Outlined variant" />
 <Textarea variant="faded" label="Faded" placeholder="Faded variant" />
 <Textarea variant="underlined" label="Underlined" placeholder="Underlined variant" />`}
         >
-          <Textarea variant="flat" label="Flat" placeholder="Flat variant" />
-          <Textarea variant="bordered" label="Bordered" placeholder="Bordered variant" />
+          <Textarea variant="filled" label="Filled" placeholder="Filled variant" />
+          <Textarea variant="outlined" label="Outlined" placeholder="Outlined variant" />
           <Textarea variant="faded" label="Faded" placeholder="Faded variant" />
           <Textarea variant="underlined" label="Underlined" placeholder="Underlined variant" />
         </Example>
@@ -122,8 +122,8 @@ const TextareaDocs = () => {
           props={[
             {
               name: "variant",
-              type: '"flat" | "faded" | "bordered" | "underlined"',
-              default: '"flat"',
+              type: '"filled" | "faded" | "outlined" | "underlined"',
+              default: '"filled"',
               description: "The visual style",
             },
             {

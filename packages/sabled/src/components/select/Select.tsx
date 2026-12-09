@@ -15,7 +15,8 @@ import { useLatest } from "../../hooks/useLatest";
 import { toLegacySize, type SbLegacySize, type SbSize } from "../../utils/props";
 import Portal from "../../utils/Portal";
 import { useAnchorRect } from "../../hooks/useAnchorRect";
-import { legacySize, renamed } from "../../utils/deprecate";
+import { legacySize, renamed, renamedValue } from "../../utils/deprecate";
+import { SELECT_RENAMES } from "../../utils/renames";
 
 interface SelectOption {
   value: string | number;
@@ -28,6 +29,10 @@ interface SelectOption {
 
 /** Inner parts of Select that `classNames` can style. */
 export type SelectSlot = "base" | "label" | "trigger" | "value" | "listbox" | "option" | "helper";
+
+export type SelectVariant = "outlined" | "filled" | "underlined" | "borderless";
+/** Old SelectVariant values, accepted until 1.0. */
+type LegacySelectVariant = "standard" | "ghost";
 
 export interface SelectProps {
   /** Extra classes for inner parts (`className` styles the trigger). */
@@ -47,7 +52,8 @@ export interface SelectProps {
   /** @deprecated Use `invalid`. Removed in 1.0. */
   isInvalid?: boolean;
   size?: SbSize | SbLegacySize;
-  variant?: "outlined" | "filled" | "standard" | "ghost";
+  /** Border (default), tinted background, underline only, or no border. */
+  variant?: SelectVariant | LegacySelectVariant;
   color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger";
   label?: string;
   /** Help text under the field. */
@@ -102,7 +108,7 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
     invalid: rawIsInvalidProp = false,
     isInvalid: legacyIsInvalid,
     size: sizeProp = "md",
-    variant = "outlined",
+    variant: rawVariant = "outlined",
     color = "default",
     label,
     description,
@@ -153,6 +159,12 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
   const isRequired = renamed("Select", "isRequired", "required", legacyIsRequired, rawIsRequired);
   const helperText = renamed("Select", "helperText", "description", legacyHelperText, description);
   const size = toLegacySize<SbLegacySize>(legacySize("Select", sizeProp));
+  const variant = renamedValue<SelectVariant, LegacySelectVariant>(
+    "Select",
+    "variant",
+    rawVariant,
+    SELECT_RENAMES,
+  );
   const disabled = disabledProp;
   const field = useFormField(name);
   const clearField = useLatest(field.clear);
@@ -255,38 +267,38 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
       default: {
         outlined: `border-default-300 focus:border-default-500 focus:ring-default-500/20`,
         filled: `bg-default-100 focus:bg-default-50 border-default-300`,
-        standard: `border-b-default-300 focus:border-b-default-500`,
-        ghost: `border-transparent focus:border-default-300 focus:ring-default-500/20`,
+        underlined: `border-b-default-300 focus:border-b-default-500`,
+        borderless: `border-transparent focus:border-default-300 focus:ring-default-500/20`,
       },
       primary: {
         outlined: `border-default-300 focus:border-primary-500 focus:ring-primary-500/20`,
         filled: `bg-primary-50 focus:bg-primary-50 border-primary-200 focus:border-primary-500`,
-        standard: `border-b-default-300 focus:border-b-primary-500`,
-        ghost: `border-transparent focus:border-primary-300 focus:ring-primary-500/20`,
+        underlined: `border-b-default-300 focus:border-b-primary-500`,
+        borderless: `border-transparent focus:border-primary-300 focus:ring-primary-500/20`,
       },
       secondary: {
         outlined: `border-default-300 focus:border-secondary-500 focus:ring-secondary-500/20`,
         filled: `bg-secondary-50 focus:bg-secondary-50 border-secondary-200 focus:border-secondary-500`,
-        standard: `border-b-default-300 focus:border-b-secondary-500`,
-        ghost: `border-transparent focus:border-secondary-300 focus:ring-secondary-500/20`,
+        underlined: `border-b-default-300 focus:border-b-secondary-500`,
+        borderless: `border-transparent focus:border-secondary-300 focus:ring-secondary-500/20`,
       },
       danger: {
         outlined: `border-danger-300 focus:border-danger-500 focus:ring-danger-500/20`,
         filled: `bg-danger-50 focus:bg-danger-50 border-danger-300`,
-        standard: `border-b-danger-300 focus:border-b-danger-500`,
-        ghost: `border-transparent focus:border-danger-300 focus:ring-danger-500/20`,
+        underlined: `border-b-danger-300 focus:border-b-danger-500`,
+        borderless: `border-transparent focus:border-danger-300 focus:ring-danger-500/20`,
       },
       success: {
         outlined: `border-success-300 focus:border-success-500 focus:ring-success-500/20`,
         filled: `bg-success-50 focus:bg-success-50 border-success-300`,
-        standard: `border-b-success-300 focus:border-b-success-500`,
-        ghost: `border-transparent focus:border-success-300 focus:ring-success-500/20`,
+        underlined: `border-b-success-300 focus:border-b-success-500`,
+        borderless: `border-transparent focus:border-success-300 focus:ring-success-500/20`,
       },
       warning: {
         outlined: `border-warning-300 focus:border-warning-500 focus:ring-warning-500/20`,
         filled: `bg-warning-50 focus:bg-warning-50 border-warning-300`,
-        standard: `border-b-warning-300 focus:border-b-warning-500`,
-        ghost: `border-transparent focus:border-warning-300 focus:ring-warning-500/20`,
+        underlined: `border-b-warning-300 focus:border-b-warning-500`,
+        borderless: `border-transparent focus:border-warning-300 focus:ring-warning-500/20`,
       },
     };
 
@@ -301,9 +313,9 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
         return `${baseClasses} border rounded-lg focus:ring-2 focus:ring-opacity-20 shadow-sm hover:shadow-md`;
       case "filled":
         return `${baseClasses} border border-transparent rounded-lg focus:ring-2 focus:ring-opacity-20 shadow-sm`;
-      case "standard":
+      case "underlined":
         return `${baseClasses} border-0 border-b-2 rounded-none bg-transparent focus:ring-0`;
-      case "ghost":
+      case "borderless":
         return `${baseClasses} border rounded-lg focus:ring-2 focus:ring-opacity-20 bg-transparent hover:bg-default-50`;
       default:
         return baseClasses;
@@ -528,12 +540,12 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
       full: "rounded-full",
     };
 
-    // Use Input component's color system - map Select variants to Input variants
-    const variantMapping: Record<string, "flat" | "faded" | "bordered" | "underlined"> = {
+    // The search input borrows Input's classes (keyed by its internal look names)
+    const variantMapping: Record<SelectVariant, "flat" | "faded" | "bordered" | "underlined"> = {
       outlined: "flat",
       filled: "faded",
-      standard: "underlined",
-      ghost: "bordered",
+      underlined: "underlined",
+      borderless: "bordered",
     };
 
     const inputVariant = variantMapping[variant] || "flat";

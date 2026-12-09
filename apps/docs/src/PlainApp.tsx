@@ -30,8 +30,8 @@ export default function PlainApp() {
             {c}
           </Button>
         ))}
-        <Button variant="bordered" color="primary">
-          bordered
+        <Button variant="outlined" color="primary">
+          outlined
         </Button>
         <Button variant="flat" color="success">
           flat
@@ -41,7 +41,7 @@ export default function PlainApp() {
 
       <section style={{ display: "grid", gap: 12, maxWidth: 360 }}>
         <Input label="Email" placeholder="you@example.com" />
-        <Input label="Bordered" variant="bordered" placeholder="Bordered" />
+        <Input label="Outlined" variant="outlined" placeholder="Outlined" />
         <Textarea label="Bio" placeholder="Tell us about yourself" />
         <Select
           label="Framework"

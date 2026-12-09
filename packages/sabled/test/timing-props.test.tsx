@@ -112,7 +112,7 @@ describe("Tooltip arrow", () => {
   it.each([
     ["primary", "solid"],
     ["success", "light"],
-    ["danger", "bordered"],
+    ["danger", "outlined"],
   ] as const)("%s/%s arrow uses the body background", (color, variant) => {
     const { arrow, body } = open({ color, variant });
     const bg = [...body.classList].find((c) => c.startsWith("bg-"))!;
@@ -120,7 +120,7 @@ describe("Tooltip arrow", () => {
   });
 
   it("borders only the two outer edges for the placement", () => {
-    const { arrow } = open({ placement: "top", variant: "bordered" });
+    const { arrow } = open({ placement: "top", variant: "outlined" });
     expect(arrow).toHaveClass("border-r-2", "border-b-2");
     expect(arrow.style.clipPath).toContain("polygon");
   });

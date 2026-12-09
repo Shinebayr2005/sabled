@@ -4,9 +4,12 @@ import React, { forwardRef } from "react";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import type { SbColor, SbSize } from "../../utils/props";
-import { renamed } from "../../utils/deprecate";
+import { renamed, renamedValue } from "../../utils/deprecate";
+import { OUTLINED_RENAMES } from "../../utils/renames";
 
-export type PaginationVariant = "flat" | "bordered" | "light";
+export type PaginationVariant = "flat" | "outlined" | "light";
+/** Old PaginationVariant values, accepted until 1.0. */
+type LegacyPaginationVariant = "bordered";
 export type PaginationColor = SbColor;
 export type PaginationSize = SbSize;
 export type PaginationRadius = "none" | "sm" | "md" | "lg" | "full";
@@ -32,7 +35,7 @@ export interface PaginationProps {
   compact?: boolean;
   /** @deprecated Use `compact`. Removed in 1.0. */
   isCompact?: boolean;
-  variant?: PaginationVariant;
+  variant?: PaginationVariant | LegacyPaginationVariant;
   color?: PaginationColor;
   size?: PaginationSize;
   radius?: PaginationRadius;
@@ -96,7 +99,7 @@ const activeClass: Record<PaginationColor, string> = {
 };
 const variantClass: Record<PaginationVariant, string> = {
   flat: "bg-default-100 hover:bg-default-200",
-  bordered: "border-2 border-default-200 hover:bg-default-100",
+  outlined: "border-2 border-default-200 hover:bg-default-100",
   light: "hover:bg-default-100",
 };
 
@@ -124,7 +127,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
     showControls = true,
     compact: rawIsCompact = false,
     isCompact: legacyIsCompact,
-    variant = "flat",
+    variant: rawVariant = "flat",
     color = "primary",
     size = "md",
     radius = "md",
@@ -136,6 +139,12 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
   },
   ref,
 ) {
+  const variant = renamedValue<PaginationVariant, LegacyPaginationVariant>(
+    "Pagination",
+    "variant",
+    rawVariant,
+    OUTLINED_RENAMES,
+  );
   const isCompact = renamed("Pagination", "isCompact", "compact", legacyIsCompact, rawIsCompact);
   const isDisabled = renamed(
     "Pagination",
@@ -169,7 +178,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
           "m-0 flex list-none items-center p-0",
           !isCompact && "flex-wrap",
           isCompact ? cx("isolate overflow-hidden", radiusClass[radius]) : "gap-1",
-          isCompact && variant === "bordered" && "[&>li:not(:first-child)>*]:-ml-0.5",
+          isCompact && variant === "outlined" && "[&>li:not(:first-child)>*]:-ml-0.5",
         )}
       >
         {showControls && (

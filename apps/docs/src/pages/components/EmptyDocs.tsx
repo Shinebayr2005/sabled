@@ -30,7 +30,7 @@ const EmptyDocs = () => (
   description="Projects keep your components, tokens and docs together."
 >
   <Button color="primary">Create project</Button>
-  <Button variant="bordered">Import</Button>
+  <Button variant="outlined">Import</Button>
 </Empty>`}
       >
         <Empty
@@ -38,7 +38,7 @@ const EmptyDocs = () => (
           description="Projects keep your components, tokens and docs together."
         >
           <Button color="primary">Create project</Button>
-          <Button variant="bordered">Import</Button>
+          <Button variant="outlined">Import</Button>
         </Empty>
       </Example>
     </Section>

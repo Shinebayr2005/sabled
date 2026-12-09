@@ -4,11 +4,14 @@ import React, { forwardRef, useEffect, useId, useLayoutEffect, useRef, useState 
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import type { SbColor, SbSize } from "../../utils/props";
-import { itemDisabled, renamed } from "../../utils/deprecate";
+import { itemDisabled, renamed, renamedValue } from "../../utils/deprecate";
+import { OUTLINED_RENAMES } from "../../utils/renames";
 
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
-export type TabsVariant = "solid" | "underlined" | "bordered" | "light";
+export type TabsVariant = "solid" | "underlined" | "outlined" | "light";
+/** Old TabsVariant values, accepted until 1.0. */
+type LegacyTabsVariant = "bordered";
 export type TabsColor = SbColor;
 export type TabsSize = SbSize;
 export type TabsRadius = "none" | "sm" | "md" | "lg" | "full";
@@ -43,7 +46,7 @@ export interface TabsProps {
   /** Initially selected tab id when uncontrolled (defaults to the first enabled tab). */
   defaultSelectedKey?: string;
   onSelectionChange?: (key: string) => void;
-  variant?: TabsVariant;
+  variant?: TabsVariant | LegacyTabsVariant;
   color?: TabsColor;
   size?: TabsSize;
   radius?: TabsRadius;
@@ -128,7 +131,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
     selectedKey,
     defaultSelectedKey,
     onSelectionChange,
-    variant = "solid",
+    variant: rawVariant = "solid",
     color = "default",
     size = "md",
     radius = "md",
@@ -144,6 +147,12 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
   },
   ref,
 ) {
+  const variant = renamedValue<TabsVariant, LegacyTabsVariant>(
+    "Tabs",
+    "variant",
+    rawVariant,
+    OUTLINED_RENAMES,
+  );
   const isDisabled = renamed("Tabs", "isDisabled", "disabled", legacyIsDisabled, rawIsDisabled);
   const tabs = React.Children.toArray(children).filter(
     (c): c is React.ReactElement<TabProps> => React.isValidElement(c) && c.type === Tab,
@@ -228,7 +237,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
     vertical ? "flex-col" : "flex-row",
     fullWidth && !vertical && "w-full",
     variant === "solid" && cx("bg-default-100 p-1", listRadius[radius]),
-    variant === "bordered" && cx("border-2 border-default-200 p-1", listRadius[radius]),
+    variant === "outlined" && cx("border-2 border-default-200 p-1", listRadius[radius]),
     underlined && (vertical ? "border-l border-divider" : "border-b border-divider"),
     !underlined && "gap-1",
     !vertical && "max-w-full overflow-x-auto sb-tabs-scroll",

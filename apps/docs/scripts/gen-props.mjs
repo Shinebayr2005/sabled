@@ -4,7 +4,7 @@
 import { withCustomConfig } from "react-docgen-typescript";
 import { readdirSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const docs = dirname(dirname(fileURLToPath(import.meta.url)));
 const lib = join(docs, "..", "..", "packages", "sabled");
@@ -50,6 +50,22 @@ const defaultOf = (p) => {
   return literalUnion && !/^["'`]/.test(s) ? `"${s}"` : s;
 };
 
+// Old prop values (variant="bordered", size="small"...) stay out of the docs.
+const { VALUE_RENAMES } = await import(pathToFileURL(join(lib, "src", "utils", "renames.ts")).href);
+const oldValues = (component, prop) => {
+  const own = VALUE_RENAMES[component]?.[prop] ?? {};
+  const all = VALUE_RENAMES["*"]?.[prop] ?? {};
+  return new Set([...Object.keys(own), ...Object.keys(all)].map((v) => `"${v}"`));
+};
+/** Drops old values from a literal union such as `"sm" | "md" | "small"`. */
+const withoutOld = (component, prop, type) => {
+  const old = oldValues(component, prop);
+  if (!old.size) return type;
+  const parts = type.split(" | ");
+  if (!parts.every((p) => /^"[^"]*"$/.test(p) || p === "undefined")) return type;
+  return parts.filter((p) => !old.has(p)).join(" | ");
+};
+
 const out = {};
 for (const doc of parser.parse(files)) {
   if (!/^[A-Z]/.test(doc.displayName)) continue; // skip hooks such as useRadioGroup
@@ -58,7 +74,7 @@ for (const doc of parser.parse(files)) {
     .filter((p) => !p.tags?.deprecated && !p.description?.startsWith("@deprecated"))
     .map((p) => ({
       name: p.name,
-      type: typeOf(p.type),
+      type: withoutOld(doc.displayName, p.name, typeOf(p.type)),
       default: defaultOf(p),
       required: p.required,
       description: p.description || "",

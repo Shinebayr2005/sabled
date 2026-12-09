@@ -3,10 +3,13 @@ import "./styles.css";
 import React, { forwardRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import type { SbColor } from "../../utils/props";
-import { renamed } from "../../utils/deprecate";
+import { renamed, renamedValue } from "../../utils/deprecate";
+import { OUTLINED_RENAMES } from "../../utils/renames";
 
 export type AlertColor = SbColor;
-export type AlertVariant = "flat" | "solid" | "bordered";
+export type AlertVariant = "flat" | "solid" | "outlined";
+/** Old AlertVariant values, accepted until 1.0. */
+type LegacyAlertVariant = "bordered";
 export type AlertRadius = "none" | "sm" | "md" | "lg";
 
 /** Inner parts of Alert that `classNames` can style. */
@@ -18,7 +21,7 @@ export interface AlertProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "
   description?: React.ReactNode;
   children?: React.ReactNode;
   color?: AlertColor;
-  variant?: AlertVariant;
+  variant?: AlertVariant | LegacyAlertVariant;
   radius?: AlertRadius;
   /** Replace the icon that matches `color`. */
   icon?: React.ReactNode;
@@ -57,7 +60,7 @@ const variantClass: Record<AlertVariant, Record<AlertColor, string>> = {
     warning: "bg-warning text-warning-foreground",
     danger: "bg-danger text-danger-foreground",
   },
-  bordered: {
+  outlined: {
     default: "border border-default-300 bg-content1 text-foreground",
     primary: "border border-primary-300 bg-content1 text-primary-700",
     secondary: "border border-secondary-300 bg-content1 text-secondary-700",
@@ -126,7 +129,7 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
       description,
       children,
       color = "default",
-      variant = "flat",
+      variant: rawVariant = "flat",
       radius = "lg",
       icon,
       hideIcon = false,
@@ -144,6 +147,12 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
     },
     ref,
   ) => {
+    const variant = renamedValue<AlertVariant, LegacyAlertVariant>(
+      "Alert",
+      "variant",
+      rawVariant,
+      OUTLINED_RENAMES,
+    );
     const isClosable = renamed("Alert", "isClosable", "closable", legacyIsClosable, rawIsClosable);
     const isVisible = renamed("Alert", "isVisible", "visible", legacyIsVisible, rawIsVisible);
     const [open, setOpen] = useState(true);

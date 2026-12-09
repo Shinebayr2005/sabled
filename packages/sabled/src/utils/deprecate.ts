@@ -6,6 +6,8 @@
  * warning; without a bundler `process` is missing and nothing is logged.
  */
 
+import { SIZE_RENAMES } from "./renames";
+
 const isDev = (() => {
   try {
     return process.env.NODE_ENV !== "production";
@@ -42,26 +44,42 @@ export const renamed = <T>(
   return legacy;
 };
 
-/** Old sm/md/lg spellings, still accepted until 1.0. */
-const LEGACY_SIZES: Record<string, string> = {
-  small: "sm",
-  medium: "md",
-  large: "lg",
-  xlarge: "xl",
-};
+/**
+ * Current spelling of a prop value listed in renames.ts (e.g. variant
+ * "bordered" → "outlined"), warning once when an old value is used.
+ * The return type is the current values only.
+ */
+export function renamedValue<New extends string, Old extends string = never>(
+  component: string,
+  prop: string,
+  value: New | Old,
+  renames: Record<string, string>,
+): New;
+export function renamedValue<New extends string, Old extends string = never>(
+  component: string,
+  prop: string,
+  value: New | Old | undefined,
+  renames: Record<string, string>,
+): New | undefined;
+export function renamedValue(
+  component: string,
+  prop: string,
+  value: string | undefined,
+  renames: Record<string, string>,
+) {
+  if (value === undefined) return value;
+  const next = renames[value];
+  if (next === undefined) return value;
+  warnOnce(
+    `${component}.${prop}.${value}`,
+    `${component}: ${prop}="${value}" is deprecated, use ${prop}="${next}". It will be removed in 1.0.`,
+  );
+  return next;
+}
 
 /** Maps `small/medium/large/xlarge` to `sm/md/lg/xl`, warning once. */
-export const legacySize = <T extends string | undefined>(component: string, size: T): T => {
-  if (size && size in LEGACY_SIZES) {
-    const next = LEGACY_SIZES[size];
-    warnOnce(
-      `${component}.size.${size}`,
-      `${component}: size="${size}" is deprecated, use size="${next}". It will be removed in 1.0.`,
-    );
-    return next as T;
-  }
-  return size;
-};
+export const legacySize = <T extends string | undefined>(component: string, size: T): T =>
+  renamedValue(component, "size", size, SIZE_RENAMES) as T;
 
 /** For tests: forget which warnings were shown. */
 export const __resetDeprecations = () => warned.clear();

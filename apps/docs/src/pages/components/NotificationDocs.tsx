@@ -122,7 +122,7 @@ notification.error("Sync failed", "We'll try again in a minute.");`}
 });`}
       >
         <Button
-          variant="bordered"
+          variant="outlined"
           onClick={() => {
             const key = notification.open({
               title: "File deleted",

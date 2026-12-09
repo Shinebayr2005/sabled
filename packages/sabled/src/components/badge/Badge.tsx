@@ -1,9 +1,12 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { renamed } from "../../utils/deprecate";
+import { renamed, renamedValue } from "../../utils/deprecate";
+import { OUTLINED_RENAMES } from "../../utils/renames";
 
-export type BadgeVariant = "solid" | "flat" | "faded" | "shadow" | "bordered";
+export type BadgeVariant = "solid" | "flat" | "faded" | "shadow" | "outlined";
+/** Old BadgeVariant values, accepted until 1.0. */
+type LegacyBadgeVariant = "bordered";
 export type BadgeColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 export type BadgeSize = "sm" | "md" | "lg";
 export type BadgeRadius = "none" | "sm" | "md" | "lg" | "full";
@@ -16,7 +19,7 @@ export interface BadgeProps {
   /** Extra classes for inner parts (`className` styles the badge). */
   classNames?: Partial<Record<BadgeSlot, string>>;
   children?: React.ReactNode;
-  variant?: BadgeVariant;
+  variant?: BadgeVariant | LegacyBadgeVariant;
   color?: BadgeColor;
   size?: BadgeSize;
   radius?: BadgeRadius;
@@ -43,7 +46,7 @@ export interface BadgeProps {
 const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
   {
     children,
-    variant = "solid",
+    variant: rawVariant = "solid",
     color = "default",
     size = "md",
     radius = "md",
@@ -64,6 +67,12 @@ const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
   },
   ref,
 ) {
+  const variant = renamedValue<BadgeVariant, LegacyBadgeVariant>(
+    "Badge",
+    "variant",
+    rawVariant,
+    OUTLINED_RENAMES,
+  );
   const isOneChar = renamed("Badge", "isOneChar", "oneChar", legacyIsOneChar, rawIsOneChar);
   const isDotProp = renamed("Badge", "isDot", "dot", legacyIsDot, rawIsDotProp);
   const isInvisible = renamed(
@@ -103,42 +112,42 @@ const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
       flat: "bg-default-100 text-default-700",
       faded: "bg-default-50 text-default-600 border border-default-200",
       shadow: "bg-default-600 text-default-50 shadow-lg shadow-default-500/25",
-      bordered: "bg-transparent text-default-600 border-2 border-default-300",
+      outlined: "bg-transparent text-default-600 border-2 border-default-300",
     },
     primary: {
       solid: "bg-primary text-primary-foreground",
       flat: "bg-primary/10 text-primary",
       faded: "bg-primary/5 text-primary border border-primary/20",
       shadow: "bg-primary text-primary-foreground shadow-lg shadow-primary/25",
-      bordered: "bg-transparent text-primary border-2 border-primary",
+      outlined: "bg-transparent text-primary border-2 border-primary",
     },
     secondary: {
       solid: "bg-secondary text-secondary-foreground",
       flat: "bg-secondary-100 text-secondary-700",
       faded: "bg-secondary-50 text-secondary-600 border border-secondary-200",
       shadow: "bg-secondary text-secondary-foreground shadow-lg shadow-secondary/25",
-      bordered: "bg-transparent text-secondary-600 border-2 border-secondary-300",
+      outlined: "bg-transparent text-secondary-600 border-2 border-secondary-300",
     },
     success: {
       solid: "bg-success text-success-foreground",
       flat: "bg-success-100 text-success-700",
       faded: "bg-success-50 text-success-600 border border-success-200",
       shadow: "bg-success text-success-foreground shadow-lg shadow-success/25",
-      bordered: "bg-transparent text-success-600 border-2 border-success-300",
+      outlined: "bg-transparent text-success-600 border-2 border-success-300",
     },
     warning: {
       solid: "bg-warning text-warning-foreground",
       flat: "bg-warning-100 text-warning-700",
       faded: "bg-warning-50 text-warning-600 border border-warning-200",
       shadow: "bg-warning text-warning-foreground shadow-lg shadow-warning/25",
-      bordered: "bg-transparent text-warning-600 border-2 border-warning-300",
+      outlined: "bg-transparent text-warning-600 border-2 border-warning-300",
     },
     danger: {
       solid: "bg-danger text-danger-foreground",
       flat: "bg-danger-100 text-danger-700",
       faded: "bg-danger-50 text-danger-600 border border-danger-200",
       shadow: "bg-danger text-danger-foreground shadow-lg shadow-danger/25",
-      bordered: "bg-transparent text-danger-600 border-2 border-danger-300",
+      outlined: "bg-transparent text-danger-600 border-2 border-danger-300",
     },
   };
 

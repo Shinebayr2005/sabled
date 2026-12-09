@@ -248,7 +248,7 @@ Console алдаа, хэвтээ overflow аль ч хуудсанд алга. �
 
 Түр зардал: alias-ууд компонент бүрт +0.1–0.4 kB, бүх сан +0.65 kB (brotli). size-limit төсвийг яг төдийхнөөр нэмсэн, 1.0-д буцааж бууруулна.
 
-**Үлдсэн (0.6.0-аас өмнө шийдэх):** variant-ын утгууд. Input/Textarea `flat/bordered/faded/underlined` (HeroUI), Select `outlined/filled/standard/ghost` (MUI), Radio, Message өөр өөр. Хамгийн олон хэрэглэгддэг нь `outlined/filled/underlined` (MUI + antd). Нэг багцад оруулах.
+**✅ Variant-ын утгууд (2026-12-09):** `bordered` → `outlined` бүх компонентод, талбаруудад (Input, Textarea, NumberInput, DatePicker) `flat` → `filled`, Select `standard`/`ghost` → `underlined`/`borderless`, Radio `soft`/`outline-filled` → `light`/`solid` (бараг ижил харагддаг байсан). Харагдах байдал өөрчлөгдөөгүй. Button, Chip зэргийн `flat` хэвээр: олонхийн нэр байхгүй (antd `filled`, Mantine `light`, Chakra `subtle`, Radix `soft`). Хуучин утгуудын жагсаалт `utils/renames.ts`-д; компонент бүр зөвхөн өөрийн хүснэгтийг импортолдог тул tree-shake хэвээр, docs generator мөн уншдаг.
 
 #### 0.6.x: бодит хэрэглээ (зөвхөн patch)
 
@@ -294,7 +294,7 @@ Console алдаа, хэвтээ overflow аль ч хуудсанд алга. �
 
 ## Дараагийн алхам
 
-1. ✅ Prop нэр нэгтгэл (`is`-гүй нэрс). Үлдсэн: variant-ын утгыг нэгтгэх (`outlined/filled/underlined`).
+1. ✅ Prop нэр нэгтгэл (`is`-гүй нэрс), variant-ын утгууд (`outlined/filled/underlined`).
 2. **v0.6.0 гаргах:** CHANGELOG шалгах, `npm run release`.
 3. Docs-ийг Vercel/Netlify дээр холбох, компонент хуудсуудыг Монгол руу орчуулах.
 4. 0.6.x: бодит апп-д шалгах, patch-ууд.

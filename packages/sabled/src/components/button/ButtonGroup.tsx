@@ -3,13 +3,20 @@ import "./styles.css";
 import React, { forwardRef } from "react";
 import { cx } from "../../utils/cx";
 import { ButtonGroupContext } from "./context";
-import type { ButtonColor, ButtonRadius, ButtonSize, ButtonVariant } from "./Button";
-import { renamed } from "../../utils/deprecate";
+import type {
+  ButtonColor,
+  ButtonRadius,
+  ButtonSize,
+  ButtonVariant,
+  LegacyButtonVariant,
+} from "./Button";
+import { renamed, renamedValue } from "../../utils/deprecate";
+import { OUTLINED_RENAMES } from "../../utils/renames";
 
 export interface ButtonGroupProps {
   children: React.ReactNode;
   /** Defaults for every Button inside; a Button's own prop still wins. */
-  variant?: ButtonVariant;
+  variant?: ButtonVariant | LegacyButtonVariant;
   color?: ButtonColor;
   size?: ButtonSize;
   radius?: ButtonRadius;
@@ -40,7 +47,7 @@ const overlap = {
 const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(function ButtonGroup(
   {
     children,
-    variant,
+    variant: rawVariant,
     color,
     size,
     radius,
@@ -54,6 +61,12 @@ const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(function Button
   },
   ref,
 ) {
+  const variant = renamedValue<ButtonVariant, LegacyButtonVariant>(
+    "ButtonGroup",
+    "variant",
+    rawVariant,
+    OUTLINED_RENAMES,
+  );
   const isDisabled = renamed(
     "ButtonGroup",
     "isDisabled",
@@ -80,7 +93,7 @@ const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(function Button
           // the focused button's ring sits above its neighbours
           "[&>*]:relative [&>*:focus-visible]:z-10 [&>*:hover]:z-[1]",
           isAttached ? attached[orientation] : "gap-2",
-          isAttached && (variant === "bordered" || variant === "faded") && overlap[orientation],
+          isAttached && (variant === "outlined" || variant === "faded") && overlap[orientation],
           className,
         )}
       >

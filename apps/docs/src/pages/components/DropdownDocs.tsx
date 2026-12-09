@@ -28,7 +28,7 @@ const SortMenu = () => {
         { key: "name", label: "Name" },
       ]}
     >
-      <Button variant="bordered">Sort: {sort[0]}</Button>
+      <Button variant="outlined">Sort: {sort[0]}</Button>
     </Dropdown>
   );
 };
@@ -47,7 +47,7 @@ const Columns = () => {
         { key: "last-seen", label: "Last seen" },
       ]}
     >
-      <Button variant="bordered">Columns ({cols.length})</Button>
+      <Button variant="outlined">Columns ({cols.length})</Button>
     </Dropdown>
   );
 };
@@ -194,7 +194,7 @@ const DropdownDocs = () => (
     { key: "name", label: "Name" },
   ]}
 >
-  <Button variant="bordered">Sort: {sort[0]}</Button>
+  <Button variant="outlined">Sort: {sort[0]}</Button>
 </Dropdown>`}
       >
         <SortMenu />
@@ -220,7 +220,7 @@ const DropdownDocs = () => (
     { key: "last-seen", label: "Last seen" },
   ]}
 >
-  <Button variant="bordered">Columns ({cols.length})</Button>
+  <Button variant="outlined">Columns ({cols.length})</Button>
 </Dropdown>`}
       >
         <Columns />

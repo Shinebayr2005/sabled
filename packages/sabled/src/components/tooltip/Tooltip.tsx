@@ -3,12 +3,15 @@ import "./styles.css";
 import React, { useState, useRef, useEffect, useId } from "react";
 import Portal from "../../utils/Portal";
 import { useAnchorRect } from "../../hooks/useAnchorRect";
-import { renamed } from "../../utils/deprecate";
+import { renamed, renamedValue } from "../../utils/deprecate";
+import { OUTLINED_RENAMES } from "../../utils/renames";
 
 type TooltipPlacement = "top" | "bottom" | "left" | "right";
 type TooltipAnimation = "scale" | "fade" | "slide" | "bounce";
 type TooltipColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger" | "info";
-type TooltipVariant = "solid" | "bordered" | "light" | "flat" | "shadow";
+type TooltipVariant = "solid" | "outlined" | "light" | "flat" | "shadow";
+/** Old TooltipVariant values, accepted until 1.0. */
+type LegacyTooltipVariant = "bordered";
 type TooltipSize = "sm" | "md" | "lg";
 type TooltipTrigger = "hover" | "focus" | "click";
 
@@ -26,7 +29,7 @@ interface TooltipProps {
   closeDelay?: number;
   animation?: TooltipAnimation;
   color?: TooltipColor;
-  variant?: TooltipVariant;
+  variant?: TooltipVariant | LegacyTooltipVariant;
   size?: TooltipSize;
   className?: string;
   disabled?: boolean;
@@ -58,7 +61,7 @@ const Tooltip: React.FC<TooltipProps> = ({
   closeDelay = 100,
   animation = "scale",
   color = "default",
-  variant = "solid",
+  variant: rawVariant = "solid",
   size = "md",
   className = "",
   classNames,
@@ -74,6 +77,12 @@ const Tooltip: React.FC<TooltipProps> = ({
   trigger = "hover",
   offset = 8,
 }) => {
+  const variant = renamedValue<TooltipVariant, LegacyTooltipVariant>(
+    "Tooltip",
+    "variant",
+    rawVariant,
+    OUTLINED_RENAMES,
+  );
   const isDisabled = renamed("Tooltip", "isDisabled", "disabled", legacyIsDisabled, rawIsDisabled);
   const isOpen = renamed("Tooltip", "isOpen", "open", legacyIsOpen, rawIsOpen);
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
@@ -122,49 +131,49 @@ const Tooltip: React.FC<TooltipProps> = ({
     const colorMap = {
       default: {
         solid: "bg-default-800 text-default-50 border-default-700",
-        bordered: "bg-content1 text-default-800 border-default-300 border-2",
+        outlined: "bg-content1 text-default-800 border-default-300 border-2",
         light: "bg-default-100 text-default-800 border-default-200",
         flat: "bg-default-100 text-default-800 border border-default-200",
         shadow: "bg-content1 text-default-800 border-default-200 shadow-lg",
       },
       primary: {
         solid: "bg-primary text-primary-foreground border-primary",
-        bordered: "bg-content1 text-primary border-primary border-2",
+        outlined: "bg-content1 text-primary border-primary border-2",
         light: "bg-primary/10 text-primary border-primary/20",
         flat: "bg-primary/10 text-primary border border-primary/20",
         shadow: "bg-content1 text-primary border-primary/20 shadow-lg shadow-primary/25",
       },
       secondary: {
         solid: "bg-secondary text-secondary-foreground border-secondary",
-        bordered: "bg-content1 text-secondary border-secondary border-2",
+        outlined: "bg-content1 text-secondary border-secondary border-2",
         light: "bg-secondary/10 text-secondary border-secondary/20",
         flat: "bg-secondary/10 text-secondary border border-secondary/20",
         shadow: "bg-content1 text-secondary border-secondary/20 shadow-lg",
       },
       success: {
         solid: "bg-success text-success-foreground border-success",
-        bordered: "bg-content1 text-success-600 border-success-600 border-2",
+        outlined: "bg-content1 text-success-600 border-success-600 border-2",
         light: "bg-success-100 text-success-600 border-success-200",
         flat: "bg-success-100 text-success-600 border border-success-200",
         shadow: "bg-content1 text-success-600 border-success-200 shadow-lg shadow-success-500/25",
       },
       warning: {
         solid: "bg-warning text-warning-foreground border-warning",
-        bordered: "bg-content1 text-warning-600 border-warning-600 border-2",
+        outlined: "bg-content1 text-warning-600 border-warning-600 border-2",
         light: "bg-warning-100 text-warning-600 border-warning-200",
         flat: "bg-warning-100 text-warning-600 border border-warning-200",
         shadow: "bg-content1 text-warning-600 border-warning-200 shadow-lg shadow-warning-500/25",
       },
       danger: {
         solid: "bg-danger text-danger-foreground border-danger",
-        bordered: "bg-content1 text-danger-600 border-danger-600 border-2",
+        outlined: "bg-content1 text-danger-600 border-danger-600 border-2",
         light: "bg-danger-100 text-danger-600 border-danger-200",
         flat: "bg-danger-100 text-danger-600 border border-danger-200",
         shadow: "bg-content1 text-danger-600 border-danger-200 shadow-lg shadow-danger-500/25",
       },
       info: {
         solid: "bg-info text-info-foreground border-info",
-        bordered: "bg-content1 text-info-600 border-info-600 border-2",
+        outlined: "bg-content1 text-info-600 border-info-600 border-2",
         light: "bg-info-100 text-info-600 border-info-200",
         flat: "bg-info-100 text-info-600 border border-info-200",
         shadow: "bg-content1 text-info-600 border-info-200 shadow-lg shadow-info-500/25",

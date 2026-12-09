@@ -2,7 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useState, useId } from "react";
 import { useFormField } from "../form/context";
-import Radio from "./Radio";
+import Radio, { type LegacyRadioVariant } from "./Radio";
 
 import {
   RadioGroupContext,
@@ -12,7 +12,8 @@ import {
   type RadioGroupSize,
   type RadioGroupVariant,
 } from "./context";
-import { itemDisabled, renamed } from "../../utils/deprecate";
+import { itemDisabled, renamed, renamedValue } from "../../utils/deprecate";
+import { RADIO_RENAMES } from "../../utils/renames";
 
 /** Inner parts of RadioGroup that `classNames` can style. */
 export type RadioGroupSlot = "base" | "label" | "wrapper" | "description" | "errorMessage";
@@ -42,7 +43,7 @@ export interface RadioGroupProps {
   orientation?: RadioGroupOrientation;
   size?: RadioGroupSize;
   color?: RadioGroupColor;
-  variant?: RadioGroupVariant;
+  variant?: RadioGroupVariant | LegacyRadioVariant;
   disabled?: boolean;
   /** @deprecated Use `disabled`. Removed in 1.0. */
   isDisabled?: boolean;
@@ -70,7 +71,7 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGro
     orientation = "vertical",
     size = "md",
     color = "primary",
-    variant = "solid",
+    variant: rawVariant = "solid",
     disabled: rawDisabledProp = false,
     isDisabled: legacyIsDisabled,
     invalid: rawIsInvalidProp = false,
@@ -85,6 +86,12 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGro
   },
   ref,
 ) {
+  const variant = renamedValue<RadioGroupVariant, LegacyRadioVariant>(
+    "RadioGroup",
+    "variant",
+    rawVariant,
+    RADIO_RENAMES,
+  );
   const disabledProp = renamed(
     "RadioGroup",
     "isDisabled",
@@ -146,12 +153,10 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGro
 
   const variantSpacing = {
     solid: "gap-3",
-    bordered: "gap-4", // More spacing for better visual separation
+    outlined: "gap-4", // More spacing for better visual separation
     light: "gap-2",
     ghost: "gap-3", // Slightly more spacing for ghost variant
     flat: "gap-3", // Better spacing for flat variant
-    soft: "gap-2",
-    "outline-filled": "gap-2",
   };
 
   // Focus ring classes matching Button component

@@ -20,13 +20,13 @@ const TooltipDocs = () => {
     <div>
       <Section title="Playground">
         <Playground
-          childrenCode={`<Button variant="bordered">Hover me</Button>`}
+          childrenCode={`<Button variant="outlined">Hover me</Button>`}
           of="Tooltip"
           component={Tooltip as never}
           include={["placement", "color", "size", "variant", "showArrow", "trigger"]}
           fixedProps={{
             content: "I am a tooltip",
-            children: <Button variant="bordered">Hover me</Button>,
+            children: <Button variant="outlined">Hover me</Button>,
           }}
           fixedCode={['content="I am a tooltip"']}
         />
@@ -54,16 +54,16 @@ const TooltipDocs = () => {
 <Tooltip content="Right" placement="right">...</Tooltip>`}
         >
           <Tooltip content="Top tooltip" placement="top">
-            <Button variant="bordered">Top</Button>
+            <Button variant="outlined">Top</Button>
           </Tooltip>
           <Tooltip content="Bottom tooltip" placement="bottom">
-            <Button variant="bordered">Bottom</Button>
+            <Button variant="outlined">Bottom</Button>
           </Tooltip>
           <Tooltip content="Left tooltip" placement="left">
-            <Button variant="bordered">Left</Button>
+            <Button variant="outlined">Left</Button>
           </Tooltip>
           <Tooltip content="Right tooltip" placement="right">
-            <Button variant="bordered">Right</Button>
+            <Button variant="outlined">Right</Button>
           </Tooltip>
         </Example>
       </Section>
@@ -72,41 +72,41 @@ const TooltipDocs = () => {
         <Example
           className="flex flex-wrap gap-4"
           code={`<Tooltip content="Default" color="default">
-  <Button variant="bordered">Default</Button>
+  <Button variant="outlined">Default</Button>
 </Tooltip>
 <Tooltip content="Primary" color="primary">
-  <Button variant="bordered">Primary</Button>
+  <Button variant="outlined">Primary</Button>
 </Tooltip>
 <Tooltip content="Secondary" color="secondary">
-  <Button variant="bordered">Secondary</Button>
+  <Button variant="outlined">Secondary</Button>
 </Tooltip>
 <Tooltip content="Success" color="success">
-  <Button variant="bordered">Success</Button>
+  <Button variant="outlined">Success</Button>
 </Tooltip>
 <Tooltip content="Warning" color="warning">
-  <Button variant="bordered">Warning</Button>
+  <Button variant="outlined">Warning</Button>
 </Tooltip>
 <Tooltip content="Danger" color="danger">
-  <Button variant="bordered">Danger</Button>
+  <Button variant="outlined">Danger</Button>
 </Tooltip>`}
         >
           <Tooltip content="Default" color="default">
-            <Button variant="bordered">Default</Button>
+            <Button variant="outlined">Default</Button>
           </Tooltip>
           <Tooltip content="Primary" color="primary">
-            <Button variant="bordered">Primary</Button>
+            <Button variant="outlined">Primary</Button>
           </Tooltip>
           <Tooltip content="Secondary" color="secondary">
-            <Button variant="bordered">Secondary</Button>
+            <Button variant="outlined">Secondary</Button>
           </Tooltip>
           <Tooltip content="Success" color="success">
-            <Button variant="bordered">Success</Button>
+            <Button variant="outlined">Success</Button>
           </Tooltip>
           <Tooltip content="Warning" color="warning">
-            <Button variant="bordered">Warning</Button>
+            <Button variant="outlined">Warning</Button>
           </Tooltip>
           <Tooltip content="Danger" color="danger">
-            <Button variant="bordered">Danger</Button>
+            <Button variant="outlined">Danger</Button>
           </Tooltip>
         </Example>
       </Section>
@@ -115,35 +115,35 @@ const TooltipDocs = () => {
         <Example
           className="flex flex-wrap gap-4"
           code={`<Tooltip content="Solid variant" variant="solid">
-  <Button variant="bordered">Solid</Button>
+  <Button variant="outlined">Solid</Button>
 </Tooltip>
-<Tooltip content="Bordered variant" variant="bordered">
-  <Button variant="bordered">Bordered</Button>
+<Tooltip content="Outlined variant" variant="outlined">
+  <Button variant="outlined">Outlined</Button>
 </Tooltip>
 <Tooltip content="Light variant" variant="light">
-  <Button variant="bordered">Light</Button>
+  <Button variant="outlined">Light</Button>
 </Tooltip>
 <Tooltip content="Flat variant" variant="flat">
-  <Button variant="bordered">Flat</Button>
+  <Button variant="outlined">Flat</Button>
 </Tooltip>
 <Tooltip content="Shadow variant" variant="shadow">
-  <Button variant="bordered">Shadow</Button>
+  <Button variant="outlined">Shadow</Button>
 </Tooltip>`}
         >
           <Tooltip content="Solid variant" variant="solid">
-            <Button variant="bordered">Solid</Button>
+            <Button variant="outlined">Solid</Button>
           </Tooltip>
-          <Tooltip content="Bordered variant" variant="bordered">
-            <Button variant="bordered">Bordered</Button>
+          <Tooltip content="Outlined variant" variant="outlined">
+            <Button variant="outlined">Outlined</Button>
           </Tooltip>
           <Tooltip content="Light variant" variant="light">
-            <Button variant="bordered">Light</Button>
+            <Button variant="outlined">Light</Button>
           </Tooltip>
           <Tooltip content="Flat variant" variant="flat">
-            <Button variant="bordered">Flat</Button>
+            <Button variant="outlined">Flat</Button>
           </Tooltip>
           <Tooltip content="Shadow variant" variant="shadow">
-            <Button variant="bordered">Shadow</Button>
+            <Button variant="outlined">Shadow</Button>
           </Tooltip>
         </Example>
       </Section>
@@ -152,23 +152,23 @@ const TooltipDocs = () => {
         <Example
           className="flex flex-wrap gap-4"
           code={`<Tooltip content="Small tooltip" size="sm">
-  <Button variant="bordered">Small</Button>
+  <Button variant="outlined">Small</Button>
 </Tooltip>
 <Tooltip content="Medium tooltip" size="md">
-  <Button variant="bordered">Medium</Button>
+  <Button variant="outlined">Medium</Button>
 </Tooltip>
 <Tooltip content="Large tooltip" size="lg">
-  <Button variant="bordered">Large</Button>
+  <Button variant="outlined">Large</Button>
 </Tooltip>`}
         >
           <Tooltip content="Small tooltip" size="sm">
-            <Button variant="bordered">Small</Button>
+            <Button variant="outlined">Small</Button>
           </Tooltip>
           <Tooltip content="Medium tooltip" size="md">
-            <Button variant="bordered">Medium</Button>
+            <Button variant="outlined">Medium</Button>
           </Tooltip>
           <Tooltip content="Large tooltip" size="lg">
-            <Button variant="bordered">Large</Button>
+            <Button variant="outlined">Large</Button>
           </Tooltip>
         </Example>
       </Section>
@@ -177,29 +177,29 @@ const TooltipDocs = () => {
         <Example
           className="flex flex-wrap gap-4"
           code={`<Tooltip content="Scale animation" animation="scale">
-  <Button variant="bordered">Scale</Button>
+  <Button variant="outlined">Scale</Button>
 </Tooltip>
 <Tooltip content="Fade animation" animation="fade">
-  <Button variant="bordered">Fade</Button>
+  <Button variant="outlined">Fade</Button>
 </Tooltip>
 <Tooltip content="Slide animation" animation="slide">
-  <Button variant="bordered">Slide</Button>
+  <Button variant="outlined">Slide</Button>
 </Tooltip>
 <Tooltip content="Bounce animation" animation="bounce">
-  <Button variant="bordered">Bounce</Button>
+  <Button variant="outlined">Bounce</Button>
 </Tooltip>`}
         >
           <Tooltip content="Scale animation" animation="scale">
-            <Button variant="bordered">Scale</Button>
+            <Button variant="outlined">Scale</Button>
           </Tooltip>
           <Tooltip content="Fade animation" animation="fade">
-            <Button variant="bordered">Fade</Button>
+            <Button variant="outlined">Fade</Button>
           </Tooltip>
           <Tooltip content="Slide animation" animation="slide">
-            <Button variant="bordered">Slide</Button>
+            <Button variant="outlined">Slide</Button>
           </Tooltip>
           <Tooltip content="Bounce animation" animation="bounce">
-            <Button variant="bordered">Bounce</Button>
+            <Button variant="outlined">Bounce</Button>
           </Tooltip>
         </Example>
       </Section>
@@ -211,10 +211,10 @@ const TooltipDocs = () => {
 <Tooltip content="Without arrow" showArrow={false}>...</Tooltip>`}
         >
           <Tooltip content="With arrow" showArrow>
-            <Button variant="bordered">With Arrow</Button>
+            <Button variant="outlined">With Arrow</Button>
           </Tooltip>
           <Tooltip content="Without arrow" showArrow={false}>
-            <Button variant="bordered">Without Arrow</Button>
+            <Button variant="outlined">Without Arrow</Button>
           </Tooltip>
         </Example>
       </Section>
@@ -227,13 +227,13 @@ const TooltipDocs = () => {
 <Tooltip content="Long" delay={1000}>...</Tooltip>`}
         >
           <Tooltip content="Instant (0ms)" delay={0}>
-            <Button variant="bordered">No Delay</Button>
+            <Button variant="outlined">No Delay</Button>
           </Tooltip>
           <Tooltip content="Normal (500ms)" delay={500}>
-            <Button variant="bordered">Normal Delay</Button>
+            <Button variant="outlined">Normal Delay</Button>
           </Tooltip>
           <Tooltip content="Long (1000ms)" delay={1000}>
-            <Button variant="bordered">Long Delay</Button>
+            <Button variant="outlined">Long Delay</Button>
           </Tooltip>
         </Example>
       </Section>
@@ -269,7 +269,7 @@ const TooltipDocs = () => {
       <Section title="Disabled">
         <Example code={`<Tooltip content="Hidden" disabled>...</Tooltip>`}>
           <Tooltip content="You won't see this" disabled>
-            <Button variant="bordered">Tooltip Disabled</Button>
+            <Button variant="outlined">Tooltip Disabled</Button>
           </Tooltip>
         </Example>
       </Section>
@@ -327,7 +327,7 @@ const TooltipDocs = () => {
             },
             {
               name: "variant",
-              type: '"solid" | "bordered" | "light" | "flat" | "shadow"',
+              type: '"solid" | "outlined" | "light" | "flat" | "shadow"',
               default: '"solid"',
               description: "Visual variant",
             },

@@ -71,11 +71,11 @@ const AccordionDocs = () => (
     <Section title="Variants">
       <Example
         className="flex flex-col gap-8"
-        code={`<Accordion variant="bordered">…</Accordion>
+        code={`<Accordion variant="outlined">…</Accordion>
 <Accordion variant="splitted">…</Accordion>
 <Accordion variant="shadow">…</Accordion>`}
       >
-        {(["bordered", "splitted", "shadow"] as const).map((v) => (
+        {(["outlined", "splitted", "shadow"] as const).map((v) => (
           <Accordion key={v} variant={v}>
             {items}
           </Accordion>

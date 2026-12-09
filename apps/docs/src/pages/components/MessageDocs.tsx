@@ -109,7 +109,7 @@ message.update(id, { type: "success", text: "Uploaded" });`}
             Promise (error)
           </Button>
           <Button
-            variant="bordered"
+            variant="outlined"
             onClick={() => {
               const id = message.loading("Uploading…");
               setTimeout(() => message.update(id, { type: "success", text: "Uploaded" }), 1500);
@@ -140,31 +140,31 @@ message.success({ text: 'Connected', variant: 'ghost' });`}
         >
           <div className="flex flex-wrap gap-4">
             <Button
-              variant="bordered"
+              variant="outlined"
               onClick={() => message.success({ text: "Default variant", variant: "default" })}
             >
               Default
             </Button>
             <Button
-              variant="bordered"
+              variant="outlined"
               onClick={() => message.success({ text: "Solid variant", variant: "solid" })}
             >
               Solid
             </Button>
             <Button
-              variant="bordered"
+              variant="outlined"
               onClick={() => message.success({ text: "Minimal variant", variant: "minimal" })}
             >
               Minimal
             </Button>
             <Button
-              variant="bordered"
+              variant="outlined"
               onClick={() => message.success({ text: "Outlined variant", variant: "outlined" })}
             >
               Outlined
             </Button>
             <Button
-              variant="bordered"
+              variant="outlined"
               onClick={() => message.success({ text: "Ghost variant", variant: "ghost" })}
             >
               Ghost
@@ -258,7 +258,7 @@ message.info({ text: 'Bottom center', position: 'bottom' });`}
             (position) => (
               <Button
                 key={position}
-                variant="bordered"
+                variant="outlined"
                 size="sm"
                 onClick={() => message.info({ text: `Position: ${position}`, position })}
               >

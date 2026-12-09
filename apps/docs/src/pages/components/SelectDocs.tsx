@@ -80,11 +80,11 @@ const SelectDocs = () => {
 <Select options={options} variant="filled" label="Filled" placeholder="Filled variant" />
 <Select
   options={options}
-  variant="standard"
-  label="Standard"
-  placeholder="Standard variant"
+  variant="underlined"
+  label="Underlined"
+  placeholder="Underlined variant"
 />
-<Select options={options} variant="ghost" label="Ghost" placeholder="Ghost variant" />`}
+<Select options={options} variant="borderless" label="Borderless" placeholder="Borderless variant" />`}
         >
           <Select
             options={options}
@@ -95,11 +95,16 @@ const SelectDocs = () => {
           <Select options={options} variant="filled" label="Filled" placeholder="Filled variant" />
           <Select
             options={options}
-            variant="standard"
-            label="Standard"
-            placeholder="Standard variant"
+            variant="underlined"
+            label="Underlined"
+            placeholder="Underlined variant"
           />
-          <Select options={options} variant="ghost" label="Ghost" placeholder="Ghost variant" />
+          <Select
+            options={options}
+            variant="borderless"
+            label="Borderless"
+            placeholder="Borderless variant"
+          />
         </Example>
       </Section>
 
@@ -258,7 +263,7 @@ const SelectDocs = () => {
             },
             {
               name: "variant",
-              type: '"outlined" | "filled" | "standard" | "ghost"',
+              type: '"outlined" | "filled" | "underlined" | "borderless"',
               default: '"outlined"',
               description: "Visual style",
             },

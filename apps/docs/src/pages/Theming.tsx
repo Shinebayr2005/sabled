@@ -100,7 +100,7 @@ ${[
                   <Button
                     key={p.name}
                     size="sm"
-                    variant="bordered"
+                    variant="outlined"
                     onClick={() => setColors(p.colors)}
                   >
                     {p.name}
@@ -174,7 +174,7 @@ ${[
               <Button color="success" variant="flat">
                 Success
               </Button>
-              <Button color="warning" variant="bordered">
+              <Button color="warning" variant="outlined">
                 Warning
               </Button>
               <Button color="danger" variant="shadow">
@@ -183,7 +183,7 @@ ${[
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               <Input label="Email" placeholder="you@example.com" />
-              <Input label="Name" variant="bordered" color="primary" placeholder="Jane" />
+              <Input label="Name" variant="outlined" color="primary" placeholder="Jane" />
             </div>
             <div className="flex items-center gap-5">
               <Checkbox label="Remember me" defaultChecked />

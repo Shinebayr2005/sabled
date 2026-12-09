@@ -1,9 +1,12 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { renamed } from "../../utils/deprecate";
+import { renamed, renamedValue } from "../../utils/deprecate";
+import { OUTLINED_RENAMES } from "../../utils/renames";
 
-type ProgressVariant = "solid" | "bordered" | "light" | "flat";
+type ProgressVariant = "solid" | "outlined" | "light" | "flat";
+/** Old ProgressVariant values, accepted until 1.0. */
+type LegacyProgressVariant = "bordered";
 type ProgressSize = "sm" | "md" | "lg";
 type ProgressColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 type ProgressRadius = "none" | "sm" | "md" | "lg" | "full";
@@ -20,7 +23,7 @@ interface BaseProgressProps {
   color?: ProgressColor;
   size?: ProgressSize;
   radius?: ProgressRadius;
-  variant?: ProgressVariant;
+  variant?: ProgressVariant | LegacyProgressVariant;
   className?: string;
   indeterminate?: boolean;
   /** @deprecated Use `indeterminate`. Removed in 1.0. */
@@ -58,7 +61,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
     color = "primary",
     size = "md",
     radius = "full",
-    variant = "solid",
+    variant: rawVariant = "solid",
     className = "",
     classNames,
     indeterminate = false,
@@ -70,6 +73,12 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
     valueLabel,
     type = "linear",
   } = props;
+  const variant = renamedValue<ProgressVariant, LegacyProgressVariant>(
+    "Progress",
+    "variant",
+    rawVariant,
+    OUTLINED_RENAMES,
+  );
   const isIndeterminate = renamed(
     "Progress",
     "isIndeterminate",
@@ -86,37 +95,37 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
     const colorMap = {
       default: {
         solid: "bg-default-900",
-        bordered: "bg-default-900",
+        outlined: "bg-default-900",
         light: "bg-default-600",
         flat: "bg-default-400",
       },
       primary: {
         solid: "bg-primary",
-        bordered: "bg-primary",
+        outlined: "bg-primary",
         light: "bg-primary",
         flat: "bg-primary",
       },
       secondary: {
         solid: "bg-secondary",
-        bordered: "bg-secondary",
+        outlined: "bg-secondary",
         light: "bg-secondary",
         flat: "bg-secondary",
       },
       success: {
         solid: "bg-success-600",
-        bordered: "bg-success-600",
+        outlined: "bg-success-600",
         light: "bg-success-600",
         flat: "bg-success-600",
       },
       warning: {
         solid: "bg-warning-500",
-        bordered: "bg-warning-500",
+        outlined: "bg-warning-500",
         light: "bg-warning-500",
         flat: "bg-warning-500",
       },
       danger: {
         solid: "bg-danger-600",
-        bordered: "bg-danger-600",
+        outlined: "bg-danger-600",
         light: "bg-danger-600",
         flat: "bg-danger-600",
       },
@@ -129,37 +138,37 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
     const colorMap = {
       default: {
         solid: "text-default-900",
-        bordered: "text-default-900",
+        outlined: "text-default-900",
         light: "text-default-700",
         flat: "text-default-500",
       },
       primary: {
         solid: "text-primary",
-        bordered: "text-primary",
+        outlined: "text-primary",
         light: "text-primary",
         flat: "text-primary",
       },
       secondary: {
         solid: "text-secondary",
-        bordered: "text-secondary",
+        outlined: "text-secondary",
         light: "text-secondary",
         flat: "text-secondary",
       },
       success: {
         solid: "text-success-600",
-        bordered: "text-success-600",
+        outlined: "text-success-600",
         light: "text-success-700",
         flat: "text-success-500",
       },
       warning: {
         solid: "text-warning-500",
-        bordered: "text-warning-500",
+        outlined: "text-warning-500",
         light: "text-warning-700",
         flat: "text-warning-500",
       },
       danger: {
         solid: "text-danger-600",
-        bordered: "text-danger-600",
+        outlined: "text-danger-600",
         light: "text-danger-700",
         flat: "text-danger-500",
       },
@@ -205,7 +214,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
 
     const trackMap = {
       solid: "bg-default-200",
-      bordered: `bg-default-50 border-1 ${getBorderColor()}`,
+      outlined: `bg-default-50 border-1 ${getBorderColor()}`,
       light: getLightTrackColor(),
       flat: "bg-default-100",
     };
@@ -265,7 +274,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
               stroke={trackStroke || "currentColor"}
               strokeWidth={strokeWidth}
               fill="none"
-              className={variant === "bordered" ? "text-default-300" : "text-default-200"}
+              className={variant === "outlined" ? "text-default-300" : "text-default-200"}
               opacity={variant === "light" ? "0.3" : "1"}
             />
 
@@ -365,8 +374,8 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
             ${getColorClasses()}
             ${
               isVertical
-                ? `w-full ${variant !== "bordered" && getRadiusClasses()}`
-                : `${heightClasses} ${variant !== "bordered" && getRadiusClasses()}`
+                ? `w-full ${variant !== "outlined" && getRadiusClasses()}`
+                : `${heightClasses} ${variant !== "outlined" && getRadiusClasses()}`
             }
             ${!disableAnimation ? "transition-all duration-500 ease-out" : ""}
             ${isIndeterminate ? "animate-pulse" : ""}
@@ -400,7 +409,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
               className={`absolute inset-0 ${
                 variant === "solid"
                   ? "bg-gradient-to-r from-transparent via-content1/20 to-transparent animate-pulse opacity-60"
-                  : variant === "bordered"
+                  : variant === "outlined"
                     ? "bg-gradient-to-r from-transparent via-content1/30 to-transparent"
                     : variant === "flat"
                       ? "bg-gradient-to-r from-transparent via-content1/15 to-transparent"

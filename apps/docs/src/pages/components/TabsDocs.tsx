@@ -73,10 +73,10 @@ const TabsDocs = () => (
         className="flex flex-col gap-6"
         code={`<Tabs variant="solid">…</Tabs>
 <Tabs variant="underlined">…</Tabs>
-<Tabs variant="bordered">…</Tabs>
+<Tabs variant="outlined">…</Tabs>
 <Tabs variant="light">…</Tabs>`}
       >
-        {(["solid", "underlined", "bordered", "light"] as const).map((v) => (
+        {(["solid", "underlined", "outlined", "light"] as const).map((v) => (
           <Tabs key={v} aria-label={`${v} tabs`} variant={v}>
             <Tab id="photos" title="Photos" />
             <Tab id="music" title="Music" />

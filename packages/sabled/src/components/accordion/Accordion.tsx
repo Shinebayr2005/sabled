@@ -3,9 +3,12 @@ import "./styles.css";
 import React, { forwardRef, useId, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
-import { itemDisabled, renamed } from "../../utils/deprecate";
+import { itemDisabled, renamed, renamedValue } from "../../utils/deprecate";
+import { OUTLINED_RENAMES } from "../../utils/renames";
 
-export type AccordionVariant = "light" | "bordered" | "splitted" | "shadow";
+export type AccordionVariant = "light" | "outlined" | "splitted" | "shadow";
+/** Old AccordionVariant values, accepted until 1.0. */
+type LegacyAccordionVariant = "bordered";
 export type AccordionSelectionMode = "single" | "multiple";
 
 /** Inner parts of Accordion that `classNames` can style. */
@@ -41,7 +44,7 @@ export interface AccordionProps {
   /** Initially open item ids when uncontrolled. */
   defaultExpandedKeys?: string[];
   onExpandedChange?: (keys: string[]) => void;
-  variant?: AccordionVariant;
+  variant?: AccordionVariant | LegacyAccordionVariant;
   /** Less padding, for dense layouts. */
   compact?: boolean;
   /** @deprecated Use `compact`. Removed in 1.0. */
@@ -74,13 +77,13 @@ const Chevron = ({ className }: { className?: string }) => (
 
 const baseVariant: Record<AccordionVariant, string> = {
   light: "",
-  bordered: "rounded-xl border border-divider px-4",
+  outlined: "rounded-xl border border-divider px-4",
   splitted: "flex flex-col gap-2",
   shadow: "rounded-xl bg-content1 px-4 shadow-md",
 };
 const itemVariant: Record<AccordionVariant, string> = {
   light: "",
-  bordered: "",
+  outlined: "",
   splitted: "rounded-xl bg-content1 px-4 shadow-sm ring-1 ring-divider",
   shadow: "",
 };
@@ -93,7 +96,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
     expandedKeys,
     defaultExpandedKeys = [],
     onExpandedChange,
-    variant = "light",
+    variant: rawVariant = "light",
     compact: rawIsCompact = false,
     isCompact: legacyIsCompact,
     disabled: rawIsDisabled = false,
@@ -106,6 +109,12 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
   },
   ref,
 ) {
+  const variant = renamedValue<AccordionVariant, LegacyAccordionVariant>(
+    "Accordion",
+    "variant",
+    rawVariant,
+    OUTLINED_RENAMES,
+  );
   const isCompact = renamed("Accordion", "isCompact", "compact", legacyIsCompact, rawIsCompact);
   const isDisabled = renamed(
     "Accordion",
@@ -155,7 +164,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
     triggers.current.get(items[target].id)?.focus();
   };
 
-  const divided = variant === "light" || variant === "bordered" || variant === "shadow";
+  const divided = variant === "light" || variant === "outlined" || variant === "shadow";
 
   return (
     <div

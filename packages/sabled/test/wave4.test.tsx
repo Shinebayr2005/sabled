@@ -29,7 +29,7 @@ import { axeViolations } from "./axe";
 describe("ButtonGroup", () => {
   it("is a named group that hands its look to the buttons", async () => {
     render(
-      <ButtonGroup aria-label="Alignment" variant="bordered" color="primary" size="sm">
+      <ButtonGroup aria-label="Alignment" variant="outlined" color="primary" size="sm">
         <Button>Left</Button>
         <Button>Center</Button>
         <Button color="danger">Right</Button>

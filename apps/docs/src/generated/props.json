@@ -120,7 +120,7 @@
     },
     {
       "name": "variant",
-      "type": "\"light\" | \"bordered\" | \"splitted\" | \"shadow\"",
+      "type": "\"light\" | \"outlined\" | \"splitted\" | \"shadow\"",
       "default": "\"light\"",
       "required": false,
       "description": ""
@@ -200,7 +200,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"bordered\" | \"solid\"",
+      "type": "\"flat\" | \"outlined\" | \"solid\"",
       "default": "\"flat\"",
       "required": false,
       "description": ""
@@ -477,7 +477,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"bordered\" | \"shadow\" | \"solid\" | \"faded\"",
+      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"solid\" | \"faded\"",
       "default": "\"solid\"",
       "required": false,
       "description": ""
@@ -601,7 +601,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"bordered\" | \"shadow\" | \"solid\" | \"faded\" | \"ghost\"",
+      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"solid\" | \"faded\" | \"ghost\"",
       "required": false,
       "description": ""
     }
@@ -659,7 +659,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"bordered\" | \"shadow\" | \"solid\" | \"faded\" | \"ghost\"",
+      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"solid\" | \"faded\" | \"ghost\"",
       "required": false,
       "description": "Defaults for every Button inside; a Button's own prop still wins."
     }
@@ -793,7 +793,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"bordered\" | \"shadow\" | \"faded\"",
+      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"faded\"",
       "default": "\"flat\"",
       "required": false,
       "description": ""
@@ -865,7 +865,7 @@
     },
     {
       "name": "size",
-      "type": "\"sm\" | \"md\" | \"lg\" | \"small\" | \"medium\" | \"large\"",
+      "type": "\"sm\" | \"md\" | \"lg\"",
       "required": false,
       "description": ""
     }
@@ -1053,7 +1053,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"bordered\" | \"solid\" | \"dot\"",
+      "type": "\"flat\" | \"outlined\" | \"solid\" | \"dot\"",
       "default": "\"flat\"",
       "required": false,
       "description": ""
@@ -1082,7 +1082,7 @@
     },
     {
       "name": "cancelVariant",
-      "type": "\"flat\" | \"bordered\" | \"shadow\" | \"solid\" | \"faded\" | \"ghost\"",
+      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"bordered\" | \"solid\" | \"faded\" | \"ghost\"",
       "default": "\"flat\"",
       "required": false,
       "description": ""
@@ -1123,7 +1123,7 @@
     },
     {
       "name": "confirmVariant",
-      "type": "\"flat\" | \"bordered\" | \"shadow\" | \"solid\" | \"faded\" | \"ghost\"",
+      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"bordered\" | \"solid\" | \"faded\" | \"ghost\"",
       "default": "\"solid\"",
       "required": false,
       "description": ""
@@ -1439,8 +1439,8 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"bordered\" | \"faded\"",
-      "default": "\"flat\"",
+      "type": "\"outlined\" | \"faded\" | \"filled\"",
+      "default": "\"filled\"",
       "required": false,
       "description": ""
     }
@@ -1872,8 +1872,8 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"bordered\" | \"faded\" | \"underlined\"",
-      "default": "\"flat\"",
+      "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\"",
+      "default": "\"filled\"",
       "required": false,
       "description": ""
     }
@@ -2005,7 +2005,7 @@
     },
     {
       "name": "size",
-      "type": "\"sm\" | \"md\" | \"lg\" | \"small\" | \"medium\" | \"large\"",
+      "type": "\"sm\" | \"md\" | \"lg\"",
       "default": "\"md\"",
       "required": false,
       "description": ""
@@ -2024,7 +2024,7 @@
     },
     {
       "name": "variant",
-      "type": "\"default\" | \"solid\" | \"ghost\" | \"minimal\" | \"outlined\"",
+      "type": "\"outlined\" | \"default\" | \"solid\" | \"ghost\" | \"minimal\"",
       "default": "\"default\"",
       "required": false,
       "description": ""
@@ -2107,7 +2107,7 @@
     },
     {
       "name": "size",
-      "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"small\" | \"medium\" | \"large\" | \"xlarge\"",
+      "type": "\"sm\" | \"md\" | \"lg\" | \"xl\"",
       "default": "\"md\"",
       "required": false,
       "description": ""
@@ -2263,8 +2263,8 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"bordered\" | \"faded\"",
-      "default": "\"flat\"",
+      "type": "\"outlined\" | \"faded\" | \"filled\"",
+      "default": "\"filled\"",
       "required": false,
       "description": ""
     }
@@ -2372,7 +2372,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"light\" | \"bordered\"",
+      "type": "\"flat\" | \"light\" | \"outlined\"",
       "default": "\"flat\"",
       "required": false,
       "description": ""
@@ -2607,7 +2607,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"light\" | \"bordered\" | \"solid\"",
+      "type": "\"flat\" | \"light\" | \"outlined\" | \"solid\"",
       "required": false,
       "description": ""
     }
@@ -2658,7 +2658,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"light\" | \"bordered\" | \"solid\" | \"ghost\" | \"soft\" | \"outline-filled\"",
+      "type": "\"flat\" | \"light\" | \"outlined\" | \"solid\" | \"ghost\"",
       "required": false,
       "description": ""
     }
@@ -2775,7 +2775,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"light\" | \"bordered\" | \"solid\" | \"ghost\" | \"soft\" | \"outline-filled\"",
+      "type": "\"flat\" | \"light\" | \"outlined\" | \"solid\" | \"ghost\"",
       "default": "\"solid\"",
       "required": false,
       "description": ""
@@ -3000,7 +3000,7 @@
     },
     {
       "name": "size",
-      "type": "\"sm\" | \"md\" | \"lg\" | \"small\" | \"medium\" | \"large\"",
+      "type": "\"sm\" | \"md\" | \"lg\"",
       "default": "\"md\"",
       "required": false,
       "description": ""
@@ -3013,10 +3013,10 @@
     },
     {
       "name": "variant",
-      "type": "\"ghost\" | \"outlined\" | \"filled\" | \"standard\"",
+      "type": "\"outlined\" | \"filled\" | \"underlined\" | \"borderless\"",
       "default": "\"outlined\"",
       "required": false,
-      "description": ""
+      "description": "Border (default), tinted background, underline only, or no border."
     }
   ],
   "Skeleton": [
@@ -3710,7 +3710,7 @@
     },
     {
       "name": "variant",
-      "type": "\"light\" | \"bordered\" | \"solid\" | \"underlined\"",
+      "type": "\"light\" | \"outlined\" | \"solid\" | \"underlined\"",
       "default": "\"solid\"",
       "required": false,
       "description": ""
@@ -3851,8 +3851,8 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"bordered\" | \"faded\" | \"underlined\"",
-      "default": "\"flat\"",
+      "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\"",
+      "default": "\"filled\"",
       "required": false,
       "description": ""
     }
@@ -3987,7 +3987,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"light\" | \"bordered\" | \"shadow\" | \"solid\"",
+      "type": "\"flat\" | \"light\" | \"outlined\" | \"shadow\" | \"solid\"",
       "default": "\"solid\"",
       "required": false,
       "description": ""

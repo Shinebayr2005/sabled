@@ -54,13 +54,13 @@ const InputDocs = () => {
       <Section title="Variants">
         <Example
           className="space-y-4 max-w-md"
-          code={`<Input variant="flat" label="Flat" />
-<Input variant="bordered" label="Bordered" />
+          code={`<Input variant="filled" label="Filled" />
+<Input variant="outlined" label="Outlined" />
 <Input variant="faded" label="Faded" />
 <Input variant="underlined" label="Underlined" />`}
         >
-          <Input variant="flat" label="Flat" placeholder="Flat variant" />
-          <Input variant="bordered" label="Bordered" placeholder="Bordered variant" />
+          <Input variant="filled" label="Filled" placeholder="Filled variant" />
+          <Input variant="outlined" label="Outlined" placeholder="Outlined variant" />
           <Input variant="faded" label="Faded" placeholder="Faded variant" />
           <Input variant="underlined" label="Underlined" placeholder="Underlined variant" />
         </Example>
@@ -238,8 +238,8 @@ const InputDocs = () => {
           props={[
             {
               name: "variant",
-              type: '"flat" | "faded" | "bordered" | "underlined"',
-              default: '"flat"',
+              type: '"filled" | "faded" | "outlined" | "underlined"',
+              default: '"filled"',
               description: "The visual style of the input",
             },
             {

@@ -57,14 +57,14 @@ const PaginationDocs = () => (
       <Example
         className="flex flex-col gap-4"
         code={`<Pagination total={10} variant="flat" />
-<Pagination total={10} variant="bordered" />
+<Pagination total={10} variant="outlined" />
 <Pagination total={10} variant="light" />
-<Pagination total={10} compact variant="bordered" />`}
+<Pagination total={10} compact variant="outlined" />`}
       >
         <Pagination total={10} variant="flat" />
-        <Pagination total={10} variant="bordered" />
+        <Pagination total={10} variant="outlined" />
         <Pagination total={10} variant="light" />
-        <Pagination total={10} compact variant="bordered" />
+        <Pagination total={10} compact variant="outlined" />
       </Example>
     </Section>
 

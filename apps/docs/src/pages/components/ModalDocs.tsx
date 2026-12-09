@@ -138,7 +138,7 @@ const ModalDocs = () => {
           {(["sm", "md", "lg", "xl"] as const).map((size) => (
             <Button
               key={size}
-              variant="bordered"
+              variant="outlined"
               onClick={() => {
                 setModalSize(size);
                 setSizeOpen(true);

@@ -100,12 +100,12 @@ const NumberInputDocs = () => (
     <Section title="Variants and sizes">
       <Example
         className="grid gap-4 sm:grid-cols-3"
-        code={`<NumberInput variant="flat" label="Flat" />
-<NumberInput variant="bordered" label="Bordered" />
+        code={`<NumberInput variant="filled" label="Filled" />
+<NumberInput variant="outlined" label="Outlined" />
 <NumberInput variant="faded" label="Faded" />`}
       >
-        <NumberInput variant="flat" label="Flat" defaultValue={3} />
-        <NumberInput variant="bordered" label="Bordered" defaultValue={3} />
+        <NumberInput variant="filled" label="Filled" defaultValue={3} />
+        <NumberInput variant="outlined" label="Outlined" defaultValue={3} />
         <NumberInput variant="faded" label="Faded" defaultValue={3} />
       </Example>
       <Example

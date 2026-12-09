@@ -80,7 +80,7 @@ const SettingsDrawer = () => {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button variant="bordered" onClick={() => setOpen(true)}>
+      <Button variant="outlined" onClick={() => setOpen(true)}>
         Edit profile
       </Button>
       <Drawer

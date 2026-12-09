@@ -3,7 +3,8 @@ import "./styles.css";
 import React, { forwardRef, useRef } from "react";
 import { useButtonGroup } from "./context";
 import { useFormSubmitting } from "../form/context";
-import { renamed } from "../../utils/deprecate";
+import { renamed, renamedValue } from "../../utils/deprecate";
+import { OUTLINED_RENAMES } from "../../utils/renames";
 
 /** Most ripples kept alive at once, so spam-clicking stays cheap. */
 const MAX_RIPPLES = 3;
@@ -55,7 +56,9 @@ function spawnRipple(layer: HTMLElement, clientX?: number, clientY?: number) {
   while (layer.childElementCount > MAX_RIPPLES) layer.firstElementChild?.remove();
 }
 
-export type ButtonVariant = "solid" | "flat" | "faded" | "shadow" | "bordered" | "ghost";
+export type ButtonVariant = "solid" | "flat" | "faded" | "shadow" | "outlined" | "ghost";
+/** Old ButtonVariant values, accepted until 1.0. */
+export type LegacyButtonVariant = "bordered";
 export type ButtonColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 export type ButtonSize = "sm" | "md" | "lg";
 export type ButtonRadius = "none" | "sm" | "md" | "lg" | "full";
@@ -65,7 +68,7 @@ export interface ButtonProps extends Omit<
   "color" | "type" | "onClick"
 > {
   children?: React.ReactNode;
-  variant?: ButtonVariant;
+  variant?: ButtonVariant | LegacyButtonVariant;
   color?: ButtonColor;
   size?: ButtonSize;
   radius?: ButtonRadius;
@@ -105,7 +108,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
       children,
-      variant: variantProp,
+      variant: rawVariantProp,
       color: colorProp,
       size: sizeProp,
       radius: radiusProp,
@@ -131,6 +134,12 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref,
   ) => {
+    const variantProp = renamedValue<ButtonVariant, LegacyButtonVariant>(
+      "Button",
+      "variant",
+      rawVariantProp,
+      OUTLINED_RENAMES,
+    );
     const disabledProp = renamed(
       "Button",
       "isDisabled",
@@ -176,7 +185,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         faded: "bg-default-50 text-default-700 border border-default-200 hover:bg-default-100",
         shadow:
           "bg-default-900 text-default-50 shadow-lg shadow-default-900/25 hover:shadow-default-900/40",
-        bordered:
+        outlined:
           "bg-transparent text-default-700 border-2 border-default-300 hover:border-default-400",
         ghost: "bg-transparent text-default-700 hover:bg-default-100",
       },
@@ -186,7 +195,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         faded: "bg-primary/5 text-primary border border-primary/20 hover:bg-primary/10",
         shadow:
           "bg-primary text-primary-foreground shadow-lg shadow-primary/25 hover:shadow-primary/40",
-        bordered: "bg-transparent text-primary border-2 border-primary hover:border-primary/80",
+        outlined: "bg-transparent text-primary border-2 border-primary hover:border-primary/80",
         ghost: "bg-transparent text-primary hover:bg-primary/10",
       },
       secondary: {
@@ -195,7 +204,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         faded: "bg-secondary/5 text-secondary border border-secondary/20 hover:bg-secondary/10",
         shadow:
           "bg-secondary text-secondary-foreground shadow-lg shadow-secondary/25 hover:shadow-secondary/40",
-        bordered:
+        outlined:
           "bg-transparent text-secondary border-2 border-secondary/30 hover:border-secondary/40",
         ghost: "bg-transparent text-secondary hover:bg-secondary/5",
       },
@@ -205,7 +214,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         faded: "bg-success-50 text-success-600 border border-success-200 hover:bg-success-100",
         shadow:
           "bg-success text-success-foreground shadow-lg shadow-success/25 hover:shadow-success/40",
-        bordered:
+        outlined:
           "bg-transparent text-success-600 border-2 border-success-300 hover:border-success-400",
         ghost: "bg-transparent text-success-600 hover:bg-success-50",
       },
@@ -215,7 +224,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         faded: "bg-warning-50 text-warning-700 border border-warning-200 hover:bg-warning-100",
         shadow:
           "bg-warning text-warning-foreground shadow-lg shadow-warning/25 hover:shadow-warning/40",
-        bordered:
+        outlined:
           "bg-transparent text-warning-700 border-2 border-warning-300 hover:border-warning-400",
         ghost: "bg-transparent text-warning-700 hover:bg-warning-50",
       },
@@ -225,7 +234,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         faded: "bg-danger-50 text-danger-600 border border-danger-200 hover:bg-danger-100",
         shadow:
           "bg-danger text-danger-foreground shadow-lg shadow-danger/25 hover:shadow-danger/40",
-        bordered:
+        outlined:
           "bg-transparent text-danger-600 border-2 border-danger-300 hover:border-danger-400",
         ghost: "bg-transparent text-danger-600 hover:bg-danger-50",
       },

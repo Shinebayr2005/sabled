@@ -1,9 +1,12 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { renamed } from "../../utils/deprecate";
+import { renamed, renamedValue } from "../../utils/deprecate";
+import { OUTLINED_RENAMES } from "../../utils/renames";
 
-export type CardVariant = "flat" | "faded" | "bordered" | "shadow";
+export type CardVariant = "flat" | "faded" | "outlined" | "shadow";
+/** Old CardVariant values, accepted until 1.0. */
+type LegacyCardVariant = "bordered";
 export type CardSize = "sm" | "md" | "lg";
 export type CardRadius = "none" | "sm" | "md" | "lg" | "xl";
 
@@ -12,7 +15,7 @@ export type CardSlot = "base" | "cover" | "header" | "title" | "extra" | "body" 
 
 export interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onClick" | "title"> {
   children?: React.ReactNode;
-  variant?: CardVariant;
+  variant?: CardVariant | LegacyCardVariant;
   size?: CardSize;
   radius?: CardRadius;
   className?: string;
@@ -56,7 +59,7 @@ export interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "o
 const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
   {
     children,
-    variant = "flat",
+    variant: rawVariant = "flat",
     size = "md",
     radius = "lg",
     className = "",
@@ -86,6 +89,12 @@ const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
   },
   ref,
 ) {
+  const variant = renamedValue<CardVariant, LegacyCardVariant>(
+    "Card",
+    "variant",
+    rawVariant,
+    OUTLINED_RENAMES,
+  );
   const isHoverable = renamed(
     "Card",
     "isHoverable",
@@ -128,7 +137,7 @@ const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
   const variantClasses = {
     flat: "bg-content1 border border-default-200",
     faded: "bg-content1/70 border border-default-200 backdrop-blur-md",
-    bordered: "bg-transparent border-2 border-default-200",
+    outlined: "bg-transparent border-2 border-default-200",
     shadow: "bg-content1 border border-default-200",
   };
 

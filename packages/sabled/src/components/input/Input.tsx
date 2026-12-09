@@ -2,9 +2,12 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useId, useImperativeHandle, useRef, useState } from "react";
 import { useFormField } from "../form/context";
-import { renamed } from "../../utils/deprecate";
+import { renamed, renamedValue } from "../../utils/deprecate";
+import { FIELD_RENAMES } from "../../utils/renames";
 
-export type InputVariant = "flat" | "faded" | "bordered" | "underlined";
+export type InputVariant = "filled" | "faded" | "outlined" | "underlined";
+/** Old InputVariant values, accepted until 1.0. */
+type LegacyInputVariant = "flat" | "bordered";
 export type InputSize = "sm" | "md" | "lg";
 export type InputColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 export type InputRadius = "none" | "sm" | "md" | "lg" | "full";
@@ -23,7 +26,7 @@ export type InputSlot =
   | "counter";
 
 export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
-  variant?: InputVariant;
+  variant?: InputVariant | LegacyInputVariant;
   size?: InputSize;
   color?: InputColor;
   radius?: InputRadius;
@@ -63,7 +66,7 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
 const Input = forwardRef<HTMLInputElement, InputProps>(
   (
     {
-      variant = "flat",
+      variant: rawVariant = "filled",
       size = "md",
       color = "default",
       radius = "md",
@@ -101,6 +104,12 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     },
     ref,
   ) => {
+    const variant = renamedValue<InputVariant, LegacyInputVariant>(
+      "Input",
+      "variant",
+      rawVariant,
+      FIELD_RENAMES,
+    );
     const isInvalidProp = renamed(
       "Input",
       "isInvalid",
@@ -181,53 +190,53 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 
     const colorClasses = {
       default: {
-        flat: `border-2 ${focused ? "bg-content1 border-default-400" : "bg-default-100 hover:bg-default-200 border-transparent"}`,
+        filled: `border-2 ${focused ? "bg-content1 border-default-400" : "bg-default-100 hover:bg-default-200 border-transparent"}`,
         faded: `bg-default-50 border ${focused ? "border-default-400 bg-content1" : "border-default-200"}`,
-        bordered: `bg-transparent border-2 ${focused ? "border-default-400" : "border-default-300"}`,
+        outlined: `bg-transparent border-2 ${focused ? "border-default-400" : "border-default-300"}`,
         underlined: `bg-transparent border-b-2 rounded-none ${
           focused ? "border-default-400" : "border-default-300"
         }`,
       },
       primary: {
-        flat: `border-2 ${focused ? "bg-content1 border-primary" : "bg-primary/5 hover:bg-primary/10 border-transparent"}`,
+        filled: `border-2 ${focused ? "bg-content1 border-primary" : "bg-primary/5 hover:bg-primary/10 border-transparent"}`,
         faded: `bg-primary/5 border ${focused ? "border-primary bg-content1" : "border-primary/20"}`,
-        bordered: `bg-transparent border-2 ${focused ? "border-primary" : "border-primary/30"}`,
+        outlined: `bg-transparent border-2 ${focused ? "border-primary" : "border-primary/30"}`,
         underlined: `bg-transparent border-b-2 rounded-none ${
           focused ? "border-primary" : "border-primary/30"
         }`,
       },
       secondary: {
-        flat: `border-2 ${focused ? "bg-content1 border-secondary-500" : "bg-secondary-50 hover:bg-secondary-100 border-transparent"}`,
+        filled: `border-2 ${focused ? "bg-content1 border-secondary-500" : "bg-secondary-50 hover:bg-secondary-100 border-transparent"}`,
         faded: `bg-secondary-50 border ${
           focused ? "border-secondary-500 bg-content1" : "border-secondary-200"
         }`,
-        bordered: `bg-transparent border-2 ${focused ? "border-secondary-500" : "border-secondary-300"}`,
+        outlined: `bg-transparent border-2 ${focused ? "border-secondary-500" : "border-secondary-300"}`,
         underlined: `bg-transparent border-b-2 rounded-none ${
           focused ? "border-secondary-500" : "border-secondary-300"
         }`,
       },
       success: {
-        flat: `border-2 ${focused ? "bg-content1 border-success-500" : "bg-success-50 hover:bg-success-100 border-transparent"}`,
+        filled: `border-2 ${focused ? "bg-content1 border-success-500" : "bg-success-50 hover:bg-success-100 border-transparent"}`,
         faded: `bg-success-50 border ${focused ? "border-success-500 bg-content1" : "border-success-200"}`,
-        bordered: `bg-transparent border-2 ${focused ? "border-success-500" : "border-success-300"}`,
+        outlined: `bg-transparent border-2 ${focused ? "border-success-500" : "border-success-300"}`,
         underlined: `bg-transparent border-b-2 rounded-none ${
           focused ? "border-success-500" : "border-success-300"
         }`,
       },
       warning: {
-        flat: `border-2 ${focused ? "bg-content1 border-warning-500" : "bg-warning-50 hover:bg-warning-100 border-transparent"}`,
+        filled: `border-2 ${focused ? "bg-content1 border-warning-500" : "bg-warning-50 hover:bg-warning-100 border-transparent"}`,
         faded: `bg-warning-50 border ${
           focused ? "border-warning-500 bg-content1" : "border-warning-200"
         }`,
-        bordered: `bg-transparent border-2 ${focused ? "border-warning-500" : "border-warning-300"}`,
+        outlined: `bg-transparent border-2 ${focused ? "border-warning-500" : "border-warning-300"}`,
         underlined: `bg-transparent border-b-2 rounded-none ${
           focused ? "border-warning-500" : "border-warning-300"
         }`,
       },
       danger: {
-        flat: `border-2 ${focused ? "bg-content1 border-danger-500" : "bg-danger-50 hover:bg-danger-100 border-transparent"}`,
+        filled: `border-2 ${focused ? "bg-content1 border-danger-500" : "bg-danger-50 hover:bg-danger-100 border-transparent"}`,
         faded: `bg-danger-50 border ${focused ? "border-danger-500 bg-content1" : "border-danger-200"}`,
-        bordered: `bg-transparent border-2 ${focused ? "border-danger-500" : "border-danger-300"}`,
+        outlined: `bg-transparent border-2 ${focused ? "border-danger-500" : "border-danger-300"}`,
         underlined: `bg-transparent border-b-2 rounded-none ${
           focused ? "border-danger-500" : "border-danger-300"
         }`,

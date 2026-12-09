@@ -4,8 +4,7 @@ export type RadioGroupOrientation = "horizontal" | "vertical";
 export type RadioGroupSize = "sm" | "md" | "lg";
 export type RadioGroupColor =
   "default" | "primary" | "secondary" | "success" | "warning" | "danger";
-export type RadioGroupVariant =
-  "solid" | "bordered" | "light" | "ghost" | "flat" | "soft" | "outline-filled";
+export type RadioGroupVariant = "solid" | "outlined" | "light" | "ghost" | "flat";
 
 export interface RadioGroupContextType {
   value?: string;

@@ -17,7 +17,7 @@ const Closable = () => {
       onClose={() => setVisible(false)}
     />
   ) : (
-    <Button size="sm" variant="bordered" onClick={() => setVisible(true)}>
+    <Button size="sm" variant="outlined" onClick={() => setVisible(true)}>
       Show the alert again
     </Button>
   );
@@ -77,11 +77,11 @@ const AlertDocs = () => (
         className="flex flex-col gap-3"
         code={`<Alert variant="flat" color="warning" title="Flat" />
 <Alert variant="solid" color="warning" title="Solid" />
-<Alert variant="bordered" color="warning" title="Bordered" />`}
+<Alert variant="outlined" color="warning" title="Outlined" />`}
       >
         <Alert variant="flat" color="warning" title="Your trial ends in 3 days" />
         <Alert variant="solid" color="warning" title="Your trial ends in 3 days" />
-        <Alert variant="bordered" color="warning" title="Your trial ends in 3 days" />
+        <Alert variant="outlined" color="warning" title="Your trial ends in 3 days" />
       </Example>
     </Section>
 

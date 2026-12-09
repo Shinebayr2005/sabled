@@ -26,7 +26,7 @@ const ShareForm = () => {
         </form>
       }
     >
-      <Button variant="bordered">Invite</Button>
+      <Button variant="outlined">Invite</Button>
     </Popover>
   );
 };
@@ -87,7 +87,7 @@ const PopoverDocs = () => (
     </form>
   }
 >
-  <Button variant="bordered">Invite</Button>
+  <Button variant="outlined">Invite</Button>
 </Popover>`}
       >
         <ShareForm />

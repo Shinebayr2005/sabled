@@ -6,9 +6,12 @@ import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import { useLatest } from "../../hooks/useLatest";
 import type { SbSize } from "../../utils/props";
-import { renamed } from "../../utils/deprecate";
+import { renamed, renamedValue } from "../../utils/deprecate";
+import { FIELD_RENAMES } from "../../utils/renames";
 
-export type NumberInputVariant = "flat" | "bordered" | "faded";
+export type NumberInputVariant = "filled" | "outlined" | "faded";
+/** Old NumberInputVariant values, accepted until 1.0. */
+type LegacyNumberInputVariant = "flat" | "bordered";
 export type NumberInputSize = SbSize;
 export type NumberInputRadius = "none" | "sm" | "md" | "lg" | "full";
 
@@ -53,7 +56,7 @@ export interface NumberInputProps extends Omit<
   hideStepper?: boolean;
   startContent?: React.ReactNode;
   endContent?: React.ReactNode;
-  variant?: NumberInputVariant;
+  variant?: NumberInputVariant | LegacyNumberInputVariant;
   size?: NumberInputSize;
   radius?: NumberInputRadius;
   /** Extra classes for inner parts (`className` styles the outer element). */
@@ -75,13 +78,15 @@ const radiusClass: Record<NumberInputRadius, string> = {
 const variantClass = (variant: NumberInputVariant, invalid: boolean) => {
   if (invalid)
     return {
-      flat: "border-2 border-transparent bg-danger-50 focus-within:border-danger-500 focus-within:bg-content1",
-      bordered: "border-2 border-danger-300 focus-within:border-danger-500",
+      filled:
+        "border-2 border-transparent bg-danger-50 focus-within:border-danger-500 focus-within:bg-content1",
+      outlined: "border-2 border-danger-300 focus-within:border-danger-500",
       faded: "border border-danger-200 bg-danger-50 focus-within:border-danger-500",
     }[variant];
   return {
-    flat: "border-2 border-transparent bg-default-100 hover:bg-default-200 focus-within:border-default-400 focus-within:bg-content1",
-    bordered: "border-2 border-default-300 focus-within:border-default-500",
+    filled:
+      "border-2 border-transparent bg-default-100 hover:bg-default-200 focus-within:border-default-400 focus-within:bg-content1",
+    outlined: "border-2 border-default-300 focus-within:border-default-500",
     faded: "border border-default-200 bg-default-50 focus-within:border-default-400",
   }[variant];
 };
@@ -125,7 +130,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
       hideStepper = false,
       startContent,
       endContent,
-      variant = "flat",
+      variant: rawVariant = "filled",
       size = "md",
       radius = "md",
       className,
@@ -139,6 +144,12 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
     },
     ref,
   ) => {
+    const variant = renamedValue<NumberInputVariant, LegacyNumberInputVariant>(
+      "NumberInput",
+      "variant",
+      rawVariant,
+      FIELD_RENAMES,
+    );
     const isInvalidProp = renamed(
       "NumberInput",
       "isInvalid",

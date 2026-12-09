@@ -55,7 +55,7 @@ const ButtonDocs = () => {
           Every variant works with every color: default, primary, secondary, success, warning and
           danger.
         </p>
-        {(["solid", "flat", "bordered", "ghost", "shadow", "faded"] as const).map((variant) => (
+        {(["solid", "flat", "outlined", "ghost", "shadow", "faded"] as const).map((variant) => (
           <SubSection key={variant} title={variant[0].toUpperCase() + variant.slice(1)}>
             <DemoBox className="flex flex-wrap gap-3">
               {(["default", "primary", "secondary", "success", "warning", "danger"] as const).map(
@@ -72,7 +72,7 @@ const ButtonDocs = () => {
           <CodeBlock
             code={`<Button variant="solid" color="primary">Solid</Button>
 <Button variant="flat" color="secondary">Flat</Button>
-<Button variant="bordered" color="success">Bordered</Button>
+<Button variant="outlined" color="success">Outlined</Button>
 <Button variant="ghost" color="warning">Ghost</Button>
 <Button variant="shadow" color="danger">Shadow</Button>
 <Button variant="faded">Faded</Button>`}
@@ -306,14 +306,14 @@ const ButtonDocs = () => {
         <Example
           className="flex flex-wrap items-center gap-4"
           code={`<Button href="/docs" color="primary" variant="flat">Go to docs</Button>
-<Button href="https://github.com/Shinebayr2005/sabled" target="_blank" variant="bordered">
+<Button href="https://github.com/Shinebayr2005/sabled" target="_blank" variant="outlined">
   GitHub
 </Button>`}
         >
           <Button href="/components/input" color="primary" variant="flat">
             Go to Input
           </Button>
-          <Button href="https://github.com/Shinebayr2005/sabled" target="_blank" variant="bordered">
+          <Button href="https://github.com/Shinebayr2005/sabled" target="_blank" variant="outlined">
             GitHub
           </Button>
           <Button href="/components/button" disabled>
@@ -330,7 +330,7 @@ const ButtonDocs = () => {
         </p>
         <Example
           className="flex flex-col items-start gap-4"
-          code={`<ButtonGroup aria-label="Text alignment" variant="bordered">
+          code={`<ButtonGroup aria-label="Text alignment" variant="outlined">
   <Button>Left</Button>
   <Button>Center</Button>
   <Button>Right</Button>
@@ -343,7 +343,7 @@ const ButtonDocs = () => {
 
 <ButtonGroup aria-label="View" attached={false} variant="flat">…</ButtonGroup>`}
         >
-          <ButtonGroup aria-label="Text alignment" variant="bordered">
+          <ButtonGroup aria-label="Text alignment" variant="outlined">
             <Button>Left</Button>
             <Button>Center</Button>
             <Button>Right</Button>
@@ -376,7 +376,7 @@ const ButtonDocs = () => {
           props={[
             {
               name: "variant",
-              type: '"solid" | "flat" | "faded" | "shadow" | "bordered" | "ghost"',
+              type: '"solid" | "flat" | "faded" | "shadow" | "outlined" | "ghost"',
               default: '"solid"',
               description: "The visual style of the button",
             },

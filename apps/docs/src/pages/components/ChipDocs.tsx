@@ -75,10 +75,10 @@ const ChipDocs = () => (
         className="flex flex-col gap-3"
         code={`<Chip variant="solid" color="primary">Solid</Chip>
 <Chip variant="flat" color="primary">Flat</Chip>
-<Chip variant="bordered" color="primary">Bordered</Chip>
+<Chip variant="outlined" color="primary">Outlined</Chip>
 <Chip variant="dot" color="success">Online</Chip>`}
       >
-        {(["solid", "flat", "bordered"] as const).map((v) => (
+        {(["solid", "flat", "outlined"] as const).map((v) => (
           <div key={v} className="flex flex-wrap gap-2">
             {colors.map((c) => (
               <Chip key={c} variant={v} color={c} className="capitalize">

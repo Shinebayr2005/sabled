@@ -9,9 +9,12 @@ import { useDismiss } from "../../hooks/useDismiss";
 import { useFloating } from "../../hooks/useFloating";
 import Calendar, { type CalendarProps } from "./Calendar";
 import type { SbSize } from "../../utils/props";
-import { renamed } from "../../utils/deprecate";
+import { renamed, renamedValue } from "../../utils/deprecate";
+import { FIELD_RENAMES } from "../../utils/renames";
 
-export type DatePickerVariant = "flat" | "bordered" | "faded";
+export type DatePickerVariant = "filled" | "outlined" | "faded";
+/** Old DatePickerVariant values, accepted until 1.0. */
+type LegacyDatePickerVariant = "flat" | "bordered";
 
 /** Inner parts of DatePicker that `classNames` can style. */
 export type DatePickerSlot = "base" | "label" | "inputWrapper" | "popover" | "helper";
@@ -45,7 +48,7 @@ export interface DatePickerProps extends Pick<
   isClearable?: boolean;
   /** Form name; submits the date as `YYYY-MM-DD`. */
   name?: string;
-  variant?: DatePickerVariant;
+  variant?: DatePickerVariant | LegacyDatePickerVariant;
   size?: SbSize;
   /** Controlled open state of the calendar. */
   open?: boolean;
@@ -65,16 +68,16 @@ const sizeClass: Record<SbSize, { box: string; label: string }> = {
 const variantClass = (variant: DatePickerVariant, invalid: boolean, open: boolean) => {
   if (invalid)
     return {
-      flat: "border-2 border-transparent bg-danger-50 hover:bg-danger-100",
-      bordered: "border-2 border-danger-300",
+      filled: "border-2 border-transparent bg-danger-50 hover:bg-danger-100",
+      outlined: "border-2 border-danger-300",
       faded: "border border-danger-200 bg-danger-50",
     }[variant];
   return {
-    flat: cx(
+    filled: cx(
       "border-2 border-transparent",
       open ? "bg-content1 border-default-400" : "bg-default-100 hover:bg-default-200",
     ),
-    bordered: cx("border-2", open ? "border-default-500" : "border-default-300"),
+    outlined: cx("border-2", open ? "border-default-500" : "border-default-300"),
     faded: cx("border bg-default-50", open ? "border-default-400" : "border-default-200"),
   }[variant];
 };
@@ -102,7 +105,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
     clearable: rawIsClearable = true,
     isClearable: legacyIsClearable,
     name,
-    variant = "flat",
+    variant: rawVariant = "filled",
     size = "md",
     open: rawIsOpen,
     isOpen: legacyIsOpen,
@@ -118,6 +121,12 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
   },
   ref,
 ) {
+  const variant = renamedValue<DatePickerVariant, LegacyDatePickerVariant>(
+    "DatePicker",
+    "variant",
+    rawVariant,
+    FIELD_RENAMES,
+  );
   const isInvalidProp = renamed(
     "DatePicker",
     "isInvalid",

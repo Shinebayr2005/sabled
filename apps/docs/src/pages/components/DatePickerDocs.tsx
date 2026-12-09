@@ -91,11 +91,11 @@ const DatePickerDocs = () => (
     <Section title="Variants and states">
       <Example
         className="grid gap-4 sm:grid-cols-3"
-        code={`<DatePicker variant="bordered" label="Bordered" />
+        code={`<DatePicker variant="outlined" label="Outlined" />
 <DatePicker label="Start" required invalid errorMessage="Pick a start date" />
 <DatePicker label="Locked" disabled defaultValue={new Date()} />`}
       >
-        <DatePicker variant="bordered" label="Bordered" />
+        <DatePicker variant="outlined" label="Outlined" />
         <DatePicker label="Start" required invalid errorMessage="Pick a start date" />
         <DatePicker label="Locked" disabled defaultValue={today} />
       </Example>

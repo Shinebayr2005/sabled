@@ -144,7 +144,7 @@ confirm({
 });`}
         >
           <Button
-            variant="bordered"
+            variant="outlined"
             onClick={() =>
               confirm({
                 title: "Information",
@@ -157,7 +157,7 @@ confirm({
             Info
           </Button>
           <Button
-            variant="bordered"
+            variant="outlined"
             onClick={() =>
               confirm({
                 title: "Warning",
@@ -197,7 +197,7 @@ confirm({
   confirmColor: 'success',
   confirmVariant: 'solid',
   cancelColor: 'default',
-  cancelVariant: 'bordered',
+  cancelVariant: 'outlined',
   onConfirm: () => { /* ... */ }
 });`}
         >
@@ -212,7 +212,7 @@ confirm({
                 confirmColor: "success",
                 confirmVariant: "solid",
                 cancelColor: "default",
-                cancelVariant: "bordered",
+                cancelVariant: "outlined",
                 onConfirm: () => message.success("Proceeded!"),
               })
             }
@@ -271,7 +271,7 @@ confirm({
 });`}
         >
           <Button
-            variant="bordered"
+            variant="outlined"
             onClick={() =>
               confirm({
                 title: "Simple Confirm",

@@ -23,7 +23,7 @@ const ProfileCard = () => {
         </div>
       </Card>
       <div>
-        <Button size="sm" variant="bordered" onClick={() => setLoaded((v) => !v)}>
+        <Button size="sm" variant="outlined" onClick={() => setLoaded((v) => !v)}>
           {loaded ? "Show skeleton" : "Show content"}
         </Button>
       </div>

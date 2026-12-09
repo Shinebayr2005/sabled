@@ -2,12 +2,14 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useId, useImperativeHandle, useRef } from "react";
 import { useOptionalRadioGroup } from "./context";
-import { renamed } from "../../utils/deprecate";
+import { renamed, renamedValue } from "../../utils/deprecate";
+import { RADIO_RENAMES } from "../../utils/renames";
 
 export type RadioSize = "sm" | "md" | "lg";
 export type RadioColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
-export type RadioVariant =
-  "solid" | "bordered" | "light" | "ghost" | "flat" | "soft" | "outline-filled";
+export type RadioVariant = "solid" | "outlined" | "light" | "ghost" | "flat";
+/** Old RadioVariant values, accepted until 1.0. */
+export type LegacyRadioVariant = "bordered" | "soft" | "outline-filled";
 
 /** Inner parts of Radio that `classNames` can style. */
 export type RadioSlot = "base" | "control" | "dot" | "label" | "description";
@@ -19,7 +21,7 @@ interface RadioProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "
   children?: React.ReactNode;
   size?: RadioSize;
   color?: RadioColor;
-  variant?: RadioVariant;
+  variant?: RadioVariant | LegacyRadioVariant;
   description?: string;
   disabled?: boolean;
   /** @deprecated Use `disabled`. Removed in 1.0. */
@@ -34,7 +36,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
       children,
       size,
       color,
-      variant,
+      variant: rawVariant,
       description,
       disabled: rawIsDisabled,
       isDisabled: legacyIsDisabled,
@@ -47,6 +49,12 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
     ref,
   ) => {
     const isDisabled = renamed("Radio", "isDisabled", "disabled", legacyIsDisabled, rawIsDisabled);
+    const variant = renamedValue<RadioVariant, LegacyRadioVariant>(
+      "Radio",
+      "variant",
+      rawVariant,
+      RADIO_RENAMES,
+    );
     const inputRef = useRef<HTMLInputElement>(null);
     useImperativeHandle(ref, () => inputRef.current as HTMLInputElement);
     const generatedId = useId();
@@ -109,7 +117,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             focus:
               "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-default-500",
           },
-          bordered: {
+          outlined: {
             base: "border-2 border-default-300/70 bg-content1 shadow-sm backdrop-blur-sm",
             checked:
               "border-default-700 bg-default-50/80 ring-2 ring-default-500/40 shadow-md border-default-600",
@@ -146,23 +154,6 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             focus:
               "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-default-400",
           },
-          soft: {
-            base: "border border-default-200/60 bg-default-100/40 backdrop-blur-sm",
-            checked: "bg-default-500/10 border-default-500 ring-2 ring-default-400/30 glow-gray",
-            hover: "hover:bg-default-500/5 hover:border-default-400/40",
-            dot: "bg-default-600",
-            focus:
-              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-default-500/30",
-          },
-          "outline-filled": {
-            base: "border-[1.5px] border-default-400 bg-transparent",
-            checked:
-              "bg-default-600 text-default-50 ring-2 ring-offset-2 ring-default-400/40 border-default-600",
-            hover: "hover:bg-default-100/10 hover:border-default-500",
-            dot: "bg-content1",
-            focus:
-              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-default-500/30",
-          },
         },
         primary: {
           solid: {
@@ -175,7 +166,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             focus:
               "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-primary",
           },
-          bordered: {
+          outlined: {
             base: "border-2 border-primary/50 bg-content1 shadow-sm backdrop-blur-sm",
             checked: "border-primary bg-primary/8 ring-2 ring-primary/40 shadow-md border-primary",
             hover:
@@ -211,26 +202,6 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             focus:
               "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-primary",
           },
-          soft: {
-            base: "border border-primary/20 bg-primary/5 backdrop-blur-sm",
-            checked:
-              "bg-primary/10 border-primary ring-2 ring-primary/30 shadow-primary/20 shadow-lg",
-            hover:
-              "hover:bg-primary/8 hover:border-primary/40 active:scale-[0.98] transition-all duration-200 ease-in-out",
-            dot: "bg-primary",
-            focus:
-              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-primary/30",
-          },
-          "outline-filled": {
-            base: "border-[1.5px] border-primary bg-transparent",
-            checked:
-              "bg-primary text-primary-foreground ring-2 ring-offset-2 ring-primary/40 border-primary",
-            hover:
-              "hover:bg-primary/10 hover:border-primary active:scale-[0.98] transition-all duration-200 ease-in-out",
-            dot: "bg-content1",
-            focus:
-              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-primary/30",
-          },
         },
         secondary: {
           solid: {
@@ -243,7 +214,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             focus:
               "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-info-500",
           },
-          bordered: {
+          outlined: {
             base: "border-2 border-info-500/50 bg-content1 shadow-sm backdrop-blur-sm",
             checked:
               "border-info-600 bg-info-500/8 ring-2 ring-info-500/40 shadow-md border-info-600",
@@ -280,26 +251,6 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             focus:
               "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-info-500",
           },
-          soft: {
-            base: "border border-info-200/60 bg-info-50/40 backdrop-blur-sm",
-            checked:
-              "bg-info-500/10 border-info-500 ring-2 ring-info-400/30 shadow-info-500/20 shadow-lg",
-            hover:
-              "hover:bg-info-500/5 hover:border-info-300/40 active:scale-[0.98] transition-all duration-200 ease-in-out",
-            dot: "bg-info-600",
-            focus:
-              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-info-500/30",
-          },
-          "outline-filled": {
-            base: "border-[1.5px] border-info-500 bg-transparent",
-            checked:
-              "bg-info text-info-foreground ring-2 ring-offset-2 ring-info-400/40 border-info",
-            hover:
-              "hover:bg-info-100/10 hover:border-info-600 active:scale-[0.98] transition-all duration-200 ease-in-out",
-            dot: "bg-content1",
-            focus:
-              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-info-500/30",
-          },
         },
         success: {
           solid: {
@@ -309,7 +260,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             dot: "bg-content1",
             focus: "peer-focus-visible:ring-2 peer-focus-visible:ring-success-500/20",
           },
-          bordered: {
+          outlined: {
             base: "border-2 border-success-200/60 bg-content1 shadow-sm",
             checked:
               "border-success-600 bg-content1 ring-4 ring-success-200/60 shadow-md shadow-success-400/20",
@@ -341,24 +292,6 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             dot: "bg-success-600",
             focus: "peer-focus-visible:ring-2 peer-focus-visible:ring-success-500/20",
           },
-          soft: {
-            base: "border border-success-200/60 bg-success-50/40 backdrop-blur-sm",
-            checked:
-              "bg-success-500/10 border-success-500 ring-2 ring-success-400/30 shadow-success-500/20 shadow-lg",
-            hover: "hover:bg-success-500/5 hover:border-success-300/40",
-            dot: "bg-success-600",
-            focus:
-              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-success-500/30",
-          },
-          "outline-filled": {
-            base: "border-[1.5px] border-success-500 bg-transparent",
-            checked:
-              "bg-success text-success-foreground ring-2 ring-offset-2 ring-success-400/40 border-success",
-            hover: "hover:bg-success-100/10 hover:border-success-600",
-            dot: "bg-content1",
-            focus:
-              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-success-500/30",
-          },
         },
         warning: {
           solid: {
@@ -368,7 +301,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             dot: "bg-content1",
             focus: "peer-focus-visible:ring-2 peer-focus-visible:ring-warning-500/20",
           },
-          bordered: {
+          outlined: {
             base: "border-2 border-warning-200/60 bg-content1 shadow-sm",
             checked:
               "border-warning-500 bg-content1 ring-4 ring-warning-200/60 shadow-md shadow-warning-400/20",
@@ -400,24 +333,6 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             dot: "bg-warning-600",
             focus: "peer-focus-visible:ring-2 peer-focus-visible:ring-warning-500/20",
           },
-          soft: {
-            base: "border border-warning-200/60 bg-warning-50/40 backdrop-blur-sm",
-            checked:
-              "bg-warning-500/10 border-warning-500 ring-2 ring-warning-400/30 shadow-warning-500/20 shadow-lg",
-            hover: "hover:bg-warning-500/5 hover:border-warning-300/40",
-            dot: "bg-warning-600",
-            focus:
-              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-warning-500/30",
-          },
-          "outline-filled": {
-            base: "border-[1.5px] border-warning-500 bg-transparent",
-            checked:
-              "bg-warning text-warning-foreground ring-2 ring-offset-2 ring-warning-400/40 border-warning",
-            hover: "hover:bg-warning-100/10 hover:border-warning-600",
-            dot: "bg-content1",
-            focus:
-              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-warning-500/30",
-          },
         },
         danger: {
           solid: {
@@ -427,7 +342,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             dot: "bg-content1",
             focus: "peer-focus-visible:ring-2 peer-focus-visible:ring-danger-500/20",
           },
-          bordered: {
+          outlined: {
             base: "border-2 border-danger-200/60 bg-content1 shadow-sm",
             checked:
               "border-danger-600 bg-content1 ring-4 ring-danger-200/60 shadow-md shadow-danger-400/20",
@@ -457,24 +372,6 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             hover: "hover:bg-danger-100 hover:shadow-sm",
             dot: "bg-danger-600",
             focus: "peer-focus-visible:ring-2 peer-focus-visible:ring-danger-500/20",
-          },
-          soft: {
-            base: "border border-danger-200/60 bg-danger-50/40 backdrop-blur-sm",
-            checked:
-              "bg-danger-500/10 border-danger-500 ring-2 ring-danger-400/30 shadow-danger-500/20 shadow-lg",
-            hover: "hover:bg-danger-500/5 hover:border-danger-300/40",
-            dot: "bg-danger-600",
-            focus:
-              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-danger-500/30",
-          },
-          "outline-filled": {
-            base: "border-[1.5px] border-danger-500 bg-transparent",
-            checked:
-              "bg-danger text-danger-foreground ring-2 ring-offset-2 ring-danger-400/40 border-danger",
-            hover: "hover:bg-danger-100/10 hover:border-danger-600",
-            dot: "bg-content1",
-            focus:
-              "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-danger-500/30",
           },
         },
       };

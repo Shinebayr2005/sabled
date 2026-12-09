@@ -159,8 +159,8 @@
       "id": "radius"
     },
     {
-      "title": "Bordered",
-      "id": "bordered"
+      "title": "Outlined",
+      "id": "outlined"
     },
     {
       "title": "With Fallback",

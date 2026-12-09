@@ -27,9 +27,6 @@ const literalUnion = (type: string): string[] | null => {
   return parts.map((p) => p.slice(1, -1));
 };
 
-/** Old spellings kept for compatibility (small/medium/large) stay out of the controls. */
-const LEGACY = new Set(["small", "medium", "large", "xlarge"]);
-
 const unquote = (v?: string) => (v ? v.replace(/^["']|["']$/g, "") : undefined);
 
 /** Builds a control for each listed prop from the library's TypeScript types. */
@@ -44,7 +41,7 @@ const controlsFor = (of: string, include: string[]): Control[] => {
       out.push({
         name,
         kind: "enum",
-        options: union.includes("md") ? union.filter((o) => !LEGACY.has(o)) : union,
+        options: union,
         fallback: unquote(row.default),
       });
     else if (row.type === "boolean")

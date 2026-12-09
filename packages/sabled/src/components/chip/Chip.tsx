@@ -3,9 +3,12 @@ import "./styles.css";
 import React, { forwardRef } from "react";
 import { cx } from "../../utils/cx";
 import type { SbColor, SbSize } from "../../utils/props";
-import { renamed } from "../../utils/deprecate";
+import { renamed, renamedValue } from "../../utils/deprecate";
+import { OUTLINED_RENAMES } from "../../utils/renames";
 
-export type ChipVariant = "solid" | "flat" | "bordered" | "dot";
+export type ChipVariant = "solid" | "flat" | "outlined" | "dot";
+/** Old ChipVariant values, accepted until 1.0. */
+type LegacyChipVariant = "bordered";
 export type ChipColor = SbColor;
 export type ChipSize = SbSize;
 export type ChipRadius = "none" | "sm" | "md" | "lg" | "full";
@@ -15,7 +18,7 @@ export type ChipSlot = "base" | "content" | "dot" | "closeButton";
 
 export interface ChipProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, "color"> {
   children?: React.ReactNode;
-  variant?: ChipVariant;
+  variant?: ChipVariant | LegacyChipVariant;
   color?: ChipColor;
   size?: ChipSize;
   radius?: ChipRadius;
@@ -73,7 +76,7 @@ const variantClass: Record<Exclude<ChipVariant, "dot">, Record<ChipColor, string
     warning: "bg-warning-100 text-warning-700",
     danger: "bg-danger-100 text-danger-700",
   },
-  bordered: {
+  outlined: {
     default: "border-2 border-default-300 text-default-700",
     primary: "border-2 border-primary text-primary-700",
     secondary: "border-2 border-secondary text-secondary-700",
@@ -103,7 +106,7 @@ const Chip = forwardRef<HTMLSpanElement, ChipProps>(
   (
     {
       children,
-      variant = "flat",
+      variant: rawVariant = "flat",
       color = "default",
       size = "md",
       radius = "full",
@@ -120,6 +123,12 @@ const Chip = forwardRef<HTMLSpanElement, ChipProps>(
     },
     ref,
   ) => {
+    const variant = renamedValue<ChipVariant, LegacyChipVariant>(
+      "Chip",
+      "variant",
+      rawVariant,
+      OUTLINED_RENAMES,
+    );
     const isDisabled = renamed("Chip", "isDisabled", "disabled", legacyIsDisabled, rawIsDisabled);
     return (
       <span

@@ -81,7 +81,7 @@ const AvatarDocs = () => {
         </Example>
       </Section>
 
-      <Section title="Bordered">
+      <Section title="Outlined">
         <Example className="flex flex-wrap gap-4" code={`<Avatar name="JD" bordered />`}>
           <Avatar name="JD" bordered />
           <Avatar name="JD" bordered color="primary" />

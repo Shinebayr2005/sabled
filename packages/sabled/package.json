@@ -119,7 +119,7 @@
       "name": "Alert only",
       "path": "dist/esm/index.js",
       "import": "{ Alert }",
-      "limit": "3.85 kB"
+      "limit": "3.9 kB"
     },
     {
       "name": "Divider only",
@@ -149,7 +149,7 @@
       "name": "Accordion only",
       "path": "dist/esm/index.js",
       "import": "{ Accordion }",
-      "limit": "4.3 kB"
+      "limit": "4.4 kB"
     },
     {
       "name": "Pagination only",
@@ -245,7 +245,7 @@
       "name": "ButtonGroup only",
       "path": "dist/esm/index.js",
       "import": "{ ButtonGroup }",
-      "limit": "4.3 kB"
+      "limit": "4.4 kB"
     },
     {
       "name": "cjs bundle",

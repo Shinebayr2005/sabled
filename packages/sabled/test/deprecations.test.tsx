@@ -7,6 +7,8 @@ import {
   Input,
   Modal,
   Progress,
+  Radio,
+  RadioGroup,
   Select,
   Switch,
   Table,
@@ -148,5 +150,74 @@ describe("deprecated prop names", () => {
     rerender(<Select options={opts} placeholder="P" size="small" />);
     expect(screen.getByRole("combobox").className).toBe(sm);
     expect(warnings()[0]).toContain('size="small" is deprecated, use size="sm"');
+  });
+
+  it("variant bordered still works and maps to outlined", () => {
+    render(
+      <>
+        <Button variant="bordered">Old</Button>
+        <Button variant="outlined">New</Button>
+      </>,
+    );
+    expect(screen.getByText("Old").closest("button")!.className).toBe(
+      screen.getByText("New").closest("button")!.className,
+    );
+    expect(warnings()).toEqual([
+      '[sabled] Button: variant="bordered" is deprecated, use variant="outlined". It will be removed in 1.0.',
+    ]);
+  });
+
+  it("fields map flat to filled", () => {
+    const { container } = render(
+      <>
+        <Input aria-label="old" variant="flat" />
+        <Input aria-label="new" variant="filled" />
+      </>,
+    );
+    const [a, b] = container.querySelectorAll("input");
+    expect(a.className).toBe(b.className);
+    expect(warnings()[0]).toContain('Input: variant="flat" is deprecated, use variant="filled"');
+  });
+
+  it("Select maps standard and ghost to underlined and borderless", () => {
+    const opts = [{ value: "a", label: "A" }];
+    render(
+      <>
+        <Select options={opts} placeholder="old" variant="standard" />
+        <Select options={opts} placeholder="new" variant="underlined" />
+      </>,
+    );
+    const [a, b] = screen.getAllByRole("combobox");
+    expect(a.className).toBe(b.className);
+    render(<Select options={opts} placeholder="g" variant="ghost" />);
+    expect(warnings().join(" | ")).toContain(
+      'variant="ghost" is deprecated, use variant="borderless"',
+    );
+  });
+
+  it("Radio maps soft and outline-filled to light and solid", () => {
+    render(
+      <RadioGroup aria-label="Plan" variant="soft">
+        <Radio value="a" variant="outline-filled">
+          A
+        </Radio>
+      </RadioGroup>,
+    );
+    const text = warnings().join(" | ");
+    expect(text).toContain('RadioGroup: variant="soft" is deprecated, use variant="light"');
+    expect(text).toContain('Radio: variant="outline-filled" is deprecated, use variant="solid"');
+  });
+
+  it("the new variant names do not warn", () => {
+    render(
+      <>
+        <Input aria-label="i" variant="outlined" />
+        <Select options={[]} placeholder="s" variant="borderless" />
+        <RadioGroup aria-label="r" variant="outlined">
+          <Radio value="a">A</Radio>
+        </RadioGroup>
+      </>,
+    );
+    expect(warnings()).toEqual([]);
   });
 });
