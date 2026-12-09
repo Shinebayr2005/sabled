@@ -334,7 +334,8 @@ body {
   --y: 50%;
   --rx: 0px;
   --ry: 0px;
-  --rr: -1000px;
+  --rr: -2000px;
+  --trail: 560px;
   --spot: 230px;
   /* quieter on the left, where the headline is, and towards the bottom */
   mask-image:
@@ -357,7 +358,8 @@ body {
     ),
     radial-gradient(
       circle at var(--rx) var(--ry),
-      transparent calc(var(--rr) - 70px),
+      transparent calc(var(--rr) - var(--trail)),
+      color-mix(in oklab, var(--d-accent) 10%, transparent) calc(var(--rr) - 80px),
       color-mix(in oklab, var(--d-accent) 22%, transparent) var(--rr),
       transparent calc(var(--rr) + 6px)
     );
@@ -380,10 +382,10 @@ body {
     radial-gradient(circle var(--spot) at var(--x) var(--y), #000 62%, transparent 82%),
     radial-gradient(
       circle at var(--rx) var(--ry),
-      transparent calc(var(--rr) - 120px),
-      #000 calc(var(--rr) - 30px),
+      transparent calc(var(--rr) - var(--trail)),
+      #000 calc(var(--rr) - var(--trail) * 0.6),
       #000 var(--rr),
-      transparent calc(var(--rr) + 10px)
+      transparent calc(var(--rr) + 14px)
     );
 }
 /* ...and the raw copy everywhere else */
@@ -393,10 +395,10 @@ body {
     radial-gradient(circle var(--spot) at var(--x) var(--y), transparent 62%, #000 82%),
     radial-gradient(
       circle at var(--rx) var(--ry),
-      #000 calc(var(--rr) - 120px),
-      transparent calc(var(--rr) - 30px),
+      #000 calc(var(--rr) - var(--trail)),
+      transparent calc(var(--rr) - var(--trail) * 0.6),
       transparent var(--rr),
-      #000 calc(var(--rr) + 10px)
+      #000 calc(var(--rr) + 14px)
     );
   mask-composite: intersect;
   -webkit-mask-composite: source-in;

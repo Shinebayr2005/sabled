@@ -145,8 +145,10 @@ const Layer = ({ cells, className }: { cells: Cell[]; className: string }) => (
   </div>
 );
 
-const RING_SPEED = 1.1; // px per ms
-const RING_WIDTH = 90;
+const RING_SPEED = 0.55; // px per ms
+// the styled band trailing the ring (keep in step with --trail in index.css):
+// each control stays styled for about a second, then fades back
+const RING_WIDTH = 600;
 
 /**
  * @param area the element that receives pointer events (the hero section).
@@ -179,7 +181,7 @@ export default function HeroField({ area }: { area: RefObject<HTMLElement | null
 
     set("--x", x);
     set("--y", y);
-    set("--rr", -1000);
+    set("--rr", -2000);
     if (reduce) return;
 
     const tick = (now: number) => {
@@ -199,7 +201,7 @@ export default function HeroField({ area }: { area: RefObject<HTMLElement | null
         set("--rr", rr);
         if (rr > Math.hypot(width, height) + RING_WIDTH) {
           ring = null;
-          set("--rr", -1000);
+          set("--rr", -2000);
         }
       }
       frame = visible ? requestAnimationFrame(tick) : 0;
