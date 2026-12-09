@@ -7,13 +7,15 @@ import { PageFooter, PageHeader } from "./components/PageChrome";
 import { findPage, legacyPath } from "./nav";
 import { scrollToHash, useLegacyHashRedirect, usePath } from "./router";
 import { Link } from "./components/Link";
+import { SabledMark } from "./brand/SabledMark";
 import { useT } from "./i18n";
 
 const NotFound = () => {
   const t = useT();
   return (
     <div className="py-24 text-center">
-      <p className="font-mono text-sm text-ink-faint">404</p>
+      <SabledMark sleeping className="mx-auto size-20" />
+      <p className="mt-6 font-mono text-sm text-ink-faint">404</p>
       <h1 className="mt-2 text-2xl font-semibold text-ink">{t("404.title")}</h1>
       <p className="mt-2 text-ink-muted">{t("404.body")}</p>
       <Link

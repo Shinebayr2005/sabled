@@ -43,6 +43,7 @@
 :root,
 [data-theme="light"] {
   --d-canvas: #ffffff;
+  --d-mark-soft: #c7d2fe;
   --d-panel: #ffffff;
   --d-sunken: #fafafa;
   --d-line: #ececef;
@@ -60,6 +61,7 @@
 .dark {
   color-scheme: dark;
   --d-canvas: #0b0b0d;
+  --d-mark-soft: #3730a3;
   --d-panel: #131316;
   --d-sunken: #101013;
   --d-line: #232328;
@@ -688,5 +690,27 @@ body {
   .hero-field {
     --spot: 140px;
     opacity: 0.4;
+  }
+}
+
+/* The logo blinks when you point at it */
+.sabled-mark .mark-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+a:hover > .sabled-mark .mark-eyes,
+a:focus-visible > .sabled-mark .mark-eyes {
+  animation: mark-blink 0.5s ease-in-out;
+}
+@keyframes mark-blink {
+  40%,
+  60% {
+    transform: scaleY(0.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  a:hover > .sabled-mark .mark-eyes,
+  a:focus-visible > .sabled-mark .mark-eyes {
+    animation: none;
   }
 }

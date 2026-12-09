@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Tooltip } from "sabled";
 import { version } from "sabled/package.json";
 import { Link } from "./Link";
+import { SabledMark } from "../brand/SabledMark";
 import { REPO } from "../nav";
 import { setLang, useLang, useT } from "../i18n";
 import { CloseIcon, GitHubIcon, MenuIcon, MoonIcon, NpmIcon, SunIcon } from "./icons";
@@ -37,9 +38,7 @@ export const Logo = () => (
     href="/"
     className="flex items-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
   >
-    <span className="flex size-7 items-center justify-center rounded-[0.55rem] bg-ink text-[0.95rem] font-bold leading-none text-canvas">
-      s
-    </span>
+    <SabledMark className="size-7" />
     <span className="text-[0.95rem] font-semibold tracking-tight text-ink">sabled</span>
   </Link>
 );

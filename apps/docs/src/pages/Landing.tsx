@@ -20,6 +20,7 @@ import {
 } from "sabled";
 import pkg from "sabled/package.json";
 import HeroField from "../components/HeroField";
+import { SabledMark } from "../brand/SabledMark";
 import { Link } from "../components/Link";
 import { CheckIcon, CopyIcon } from "../components/icons";
 import { pages, REPO } from "../nav";
@@ -652,7 +653,8 @@ const Footer = () => {
   return (
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-[80rem] flex-col gap-4 px-5 py-8 text-sm text-ink-faint sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <p>
+        <p className="flex items-center gap-2.5">
+          <SabledMark className="size-6" />
           sabled v{pkg.version} · {tx("MIT licensed", "MIT лиценз")}
         </p>
         <nav aria-label={tx("Footer", "Хөл")} className="flex gap-5">

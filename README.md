@@ -1,4 +1,9 @@
-# sabled
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Shinebayr2005/sabled/main/assets/brand/logo-dark.svg" />
+    <img src="https://raw.githubusercontent.com/Shinebayr2005/sabled/main/assets/brand/logo.svg" alt="sabled" width="280" />
+  </picture>
+</p>
 
 Modern React UI components — zero setup, no CSS imports, imperative `confirm()` and `message()`.
 
