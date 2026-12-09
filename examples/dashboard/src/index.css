@@ -1,0 +1,12 @@
+/* The app's own Tailwind, as most users have it. sabled brings its styles
+   itself; nothing of sabled is imported here on purpose. */
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+body {
+  @apply bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100;
+}
