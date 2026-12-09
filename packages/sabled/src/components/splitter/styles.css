@@ -1,0 +1,32 @@
+/* Utilities used by this component only (see styles/base.css). */
+@layer theme, base, components, utilities;
+@reference "../../styles/theme.css";
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+
+/* A wider invisible hit area around the 1px line, and an accent line while active. */
+.sb-splitter-handle::before {
+  content: "";
+  position: absolute;
+  inset: 0 -4px;
+  z-index: 1;
+}
+[data-orientation="vertical"] > .sb-splitter-handle::before {
+  inset: -4px 0;
+}
+.sb-splitter-handle::after {
+  content: "";
+  position: absolute;
+  inset: 0 -1px;
+  background: var(--color-primary);
+  opacity: 0;
+  transition: opacity 150ms;
+}
+[data-orientation="vertical"] > .sb-splitter-handle::after {
+  inset: -1px 0;
+}
+.sb-splitter-handle:not([aria-disabled]):hover::after,
+.sb-splitter-handle[data-dragging]::after,
+.sb-splitter-handle:focus-visible::after {
+  opacity: 1;
+}

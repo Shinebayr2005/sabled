@@ -101,7 +101,12 @@ const toCode = (
       ? `<${tag}\n  ${attrs.join("\n  ")}\n`
       : `<${tag} ${attrs.join(" ")}`
     : `<${tag}`;
-  if (children !== undefined) return `${open}>${children}</${tag}>`;
+  if (children !== undefined) {
+    // several lines of children go on their own lines, indented
+    if (children.includes("\n"))
+      return `${open}>\n  ${children.split("\n").join("\n  ")}\n</${tag}>`;
+    return `${open}>${children}</${tag}>`;
+  }
   return open.endsWith("\n") ? `${open}/>` : `${open} />`;
 };
 

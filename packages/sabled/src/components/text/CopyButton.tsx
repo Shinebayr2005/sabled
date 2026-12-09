@@ -1,0 +1,37 @@
+import React from "react";
+import { cx } from "../../utils/cx";
+import { Icon } from "../../utils/icons";
+import { useClipboard } from "../../hooks/useClipboard";
+
+/** The small copy icon button Text and CodeBlock show (internal). */
+export const InlineCopy = ({
+  value,
+  className,
+  label = "Copy",
+  size = "sm",
+}: {
+  value: () => string;
+  className?: string;
+  label?: string;
+  size?: "sm" | "md";
+}) => {
+  const { copy, copied } = useClipboard();
+  return (
+    <button
+      type="button"
+      onClick={() => copy(value())}
+      aria-label={copied ? "Copied" : label}
+      className={cx(
+        "sb inline-flex shrink-0 items-center justify-center rounded-md align-middle transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus",
+        size === "md" ? "size-7" : "size-6",
+        copied ? "text-success-600" : "text-default-500 hover:bg-default-100 hover:text-foreground",
+        className,
+      )}
+    >
+      <Icon name={copied ? "check" : "copy"} size={14} />
+      <span aria-live="polite" className="sr-only">
+        {copied ? "Copied" : ""}
+      </span>
+    </button>
+  );
+};

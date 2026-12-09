@@ -29,6 +29,7 @@ const files = readdirSync(componentsDir).flatMap((dir) =>
 const typeOf = (t) => {
   // keep React's aliases instead of their expanded unions
   if (t.raw && /^(React\.)?ReactNode$/.test(t.raw)) return "ReactNode";
+  if (t.raw && /^(React\.)?ElementType/.test(t.raw)) return "ElementType";
   if (t.name === "enum" && t.value?.some((v) => v.value === "ReactPortal")) return "ReactNode";
   if (t.name === "enum" && Array.isArray(t.value)) {
     const values = [...new Set(t.value.map((v) => v.value))];

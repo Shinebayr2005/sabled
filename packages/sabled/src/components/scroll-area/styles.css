@@ -1,0 +1,51 @@
+/* Utilities used by this component only (see styles/base.css). */
+@layer theme, base, components, utilities;
+@reference "../../styles/theme.css";
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+
+/* thin scrollbar, shown on hover (or always / never) */
+.sb-scroll-area {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 200ms;
+}
+.sb-scroll-area[data-scrollbar="always"],
+.sb-scroll-area[data-scrollbar="hover"]:hover,
+.sb-scroll-area[data-scrollbar="hover"]:focus-visible {
+  scrollbar-color: var(--color-default-300) transparent;
+}
+.sb-scroll-area[data-scrollbar="hidden"] {
+  scrollbar-width: none;
+}
+
+/* fade the edges that hide content */
+.sb-scroll-area[data-fade] {
+  --_t: 0px;
+  --_b: 0px;
+  --_s: 0px;
+  --_e: 0px;
+  mask-image:
+    linear-gradient(
+      to bottom,
+      transparent,
+      #000 var(--_t),
+      #000 calc(100% - var(--_b)),
+      transparent
+    ),
+    linear-gradient(to right, transparent, #000 var(--_s), #000 calc(100% - var(--_e)), transparent);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+.sb-scroll-area[data-fade][data-top="true"] {
+  --_t: 1.5rem;
+}
+.sb-scroll-area[data-fade][data-bottom="true"] {
+  --_b: 1.5rem;
+}
+.sb-scroll-area[data-fade][data-start="true"] {
+  --_s: 1.5rem;
+}
+.sb-scroll-area[data-fade][data-end="true"] {
+  --_e: 1.5rem;
+}

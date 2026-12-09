@@ -46,6 +46,7 @@ import {
   Tree,
   Upload,
 } from "../src";
+import * as S from "../src";
 
 const cases: Array<[string, React.ReactElement]> = [
   [
@@ -157,6 +158,59 @@ const cases: Array<[string, React.ReactElement]> = [
   ],
   ["Tree", <Tree aria-label="T" data={[{ key: "a", label: "A" }]} />],
   ["Upload", <Upload />],
+  // Wave A
+  ["Stack", <S.Stack divider={<S.Divider />}>a{"b"}</S.Stack>],
+  ["Flex", <S.Flex gap="md">x</S.Flex>],
+  [
+    "Grid",
+    <S.Grid cols={{ base: 1, md: 2 }}>
+      <S.GridItem span="full">a</S.GridItem>
+    </S.Grid>,
+  ],
+  ["Container", <S.Container>x</S.Container>],
+  ["Center", <S.Center>x</S.Center>],
+  ["Space", <S.Space split="|">ab</S.Space>],
+  ["AspectRatio", <S.AspectRatio>x</S.AspectRatio>],
+  ["ScrollArea", <S.ScrollArea aria-label="s">x</S.ScrollArea>],
+  [
+    "Splitter",
+    <S.Splitter>
+      <S.SplitterPanel>a</S.SplitterPanel>
+      <S.SplitterPanel>b</S.SplitterPanel>
+    </S.Splitter>,
+  ],
+  ["Affix", <S.Affix>x</S.Affix>],
+  [
+    "AppShell",
+    <S.AppShell header="h" sidebar="s">
+      x
+    </S.AppShell>,
+  ],
+  ["Text", <S.Text copyable>x</S.Text>],
+  ["Heading", <S.Heading level={1}>x</S.Heading>],
+  [
+    "Link",
+    <S.Link href="/" external>
+      x
+    </S.Link>,
+  ],
+  ["Kbd", <S.Kbd keys={["mod", "K"]} />],
+  ["Code", <S.Code>x</S.Code>],
+  ["CodeBlock", <S.CodeBlock code="a" lineNumbers />],
+  [
+    "Blockquote",
+    <S.Blockquote cite="c" icon>
+      x
+    </S.Blockquote>,
+  ],
+  ["Mark", <S.Mark>x</S.Mark>],
+  [
+    "List",
+    <S.List>
+      <S.ListItem>a</S.ListItem>
+    </S.List>,
+  ],
+  ["VisuallyHidden", <S.VisuallyHidden>x</S.VisuallyHidden>],
 ];
 
 describe("SSR", () => {

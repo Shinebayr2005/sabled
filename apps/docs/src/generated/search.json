@@ -104,6 +104,16 @@
       "id": "api-reference"
     }
   ],
+  "affix": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "alert": [
     {
       "title": "Playground",
@@ -132,6 +142,30 @@
     {
       "title": "Without icon",
       "id": "without-icon"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "appshell": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "aspectratio": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Video embed",
+      "id": "video-embed"
     },
     {
       "title": "API Reference",
@@ -212,6 +246,20 @@
     {
       "title": "Max and Zero",
       "id": "max-and-zero"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "blockquote": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
     },
     {
       "title": "API Reference",
@@ -326,6 +374,20 @@
       "id": "api-reference"
     }
   ],
+  "center": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Inline",
+      "id": "inline"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "checkbox": [
     {
       "title": "Playground",
@@ -413,6 +475,34 @@
       "id": "api-reference"
     }
   ],
+  "code": [
+    {
+      "title": "Inline code",
+      "id": "inline-code"
+    },
+    {
+      "title": "Code block",
+      "id": "code-block"
+    },
+    {
+      "title": "Line numbers and highlights",
+      "id": "line-numbers-and-highlights"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    },
+    {
+      "title": "Code",
+      "id": "code",
+      "parent": "API Reference"
+    },
+    {
+      "title": "CodeBlock",
+      "id": "codeblock",
+      "parent": "API Reference"
+    }
+  ],
   "confirm": [
     {
       "title": "Playground",
@@ -449,6 +539,20 @@
     {
       "title": "Practical Example",
       "id": "practical-example"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "container": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "Page layout",
+      "id": "page-layout"
     },
     {
       "title": "API Reference",
@@ -601,6 +705,24 @@
       "id": "api-reference"
     }
   ],
+  "flex": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "Space between",
+      "id": "space-between"
+    },
+    {
+      "title": "Wrapping",
+      "id": "wrapping"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "form": [
     {
       "title": "Basic Usage",
@@ -617,6 +739,56 @@
     {
       "title": "Custom fields",
       "id": "custom-fields"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "grid": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Responsive columns",
+      "id": "responsive-columns"
+    },
+    {
+      "title": "Spanning columns",
+      "id": "spanning-columns"
+    },
+    {
+      "title": "Auto-fit cards",
+      "id": "auto-fit-cards"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    },
+    {
+      "title": "Grid",
+      "id": "grid",
+      "parent": "API Reference"
+    },
+    {
+      "title": "GridItem",
+      "id": "griditem",
+      "parent": "API Reference"
+    }
+  ],
+  "heading": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "Levels",
+      "id": "levels"
+    },
+    {
+      "title": "Level vs size",
+      "id": "level-vs-size"
     },
     {
       "title": "API Reference",
@@ -683,6 +855,88 @@
     {
       "title": "Character Count",
       "id": "character-count"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "kbd": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Shortcuts",
+      "id": "shortcuts"
+    },
+    {
+      "title": "Sizes",
+      "id": "sizes"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "link": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "External",
+      "id": "external"
+    },
+    {
+      "title": "In a paragraph",
+      "id": "in-a-paragraph"
+    },
+    {
+      "title": "Router links",
+      "id": "router-links"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "list": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "With icons",
+      "id": "with-icons"
+    },
+    {
+      "title": "Numbered",
+      "id": "numbered"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    },
+    {
+      "title": "List",
+      "id": "list",
+      "parent": "API Reference"
+    },
+    {
+      "title": "ListItem",
+      "id": "listitem",
+      "parent": "API Reference"
+    }
+  ],
+  "mark": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Colors",
+      "id": "colors"
     },
     {
       "title": "API Reference",
@@ -999,6 +1253,20 @@
       "id": "radio-api"
     }
   ],
+  "scrollarea": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "Horizontal",
+      "id": "horizontal"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "select": [
     {
       "title": "Playground",
@@ -1128,6 +1396,20 @@
       "id": "api-reference"
     }
   ],
+  "space": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "With a split",
+      "id": "with-a-split"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "spinner": [
     {
       "title": "Playground",
@@ -1164,6 +1446,56 @@
     {
       "title": "Wrapping Content",
       "id": "wrapping-content"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "splitter": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Vertical and nested",
+      "id": "vertical-and-nested"
+    },
+    {
+      "title": "Controlled",
+      "id": "controlled"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    },
+    {
+      "title": "Splitter",
+      "id": "splitter",
+      "parent": "API Reference"
+    },
+    {
+      "title": "SplitterPanel",
+      "id": "splitterpanel",
+      "parent": "API Reference"
+    }
+  ],
+  "stack": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Horizontal",
+      "id": "horizontal"
+    },
+    {
+      "title": "With dividers",
+      "id": "with-dividers"
     },
     {
       "title": "API Reference",
@@ -1355,6 +1687,28 @@
       "id": "api-reference"
     }
   ],
+  "text": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "Colors",
+      "id": "colors"
+    },
+    {
+      "title": "Truncate and clamp",
+      "id": "truncate-and-clamp"
+    },
+    {
+      "title": "Copyable",
+      "id": "copyable"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "tooltip": [
     {
       "title": "Playground",
@@ -1472,5 +1826,20 @@
       "title": "API Reference",
       "id": "api-reference"
     }
-  ]
+  ],
+  "visuallyhidden": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Skip link",
+      "id": "skip-link"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "_demo": []
 }

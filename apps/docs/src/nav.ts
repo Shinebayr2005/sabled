@@ -68,6 +68,136 @@ export const groups: DocGroup[] = [
     ],
   },
   {
+    title: "Layout",
+    pages: [
+      c(
+        "stack",
+        "Stack",
+        "Stack children in a column or row with even spacing and optional dividers.",
+        () => import("./pages/components/StackDocs"),
+      ),
+      c(
+        "flex",
+        "Flex",
+        "A flexbox container with props for direction, gap, alignment and wrapping.",
+        () => import("./pages/components/FlexDocs"),
+      ),
+      c(
+        "grid",
+        "Grid",
+        "A CSS grid with responsive columns and items that span or skip columns.",
+        () => import("./pages/components/GridDocs"),
+      ),
+      c(
+        "container",
+        "Container",
+        "Centre the page content and limit how wide it gets.",
+        () => import("./pages/components/ContainerDocs"),
+      ),
+      c(
+        "center",
+        "Center",
+        "Centre anything horizontally and vertically.",
+        () => import("./pages/components/CenterDocs"),
+      ),
+      c(
+        "space",
+        "Space",
+        "Even gaps between inline items such as buttons and links, with an optional separator.",
+        () => import("./pages/components/SpaceDocs"),
+      ),
+      c(
+        "aspect-ratio",
+        "AspectRatio",
+        "Keep an image, video or embed at a fixed width-to-height ratio.",
+        () => import("./pages/components/AspectRatioDocs"),
+      ),
+      c(
+        "scroll-area",
+        "ScrollArea",
+        "A scrolling box with a thin scrollbar and fading edges where content continues.",
+        () => import("./pages/components/ScrollAreaDocs"),
+      ),
+      c(
+        "splitter",
+        "Splitter",
+        "Resizable panels with draggable, keyboard-operable dividers.",
+        () => import("./pages/components/SplitterDocs"),
+      ),
+      c(
+        "affix",
+        "Affix",
+        "Keep a toolbar or summary in view while the page scrolls.",
+        () => import("./pages/components/AffixDocs"),
+      ),
+      c(
+        "app-shell",
+        "AppShell",
+        "The frame of an app: header, sidebar, content, aside and footer, responsive.",
+        () => import("./pages/components/AppShellDocs"),
+      ),
+    ],
+  },
+  {
+    title: "Typography",
+    pages: [
+      c(
+        "text",
+        "Text",
+        "Body text with size, weight, colour, truncation, line clamping and copy.",
+        () => import("./pages/components/TextDocs"),
+      ),
+      c(
+        "heading",
+        "Heading",
+        "Headings h1–h6 with a size scale that can differ from the level.",
+        () => import("./pages/components/HeadingDocs"),
+      ),
+      c(
+        "link",
+        "Link",
+        "Text links, external links and router links, with clear focus and disabled states.",
+        () => import("./pages/components/LinkDocs"),
+      ),
+      c(
+        "kbd",
+        "Kbd",
+        "Keyboard keys and shortcuts, with ⌘/Ctrl picked per platform.",
+        () => import("./pages/components/KbdDocs"),
+      ),
+      c(
+        "code",
+        "Code",
+        "Inline code and code blocks with copy, line numbers and highlighted lines.",
+        () => import("./pages/components/CodeDocs"),
+      ),
+      c(
+        "blockquote",
+        "Blockquote",
+        "A quotation with an accent bar and attribution.",
+        () => import("./pages/components/BlockquoteDocs"),
+      ),
+      c(
+        "mark",
+        "Mark",
+        "Highlight words in text, such as search matches.",
+        () => import("./pages/components/MarkDocs"),
+      ),
+      c(
+        "list",
+        "List",
+        "Bulleted, numbered and icon lists.",
+        () => import("./pages/components/ListDocs"),
+      ),
+      c(
+        "visually-hidden",
+        "VisuallyHidden",
+        "Text for screen readers only, and skip links.",
+        () => import("./pages/components/VisuallyHiddenDocs"),
+      ),
+    ],
+  },
+  {
     title: "Form",
     pages: [
       c(

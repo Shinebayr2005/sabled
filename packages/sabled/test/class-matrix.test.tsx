@@ -120,6 +120,70 @@ const BASE: Record<string, Factory> = {
     </S.Tooltip>
   ),
   Upload: (p) => <S.Upload {...p} />,
+  // Wave A
+  Stack: (p) => (
+    <S.Stack {...p}>
+      <span>a</span>
+      <span>b</span>
+    </S.Stack>
+  ),
+  Flex: (p) => <S.Flex {...p}>x</S.Flex>,
+  Grid: (p) => (
+    <S.Grid {...p}>
+      <S.GridItem span={2}>a</S.GridItem>
+    </S.Grid>
+  ),
+  Container: (p) => <S.Container {...p}>x</S.Container>,
+  Center: (p) => <S.Center {...p}>x</S.Center>,
+  Space: (p) => (
+    <S.Space split="|" {...p}>
+      <span>a</span>
+      <span>b</span>
+    </S.Space>
+  ),
+  AspectRatio: (p) => <S.AspectRatio {...p}>x</S.AspectRatio>,
+  ScrollArea: (p) => <S.ScrollArea {...p}>x</S.ScrollArea>,
+  Splitter: (p) => (
+    <S.Splitter {...p}>
+      <S.SplitterPanel>a</S.SplitterPanel>
+      <S.SplitterPanel>b</S.SplitterPanel>
+    </S.Splitter>
+  ),
+  Affix: (p) => <S.Affix {...p}>x</S.Affix>,
+  AppShell: (p) => (
+    <S.AppShell header="h" sidebar="s" aside="a" footer="f" {...p}>
+      x
+    </S.AppShell>
+  ),
+  Text: (p) => <S.Text {...p}>x</S.Text>,
+  Heading: (p) => <S.Heading {...p}>x</S.Heading>,
+  Link: (p) => (
+    <S.Link href="#a" {...p}>
+      x
+    </S.Link>
+  ),
+  Kbd: (p) => <S.Kbd keys={["mod", "K"]} {...p} />,
+  Code: (p) => <S.Code {...p}>x</S.Code>,
+  CodeBlock: (p) => (
+    <S.CodeBlock
+      code={"a" + String.fromCharCode(10) + "b"}
+      language="ts"
+      highlightLines={[1]}
+      {...p}
+    />
+  ),
+  Blockquote: (p) => (
+    <S.Blockquote cite="c" {...p}>
+      x
+    </S.Blockquote>
+  ),
+  Mark: (p) => <S.Mark {...p}>x</S.Mark>,
+  List: (p) => (
+    <S.List {...p}>
+      <S.ListItem>a</S.ListItem>
+    </S.List>
+  ),
+  VisuallyHidden: (p) => <S.VisuallyHidden {...p}>x</S.VisuallyHidden>,
 };
 
 /** Literal values of a union type such as `"sm" | "md" | "lg"`. */
@@ -133,7 +197,9 @@ const SKIP_BOOL = new Set(["open", "defaultOpen", "invisible", "loaded", "visibl
 
 function combos(rows: Row[]): Record<string, unknown>[] {
   const out: Record<string, unknown>[] = [{}];
-  const unions = rows.filter((r) => literals(r.type).length > 1 && r.name !== "type");
+  const unions = rows.filter(
+    (r) => literals(r.type).length > 1 && r.name !== "type" && r.name !== "as",
+  );
   for (const r of unions) for (const v of literals(r.type)) out.push({ [r.name]: v });
   for (const r of rows)
     if (r.type === "boolean" && !SKIP_BOOL.has(r.name)) out.push({ [r.name]: true });

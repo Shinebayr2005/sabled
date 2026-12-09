@@ -126,6 +126,26 @@
       "description": ""
     }
   ],
+  "Affix": [
+    {
+      "name": "offsetBottom",
+      "type": "number",
+      "required": false,
+      "description": "Stick to the bottom instead, this far from it (px)."
+    },
+    {
+      "name": "offsetTop",
+      "type": "number",
+      "required": false,
+      "description": "Stick this far from the top of the scrolling area (px). Default 0."
+    },
+    {
+      "name": "onChange",
+      "type": "(stuck: boolean) => void",
+      "required": false,
+      "description": "Called when it starts or stops sticking."
+    }
+  ],
   "Alert": [
     {
       "name": "action",
@@ -210,6 +230,109 @@
       "type": "boolean",
       "required": false,
       "description": "Control visibility yourself (pair with `onClose`)."
+    }
+  ],
+  "AppShell": [
+    {
+      "name": "aside",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Optional column on the end side, from `lg` up."
+    },
+    {
+      "name": "asideWidth",
+      "type": "string",
+      "default": "18rem",
+      "required": false,
+      "description": "Aside width. Default 18rem."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<AppShellSlot, string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "collapsedWidth",
+      "type": "string",
+      "default": "4rem",
+      "required": false,
+      "description": "Width when collapsed. Default 4rem."
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "header",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Top bar, sticky."
+    },
+    {
+      "name": "headerHeight",
+      "type": "string",
+      "default": "3.5rem",
+      "required": false,
+      "description": "Header height (any CSS length). Default 3.5rem."
+    },
+    {
+      "name": "mainAs",
+      "type": "ElementType",
+      "default": "\"main\"",
+      "required": false,
+      "description": "Element for the content area. Default `main`; use `div` when the shell sits inside another page's main."
+    },
+    {
+      "name": "onSidebarOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": "Called when the small-screen panel asks to close (backdrop click, Escape)."
+    },
+    {
+      "name": "sidebar",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Navigation column on the start side. Becomes a slide-in panel below `md`."
+    },
+    {
+      "name": "sidebarCollapsed",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Narrow, icon-only sidebar (desktop)."
+    },
+    {
+      "name": "sidebarLabel",
+      "type": "string",
+      "default": "Main",
+      "required": false,
+      "description": "Accessible name of the sidebar's navigation landmark. Default \"Main\"."
+    },
+    {
+      "name": "sidebarOpen",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "On small screens: is the sidebar panel open?"
+    },
+    {
+      "name": "sidebarWidth",
+      "type": "string",
+      "default": "16rem",
+      "required": false,
+      "description": "Sidebar width. Default 16rem."
+    }
+  ],
+  "AspectRatio": [
+    {
+      "name": "ratio",
+      "type": "number",
+      "default": "16 / 9",
+      "required": false,
+      "description": "Width divided by height: `16 / 9` (default), `1`, `4 / 3`..."
     }
   ],
   "Avatar": [
@@ -481,6 +604,34 @@
       "default": "\"solid\"",
       "required": false,
       "description": ""
+    }
+  ],
+  "Blockquote": [
+    {
+      "name": "cite",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Who said it, shown under the quote."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"primary\"",
+      "required": false,
+      "description": "Colour of the bar and the icon."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "default": "false",
+      "required": false,
+      "description": "An icon in the corner; `true` for a quote mark."
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "required": false,
+      "description": "URL of the source (the `cite` attribute)."
     }
   ],
   "Button": [
@@ -799,6 +950,21 @@
       "description": ""
     }
   ],
+  "Center": [
+    {
+      "name": "as",
+      "type": "ElementType",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "inline",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "`inline-flex` in a `<span>`, to centre an icon or badge inside text."
+    }
+  ],
   "Checkbox": [
     {
       "name": "children",
@@ -1059,6 +1225,80 @@
       "description": ""
     }
   ],
+  "CodeBlock": [
+    {
+      "name": "children",
+      "type": "string",
+      "required": false,
+      "description": "Or pass it as children (a string)."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<CodeBlockSlot, string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "code",
+      "type": "string",
+      "required": false,
+      "description": "The code."
+    },
+    {
+      "name": "copyable",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Copy button in the corner. On by default."
+    },
+    {
+      "name": "highlightLines",
+      "type": "number[]",
+      "required": false,
+      "description": "1-based lines to highlight."
+    },
+    {
+      "name": "language",
+      "type": "string",
+      "required": false,
+      "description": "Shown in the header, e.g. `\"tsx\"` or a file name."
+    },
+    {
+      "name": "lineNumbers",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Number each line."
+    },
+    {
+      "name": "maxHeight",
+      "type": "string | number",
+      "required": false,
+      "description": "Scroll after this height."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": "Header title, e.g. a file name. Takes the place of `language` in the header."
+    },
+    {
+      "name": "wrap",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Wrap long lines instead of scrolling sideways."
+    }
+  ],
+  "Code": [
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"default\"",
+      "required": false,
+      "description": ""
+    }
+  ],
   "Confirm": [
     {
       "name": "afterClose",
@@ -1199,6 +1439,29 @@
       "default": "400",
       "required": false,
       "description": ""
+    }
+  ],
+  "Container": [
+    {
+      "name": "as",
+      "type": "ElementType",
+      "default": "\"div\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "padded",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Side padding that grows with the screen. On by default."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\" | \"full\" | \"xl\"",
+      "default": "\"xl\"",
+      "required": false,
+      "description": "Maximum width: sm 40rem, md 48rem, lg 64rem, xl 80rem (default), full = no limit."
     }
   ],
   "Calendar": [
@@ -1460,7 +1723,7 @@
     },
     {
       "name": "labelPlacement",
-      "type": "\"start\" | \"center\" | \"end\"",
+      "type": "\"center\" | \"start\" | \"end\"",
       "default": "\"center\"",
       "required": false,
       "description": "Where the label sits along the line."
@@ -1718,6 +1981,73 @@
       "description": ""
     }
   ],
+  "Flex": [
+    {
+      "name": "align",
+      "type": "\"center\" | \"start\" | \"end\" | \"stretch\" | \"baseline\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "as",
+      "type": "ElementType",
+      "default": "\"div\"",
+      "required": false,
+      "description": "Element to render."
+    },
+    {
+      "name": "columnGap",
+      "type": "string | number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "gap",
+      "type": "string | number",
+      "required": false,
+      "description": "Space between children: a token (`xs`–`xl`), pixels, or any CSS length."
+    },
+    {
+      "name": "inline",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Render as `inline-flex`."
+    },
+    {
+      "name": "justify",
+      "type": "\"center\" | \"start\" | \"end\" | \"between\" | \"around\" | \"evenly\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "reverse",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Reverse the order of the children."
+    },
+    {
+      "name": "rowGap",
+      "type": "string | number",
+      "required": false,
+      "description": "Separate row and column gaps (override `gap`)."
+    },
+    {
+      "name": "vertical",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Column instead of row."
+    },
+    {
+      "name": "wrap",
+      "type": "false | true | \"reverse\"",
+      "default": "\"false\"",
+      "required": false,
+      "description": "`true` wraps; `\"reverse\"` wraps upwards."
+    }
+  ],
   "Form": [
     {
       "name": "onReset",
@@ -1742,6 +2072,122 @@
       "type": "FormErrors",
       "required": false,
       "description": "Errors from elsewhere, e.g. the server. Each clears when its field is edited."
+    }
+  ],
+  "GridItem": [
+    {
+      "name": "as",
+      "type": "ElementType",
+      "default": "\"div\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "offset",
+      "type": "number | Partial<Record<\"base\" | \"sm\" | \"md\" | \"lg\" | \"xl\", number>>",
+      "required": false,
+      "description": "Columns to skip before this item."
+    },
+    {
+      "name": "span",
+      "type": "number | \"full\" | Partial<Record<\"base\" | \"sm\" | \"md\" | \"lg\" | \"xl\", number | \"full\">>",
+      "required": false,
+      "description": "Columns to span, per breakpoint if you like. `\"full\"` spans the whole row."
+    }
+  ],
+  "Grid": [
+    {
+      "name": "align",
+      "type": "\"center\" | \"start\" | \"end\" | \"stretch\" | \"baseline\"",
+      "required": false,
+      "description": "Vertical alignment of the items in their row."
+    },
+    {
+      "name": "as",
+      "type": "ElementType",
+      "default": "\"div\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "cols",
+      "type": "number | Partial<Record<\"base\" | \"sm\" | \"md\" | \"lg\" | \"xl\", number>>",
+      "default": "12",
+      "required": false,
+      "description": "Number of equal columns, or one per breakpoint: `{ base: 1, sm: 2, lg: 4 }`. Default 12."
+    },
+    {
+      "name": "columnGap",
+      "type": "string | number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "gap",
+      "type": "string | number",
+      "default": "md",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "minChildWidth",
+      "type": "string | number",
+      "required": false,
+      "description": "Instead of `cols`: fit as many columns of at least this width as there is room for."
+    },
+    {
+      "name": "rowGap",
+      "type": "string | number",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Heading": [
+    {
+      "name": "align",
+      "type": "\"center\" | \"start\" | \"end\" | \"justify\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "\"inherit\" | \"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\" | \"foreground\" | \"muted\"",
+      "default": "\"foreground\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "level",
+      "type": "2 | 3 | 4 | 5 | 6 | 1",
+      "default": "2",
+      "required": false,
+      "description": "h1–h6. Default 2. Sets the document outline; `size` changes only the look."
+    },
+    {
+      "name": "lineClamp",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "2 | 3 | 4 | 5 | 6 | 1",
+      "required": false,
+      "description": "Visual size, if it should differ from the level."
+    },
+    {
+      "name": "truncate",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "weight",
+      "type": "\"medium\" | \"normal\" | \"semibold\" | \"bold\"",
+      "default": "\"semibold\"",
+      "required": false,
+      "description": ""
     }
   ],
   "Input": [
@@ -1878,6 +2324,129 @@
       "description": ""
     }
   ],
+  "Kbd": [
+    {
+      "name": "keys",
+      "type": "string[]",
+      "required": false,
+      "description": "A shortcut as a list of keys: `[\"mod\", \"K\"]`. `mod` is ⌘ on Apple devices and\nCtrl elsewhere; `shift`, `alt`, `enter`, `esc` and the arrows get symbols."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Link": [
+    {
+      "name": "as",
+      "type": "ElementType",
+      "default": "\"a\"",
+      "required": false,
+      "description": "Render your router's link instead of `<a>`, e.g. `as={NextLink}`."
+    },
+    {
+      "name": "color",
+      "type": "\"inherit\" | \"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\" | \"foreground\"",
+      "default": "\"primary\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Looks and acts disabled: no navigation, `aria-disabled`."
+    },
+    {
+      "name": "external",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Opens in a new tab, with an icon and a note for screen readers."
+    },
+    {
+      "name": "hideExternalIcon",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Hide the icon `external` adds."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"xs\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "underline",
+      "type": "\"none\" | \"hover\" | \"always\"",
+      "default": "\"hover\"",
+      "required": false,
+      "description": "When to underline: on `hover` (default), `always` or `none`."
+    },
+    {
+      "name": "weight",
+      "type": "\"medium\" | \"normal\" | \"semibold\" | \"bold\"",
+      "default": "\"medium\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "ListItem": [
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Icon for this item, in place of the list's icon or marker."
+    }
+  ],
+  "List": [
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "An icon for every item instead of the marker (items can override it)."
+    },
+    {
+      "name": "marker",
+      "type": "\"none\" | \"decimal\" | \"circle\" | \"disc\" | \"square\" | \"alpha\" | \"roman\"",
+      "required": false,
+      "description": "Marker style. Defaults to `disc` (or `decimal` when ordered); `none` hides it."
+    },
+    {
+      "name": "ordered",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Numbered list (`<ol>`)."
+    },
+    {
+      "name": "spacing",
+      "type": "string | number",
+      "default": "xs",
+      "required": false,
+      "description": "Space between items."
+    },
+    {
+      "name": "start",
+      "type": "number",
+      "required": false,
+      "description": "Number to start an ordered list at."
+    }
+  ],
+  "Mark": [
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"warning\"",
+      "required": false,
+      "description": "Highlight colour. Default `warning` (a marker-pen yellow)."
+    }
+  ],
   "Message": [
     {
       "name": "id",
@@ -1971,7 +2540,7 @@
     },
     {
       "name": "priority",
-      "type": "\"low\" | \"normal\" | \"high\"",
+      "type": "\"normal\" | \"low\" | \"high\"",
       "required": false,
       "description": ""
     },
@@ -2471,7 +3040,7 @@
     },
     {
       "name": "trigger",
-      "type": "\"click\" | \"hover\"",
+      "type": "\"hover\" | \"click\"",
       "default": "\"click\"",
       "required": false,
       "description": "Open on click (default) or on hover and focus."
@@ -2772,6 +3341,53 @@
       "default": "\"solid\"",
       "required": false,
       "description": ""
+    }
+  ],
+  "ScrollArea": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Required when the area holds text a keyboard user must reach: it becomes a named region."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<ScrollAreaSlot, string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "fade",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Fade the edges where more content is hidden. On by default."
+    },
+    {
+      "name": "maxHeight",
+      "type": "string | number",
+      "required": false,
+      "description": "Height at which it starts to scroll. Without it, size the area with `className`."
+    },
+    {
+      "name": "onReachEdge",
+      "type": "(edge: \"start\" | \"end\" | \"top\" | \"bottom\") => void",
+      "required": false,
+      "description": "Called when scrolling reaches an edge."
+    },
+    {
+      "name": "orientation",
+      "type": "\"both\" | \"horizontal\" | \"vertical\"",
+      "default": "\"vertical\"",
+      "required": false,
+      "description": "Which way it scrolls."
+    },
+    {
+      "name": "scrollbar",
+      "type": "\"hidden\" | \"hover\" | \"always\"",
+      "default": "\"hover\"",
+      "required": false,
+      "description": "`hover` (default) shows the thin scrollbar on hover only; `always` keeps it."
     }
   ],
   "Select": [
@@ -3191,6 +3807,41 @@
       "description": "Controlled value: a number, or `[start, end]` for a range."
     }
   ],
+  "Space": [
+    {
+      "name": "align",
+      "type": "\"center\" | \"start\" | \"end\" | \"stretch\" | \"baseline\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "direction",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"horizontal\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "string | number",
+      "default": "sm",
+      "required": false,
+      "description": "Gap between items: `sm` 0.5rem (default), `md` 1rem, `lg` 1.5rem, pixels or a CSS length."
+    },
+    {
+      "name": "split",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown between items, e.g. a vertical `<Divider />` or `\"·\"`."
+    },
+    {
+      "name": "wrap",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Wrap onto more lines when there is no room (horizontal). On by default."
+    }
+  ],
   "Spinner": [
     {
       "name": "aria-label",
@@ -3258,6 +3909,114 @@
       "default": "\"spinner\"",
       "required": false,
       "description": ""
+    }
+  ],
+  "SplitterPanel": [
+    {
+      "name": "defaultSize",
+      "type": "number",
+      "required": false,
+      "description": "Starting size in percent. Panels without one share what is left."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "description": "Largest size in percent (default 90)."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "required": false,
+      "description": "Smallest size in percent (default 10)."
+    }
+  ],
+  "Splitter": [
+    {
+      "name": "classNames",
+      "type": "Partial<Record<SplitterSlot, string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onResizeEnd",
+      "type": "(sizes: number[]) => void",
+      "required": false,
+      "description": "Called once a drag ends."
+    },
+    {
+      "name": "onSizesChange",
+      "type": "(sizes: number[]) => void",
+      "required": false,
+      "description": "Called while dragging and on keyboard resize."
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"horizontal\"",
+      "required": false,
+      "description": "`horizontal` (default) puts panels side by side, `vertical` stacks them."
+    },
+    {
+      "name": "sizes",
+      "type": "number[]",
+      "required": false,
+      "description": "Sizes in percent, controlled."
+    }
+  ],
+  "Stack": [
+    {
+      "name": "align",
+      "type": "\"center\" | \"start\" | \"end\" | \"stretch\" | \"baseline\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "as",
+      "type": "ElementType",
+      "default": "\"div\"",
+      "required": false,
+      "description": "Element to render, e.g. `\"ul\"` or `\"section\"`."
+    },
+    {
+      "name": "direction",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"vertical\"",
+      "required": false,
+      "description": "`vertical` (default) puts children in a column, `horizontal` in a row."
+    },
+    {
+      "name": "divider",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Put this between every two children (e.g. `<Divider />`)."
+    },
+    {
+      "name": "gap",
+      "type": "string | number",
+      "default": "md",
+      "required": false,
+      "description": "Space between children: a token (`xs`–`xl`), pixels, or any CSS length."
+    },
+    {
+      "name": "justify",
+      "type": "\"center\" | \"start\" | \"end\" | \"between\" | \"around\" | \"evenly\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "wrap",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Let a horizontal stack wrap onto more lines."
     }
   ],
   "Steps": [
@@ -3702,6 +4461,102 @@
       "description": ""
     }
   ],
+  "InlineCopy": [
+    {
+      "name": "value",
+      "type": "() => string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Copy",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\"",
+      "default": "\"sm\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Text": [
+    {
+      "name": "align",
+      "type": "\"center\" | \"start\" | \"end\" | \"justify\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "as",
+      "type": "ElementType",
+      "default": "\"p\"",
+      "required": false,
+      "description": "Element to render: `p` (default), `span`, `div`, `label`..."
+    },
+    {
+      "name": "color",
+      "type": "\"inherit\" | \"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\" | \"foreground\" | \"muted\"",
+      "default": "\"foreground\"",
+      "required": false,
+      "description": "`foreground` (default), `muted` for secondary text, or a theme colour."
+    },
+    {
+      "name": "copyable",
+      "type": "string | false | true",
+      "default": "false",
+      "required": false,
+      "description": "Show a copy button. `true` copies the text itself, a string copies that string."
+    },
+    {
+      "name": "italic",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "lineClamp",
+      "type": "number",
+      "required": false,
+      "description": "Clamp to this many lines with an ellipsis."
+    },
+    {
+      "name": "mono",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Use a monospace font."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"xs\"",
+      "required": false,
+      "description": "Inherits the surrounding size when not set."
+    },
+    {
+      "name": "truncate",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "One line with an ellipsis."
+    },
+    {
+      "name": "weight",
+      "type": "\"medium\" | \"normal\" | \"semibold\" | \"bold\"",
+      "required": false,
+      "description": ""
+    }
+  ],
   "Textarea": [
     {
       "name": "classNames",
@@ -3852,7 +4707,7 @@
     },
     {
       "name": "animation",
-      "type": "\"scale\" | \"fade\" | \"slide\" | \"bounce\"",
+      "type": "\"fade\" | \"scale\" | \"slide\" | \"bounce\"",
       "default": "\"scale\"",
       "required": false,
       "description": ""
@@ -3966,7 +4821,7 @@
     },
     {
       "name": "trigger",
-      "type": "\"click\" | \"hover\" | \"focus\"",
+      "type": "\"hover\" | \"click\" | \"focus\"",
       "default": "\"hover\"",
       "required": false,
       "description": "What opens it: \"hover\" (hover + keyboard focus), \"focus\" only, or \"click\" (toggle)."
@@ -4202,6 +5057,22 @@
       "default": "\"dropzone\"",
       "required": false,
       "description": "A large drop area, or a compact button."
+    }
+  ],
+  "VisuallyHidden": [
+    {
+      "name": "as",
+      "type": "ElementType",
+      "default": "\"span\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "focusable",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Become visible when focused (for \"Skip to content\" links)."
     }
   ]
 }

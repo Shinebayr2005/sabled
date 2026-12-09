@@ -1,0 +1,79 @@
+/* Utilities used by this component only (see styles/base.css). */
+@layer theme, base, components, utilities;
+@reference "../../styles/theme.css";
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+
+/*
+ * Sidebar and aside are fixed columns under the header; the body is pushed
+ * aside by their widths. Below md the sidebar becomes an off-canvas panel.
+ */
+@layer components {
+  .sb-app-shell-sidebar {
+    position: fixed;
+    inset-block: var(--sb-header-h) 0;
+    inset-inline-start: 0;
+    z-index: 20;
+    width: var(--sb-sidebar-w);
+    transition:
+      width 200ms cubic-bezier(0.2, 0, 0, 1),
+      translate 250ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .sb-app-shell-aside {
+    position: fixed;
+    inset-block: var(--sb-header-h) 0;
+    inset-inline-end: 0;
+    width: var(--sb-aside-w);
+    display: none;
+  }
+  .sb-app-shell-body {
+    margin-inline-start: var(--sb-sidebar-w);
+    transition: margin 200ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .sb-app-shell-backdrop {
+    display: none;
+  }
+  @media (min-width: 64rem) {
+    .sb-app-shell-aside {
+      display: block;
+    }
+    .sb-app-shell-body {
+      margin-inline-end: var(--sb-aside-w);
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .sb-app-shell-body {
+      margin-inline-start: 0;
+    }
+    .sb-app-shell-sidebar {
+      inset-block-start: 0;
+      z-index: 50;
+      width: min(var(--sb-sidebar-full), 85vw);
+      translate: -100% 0;
+      visibility: hidden;
+      transition:
+        translate 250ms cubic-bezier(0.2, 0, 0, 1),
+        visibility 0s 250ms;
+    }
+    [dir="rtl"] .sb-app-shell-sidebar {
+      translate: 100% 0;
+    }
+    [data-sidebar-open] > .sb-app-shell-sidebar {
+      translate: 0 0;
+      visibility: visible;
+      transition: translate 250ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    [data-sidebar-open] > .sb-app-shell-backdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      animation: sb-shell-fade 200ms ease-out;
+    }
+  }
+}
+@keyframes sb-shell-fade {
+  from {
+    opacity: 0;
+  }
+}

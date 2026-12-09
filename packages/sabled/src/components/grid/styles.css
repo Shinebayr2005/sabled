@@ -1,0 +1,76 @@
+/* Utilities used by this component only (see styles/base.css). */
+@layer theme, base, components, utilities;
+@reference "../../styles/theme.css";
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+
+/*
+ * Responsive values arrive as --sb-cols-base/-sm/-md/-lg/-xl (see utils/layout.ts);
+ * each breakpoint falls back to the one below it. In the components layer, so
+ * an app's own grid-cols-* class still wins.
+ */
+@layer components {
+  .sb-grid {
+    --_c: var(--sb-cols-base, 12);
+    display: grid;
+    grid-template-columns: repeat(var(--_c), minmax(0, 1fr));
+  }
+  .sb-grid-auto {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--sb-min), 100%), 1fr));
+  }
+  .sb-grid-item {
+    --_s: var(--sb-span-base, auto);
+    --_o: var(--sb-offset-base, auto);
+    grid-column-start: var(--_o);
+    grid-column-end: var(--_s);
+  }
+  @media (min-width: 40rem) {
+    .sb-grid {
+      --_c: var(--sb-cols-sm, var(--sb-cols-base, 12));
+    }
+    .sb-grid-item {
+      --_s: var(--sb-span-sm, var(--sb-span-base, auto));
+      --_o: var(--sb-offset-sm, var(--sb-offset-base, auto));
+    }
+  }
+  @media (min-width: 48rem) {
+    .sb-grid {
+      --_c: var(--sb-cols-md, var(--sb-cols-sm, var(--sb-cols-base, 12)));
+    }
+    .sb-grid-item {
+      --_s: var(--sb-span-md, var(--sb-span-sm, var(--sb-span-base, auto)));
+      --_o: var(--sb-offset-md, var(--sb-offset-sm, var(--sb-offset-base, auto)));
+    }
+  }
+  @media (min-width: 64rem) {
+    .sb-grid {
+      --_c: var(--sb-cols-lg, var(--sb-cols-md, var(--sb-cols-sm, var(--sb-cols-base, 12))));
+    }
+    .sb-grid-item {
+      --_s: var(--sb-span-lg, var(--sb-span-md, var(--sb-span-sm, var(--sb-span-base, auto))));
+      --_o: var(
+        --sb-offset-lg,
+        var(--sb-offset-md, var(--sb-offset-sm, var(--sb-offset-base, auto)))
+      );
+    }
+  }
+  @media (min-width: 80rem) {
+    .sb-grid {
+      --_c: var(
+        --sb-cols-xl,
+        var(--sb-cols-lg, var(--sb-cols-md, var(--sb-cols-sm, var(--sb-cols-base, 12))))
+      );
+    }
+    .sb-grid-item {
+      --_s: var(
+        --sb-span-xl,
+        var(--sb-span-lg, var(--sb-span-md, var(--sb-span-sm, var(--sb-span-base, auto))))
+      );
+      --_o: var(
+        --sb-offset-xl,
+        var(--sb-offset-lg, var(--sb-offset-md, var(--sb-offset-sm, var(--sb-offset-base, auto))))
+      );
+    }
+  }
+}
