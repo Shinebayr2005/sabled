@@ -2,6 +2,8 @@
 
 > **Чиглэл:** HeroUI-ийн үзэмж, ашиглахад хялбар API + Ant Design-ийн minimal, цэвэр, optimize сайн, баялаг функц.
 > Судалгаанаас нэмэлт санаа: Mantine (hooks, theming), Untitled UI (token/Figma уялдаа), Magic UI (хөдөлгөөн), Radix/React Aria (a11y).
+>
+> 1.0-оос хойших 100+ компонент ба sabled Pro-гийн төлөвлөгөө: [ROADMAP-1.x.md](ROADMAP-1.x.md).
 
 ## 0. Хадгалах амлалтууд (өөрчлөгдөхгүй)
 
