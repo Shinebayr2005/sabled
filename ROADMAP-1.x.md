@@ -4,6 +4,15 @@
 > Зорилго: **үнэгүй цөм 100+ компоненттой** болох (antd, Mantine-ийн хүрээ), дээр нь
 > **sabled Pro** гэсэн тусдаа төлбөртэй багц гаргах (MUI X, HeroUI Pro, Tailwind Plus-ийн загвар).
 
+> **Шинэчилсэн 2026-12-10: Wave A–D бүгд 1.0-д багтсан.** 1.1–1.4 гэсэн тусдаа хувилбар байхгүй;
+> бүх компонент нэг дор гарна. Төлөвлөгөөнөөс зөрсөн зүйлс:
+>
+> - AvatarGroup өмнө нь байсан тул оронд нь **NavLink** нэмсэн. **Burger** нэмэлтээр орсон.
+> - Indicator → Badge хангаж байна. Calendar → **EventCalendar** нэртэй болсон.
+> - ScrollToTop → одоо байгаа **BackTop** хангана. Toast stack → **Message**-ийн `stack` горим.
+> - Hooks: `useDebounce`/`useThrottle` → `useDebouncedValue`, `useDebouncedCallback`, `useThrottledCallback`.
+>   `useForm` гаргаагүй: Form компонент өөрөө утгыг цуглуулдаг тул давхардана.
+
 ---
 
 ## 0. Өөрчлөгдөхгүй дүрэм
@@ -47,7 +56,7 @@
 Одоо **36** компонент (+ CheckboxGroup, RadioGroup, Tab, Calendar зэрэг дэд компонент).
 Доорх **68** шинэ компонентыг нэмснээр **104** болно. Hook-ууд тусад нь тоологдоно.
 
-### Wave A — Layout ба Typography (1.1)
+### Wave A — Layout ба Typography (1.0-д орсон)
 
 Хөнгөн, бусад бүх компонент ашиглана. Эхэлж хийнэ.
 
@@ -74,7 +83,7 @@
 | 19  | List (ordered, icon)                       | Mantine            |
 | 20  | VisuallyHidden                             | Radix              |
 
-### Wave B — Товч ба Form-ын нэмэлт (1.2)
+### Wave B — Товч ба Form-ын нэмэлт (1.0-д орсон)
 
 | #   | Компонент                          | Санаа авах              |
 | --- | ---------------------------------- | ----------------------- |
@@ -107,7 +116,7 @@
 | 47  | InputGroup (addon)                 | antd                    |
 | 48  | Editable (inline edit)             | Chakra                  |
 
-### Wave C — Data display ба Navigation (1.3)
+### Wave C — Data display ба Navigation (1.0-д орсон)
 
 | #   | Компонент                              | Санаа авах    |
 | --- | -------------------------------------- | ------------- |
@@ -132,7 +141,7 @@
 | 67  | ContextMenu                            | Radix         |
 | 68  | Menubar                                | Radix         |
 
-### Wave D — Feedback, Overlay, Utility (1.4)
+### Wave D — Feedback, Overlay, Utility (1.0-д орсон)
 
 | #   | Компонент                                               | Санаа авах    |
 | --- | ------------------------------------------------------- | ------------- |
@@ -181,9 +190,8 @@
 
 ### Хувилбарын хуваарь (цөөн хувилбар)
 
-- **1.0** — одоогийн 36 компонент тогтворжсон (ROADMAP.md).
-- **1.1** Wave A, **1.2** Wave B, **1.3** Wave C, **1.4** Wave D → **104 компонент**.
-  Wave бүр нэг minor, дотроо зөвхөн patch. Wave бүрийн компонент бүр ROADMAP.md-ийн "Done" шалгуурыг давна
+- **1.0** — одоогийн 36 компонент + Wave A–D бүгд → **100+ компонент** нэг хувилбарт.
+  1.0-ийн дараа зөвхөн patch ба шинэ компонентод minor. Wave бүрийн компонент бүр ROADMAP.md-ийн "Done" шалгуурыг давна
   (axe light/dark, SSR, forwardRef, classNames, docs playground, браузер дээр нүдээр шалгасан).
 - Wave-ийн дараалал: Layout эхэлж (бусад нь түүнийг ашиглана), Form дараа нь (хамгийн их хүсэлттэй), Pro-д хэрэгтэй суурь (VirtualList, Sortable) Wave D-д.
 
@@ -253,10 +261,8 @@ HeroUI Pro нэг удаа ~$249–799, PrimeBlocks нэг удаа.
 
 | Үе       | Агуулга                                                                |
 | -------- | ---------------------------------------------------------------------- |
-| 1.0      | Одоогийн 36 компонент тогтворжих (ROADMAP.md)                          |
-| 1.1–1.2  | Wave A + B (48 компонент), hooks entry                                 |
-| Pro beta | DataGrid Pro + Charts + 50 block + Admin template (1.2-той зэрэгцэн)   |
-| 1.3–1.4  | Wave C + D → 104 компонент                                             |
+| 1.0      | 36 компонент + Wave A–D + `sabled/hooks` → 100+ компонент              |
+| Pro beta | DataGrid Pro + Charts + 50 block + Admin template                      |
 | Pro 1.0  | Scheduler, Kanban, AI UI kit, Form Builder, 200 block, 5 template, CLI |
 | Дараа    | Gantt, RichTextEditor, FileManager, Flow, Spreadsheet                  |
 
