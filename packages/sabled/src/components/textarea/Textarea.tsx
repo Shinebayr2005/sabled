@@ -14,7 +14,7 @@ import { fieldClasses, fieldRing } from "../../utils/fieldStyles";
 import { renamed, renamedValue } from "../../utils/deprecate";
 import { FIELD_RENAMES } from "../../utils/renames";
 
-export type TextareaVariant = "filled" | "faded" | "outlined" | "underlined";
+export type TextareaVariant = "filled" | "faded" | "outlined" | "underlined" | "borderless";
 /** Old TextareaVariant values, accepted until 1.0. */
 type LegacyTextareaVariant = "flat" | "bordered";
 export type TextareaSize = "sm" | "md" | "lg";

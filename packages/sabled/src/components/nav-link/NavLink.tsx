@@ -2,6 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useId, useState } from "react";
 import { cx } from "../../utils/cx";
+import Collapse from "../collapse/Collapse";
 import { Icon } from "../../utils/icons";
 
 type Color = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
@@ -116,7 +117,7 @@ const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(
             name="chevronRight"
             size={14}
             className={cx(
-              "shrink-0 transition-transform rtl:rotate-180",
+              "shrink-0 transition-transform duration-200 rtl:rotate-180",
               open && "rotate-90 rtl:rotate-90",
             )}
           />
@@ -139,14 +140,11 @@ const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(
           >
             {inside}
           </button>
-          {open && (
-            <div
-              id={id}
-              className="ms-5 mt-0.5 flex flex-col gap-0.5 border-s border-default-200 ps-2"
-            >
+          <Collapse open={!!open} id={id} keepMounted={false}>
+            <div className="ms-5 mt-0.5 flex flex-col gap-0.5 border-s border-default-200 ps-2">
               {children}
             </div>
-          )}
+          </Collapse>
         </div>
       );
     const a = {

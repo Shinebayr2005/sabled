@@ -183,7 +183,7 @@ const Cascader = forwardRef<HTMLDivElement, CascaderProps>(
                         e.preventDefault();
                       }}
                       className={cx(
-                        "flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 outline-none select-none hover:bg-default-100 focus-visible:bg-default-100 focus-visible:ring-2 focus-visible:ring-focus",
+                        "transition-colors flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 outline-none select-none hover:bg-default-100 focus-visible:bg-default-100 focus-visible:ring-2 focus-visible:ring-focus",
                         on && "bg-primary/10 font-medium text-primary-700 hover:bg-primary/15",
                         o.disabled && "cursor-not-allowed opacity-50",
                       )}

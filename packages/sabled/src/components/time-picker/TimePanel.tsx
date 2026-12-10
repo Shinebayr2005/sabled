@@ -75,7 +75,7 @@ function Column({ label, items, current, onPick }: ColumnProps) {
             aria-disabled={it.disabled || undefined}
             onClick={() => !it.disabled && onPick(it.value)}
             className={cx(
-              "flex h-8 cursor-pointer snap-start items-center justify-center rounded-md text-sm tabular-nums select-none",
+              "flex h-8 cursor-pointer snap-start items-center justify-center rounded-md text-sm tabular-nums transition-colors select-none",
               on
                 ? "bg-primary font-semibold text-primary-foreground"
                 : it.disabled

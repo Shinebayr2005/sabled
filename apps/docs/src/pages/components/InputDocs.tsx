@@ -57,12 +57,14 @@ const InputDocs = () => {
           code={`<Input variant="filled" label="Filled" />
 <Input variant="outlined" label="Outlined" />
 <Input variant="faded" label="Faded" />
-<Input variant="underlined" label="Underlined" />`}
+<Input variant="underlined" label="Underlined" />
+<Input variant="borderless" label="Borderless" />`}
         >
           <Input variant="filled" label="Filled" placeholder="Filled variant" />
           <Input variant="outlined" label="Outlined" placeholder="Outlined variant" />
           <Input variant="faded" label="Faded" placeholder="Faded variant" />
           <Input variant="underlined" label="Underlined" placeholder="Underlined variant" />
+          <Input variant="borderless" label="Borderless" placeholder="Borderless variant" />
         </Example>
       </Section>
 

@@ -199,7 +199,7 @@ const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
     };
 
     const btn =
-      "rounded-md px-2 py-1 text-xs font-medium text-default-700 hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50";
+      "transition-colors rounded-md px-2 py-1 text-xs font-medium text-default-700 hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50";
     return (
       <div className={cx("sb flex flex-col gap-2", className)} {...props}>
         <div className="relative overflow-hidden rounded-xl border border-default-300 bg-content1 text-foreground">

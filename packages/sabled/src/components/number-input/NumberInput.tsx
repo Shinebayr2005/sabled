@@ -9,7 +9,7 @@ import type { SbSize } from "../../utils/props";
 import { renamed, renamedValue } from "../../utils/deprecate";
 import { FIELD_RENAMES } from "../../utils/renames";
 
-export type NumberInputVariant = "filled" | "outlined" | "faded";
+export type NumberInputVariant = "filled" | "faded" | "outlined" | "underlined" | "borderless";
 /** Old NumberInputVariant values, accepted until 1.0. */
 type LegacyNumberInputVariant = "flat" | "bordered";
 export type NumberInputSize = SbSize;
@@ -82,12 +82,17 @@ const variantClass = (variant: NumberInputVariant, invalid: boolean) => {
         "border-2 border-transparent bg-danger-50 focus-within:border-danger-500 focus-within:bg-content1",
       outlined: "border-2 border-danger-300 focus-within:border-danger-500",
       faded: "border border-danger-200 bg-danger-50 focus-within:border-danger-500",
+      underlined: "border-b-2 border-danger-300 bg-transparent focus-within:border-danger-500",
+      borderless: "border-2 border-transparent bg-danger-50",
     }[variant];
   return {
     filled:
       "border-2 border-transparent bg-default-100 hover:bg-default-200 focus-within:border-default-400 focus-within:bg-content1",
     outlined: "border-2 border-default-300 focus-within:border-default-500",
     faded: "border border-default-200 bg-default-50 focus-within:border-default-400",
+    underlined: "border-b-2 border-default-300 bg-transparent focus-within:border-default-500",
+    borderless:
+      "border-2 border-transparent bg-transparent hover:bg-default-100 focus-within:bg-default-100",
   }[variant];
 };
 
@@ -307,7 +312,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
           className={cx(
             "flex items-stretch overflow-hidden transition-colors",
             s.box,
-            radiusClass[radius],
+            variant !== "underlined" && radiusClass[radius],
             variantClass(variant, isInvalid),
             isDisabled && "pointer-events-none opacity-50",
             classNames?.inputWrapper,

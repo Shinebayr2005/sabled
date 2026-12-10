@@ -68,7 +68,7 @@ const Pill = forwardRef<HTMLSpanElement, PillProps>(
             removeLabel ?? `Remove ${typeof children === "string" ? children : ""}`.trim()
           }
           onClick={onRemove}
-          className="inline-flex size-4 shrink-0 items-center justify-center rounded-full opacity-70 hover:bg-current/15 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-focus disabled:pointer-events-none"
+          className="transition-colors inline-flex size-4 shrink-0 items-center justify-center rounded-full opacity-70 hover:bg-current/15 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-focus disabled:pointer-events-none"
         >
           <svg
             width="10"

@@ -78,6 +78,7 @@ const SelectDocs = () => {
   placeholder="Outlined variant"
 />
 <Select options={options} variant="filled" label="Filled" placeholder="Filled variant" />
+<Select options={options} variant="faded" label="Faded" placeholder="Faded variant" />
 <Select
   options={options}
   variant="underlined"
@@ -93,6 +94,7 @@ const SelectDocs = () => {
             placeholder="Outlined variant"
           />
           <Select options={options} variant="filled" label="Filled" placeholder="Filled variant" />
+          <Select options={options} variant="faded" label="Faded" placeholder="Faded variant" />
           <Select
             options={options}
             variant="underlined"

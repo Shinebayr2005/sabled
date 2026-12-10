@@ -34,7 +34,7 @@ export interface SelectOption {
 /** Inner parts of Select that `classNames` can style. */
 export type SelectSlot = "base" | "label" | "trigger" | "value" | "listbox" | "option" | "helper";
 
-export type SelectVariant = "outlined" | "filled" | "underlined" | "borderless";
+export type SelectVariant = "filled" | "faded" | "outlined" | "underlined" | "borderless";
 /** Old SelectVariant values, accepted until 1.0. */
 type LegacySelectVariant = "standard" | "ghost";
 
@@ -864,7 +864,10 @@ const Select = forwardRef<HTMLElement, SelectProps>(function Select(props, ref) 
       disabled={disabled}
       size={(SIZE_RENAMES[size ?? "md"] ?? size ?? "md") as SbSize}
       variant={
-        variant === "outlined" || variant === "underlined" || variant === "borderless"
+        variant === "faded" ||
+        variant === "outlined" ||
+        variant === "underlined" ||
+        variant === "borderless"
           ? variant
           : "filled"
       }

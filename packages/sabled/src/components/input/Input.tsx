@@ -7,7 +7,7 @@ import { useAdornmentPadding } from "../../hooks/useAdornmentPadding";
 import { renamed, renamedValue } from "../../utils/deprecate";
 import { FIELD_RENAMES } from "../../utils/renames";
 
-export type InputVariant = "filled" | "faded" | "outlined" | "underlined";
+export type InputVariant = "filled" | "faded" | "outlined" | "underlined" | "borderless";
 /** Old InputVariant values, accepted until 1.0. */
 type LegacyInputVariant = "flat" | "bordered";
 export type InputSize = "sm" | "md" | "lg";

@@ -14,7 +14,7 @@ import type { SbSize } from "../../utils/props";
 import { renamed, renamedValue } from "../../utils/deprecate";
 import { FIELD_RENAMES } from "../../utils/renames";
 
-export type DatePickerVariant = "filled" | "outlined" | "faded";
+export type DatePickerVariant = "filled" | "faded" | "outlined" | "underlined" | "borderless";
 /** Old DatePickerVariant values, accepted until 1.0. */
 type LegacyDatePickerVariant = "flat" | "bordered";
 
@@ -73,6 +73,8 @@ const variantClass = (variant: DatePickerVariant, invalid: boolean, open: boolea
       filled: "border-2 border-transparent bg-danger-50 hover:bg-danger-100",
       outlined: "border-2 border-danger-300",
       faded: "border border-danger-200 bg-danger-50",
+      underlined: "border-b-2 border-danger-300 bg-transparent",
+      borderless: "border-2 border-transparent bg-danger-50",
     }[variant];
   return {
     filled: cx(
@@ -83,6 +85,11 @@ const variantClass = (variant: DatePickerVariant, invalid: boolean, open: boolea
     ),
     outlined: cx("border-2", open ? "border-default-500" : "border-default-300"),
     faded: cx("border bg-default-50", open ? "border-default-400" : "border-default-200"),
+    underlined: cx("border-b-2 bg-transparent", open ? "border-default-500" : "border-default-300"),
+    borderless: cx(
+      "border-2 border-transparent",
+      open ? "bg-default-100" : "bg-transparent hover:bg-default-100",
+    ),
   }[variant];
 };
 
@@ -208,7 +215,8 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
       <div
         ref={wrapperRef}
         className={cx(
-          "relative flex items-center rounded-md transition-colors",
+          "relative flex items-center transition-colors",
+          variant !== "underlined" && "rounded-md",
           s.box,
           variantClass(variant, isInvalid, open),
           isDisabled && "pointer-events-none opacity-50",

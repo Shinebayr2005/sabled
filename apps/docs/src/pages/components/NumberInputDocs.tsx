@@ -102,11 +102,15 @@ const NumberInputDocs = () => (
         className="grid gap-4 sm:grid-cols-3"
         code={`<NumberInput variant="filled" label="Filled" />
 <NumberInput variant="outlined" label="Outlined" />
-<NumberInput variant="faded" label="Faded" />`}
+<NumberInput variant="faded" label="Faded" />
+<NumberInput variant="underlined" label="Underlined" />
+<NumberInput variant="borderless" label="Borderless" />`}
       >
         <NumberInput variant="filled" label="Filled" defaultValue={3} />
         <NumberInput variant="outlined" label="Outlined" defaultValue={3} />
         <NumberInput variant="faded" label="Faded" defaultValue={3} />
+        <NumberInput variant="underlined" label="Underlined" defaultValue={3} />
+        <NumberInput variant="borderless" label="Borderless" defaultValue={3} />
       </Example>
       <Example
         className="grid items-end gap-4 sm:grid-cols-3"

@@ -3469,7 +3469,7 @@
     },
     {
       "name": "variant",
-      "type": "\"outlined\" | \"faded\" | \"filled\"",
+      "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\" | \"borderless\"",
       "default": "\"filled\"",
       "required": false,
       "description": ""
@@ -5418,7 +5418,7 @@
     },
     {
       "name": "variant",
-      "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\"",
+      "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\" | \"borderless\"",
       "default": "\"filled\"",
       "required": false,
       "description": ""
@@ -7009,7 +7009,7 @@
     },
     {
       "name": "variant",
-      "type": "\"outlined\" | \"faded\" | \"filled\"",
+      "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\" | \"borderless\"",
       "default": "\"filled\"",
       "required": false,
       "description": ""
@@ -8344,7 +8344,7 @@
     },
     {
       "name": "variant",
-      "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\"",
+      "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\" | \"borderless\"",
       "required": false,
       "description": ""
     }
@@ -8654,7 +8654,7 @@
     },
     {
       "name": "variant",
-      "type": "\"outlined\" | \"filled\" | \"underlined\" | \"borderless\"",
+      "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\" | \"borderless\"",
       "default": "\"filled\"",
       "required": false,
       "description": "Same looks as Input: tinted (default), bordered, underline only, or no border."
@@ -10594,7 +10594,7 @@
     },
     {
       "name": "variant",
-      "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\"",
+      "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\" | \"borderless\"",
       "default": "\"filled\"",
       "required": false,
       "description": ""

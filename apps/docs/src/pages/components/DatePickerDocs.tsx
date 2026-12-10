@@ -91,6 +91,20 @@ const DatePickerDocs = () => (
     <Section title="Variants and states">
       <Example
         className="grid gap-4 sm:grid-cols-3"
+        code={`<DatePicker variant="filled" label="Filled" />
+<DatePicker variant="faded" label="Faded" />
+<DatePicker variant="outlined" label="Outlined" />
+<DatePicker variant="underlined" label="Underlined" />
+<DatePicker variant="borderless" label="Borderless" />`}
+      >
+        <DatePicker variant="filled" label="Filled" />
+        <DatePicker variant="faded" label="Faded" />
+        <DatePicker variant="outlined" label="Outlined" />
+        <DatePicker variant="underlined" label="Underlined" />
+        <DatePicker variant="borderless" label="Borderless" />
+      </Example>
+      <Example
+        className="grid gap-4 sm:grid-cols-3"
         code={`<DatePicker variant="outlined" label="Outlined" />
 <DatePicker label="Start" required invalid errorMessage="Pick a start date" />
 <DatePicker label="Locked" disabled defaultValue={new Date()} />`}

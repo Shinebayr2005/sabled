@@ -44,12 +44,14 @@ const TextareaDocs = () => {
           code={`<Textarea variant="filled" label="Filled" placeholder="Filled variant" />
 <Textarea variant="outlined" label="Outlined" placeholder="Outlined variant" />
 <Textarea variant="faded" label="Faded" placeholder="Faded variant" />
-<Textarea variant="underlined" label="Underlined" placeholder="Underlined variant" />`}
+<Textarea variant="underlined" label="Underlined" placeholder="Underlined variant" />
+<Textarea variant="borderless" label="Borderless" placeholder="Borderless variant" />`}
         >
           <Textarea variant="filled" label="Filled" placeholder="Filled variant" />
           <Textarea variant="outlined" label="Outlined" placeholder="Outlined variant" />
           <Textarea variant="faded" label="Faded" placeholder="Faded variant" />
           <Textarea variant="underlined" label="Underlined" placeholder="Underlined variant" />
+          <Textarea variant="borderless" label="Borderless" placeholder="Borderless variant" />
         </Example>
       </Section>
 

@@ -117,7 +117,7 @@ const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
                     seconds: withSeconds ? d.getSeconds() : 0,
                   });
                 }}
-                className="sb rounded-md px-2 py-1 text-sm font-medium text-primary-600 hover:bg-primary/10"
+                className="transition-colors sb rounded-md px-2 py-1 text-sm font-medium text-primary-600 hover:bg-primary/10"
               >
                 Now
               </button>
@@ -127,7 +127,7 @@ const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="sb rounded-md bg-primary px-3 py-1 text-sm font-medium text-primary-foreground hover:opacity-90"
+              className="transition-colors sb rounded-md bg-primary px-3 py-1 text-sm font-medium text-primary-foreground hover:opacity-90"
             >
               OK
             </button>
