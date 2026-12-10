@@ -112,6 +112,12 @@ export * from "./components/sparkline";
 export * from "./components/bar-list";
 export * from "./components/donut-chart";
 export * from "./components/stat-card";
+export * from "./components/file-button";
+export * from "./components/dropzone";
+export * from "./components/signature-pad";
+export * from "./components/stepper";
+export * from "./components/sheet";
+export * from "./components/tour";
 
 // Data display
 export * from "./components/avatar";

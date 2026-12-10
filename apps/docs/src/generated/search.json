@@ -999,6 +999,16 @@
       "id": "api-reference"
     }
   ],
+  "dropzone": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "editable": [
     {
       "title": "Basic Usage",
@@ -1025,6 +1035,10 @@
     {
       "title": "With title and action",
       "id": "with-title-and-action"
+    },
+    {
+      "title": "Presets",
+      "id": "presets"
     },
     {
       "title": "Small",
@@ -1071,6 +1085,20 @@
     {
       "title": "Disabled",
       "id": "disabled"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "filebutton": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Render function",
+      "id": "render-function"
     },
     {
       "title": "API Reference",
@@ -2114,7 +2142,27 @@
       "id": "api-reference"
     }
   ],
+  "sheet": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "sidebar": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "signaturepad": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -2342,6 +2390,20 @@
     {
       "title": "Countdown",
       "id": "countdown"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "stepper": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Vertical",
+      "id": "vertical"
     },
     {
       "title": "API Reference",
@@ -2723,6 +2785,16 @@
     {
       "title": "Controlled",
       "id": "controlled"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "tour": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
     },
     {
       "title": "API Reference",

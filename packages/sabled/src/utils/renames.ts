@@ -53,6 +53,7 @@ export const VALUE_RENAMES: Record<string, Record<string, Record<string, string>
   Radio: { variant: RADIO_RENAMES },
   RadioGroup: { variant: RADIO_RENAMES },
   Input: { variant: FIELD_RENAMES },
+  SearchInput: { variant: FIELD_RENAMES },
   Textarea: { variant: FIELD_RENAMES },
   NumberInput: { variant: FIELD_RENAMES },
   DatePicker: { variant: FIELD_RENAMES },

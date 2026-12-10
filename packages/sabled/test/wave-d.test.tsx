@@ -475,3 +475,142 @@ describe("charts", () => {
     expect(screen.getByText("Down").parentElement).toHaveClass("bg-success/15");
   });
 });
+
+describe("Wave D input and onboarding", () => {
+  const file = (name: string, type: string, size = 10) =>
+    new File([new Uint8Array(size)], name, { type });
+
+  it("sortFiles splits by type, size and count", async () => {
+    const { sortFiles } = await import("../src");
+    const r = sortFiles(
+      [
+        file("a.png", "image/png"),
+        file("b.pdf", "application/pdf"),
+        file("c.jpg", "image/jpeg", 5000),
+        file("d.gif", "image/gif"),
+      ],
+      { accept: "image/*", maxSize: 1000, maxFiles: 1 },
+    );
+    expect(r.ok.map((f) => f.name)).toEqual(["a.png"]);
+    expect(r.bad.map((b) => b.reason)).toEqual(["type", "size", "count"]);
+  });
+
+  it("Dropzone takes dropped files and announces the result", async () => {
+    const { Dropzone } = await import("../src");
+    const onDrop = vi.fn();
+    const onReject = vi.fn();
+    render(<Dropzone onDrop={onDrop} onReject={onReject} accept=".png" />);
+    const zone = screen.getByRole("button");
+    fireEvent.drop(zone, {
+      dataTransfer: {
+        files: [file("a.png", "image/png"), file("b.txt", "text/plain")],
+        types: ["Files"],
+      },
+    });
+    expect(onDrop).toHaveBeenCalledWith([expect.objectContaining({ name: "a.png" })]);
+    expect(onReject.mock.calls[0][0][0].reason).toBe("type");
+    expect(screen.getByRole("status")).toHaveTextContent("1 file added, 1 rejected.");
+  });
+
+  it("FileButton opens the picker from its child and resets the value", async () => {
+    const { FileButton } = await import("../src");
+    const onChange = vi.fn();
+    const ref = createRef<HTMLInputElement>();
+    render(
+      <FileButton ref={ref} onChange={onChange} accept="image/*">
+        <Button>Pick</Button>
+      </FileButton>,
+    );
+    const click = vi.spyOn(ref.current!, "click");
+    fireEvent.click(screen.getByRole("button", { name: "Pick" }));
+    expect(click).toHaveBeenCalled();
+    fireEvent.change(ref.current!, { target: { files: [file("x.png", "image/png")] } });
+    expect(onChange).toHaveBeenCalledWith([expect.objectContaining({ name: "x.png" })]);
+  });
+
+  it("Stepper validates before moving and finishes", async () => {
+    const { Stepper } = await import("../src");
+    const onFinish = vi.fn();
+    let ok = false;
+    render(
+      <Stepper
+        validate={() => ok}
+        onFinish={onFinish}
+        completed={<p>All set</p>}
+        steps={[
+          { title: "One", content: <p>First panel</p> },
+          { title: "Two", content: <p>Second panel</p> },
+        ]}
+      />,
+    );
+    await act(async () => fireEvent.click(screen.getByRole("button", { name: "Next" })));
+    expect(screen.getByText("First panel")).toBeInTheDocument();
+    ok = true;
+    await act(async () => fireEvent.click(screen.getByRole("button", { name: "Next" })));
+    expect(screen.getByText("Second panel")).toBeInTheDocument();
+    expect(screen.getByRole("group")).toHaveFocus();
+    await act(async () => fireEvent.click(screen.getByRole("button", { name: "Finish" })));
+    expect(onFinish).toHaveBeenCalled();
+    expect(screen.getByText("All set")).toBeInTheDocument();
+  });
+
+  it("Sheet is a modal dialog that closes with Escape", async () => {
+    const { Sheet } = await import("../src");
+    const onOpenChange = vi.fn();
+    render(
+      <Sheet open onOpenChange={onOpenChange} title="Filters" description="Narrow it down">
+        <button>Apply</button>
+      </Sheet>,
+    );
+    const d = screen.getByRole("dialog", { name: "Filters" });
+    expect(d).toHaveAttribute("aria-modal", "true");
+    expect(d).toHaveAccessibleDescription("Narrow it down");
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it("Tour shows a step card and moves through steps", async () => {
+    const { Tour } = await import("../src");
+    const onFinish = vi.fn();
+    const onOpenChange = vi.fn();
+    render(
+      <Tour
+        open
+        onOpenChange={onOpenChange}
+        onFinish={onFinish}
+        steps={[{ title: "Welcome" }, { title: "Search", description: "Find anything" }]}
+      />,
+    );
+    expect(screen.getByRole("dialog", { name: "Welcome" })).toBeInTheDocument();
+    expect(screen.getByText("1 / 2")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    expect(screen.getByRole("dialog", { name: "Search" })).toHaveAccessibleDescription(
+      "Find anything",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Done" }));
+    expect(onFinish).toHaveBeenCalled();
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it("SignaturePad offers typing and keeps undo/clear disabled while empty", async () => {
+    const { SignaturePad } = await import("../src");
+    const onChange = vi.fn();
+    render(<SignaturePad onChange={onChange} />);
+    expect(screen.getByRole("img", { name: "Signature, empty" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Clear" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "Type instead" }));
+    fireEvent.change(screen.getByLabelText("Type your full name"), {
+      target: { value: "Ana Bold" },
+    });
+    expect(screen.getByRole("img", { name: "Signature, signed" })).toBeInTheDocument();
+    expect(onChange).toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Clear" }));
+    expect(onChange).toHaveBeenLastCalledWith(null);
+  });
+
+  it("Empty presets draw a picture", async () => {
+    const { Empty } = await import("../src");
+    const { container } = render(<Empty preset="search" title="No results" />);
+    expect(container.querySelector("svg[aria-hidden]")).toBeInTheDocument();
+  });
+});

@@ -430,6 +430,24 @@ export const groups: DocGroup[] = [
         () => import("./pages/components/UploadDocs"),
       ),
       c(
+        "dropzone",
+        "Dropzone",
+        "A drop area for files, or a page-wide target while files are dragged.",
+        () => import("./pages/components/DropzoneDocs"),
+      ),
+      c(
+        "file-button",
+        "FileButton",
+        "Open the file picker from any button.",
+        () => import("./pages/components/FileButtonDocs"),
+      ),
+      c(
+        "signature-pad",
+        "SignaturePad",
+        "Draw or type a signature and export it as an image.",
+        () => import("./pages/components/SignaturePadDocs"),
+      ),
+      c(
         "fieldset",
         "Fieldset",
         "A titled group of fields that can be disabled at once.",
@@ -704,6 +722,12 @@ export const groups: DocGroup[] = [
         () => import("./pages/components/StepsDocs"),
       ),
       c(
+        "stepper",
+        "Stepper",
+        "A multi-step form with validation, Back and Next.",
+        () => import("./pages/components/StepperDocs"),
+      ),
+      c(
         "dropdown",
         "Dropdown",
         "A menu of actions or options that opens from a button, fully keyboard operable.",
@@ -731,6 +755,18 @@ export const groups: DocGroup[] = [
         "Drawer",
         "A panel that slides in from an edge, for filters, details or a form beside the page.",
         () => import("./pages/components/DrawerDocs"),
+      ),
+      c(
+        "sheet",
+        "Sheet",
+        "A bottom sheet for phones that drags down to close.",
+        () => import("./pages/components/SheetDocs"),
+      ),
+      c(
+        "tour",
+        "Tour",
+        "A guided walkthrough with a spotlight on each step.",
+        () => import("./pages/components/TourDocs"),
       ),
       c(
         "message",

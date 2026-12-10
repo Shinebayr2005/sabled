@@ -4145,6 +4145,78 @@
       "description": ""
     }
   ],
+  "Dropzone": [
+    {
+      "name": "onDrop",
+      "type": "(files: File[]) => void",
+      "required": true,
+      "description": "Accepted files."
+    },
+    {
+      "name": "accept",
+      "type": "string",
+      "required": false,
+      "description": "e.g. \"image/*,.pdf\""
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Content. Default a short prompt."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "fullScreen",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Show a drop target over the whole window while files are dragged anywhere on the page."
+    },
+    {
+      "name": "fullScreenText",
+      "type": "ReactNode",
+      "default": "Drop files to upload",
+      "required": false,
+      "description": "Text of the full-screen overlay. Default \"Drop files to upload\"."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Busy state (e.g. uploading): shows a spinner ring and blocks input."
+    },
+    {
+      "name": "maxFiles",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "maxSize",
+      "type": "number",
+      "required": false,
+      "description": "Bytes."
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onReject",
+      "type": "(rejections: FileRejection[]) => void",
+      "required": false,
+      "description": "Files that failed accept, maxSize or maxFiles."
+    }
+  ],
   "Editable": [
     {
       "name": "aria-label",
@@ -4259,6 +4331,13 @@
       "type": "ReactNode",
       "required": false,
       "description": "Replace the illustration, or pass `null` to hide it."
+    },
+    {
+      "name": "preset",
+      "type": "\"done\" | \"search\" | \"default\" | \"error\" | \"inbox\" | \"folder\" | \"offline\" | \"no-access\" | \"cart\"",
+      "default": "\"default\"",
+      "required": false,
+      "description": "A built-in picture: search, inbox, folder, error, offline, no-access, cart, done. Ignored when `image` is set."
     },
     {
       "name": "size",
@@ -4430,6 +4509,50 @@
       "default": "\"bordered\"",
       "required": false,
       "description": "`bordered` draws a box around the group; `plain` only spaces it."
+    }
+  ],
+  "FileButton": [
+    {
+      "name": "children",
+      "type": "(p: { open: () => void; }) => ReactNode | ReactElement<{ onClick?: MouseEventHandler<Element> | undefined; }, string | JSXElementConstructor<any>>",
+      "required": true,
+      "description": "Render the trigger; call `open` from its onClick. Or pass any element and it is cloned with onClick."
+    },
+    {
+      "name": "onChange",
+      "type": "(files: File[]) => void",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "accept",
+      "type": "string",
+      "required": false,
+      "description": "e.g. \"image/*,.pdf\""
+    },
+    {
+      "name": "capture",
+      "type": "\"user\" | \"environment\"",
+      "required": false,
+      "description": "Ask a phone to use the camera: \"user\" or \"environment\"."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Form field name."
     }
   ],
   "Flex": [
@@ -8173,7 +8296,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"outlined\" | \"bordered\" | \"faded\" | \"filled\" | \"underlined\"",
+      "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\"",
       "required": false,
       "description": ""
     }
@@ -8483,6 +8606,65 @@
       "description": "Same looks as Input: tinted (default), bordered, underline only, or no border."
     }
   ],
+  "Sheet": [
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Name when there is no title."
+    },
+    {
+      "name": "closeThreshold",
+      "type": "number",
+      "default": "0.25",
+      "required": false,
+      "description": "Drag down past this share of the height to close. Default 0.25."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Text under the title."
+    },
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Close on a backdrop press. Default true."
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "maxHeight",
+      "type": "string",
+      "default": "85dvh",
+      "required": false,
+      "description": "Max height (CSS). Default \"85dvh\"."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    }
+  ],
   "Sidebar": [
     {
       "name": "aria-label",
@@ -8567,6 +8749,75 @@
       "default": "16rem",
       "required": false,
       "description": "Width when open (CSS length). Default \"16rem\"."
+    }
+  ],
+  "SignaturePad": [
+    {
+      "name": "allowTyping",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Offer typing the name instead of drawing (keyboard users, no pointer). Default true."
+    },
+    {
+      "name": "background",
+      "type": "string",
+      "required": false,
+      "description": "Fill colour baked into the exported image. Default transparent."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "default": "180",
+      "required": false,
+      "description": "Px. Default 180."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Signature",
+      "required": false,
+      "description": "Name of the pad. Default \"Signature\"."
+    },
+    {
+      "name": "lineWidth",
+      "type": "number",
+      "default": "2.5",
+      "required": false,
+      "description": "Pen width in px. Default 2.5."
+    },
+    {
+      "name": "onChange",
+      "type": "(dataUrl: string | null) => void",
+      "required": false,
+      "description": "Called after each stroke, clear or undo, with the image (or null when empty)."
+    },
+    {
+      "name": "penColor",
+      "type": "string",
+      "required": false,
+      "description": "CSS colour. Default the text colour."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "Sign here",
+      "required": false,
+      "description": "Faint hint on the empty pad. Default \"Sign here\"."
+    },
+    {
+      "name": "showControls",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Show Clear / Undo / Type buttons. Default true."
     }
   ],
   "Skeleton": [
@@ -9394,6 +9645,86 @@
       "type": "ReactNode",
       "required": false,
       "description": "Text after the trend, e.g. \"vs last month\"."
+    }
+  ],
+  "Stepper": [
+    {
+      "name": "steps",
+      "type": "StepperStep[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "active",
+      "type": "number",
+      "required": false,
+      "description": "Index of the open step (controlled)."
+    },
+    {
+      "name": "allowStepSelect",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Let users jump back to finished steps by clicking them. Default true."
+    },
+    {
+      "name": "backText",
+      "type": "string",
+      "default": "Back",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "completed",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown after finishing, in place of the panels."
+    },
+    {
+      "name": "defaultActive",
+      "type": "number",
+      "default": "0",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "finishText",
+      "type": "string",
+      "default": "Finish",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "nextText",
+      "type": "string",
+      "default": "Next",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onActiveChange",
+      "type": "(index: number) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onFinish",
+      "type": "() => unknown",
+      "required": false,
+      "description": "Called by the last step's button."
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"horizontal\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "validate",
+      "type": "(index: number) => boolean | Promise<boolean>",
+      "required": false,
+      "description": "Runs before moving forward from step `index`. Return false (or a promise\nof false) to stay, e.g. when the form part is invalid."
     }
   ],
   "Steps": [
@@ -10784,6 +11115,99 @@
       "name": "variant",
       "type": "\"flat\" | \"light\" | \"outlined\" | \"shadow\" | \"solid\"",
       "default": "\"solid\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Tour": [
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "steps",
+      "type": "TourStep[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "backText",
+      "type": "string",
+      "default": "Back",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "current",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultCurrent",
+      "type": "number",
+      "default": "0",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "finishText",
+      "type": "string",
+      "default": "Done",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Let clicks reach the highlighted element. Default false."
+    },
+    {
+      "name": "nextText",
+      "type": "string",
+      "default": "Next",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onCurrentChange",
+      "type": "(index: number) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onFinish",
+      "type": "() => void",
+      "required": false,
+      "description": "Called by the last step's button (closing also follows)."
+    },
+    {
+      "name": "padding",
+      "type": "number",
+      "default": "6",
+      "required": false,
+      "description": "Space around the highlighted element, px. Default 6."
+    },
+    {
+      "name": "skipText",
+      "type": "string",
+      "default": "Skip tour",
       "required": false,
       "description": ""
     }

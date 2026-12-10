@@ -43,6 +43,34 @@ const EmptyDocs = () => (
       </Example>
     </Section>
 
+    <Section title="Presets">
+      <p className="leading-relaxed text-ink-muted">
+        Built-in pictures for common cases, drawn with theme colours so they follow dark mode and
+        your brand.
+      </p>
+      <Example
+        className="w-full"
+        code={`<Empty preset="search" title="No results" description="Try another word." />`}
+      >
+        <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-4">
+          {(
+            [
+              ["search", "No results"],
+              ["inbox", "Inbox zero"],
+              ["folder", "No files"],
+              ["cart", "Cart is empty"],
+              ["error", "Something broke"],
+              ["offline", "You're offline"],
+              ["no-access", "No access"],
+              ["done", "All done"],
+            ] as const
+          ).map(([preset, title]) => (
+            <Empty key={preset} preset={preset} title={title} description={preset} size="sm" />
+          ))}
+        </div>
+      </Example>
+    </Section>
+
     <Section title="Small">
       <p className="leading-relaxed text-ink-muted">
         <code className="prose-code">size="sm"</code> fits inside tables, dropdowns and cards.

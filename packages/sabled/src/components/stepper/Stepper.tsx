@@ -1,0 +1,148 @@
+import "../../styles/base.css";
+import "./styles.css";
+import React, { forwardRef, useEffect, useId, useRef, useState } from "react";
+import { cx } from "../../utils/cx";
+import Steps from "../steps/Steps";
+import Button from "../button/Button";
+
+export interface StepperStep {
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  /** The panel for this step (a form section, a summary). */
+  content: React.ReactNode;
+}
+
+export interface StepperProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> {
+  steps: StepperStep[];
+  /** Index of the open step (controlled). */
+  active?: number;
+  defaultActive?: number;
+  onActiveChange?: (index: number) => void;
+  /**
+   * Runs before moving forward from step `index`. Return false (or a promise
+   * of false) to stay, e.g. when the form part is invalid.
+   */
+  validate?: (index: number) => boolean | Promise<boolean>;
+  /** Called by the last step's button. */
+  onFinish?: () => unknown;
+  /** Shown after finishing, in place of the panels. */
+  completed?: React.ReactNode;
+  orientation?: "horizontal" | "vertical";
+  /** Let users jump back to finished steps by clicking them. Default true. */
+  allowStepSelect?: boolean;
+  backText?: string;
+  nextText?: string;
+  finishText?: string;
+}
+
+/**
+ * A multi-step flow (sign-up, checkout): step headers, one panel at a time,
+ * Back/Next buttons and per-step validation. Focus moves to the new panel so
+ * screen readers hear where they are.
+ */
+const Stepper = forwardRef<HTMLDivElement, StepperProps>(
+  (
+    {
+      steps,
+      active: activeProp,
+      defaultActive = 0,
+      onActiveChange,
+      validate,
+      onFinish,
+      completed,
+      orientation = "horizontal",
+      allowStepSelect = true,
+      backText = "Back",
+      nextText = "Next",
+      finishText = "Finish",
+      className,
+      ...props
+    },
+    ref,
+  ) => {
+    const id = useId();
+    const [inner, setInner] = useState(defaultActive);
+    const active = activeProp ?? inner;
+    const [done, setDone] = useState(false);
+    const [busy, setBusy] = useState(false);
+    const panel = useRef<HTMLDivElement>(null);
+    const moved = useRef(false);
+    const go = (i: number) => {
+      moved.current = true;
+      setInner(i);
+      onActiveChange?.(i);
+    };
+    useEffect(() => {
+      if (moved.current) panel.current?.focus();
+      moved.current = false;
+    }, [active, done]);
+    const last = active === steps.length - 1;
+    const next = async () => {
+      setBusy(true);
+      try {
+        if (validate && !(await validate(active))) return;
+        if (last) {
+          await onFinish?.();
+          moved.current = true;
+          setDone(true);
+        } else go(active + 1);
+      } finally {
+        setBusy(false);
+      }
+    };
+    const vertical = orientation === "vertical";
+    return (
+      <div
+        ref={ref}
+        className={cx("sb flex gap-6", vertical ? "max-sm:flex-col" : "flex-col", className)}
+        {...props}
+      >
+        <div className={vertical ? "shrink-0" : undefined}>
+          <Steps
+            aria-label="Progress"
+            orientation={orientation}
+            current={done ? steps.length : active}
+            status={done ? "finish" : "process"}
+            onChange={allowStepSelect && !done ? (i) => i < active && go(i) : undefined}
+            items={steps.map((s, i) => ({
+              title: s.title,
+              description: s.description,
+              disabled: allowStepSelect && i > active,
+            }))}
+          />
+        </div>
+        <div className="flex min-w-0 flex-1 flex-col gap-6">
+          <div
+            ref={panel}
+            tabIndex={-1}
+            role="group"
+            aria-labelledby={`${id}-t`}
+            className="rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+          >
+            <span id={`${id}-t`} className="sr-only">
+              {done ? "Completed" : `Step ${active + 1} of ${steps.length}`}
+            </span>
+            {done ? completed : steps[active]?.content}
+          </div>
+          {!done && (
+            <div className="flex justify-between gap-3">
+              <Button
+                variant="flat"
+                onClick={() => go(active - 1)}
+                disabled={active === 0 || busy}
+                className={active === 0 ? "invisible" : undefined}
+              >
+                {backText}
+              </Button>
+              <Button color="primary" onClick={next} loading={busy}>
+                {last ? finishText : nextText}
+              </Button>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  },
+);
+Stepper.displayName = "Stepper";
+export default Stepper;

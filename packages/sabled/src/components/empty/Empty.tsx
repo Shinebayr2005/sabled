@@ -2,6 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
 import { cx } from "../../utils/cx";
+import { EmptyArt, type EmptyPreset } from "./illustrations";
 
 export type EmptySize = "sm" | "md";
 
@@ -11,6 +12,8 @@ export type EmptySlot = "base" | "image" | "title" | "description" | "footer";
 export interface EmptyProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
   /** Replace the illustration, or pass `null` to hide it. */
   image?: React.ReactNode;
+  /** A built-in picture: search, inbox, folder, error, offline, no-access, cart, done. Ignored when `image` is set. */
+  preset?: EmptyPreset;
   title?: React.ReactNode;
   /** Explains why it's empty or what to do. */
   description?: React.ReactNode;
@@ -44,6 +47,7 @@ const Empty = forwardRef<HTMLDivElement, EmptyProps>(
   (
     {
       image,
+      preset = "default",
       title,
       description = "No data",
       children,
@@ -68,7 +72,12 @@ const Empty = forwardRef<HTMLDivElement, EmptyProps>(
       >
         {image !== null && (
           <div className={cx("mb-1 flex text-default-400", classNames?.image)}>
-            {image ?? <Tray className={sm ? "h-9 w-12" : "h-14 w-[4.75rem]"} />}
+            {image ??
+              (preset === "default" ? (
+                <Tray className={sm ? "h-9 w-12" : "h-14 w-[4.75rem]"} />
+              ) : (
+                <EmptyArt preset={preset} className={sm ? "h-12 w-15" : "h-20 w-25"} />
+              ))}
           </div>
         )}
         {title && (

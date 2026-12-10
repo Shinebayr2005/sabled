@@ -149,6 +149,16 @@ export const waveD: Record<string, (p: P) => React.ReactElement> = {
       {...p}
     />
   ),
+  Dropzone: (p) => <S.Dropzone onDrop={() => {}} accept="image/*" maxSize={2097152} {...p} />,
+  Stepper: (p) => (
+    <S.Stepper
+      steps={[
+        { title: "Account", content: <p>One</p> },
+        { title: "Profile", content: <p>Two</p> },
+      ]}
+      {...p}
+    />
+  ),
 };
 
 /** Components without a DOM ref of their own. */
@@ -179,4 +189,12 @@ export const waveDNoRef: Record<string, (p: P) => React.ReactElement> = {
       <span>Fine</span>
     </S.ErrorBoundary>
   ),
+  FileButton: (p) => (
+    <S.FileButton onChange={() => {}} {...p}>
+      <S.Button>Upload</S.Button>
+    </S.FileButton>
+  ),
+  SignaturePad: (p) => <S.SignaturePad {...p} />,
+  Sheet: (p) => <S.Sheet open={false} onOpenChange={() => {}} title="Filters" {...p} />,
+  Tour: (p) => <S.Tour open={false} onOpenChange={() => {}} steps={[{ title: "Hi" }]} {...p} />,
 };
