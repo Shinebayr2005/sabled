@@ -67,6 +67,8 @@ export interface OptionListProps {
   className?: string;
   /** Extra row at the end, e.g. "Create “foo”". */
   footer?: React.ReactNode;
+  /** Grow to fill a flex column instead of capping the height. */
+  fill?: boolean;
 }
 
 export const optionId = (listId: string, i: number) => `${listId}-o${i}`;
@@ -85,6 +87,7 @@ export function OptionList({
   label,
   className,
   footer,
+  fill = false,
 }: OptionListProps) {
   const headers = options.map((o, i) =>
     o.group && o.group !== options[i - 1]?.group ? o.group : null,
@@ -95,7 +98,11 @@ export function OptionList({
       role="listbox"
       aria-label={label}
       aria-busy={loading || undefined}
-      className={cx("max-h-72 overflow-auto p-1 outline-none", className)}
+      className={cx(
+        "overflow-auto outline-none",
+        fill ? "min-h-0 flex-1 p-2" : "max-h-72 p-1",
+        className,
+      )}
     >
       {loading && (
         <li role="presentation" className="flex items-center gap-2 px-3 py-2 text-default-500">

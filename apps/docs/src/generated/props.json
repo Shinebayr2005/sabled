@@ -232,6 +232,53 @@
       "description": "Control visibility yourself (pair with `onClose`)."
     }
   ],
+  "Anchor": [
+    {
+      "name": "items",
+      "type": "AnchorItem[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "active",
+      "type": "string",
+      "required": false,
+      "description": "Controlled active href."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "On this page",
+      "required": false,
+      "description": "Name of the nav landmark. Default \"On this page\"."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\"",
+      "default": "\"primary\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "container",
+      "type": "() => HTMLElement | null",
+      "required": false,
+      "description": "Element that scrolls. Default the window."
+    },
+    {
+      "name": "offset",
+      "type": "number",
+      "default": "80",
+      "required": false,
+      "description": "Distance from the top (px) where a section counts as reached, e.g. a sticky header's height."
+    },
+    {
+      "name": "onActiveChange",
+      "type": "(href: string) => void",
+      "required": false,
+      "description": ""
+    }
+  ],
   "AngleSlider": [
     {
       "name": "aria-label",
@@ -713,6 +760,93 @@
       "type": "string",
       "required": false,
       "description": "URL of the source (the `cite` attribute)."
+    }
+  ],
+  "Breadcrumbs": [
+    {
+      "name": "items",
+      "type": "BreadcrumbItem[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "Breadcrumb",
+      "required": false,
+      "description": "Name of the nav landmark. Default \"Breadcrumb\"."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<BreadcrumbsSlot, string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "itemsAfterCollapse",
+      "type": "number",
+      "default": "1",
+      "required": false,
+      "description": "Items kept after the \"…\". Default 1."
+    },
+    {
+      "name": "itemsBeforeCollapse",
+      "type": "number",
+      "default": "1",
+      "required": false,
+      "description": "Items kept before the \"…\". Default 1."
+    },
+    {
+      "name": "maxItems",
+      "type": "number",
+      "required": false,
+      "description": "Collapse the middle into \"…\" when there are more items than this."
+    },
+    {
+      "name": "renderLink",
+      "type": "(props: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; }) => ReactNode",
+      "required": false,
+      "description": "Render links with your router: `(props) => <RouterLink to={props.href} {...props} />`."
+    },
+    {
+      "name": "separator",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Between items. Default a chevron."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Burger": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": true,
+      "description": "Shows the X."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Default \"Open menu\" / \"Close menu\" by state."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
     }
   ],
   "Button": [
@@ -2276,6 +2410,79 @@
       "description": ""
     }
   ],
+  "CommandPalette": [
+    {
+      "name": "commands",
+      "type": "Command[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "emptyText",
+      "type": "ReactNode",
+      "default": "No results",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown under the list, e.g. key hints."
+    },
+    {
+      "name": "hotkey",
+      "type": "string | false",
+      "default": "mod+k",
+      "required": false,
+      "description": "Keyboard shortcut that opens it: \"mod+k\" (⌘K / Ctrl+K) by default; `false` for none."
+    },
+    {
+      "name": "keepQuery",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Keep the text after closing."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onSelect",
+      "type": "(command: Command) => void",
+      "required": false,
+      "description": "Called with the chosen command (after its own onSelect)."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "Type a command or search…",
+      "required": false,
+      "description": ""
+    }
+  ],
   "Confirm": [
     {
       "name": "afterClose",
@@ -2439,6 +2646,52 @@
       "default": "\"xl\"",
       "required": false,
       "description": "Maximum width: sm 40rem, md 48rem, lg 64rem, xl 80rem (default), full = no limit."
+    }
+  ],
+  "ContextMenu": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "The area that opens the menu on right-click (or long-press, Shift+F10, the Menu key)."
+    },
+    {
+      "name": "items",
+      "type": "DropdownItem[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "menuClassName",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "menuLabel",
+      "type": "string",
+      "default": "Context menu",
+      "required": false,
+      "description": "Accessible name of the menu. Default \"Context menu\"."
+    },
+    {
+      "name": "onAction",
+      "type": "(key: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
     }
   ],
   "CopyButton": [
@@ -4653,6 +4906,105 @@
       "description": ""
     }
   ],
+  "Menu": [
+    {
+      "name": "items",
+      "type": "MenuEntry[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "Main",
+      "required": false,
+      "description": "Name of the nav landmark."
+    },
+    {
+      "name": "collapsed",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Icons only (labels become tooltips via `title`)."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"primary\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultOpenKeys",
+      "type": "string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultSelectedKey",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onOpenKeysChange",
+      "type": "(keys: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onSelectedKeyChange",
+      "type": "(key: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "openKeys",
+      "type": "string[]",
+      "required": false,
+      "description": "Open submenus."
+    },
+    {
+      "name": "renderLink",
+      "type": "(props: AnchorHTMLAttributes<HTMLAnchorElement>) => ReactNode",
+      "required": false,
+      "description": "Render links with your router."
+    },
+    {
+      "name": "selectedKey",
+      "type": "string",
+      "required": false,
+      "description": "The current page's key."
+    },
+    {
+      "name": "variant",
+      "type": "\"light\" | \"filled\" | \"subtle\"",
+      "default": "\"light\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Menubar": [
+    {
+      "name": "menus",
+      "type": "MenubarMenu[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "Menu",
+      "required": false,
+      "description": "Name of the menubar. Default \"Menu\"."
+    },
+    {
+      "name": "onAction",
+      "type": "(menuKey: string, itemKey: string) => void",
+      "required": false,
+      "description": "Called with the menu's key and the item's key."
+    }
+  ],
   "Message": [
     {
       "name": "id",
@@ -5263,6 +5615,192 @@
       "default": "\"filled\"",
       "required": false,
       "description": ""
+    }
+  ],
+  "NavLink": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "active",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "The current page: highlighted and `aria-current=\"page\"`."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Nested links: the row becomes a toggle."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"primary\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "compact",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Icon only, centred (collapsed sidebars)."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Smaller text under the label."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "end",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown at the end, e.g. a Badge count."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "renderLink",
+      "type": "(props: AnchorHTMLAttributes<HTMLAnchorElement>) => ReactNode",
+      "required": false,
+      "description": "Render with your router. Receives the anchor props."
+    },
+    {
+      "name": "variant",
+      "type": "\"light\" | \"filled\" | \"subtle\"",
+      "default": "\"light\"",
+      "required": false,
+      "description": "`light` tints the background; `filled` uses the solid colour."
+    }
+  ],
+  "NavbarLink": [
+    {
+      "name": "active",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Navbar": [
+    {
+      "name": "blurred",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Translucent with a backdrop blur. Default true."
+    },
+    {
+      "name": "bordered",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Line under the bar. Default true."
+    },
+    {
+      "name": "brand",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Logo and name, at the start."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Main links, in the middle (hidden on small screens; shown in the mobile menu)."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<NavbarSlot, string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "end",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Actions at the end (search, theme toggle, avatar)."
+    },
+    {
+      "name": "hideOnScroll",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Slide away while scrolling down, back when scrolling up."
+    },
+    {
+      "name": "maxWidth",
+      "type": "\"sm\" | \"md\" | \"lg\" | \"full\" | \"xl\" | \"2xl\"",
+      "default": "\"lg\"",
+      "required": false,
+      "description": "Max width of the inner row. Default \"lg\" (1024px)."
+    },
+    {
+      "name": "menu",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Content of the mobile menu. Default `children`."
+    },
+    {
+      "name": "menuOpen",
+      "type": "boolean",
+      "required": false,
+      "description": "Mobile menu open state."
+    },
+    {
+      "name": "onMenuOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "sticky",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Stick to the top. Default true."
     }
   ],
   "NumberInput": [
@@ -6768,6 +7306,92 @@
       "default": "\"filled\"",
       "required": false,
       "description": "Same looks as Input: tinted (default), bordered, underline only, or no border."
+    }
+  ],
+  "Sidebar": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": "Sidebar",
+      "required": false,
+      "description": "Name of the landmark. Default \"Sidebar\"."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Main area, usually a Menu. Scrolls when long."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<SidebarSlot, string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "collapsed",
+      "type": "boolean",
+      "required": false,
+      "description": "Narrow icon rail."
+    },
+    {
+      "name": "collapsedWidth",
+      "type": "string",
+      "default": "4.5rem",
+      "required": false,
+      "description": "Width when collapsed. Default \"4.5rem\"."
+    },
+    {
+      "name": "collapsible",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Show the collapse toggle at the bottom. Default true."
+    },
+    {
+      "name": "defaultCollapsed",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Bottom area: user, settings."
+    },
+    {
+      "name": "header",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Top area: logo, workspace switcher."
+    },
+    {
+      "name": "mobileOpen",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "On small screens the sidebar is hidden; this opens it as a drawer."
+    },
+    {
+      "name": "onCollapsedChange",
+      "type": "(collapsed: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onMobileOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "width",
+      "type": "string",
+      "default": "16rem",
+      "required": false,
+      "description": "Width when open (CSS length). Default \"16rem\"."
     }
   ],
   "Skeleton": [

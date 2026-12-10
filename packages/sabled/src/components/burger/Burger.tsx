@@ -1,0 +1,60 @@
+import "../../styles/base.css";
+import "./styles.css";
+import React, { forwardRef } from "react";
+import { cx } from "../../utils/cx";
+
+export interface BurgerProps extends Omit<
+  React.ButtonHTMLAttributes<HTMLButtonElement>,
+  "onToggle"
+> {
+  /** Shows the X. */
+  open: boolean;
+  onOpenChange?: (open: boolean) => void;
+  size?: "sm" | "md" | "lg";
+  /** Default "Open menu" / "Close menu" by state. */
+  "aria-label"?: string;
+}
+
+const box = { sm: "size-8", md: "size-10", lg: "size-12" };
+const bar = { sm: "w-4", md: "w-5", lg: "w-6" };
+
+/** The three-line menu button that turns into an X. Exposes `aria-expanded`. */
+const Burger = forwardRef<HTMLButtonElement, BurgerProps>(
+  (
+    { open, onOpenChange, size = "md", className, onClick, "aria-label": ariaLabel, ...props },
+    ref,
+  ) => (
+    <button
+      ref={ref}
+      type="button"
+      aria-expanded={open}
+      aria-label={ariaLabel ?? (open ? "Close menu" : "Open menu")}
+      onClick={(e) => {
+        onClick?.(e);
+        if (!e.defaultPrevented) onOpenChange?.(!open);
+      }}
+      className={cx(
+        "sb relative inline-flex shrink-0 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+        box[size],
+        className,
+      )}
+      {...props}
+    >
+      {[0, 1, 2].map((i) => (
+        <span
+          key={i}
+          aria-hidden
+          className={cx(
+            "absolute h-0.5 rounded-full bg-current transition-all duration-200 motion-reduce:transition-none",
+            bar[size],
+            i === 0 && (open ? "translate-y-0 rotate-45" : "-translate-y-1.5"),
+            i === 1 && (open ? "scale-x-0 opacity-0" : "opacity-100"),
+            i === 2 && (open ? "translate-y-0 -rotate-45" : "translate-y-1.5"),
+          )}
+        />
+      ))}
+    </button>
+  ),
+);
+Burger.displayName = "Burger";
+export default Burger;

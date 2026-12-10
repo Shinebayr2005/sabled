@@ -578,6 +578,66 @@ export const groups: DocGroup[] = [
     title: "Navigation",
     pages: [
       c(
+        "breadcrumbs",
+        "Breadcrumbs",
+        "Where the page sits in the site, with collapse and router links.",
+        () => import("./pages/components/BreadcrumbsDocs"),
+      ),
+      c(
+        "navbar",
+        "Navbar",
+        "The top bar with brand, links, actions and a mobile menu.",
+        () => import("./pages/components/NavbarDocs"),
+      ),
+      c(
+        "sidebar",
+        "Sidebar",
+        "An app side column: collapsible rail on desktop, drawer on phones.",
+        () => import("./pages/components/SidebarDocs"),
+      ),
+      c(
+        "menu",
+        "Menu",
+        "Vertical site navigation with groups, nested items and a collapsed rail.",
+        () => import("./pages/components/MenuDocs"),
+      ),
+      c(
+        "nav-link",
+        "NavLink",
+        "A sidebar link with icon, description, active state and children.",
+        () => import("./pages/components/NavLinkDocs"),
+      ),
+      c(
+        "anchor",
+        "Anchor",
+        "A table of contents that follows the scroll.",
+        () => import("./pages/components/AnchorDocs"),
+      ),
+      c(
+        "command-palette",
+        "CommandPalette",
+        "Search and run commands from a ⌘K dialog.",
+        () => import("./pages/components/CommandPaletteDocs"),
+      ),
+      c(
+        "context-menu",
+        "ContextMenu",
+        "A menu at the pointer on right-click, with keyboard support.",
+        () => import("./pages/components/ContextMenuDocs"),
+      ),
+      c(
+        "menubar",
+        "Menubar",
+        "A desktop-style bar of menus: File, Edit, View.",
+        () => import("./pages/components/MenubarDocs"),
+      ),
+      c(
+        "burger",
+        "Burger",
+        "The menu button that turns into an X.",
+        () => import("./pages/components/BurgerDocs"),
+      ),
+      c(
         "tabs",
         "Tabs",
         "Switch between views of related content, with an indicator that follows the selection.",

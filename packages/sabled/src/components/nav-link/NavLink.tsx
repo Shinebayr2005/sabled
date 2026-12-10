@@ -1,0 +1,170 @@
+import "../../styles/base.css";
+import "./styles.css";
+import React, { forwardRef, useId, useState } from "react";
+import { cx } from "../../utils/cx";
+import { Icon } from "../../utils/icons";
+
+type Color = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
+
+export interface NavLinkProps extends Omit<
+  React.AnchorHTMLAttributes<HTMLAnchorElement>,
+  "children"
+> {
+  label: React.ReactNode;
+  /** Smaller text under the label. */
+  description?: React.ReactNode;
+  href?: string;
+  /** The current page: highlighted and `aria-current="page"`. */
+  active?: boolean;
+  icon?: React.ReactNode;
+  /** Shown at the end, e.g. a Badge count. */
+  end?: React.ReactNode;
+  color?: Color;
+  /** `light` tints the background; `filled` uses the solid colour. */
+  variant?: "light" | "filled" | "subtle";
+  disabled?: boolean;
+  /** Nested links: the row becomes a toggle. */
+  children?: React.ReactNode;
+  defaultOpen?: boolean;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** Icon only, centred (collapsed sidebars). */
+  compact?: boolean;
+  /** Render with your router. Receives the anchor props. */
+  renderLink?: (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => React.ReactNode;
+}
+
+const light: Record<Color, string> = {
+  default: "bg-default-100 text-foreground",
+  primary: "bg-primary/10 text-primary-700 dark:text-primary-300",
+  secondary: "bg-secondary/10 text-secondary-700 dark:text-secondary-300",
+  success: "bg-success/10 text-success-700 dark:text-success-300",
+  warning: "bg-warning/15 text-warning-800 dark:text-warning-300",
+  danger: "bg-danger/10 text-danger-700 dark:text-danger-300",
+};
+const filled: Record<Color, string> = {
+  default: "bg-default-800 text-default-50",
+  primary: "bg-primary text-primary-foreground",
+  secondary: "bg-secondary text-secondary-foreground",
+  success: "bg-success text-success-foreground",
+  warning: "bg-warning text-warning-foreground",
+  danger: "bg-danger text-danger-foreground",
+};
+
+/** A sidebar link with icon, description, active state and nested links. */
+const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(
+  (
+    {
+      label,
+      description,
+      href,
+      active = false,
+      icon,
+      end,
+      color = "primary",
+      variant = "light",
+      disabled = false,
+      children,
+      defaultOpen = false,
+      open: openProp,
+      onOpenChange,
+      renderLink,
+      compact = false,
+      className,
+      onClick,
+      ...props
+    },
+    ref,
+  ) => {
+    const [inner, setInner] = useState(defaultOpen);
+    const open = openProp ?? inner;
+    const id = useId();
+    const nested = children != null && children !== false;
+    const row = cx(
+      "sb group flex w-full items-center gap-3 rounded-lg py-2 text-start text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-focus",
+      active
+        ? variant === "filled"
+          ? filled[color]
+          : variant === "subtle"
+            ? "font-semibold text-foreground"
+            : light[color]
+        : "text-default-700 hover:bg-default-100 hover:text-foreground",
+      compact ? "justify-center px-2" : "px-3",
+      active && "font-medium",
+      disabled && "pointer-events-none opacity-50",
+      className,
+    );
+    const inside = (
+      <>
+        {icon && <span className="flex shrink-0 [&>svg]:size-[18px]">{icon}</span>}
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="truncate">{label}</span>
+          {description && (
+            <span
+              className={cx(
+                "truncate text-xs",
+                active && variant === "filled" ? "opacity-80" : "text-default-600",
+              )}
+            >
+              {description}
+            </span>
+          )}
+        </span>
+        {end}
+        {nested && (
+          <Icon
+            name="chevronRight"
+            size={14}
+            className={cx(
+              "shrink-0 transition-transform rtl:rotate-180",
+              open && "rotate-90 rtl:rotate-90",
+            )}
+          />
+        )}
+      </>
+    );
+    if (nested)
+      return (
+        <div>
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={id}
+            disabled={disabled}
+            onClick={() => {
+              setInner(!open);
+              onOpenChange?.(!open);
+            }}
+            className={row}
+          >
+            {inside}
+          </button>
+          {open && (
+            <div
+              id={id}
+              className="ms-5 mt-0.5 flex flex-col gap-0.5 border-s border-default-200 ps-2"
+            >
+              {children}
+            </div>
+          )}
+        </div>
+      );
+    const a = {
+      href: disabled ? undefined : href,
+      "aria-current": active ? ("page" as const) : undefined,
+      "aria-disabled": disabled || undefined,
+      onClick,
+      className: row,
+      ...props,
+    };
+    return renderLink ? (
+      <>{renderLink({ ...a, children: inside })}</>
+    ) : (
+      <a ref={ref} {...a}>
+        {inside}
+      </a>
+    );
+  },
+);
+NavLink.displayName = "NavLink";
+export default NavLink;

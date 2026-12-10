@@ -63,4 +63,68 @@ export const waveC: Record<string, (p: P) => React.ReactElement> = {
       {...p}
     />
   ),
+  Breadcrumbs: (p) => (
+    <S.Breadcrumbs
+      items={[{ label: "Home", href: "/" }, { label: "Docs", href: "/docs" }, { label: "Menu" }]}
+      {...p}
+    />
+  ),
+  Burger: (p) => <S.Burger open={false} {...p} />,
+  NavLink: (p) => <S.NavLink label="Inbox" href="#inbox" active {...p} />,
+  Anchor: (p) => (
+    <S.Anchor
+      items={[{ href: "#a", title: "Intro", children: [{ href: "#b", title: "Install" }] }]}
+      {...p}
+    />
+  ),
+  Menu: (p) => (
+    <S.Menu
+      defaultSelectedKey="inbox"
+      items={[
+        { key: "inbox", label: "Inbox", href: "#inbox" },
+        {
+          type: "group",
+          key: "g",
+          title: "Projects",
+          items: [
+            { key: "web", label: "Web", children: [{ key: "api", label: "API", href: "#api" }] },
+          ],
+        },
+      ]}
+      {...p}
+    />
+  ),
+  Navbar: (p) => (
+    <S.Navbar brand="Acme" end={<button type="button">Sign in</button>} {...p}>
+      <S.NavbarLink href="#a" active>
+        Home
+      </S.NavbarLink>
+    </S.Navbar>
+  ),
+  Sidebar: (p) => (
+    <S.Sidebar header="Acme" footer="Ana" {...p}>
+      <p>Links</p>
+    </S.Sidebar>
+  ),
+  ContextMenu: (p) => (
+    <S.ContextMenu items={[{ key: "copy", label: "Copy" }]} {...p}>
+      <div>Right-click me</div>
+    </S.ContextMenu>
+  ),
+  Menubar: (p) => (
+    <S.Menubar
+      menus={[
+        { key: "file", label: "File", items: [{ key: "new", label: "New" }] },
+        { key: "edit", label: "Edit", items: [{ key: "undo", label: "Undo" }] },
+      ]}
+      {...p}
+    />
+  ),
+  CommandPalette: (p) => (
+    <S.CommandPalette
+      defaultOpen
+      commands={[{ key: "new", label: "New file", group: "File" }]}
+      {...p}
+    />
+  ),
 };

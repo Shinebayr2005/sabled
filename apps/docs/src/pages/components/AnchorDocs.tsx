@@ -1,0 +1,48 @@
+import { Anchor } from "sabled";
+import { Example, PropTable, Section } from "../../components/DocComponents";
+
+const sections = ["Overview", "Install", "Usage", "Theming", "FAQ"];
+
+const AnchorDocs = () => (
+  <div>
+    <Section title="Basic Usage">
+      <p className="mb-4 text-sm text-ink-muted">
+        Follows the scroll of the page or of any container; the docs' own “On this page” works the
+        same way.
+      </p>
+      <Example
+        className="w-full"
+        code={`<Anchor container={() => box.current} offset={8} items={[{ href: "#overview", title: "Overview" }, …]} />`}
+      >
+        <div className="flex w-full gap-6">
+          <div
+            id="anchor-demo"
+            className="h-64 flex-1 overflow-auto rounded-xl border border-line p-4"
+          >
+            {sections.map((s) => (
+              <section key={s} id={`demo-${s.toLowerCase()}`} className="mb-6">
+                <h3 className="mb-2 font-semibold">{s}</h3>
+                <p className="text-sm text-ink-muted">
+                  {"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. ".repeat(
+                    3,
+                  )}
+                </p>
+              </section>
+            ))}
+          </div>
+          <Anchor
+            className="w-40 shrink-0 self-start"
+            offset={8}
+            container={() => document.getElementById("anchor-demo")}
+            items={sections.map((s) => ({ href: `#demo-${s.toLowerCase()}`, title: s }))}
+          />
+        </div>
+      </Example>
+    </Section>
+    <Section title="API Reference">
+      <PropTable of="Anchor" />
+    </Section>
+  </div>
+);
+
+export default AnchorDocs;

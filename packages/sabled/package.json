@@ -89,7 +89,7 @@
       "name": "whole library (esm)",
       "path": "dist/esm/index.js",
       "import": "*",
-      "limit": "106.8 kB"
+      "limit": "113.05 kB"
     },
     {
       "name": "Button only",
@@ -280,7 +280,7 @@
     {
       "name": "cjs bundle",
       "path": "dist/index.cjs.js",
-      "limit": "106.8 kB"
+      "limit": "113.25 kB"
     }
   ],
   "repository": {

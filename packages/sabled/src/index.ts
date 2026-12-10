@@ -72,6 +72,16 @@ export * from "./components/watermark";
 export * from "./components/image";
 export * from "./components/carousel";
 export * from "./components/event-calendar";
+export * from "./components/breadcrumbs";
+export * from "./components/burger";
+export * from "./components/nav-link";
+export * from "./components/anchor";
+export * from "./components/menu";
+export * from "./components/navbar";
+export * from "./components/sidebar";
+export * from "./components/context-menu";
+export * from "./components/menubar";
+export * from "./components/command-palette";
 
 // Data display
 export * from "./components/avatar";

@@ -1,0 +1,267 @@
+import "../../styles/base.css";
+import "./styles.css";
+import React, {
+  forwardRef,
+  useEffect,
+  useId,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import Portal from "../../utils/Portal";
+import { cx } from "../../utils/cx";
+import { Icon } from "../../utils/icons";
+import {
+  Highlight,
+  OptionList,
+  defaultFilter,
+  optionId,
+  step,
+  type ListOption,
+} from "../../utils/listbox";
+import { useControllable } from "../../hooks/useControllable";
+import { useFocusTrap } from "../../hooks/useFocusTrap";
+import { useLatest } from "../../hooks/useLatest";
+import { usePresence } from "../../hooks/usePresence";
+import { lockScroll, unlockScroll } from "../../utils/scrollLock";
+
+export interface Command {
+  key: string;
+  label: string;
+  description?: string;
+  icon?: React.ReactNode;
+  /** Heading the command is listed under. */
+  group?: string;
+  /** Shortcut hint shown at the end, e.g. "⌘N". Display only. */
+  shortcut?: string;
+  /** Extra words that should match, e.g. synonyms. */
+  keywords?: string[];
+  disabled?: boolean;
+  onSelect?: () => void;
+}
+
+export interface CommandPaletteProps {
+  commands: Command[];
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** Called with the chosen command (after its own onSelect). */
+  onSelect?: (command: Command) => void;
+  /** Keyboard shortcut that opens it: "mod+k" (⌘K / Ctrl+K) by default; `false` for none. */
+  hotkey?: string | false;
+  placeholder?: string;
+  emptyText?: React.ReactNode;
+  /** Keep the text after closing. */
+  keepQuery?: boolean;
+  /** Shown under the list, e.g. key hints. */
+  footer?: React.ReactNode;
+  className?: string;
+}
+
+const isMac = () => typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
+const matchHotkey = (e: KeyboardEvent, hk: string) => {
+  const parts = hk.toLowerCase().split("+");
+  const key = parts.pop();
+  const mod = parts.includes("mod");
+  return (
+    e.key.toLowerCase() === key &&
+    (mod ? (isMac() ? e.metaKey : e.ctrlKey) : true) &&
+    parts.includes("shift") === e.shiftKey &&
+    parts.includes("alt") === e.altKey
+  );
+};
+
+/**
+ * A searchable list of commands in a dialog (⌘K / Ctrl+K). Type to filter,
+ * arrows to move, Enter to run, Esc to close.
+ */
+const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
+  (
+    {
+      commands,
+      open: openProp,
+      defaultOpen = false,
+      onOpenChange,
+      onSelect,
+      hotkey = "mod+k",
+      placeholder = "Type a command or search…",
+      emptyText = "No results",
+      keepQuery = false,
+      footer,
+      className,
+    },
+    ref,
+  ) => {
+    const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange);
+    const [query, setQuery] = useState("");
+    const [active, setActive] = useState(0);
+    const box = useRef<HTMLDivElement>(null);
+    useImperativeHandle(ref, () => box.current!, []);
+    const presence = usePresence(open, 140);
+    useFocusTrap(box, open);
+    const id = useId();
+    const toggle = useLatest(() => setOpen(!open));
+    useEffect(() => {
+      if (!hotkey) return;
+      const on = (e: KeyboardEvent) => {
+        if (matchHotkey(e, hotkey)) {
+          e.preventDefault();
+          toggle.current();
+        }
+      };
+      document.addEventListener("keydown", on);
+      return () => document.removeEventListener("keydown", on);
+    }, [hotkey, toggle]);
+    useEffect(() => {
+      if (!open) return;
+      lockScroll();
+      return unlockScroll;
+    }, [open]);
+    const [wasOpen, setWasOpen] = useState(open);
+    if (wasOpen !== open) {
+      setWasOpen(open);
+      if (open) {
+        setActive(0);
+        if (!keepQuery) setQuery("");
+      }
+    }
+
+    const byKey = useMemo(() => new Map(commands.map((c) => [c.key, c])), [commands]);
+    const options: ListOption[] = useMemo(() => {
+      const opts = commands.map((c) => ({
+        value: c.key,
+        label: c.label,
+        description: c.description,
+        icon: c.icon,
+        group: c.group,
+        disabled: c.disabled,
+      }));
+      if (!query) return opts;
+      return opts.filter((o) => {
+        const c = byKey.get(o.value)!;
+        return (
+          defaultFilter(o, query) ||
+          (c.keywords ?? []).some((k) => defaultFilter({ value: k, label: k }, query))
+        );
+      });
+    }, [commands, byKey, query]);
+    const idx = Math.min(active, options.length - 1);
+    const run = (o: ListOption) => {
+      const c = byKey.get(o.value);
+      if (!c || c.disabled) return;
+      setOpen(false);
+      c.onSelect?.();
+      onSelect?.(c);
+    };
+    if (!presence.mounted) return null;
+    return (
+      <Portal>
+        <div
+          data-state={presence.state}
+          className="sb sb-cmdk fixed inset-0 z-[1100] flex items-start justify-center px-4 pt-[12vh] pb-4"
+        >
+          {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
+          <div
+            className="absolute inset-0 bg-overlay/50 backdrop-blur-sm"
+            onClick={() => setOpen(false)}
+          />
+          <div
+            ref={box}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Command palette"
+            className={cx(
+              "sb-cmdk-panel relative flex max-h-[min(32rem,76vh)] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-default-200 bg-content1 text-sm shadow-2xl",
+              className,
+            )}
+          >
+            <div className="flex items-center gap-2 border-b border-default-200 px-4">
+              <Icon name="search" size={18} className="shrink-0 text-default-500" />
+              <input
+                data-autofocus
+                role="combobox"
+                aria-expanded="true"
+                aria-controls={id}
+                aria-autocomplete="list"
+                aria-activedescendant={idx >= 0 ? optionId(id, idx) : undefined}
+                aria-label="Search commands"
+                placeholder={placeholder}
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setActive(0);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "ArrowDown") setActive(step(options, idx, 1));
+                  else if (e.key === "ArrowUp") setActive(step(options, idx, -1));
+                  else if (e.key === "Home" && e.ctrlKey) setActive(step(options, -1, 1));
+                  else if (e.key === "Enter") {
+                    if (idx >= 0) run(options[idx]);
+                  } else if (e.key === "Escape") setOpen(false);
+                  else return;
+                  e.preventDefault();
+                }}
+                className="h-14 min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-default-500"
+              />
+              <kbd className="hidden rounded-md border border-default-200 px-1.5 py-0.5 font-sans text-xs text-default-600 sm:block">
+                Esc
+              </kbd>
+            </div>
+            <OptionList
+              id={id}
+              label="Commands"
+              options={options}
+              active={idx}
+              query={query}
+              onPick={run}
+              onHover={setActive}
+              emptyText={emptyText}
+              fill
+              renderOption={(o, { active: on }) => {
+                const c = byKey.get(o.value)!;
+                return (
+                  <>
+                    {c.icon && (
+                      <span
+                        className={cx("flex shrink-0", on ? "text-foreground" : "text-default-500")}
+                      >
+                        {c.icon}
+                      </span>
+                    )}
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      <span className="truncate">
+                        <Highlight text={c.label} query={query} />
+                      </span>
+                      {c.description && (
+                        <span className="truncate text-xs text-default-600">{c.description}</span>
+                      )}
+                    </span>
+                    {c.shortcut && (
+                      <kbd className="shrink-0 font-sans text-xs text-default-600">
+                        {c.shortcut}
+                      </kbd>
+                    )}
+                  </>
+                );
+              }}
+            />
+            {footer !== null && (
+              <div className="flex items-center gap-4 border-t border-default-200 px-4 py-2 text-xs text-default-600">
+                {footer ?? (
+                  <>
+                    <span>↑↓ to move</span>
+                    <span>↵ to run</span>
+                    <span>Esc to close</span>
+                  </>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      </Portal>
+    );
+  },
+);
+CommandPalette.displayName = "CommandPalette";
+export default CommandPalette;

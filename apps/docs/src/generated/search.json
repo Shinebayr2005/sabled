@@ -148,6 +148,16 @@
       "id": "api-reference"
     }
   ],
+  "anchor": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "angleslider": [
     {
       "title": "Basic Usage",
@@ -271,6 +281,30 @@
       "title": "Playground",
       "id": "playground"
     },
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "breadcrumbs": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Collapse and separator",
+      "id": "collapse-and-separator"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "burger": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -619,6 +653,16 @@
       "id": "api-reference"
     }
   ],
+  "commandpalette": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "confirm": [
     {
       "title": "Playground",
@@ -669,6 +713,16 @@
     {
       "title": "Page layout",
       "id": "page-layout"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "contextmenu": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
     },
     {
       "title": "API Reference",
@@ -1251,6 +1305,26 @@
       "id": "api-reference"
     }
   ],
+  "menubar": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "menu": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "message": [
     {
       "title": "Playground",
@@ -1369,6 +1443,30 @@
     {
       "title": "Groups",
       "id": "groups"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "navbar": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "navlink": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Variants and colours",
+      "id": "variants-and-colours"
     },
     {
       "title": "API Reference",
@@ -1758,6 +1856,16 @@
       "title": "Loading",
       "id": "loading",
       "parent": "States"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "sidebar": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
     },
     {
       "title": "API Reference",

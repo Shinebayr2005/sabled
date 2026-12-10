@@ -89,6 +89,16 @@ const PAGES = [
   "qr-code",
   "marquee",
   "watermark",
+  "breadcrumbs",
+  "navbar",
+  "sidebar",
+  "menu",
+  "nav-link",
+  "anchor",
+  "command-palette",
+  "context-menu",
+  "menubar",
+  "burger",
 ];
 
 for (const theme of ["light", "dark"] as const) {

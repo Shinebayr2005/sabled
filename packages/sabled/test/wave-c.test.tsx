@@ -7,6 +7,16 @@ import { waveC } from "./wave-c-cases";
 import { encodeQr } from "../src/components/qr-code/qr";
 import { formatDuration } from "../src/components/statistic/Statistic";
 import {
+  Anchor,
+  Breadcrumbs,
+  Burger,
+  CommandPalette,
+  ContextMenu,
+  Menu,
+  Menubar,
+  Navbar,
+  NavbarLink,
+  Sidebar,
   Carousel,
   Descriptions,
   EventCalendar,
@@ -140,5 +150,166 @@ describe("EventCalendar", () => {
       key: "PageDown",
     });
     expect(screen.getByRole("heading", { name: "February 2026" })).toBeInTheDocument();
+  });
+});
+
+describe("Breadcrumbs", () => {
+  it("marks the last item and collapses the middle", () => {
+    render(
+      <Breadcrumbs
+        maxItems={3}
+        items={[
+          { label: "Home", href: "/" },
+          { label: "A", href: "/a" },
+          { label: "B", href: "/b" },
+          { label: "Here" },
+        ]}
+      />,
+    );
+    expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toBeInTheDocument();
+    expect(screen.getByText("Here")).toHaveAttribute("aria-current", "page");
+    expect(screen.queryByText("A")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Show all breadcrumbs" }));
+    expect(screen.getByRole("link", { name: "A" })).toBeInTheDocument();
+  });
+});
+
+describe("Burger", () => {
+  it("toggles and reports aria-expanded", () => {
+    const fn = vi.fn();
+    render(<Burger open={false} onOpenChange={fn} />);
+    const b = screen.getByRole("button", { name: "Open menu" });
+    expect(b).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(b);
+    expect(fn).toHaveBeenCalledWith(true);
+  });
+});
+
+describe("Menu", () => {
+  it("opens the branch of the selected item and selects on click", () => {
+    const fn = vi.fn();
+    render(
+      <Menu
+        defaultSelectedKey="api"
+        onSelectedKeyChange={fn}
+        items={[
+          { key: "web", label: "Web", children: [{ key: "api", label: "API", href: "#api" }] },
+          { key: "docs", label: "Docs", href: "#docs" },
+        ]}
+      />,
+    );
+    expect(screen.getByRole("button", { name: "Web" })).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("link", { name: "API" })).toHaveAttribute("aria-current", "page");
+    fireEvent.click(screen.getByRole("link", { name: "Docs" }));
+    expect(fn).toHaveBeenCalledWith("docs");
+    fireEvent.click(screen.getByRole("button", { name: "Web" }));
+    expect(screen.queryByRole("link", { name: "API" })).toBeNull();
+  });
+});
+
+describe("Navbar", () => {
+  it("shows the mobile menu behind the burger", () => {
+    render(
+      <Navbar brand="Acme">
+        <NavbarLink href="#a">About</NavbarLink>
+      </Navbar>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+    expect(screen.getAllByRole("link", { name: "About" })).toHaveLength(2);
+  });
+});
+
+describe("Sidebar", () => {
+  it("collapses", () => {
+    const fn = vi.fn();
+    render(
+      <Sidebar onCollapsedChange={fn}>
+        <p>x</p>
+      </Sidebar>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Collapse sidebar" }));
+    expect(fn).toHaveBeenCalledWith(true);
+    expect(screen.getByRole("complementary", { name: "Sidebar" })).toHaveAttribute(
+      "data-collapsed",
+      "true",
+    );
+  });
+});
+
+describe("Anchor", () => {
+  it("links to sections", () => {
+    render(<Anchor items={[{ href: "#intro", title: "Intro" }]} />);
+    expect(screen.getByRole("link", { name: "Intro" })).toHaveAttribute("href", "#intro");
+  });
+});
+
+describe("ContextMenu", () => {
+  it("opens on right-click and Shift+F10, runs an action", () => {
+    const fn = vi.fn();
+    render(
+      <ContextMenu
+        items={[
+          { key: "copy", label: "Copy" },
+          { key: "paste", label: "Paste" },
+        ]}
+        onAction={fn}
+      >
+        <button type="button">Target</button>
+      </ContextMenu>,
+    );
+    fireEvent.contextMenu(screen.getByText("Target"));
+    expect(screen.getByRole("menu")).toBeInTheDocument();
+    expect(screen.getByRole("menuitem", { name: "Copy" })).toHaveFocus();
+    fireEvent.keyDown(screen.getByRole("menu"), { key: "ArrowDown" });
+    fireEvent.keyDown(screen.getByRole("menu"), { key: "Enter" });
+    expect(fn).toHaveBeenCalledWith("paste");
+    fireEvent.keyDown(screen.getByText("Target"), { key: "F10", shiftKey: true });
+    expect(screen.getAllByRole("menu").length).toBeGreaterThan(0);
+  });
+});
+
+describe("Menubar", () => {
+  it("moves between menus with arrows", () => {
+    const fn = vi.fn();
+    render(
+      <Menubar
+        onAction={fn}
+        menus={[
+          { key: "file", label: "File", items: [{ key: "new", label: "New" }] },
+          { key: "edit", label: "Edit", items: [{ key: "undo", label: "Undo" }] },
+        ]}
+      />,
+    );
+    const file = screen.getByRole("menuitem", { name: "File" });
+    file.focus();
+    fireEvent.keyDown(file, { key: "ArrowRight" });
+    expect(screen.getByRole("menuitem", { name: "Edit" })).toHaveFocus();
+    fireEvent.keyDown(screen.getByRole("menuitem", { name: "Edit" }), { key: "ArrowDown" });
+    expect(screen.getByRole("menuitem", { name: "Undo" })).toHaveFocus();
+    fireEvent.keyDown(screen.getByRole("menu"), { key: "ArrowLeft" });
+    expect(screen.getByRole("menuitem", { name: "New" })).toHaveFocus();
+    fireEvent.keyDown(screen.getByRole("menu"), { key: "Enter" });
+    expect(fn).toHaveBeenCalledWith("file", "new");
+  });
+});
+
+describe("CommandPalette", () => {
+  it("opens with the hotkey, filters and runs", () => {
+    const run = vi.fn();
+    render(
+      <CommandPalette
+        commands={[
+          { key: "new", label: "New file", onSelect: run },
+          { key: "theme", label: "Toggle theme", keywords: ["dark"] },
+        ]}
+      />,
+    );
+    fireEvent.keyDown(document, { key: "k", ctrlKey: true, metaKey: true });
+    const input = screen.getByRole("combobox", { name: "Search commands" });
+    fireEvent.change(input, { target: { value: "dark" } });
+    expect(screen.getAllByRole("option")).toHaveLength(1);
+    fireEvent.change(input, { target: { value: "new" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(run).toHaveBeenCalled();
   });
 });
