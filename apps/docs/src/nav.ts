@@ -860,6 +860,16 @@ export const groups: DocGroup[] = [
   {
     title: "Utility",
     pages: [
+      {
+        ...c(
+          "hooks",
+          "Hooks",
+          "useDisclosure, useHotkeys, useLocalStorage and more, also from sabled/hooks.",
+          () => import("./pages/components/HooksDocs"),
+        ),
+        importName: "useDisclosure, useHotkeys",
+        source: "packages/sabled/src/hooks",
+      },
       c(
         "collapse",
         "Collapse",

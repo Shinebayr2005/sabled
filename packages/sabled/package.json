@@ -11,6 +11,11 @@
       "import": "./dist/esm/index.js",
       "require": "./dist/index.cjs.js"
     },
+    "./hooks": {
+      "types": "./dist/esm/hooks/index.d.ts",
+      "import": "./dist/esm/hooks/index.js",
+      "require": "./dist/hooks.cjs.js"
+    },
     "./package.json": "./package.json",
     "./styles.css": "./dist/styles.css"
   },
@@ -281,6 +286,12 @@
       "name": "cjs bundle",
       "path": "dist/index.cjs.js",
       "limit": "130.85 kB"
+    },
+    {
+      "name": "sabled/hooks (all)",
+      "path": "dist/esm/hooks/index.js",
+      "import": "*",
+      "limit": "5 kB"
     }
   ],
   "repository": {

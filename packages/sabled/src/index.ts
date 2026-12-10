@@ -148,7 +148,7 @@ export * from "./components/drawer";
 export * from "./components/notification";
 
 // Hooks
-export { useClipboard } from "./hooks/useClipboard";
+export * from "./hooks";
 
 // Theming
 export { setTheme, resetTheme } from "./theme/setTheme";

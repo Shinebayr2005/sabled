@@ -1241,6 +1241,36 @@
       "id": "api-reference"
     }
   ],
+  "hooks": [
+    {
+      "title": "Import",
+      "id": "import"
+    },
+    {
+      "title": "useDisclosure",
+      "id": "usedisclosure"
+    },
+    {
+      "title": "useDebouncedValue",
+      "id": "usedebouncedvalue"
+    },
+    {
+      "title": "useHotkeys",
+      "id": "usehotkeys"
+    },
+    {
+      "title": "useLocalStorage and useMediaQuery",
+      "id": "uselocalstorage-and-usemediaquery"
+    },
+    {
+      "title": "usePagination",
+      "id": "usepagination"
+    },
+    {
+      "title": "All hooks",
+      "id": "all-hooks"
+    }
+  ],
   "hovercard": [
     {
       "title": "Basic Usage",

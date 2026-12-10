@@ -128,6 +128,7 @@ const PAGES = [
   "stepper",
   "sheet",
   "tour",
+  "hooks",
   "sparkline",
   "bar-list",
   "donut-chart",
