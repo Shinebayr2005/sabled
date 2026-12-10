@@ -82,6 +82,28 @@ export * from "./components/sidebar";
 export * from "./components/context-menu";
 export * from "./components/menubar";
 export * from "./components/command-palette";
+export * from "./components/banner";
+export * from "./components/result";
+export * from "./components/popconfirm";
+export * from "./components/hover-card";
+export * from "./components/alert-dialog";
+export * from "./components/overlay";
+export * from "./components/loading-overlay";
+export * from "./components/circular-progress";
+export * from "./components/meter";
+export * from "./components/collapse";
+export * from "./components/portal";
+export * from "./components/focus-trap";
+export * from "./components/click-outside";
+export * from "./components/theme-toggle";
+export * from "./components/highlight";
+export * from "./components/truncate";
+export * from "./components/spoiler";
+export * from "./components/error-boundary";
+export * from "./components/toolbar";
+export * from "./components/pill";
+export * from "./components/number-formatter";
+export * from "./components/relative-time";
 
 // Data display
 export * from "./components/avatar";

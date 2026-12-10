@@ -49,6 +49,7 @@ import {
 import * as S from "../src";
 import { waveB } from "./wave-b-cases";
 import { waveC } from "./wave-c-cases";
+import { waveD, waveDNoRef } from "./wave-d-cases";
 
 const cases: Array<[string, React.ReactElement]> = [
   [
@@ -217,6 +218,11 @@ const cases: Array<[string, React.ReactElement]> = [
 
 cases.push(...Object.entries(waveB).map(([n, f]) => [n, f({})] as [string, React.ReactElement]));
 cases.push(...Object.entries(waveC).map(([n, f]) => [n, f({})] as [string, React.ReactElement]));
+cases.push(
+  ...Object.entries({ ...waveD, ...waveDNoRef }).map(
+    ([n, f]) => [n, f({})] as [string, React.ReactElement],
+  ),
+);
 
 describe("SSR", () => {
   it("runs without a DOM", () => {

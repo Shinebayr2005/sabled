@@ -1,0 +1,113 @@
+import "../../styles/base.css";
+import "./styles.css";
+import React, { forwardRef } from "react";
+import { cx } from "../../utils/cx";
+
+type Color = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
+
+const tones: Record<Color, string> = {
+  default: "bg-default-100 text-default-800",
+  primary: "bg-primary/15 text-primary-700 dark:text-primary-300",
+  secondary: "bg-secondary/15 text-secondary-700 dark:text-secondary-300",
+  success: "bg-success/15 text-success-700 dark:text-success-300",
+  warning: "bg-warning/20 text-warning-800 dark:text-warning-300",
+  danger: "bg-danger/15 text-danger-700 dark:text-danger-300",
+};
+const sizes = {
+  sm: "h-5 text-xs gap-1 ps-2",
+  md: "h-6 text-xs gap-1 ps-2.5",
+  lg: "h-7 text-sm gap-1.5 ps-3",
+};
+const ends = { sm: "pe-2", md: "pe-2.5", lg: "pe-3" };
+
+export interface PillProps extends React.HTMLAttributes<HTMLSpanElement> {
+  children: React.ReactNode;
+  color?: Color;
+  size?: "sm" | "md" | "lg";
+  /** Show a remove button. */
+  onRemove?: () => void;
+  /** Name for the remove button. Default "Remove <children>". */
+  removeLabel?: string;
+  disabled?: boolean;
+}
+
+/** A small rounded value, e.g. a selected filter or tag. Compact, with an optional remove button. */
+const Pill = forwardRef<HTMLSpanElement, PillProps>(
+  (
+    {
+      children,
+      color = "default",
+      size = "md",
+      onRemove,
+      removeLabel,
+      disabled,
+      className,
+      ...props
+    },
+    ref,
+  ) => (
+    <span
+      ref={ref}
+      aria-disabled={disabled || undefined}
+      className={cx(
+        "sb inline-flex max-w-full items-center rounded-full font-medium whitespace-nowrap",
+        tones[color],
+        sizes[size],
+        onRemove ? "pe-1" : ends[size],
+        disabled && "opacity-50",
+        className,
+      )}
+      {...props}
+    >
+      <span className="truncate">{children}</span>
+      {onRemove && (
+        <button
+          type="button"
+          disabled={disabled}
+          aria-label={
+            removeLabel ?? `Remove ${typeof children === "string" ? children : ""}`.trim()
+          }
+          onClick={onRemove}
+          className="inline-flex size-4 shrink-0 items-center justify-center rounded-full opacity-70 hover:bg-current/15 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-focus disabled:pointer-events-none"
+        >
+          <svg
+            width="10"
+            height="10"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3"
+            strokeLinecap="round"
+            aria-hidden
+          >
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+      )}
+    </span>
+  ),
+);
+Pill.displayName = "Pill";
+
+export interface PillGroupProps extends React.HTMLAttributes<HTMLDivElement> {
+  children: React.ReactNode;
+  /** Gap between pills. Default "sm". */
+  gap?: "xs" | "sm" | "md";
+}
+const gaps = { xs: "gap-1", sm: "gap-1.5", md: "gap-2.5" };
+
+/** Lays pills out in a wrapping row. */
+export const PillGroup = forwardRef<HTMLDivElement, PillGroupProps>(
+  ({ children, gap = "sm", className, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cx("sb flex flex-wrap items-center", gaps[gap], className)}
+      {...props}
+    >
+      {children}
+    </div>
+  ),
+);
+PillGroup.displayName = "PillGroup";
+
+export default Pill;

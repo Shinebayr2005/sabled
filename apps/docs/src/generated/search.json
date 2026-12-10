@@ -114,6 +114,16 @@
       "id": "api-reference"
     }
   ],
+  "alertdialog": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "alert": [
     {
       "title": "Playground",
@@ -270,6 +280,20 @@
     {
       "title": "Max and Zero",
       "id": "max-and-zero"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "banner": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Colours",
+      "id": "colours"
     },
     {
       "title": "API Reference",
@@ -579,6 +603,30 @@
       "id": "api-reference"
     }
   ],
+  "circularprogress": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "RingProgress",
+      "id": "ringprogress"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "clickoutside": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "closebutton": [
     {
       "title": "Basic Usage",
@@ -615,6 +663,20 @@
       "title": "CodeBlock",
       "id": "codeblock",
       "parent": "API Reference"
+    }
+  ],
+  "collapse": [
+    {
+      "title": "Collapse",
+      "id": "collapse"
+    },
+    {
+      "title": "Transition",
+      "id": "transition"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
     }
   ],
   "colorpicker": [
@@ -957,6 +1019,16 @@
       "id": "api-reference"
     }
   ],
+  "errorboundary": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "eventcalendar": [
     {
       "title": "Basic Usage",
@@ -1019,6 +1091,16 @@
     {
       "title": "Back to top",
       "id": "back-to-top"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "focustrap": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
     },
     {
       "title": "API Reference",
@@ -1091,6 +1173,34 @@
     {
       "title": "Level vs size",
       "id": "level-vs-size"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "highlight": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Several terms and colours",
+      "id": "several-terms-and-colours"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "hovercard": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Link preview",
+      "id": "link-preview"
     },
     {
       "title": "API Reference",
@@ -1263,6 +1373,16 @@
       "parent": "API Reference"
     }
   ],
+  "loadingoverlay": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "mark": [
     {
       "title": "Basic Usage",
@@ -1374,6 +1494,16 @@
       "title": "Methods",
       "id": "methods",
       "parent": "API Reference"
+    }
+  ],
+  "meter": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
     }
   ],
   "modal": [
@@ -1503,6 +1633,16 @@
       "id": "api-reference"
     }
   ],
+  "numberformatter": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "numberinput": [
     {
       "title": "Playground",
@@ -1531,6 +1671,16 @@
     {
       "title": "Accessibility",
       "id": "accessibility"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "overlay": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
     },
     {
       "title": "API Reference",
@@ -1571,6 +1721,20 @@
       "id": "api-reference"
     }
   ],
+  "pill": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Colours and sizes",
+      "id": "colours-and-sizes"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "pininput": [
     {
       "title": "Playground",
@@ -1583,6 +1747,16 @@
     {
       "title": "Error",
       "id": "error"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "popconfirm": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
     },
     {
       "title": "API Reference",
@@ -1609,6 +1783,16 @@
     {
       "title": "On hover",
       "id": "on-hover"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "portal": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
     },
     {
       "title": "API Reference",
@@ -1745,6 +1929,30 @@
     {
       "title": "Custom symbol",
       "id": "custom-symbol"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "relativetime": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "result": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Statuses",
+      "id": "statuses"
     },
     {
       "title": "API Reference",
@@ -2016,6 +2224,16 @@
       "parent": "API Reference"
     }
   ],
+  "spoiler": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "stack": [
     {
       "title": "Playground",
@@ -2277,6 +2495,16 @@
       "id": "api-reference"
     }
   ],
+  "themetoggle": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "timeline": [
     {
       "title": "Basic Usage",
@@ -2353,6 +2581,16 @@
       "title": "Vertical",
       "id": "vertical",
       "parent": "Layout"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "toolbar": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
     },
     {
       "title": "API Reference",
@@ -2461,6 +2699,16 @@
     {
       "title": "Multiple with search",
       "id": "multiple-with-search"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "truncate": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
     },
     {
       "title": "API Reference",

@@ -1,0 +1,62 @@
+import "../../styles/base.css";
+import "./styles.css";
+import React, { forwardRef } from "react";
+import { cx } from "../../utils/cx";
+
+export interface OverlayProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Cover the viewport instead of the nearest positioned parent. */
+  fixed?: boolean;
+  /** 0-1. Default 0.6. */
+  opacity?: number;
+  /** Background blur in px. */
+  blur?: number;
+  /** CSS colour. Default the theme's overlay colour. */
+  color?: string;
+  /** Gradient instead of a flat colour. */
+  gradient?: string;
+  zIndex?: number;
+  /** Centre the children on top. */
+  center?: boolean;
+  children?: React.ReactNode;
+}
+
+/** A dimming layer over its parent or the page, for custom modals and image captions. */
+const Overlay = forwardRef<HTMLDivElement, OverlayProps>(
+  (
+    {
+      fixed = false,
+      opacity = 0.6,
+      blur,
+      color,
+      gradient,
+      zIndex = 10,
+      center = false,
+      className,
+      style,
+      children,
+      ...props
+    },
+    ref,
+  ) => (
+    <div
+      ref={ref}
+      className={cx(
+        "sb inset-0",
+        fixed ? "fixed" : "absolute",
+        center && "flex items-center justify-center",
+        className,
+      )}
+      style={{ zIndex, backdropFilter: blur ? `blur(${blur}px)` : undefined, ...style }}
+      {...props}
+    >
+      <span
+        aria-hidden
+        className={cx("absolute inset-0", !color && !gradient && "bg-overlay")}
+        style={{ opacity, background: gradient ?? color }}
+      />
+      {children && <div className="relative">{children}</div>}
+    </div>
+  ),
+);
+Overlay.displayName = "Overlay";
+export default Overlay;

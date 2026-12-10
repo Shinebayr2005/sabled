@@ -1,0 +1,131 @@
+import "../../styles/base.css";
+import "./styles.css";
+import React, { forwardRef } from "react";
+import { cx } from "../../utils/cx";
+
+export type Color = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
+
+export const stroke: Record<Color, string> = {
+  default: "text-default-500",
+  primary: "text-primary",
+  secondary: "text-secondary",
+  success: "text-success",
+  warning: "text-warning",
+  danger: "text-danger",
+};
+
+export interface CircularProgressProps extends Omit<
+  React.HTMLAttributes<HTMLDivElement>,
+  "children"
+> {
+  value?: number;
+  minValue?: number;
+  maxValue?: number;
+  /** Spin without a value. */
+  indeterminate?: boolean;
+  /** Diameter in px. Default 56. */
+  size?: number;
+  /** Ring width in px. Default size / 10. */
+  thickness?: number;
+  color?: Color;
+  /** Show the percentage in the middle. */
+  showValue?: boolean;
+  /** Custom centre content (replaces the percentage). */
+  children?: React.ReactNode;
+  /** Visible label under the ring; also the accessible name. */
+  label?: React.ReactNode;
+  "aria-label"?: string;
+  formatOptions?: Intl.NumberFormatOptions;
+}
+
+/** Progress as a ring (uploads, scores, quotas). role="progressbar". */
+const CircularProgress = forwardRef<HTMLDivElement, CircularProgressProps>(
+  (
+    {
+      value = 0,
+      minValue = 0,
+      maxValue = 100,
+      indeterminate = false,
+      size = 56,
+      thickness,
+      color = "primary",
+      showValue = false,
+      children,
+      label,
+      "aria-label": ariaLabel,
+      formatOptions = { style: "percent" },
+      className,
+      ...props
+    },
+    ref,
+  ) => {
+    const t = thickness ?? Math.max(3, size / 10);
+    const r = (size - t) / 2;
+    const c = 2 * Math.PI * r;
+    const pct = Math.min(1, Math.max(0, (value - minValue) / (maxValue - minValue || 1)));
+    const text = new Intl.NumberFormat(undefined, formatOptions).format(pct);
+    return (
+      <div
+        ref={ref}
+        role="progressbar"
+        aria-label={ariaLabel ?? (typeof label === "string" ? label : undefined) ?? "Progress"}
+        aria-valuemin={indeterminate ? undefined : minValue}
+        aria-valuemax={indeterminate ? undefined : maxValue}
+        aria-valuenow={indeterminate ? undefined : value}
+        aria-valuetext={indeterminate ? undefined : text}
+        className={cx("sb inline-flex flex-col items-center gap-1.5", className)}
+        {...props}
+      >
+        <span className="relative inline-flex" style={{ width: size, height: size }}>
+          <svg
+            width={size}
+            height={size}
+            viewBox={`0 0 ${size} ${size}`}
+            className={cx(
+              "-rotate-90",
+              indeterminate && "animate-spin motion-reduce:animate-[spin_3s_linear_infinite]",
+            )}
+            aria-hidden
+          >
+            <circle
+              cx={size / 2}
+              cy={size / 2}
+              r={r}
+              fill="none"
+              strokeWidth={t}
+              className="stroke-default-200"
+            />
+            <circle
+              cx={size / 2}
+              cy={size / 2}
+              r={r}
+              fill="none"
+              strokeWidth={t}
+              strokeLinecap="round"
+              stroke="currentColor"
+              strokeDasharray={c}
+              strokeDashoffset={indeterminate ? c * 0.75 : c * (1 - pct)}
+              className={cx(
+                "transition-[stroke-dashoffset] duration-500 motion-reduce:transition-none",
+                stroke[color],
+              )}
+            />
+          </svg>
+          {(children ?? (showValue && !indeterminate)) && (
+            <span
+              aria-hidden
+              className="absolute inset-0 flex items-center justify-center font-semibold text-foreground tabular-nums"
+              style={{ fontSize: Math.max(10, size / 4.5) }}
+            >
+              {children ?? text}
+            </span>
+          )}
+        </span>
+        {label && <span className="text-sm text-default-600">{label}</span>}
+      </div>
+    );
+  },
+);
+CircularProgress.displayName = "CircularProgress";
+
+export default CircularProgress;

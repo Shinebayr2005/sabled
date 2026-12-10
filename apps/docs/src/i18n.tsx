@@ -114,6 +114,7 @@ const groupTitles: Record<string, string> = {
   "Data display": "Өгөгдөл харуулах",
   Navigation: "Навигаци",
   Feedback: "Хариу үйлдэл",
+  Utility: "Туслах",
 };
 
 /** Guide page titles (component pages keep their API name). */

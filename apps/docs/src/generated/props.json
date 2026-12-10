@@ -232,6 +232,140 @@
       "description": "Control visibility yourself (pair with `onClose`)."
     }
   ],
+  "AlertDialog": [
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "cancelColor",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "cancelText",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "cancelVariant",
+      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"bordered\" | \"solid\" | \"faded\" | \"ghost\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<ConfirmSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts."
+    },
+    {
+      "name": "closable",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "confirmColor",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "confirmText",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "confirmVariant",
+      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"bordered\" | \"solid\" | \"faded\" | \"ghost\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "content",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "maskClosable",
+      "type": "boolean",
+      "required": false,
+      "description": "Close (cancel) when the backdrop is clicked. Defaults to `closable`."
+    },
+    {
+      "name": "onCancel",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onConfirm",
+      "type": "() => unknown",
+      "required": false,
+      "description": "Called when the user confirms. Return a promise to keep the dialog open\nwith a loading confirm button until it settles; if it rejects, the\ndialog stays open so the user can retry or cancel."
+    },
+    {
+      "name": "overlayClassName",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "showCancel",
+      "type": "boolean",
+      "required": false,
+      "description": "Show the cancel button. Set false for an acknowledge-only dialog."
+    },
+    {
+      "name": "showIcon",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "type",
+      "type": "\"default\" | \"warning\" | \"danger\" | \"info\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "width",
+      "type": "string | number",
+      "required": false,
+      "description": ""
+    }
+  ],
   "Anchor": [
     {
       "name": "items",
@@ -732,6 +866,59 @@
       "default": "\"solid\"",
       "required": false,
       "description": ""
+    }
+  ],
+  "Banner": [
+    {
+      "name": "action",
+      "type": "ReactNode",
+      "required": false,
+      "description": "A link or button at the end."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<BannerSlot, string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"primary\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "required": false,
+      "description": "Show a close button."
+    },
+    {
+      "name": "sticky",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Stick to the top of the page."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"flat\" | \"solid\"",
+      "default": "\"solid\"",
+      "required": false,
+      "description": "`solid` for strong announcements, `flat` for quieter ones."
     }
   ],
   "Blockquote": [
@@ -1797,6 +1984,144 @@
       "description": ""
     }
   ],
+  "CircularProgress": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Defines a string value that labels the current element."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Custom centre content (replaces the percentage)."
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"primary\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "formatOptions",
+      "type": "NumberFormatOptions",
+      "default": "{ style: \"percent\" }",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "indeterminate",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Spin without a value."
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Visible label under the ring; also the accessible name."
+    },
+    {
+      "name": "maxValue",
+      "type": "number",
+      "default": "100",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "minValue",
+      "type": "number",
+      "default": "0",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "showValue",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Show the percentage in the middle."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "56",
+      "required": false,
+      "description": "Diameter in px. Default 56."
+    },
+    {
+      "name": "thickness",
+      "type": "number",
+      "required": false,
+      "description": "Ring width in px. Default size / 10."
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "default": "0",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "RingProgress": [
+    {
+      "name": "sections",
+      "type": "RingSection[]",
+      "required": true,
+      "description": "Parts of the ring, each a percentage of the whole."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Defines a string value that labels the current element."
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Centre content."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "120",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "thickness",
+      "type": "number",
+      "default": "12",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "ClickOutside": [
+    {
+      "name": "onDismiss",
+      "type": "(reason: \"outside\" | \"escape\") => void",
+      "required": true,
+      "description": "Called on a press outside, or Escape (with the reason)."
+    },
+    {
+      "name": "active",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Listen only while true. Default true."
+    },
+    {
+      "name": "ignore",
+      "type": "RefObject<HTMLElement | null>[]",
+      "default": "[]",
+      "required": false,
+      "description": "Elements that count as inside (e.g. the button that opened it)."
+    }
+  ],
   "CloseButton": [
     {
       "name": "aria-label",
@@ -1882,6 +2207,76 @@
       "name": "color",
       "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
       "default": "\"default\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Transition": [
+    {
+      "name": "children",
+      "type": "ReactElement<{ style?: CSSProperties | undefined; hidden?: boolean | undefined; }, string | JSXElementConstructor<any>>",
+      "required": true,
+      "description": "A single element; it receives the animated style."
+    },
+    {
+      "name": "show",
+      "type": "boolean",
+      "required": true,
+      "description": "Mounted and shown."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "200",
+      "required": false,
+      "description": "Ms. Default 180."
+    },
+    {
+      "name": "keepMounted",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Keep in the DOM (hidden) when not shown."
+    },
+    {
+      "name": "transition",
+      "type": "\"pop\" | \"fade\" | \"scale\" | \"slide-up\" | \"slide-down\" | \"slide-left\" | \"slide-right\"",
+      "default": "\"fade\"",
+      "required": false,
+      "description": "Preset. Default \"fade\"."
+    }
+  ],
+  "Collapse": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": true,
+      "description": "Shown (expanded) or hidden."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "200",
+      "required": false,
+      "description": "Animation length in ms. Default 200 (0 with reduced motion)."
+    },
+    {
+      "name": "fade",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Fade as well as slide. Default true."
+    },
+    {
+      "name": "keepMounted",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Keep the content in the DOM while closed (hidden). Default true."
+    },
+    {
+      "name": "onTransitionEnd",
+      "type": "() => void",
       "required": false,
       "description": ""
     }
@@ -3784,6 +4179,46 @@
       "description": ""
     }
   ],
+  "ErrorFallback": [
+    {
+      "name": "error",
+      "type": "Error",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "reset",
+      "type": "() => void",
+      "required": true,
+      "description": "Clear the error and render the children again."
+    }
+  ],
+  "ErrorBoundary": [
+    {
+      "name": "fallback",
+      "type": "ReactNode",
+      "required": false,
+      "description": "What to show instead. A node, or a function that gets the error and `reset`. Default: a small card with a retry button."
+    },
+    {
+      "name": "onError",
+      "type": "(error: Error, info: ErrorInfo) => void",
+      "required": false,
+      "description": "Report the error (Sentry, logs)."
+    },
+    {
+      "name": "onReset",
+      "type": "() => void",
+      "required": false,
+      "description": "Called by `reset`, before rendering again."
+    },
+    {
+      "name": "resetKeys",
+      "type": "unknown[]",
+      "required": false,
+      "description": "Reset automatically when any of these change (e.g. the route)."
+    }
+  ],
   "EventCalendar": [
     {
       "name": "classNames",
@@ -4172,6 +4607,15 @@
       "description": ""
     }
   ],
+  "FocusTrap": [
+    {
+      "name": "active",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Trap focus while true. Default true."
+    }
+  ],
   "Form": [
     {
       "name": "onReset",
@@ -4310,6 +4754,92 @@
       "name": "weight",
       "type": "\"medium\" | \"normal\" | \"semibold\" | \"bold\"",
       "default": "\"semibold\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Highlight": [
+    {
+      "name": "children",
+      "type": "string",
+      "required": true,
+      "description": "The text to search in."
+    },
+    {
+      "name": "highlight",
+      "type": "string | string[]",
+      "required": true,
+      "description": "One or more terms to mark (every match, case- and accent-insensitive)."
+    },
+    {
+      "name": "color",
+      "type": "\"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"warning\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "markClassName",
+      "type": "string",
+      "required": false,
+      "description": "Class for each <mark>."
+    }
+  ],
+  "HoverCard": [
+    {
+      "name": "children",
+      "type": "ReactElement<unknown, string | JSXElementConstructor<any>>",
+      "required": true,
+      "description": "The link or name that shows the card on hover and focus."
+    },
+    {
+      "name": "content",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Card content: a profile, a link preview."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible name of the card."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "closeDelay",
+      "type": "number",
+      "default": "200",
+      "required": false,
+      "description": "Delay before it closes (ms), so the pointer can move onto the card. Default 200."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "placement",
+      "type": "\"left\" | \"right\" | \"top\" | \"bottom\" | \"left-start\" | \"right-start\" | \"top-start\" | \"bottom-start\" | \"left-end\" | \"right-end\" | \"top-end\" | \"bottom-end\"",
+      "default": "\"bottom\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "showArrow",
+      "type": "boolean",
+      "default": "false",
       "required": false,
       "description": ""
     }
@@ -4707,6 +5237,55 @@
       "description": "Number to start an ordered list at."
     }
   ],
+  "LoadingOverlay": [
+    {
+      "name": "visible",
+      "type": "boolean",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "blur",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Blur what's behind. Default true."
+    },
+    {
+      "name": "fixed",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Cover the viewport."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Loading",
+      "required": false,
+      "description": "Text under the spinner (also its accessible name). Default \"Loading\"."
+    },
+    {
+      "name": "loader",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Replace the spinner."
+    },
+    {
+      "name": "showLabel",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Show the label visibly."
+    },
+    {
+      "name": "zIndex",
+      "type": "number",
+      "default": "20",
+      "required": false,
+      "description": ""
+    }
+  ],
   "Mark": [
     {
       "name": "color",
@@ -5020,7 +5599,7 @@
     },
     {
       "name": "type",
-      "type": "\"success\" | \"warning\" | \"loading\" | \"error\" | \"info\"",
+      "type": "\"success\" | \"warning\" | \"info\" | \"loading\" | \"error\"",
       "required": true,
       "description": ""
     },
@@ -5150,6 +5729,86 @@
       "description": ""
     }
   ],
+  "Meter": [
+    {
+      "name": "value",
+      "type": "number",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "description": "Force a colour instead of the zones."
+    },
+    {
+      "name": "formatOptions",
+      "type": "NumberFormatOptions",
+      "default": "{ style: \"percent\" }",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "high",
+      "type": "number",
+      "required": false,
+      "description": "Above this, the value is \"high\"."
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Visible label (also the accessible name)."
+    },
+    {
+      "name": "low",
+      "type": "number",
+      "required": false,
+      "description": "Below this, the value is \"low\"."
+    },
+    {
+      "name": "maxValue",
+      "type": "number",
+      "default": "100",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "minValue",
+      "type": "number",
+      "default": "0",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "optimum",
+      "type": "\"high\" | \"low\" | \"middle\"",
+      "default": "\"high\"",
+      "required": false,
+      "description": "Where good is: \"low\", \"high\" or \"middle\". Picks the colour of each zone. Default \"high\"."
+    },
+    {
+      "name": "showValue",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Show the value at the end of the label row. Default true."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "valueLabel",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Readable value, e.g. \"6.2 of 10 GB\"."
+    }
+  ],
   "Modal": [
     {
       "name": "onClose",
@@ -5213,7 +5872,7 @@
     },
     {
       "name": "scrollBehavior",
-      "type": "\"inside\" | \"outside\"",
+      "type": "\"outside\" | \"inside\"",
       "default": "\"inside\"",
       "required": false,
       "description": "Long content: \"inside\" scrolls the body (default), \"outside\" scrolls the whole page overlay."
@@ -5803,6 +6462,75 @@
       "description": "Stick to the top. Default true."
     }
   ],
+  "NumberFormatter": [
+    {
+      "name": "value",
+      "type": "undefined | null | number | bigint",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "required": false,
+      "description": "Format as money in this currency, e.g. \"USD\", \"MNT\"."
+    },
+    {
+      "name": "decimals",
+      "type": "number",
+      "required": false,
+      "description": "Exact number of decimals."
+    },
+    {
+      "name": "fallback",
+      "type": "ReactNode",
+      "default": "—",
+      "required": false,
+      "description": "Shown for null, undefined or NaN. Default \"—\"."
+    },
+    {
+      "name": "formatOptions",
+      "type": "NumberFormatOptions",
+      "required": false,
+      "description": "Any other Intl.NumberFormat option."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "description": "BCP 47 locale. Default: the browser's."
+    },
+    {
+      "name": "notation",
+      "type": "\"compact\" | \"standard\" | \"scientific\" | \"engineering\"",
+      "required": false,
+      "description": "\"standard\" or \"compact\" (1.2K, 3.4M)."
+    },
+    {
+      "name": "percent",
+      "type": "boolean",
+      "required": false,
+      "description": "Treat the value as a fraction and show a percent."
+    },
+    {
+      "name": "prefix",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Text before / after."
+    },
+    {
+      "name": "signDisplay",
+      "type": "\"auto\" | \"never\" | \"always\" | \"exceptZero\"",
+      "required": false,
+      "description": "Show + for positive values."
+    },
+    {
+      "name": "suffix",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    }
+  ],
   "NumberInput": [
     {
       "name": "classNames",
@@ -5953,6 +6681,54 @@
       "description": ""
     }
   ],
+  "Overlay": [
+    {
+      "name": "blur",
+      "type": "number",
+      "required": false,
+      "description": "Background blur in px."
+    },
+    {
+      "name": "center",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Centre the children on top."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "required": false,
+      "description": "CSS colour. Default the theme's overlay colour."
+    },
+    {
+      "name": "fixed",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Cover the viewport instead of the nearest positioned parent."
+    },
+    {
+      "name": "gradient",
+      "type": "string",
+      "required": false,
+      "description": "Gradient instead of a flat colour."
+    },
+    {
+      "name": "opacity",
+      "type": "number",
+      "default": "0.6",
+      "required": false,
+      "description": "0-1. Default 0.6."
+    },
+    {
+      "name": "zIndex",
+      "type": "number",
+      "default": "10",
+      "required": false,
+      "description": ""
+    }
+  ],
   "Pagination": [
     {
       "name": "total",
@@ -6058,6 +6834,49 @@
       "name": "variant",
       "type": "\"flat\" | \"light\" | \"outlined\"",
       "default": "\"flat\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "PillGroup": [
+    {
+      "name": "gap",
+      "type": "\"sm\" | \"md\" | \"xs\"",
+      "default": "\"sm\"",
+      "required": false,
+      "description": "Gap between pills. Default \"sm\"."
+    }
+  ],
+  "Pill": [
+    {
+      "name": "color",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"default\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onRemove",
+      "type": "() => void",
+      "required": false,
+      "description": "Show a remove button."
+    },
+    {
+      "name": "removeLabel",
+      "type": "string",
+      "required": false,
+      "description": "Name for the remove button. Default \"Remove <children>\"."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
       "required": false,
       "description": ""
     }
@@ -6203,6 +7022,91 @@
       "description": ""
     }
   ],
+  "Popconfirm": [
+    {
+      "name": "children",
+      "type": "ReactElement<unknown, string | JSXElementConstructor<any>>",
+      "required": true,
+      "description": "The element that asks, usually a Button."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "cancelText",
+      "type": "string",
+      "default": "Cancel",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "confirmColor",
+      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "default": "\"primary\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "confirmText",
+      "type": "string",
+      "default": "OK",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onCancel",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onConfirm",
+      "type": "() => unknown",
+      "required": false,
+      "description": "Return a promise to show a loading button until it settles (stays open if it rejects)."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "placement",
+      "type": "\"left\" | \"right\" | \"top\" | \"bottom\" | \"left-start\" | \"right-start\" | \"top-start\" | \"bottom-start\" | \"left-end\" | \"right-end\" | \"top-end\" | \"bottom-end\"",
+      "default": "\"top\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "showIcon",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Warning icon before the title. Default true."
+    }
+  ],
   "Popover": [
     {
       "name": "children",
@@ -6307,6 +7211,21 @@
       "default": "\"click\"",
       "required": false,
       "description": "Open on click (default) or on hover and focus."
+    }
+  ],
+  "Portal": [
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Render in place instead (e.g. inside a test or a shadow root)."
+    },
+    {
+      "name": "target",
+      "type": "null | string | HTMLElement",
+      "required": false,
+      "description": "Where to render: an element, a selector, or document.body (default)."
     }
   ],
   "Progress": [
@@ -6809,6 +7728,99 @@
     {
       "name": "value",
       "type": "number",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "RelativeTime": [
+    {
+      "name": "date",
+      "type": "string | number | Date",
+      "required": true,
+      "description": "The moment: a Date, a timestamp or an ISO string."
+    },
+    {
+      "name": "format",
+      "type": "\"short\" | \"long\" | \"narrow\"",
+      "default": "\"long\"",
+      "required": false,
+      "description": "\"long\" (3 minutes ago), \"short\" (3 min. ago) or \"narrow\"."
+    },
+    {
+      "name": "live",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Re-render on a timer so the text stays current. Default true."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "description": "BCP 47 locale. Default: the browser's."
+    },
+    {
+      "name": "numeric",
+      "type": "\"auto\" | \"always\"",
+      "default": "\"auto\"",
+      "required": false,
+      "description": "\"auto\" says \"yesterday\", \"now\"; \"always\" says \"1 day ago\". Default \"auto\"."
+    },
+    {
+      "name": "showTitle",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Show the full date in a tooltip. Default true."
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Result": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "More content under the actions."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<ResultSlot, string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Text under the title."
+    },
+    {
+      "name": "extra",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Actions, e.g. \"Back home\"."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Replace the status icon."
+    },
+    {
+      "name": "status",
+      "type": "\"success\" | \"warning\" | \"info\" | \"error\" | \"404\" | \"403\" | \"500\"",
+      "default": "\"info\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
       "required": false,
       "description": ""
     }
@@ -7735,6 +8747,55 @@
       "type": "number[]",
       "required": false,
       "description": "Sizes in percent, controlled."
+    }
+  ],
+  "Spoiler": [
+    {
+      "name": "defaultExpanded",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "default": "200",
+      "required": false,
+      "description": "Animation ms. Default 200."
+    },
+    {
+      "name": "expanded",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "hideLabel",
+      "type": "ReactNode",
+      "default": "Show less",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "maxHeight",
+      "type": "number",
+      "default": "120",
+      "required": false,
+      "description": "Visible height in px while collapsed. Default 120."
+    },
+    {
+      "name": "onExpandedChange",
+      "type": "(expanded: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "showLabel",
+      "type": "ReactNode",
+      "default": "Show more",
+      "required": false,
+      "description": ""
     }
   ],
   "Stack": [
@@ -8765,6 +9826,41 @@
       "description": ""
     }
   ],
+  "ThemeToggle": [
+    {
+      "name": "mode",
+      "type": "\"light\" | \"dark\"",
+      "required": false,
+      "description": "Controlled mode."
+    },
+    {
+      "name": "onModeChange",
+      "type": "(mode: ThemeToggleMode) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "storageKey",
+      "type": "string | false",
+      "default": "sabled-theme",
+      "required": false,
+      "description": "Remember the choice in localStorage under this key. Default \"sabled-theme\"; `false` to skip."
+    },
+    {
+      "name": "viewTransition",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Animate the switch with a circle from the button (View Transitions; skipped with reduced motion). Default true."
+    }
+  ],
   "TimePanel": [
     {
       "name": "onChange",
@@ -9146,6 +10242,36 @@
     {
       "name": "variant",
       "type": "\"flat\" | \"outlined\" | \"ghost\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "ToolbarSeparator": [
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Toolbar": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": true,
+      "description": "Required name, e.g. \"Text formatting\"."
+    },
+    {
+      "name": "loop",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Wrap around at the ends. Default true."
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"horizontal\"",
       "required": false,
       "description": ""
     }
@@ -9630,6 +10756,36 @@
       "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\" | \"borderless\"",
       "required": false,
       "description": ""
+    }
+  ],
+  "Truncate": [
+    {
+      "name": "endChars",
+      "type": "number",
+      "default": "8",
+      "required": false,
+      "description": "For \"middle\": characters kept at the end. Default 8."
+    },
+    {
+      "name": "lines",
+      "type": "number",
+      "default": "1",
+      "required": false,
+      "description": "Clamp to this many lines (end only). Default 1."
+    },
+    {
+      "name": "position",
+      "type": "\"start\" | \"end\" | \"middle\"",
+      "default": "\"end\"",
+      "required": false,
+      "description": "Where to cut: \"end\" (default), \"middle\" (file names, hashes) or \"start\"."
+    },
+    {
+      "name": "showTitle",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Show the full text in a native tooltip. Default true."
     }
   ],
   "Upload": [

@@ -1,0 +1,76 @@
+import "../../styles/base.css";
+import "./styles.css";
+import React, { forwardRef } from "react";
+import { cx } from "../../utils/cx";
+import { usePresence } from "../../hooks/usePresence";
+import Spinner from "../spinner/Spinner";
+
+export interface LoadingOverlayProps extends React.HTMLAttributes<HTMLDivElement> {
+  visible: boolean;
+  /** Text under the spinner (also its accessible name). Default "Loading". */
+  label?: string;
+  /** Show the label visibly. */
+  showLabel?: boolean;
+  /** Blur what's behind. Default true. */
+  blur?: boolean;
+  /** Cover the viewport. */
+  fixed?: boolean;
+  /** Replace the spinner. */
+  loader?: React.ReactNode;
+  zIndex?: number;
+}
+
+/**
+ * Covers its (positioned) parent while something loads, and blocks clicks
+ * there. Put it inside a `relative` container.
+ */
+const LoadingOverlay = forwardRef<HTMLDivElement, LoadingOverlayProps>(
+  (
+    {
+      visible,
+      label = "Loading",
+      showLabel = false,
+      blur = true,
+      fixed = false,
+      loader,
+      zIndex = 20,
+      className,
+      style,
+      ...props
+    },
+    ref,
+  ) => {
+    const p = usePresence(visible, 150);
+    if (!p.mounted) return null;
+    return (
+      <div
+        ref={ref}
+        data-state={p.state}
+        className={cx(
+          "sb sb-loading-overlay inset-0 flex flex-col items-center justify-center gap-3 bg-background/60",
+          fixed ? "fixed" : "absolute",
+          blur && "backdrop-blur-[2px]",
+          className,
+        )}
+        style={{ zIndex, ...style }}
+        {...props}
+      >
+        {loader ? (
+          <>
+            {loader}
+            <span
+              role="status"
+              className={showLabel ? "text-sm font-medium text-default-700" : "sr-only"}
+            >
+              {label}
+            </span>
+          </>
+        ) : (
+          <Spinner label={showLabel ? label : undefined} aria-label={label} />
+        )}
+      </div>
+    );
+  },
+);
+LoadingOverlay.displayName = "LoadingOverlay";
+export default LoadingOverlay;

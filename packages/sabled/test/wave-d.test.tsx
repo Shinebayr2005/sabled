@@ -1,0 +1,314 @@
+// Wave D (1.0): feedback, overlay and utility.
+import React, { createRef } from "react";
+import { describe, expect, it, vi } from "vitest";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { axeViolations } from "./axe";
+import { waveD, waveDNoRef } from "./wave-d-cases";
+import {
+  AlertDialog,
+  Banner,
+  CircularProgress,
+  ClickOutside,
+  Collapse,
+  ErrorBoundary,
+  Highlight,
+  highlightParts,
+  LoadingOverlay,
+  Meter,
+  NumberFormatter,
+  Pill,
+  Popconfirm,
+  Portal,
+  Result,
+  RelativeTime,
+  formatRelative,
+  Spoiler,
+  ThemeToggle,
+  Toolbar,
+  Truncate,
+  Button,
+} from "../src";
+
+describe("Wave D: forwardRef and axe", () => {
+  it.each(Object.entries(waveD))("%s forwards its ref", (_n, make) => {
+    const ref = createRef<Element>();
+    render(make({ ref }));
+    expect(ref.current).toBeInstanceOf(Element);
+  });
+  it.each(Object.entries({ ...waveD, ...waveDNoRef }))(
+    "%s has no axe violations",
+    async (_n, make) => {
+      render(make({}));
+      expect(await axeViolations(document.body)).toEqual([]);
+    },
+  );
+});
+
+describe("Banner", () => {
+  it("is a named region with a dismiss button", () => {
+    const onClose = vi.fn();
+    render(
+      <Banner title="Maintenance" onClose={onClose}>
+        Tonight
+      </Banner>,
+    );
+    expect(screen.getByRole("region", { name: "Maintenance" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
+    expect(onClose).toHaveBeenCalled();
+  });
+});
+
+describe("Result", () => {
+  it("fills in text for status codes", () => {
+    render(<Result status="404" />);
+    expect(screen.getByRole("heading", { name: "Page not found" })).toBeInTheDocument();
+  });
+});
+
+describe("Popconfirm", () => {
+  it("asks, then confirms and closes", async () => {
+    const onConfirm = vi.fn();
+    render(
+      <Popconfirm title="Delete row?" onConfirm={onConfirm}>
+        <Button>Delete</Button>
+      </Popconfirm>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Delete" }));
+    expect(screen.getByRole("dialog", { name: "Delete row?" })).toBeInTheDocument();
+    await act(async () => fireEvent.click(screen.getByRole("button", { name: "OK" })));
+    expect(onConfirm).toHaveBeenCalled();
+  });
+  it("stays open while a rejected promise is retried", async () => {
+    render(
+      <Popconfirm title="Save?" onConfirm={() => Promise.reject(new Error("no"))}>
+        <Button>Save</Button>
+      </Popconfirm>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await act(async () => fireEvent.click(screen.getByRole("button", { name: "OK" })));
+    expect(screen.getByRole("dialog", { name: "Save?" })).toBeInTheDocument();
+  });
+});
+
+describe("AlertDialog", () => {
+  it("renders a dialog while open", () => {
+    render(<AlertDialog open onOpenChange={() => {}} title="Leave page?" />);
+    expect(screen.getByText("Leave page?")).toBeInTheDocument();
+  });
+});
+
+describe("LoadingOverlay", () => {
+  it("announces loading and unmounts when hidden", () => {
+    vi.useFakeTimers();
+    const { rerender } = render(<LoadingOverlay visible label="Saving" />);
+    expect(screen.getByRole("status", { name: "Saving" })).toBeInTheDocument();
+    rerender(<LoadingOverlay visible={false} label="Saving" />);
+    act(() => vi.advanceTimersByTime(300));
+    expect(screen.queryByRole("status")).toBeNull();
+    vi.useRealTimers();
+  });
+});
+
+describe("CircularProgress and Meter", () => {
+  it("exposes progressbar values", () => {
+    render(<CircularProgress value={25} aria-label="Upload" />);
+    const bar = screen.getByRole("progressbar", { name: "Upload" });
+    expect(bar).toHaveAttribute("aria-valuenow", "25");
+    expect(bar).toHaveAttribute("aria-valuetext", "25%");
+  });
+  it("leaves the value out when indeterminate", () => {
+    render(<CircularProgress indeterminate aria-label="Busy" />);
+    expect(screen.getByRole("progressbar")).not.toHaveAttribute("aria-valuenow");
+  });
+  it("meter is labelled and coloured by zone", () => {
+    render(<Meter label="Disk" value={95} high={80} optimum="low" />);
+    const m = screen.getByRole("meter", { name: "Disk" });
+    expect(m).toHaveAttribute("aria-valuenow", "95");
+    expect(m.firstElementChild).toHaveClass("bg-danger");
+  });
+});
+
+describe("Collapse", () => {
+  it("hides closed content from the tab order", () => {
+    const { container, rerender } = render(
+      <Collapse open={false}>
+        <button>Inside</button>
+      </Collapse>,
+    );
+    expect((container.firstElementChild as HTMLElement).style.visibility).toBe("hidden");
+    rerender(
+      <Collapse open>
+        <button>Inside</button>
+      </Collapse>,
+    );
+    expect((container.firstElementChild as HTMLElement).style.visibility).toBe("");
+  });
+  it("unmounts closed content when keepMounted is false", () => {
+    render(
+      <Collapse open={false} keepMounted={false} duration={0}>
+        <span>Gone</span>
+      </Collapse>,
+    );
+    expect(screen.queryByText("Gone")).toBeNull();
+  });
+});
+
+describe("Portal and ClickOutside", () => {
+  it("portals into a target", () => {
+    const target = document.createElement("div");
+    target.id = "dest";
+    document.body.append(target);
+    render(
+      <Portal target="#dest">
+        <span>Moved</span>
+      </Portal>,
+    );
+    expect(target).toContainElement(screen.getByText("Moved"));
+    target.remove();
+  });
+  it("reports outside presses and Escape", () => {
+    const onDismiss = vi.fn();
+    render(
+      <>
+        <ClickOutside onDismiss={onDismiss}>
+          <span>Inside</span>
+        </ClickOutside>
+        <span>Outside</span>
+      </>,
+    );
+    fireEvent.pointerDown(screen.getByText("Inside"));
+    expect(onDismiss).not.toHaveBeenCalled();
+    fireEvent.pointerDown(screen.getByText("Outside"));
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(onDismiss.mock.calls.map((c) => c[0])).toEqual(["outside", "escape"]);
+  });
+});
+
+describe("ThemeToggle", () => {
+  it("toggles the dark class and remembers it", () => {
+    localStorage.clear();
+    render(<ThemeToggle viewTransition={false} storageKey="t" />);
+    const b = screen.getByRole("button", { name: "Switch to dark mode" });
+    fireEvent.click(b);
+    expect(document.documentElement).toHaveClass("dark");
+    expect(localStorage.getItem("t")).toBe("dark");
+    expect(b).toHaveAccessibleName("Switch to light mode");
+    fireEvent.click(b);
+    expect(document.documentElement).not.toHaveClass("dark");
+  });
+});
+
+describe("Highlight and Truncate", () => {
+  it("marks every match, accent-insensitive", () => {
+    expect(highlightParts("Café cafe", "cafe").filter((p) => p.match).length).toBe(2);
+    render(<Highlight highlight="on">Monday is on</Highlight>);
+    expect(document.querySelectorAll("mark")).toHaveLength(2);
+  });
+  it("keeps the end of the text in middle mode", () => {
+    render(
+      <Truncate position="middle" endChars={4}>
+        {"abcdefghij.pdf"}
+      </Truncate>,
+    );
+    expect(screen.getByText(".pdf")).toBeInTheDocument();
+    expect(screen.getByTitle("abcdefghij.pdf")).toBeInTheDocument();
+  });
+});
+
+describe("Spoiler", () => {
+  it("shows the button only when content overflows", () => {
+    const desc = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "scrollHeight");
+    Object.defineProperty(HTMLElement.prototype, "scrollHeight", {
+      configurable: true,
+      get: () => 500,
+    });
+    render(
+      <Spoiler maxHeight={100}>
+        <p>Long</p>
+      </Spoiler>,
+    );
+    const b = screen.getByRole("button", { name: "Show more" });
+    expect(b).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(b);
+    expect(screen.getByRole("button", { name: "Show less" })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+    if (desc) Object.defineProperty(HTMLElement.prototype, "scrollHeight", desc);
+  });
+});
+
+describe("ErrorBoundary", () => {
+  it("shows the fallback and resets", () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    let boom = true;
+    const Bomb = () => {
+      if (boom) throw new Error("kaboom");
+      return <span>Recovered</span>;
+    };
+    const onError = vi.fn();
+    render(
+      <ErrorBoundary onError={onError}>
+        <Bomb />
+      </ErrorBoundary>,
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent("kaboom");
+    expect(onError).toHaveBeenCalled();
+    boom = false;
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(screen.getByText("Recovered")).toBeInTheDocument();
+    spy.mockRestore();
+  });
+});
+
+describe("Toolbar", () => {
+  it("is one tab stop with arrow-key movement", () => {
+    render(
+      <Toolbar aria-label="Format">
+        <button>Bold</button>
+        <button>Italic</button>
+        <button>Link</button>
+      </Toolbar>,
+    );
+    const [b, i, l] = screen.getAllByRole("button");
+    expect(b).toHaveAttribute("tabindex", "0");
+    expect(i).toHaveAttribute("tabindex", "-1");
+    b.focus();
+    fireEvent.keyDown(b, { key: "ArrowRight" });
+    expect(i).toHaveFocus();
+    expect(i).toHaveAttribute("tabindex", "0");
+    fireEvent.keyDown(i, { key: "End" });
+    expect(l).toHaveFocus();
+    fireEvent.keyDown(l, { key: "ArrowRight" });
+    expect(b).toHaveFocus();
+  });
+});
+
+describe("Pill, NumberFormatter, RelativeTime", () => {
+  it("pill remove button is named", () => {
+    const onRemove = vi.fn();
+    render(<Pill onRemove={onRemove}>React</Pill>);
+    fireEvent.click(screen.getByRole("button", { name: "Remove React" }));
+    expect(onRemove).toHaveBeenCalled();
+  });
+  it("formats numbers", () => {
+    render(
+      <>
+        <NumberFormatter value={1234567} notation="compact" locale="en-US" />
+        <NumberFormatter value={0.256} percent decimals={1} locale="en-US" />
+        <NumberFormatter value={null} />
+      </>,
+    );
+    expect(screen.getByText("1.2M")).toBeInTheDocument();
+    expect(screen.getByText("25.6%")).toBeInTheDocument();
+    expect(screen.getByText("—")).toBeInTheDocument();
+  });
+  it("formats relative times", () => {
+    const now = Date.UTC(2026, 0, 10);
+    expect(formatRelative(new Date(now - 3 * 60_000), now, { locale: "en" })).toBe("3 minutes ago");
+    expect(formatRelative(new Date(now + 86400_000), now, { locale: "en" })).toBe("tomorrow");
+    expect(formatRelative(new Date(now - 10_000), now, { locale: "en" })).toBe("now");
+    render(<RelativeTime date={new Date(Date.now() - 2 * 3600_000)} locale="en" />);
+    expect(screen.getByText("2 hours ago").tagName).toBe("TIME");
+  });
+});

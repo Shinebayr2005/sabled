@@ -1,0 +1,20 @@
+/* Utilities used by this component only (see styles/base.css). */
+@layer theme, base, components, utilities;
+@reference "../../styles/theme.css";
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+
+@layer components {
+  @keyframes sb-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  .sb-loading-overlay[data-state="open"] {
+    animation: sb-fade-in 150ms ease-out;
+  }
+  .sb-loading-overlay[data-state="closed"] {
+    opacity: 0;
+    transition: opacity 150ms ease-in;
+  }
+}

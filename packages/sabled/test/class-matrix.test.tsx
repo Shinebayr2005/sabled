@@ -12,6 +12,7 @@ import props from "../../../apps/docs/src/generated/props.json";
 import * as S from "../src";
 import { waveB } from "./wave-b-cases";
 import { waveC } from "./wave-c-cases";
+import { waveD, waveDNoRef } from "./wave-d-cases";
 import { findConflicts } from "./classConflicts";
 
 type Row = { name: string; type?: string };
@@ -25,6 +26,8 @@ const opts = [
 const BASE: Record<string, Factory> = {
   ...waveB,
   ...waveC,
+  ...waveD,
+  ...waveDNoRef,
   Accordion: (p) => (
     <S.Accordion {...p} defaultExpandedKeys={["a"]}>
       <S.AccordionItem key="a" id="a" title="A">
