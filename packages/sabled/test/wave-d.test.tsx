@@ -312,3 +312,33 @@ describe("Pill, NumberFormatter, RelativeTime", () => {
     expect(screen.getByText("2 hours ago").tagName).toBe("TIME");
   });
 });
+
+describe("message stack", () => {
+  it("tucks older messages behind the newest and fans out on hover", async () => {
+    const { layoutStack, setStack } = await import("../src/components/message/stack");
+    const c = document.createElement("div");
+    c.style.flexDirection = "column-reverse";
+    for (let i = 1; i <= 4; i++) {
+      const m = document.createElement("div");
+      m.id = `message-${i}`;
+      m.style.pointerEvents = "auto";
+      c.append(m);
+    }
+    document.body.append(c);
+    setStack(c, true);
+    layoutStack(c);
+    const byId = (i: number) => c.querySelector<HTMLElement>(`#message-${i}`)!;
+    expect(byId(4).style.scale).toBe("");
+    expect(byId(3).style.scale).toBe("0.95");
+    expect(byId(1).style.visibility).toBe("hidden");
+    expect(byId(1).style.pointerEvents).toBe("none");
+    byId(4).dispatchEvent(new Event("pointerover", { bubbles: true }));
+    expect(c.dataset.expanded).toBe("true");
+    expect(byId(3).style.scale).toBe("");
+    expect(byId(1).style.pointerEvents).toBe("auto");
+    byId(4).dispatchEvent(new Event("pointerout", { bubbles: true }));
+    expect(c.dataset.expanded).toBe("false");
+    expect(byId(2).style.scale).toBe("0.9");
+    c.remove();
+  });
+});

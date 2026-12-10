@@ -1475,6 +1475,10 @@
       "id": "with-action-button"
     },
     {
+      "title": "Stacked",
+      "id": "stacked"
+    },
+    {
       "title": "Positions",
       "id": "positions"
     },

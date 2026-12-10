@@ -1,5 +1,6 @@
 import { mountInHost, type HostHandle } from "../../utils/host";
 import Message from "./Message";
+import { isStacked, layoutStack, setStack } from "./stack";
 
 let messageId = 0;
 
@@ -51,6 +52,12 @@ interface MessageConfig {
   classNames?: import("./Message").MessageProps["classNames"];
   className?: string;
   priority?: "low" | "normal" | "high";
+  /**
+   * Stack messages Sonner-style: the newest in front, older ones peeking
+   * behind, fanned out on hover or focus. Set it for a position (applies to
+   * every message there), usually once with message.config({ stack: true }).
+   */
+  stack?: boolean;
 }
 
 // Type for valid positions
@@ -92,6 +99,7 @@ const defaultConfig: Required<
   showProgress: false,
   persistent: false,
   priority: "normal",
+  stack: false,
 };
 
 const getContainer = (position: string) => {
@@ -107,10 +115,10 @@ const getContainer = (position: string) => {
       position: fixed;
       z-index: 9999;
       pointer-events: none;
-      ${getPositionStyle(position)}
       display: flex;
       flex-direction: column;
       gap: 8px;
+      ${getPositionStyle(position)}
       max-height: 100vh;
       overflow: visible;
     `;
@@ -243,6 +251,7 @@ const message = (config: MessageConfig) => {
 
       if (typeof document === "undefined" || !container) return id;
       if (!messageConfigs.has(id)) return id; // dismissed before it was shown
+      setStack(container, !!mergedConfig.stack);
 
       // Enforce max count
       enforceMaxCount(mergedConfig.position, maxCount);
@@ -300,6 +309,11 @@ const message = (config: MessageConfig) => {
       const dismissMessage = () => {
         if (dismissed) return;
         dismissed = true;
+        const stacked = isStacked(container);
+        if (stacked) {
+          wrapper.dataset.leaving = "true";
+          layoutStack(container);
+        }
         // Get the container and position to determine animation direction
         const position = container.id.replace("message-container-", "");
 
@@ -358,6 +372,7 @@ const message = (config: MessageConfig) => {
 
           // Animate remaining messages to new positions
           setTimeout(() => {
+            if (stacked) return layoutStack(container);
             siblings.forEach((sibling) => {
               if (sibling !== wrapper && messagePositions.has(sibling)) {
                 const siblingMessage = sibling.querySelector(
@@ -402,6 +417,7 @@ const message = (config: MessageConfig) => {
             if (wrapper.parentNode) {
               wrapper.parentNode.removeChild(wrapper);
             }
+            if (stacked) layoutStack(container);
             // Remove from tracking
             activeMessages.delete(id);
             messageConfigs.delete(id);
@@ -443,6 +459,10 @@ const message = (config: MessageConfig) => {
         // Show the new message
         wrapper.style.opacity = "1";
         wrapper.style.transform = "translateX(0) translateY(0)";
+        if (isStacked(container)) {
+          layoutStack(container);
+          return;
+        }
 
         // Animate existing messages to new positions
         requestAnimationFrame(() => {

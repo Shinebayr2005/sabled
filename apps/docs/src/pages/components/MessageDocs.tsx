@@ -243,6 +243,41 @@ message.success({ text: 'Connected', variant: 'ghost' });`}
         </Example>
       </Section>
 
+      <Section title="Stacked">
+        <p className="mb-4 text-sm text-ink-muted">
+          With <code>stack: true</code> the newest message sits in front and older ones peek out
+          behind it; hover or focus the stack to fan it out. Turn it on for everything with{" "}
+          <code>message.config({"{ stack: true }"})</code>.
+        </p>
+        <Example
+          code={`message.success({ text: "Saved", stack: true, position: "bottom-right" });`}
+        >
+          <Button
+            onClick={() => {
+              const texts = [
+                "Draft saved",
+                "Photo uploaded",
+                "Invite sent to Bat",
+                "Report exported",
+              ];
+              texts.forEach((text, i) =>
+                setTimeout(
+                  () =>
+                    message.success({
+                      text,
+                      stack: true,
+                      position: "bottom-right",
+                      duration: 6000,
+                    }),
+                  i * 250,
+                ),
+              );
+            }}
+          >
+            Send four messages
+          </Button>
+        </Example>
+      </Section>
       <Section title="Positions">
         <Example
           className="flex flex-wrap gap-4"
