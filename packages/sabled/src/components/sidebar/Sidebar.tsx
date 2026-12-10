@@ -72,7 +72,14 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(
         title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         onClick={() => setCollapsed(!collapsed)}
         className={cx(
-          "group/toggle inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-default-500 transition-[color,background-color,scale] duration-150 hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus active:scale-90",
+          "group/toggle absolute top-1/2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-default-500 transition-[color,background-color,opacity,scale] duration-150 hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus active:scale-90",
+          collapsed
+            ? // over the logo, shown on hover or keyboard focus
+              cx(
+                "start-(--sb-pad) bg-content1",
+                header && "opacity-0 group-hover/header:opacity-100 focus-visible:opacity-100",
+              )
+            : "end-3",
           classNames?.toggle,
         )}
       >
@@ -116,23 +123,22 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(
       return (
         <>
           {(header || showToggle) && (
+            // the header keeps one start padding in both states, so the logo
+            // sits in the rail's centre column and never moves
             <div
               className={cx(
-                "flex shrink-0 gap-2 py-3 transition-[padding] duration-200",
-                narrow
-                  ? "flex-col items-start ps-[calc(50%-1rem)] pe-0"
-                  : "items-center justify-between px-3",
+                "group/header relative flex min-h-14 shrink-0 items-center overflow-hidden py-3 ps-[var(--sb-pad,0.75rem)]",
+                showToggle && !narrow ? "pe-12" : "pe-3",
                 classNames?.header,
               )}
             >
-              {header && <div className={cx("min-w-0", !narrow && "flex-1")}>{header}</div>}
+              {header && <div className="min-w-0 flex-1">{header}</div>}
               {showToggle && toggle}
             </div>
           )}
           <div
             className={cx(
-              "min-h-0 flex-1 overflow-x-hidden overflow-y-auto py-2",
-              "px-2",
+              "min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-2 py-2",
               classNames?.content,
             )}
           >
@@ -141,9 +147,7 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(
           {footer && (
             <div
               className={cx(
-                "flex shrink-0 flex-col gap-2 border-t border-default-200 py-2",
-                "transition-[padding] duration-200",
-                narrow ? "items-start ps-[calc(50%-1rem)] pe-0" : "px-3",
+                "flex shrink-0 flex-col items-start gap-2 overflow-hidden border-t border-default-200 py-2 ps-[var(--sb-pad,0.75rem)] pe-3",
                 classNames?.footer,
               )}
             >
@@ -164,7 +168,16 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(
             className,
             classNames?.base,
           )}
-          style={{ width: collapsed ? collapsedWidth : width, ...style }}
+          style={
+            {
+              width: collapsed ? collapsedWidth : width,
+              // the rail's centre column: 2rem items (logo, avatar) and the
+              // menu's 18px icons line up on it whether open or collapsed
+              "--sb-pad": `calc(${collapsedWidth} / 2 - 1rem)`,
+              "--sb-navlink-ps": `calc(${collapsedWidth} / 2 - 0.5rem - 9px)`,
+              ...style,
+            } as React.CSSProperties
+          }
           {...props}
         >
           {body(false)}

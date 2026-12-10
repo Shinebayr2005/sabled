@@ -92,7 +92,10 @@ const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(
         : "text-default-700 hover:bg-default-100 hover:text-foreground",
       // compact keeps the icon left-aligned but pads it to the middle, so a
       // collapsing sidebar glides it there instead of snapping
-      compact ? "overflow-hidden ps-[calc(50%-9px)] pe-0" : "px-3",
+      // a Sidebar sets --sb-navlink-ps so open and collapsed share one column
+      compact
+        ? "overflow-hidden ps-[var(--sb-navlink-ps,calc(50%-9px))] pe-0"
+        : "ps-[var(--sb-navlink-ps,0.75rem)] pe-3",
       active && "font-medium",
       disabled && "pointer-events-none opacity-50",
       className,
