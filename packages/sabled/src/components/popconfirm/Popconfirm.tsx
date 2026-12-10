@@ -62,7 +62,7 @@ const Popconfirm: React.FC<PopconfirmProps> = ({
                 width="18"
                 height="18"
                 viewBox="0 0 24 24"
-                className="mt-0.5 shrink-0 text-warning-600 dark:text-warning-400"
+                className="mt-0.5 shrink-0 text-warning-600"
                 fill="currentColor"
                 aria-hidden
               >

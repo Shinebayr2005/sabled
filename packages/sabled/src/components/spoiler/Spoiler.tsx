@@ -76,7 +76,7 @@ const Spoiler = forwardRef<HTMLDivElement, SpoilerProps>(
               setExp(!expanded);
               onExpandedChange?.(!expanded);
             }}
-            className="mt-1 rounded text-sm font-medium text-primary-600 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus dark:text-primary-400"
+            className="mt-1 rounded text-sm font-medium text-primary-600 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             {expanded ? hideLabel : showLabel}
           </button>

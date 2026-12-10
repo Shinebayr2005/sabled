@@ -7,11 +7,11 @@ type Color = "default" | "primary" | "secondary" | "success" | "warning" | "dang
 
 const tones: Record<Color, string> = {
   default: "bg-default-100 text-default-800",
-  primary: "bg-primary/15 text-primary-700 dark:text-primary-300",
-  secondary: "bg-secondary/15 text-secondary-700 dark:text-secondary-300",
-  success: "bg-success/15 text-success-700 dark:text-success-300",
-  warning: "bg-warning/20 text-warning-800 dark:text-warning-300",
-  danger: "bg-danger/15 text-danger-700 dark:text-danger-300",
+  primary: "bg-primary/15 text-primary-700",
+  secondary: "bg-secondary/15 text-secondary-700",
+  success: "bg-success/15 text-success-700",
+  warning: "bg-warning/20 text-warning-800",
+  danger: "bg-danger/15 text-danger-700",
 };
 const sizes = {
   sm: "h-5 text-xs gap-1 ps-2",

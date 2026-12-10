@@ -23,10 +23,10 @@ export interface ResultProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 
 }
 
 const tone: Record<string, string> = {
-  success: "bg-success/15 text-success-600 dark:text-success-400",
-  error: "bg-danger/15 text-danger-600 dark:text-danger-400",
-  info: "bg-primary/15 text-primary-600 dark:text-primary-400",
-  warning: "bg-warning/20 text-warning-700 dark:text-warning-400",
+  success: "bg-success/15 text-success-600",
+  error: "bg-danger/15 text-danger-600",
+  info: "bg-primary/15 text-primary-600",
+  warning: "bg-warning/20 text-warning-700",
 };
 const glyph: Record<string, React.ReactNode> = {
   success: <path d="M5 12.5l4.5 4.5L19 7.5" />,

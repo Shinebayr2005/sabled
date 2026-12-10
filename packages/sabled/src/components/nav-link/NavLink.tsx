@@ -36,11 +36,11 @@ export interface NavLinkProps extends Omit<
 
 const light: Record<Color, string> = {
   default: "bg-default-100 text-foreground",
-  primary: "bg-primary/10 text-primary-700 dark:text-primary-300",
-  secondary: "bg-secondary/10 text-secondary-700 dark:text-secondary-300",
-  success: "bg-success/10 text-success-700 dark:text-success-300",
-  warning: "bg-warning/15 text-warning-800 dark:text-warning-300",
-  danger: "bg-danger/10 text-danger-700 dark:text-danger-300",
+  primary: "bg-primary/10 text-primary-700",
+  secondary: "bg-secondary/10 text-secondary-700",
+  success: "bg-success/10 text-success-700",
+  warning: "bg-warning/15 text-warning-800",
+  danger: "bg-danger/10 text-danger-700",
 };
 const filled: Record<Color, string> = {
   default: "bg-default-800 text-default-50",

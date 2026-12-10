@@ -1,0 +1,264 @@
+import "../../styles/base.css";
+import "./styles.css";
+import React, { forwardRef, useId, useState } from "react";
+import { cx } from "../../utils/cx";
+
+export interface SortableHandleProps {
+  onPointerDown: (e: React.PointerEvent) => void;
+  onKeyDown: (e: React.KeyboardEvent) => void;
+  "aria-describedby": string;
+  "aria-pressed": boolean;
+  "aria-label": string;
+  role: "button";
+  tabIndex: 0;
+  style: React.CSSProperties;
+  "data-sortable-handle": number;
+}
+
+export interface SortableItemState {
+  index: number;
+  /** This item is being moved. */
+  dragging: boolean;
+  /** Spread on the drag handle (or the whole row). */
+  handleProps: SortableHandleProps;
+}
+
+export interface SortableListProps<T> extends Omit<
+  React.HTMLAttributes<HTMLUListElement>,
+  "children" | "onChange"
+> {
+  items: T[];
+  /** Stable key per item. */
+  getKey: (item: T) => React.Key;
+  /** Short name used in announcements and the handle label. Default String(item). */
+  getLabel?: (item: T) => string;
+  /** Called with the new order. */
+  onReorder: (items: T[]) => void;
+  children: (item: T, state: SortableItemState) => React.ReactNode;
+  /** Gap between rows in px. Default 8. */
+  gap?: number;
+  disabled?: boolean;
+}
+
+const move = <T,>(list: T[], from: number, to: number) => {
+  const next = list.slice();
+  const [x] = next.splice(from, 1);
+  next.splice(to, 0, x);
+  return next;
+};
+
+/**
+ * A reorderable list. Drag a handle with the mouse or finger, or focus it
+ * and press Space, move with the arrow keys, and Space again to drop
+ * (Escape cancels). Every step is announced.
+ */
+function SortableListInner<T>(
+  {
+    items,
+    getKey,
+    getLabel = String,
+    onReorder,
+    children,
+    gap = 8,
+    disabled,
+    className,
+    ...props
+  }: SortableListProps<T>,
+  ref: React.ForwardedRef<HTMLUListElement>,
+) {
+  const id = useId();
+  const [announce, setAnnounce] = useState("");
+  // keyboard: index of the grabbed item and its current position
+  const [kb, setKb] = useState<{ from: number; at: number } | null>(null);
+  // pointer drag
+  const [drag, setDrag] = useState<{ from: number; at: number; dy: number; h: number } | null>(
+    null,
+  );
+  const focusHandle = (i: number) =>
+    document
+      .getElementById(`${id}-list`)
+      ?.querySelector<HTMLElement>(`[data-sortable-handle="${i}"]`)
+      ?.focus();
+
+  const order = kb ? move(items, kb.from, kb.at) : items;
+  const label = (i: number) => getLabel(items[i]);
+
+  const startPointer = (index: number) => (e: React.PointerEvent) => {
+    if (disabled || e.button !== 0) return;
+    const rows = Array.from(
+      (e.currentTarget as HTMLElement).closest("ul")?.children ?? [],
+    ) as HTMLElement[];
+    const rects = rows.map((r) => r.getBoundingClientRect());
+    const startY = e.clientY;
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+    e.preventDefault();
+    const h = rects[index].height + gap;
+    setDrag({ from: index, at: index, dy: 0, h });
+    const target = e.currentTarget as HTMLElement;
+    let dropAt = index;
+    const onMove = (ev: PointerEvent) => {
+      const dy = ev.clientY - startY;
+      const centre = rects[index].top + rects[index].height / 2 + dy;
+      let at = index;
+      rects.forEach((r, i) => {
+        if (i < index && centre < r.top + r.height / 2) at = Math.min(at, i);
+        if (i > index && centre > r.top + r.height / 2) at = Math.max(at, i);
+      });
+      dropAt = at;
+      setDrag({ from: index, at, dy, h });
+    };
+    const onUp = () => {
+      target.removeEventListener("pointermove", onMove);
+      target.removeEventListener("pointerup", onUp);
+      target.removeEventListener("pointercancel", onUp);
+      setDrag(null);
+      if (dropAt !== index) {
+        onReorder(move(items, index, dropAt));
+        setAnnounce(`${label(index)} moved to position ${dropAt + 1} of ${items.length}.`);
+      }
+    };
+    target.addEventListener("pointermove", onMove);
+    target.addEventListener("pointerup", onUp);
+    target.addEventListener("pointercancel", onUp);
+  };
+
+  const onKey = (index: number) => (e: React.KeyboardEvent) => {
+    if (disabled) return;
+    const n = items.length;
+    if (!kb) {
+      if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        setKb({ from: index, at: index });
+        setAnnounce(
+          `Picked up ${label(index)}. Position ${index + 1} of ${n}. Use the arrow keys to move, Space to drop, Escape to cancel.`,
+        );
+      }
+      return;
+    }
+    const step =
+      e.key === "ArrowUp" || e.key === "ArrowLeft"
+        ? -1
+        : e.key === "ArrowDown" || e.key === "ArrowRight"
+          ? 1
+          : 0;
+    if (step) {
+      e.preventDefault();
+      const at = Math.max(0, Math.min(n - 1, kb.at + step));
+      setKb({ ...kb, at });
+      setAnnounce(`${label(kb.from)}, position ${at + 1} of ${n}.`);
+      requestAnimationFrame(() => focusHandle(kb.from));
+    } else if (e.key === "Home" || e.key === "End") {
+      e.preventDefault();
+      const at = e.key === "Home" ? 0 : n - 1;
+      setKb({ ...kb, at });
+      setAnnounce(`${label(kb.from)}, position ${at + 1} of ${n}.`);
+      requestAnimationFrame(() => focusHandle(kb.from));
+    } else if (e.key === " " || e.key === "Enter") {
+      e.preventDefault();
+      if (kb.at !== kb.from) onReorder(move(items, kb.from, kb.at));
+      setAnnounce(`${label(kb.from)} dropped at position ${kb.at + 1} of ${n}.`);
+      setKb(null);
+      // after the reorder the item lives at its new index
+      requestAnimationFrame(() => focusHandle(kb.at));
+    } else if (e.key === "Escape" || e.key === "Tab") {
+      if (e.key === "Escape") e.preventDefault();
+      setAnnounce(`Move cancelled. ${label(kb.from)} is back at position ${kb.from + 1}.`);
+      setKb(null);
+    }
+  };
+
+  // live shift for pointer dragging
+  const shift = (i: number) => {
+    if (!drag) return 0;
+    const h = drag.h;
+    if (i === drag.from) return drag.dy;
+    if (drag.from < drag.at && i > drag.from && i <= drag.at) return -h;
+    if (drag.from > drag.at && i < drag.from && i >= drag.at) return h;
+    return 0;
+  };
+
+  return (
+    <>
+      <ul
+        ref={ref}
+        id={`${id}-list`}
+        className={cx("sb m-0 flex list-none flex-col p-0", className)}
+        style={{ gap }}
+        {...props}
+      >
+        {order.map((item) => {
+          const index = items.indexOf(item);
+          const dragging = drag?.from === index || kb?.from === index;
+          return (
+            <li
+              key={getKey(item)}
+              data-dragging={dragging || undefined}
+              className={cx("relative", dragging && "z-10")}
+              style={{
+                transform: drag ? `translateY(${shift(index)}px)` : undefined,
+                transition: drag && drag.from !== index ? "transform 150ms ease" : undefined,
+              }}
+            >
+              {children(item, {
+                index,
+                dragging,
+                handleProps: {
+                  role: "button",
+                  tabIndex: 0,
+                  "aria-label": `Move ${label(index)}`,
+                  "aria-pressed": kb?.from === index,
+                  "aria-describedby": `${id}-help`,
+                  onPointerDown: startPointer(index),
+                  onKeyDown: onKey(index),
+                  style: {
+                    touchAction: "none",
+                    cursor: disabled ? undefined : drag ? "grabbing" : "grab",
+                  },
+                  "data-sortable-handle": index,
+                },
+              })}
+            </li>
+          );
+        })}
+      </ul>
+      <span id={`${id}-help`} className="sr-only">
+        Press Space to pick up, arrow keys to move, Space to drop, Escape to cancel.
+      </span>
+      <span role="status" aria-live="assertive" className="sr-only">
+        {announce}
+      </span>
+    </>
+  );
+}
+
+const SortableList = forwardRef(SortableListInner) as (<T>(
+  p: SortableListProps<T> & React.RefAttributes<HTMLUListElement>,
+) => React.ReactElement) & { displayName?: string };
+SortableList.displayName = "SortableList";
+
+/** A ready-made grip icon for drag handles. */
+export const DragHandle = forwardRef<
+  HTMLSpanElement,
+  Partial<SortableHandleProps> & { className?: string }
+>(({ className, ...props }, ref) => (
+  <span
+    ref={ref}
+    className={cx(
+      "inline-flex size-7 shrink-0 items-center justify-center rounded-md text-default-500 hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus aria-pressed:bg-primary/15 aria-pressed:text-primary-600",
+      className,
+    )}
+    {...props}
+  >
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <circle cx="9" cy="5" r="1.6" />
+      <circle cx="15" cy="5" r="1.6" />
+      <circle cx="9" cy="12" r="1.6" />
+      <circle cx="15" cy="12" r="1.6" />
+      <circle cx="9" cy="19" r="1.6" />
+      <circle cx="15" cy="19" r="1.6" />
+    </svg>
+  </span>
+));
+DragHandle.displayName = "DragHandle";
+
+export default SortableList;

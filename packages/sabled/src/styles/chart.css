@@ -1,0 +1,28 @@
+/*
+ * Series colours for sabled's charts: a categorical order validated for
+ * colour-blind separation on light and dark surfaces (each mode stepped on
+ * its own). Override --sb-series-1…8 to use your brand's hues.
+ */
+@layer base {
+  .sb-chart {
+    --sb-series-1: #257de0;
+    --sb-series-2: #f47230;
+    --sb-series-3: #00b894;
+    --sb-series-4: #f2a600;
+    --sb-series-5: #ee7fac;
+    --sb-series-6: #008a17;
+    --sb-series-7: #6a4ce2;
+    --sb-series-8: #ec4647;
+  }
+  .dark .sb-chart,
+  .sb-chart.dark {
+    --sb-series-1: #338ced;
+    --sb-series-2: #e76624;
+    --sb-series-3: #00a888;
+    --sb-series-4: #d28e05;
+    --sb-series-5: #e24d8b;
+    --sb-series-6: #0aac23;
+    --sb-series-7: #9887ef;
+    --sb-series-8: #eb6263;
+  }
+}

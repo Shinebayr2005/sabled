@@ -29,7 +29,7 @@ export function ErrorFallback({ error, reset }: ErrorFallbackProps) {
   return (
     <div
       role="alert"
-      className="sb flex flex-col items-start gap-2 rounded-xl border border-danger/30 bg-danger-50 p-4 text-sm text-danger-800 dark:bg-danger/10 dark:text-danger-200"
+      className="sb flex flex-col items-start gap-2 rounded-xl border border-danger/30 bg-danger-50 p-4 text-sm text-danger-800"
     >
       <strong className="font-semibold">Something went wrong</strong>
       <code className="max-w-full overflow-auto text-xs opacity-80">{error.message}</code>

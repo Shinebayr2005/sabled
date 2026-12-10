@@ -157,7 +157,7 @@ function PeriodGrid({ mode, value, onPick, minValue, maxValue, locale }: GridPro
                         : disabled
                           ? "cursor-not-allowed text-default-300"
                           : "text-foreground hover:bg-default-100",
-                      isNow(d) && !on && "font-semibold text-primary-600 dark:text-primary-400",
+                      isNow(d) && !on && "font-semibold text-primary-600",
                     )}
                   >
                     {label(d)}

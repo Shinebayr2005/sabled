@@ -26,7 +26,9 @@ const colors = {
   inherit: "",
   foreground: "text-foreground",
   default: "text-default-700",
-  primary: "text-primary-600",
+  // 700, like the other colours: the scale flips in dark mode, so this is
+  // the step that keeps 4.5:1 on dark cards (content1), not only the page
+  primary: "text-primary-700",
   secondary: "text-secondary-700",
   success: "text-success-700",
   warning: "text-warning-700",

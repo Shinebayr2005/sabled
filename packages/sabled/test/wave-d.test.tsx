@@ -27,6 +27,14 @@ import {
   Toolbar,
   Truncate,
   Button,
+  VirtualList,
+  InfiniteScroll,
+  SortableList,
+  DragHandle,
+  Sparkline,
+  BarList,
+  DonutChart,
+  StatCard,
 } from "../src";
 
 describe("Wave D: forwardRef and axe", () => {
@@ -340,5 +348,130 @@ describe("message stack", () => {
     expect(c.dataset.expanded).toBe("false");
     expect(byId(2).style.scale).toBe("0.9");
     c.remove();
+  });
+});
+
+describe("VirtualList", () => {
+  it("renders only a window of rows and forwards a handle", () => {
+    const ref = React.createRef<import("../src").VirtualListHandle>();
+    render(
+      <VirtualList ref={ref} count={10000} itemHeight={20} height={200} aria-label="Rows">
+        {(i) => <span>Row {i}</span>}
+      </VirtualList>,
+    );
+    const list = screen.getByRole("list", { name: "Rows" });
+    const rows = screen.getAllByRole("listitem");
+    expect(rows.length).toBeLessThan(40);
+    expect(rows[0]).toHaveAttribute("aria-setsize", "10000");
+    act(() => ref.current!.scrollToIndex(5000));
+    expect(list.scrollTop).toBe(100000);
+    fireEvent.scroll(list);
+    expect(screen.getByText("Row 5000")).toBeInTheDocument();
+  });
+});
+
+describe("InfiniteScroll", () => {
+  it("loads with the fallback button and shows the end", async () => {
+    const onLoadMore = vi.fn(() => Promise.resolve());
+    const { rerender } = render(
+      <InfiniteScroll hasMore onLoadMore={onLoadMore} endMessage="That's all">
+        <p>Row</p>
+      </InfiniteScroll>,
+    );
+    await act(async () => fireEvent.click(screen.getByRole("button", { name: "Load more" })));
+    expect(onLoadMore).toHaveBeenCalledTimes(1);
+    rerender(
+      <InfiniteScroll hasMore={false} onLoadMore={onLoadMore} endMessage="That's all">
+        <p>Row</p>
+      </InfiniteScroll>,
+    );
+    expect(screen.getByText("That's all")).toBeInTheDocument();
+  });
+  it("shows an error and retries", async () => {
+    render(
+      <InfiniteScroll hasMore onLoadMore={() => Promise.reject(new Error("x"))}>
+        <p>Row</p>
+      </InfiniteScroll>,
+    );
+    await act(async () => fireEvent.click(screen.getByRole("button", { name: "Load more" })));
+    expect(screen.getByRole("alert")).toHaveTextContent("Couldn't load more.");
+  });
+});
+
+describe("SortableList", () => {
+  it("reorders with the keyboard and announces it", () => {
+    const onReorder = vi.fn();
+    render(
+      <SortableList items={["Apple", "Banana", "Cherry"]} getKey={(x) => x} onReorder={onReorder}>
+        {(x, s) => (
+          <div>
+            <DragHandle {...s.handleProps} /> {x}
+          </div>
+        )}
+      </SortableList>,
+    );
+    const h = screen.getByRole("button", { name: "Move Apple" });
+    fireEvent.keyDown(h, { key: " " });
+    expect(h).toHaveAttribute("aria-pressed", "true");
+    fireEvent.keyDown(screen.getByRole("button", { name: "Move Apple" }), { key: "ArrowDown" });
+    fireEvent.keyDown(screen.getByRole("button", { name: "Move Apple" }), { key: "ArrowDown" });
+    expect(screen.getByRole("status")).toHaveTextContent("Apple, position 3 of 3.");
+    fireEvent.keyDown(screen.getByRole("button", { name: "Move Apple" }), { key: " " });
+    expect(onReorder).toHaveBeenCalledWith(["Banana", "Cherry", "Apple"]);
+  });
+  it("Escape cancels", () => {
+    const onReorder = vi.fn();
+    render(
+      <SortableList items={["A", "B"]} getKey={(x) => x} onReorder={onReorder}>
+        {(x, s) => <span {...s.handleProps}>{x}</span>}
+      </SortableList>,
+    );
+    const h = screen.getByRole("button", { name: "Move A" });
+    fireEvent.keyDown(h, { key: "Enter" });
+    fireEvent.keyDown(screen.getByRole("button", { name: "Move A" }), { key: "ArrowDown" });
+    fireEvent.keyDown(screen.getByRole("button", { name: "Move A" }), { key: "Escape" });
+    expect(onReorder).not.toHaveBeenCalled();
+    expect(screen.getByRole("status")).toHaveTextContent("Move cancelled");
+  });
+});
+
+describe("charts", () => {
+  it("sparkline summarises the data", () => {
+    render(<Sparkline data={[3, 9, 1, 5]} aria-label="Visits" />);
+    expect(screen.getByRole("img")).toHaveAccessibleName(
+      "Visits. 4 values from 3 to 5, low 1, high 9.",
+    );
+  });
+  it("bar list sorts and links", () => {
+    render(
+      <BarList
+        data={[
+          { name: "B", value: 2 },
+          { name: "A", value: 9, href: "#a" },
+        ]}
+      />,
+    );
+    const items = screen.getAllByRole("listitem");
+    expect(items[0]).toHaveTextContent("A9");
+    expect(screen.getByRole("link")).toHaveTextContent("A");
+  });
+  it("donut has a data table and a total", () => {
+    render(
+      <DonutChart
+        aria-label="Budget"
+        data={[
+          { name: "Rent", value: 60 },
+          { name: "Food", value: 40 },
+        ]}
+      />,
+    );
+    const table = screen.getByRole("table", { name: "Budget" });
+    expect(table).toHaveTextContent("Rent6060%");
+    expect(screen.getByText("100")).toBeInTheDocument();
+  });
+  it("stat card says which way the delta goes", () => {
+    render(<StatCard label="Errors" value="12" delta={-4} invertDelta />);
+    expect(screen.getByText("Down")).toHaveClass("sr-only");
+    expect(screen.getByText("Down").parentElement).toHaveClass("bg-success/15");
   });
 });

@@ -123,7 +123,7 @@ const Anchor = forwardRef<HTMLElement, AnchorProps>(
                   depth ? "ps-6" : "ps-3",
                   on
                     ? color === "primary"
-                      ? "border-primary font-medium text-primary-700 dark:text-primary-300"
+                      ? "border-primary font-medium text-primary-700"
                       : "border-foreground font-medium text-foreground"
                     : "border-transparent text-default-600 hover:text-foreground",
                 )}

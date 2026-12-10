@@ -43,7 +43,7 @@ const HoverCardDocs = () => (
           >
             <a
               href="#hover-card"
-              className="font-medium text-primary-600 underline-offset-2 hover:underline dark:text-primary-400"
+              className="font-medium text-primary-600 underline-offset-2 hover:underline"
             >
               @ana
             </a>

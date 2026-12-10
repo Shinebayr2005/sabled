@@ -30,7 +30,7 @@ const CollapseDocs = () => {
               <div className="rounded-xl border border-line p-4 text-sm text-ink-muted">
                 Shipping takes 2–4 days inside Mongolia. Orders over ₮150,000 ship free. You can
                 return anything within 30 days.{" "}
-                <a href="#collapse" className="text-primary-600 underline dark:text-primary-400">
+                <a href="#collapse" className="text-primary-600 underline">
                   Return policy
                 </a>
               </div>

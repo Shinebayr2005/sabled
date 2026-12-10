@@ -89,7 +89,7 @@
       "name": "whole library (esm)",
       "path": "dist/esm/index.js",
       "import": "*",
-      "limit": "120.5 kB"
+      "limit": "125.45 kB"
     },
     {
       "name": "Button only",
@@ -101,7 +101,7 @@
       "name": "message() only",
       "path": "dist/esm/index.js",
       "import": "{ message }",
-      "limit": "9.05 kB"
+      "limit": "9.4 kB"
     },
     {
       "name": "Switch only",
@@ -280,7 +280,7 @@
     {
       "name": "cjs bundle",
       "path": "dist/index.cjs.js",
-      "limit": "120.35 kB"
+      "limit": "125.4 kB"
     }
   ],
   "repository": {

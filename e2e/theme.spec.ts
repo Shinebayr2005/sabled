@@ -121,6 +121,14 @@ const PAGES = [
   "number-formatter",
   "relative-time",
   "error-boundary",
+  "stat-card",
+  "sparkline",
+  "bar-list",
+  "donut-chart",
+  "virtual-list",
+  "infinite-scroll",
+  "sortable-list",
+  "masonry",
 ];
 
 for (const theme of ["light", "dark"] as const) {

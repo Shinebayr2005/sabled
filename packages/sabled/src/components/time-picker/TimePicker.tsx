@@ -117,7 +117,7 @@ const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
                     seconds: withSeconds ? d.getSeconds() : 0,
                   });
                 }}
-                className="sb rounded-md px-2 py-1 text-sm font-medium text-primary-600 hover:bg-primary/10 dark:text-primary-400"
+                className="sb rounded-md px-2 py-1 text-sm font-medium text-primary-600 hover:bg-primary/10"
               >
                 Now
               </button>

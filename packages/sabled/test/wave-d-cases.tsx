@@ -97,10 +97,67 @@ export const waveD: Record<string, (p: P) => React.ReactElement> = {
   ),
   NumberFormatter: (p) => <S.NumberFormatter value={1234.5} currency="USD" locale="en-US" {...p} />,
   RelativeTime: (p) => <S.RelativeTime date={Date.now() - 3600_000} {...p} />,
+  InfiniteScroll: (p) => (
+    <S.InfiniteScroll hasMore onLoadMore={() => {}} {...p}>
+      <p>Row</p>
+    </S.InfiniteScroll>
+  ),
+  Masonry: (p) => (
+    <S.Masonry columns={2} {...p}>
+      <div>A</div>
+      <div>B</div>
+      <div>C</div>
+    </S.Masonry>
+  ),
+  SortableList: (p) => (
+    <S.SortableList items={["One", "Two"]} getKey={(x: string) => x} onReorder={() => {}} {...p}>
+      {(x: string, s: S.SortableItemState) => (
+        <div>
+          <S.DragHandle {...s.handleProps} /> {x}
+        </div>
+      )}
+    </S.SortableList>
+  ),
+  Sparkline: (p) => <S.Sparkline data={[1, 4, 2, 6]} aria-label="Visits" {...p} />,
+  BarList: (p) => (
+    <S.BarList
+      data={[
+        { name: "/home", value: 120 },
+        { name: "/docs", value: 80, href: "#d" },
+      ]}
+      {...p}
+    />
+  ),
+  DonutChart: (p) => (
+    <S.DonutChart
+      aria-label="Traffic"
+      data={[
+        { name: "Direct", value: 40 },
+        { name: "Search", value: 35 },
+        { name: "Social", value: 25 },
+      ]}
+      {...p}
+    />
+  ),
+  StatCard: (p) => (
+    <S.StatCard
+      label="Revenue"
+      value="$12,400"
+      delta={8.2}
+      deltaLabel="vs last month"
+      trend={[1, 3, 2, 5]}
+      {...p}
+    />
+  ),
 };
 
 /** Components without a DOM ref of their own. */
 export const waveDNoRef: Record<string, (p: P) => React.ReactElement> = {
+  VirtualList: (p) => (
+    <S.VirtualList count={50} height={120} aria-label="Rows" {...p}>
+      {(i: number) => <span>Row {i}</span>}
+    </S.VirtualList>
+  ),
   Popconfirm: (p) => (
     <S.Popconfirm title="Delete?" {...p}>
       <S.Button>Delete</S.Button>

@@ -44,11 +44,11 @@ export interface EventCalendarProps extends Omit<
 
 const chip: Record<Color, string> = {
   default: "bg-default-100 text-default-800 before:bg-default-400",
-  primary: "bg-primary/10 text-primary-800 before:bg-primary dark:text-primary-200",
-  secondary: "bg-secondary/10 text-secondary-800 before:bg-secondary dark:text-secondary-200",
-  success: "bg-success/10 text-success-800 before:bg-success dark:text-success-200",
-  warning: "bg-warning/15 text-warning-800 before:bg-warning dark:text-warning-200",
-  danger: "bg-danger/10 text-danger-800 before:bg-danger dark:text-danger-200",
+  primary: "bg-primary/10 text-primary-800 before:bg-primary",
+  secondary: "bg-secondary/10 text-secondary-800 before:bg-secondary",
+  success: "bg-success/10 text-success-800 before:bg-success",
+  warning: "bg-warning/15 text-warning-800 before:bg-warning",
+  danger: "bg-danger/10 text-danger-800 before:bg-danger",
 };
 const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const same = (a?: Date | null, b?: Date | null) =>
@@ -254,7 +254,7 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
                           isToday
                             ? "bg-primary font-semibold text-primary-foreground"
                             : isSel
-                              ? "font-semibold text-primary-700 dark:text-primary-300"
+                              ? "font-semibold text-primary-700"
                               : inMonth
                                 ? "text-foreground"
                                 : "text-default-500",

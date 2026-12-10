@@ -300,6 +300,16 @@
       "id": "api-reference"
     }
   ],
+  "barlist": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "blockquote": [
     {
       "title": "Playground",
@@ -923,6 +933,16 @@
       "id": "api-reference"
     }
   ],
+  "donutchart": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "drawer": [
     {
       "title": "Playground",
@@ -1225,6 +1245,16 @@
       "id": "api-reference"
     }
   ],
+  "infinitescroll": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "input": [
     {
       "title": "Playground",
@@ -1405,6 +1435,16 @@
     {
       "title": "Reverse and vertical",
       "id": "reverse-and-vertical"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "masonry": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
     },
     {
       "title": "API Reference",
@@ -2144,6 +2184,16 @@
       "id": "api-reference"
     }
   ],
+  "sortablelist": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "space": [
     {
       "title": "Playground",
@@ -2152,6 +2202,16 @@
     {
       "title": "With a split",
       "id": "with-a-split"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "sparkline": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
     },
     {
       "title": "API Reference",
@@ -2254,6 +2314,16 @@
     {
       "title": "With dividers",
       "id": "with-dividers"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "statcard": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
     },
     {
       "title": "API Reference",
@@ -2747,6 +2817,16 @@
     {
       "title": "Accessibility",
       "id": "accessibility"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "virtuallist": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
     },
     {
       "title": "API Reference",

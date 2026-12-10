@@ -50,11 +50,11 @@ const ringColor: Record<Color, string> = {
 };
 const iconColor: Record<Color, string> = {
   default: "text-default-600",
-  primary: "text-primary-600 dark:text-primary-400",
-  secondary: "text-secondary-600 dark:text-secondary-400",
-  success: "text-success-600 dark:text-success-400",
-  warning: "text-warning-600 dark:text-warning-400",
-  danger: "text-danger-600 dark:text-danger-400",
+  primary: "text-primary-600",
+  secondary: "text-secondary-600",
+  success: "text-success-600",
+  warning: "text-warning-600",
+  danger: "text-danger-600",
 };
 
 /** Events in order (activity feeds, order tracking, changelogs). An ordered list. */

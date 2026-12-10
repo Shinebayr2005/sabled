@@ -921,6 +921,40 @@
       "description": "`solid` for strong announcements, `flat` for quieter ones."
     }
   ],
+  "BarList": [
+    {
+      "name": "data",
+      "type": "BarListItem[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "string | number",
+      "required": false,
+      "description": "Colour for every bar (series slot 1-8 or CSS). Default slot 1."
+    },
+    {
+      "name": "format",
+      "type": "(v: number) => string",
+      "default": "(v) => v.toLocaleString()",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onItemClick",
+      "type": "(item: BarListItem) => void",
+      "required": false,
+      "description": "Called when a row is clicked (rows become buttons)."
+    },
+    {
+      "name": "sort",
+      "type": "\"none\" | \"desc\" | \"asc\"",
+      "default": "\"desc\"",
+      "required": false,
+      "description": "Sort by value. Default \"desc\"."
+    }
+  ],
   "Blockquote": [
     {
       "name": "cite",
@@ -3852,6 +3886,67 @@
       "description": ""
     }
   ],
+  "DonutChart": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": true,
+      "description": "Names the chart (also the table caption). Required."
+    },
+    {
+      "name": "data",
+      "type": "DonutSlice[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "format",
+      "type": "(v: number) => string",
+      "default": "(v) => v.toLocaleString()",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Centre text. Default the total, or the hovered slice."
+    },
+    {
+      "name": "legend",
+      "type": "\"none\" | \"right\" | \"bottom\"",
+      "default": "\"right\"",
+      "required": false,
+      "description": "Legend position. Default \"right\"."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "160",
+      "required": false,
+      "description": "Diameter in px. Default 160."
+    },
+    {
+      "name": "sublabel",
+      "type": "ReactNode",
+      "default": "Total",
+      "required": false,
+      "description": "Small text under the centre value. Default \"Total\"."
+    },
+    {
+      "name": "thickness",
+      "type": "number",
+      "required": false,
+      "description": "Ring width in px. Default size / 7."
+    },
+    {
+      "name": "variant",
+      "type": "\"donut\" | \"pie\"",
+      "default": "\"donut\"",
+      "required": false,
+      "description": "\"pie\" fills the centre."
+    }
+  ],
   "Drawer": [
     {
       "name": "onClose",
@@ -3913,7 +4008,7 @@
     },
     {
       "name": "placement",
-      "type": "\"left\" | \"right\" | \"top\" | \"bottom\"",
+      "type": "\"right\" | \"bottom\" | \"left\" | \"top\"",
       "default": "\"right\"",
       "required": false,
       "description": "The edge it slides in from."
@@ -4031,7 +4126,7 @@
     },
     {
       "name": "placement",
-      "type": "\"left\" | \"right\" | \"top\" | \"bottom\" | \"left-start\" | \"right-start\" | \"top-start\" | \"bottom-start\" | \"left-end\" | \"right-end\" | \"top-end\" | \"bottom-end\"",
+      "type": "\"right\" | \"bottom\" | \"left\" | \"top\" | \"right-start\" | \"bottom-start\" | \"left-start\" | \"top-start\" | \"right-end\" | \"bottom-end\" | \"left-end\" | \"top-end\"",
       "default": "\"bottom-start\"",
       "required": false,
       "description": "Preferred side; flips when there isn't room."
@@ -4440,7 +4535,7 @@
     },
     {
       "name": "position",
-      "type": "\"top-start\" | \"bottom-start\" | \"top-end\" | \"bottom-end\"",
+      "type": "\"bottom-start\" | \"top-start\" | \"bottom-end\" | \"top-end\"",
       "default": "\"bottom-end\"",
       "required": false,
       "description": ""
@@ -4520,7 +4615,7 @@
     },
     {
       "name": "position",
-      "type": "\"top-start\" | \"bottom-start\" | \"top-end\" | \"bottom-end\"",
+      "type": "\"bottom-start\" | \"top-start\" | \"bottom-end\" | \"top-end\"",
       "default": "\"bottom-end\"",
       "required": false,
       "description": ""
@@ -4594,7 +4689,7 @@
     },
     {
       "name": "position",
-      "type": "\"top-start\" | \"bottom-start\" | \"top-end\" | \"bottom-end\"",
+      "type": "\"bottom-start\" | \"top-start\" | \"bottom-end\" | \"top-end\"",
       "default": "\"bottom-end\"",
       "required": false,
       "description": ""
@@ -4831,7 +4926,7 @@
     },
     {
       "name": "placement",
-      "type": "\"left\" | \"right\" | \"top\" | \"bottom\" | \"left-start\" | \"right-start\" | \"top-start\" | \"bottom-start\" | \"left-end\" | \"right-end\" | \"top-end\" | \"bottom-end\"",
+      "type": "\"right\" | \"bottom\" | \"left\" | \"top\" | \"right-start\" | \"bottom-start\" | \"left-start\" | \"top-start\" | \"right-end\" | \"bottom-end\" | \"left-end\" | \"top-end\"",
       "default": "\"bottom\"",
       "required": false,
       "description": ""
@@ -4969,6 +5064,59 @@
       "type": "(index: number) => void",
       "required": false,
       "description": ""
+    }
+  ],
+  "InfiniteScroll": [
+    {
+      "name": "hasMore",
+      "type": "boolean",
+      "required": true,
+      "description": "More pages exist."
+    },
+    {
+      "name": "onLoadMore",
+      "type": "() => unknown",
+      "required": true,
+      "description": "Load the next page. Return a promise; no new call starts until it settles."
+    },
+    {
+      "name": "endMessage",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown once there is nothing more."
+    },
+    {
+      "name": "errorMessage",
+      "type": "ReactNode",
+      "default": "Couldn't load more.",
+      "required": false,
+      "description": "Shown when onLoadMore rejects; the button retries."
+    },
+    {
+      "name": "loader",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown while loading. Default a small spinner."
+    },
+    {
+      "name": "loadMoreText",
+      "type": "string",
+      "default": "Load more",
+      "required": false,
+      "description": "Text of the fallback \"Load more\" button (for keyboard users and when loading failed). Default \"Load more\"."
+    },
+    {
+      "name": "root",
+      "type": "() => Element | null",
+      "required": false,
+      "description": "The scroll container, if not the page."
+    },
+    {
+      "name": "threshold",
+      "type": "number",
+      "default": "200",
+      "required": false,
+      "description": "Start loading this many px before the end. Default 200."
     }
   ],
   "Input": [
@@ -5346,6 +5494,21 @@
       "description": ""
     }
   ],
+  "Masonry": [
+    {
+      "name": "columns",
+      "type": "number | Record<number, number>",
+      "required": false,
+      "description": "Number of columns, or a map from minimum container width (px) to columns, e.g. { 0: 1, 480: 2, 768: 3 }. Default { 0: 1, 480: 2, 768: 3, 1024: 4 }."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "default": "16",
+      "required": false,
+      "description": "Gap in px. Default 16."
+    }
+  ],
   "Mentions": [
     {
       "name": "classNames",
@@ -5670,7 +5833,7 @@
     },
     {
       "name": "position",
-      "type": "\"top-right\" | \"top-left\" | \"bottom-right\" | \"bottom-left\" | \"top\" | \"bottom\"",
+      "type": "\"top-right\" | \"top-left\" | \"bottom-right\" | \"bottom-left\" | \"bottom\" | \"top\"",
       "default": "\"top-right\"",
       "required": false,
       "description": ""
@@ -7094,7 +7257,7 @@
     },
     {
       "name": "placement",
-      "type": "\"left\" | \"right\" | \"top\" | \"bottom\" | \"left-start\" | \"right-start\" | \"top-start\" | \"bottom-start\" | \"left-end\" | \"right-end\" | \"top-end\" | \"bottom-end\"",
+      "type": "\"right\" | \"bottom\" | \"left\" | \"top\" | \"right-start\" | \"bottom-start\" | \"left-start\" | \"top-start\" | \"right-end\" | \"bottom-end\" | \"left-end\" | \"top-end\"",
       "default": "\"top\"",
       "required": false,
       "description": ""
@@ -7180,7 +7343,7 @@
     },
     {
       "name": "placement",
-      "type": "\"left\" | \"right\" | \"top\" | \"bottom\" | \"left-start\" | \"right-start\" | \"top-start\" | \"bottom-start\" | \"left-end\" | \"right-end\" | \"top-end\" | \"bottom-end\"",
+      "type": "\"right\" | \"bottom\" | \"left\" | \"top\" | \"right-start\" | \"bottom-start\" | \"left-start\" | \"top-start\" | \"right-end\" | \"bottom-end\" | \"left-end\" | \"top-end\"",
       "default": "\"bottom\"",
       "required": false,
       "description": "Preferred side; flips when there isn't room."
@@ -7853,7 +8016,7 @@
     },
     {
       "name": "onReachEdge",
-      "type": "(edge: \"start\" | \"end\" | \"top\" | \"bottom\") => void",
+      "type": "(edge: \"start\" | \"end\" | \"bottom\" | \"top\") => void",
       "required": false,
       "description": "Called when scrolling reaches an edge."
     },
@@ -8274,7 +8437,7 @@
     },
     {
       "name": "placement",
-      "type": "\"auto\" | \"top\" | \"bottom\"",
+      "type": "\"auto\" | \"bottom\" | \"top\"",
       "default": "\"auto\"",
       "required": false,
       "description": ""
@@ -8585,6 +8748,106 @@
       "description": "Controlled value: a number, or `[start, end]` for a range."
     }
   ],
+  "DragHandle": [
+    {
+      "name": "aria-describedby",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "aria-pressed",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "data-sortable-handle",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onKeyDown",
+      "type": "(e: KeyboardEvent<Element>) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onPointerDown",
+      "type": "(e: PointerEvent<Element>) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "role",
+      "type": "\"button\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "tabIndex",
+      "type": "0",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "SortableList": [
+    {
+      "name": "getKey",
+      "type": "(item: T) => Key",
+      "required": true,
+      "description": "Stable key per item."
+    },
+    {
+      "name": "items",
+      "type": "T[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "onReorder",
+      "type": "(items: T[]) => void",
+      "required": true,
+      "description": "Called with the new order."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "required": false,
+      "description": "Gap between rows in px. Default 8."
+    },
+    {
+      "name": "getLabel",
+      "type": "(item: T) => string",
+      "required": false,
+      "description": "Short name used in announcements and the handle label. Default String(item)."
+    }
+  ],
   "Space": [
     {
       "name": "align",
@@ -8618,6 +8881,68 @@
       "default": "true",
       "required": false,
       "description": "Wrap onto more lines when there is no room (horizontal). On by default."
+    }
+  ],
+  "Sparkline": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": true,
+      "description": "Names the trend for screen readers, e.g. \"Revenue, last 12 weeks\". Required."
+    },
+    {
+      "name": "data",
+      "type": "number[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "area",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Fill under the line. Default true."
+    },
+    {
+      "name": "color",
+      "type": "string | number",
+      "required": false,
+      "description": "Series slot 1-8 or a CSS colour. Default slot 1."
+    },
+    {
+      "name": "format",
+      "type": "(v: number) => string",
+      "default": "(v) => v.toLocaleString()",
+      "required": false,
+      "description": "Format values in the summary and tooltip."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "default": "32",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Show the value under the pointer. Default true."
+    },
+    {
+      "name": "showLast",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Dot on the last value. Default true."
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "default": "120",
+      "required": false,
+      "description": "Px. Default 120 × 32."
     }
   ],
   "Spinner": [
@@ -8844,6 +9169,57 @@
       "default": "false",
       "required": false,
       "description": "Let a horizontal stack wrap onto more lines."
+    }
+  ],
+  "StatCard": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": true,
+      "description": "What is measured, e.g. \"Revenue\"."
+    },
+    {
+      "name": "value",
+      "type": "ReactNode",
+      "required": true,
+      "description": "The headline number, already formatted (use NumberFormatter for money and percent)."
+    },
+    {
+      "name": "delta",
+      "type": "number",
+      "required": false,
+      "description": "Change vs the previous period, in percent (e.g. 12.5 or -3)."
+    },
+    {
+      "name": "deltaLabel",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Text after the delta, e.g. \"vs last month\"."
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Extra content at the bottom (a link, a progress bar)."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "invertDelta",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "A fall is good (costs, errors, churn)."
+    },
+    {
+      "name": "trend",
+      "type": "number[]",
+      "required": false,
+      "description": "Values for a sparkline under the number."
     }
   ],
   "Countdown": [
@@ -10101,7 +10477,7 @@
     },
     {
       "name": "mode",
-      "type": "\"left\" | \"right\" | \"alternate\"",
+      "type": "\"right\" | \"left\" | \"alternate\"",
       "default": "\"left\"",
       "required": false,
       "description": "`left` (default), `right`, or `alternate` sides."
@@ -10378,7 +10754,7 @@
     },
     {
       "name": "placement",
-      "type": "\"left\" | \"right\" | \"top\" | \"bottom\"",
+      "type": "\"right\" | \"bottom\" | \"left\" | \"top\"",
       "default": "\"top\"",
       "required": false,
       "description": ""
@@ -10902,6 +11278,60 @@
       "default": "\"dropzone\"",
       "required": false,
       "description": "A large drop area, or a compact button."
+    }
+  ],
+  "VirtualList": [
+    {
+      "name": "children",
+      "type": "(index: number) => ReactNode",
+      "required": true,
+      "description": "Renders one item."
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "required": true,
+      "description": "Number of items."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "default": "0",
+      "required": false,
+      "description": "Gap between items in px."
+    },
+    {
+      "name": "getKey",
+      "type": "(index: number) => Key",
+      "required": false,
+      "description": "Stable key per index. Default the index."
+    },
+    {
+      "name": "height",
+      "type": "string | number",
+      "default": "400",
+      "required": false,
+      "description": "Height of the scroll box (px or CSS). Default 400."
+    },
+    {
+      "name": "itemHeight",
+      "type": "number | (index: number) => number",
+      "default": "40",
+      "required": false,
+      "description": "Item height in px, or an estimate per index. Real heights are measured as items render. Default 40."
+    },
+    {
+      "name": "onEndReached",
+      "type": "() => void",
+      "required": false,
+      "description": "Called when the last item comes into view (for loading more)."
+    },
+    {
+      "name": "overscan",
+      "type": "number",
+      "default": "6",
+      "required": false,
+      "description": "Extra items rendered above and below the visible ones. Default 6."
     }
   ],
   "VisuallyHidden": [

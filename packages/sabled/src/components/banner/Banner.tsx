@@ -34,11 +34,11 @@ const solid: Record<Color, string> = {
 };
 const flat: Record<Color, string> = {
   default: "bg-default-100 text-foreground",
-  primary: "bg-primary-50 text-primary-800 dark:bg-primary/15 dark:text-primary-200",
-  secondary: "bg-secondary-50 text-secondary-800 dark:bg-secondary/15 dark:text-secondary-200",
-  success: "bg-success-50 text-success-800 dark:bg-success/15 dark:text-success-200",
-  warning: "bg-warning-50 text-warning-800 dark:bg-warning/15 dark:text-warning-200",
-  danger: "bg-danger-50 text-danger-800 dark:bg-danger/15 dark:text-danger-200",
+  primary: "bg-primary-50 text-primary-800",
+  secondary: "bg-secondary-50 text-secondary-800",
+  success: "bg-success-50 text-success-800",
+  warning: "bg-warning-50 text-warning-800",
+  danger: "bg-danger-50 text-danger-800",
 };
 
 /** A full-width notice across the top of a page (announcements, outages, cookie notes). */

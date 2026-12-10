@@ -136,6 +136,12 @@ export const groups: DocGroup[] = [
         "The frame of an app: header, sidebar, content, aside and footer, responsive.",
         () => import("./pages/components/AppShellDocs"),
       ),
+      c(
+        "masonry",
+        "Masonry",
+        "Cards of different heights packed into columns, in order.",
+        () => import("./pages/components/MasonryDocs"),
+      ),
     ],
   },
   {
@@ -446,6 +452,48 @@ export const groups: DocGroup[] = [
   {
     title: "Data display",
     pages: [
+      c(
+        "stat-card",
+        "StatCard",
+        "A KPI tile with a big number, change and trend.",
+        () => import("./pages/components/StatCardDocs"),
+      ),
+      c(
+        "sparkline",
+        "Sparkline",
+        "A tiny trend line for tables, text and cards.",
+        () => import("./pages/components/SparklineDocs"),
+      ),
+      c(
+        "bar-list",
+        "BarList",
+        "Ranked horizontal bars with labels: top pages, countries.",
+        () => import("./pages/components/BarListDocs"),
+      ),
+      c(
+        "donut-chart",
+        "DonutChart",
+        "Parts of a whole as a ring, with legend and data table.",
+        () => import("./pages/components/DonutChartDocs"),
+      ),
+      c(
+        "virtual-list",
+        "VirtualList",
+        "Render only what is in view: 100,000 rows stay fast.",
+        () => import("./pages/components/VirtualListDocs"),
+      ),
+      c(
+        "infinite-scroll",
+        "InfiniteScroll",
+        "Load the next page as the end comes into view.",
+        () => import("./pages/components/InfiniteScrollDocs"),
+      ),
+      c(
+        "sortable-list",
+        "SortableList",
+        "Reorder by drag or keyboard, with announcements.",
+        () => import("./pages/components/SortableListDocs"),
+      ),
       c(
         "card",
         "Card",

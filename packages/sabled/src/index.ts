@@ -104,6 +104,14 @@ export * from "./components/toolbar";
 export * from "./components/pill";
 export * from "./components/number-formatter";
 export * from "./components/relative-time";
+export * from "./components/virtual-list";
+export * from "./components/infinite-scroll";
+export * from "./components/masonry";
+export * from "./components/sortable-list";
+export * from "./components/sparkline";
+export * from "./components/bar-list";
+export * from "./components/donut-chart";
+export * from "./components/stat-card";
 
 // Data display
 export * from "./components/avatar";

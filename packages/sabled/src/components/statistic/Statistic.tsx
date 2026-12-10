@@ -124,8 +124,8 @@ const Statistic = forwardRef<HTMLDivElement, StatisticProps>(
                 trend === 0
                   ? "bg-default-100 text-default-700"
                   : good
-                    ? "bg-success/15 text-success-700 dark:text-success-400"
-                    : "bg-danger/15 text-danger-700 dark:text-danger-400",
+                    ? "bg-success/15 text-success-700"
+                    : "bg-danger/15 text-danger-700",
               )}
             >
               <span aria-hidden>{trend > 0 ? "↑" : trend < 0 ? "↓" : "→"}</span>
