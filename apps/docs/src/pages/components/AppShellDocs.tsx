@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { AppShell, Button, Link } from "sabled";
+import { AppShell, Burger, Menu } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { I } from "../../components/navIcons";
 
 const AppShellDocs = () => {
   const [open, setOpen] = useState(false);
@@ -17,8 +18,9 @@ const AppShellDocs = () => {
           code={`const [open, setOpen] = useState(false);
 
 <AppShell
-  header={<Header onMenu={() => setOpen((o) => !o)} />}
-  sidebar={<Nav />}
+  header={<Burger open={open} onOpenChange={setOpen} />}
+  sidebar={<Menu items={items} collapsed={collapsed} />}
+  sidebarCollapsed={collapsed}
   sidebarOpen={open}
   onSidebarOpenChange={setOpen}
 >
@@ -31,30 +33,30 @@ const AppShellDocs = () => {
               height="24rem"
               header={
                 <div className="flex w-full items-center gap-2 px-3">
-                  <Button
+                  <Burger
                     size="sm"
-                    variant="ghost"
-                    onClick={() =>
+                    aria-label="Toggle navigation"
+                    open={open}
+                    onOpenChange={() =>
                       window.innerWidth < 768 ? setOpen((o) => !o) : setCollapsed((c) => !c)
                     }
-                  >
-                    ☰
-                  </Button>
+                  />
                   <strong className="text-sm">Acme</strong>
                 </div>
               }
               sidebar={
-                <div className="flex flex-col gap-1 p-2 text-sm">
-                  {["Dashboard", "Projects", "Team", "Settings"].map((n) => (
-                    <Link
-                      key={n}
-                      href={`#${n}`}
-                      color="foreground"
-                      className="rounded-md px-2 py-1.5 hover:bg-sunken"
-                    >
-                      {collapsed ? n[0] : n}
-                    </Link>
-                  ))}
+                <div className="p-1">
+                  <Menu
+                    collapsed={collapsed && !open}
+                    defaultSelectedKey="home"
+                    onSelectedKeyChange={() => setOpen(false)}
+                    items={[
+                      { key: "home", label: "Dashboard", icon: I.home, href: "#" },
+                      { key: "projects", label: "Projects", icon: I.folder, href: "#" },
+                      { key: "reports", label: "Reports", icon: I.chart, href: "#" },
+                      { key: "settings", label: "Settings", icon: I.gear, href: "#" },
+                    ]}
+                  />
                 </div>
               }
               sidebarCollapsed={collapsed}

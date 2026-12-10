@@ -2,7 +2,6 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
 import { cx } from "../../utils/cx";
-import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
 import Drawer from "../drawer/Drawer";
 
@@ -20,7 +19,7 @@ export interface SidebarProps extends React.HTMLAttributes<HTMLElement> {
   collapsed?: boolean;
   defaultCollapsed?: boolean;
   onCollapsedChange?: (collapsed: boolean) => void;
-  /** Show the round collapse toggle on the edge. Default true. */
+  /** Show the collapse toggle in the header row. Default true. */
   collapsible?: boolean;
   /** Width when open (CSS length). Default "16rem". */
   width?: string;
@@ -65,55 +64,95 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(
       defaultCollapsed,
       onCollapsedChange,
     );
-    const centre = collapsed ? "flex flex-col items-center" : undefined;
-    const body = (rail: boolean) => (
-      <>
-        {header && (
-          <div className={cx("shrink-0 p-3", !rail && centre, classNames?.header)}>{header}</div>
+    const toggle = (
+      <button
+        type="button"
+        aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+        aria-expanded={!collapsed}
+        title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+        onClick={() => setCollapsed(!collapsed)}
+        className={cx(
+          "group/toggle inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-default-500 transition-[color,background-color,scale] duration-150 hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus active:scale-90",
+          classNames?.toggle,
         )}
-        <div
-          className={cx(
-            "min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-2 py-2",
-            !rail && centre,
-            classNames?.content,
-          )}
+      >
+        {/* panel icon: the bar slides to show which way it will go */}
+        <svg
+          viewBox="0 0 20 20"
+          width="18"
+          height="18"
+          fill="none"
+          aria-hidden
+          className="rtl:-scale-x-100"
         >
-          {children}
-        </div>
-        {footer && (
+          <rect
+            x="2.75"
+            y="3.75"
+            width="14.5"
+            height="12.5"
+            rx="2.5"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M7.5 4v12"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            className="transition-transform duration-200 ease-out group-hover/toggle:translate-x-px"
+          />
+          <path
+            d={collapsed ? "M11 8.25 12.75 10 11 11.75" : "M13 8.25 11.25 10 13 11.75"}
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>
+    );
+    const body = (rail: boolean) => {
+      const narrow = collapsed && !rail;
+      const showToggle = collapsible && !rail;
+      return (
+        <>
+          {(header || showToggle) && (
+            <div
+              className={cx(
+                "flex shrink-0 gap-2 py-3 transition-[padding] duration-200",
+                narrow
+                  ? "flex-col items-start ps-[calc(50%-1rem)] pe-0"
+                  : "items-center justify-between px-3",
+                classNames?.header,
+              )}
+            >
+              {header && <div className={cx("min-w-0", !narrow && "flex-1")}>{header}</div>}
+              {showToggle && toggle}
+            </div>
+          )}
           <div
             className={cx(
-              "flex shrink-0 flex-col gap-2 border-t border-default-200 p-2",
-              !rail && collapsed && "items-center",
-              classNames?.footer,
+              "min-h-0 flex-1 overflow-x-hidden overflow-y-auto py-2",
+              "px-2",
+              classNames?.content,
             )}
           >
-            {footer}
+            {children}
           </div>
-        )}
-        {collapsible && !rail && (
-          <button
-            type="button"
-            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            aria-expanded={!collapsed}
-            onClick={() => setCollapsed(!collapsed)}
-            className={cx(
-              "absolute -end-3 top-5 z-10 flex size-6 items-center justify-center rounded-full border border-default-200 bg-content1 text-default-600 shadow-sm transition-[color,background-color,scale] hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus active:scale-90",
-              classNames?.toggle,
-            )}
-          >
-            <Icon
-              name="chevronLeft"
-              size={14}
+          {footer && (
+            <div
               className={cx(
-                "shrink-0 transition-transform duration-200",
-                collapsed ? "rotate-180 rtl:rotate-0" : "rtl:rotate-180",
+                "flex shrink-0 flex-col gap-2 border-t border-default-200 py-2",
+                "transition-[padding] duration-200",
+                narrow ? "items-start ps-[calc(50%-1rem)] pe-0" : "px-3",
+                classNames?.footer,
               )}
-            />
-          </button>
-        )}
-      </>
-    );
+            >
+              {footer}
+            </div>
+          )}
+        </>
+      );
+    };
     return (
       <>
         <aside
@@ -121,7 +160,7 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(
           aria-label={ariaLabel}
           data-collapsed={collapsed || undefined}
           className={cx(
-            "sb relative hidden h-full shrink-0 flex-col border-e border-default-200 bg-content1 transition-[width] duration-200 motion-reduce:transition-none md:flex",
+            "sb hidden h-full shrink-0 flex-col border-e border-default-200 bg-content1 transition-[width] duration-200 motion-reduce:transition-none md:flex",
             className,
             classNames?.base,
           )}

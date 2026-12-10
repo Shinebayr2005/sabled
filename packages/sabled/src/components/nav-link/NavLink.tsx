@@ -82,7 +82,7 @@ const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(
     const id = useId();
     const nested = children != null && children !== false;
     const row = cx(
-      "sb group flex w-full items-center gap-3 rounded-lg py-2 text-start text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-focus",
+      "sb group flex w-full items-center gap-3 rounded-lg py-2 text-start text-sm transition-[padding,background-color,color] duration-200 outline-none focus-visible:ring-2 focus-visible:ring-focus",
       active
         ? variant === "filled"
           ? filled[color]
@@ -90,7 +90,9 @@ const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(
             ? "font-semibold text-foreground"
             : light[color]
         : "text-default-700 hover:bg-default-100 hover:text-foreground",
-      compact ? "justify-center px-2" : "px-3",
+      // compact keeps the icon left-aligned but pads it to the middle, so a
+      // collapsing sidebar glides it there instead of snapping
+      compact ? "overflow-hidden ps-[calc(50%-9px)] pe-0" : "px-3",
       active && "font-medium",
       disabled && "pointer-events-none opacity-50",
       className,
@@ -98,7 +100,12 @@ const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(
     const inside = (
       <>
         {icon && <span className="flex shrink-0 [&>svg]:size-[18px]">{icon}</span>}
-        <span className="flex min-w-0 flex-1 flex-col">
+        <span
+          className={cx(
+            "flex min-w-0 flex-1 flex-col transition-opacity duration-150",
+            compact && "opacity-0",
+          )}
+        >
           <span className="truncate">{label}</span>
           {description && (
             <span
@@ -111,8 +118,8 @@ const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(
             </span>
           )}
         </span>
-        {end}
-        {nested && (
+        {!compact && end}
+        {nested && !compact && (
           <Icon
             name="chevronRight"
             size={14}

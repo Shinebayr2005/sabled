@@ -93,7 +93,7 @@ const Menu = forwardRef<HTMLElement, MenuProps>(
       return (
         <li key={it.key}>
           <NavLink
-            label={collapsed ? <span className="sr-only">{it.label}</span> : it.label}
+            label={it.label}
             icon={it.icon}
             href={nested ? undefined : it.href}
             end={collapsed ? undefined : it.end}

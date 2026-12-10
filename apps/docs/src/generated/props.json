@@ -8757,7 +8757,7 @@
       "type": "boolean",
       "default": "true",
       "required": false,
-      "description": "Show the round collapse toggle on the edge. Default true."
+      "description": "Show the collapse toggle in the header row. Default true."
     },
     {
       "name": "defaultCollapsed",

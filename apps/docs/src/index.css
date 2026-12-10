@@ -842,3 +842,46 @@ a:focus-visible > .sabled-mark .mark-eyes {
   animation: none;
   mix-blend-mode: normal;
 }
+
+/* Search dialog: quick scale-in, quicker fade-out */
+.search-backdrop {
+  animation: search-fade 180ms ease-out both;
+}
+.search-panel {
+  animation: search-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: 50% 0;
+}
+.search-root[data-closing] .search-backdrop {
+  animation: search-fade 140ms ease-in reverse both;
+}
+.search-root[data-closing] .search-panel {
+  animation: search-out 140ms ease-in both;
+}
+@keyframes search-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes search-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+}
+@keyframes search-out {
+  to {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .search-backdrop,
+  .search-panel,
+  .search-root[data-closing] .search-backdrop,
+  .search-root[data-closing] .search-panel {
+    animation-duration: 1ms;
+  }
+}
+.search-root[data-closing] {
+  pointer-events: none;
+}

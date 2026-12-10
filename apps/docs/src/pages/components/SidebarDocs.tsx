@@ -31,7 +31,7 @@ const SidebarDocs = () => {
                 </div>
               }
               footer={
-                <div className="flex items-center gap-2 px-1">
+                <div className="flex items-center gap-2">
                   <Avatar size="sm" name="Ana Bat" />
                   {!collapsed && <span className="text-sm">Ana Bat</span>}
                 </div>

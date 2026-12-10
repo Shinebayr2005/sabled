@@ -1,4 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useT, type UiKey } from "../i18n";
 import searchIndex from "../generated/search.json";
 import generatedProps from "../generated/props.json";
@@ -87,6 +88,9 @@ const isMac = () => /Mac|iPhone|iPad/.test(navigator.platform);
 const Search = () => {
   const t = useT();
   const [open, setOpen] = useState(false);
+  // stays mounted while the close animation plays
+  const [mounted, setMounted] = useState(false);
+  if (open && !mounted) setMounted(true);
   const shortcut = useMemo(() => (isMac() ? "⌘K" : "Ctrl K"), []);
 
   useEffect(() => {
@@ -120,12 +124,28 @@ const Search = () => {
           {shortcut}
         </kbd>
       </button>
-      {open && <SearchDialog onClose={() => setOpen(false)} />}
+      {mounted &&
+        createPortal(
+          <SearchDialog
+            open={open}
+            onClose={() => setOpen(false)}
+            onExited={() => setMounted(false)}
+          />,
+          document.body,
+        )}
     </>
   );
 };
 
-const SearchDialog = ({ onClose }: { onClose: () => void }) => {
+const SearchDialog = ({
+  open,
+  onClose,
+  onExited,
+}: {
+  open: boolean;
+  onClose: () => void;
+  onExited: () => void;
+}) => {
   const t = useT();
   const entries = useMemo(() => buildEntries(), []);
   const [query, setQuery] = useState("");
@@ -152,16 +172,22 @@ const SearchDialog = ({ onClose }: { onClose: () => void }) => {
     .filter((g) => g.items.length);
   const flat = grouped.flatMap((g) => g.items);
 
+  // while open: focus the input, lock page scroll (keeping the scrollbar's
+  // space), and give focus back as soon as it starts closing
   useEffect(() => {
+    if (!open) return;
     restoreRef.current = document.activeElement as HTMLElement;
     inputRef.current?.focus();
-    const prev = document.body.style.overflow;
+    const { overflow, paddingRight } = document.body.style;
+    const gap = window.innerWidth - document.documentElement.clientWidth;
     document.body.style.overflow = "hidden";
+    if (gap) document.body.style.paddingRight = `${gap}px`;
     return () => {
-      document.body.style.overflow = prev;
-      restoreRef.current?.focus?.();
+      document.body.style.overflow = overflow;
+      document.body.style.paddingRight = paddingRight;
+      restoreRef.current?.focus?.({ preventScroll: true });
     };
-  }, []);
+  }, [open]);
 
   useEffect(() => {
     listRef.current
@@ -169,6 +195,15 @@ const SearchDialog = ({ onClose }: { onClose: () => void }) => {
       ?.scrollIntoView({ block: "nearest" });
   }, [active]);
 
+  // a fresh open (Ctrl+K while closing) starts clean
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setQuery("");
+      setActive(0);
+    }
+  }
   const go = (entry: Entry | undefined) => {
     if (!entry) return;
     onClose();
@@ -200,9 +235,15 @@ const SearchDialog = ({ onClose }: { onClose: () => void }) => {
   const optionId = (i: number) => `${listId}-${i}`;
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-start justify-center px-4 pt-[12vh]">
+    <div
+      className="search-root fixed inset-0 z-[70] flex items-start justify-center px-4 pt-[12vh]"
+      data-closing={open ? undefined : ""}
+      onAnimationEnd={(e) => {
+        if (!open && (e.target as HTMLElement).classList.contains("search-panel")) onExited();
+      }}
+    >
       <div
-        className="absolute inset-0 bg-black/40 backdrop-blur-[2px]"
+        className="search-backdrop absolute inset-0 bg-black/50 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -210,7 +251,7 @@ const SearchDialog = ({ onClose }: { onClose: () => void }) => {
         role="dialog"
         aria-modal="true"
         aria-label={t("search.label")}
-        className="relative flex max-h-[min(36rem,76vh)] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-line bg-panel shadow-2xl"
+        className="search-panel relative flex max-h-[min(36rem,76vh)] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-line bg-panel shadow-2xl"
       >
         <div className="flex items-center gap-3 border-b border-line px-4">
           <SearchIcon size={18} className="shrink-0 text-ink-faint" />
