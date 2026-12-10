@@ -78,7 +78,11 @@ const AngleSlider = forwardRef<HTMLDivElement, AngleSliderProps>(
     return (
       <div
         ref={ref}
-        className={cx("sb inline-flex", disabled && "pointer-events-none opacity-50", className)}
+        className={cx(
+          "sb inline-flex select-none",
+          disabled && "pointer-events-none opacity-50",
+          className,
+        )}
         style={style}
         {...props}
       >
@@ -125,7 +129,7 @@ const AngleSlider = forwardRef<HTMLDivElement, AngleSliderProps>(
             const next = set(d);
             onValueCommit?.(next);
           }}
-          className="relative cursor-pointer touch-none rounded-full border border-default-200 bg-default-100 outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="relative cursor-pointer touch-none rounded-full border select-none border-default-200 bg-default-100 outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           style={{ width: size, height: size }}
         >
           {marks &&

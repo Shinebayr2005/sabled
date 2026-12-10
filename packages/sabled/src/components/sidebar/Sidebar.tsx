@@ -20,7 +20,7 @@ export interface SidebarProps extends React.HTMLAttributes<HTMLElement> {
   collapsed?: boolean;
   defaultCollapsed?: boolean;
   onCollapsedChange?: (collapsed: boolean) => void;
-  /** Show the collapse toggle at the bottom. Default true. */
+  /** Show the round collapse toggle on the edge. Default true. */
   collapsible?: boolean;
   /** Width when open (CSS length). Default "16rem". */
   width?: string;
@@ -65,44 +65,52 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(
       defaultCollapsed,
       onCollapsedChange,
     );
+    const centre = collapsed ? "flex flex-col items-center" : undefined;
     const body = (rail: boolean) => (
       <>
-        {header && <div className={cx("shrink-0 p-3", classNames?.header)}>{header}</div>}
-        <div className={cx("min-h-0 flex-1 overflow-y-auto px-2 py-2", classNames?.content)}>
+        {header && (
+          <div className={cx("shrink-0 p-3", !rail && centre, classNames?.header)}>{header}</div>
+        )}
+        <div
+          className={cx(
+            "min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-2 py-2",
+            !rail && centre,
+            classNames?.content,
+          )}
+        >
           {children}
         </div>
-        {(footer || (collapsible && !rail)) && (
+        {footer && (
           <div
             className={cx(
               "flex shrink-0 flex-col gap-2 border-t border-default-200 p-2",
+              !rail && collapsed && "items-center",
               classNames?.footer,
             )}
           >
             {footer}
-            {collapsible && !rail && (
-              <button
-                type="button"
-                aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-                aria-expanded={!collapsed}
-                onClick={() => setCollapsed(!collapsed)}
-                className={cx(
-                  "hidden items-center gap-2 rounded-lg py-2 text-sm text-default-600 hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus md:flex",
-                  collapsed ? "justify-center px-2" : "px-3",
-                  classNames?.toggle,
-                )}
-              >
-                <Icon
-                  name="chevronLeft"
-                  size={16}
-                  className={cx(
-                    "shrink-0 transition-transform",
-                    collapsed ? "rotate-180 rtl:rotate-0" : "rtl:rotate-180",
-                  )}
-                />
-                {!collapsed && <span>Collapse</span>}
-              </button>
-            )}
           </div>
+        )}
+        {collapsible && !rail && (
+          <button
+            type="button"
+            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            aria-expanded={!collapsed}
+            onClick={() => setCollapsed(!collapsed)}
+            className={cx(
+              "absolute -end-3 top-5 z-10 flex size-6 items-center justify-center rounded-full border border-default-200 bg-content1 text-default-600 shadow-sm transition-[color,background-color,scale] hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus active:scale-90",
+              classNames?.toggle,
+            )}
+          >
+            <Icon
+              name="chevronLeft"
+              size={14}
+              className={cx(
+                "shrink-0 transition-transform duration-200",
+                collapsed ? "rotate-180 rtl:rotate-0" : "rtl:rotate-180",
+              )}
+            />
+          </button>
         )}
       </>
     );
@@ -113,7 +121,7 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(
           aria-label={ariaLabel}
           data-collapsed={collapsed || undefined}
           className={cx(
-            "sb hidden h-full shrink-0 flex-col border-e border-default-200 bg-content1 transition-[width] duration-200 motion-reduce:transition-none md:flex",
+            "sb relative hidden h-full shrink-0 flex-col border-e border-default-200 bg-content1 transition-[width] duration-200 motion-reduce:transition-none md:flex",
             className,
             classNames?.base,
           )}

@@ -28,6 +28,50 @@ const BarListDocs = () => (
         </div>
       </Example>
     </Section>
+    <Section title="Variants and colours">
+      <p className="mb-4 text-sm text-ink-muted">
+        <code>variant="line"</code> puts the label above a thin bar. Pick one <code>color</code>, or
+        a <code>palette</code>: the categorical hues, shades of a theme colour, or your own array.{" "}
+        <code>showPercent</code> adds each row's share.
+      </p>
+      <Example
+        className="w-full"
+        code={`<BarList variant="line" palette="categorical" showPercent data={langs} />
+<BarList palette="primary" data={countries} />
+<BarList color="#e11d48" data={plans} />`}
+      >
+        <div className="grid w-full gap-8 md:grid-cols-3">
+          <BarList
+            variant="line"
+            palette="categorical"
+            showPercent
+            data={[
+              { name: "TypeScript", value: 62 },
+              { name: "JavaScript", value: 24 },
+              { name: "CSS", value: 10 },
+              { name: "Other", value: 4 },
+            ]}
+          />
+          <BarList
+            palette="primary"
+            data={[
+              { name: "Mongolia", value: 3400 },
+              { name: "Japan", value: 2100 },
+              { name: "Germany", value: 1500 },
+              { name: "Brazil", value: 800 },
+            ]}
+          />
+          <BarList
+            color="#e11d48"
+            data={[
+              { name: "Free", value: 920 },
+              { name: "Pro", value: 410 },
+              { name: "Team", value: 130 },
+            ]}
+          />
+        </div>
+      </Example>
+    </Section>
     <Section title="API Reference">
       <PropTable of="BarList" />
     </Section>

@@ -112,6 +112,8 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
     startOfDay(range?.start ?? selected ?? defaultMonth ?? today),
   );
   const gridRef = useRef<HTMLTableElement>(null);
+  // "days" is the month grid; the title opens a month, then a year chooser
+  const [view, setView] = useState<"days" | "months" | "years">("days");
   const moveFocus = useRef(autoFocus);
   const weekStart = firstDayOfWeek ?? weekStartOf(locale);
 
@@ -209,6 +211,8 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
     day: "numeric",
   });
   const weekdayShort = new Intl.DateTimeFormat(locale, { weekday: "short" });
+  const monthShort = new Intl.DateTimeFormat(locale, { month: "short" });
+  const yearsFrom = focused.getFullYear() - (focused.getFullYear() % 12);
   const weekdayLong = new Intl.DateTimeFormat(locale, { weekday: "long" });
   // any week will do for the header names: start from a known Sunday
   const header = Array.from({ length: 7 }, (_, i) => new Date(2023, 0, 1 + ((weekStart + i) % 7)));
@@ -232,112 +236,227 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
       <div className="flex items-center justify-between">
         <button
           type="button"
-          aria-label="Previous month"
-          disabled={prevDisabled}
-          onClick={() => go(prevMonth, false)}
+          aria-label={
+            view === "days"
+              ? "Previous month"
+              : view === "months"
+                ? "Previous year"
+                : "Previous years"
+          }
+          disabled={view === "days" ? prevDisabled : isDisabled}
+          onClick={() =>
+            view === "days"
+              ? go(prevMonth, false)
+              : go(addMonths(focused, view === "months" ? -12 : -144), false)
+          }
           className={navButton}
         >
           <Arrow dir="prev" />
         </button>
         <h2 aria-live="polite" className="m-0 text-small font-semibold text-foreground">
-          {monthLabel}
+          <button
+            type="button"
+            disabled={isDisabled}
+            aria-label={
+              view === "days"
+                ? `${monthLabel}, choose month and year`
+                : view === "months"
+                  ? `${focused.getFullYear()}, choose year`
+                  : "Back to days"
+            }
+            onClick={() =>
+              setView(view === "days" ? "months" : view === "months" ? "years" : "days")
+            }
+            className="inline-flex h-8 items-center gap-1 rounded-lg px-2 transition-colors hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-focus"
+          >
+            {view === "days"
+              ? monthLabel
+              : view === "months"
+                ? focused.getFullYear()
+                : `${yearsFrom} – ${yearsFrom + 11}`}
+            <svg
+              viewBox="0 0 16 16"
+              width="12"
+              height="12"
+              fill="none"
+              aria-hidden
+              className={cx(
+                "text-default-500 transition-transform duration-200",
+                view !== "days" && "rotate-180",
+              )}
+            >
+              <path
+                d="M4 6l4 4 4-4"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
         </h2>
         <button
           type="button"
-          aria-label="Next month"
-          disabled={nextDisabled}
-          onClick={() => go(nextMonth, false)}
+          aria-label={
+            view === "days" ? "Next month" : view === "months" ? "Next year" : "Next years"
+          }
+          disabled={view === "days" ? nextDisabled : isDisabled}
+          onClick={() =>
+            view === "days"
+              ? go(nextMonth, false)
+              : go(addMonths(focused, view === "months" ? 12 : 144), false)
+          }
           className={navButton}
         >
           <Arrow dir="next" />
         </button>
       </div>
-      <table ref={gridRef} role="grid" aria-label={monthLabel} className="w-full border-collapse">
-        <thead>
-          <tr>
-            {header.map((d) => (
-              <th
-                key={d.getDay()}
-                scope="col"
-                abbr={weekdayLong.format(d)}
-                className="pb-1 text-center text-tiny font-medium text-default-500"
+      {view !== "days" && (
+        <div
+          key={view + (view === "months" ? focused.getFullYear() : yearsFrom)}
+          role="group"
+          aria-label={view === "months" ? "Months" : "Years"}
+          className="sb-pop-in grid grid-cols-3 gap-1 py-1"
+        >
+          {(view === "months"
+            ? Array.from({ length: 12 }, (_, m) => new Date(focused.getFullYear(), m, 1))
+            : Array.from({ length: 12 }, (_, k) => new Date(yearsFrom + k, focused.getMonth(), 1))
+          ).map((d) => {
+            const lastDay = new Date(d.getFullYear(), d.getMonth() + 1, 0);
+            const off =
+              (!!min && (view === "months" ? lastDay : new Date(d.getFullYear(), 11, 31)) < min) ||
+              (!!max && (view === "months" ? d : new Date(d.getFullYear(), 0, 1)) > max);
+            const current =
+              view === "months"
+                ? d.getMonth() === focused.getMonth()
+                : d.getFullYear() === focused.getFullYear();
+            const isNow =
+              view === "months"
+                ? d.getFullYear() === today.getFullYear() && d.getMonth() === today.getMonth()
+                : d.getFullYear() === today.getFullYear();
+            return (
+              <button
+                key={d.getTime()}
+                type="button"
+                disabled={off}
+                aria-pressed={current}
+                onClick={() => {
+                  const day = Math.min(
+                    focused.getDate(),
+                    new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(),
+                  );
+                  go(new Date(d.getFullYear(), d.getMonth(), day), false);
+                  setView(view === "years" ? "months" : "days");
+                }}
+                className={cx(
+                  "h-11 rounded-lg text-small transition-colors focus-visible:outline-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-40",
+                  current
+                    ? "bg-primary font-semibold text-primary-foreground"
+                    : isNow
+                      ? "font-semibold text-primary-700 hover:bg-default-100"
+                      : "text-foreground hover:bg-default-100",
+                )}
               >
-                {weekdayShort.format(d).slice(0, 2)}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {weeks.map((week, w) => (
-            <tr key={w}>
-              {week.map((d, i) => {
-                if (!d) return <td key={i} role="gridcell" />;
-                const where = place(d);
-                const isSelected = range
-                  ? where === "start" || where === "end"
-                  : sameDay(d, selected);
-                const inside = where === "middle";
-                const isToday = sameDay(d, today);
-                const off = isDisabled || unavailable(d);
-                return (
-                  <td
-                    key={i}
-                    role="gridcell"
-                    aria-selected={isSelected || inside || undefined}
-                    className={cx(
-                      "p-0.5 text-center",
-                      range &&
-                        (inside || (lo && hi && !sameDay(lo, hi) && isSelected)) &&
-                        "bg-primary/10",
-                      where === "start" && hi && !sameDay(lo, hi) && "rounded-s-lg",
-                      where === "end" && lo && !sameDay(lo, hi) && "rounded-e-lg",
-                    )}
-                  >
-                    <button
-                      type="button"
-                      tabIndex={sameDay(d, focused) ? 0 : -1}
-                      data-autofocus={sameDay(d, focused) || undefined}
-                      aria-label={dayLabel.format(d)}
-                      aria-current={isToday ? "date" : undefined}
-                      aria-disabled={off || undefined}
-                      onClick={() => pick(d)}
-                      onKeyDown={onKeyDown}
-                      onFocus={() => {
-                        if (!sameDay(d, focused)) setFocused(d);
-                        onDayHover?.(d);
-                      }}
-                      onMouseEnter={onDayHover ? () => onDayHover(d) : undefined}
+                {view === "months" ? monthShort.format(d) : d.getFullYear()}
+              </button>
+            );
+          })}
+        </div>
+      )}
+      {view === "days" && (
+        <table
+          key={`${focused.getFullYear()}-${focused.getMonth()}`}
+          ref={gridRef}
+          role="grid"
+          aria-label={monthLabel}
+          className="sb-fade-in w-full border-collapse"
+        >
+          <thead>
+            <tr>
+              {header.map((d) => (
+                <th
+                  key={d.getDay()}
+                  scope="col"
+                  abbr={weekdayLong.format(d)}
+                  className="pb-1 text-center text-tiny font-medium text-default-500"
+                >
+                  {weekdayShort.format(d).slice(0, 2)}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {weeks.map((week, w) => (
+              <tr key={w}>
+                {week.map((d, i) => {
+                  if (!d) return <td key={i} role="gridcell" />;
+                  const where = place(d);
+                  const isSelected = range
+                    ? where === "start" || where === "end"
+                    : sameDay(d, selected);
+                  const inside = where === "middle";
+                  const isToday = sameDay(d, today);
+                  const off = isDisabled || unavailable(d);
+                  return (
+                    <td
+                      key={i}
+                      role="gridcell"
+                      aria-selected={isSelected || inside || undefined}
                       className={cx(
-                        "relative inline-flex size-9 items-center justify-center rounded-lg tabular-nums outline-none transition-colors",
-                        "focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1",
-                        isSelected
-                          ? "bg-primary font-semibold text-primary-foreground"
-                          : off
-                            ? "cursor-not-allowed text-default-300 line-through"
-                            : inside
-                              ? "text-primary-700 hover:bg-primary/15"
-                              : "text-foreground hover:bg-default-100",
-                        isToday && !isSelected && "font-semibold text-primary-600",
+                        "p-0.5 text-center",
+                        range &&
+                          (inside || (lo && hi && !sameDay(lo, hi) && isSelected)) &&
+                          "bg-primary/10",
+                        where === "start" && hi && !sameDay(lo, hi) && "rounded-s-lg",
+                        where === "end" && lo && !sameDay(lo, hi) && "rounded-e-lg",
                       )}
                     >
-                      {d.getDate()}
-                      {isToday && (
-                        <span
-                          aria-hidden
-                          className={cx(
-                            "absolute bottom-1 size-1 rounded-full",
-                            isSelected ? "bg-primary-foreground" : "bg-primary",
-                          )}
-                        />
-                      )}
-                    </button>
-                  </td>
-                );
-              })}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+                      <button
+                        type="button"
+                        tabIndex={sameDay(d, focused) ? 0 : -1}
+                        data-autofocus={sameDay(d, focused) || undefined}
+                        aria-label={dayLabel.format(d)}
+                        aria-current={isToday ? "date" : undefined}
+                        aria-disabled={off || undefined}
+                        onClick={() => pick(d)}
+                        onKeyDown={onKeyDown}
+                        onFocus={() => {
+                          if (!sameDay(d, focused)) setFocused(d);
+                          onDayHover?.(d);
+                        }}
+                        onMouseEnter={onDayHover ? () => onDayHover(d) : undefined}
+                        className={cx(
+                          "relative inline-flex size-9 items-center justify-center rounded-lg tabular-nums outline-none transition-colors",
+                          "focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1",
+                          isSelected
+                            ? "bg-primary font-semibold text-primary-foreground"
+                            : off
+                              ? "cursor-not-allowed text-default-300 line-through"
+                              : inside
+                                ? "text-primary-700 hover:bg-primary/15"
+                                : "text-foreground hover:bg-default-100",
+                          isToday && !isSelected && "font-semibold text-primary-600",
+                        )}
+                      >
+                        {d.getDate()}
+                        {isToday && (
+                          <span
+                            aria-hidden
+                            className={cx(
+                              "absolute bottom-1 size-1 rounded-full",
+                              isSelected ? "bg-primary-foreground" : "bg-primary",
+                            )}
+                          />
+                        )}
+                      </button>
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
     </div>
   );
 });

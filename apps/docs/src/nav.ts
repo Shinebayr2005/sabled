@@ -297,12 +297,6 @@ export const groups: DocGroup[] = [
         () => import("./pages/components/SelectDocs"),
       ),
       c(
-        "native-select",
-        "NativeSelect",
-        "The browser's own select, styled like every other field.",
-        () => import("./pages/components/NativeSelectDocs"),
-      ),
-      c(
         "combobox",
         "Combobox",
         "Type to filter options; strict or free text (Autocomplete), groups and async.",

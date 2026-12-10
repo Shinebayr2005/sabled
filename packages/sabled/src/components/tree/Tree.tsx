@@ -33,6 +33,8 @@ export interface TreeProps {
   onSelectionChange?: (keys: string[]) => void;
   /** Show checkboxes; checking a parent checks everything under it. */
   checkable?: boolean;
+  /** Whether nodes with children can be selected. When false, pressing one opens or closes it. Default true. */
+  selectBranches?: boolean;
   /** Fully checked nodes, parents included. */
   checkedKeys?: string[];
   defaultCheckedKeys?: string[];
@@ -90,6 +92,7 @@ const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
     selectionMode = "single",
     selectedKeys,
     defaultSelectedKeys = [],
+    selectBranches = true,
     onSelectionChange,
     checkable = false,
     checkedKeys,
@@ -240,7 +243,12 @@ const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
 
   // single: pick one; multiple: each press toggles that node
   const select = (node: TreeNode) => {
-    if (selectionMode === "none" || itemDisabled("Tree", node)) return;
+    if (itemDisabled("Tree", node)) return;
+    if (!selectBranches && node.children?.length) {
+      setOpen(node.key, !open.has(node.key));
+      return;
+    }
+    if (selectionMode === "none") return;
     if (selectionMode === "single") {
       if (!(selected.length === 1 && selected[0] === node.key)) setSelected([node.key]);
     } else {

@@ -28,6 +28,7 @@ const AppShellDocs = () => {
           <div className="h-96 w-full overflow-auto rounded-lg border border-line [transform:translateZ(0)]">
             <AppShell
               mainAs="div"
+              height="24rem"
               header={
                 <div className="flex w-full items-center gap-2 px-3">
                   <Button
@@ -60,7 +61,13 @@ const AppShellDocs = () => {
               sidebarOpen={open}
               onSidebarOpenChange={setOpen}
             >
-              <div className="p-4 text-sm text-ink-muted">Page content</div>
+              <div className="flex flex-col gap-3 p-4 text-sm text-ink-muted">
+                {Array.from({ length: 24 }, (_, i) => (
+                  <p key={i} className="m-0">
+                    Page content, row {i + 1}. Scroll: the header and sidebar stay put.
+                  </p>
+                ))}
+              </div>
             </AppShell>
           </div>
         </Example>

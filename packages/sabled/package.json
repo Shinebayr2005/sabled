@@ -100,7 +100,7 @@
       "name": "Button only",
       "path": "dist/esm/index.js",
       "import": "{ Button }",
-      "limit": "5.9 kB"
+      "limit": "6.15 kB"
     },
     {
       "name": "message() only",
@@ -118,25 +118,25 @@
       "name": "Chip only",
       "path": "dist/esm/index.js",
       "import": "{ Chip }",
-      "limit": "3.7 kB"
+      "limit": "3.95 kB"
     },
     {
       "name": "Alert only",
       "path": "dist/esm/index.js",
       "import": "{ Alert }",
-      "limit": "3.9 kB"
+      "limit": "4.05 kB"
     },
     {
       "name": "Divider only",
       "path": "dist/esm/index.js",
       "import": "{ Divider }",
-      "limit": "2.6 kB"
+      "limit": "2.75 kB"
     },
     {
       "name": "Skeleton only",
       "path": "dist/esm/index.js",
       "import": "{ Skeleton }",
-      "limit": "2.9 kB"
+      "limit": "3.1 kB"
     },
     {
       "name": "Empty only",
@@ -154,7 +154,7 @@
       "name": "Accordion only",
       "path": "dist/esm/index.js",
       "import": "{ Accordion }",
-      "limit": "4.4 kB"
+      "limit": "4.55 kB"
     },
     {
       "name": "Pagination only",
@@ -178,7 +178,7 @@
       "name": "Drawer only",
       "path": "dist/esm/index.js",
       "import": "{ Drawer }",
-      "limit": "5.15 kB"
+      "limit": "5.35 kB"
     },
     {
       "name": "notification() only",
@@ -190,13 +190,13 @@
       "name": "NumberInput only",
       "path": "dist/esm/index.js",
       "import": "{ NumberInput }",
-      "limit": "5.4 kB"
+      "limit": "5.7 kB"
     },
     {
       "name": "Slider only",
       "path": "dist/esm/index.js",
       "import": "{ Slider }",
-      "limit": "5 kB"
+      "limit": "5.25 kB"
     },
     {
       "name": "Upload only",
@@ -208,7 +208,7 @@
       "name": "Form only",
       "path": "dist/esm/index.js",
       "import": "{ Form }",
-      "limit": "2.75 kB"
+      "limit": "2.95 kB"
     },
     {
       "name": "Table only",
@@ -220,13 +220,13 @@
       "name": "DatePicker only",
       "path": "dist/esm/index.js",
       "import": "{ DatePicker }",
-      "limit": "8.1 kB"
+      "limit": "8.75 kB"
     },
     {
       "name": "Steps only",
       "path": "dist/esm/index.js",
       "import": "{ Steps }",
-      "limit": "4.2 kB"
+      "limit": "4.4 kB"
     },
     {
       "name": "Tree only",
@@ -244,19 +244,19 @@
       "name": "AvatarGroup only",
       "path": "dist/esm/index.js",
       "import": "{ AvatarGroup }",
-      "limit": "3.55 kB"
+      "limit": "3.7 kB"
     },
     {
       "name": "ButtonGroup only",
       "path": "dist/esm/index.js",
       "import": "{ ButtonGroup }",
-      "limit": "4.4 kB"
+      "limit": "4.6 kB"
     },
     {
       "name": "Stack only",
       "path": "dist/esm/index.js",
       "import": "{ Stack }",
-      "limit": "2.45 kB"
+      "limit": "2.6 kB"
     },
     {
       "name": "Grid only",

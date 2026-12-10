@@ -306,6 +306,31 @@ describe("Editable", () => {
   });
 });
 
+describe("Select native", () => {
+  it("renders the browser select with optgroups and returns the original value", async () => {
+    const { Select } = await import("../src");
+    const fn = vi.fn();
+    render(
+      <Select
+        native
+        label="Size"
+        placeholder="Pick"
+        onValueChange={fn}
+        options={[
+          { value: 1, label: "One", group: "Low" },
+          { value: 2, label: "Two", group: "Low" },
+          { value: 10, label: "Ten" },
+        ]}
+      />,
+    );
+    const sel = screen.getByRole("combobox", { name: "Size" }) as HTMLSelectElement;
+    expect(sel.tagName).toBe("SELECT");
+    expect(sel.querySelector('optgroup[label="Low"]')).toBeInTheDocument();
+    fireEvent.change(sel, { target: { value: "10" } });
+    expect(fn).toHaveBeenCalledWith(10);
+  });
+});
+
 describe("NativeSelect", () => {
   it("renders options and optgroups and reports the value", () => {
     const fn = vi.fn();
@@ -476,6 +501,23 @@ describe("TreeSelect", () => {
     expect(trigger).toHaveTextContent("Pear");
     expect(trigger).toHaveAttribute("aria-expanded", "false");
     expect(document.querySelector<HTMLInputElement>('input[name="food"]')!.value).toBe("pear");
+  });
+  it("single: pressing a parent opens it instead of picking it", () => {
+    const fn = vi.fn();
+    render(<TreeSelect label="Food" data={data} onValueChange={fn} />);
+    fireEvent.click(screen.getByRole("combobox", { name: "Food" }));
+    const fruit = screen.getByRole("treeitem", { name: /Fruit/ });
+    fireEvent.click(fruit);
+    expect(fn).not.toHaveBeenCalled();
+    expect(fruit).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText("Apple")).toBeInTheDocument();
+  });
+  it("selectableParents lets a parent be picked", () => {
+    const fn = vi.fn();
+    render(<TreeSelect label="Food" data={data} onValueChange={fn} selectableParents />);
+    fireEvent.click(screen.getByRole("combobox", { name: "Food" }));
+    fireEvent.click(screen.getByRole("treeitem", { name: /Fruit/ }));
+    expect(fn).toHaveBeenCalledWith("fruit");
   });
   it("search narrows the tree", () => {
     render(<TreeSelect label="Food" data={data} searchable />);

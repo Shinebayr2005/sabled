@@ -192,6 +192,44 @@ const SelectDocs = () => {
         </SubSection>
       </Section>
 
+      <Section title="Native">
+        <p className="mb-4 text-sm text-ink-muted">
+          <code>native</code> uses the browser's own select with the same field look: the system
+          picker on phones and no popup script. Good for long, simple lists such as countries.
+          Groups become <code>optgroup</code>s.
+        </p>
+        <Example
+          className="w-full"
+          code={`<Select native label="Country" placeholder="Choose a country" options={countries} />`}
+        >
+          <div className="grid w-full max-w-md gap-4">
+            <Select
+              native
+              label="Country"
+              placeholder="Choose a country"
+              options={[
+                { value: "mn", label: "Mongolia", group: "Asia" },
+                { value: "jp", label: "Japan", group: "Asia" },
+                { value: "kr", label: "South Korea", group: "Asia" },
+                { value: "de", label: "Germany", group: "Europe" },
+                { value: "fr", label: "France", group: "Europe" },
+              ]}
+            />
+            <Select
+              native
+              variant="outlined"
+              label="Size"
+              defaultValue="md"
+              options={[
+                { value: "sm", label: "Small" },
+                { value: "md", label: "Medium" },
+                { value: "lg", label: "Large" },
+              ]}
+            />
+          </div>
+        </Example>
+      </Section>
+
       <Section title="States">
         <SubSection title="Disabled">
           <Example

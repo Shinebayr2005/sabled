@@ -40,6 +40,44 @@ const SparklineDocs = () => (
         </table>
       </Example>
     </Section>
+    <Section title="Variants">
+      <p className="mb-4 text-sm text-ink-muted">
+        <code>variant</code> picks area, line or bar; <code>curve="smooth"</code> bends through the
+        points without overshooting them. Lines draw themselves in on mount.
+      </p>
+      <Example
+        code={`<Sparkline variant="area" curve="smooth" aria-label="Signups" data={d} />
+<Sparkline variant="line" color={2} aria-label="Latency" data={d} />
+<Sparkline variant="bar" color={3} aria-label="Orders" data={d} />`}
+      >
+        <div className="flex flex-wrap items-center gap-8">
+          <Sparkline
+            variant="area"
+            curve="smooth"
+            width={140}
+            height={40}
+            aria-label="Signups"
+            data={[4, 6, 5, 9, 7, 11, 10, 14, 13, 17]}
+          />
+          <Sparkline
+            variant="line"
+            color={2}
+            width={140}
+            height={40}
+            aria-label="Latency"
+            data={[30, 28, 35, 31, 29, 40, 33, 27, 26, 24]}
+          />
+          <Sparkline
+            variant="bar"
+            color={3}
+            width={140}
+            height={40}
+            aria-label="Orders"
+            data={[3, 5, 4, 8, 6, 9, 7, 10, 8, 12]}
+          />
+        </div>
+      </Example>
+    </Section>
     <Section title="API Reference">
       <PropTable of="Sparkline" />
     </Section>

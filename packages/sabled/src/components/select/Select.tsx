@@ -18,8 +18,9 @@ import Portal from "../../utils/Portal";
 import { useFloating } from "../../hooks/useFloating";
 import { usePresence } from "../../hooks/usePresence";
 import { legacySize, renamed, renamedValue } from "../../utils/deprecate";
-import { SELECT_RENAMES } from "../../utils/renames";
+import { SELECT_RENAMES, SIZE_RENAMES } from "../../utils/renames";
 import { fieldClasses, fieldRing } from "../../utils/fieldStyles";
+import NativeSelect, { type NativeSelectProps } from "../native-select/NativeSelect";
 
 export interface SelectOption {
   value: string | number;
@@ -96,9 +97,15 @@ export interface SelectProps {
   onOpenChange?: (isOpen: boolean) => void;
   /** With `multiple`: how many selected labels to show before "+N". */
   maxTagCount?: number;
+  /**
+   * Use the browser's own select: the system picker on phones, no popup
+   * script, best for long simple lists. Styled like the other fields. Not
+   * with `multiple`, `searchable` or `renderOption`. The ref is then the `<select>`.
+   */
+  native?: boolean;
 }
 
-const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
+const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSelect(
   {
     options,
     value,
@@ -790,6 +797,87 @@ const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
   );
 });
 
+CustomSelect.displayName = "CustomSelect";
+
+/**
+ * Pick one or more options from a list: a styled popup with search, groups,
+ * icons and multiple selection, or the browser's own select with `native`.
+ */
+const Select = forwardRef<HTMLElement, SelectProps>(function Select(props, ref) {
+  if (!props.native || props.multiple) {
+    const { native: _native, ...rest } = props;
+    return <CustomSelect ref={ref as React.Ref<HTMLDivElement>} {...rest} />;
+  }
+  const {
+    options,
+    value,
+    defaultValue,
+    onChange,
+    onValueChange,
+    placeholder,
+    label,
+    description,
+    errorMessage,
+    invalid,
+    required,
+    disabled,
+    size,
+    variant,
+    color,
+    name,
+    id,
+    fullWidth,
+    className,
+    "aria-label": ariaLabel,
+    "aria-describedby": ariaDescribedBy,
+  } = props;
+  const groups = new Map<string | undefined, SelectOption[]>();
+  for (const o of options) groups.set(o.group, [...(groups.get(o.group) ?? []), o]);
+  const item = (o: SelectOption) => ({
+    value: String(o.value),
+    label: o.label,
+    disabled: o.disabled,
+  });
+  const toValue = (v: string) => options.find((o) => String(o.value) === v)?.value ?? v;
+  const str = (v: SelectProps["value"]) =>
+    v === undefined || Array.isArray(v) ? undefined : String(v);
+  return (
+    <NativeSelect
+      ref={ref as React.Ref<HTMLSelectElement>}
+      options={[...groups].flatMap(([g, list]): NonNullable<NativeSelectProps["options"]> =>
+        g ? [{ group: g, options: list.map(item) }] : list.map(item),
+      )}
+      value={str(value)}
+      defaultValue={
+        value === undefined ? (str(defaultValue) ?? (placeholder ? "" : undefined)) : undefined
+      }
+      onValueChange={(v) => {
+        onChange?.(toValue(v));
+        onValueChange?.(toValue(v));
+      }}
+      placeholder={placeholder}
+      label={label}
+      description={description}
+      errorMessage={errorMessage}
+      invalid={invalid}
+      required={required}
+      disabled={disabled}
+      size={(SIZE_RENAMES[size ?? "md"] ?? size ?? "md") as SbSize}
+      variant={
+        variant === "outlined" || variant === "underlined" || variant === "borderless"
+          ? variant
+          : "filled"
+      }
+      color={color}
+      name={name}
+      id={id}
+      fullWidth={fullWidth}
+      className={className}
+      aria-label={ariaLabel}
+      aria-describedby={ariaDescribedBy}
+    />
+  );
+});
 Select.displayName = "Select";
 
 export default Select;

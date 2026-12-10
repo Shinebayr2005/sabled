@@ -37,6 +37,8 @@ const opt = (o: string | NativeSelectOption) => {
 };
 
 /**
+ * @deprecated Use `<Select native>`, the same field in one component.
+ *
  * The browser's own select, styled like the other fields. Best on phones
  * (the system picker) and for long, simple lists; no JavaScript popup.
  */

@@ -306,6 +306,10 @@
       "id": "basic-usage"
     },
     {
+      "title": "Variants and colours",
+      "id": "variants-and-colours"
+    },
+    {
       "title": "API Reference",
       "id": "api-reference"
     }
@@ -937,6 +941,10 @@
     {
       "title": "Basic Usage",
       "id": "basic-usage"
+    },
+    {
+      "title": "Variants and palettes",
+      "id": "variants-and-palettes"
     },
     {
       "title": "API Reference",
@@ -1667,20 +1675,6 @@
       "id": "api-reference"
     }
   ],
-  "nativeselect": [
-    {
-      "title": "Playground",
-      "id": "playground"
-    },
-    {
-      "title": "Groups",
-      "id": "groups"
-    },
-    {
-      "title": "API Reference",
-      "id": "api-reference"
-    }
-  ],
   "navbar": [
     {
       "title": "Basic Usage",
@@ -2149,6 +2143,10 @@
       "parent": "Features"
     },
     {
+      "title": "Native",
+      "id": "native"
+    },
+    {
       "title": "States",
       "id": "states"
     },
@@ -2290,6 +2288,10 @@
     {
       "title": "Basic Usage",
       "id": "basic-usage"
+    },
+    {
+      "title": "Variants",
+      "id": "variants"
     },
     {
       "title": "API Reference",

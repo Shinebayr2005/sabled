@@ -67,7 +67,6 @@ const PAGES = [
   "pin-input",
   "tags-input",
   "editable",
-  "native-select",
   "rating",
   "combobox",
   "mentions",

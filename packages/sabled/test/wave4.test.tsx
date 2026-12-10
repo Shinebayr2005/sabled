@@ -368,6 +368,19 @@ describe("Table", () => {
 /* ---------------- Calendar & DatePicker ---------------- */
 
 describe("Calendar", () => {
+  it("jumps to another year and month from the title", () => {
+    const onChange = vi.fn();
+    render(<Calendar defaultMonth={new Date(2026, 11, 10)} onChange={onChange} locale="en-US" />);
+    fireEvent.click(screen.getByRole("button", { name: /December 2026, choose month and year/ }));
+    fireEvent.click(screen.getByRole("button", { name: "2026, choose year" }));
+    fireEvent.click(screen.getByRole("button", { name: "Previous years" }));
+    fireEvent.click(screen.getByRole("button", { name: "2010" }));
+    fireEvent.click(screen.getByRole("button", { name: "Mar" }));
+    expect(screen.getByRole("grid", { name: "March 2010" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /March 4, 2010/ }));
+    expect(onChange).toHaveBeenCalledWith(new Date(2010, 2, 4));
+  });
+
   it("moves with the keyboard and picks a date", async () => {
     const onChange = vi.fn();
     render(

@@ -3,7 +3,13 @@ import "../../styles/chart.css";
 import "./styles.css";
 import React, { forwardRef, useState } from "react";
 import { cx } from "../../utils/cx";
-import { ChartTable, resolveColor, type ChartColor } from "../../utils/chart";
+import {
+  ChartTable,
+  paletteColor,
+  useDrawIn,
+  type ChartColor,
+  type ChartPalette,
+} from "../../utils/chart";
 
 export interface DonutSlice {
   name: string;
@@ -26,8 +32,12 @@ export interface DonutChartProps extends Omit<React.HTMLAttributes<HTMLDivElemen
   format?: (v: number) => string;
   /** Names the chart (also the table caption). Required. */
   "aria-label": string;
-  /** "pie" fills the centre. */
-  variant?: "donut" | "pie";
+  /** "pie" fills the centre; "semi" is a half ring (a gauge). */
+  variant?: "donut" | "pie" | "semi";
+  /** Where slice colours come from (see ChartPalette). A slice's own `color` wins. */
+  palette?: ChartPalette;
+  /** Draw the ring in on mount. Default true. */
+  animate?: boolean;
 }
 
 /** Parts of a whole as a ring, with a legend, centre total, hover detail and a screen-reader table. Up to 8 slices; fold the rest into "Other". */
@@ -43,20 +53,34 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
       format = (v) => v.toLocaleString(),
       "aria-label": ariaLabel,
       variant = "donut",
+      palette = "categorical",
+      animate = true,
       className,
       ...props
     },
     ref,
   ) => {
     const [active, setActive] = useState<number | null>(null);
+    const drawn = useDrawIn() || !animate;
     const total = data.reduce((s, d) => s + Math.max(0, d.value), 0);
-    const t = variant === "pie" ? size / 2 : (thickness ?? Math.round(size / 7));
-    const r = (size - t) / 2;
+    const semi = variant === "semi";
+    const pad = 3; // room for the hovered slice to grow without clipping
+    const t = variant === "pie" ? (size - pad * 2) / 2 : (thickness ?? Math.round(size / 7));
+    const r = (size - pad * 2 - t) / 2;
     const c = 2 * Math.PI * r;
-    const gap = data.filter((d) => d.value > 0).length > 1 ? 2 : 0; // 2px surface gap between slices
+    const span = semi ? c / 2 : c; // the part of the circle the slices share
+    const shown = data.filter((d) => d.value > 0).length;
+    const gap = shown > 1 ? 2 : 0; // 2px surface gap between slices
+    const colour = (d: DonutSlice, i: number) =>
+      d.color === undefined
+        ? paletteColor(palette, i, data.length)
+        : typeof d.color === "number"
+          ? paletteColor("categorical", d.color - 1)
+          : d.color;
     let acc = 0;
     const pct = (v: number) => (total ? `${Math.round((v / total) * 1000) / 10}%` : "0%");
     const a = active !== null ? data[active] : null;
+    const h = semi ? size / 2 + pad : size;
     return (
       <div
         ref={ref}
@@ -67,52 +91,59 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
         )}
         {...props}
       >
-        <div className="relative shrink-0" style={{ width: size, height: size }}>
-          <svg
-            width={size}
-            height={size}
-            viewBox={`0 0 ${size} ${size}`}
-            className="-rotate-90"
-            aria-hidden
-          >
-            {total === 0 && (
-              <circle
-                cx={size / 2}
-                cy={size / 2}
-                r={r}
-                fill="none"
-                strokeWidth={t}
-                className="stroke-default-200"
-              />
-            )}
-            {data.map((d, i) => {
-              const len = (Math.max(0, d.value) / (total || 1)) * c;
-              const seg = Math.max(0, len - gap);
-              const el = (
+        <div className="relative shrink-0" style={{ width: size, height: h }}>
+          <svg width={size} height={h} viewBox={`0 0 ${size} ${h}`} aria-hidden>
+            <g
+              transform={`rotate(${semi ? 180 : -90} ${size / 2} ${size / 2})`}
+              onPointerLeave={() => setActive(null)}
+            >
+              {(total === 0 || variant !== "pie") && (
                 <circle
-                  key={d.name}
                   cx={size / 2}
                   cy={size / 2}
                   r={r}
                   fill="none"
-                  strokeWidth={active === i ? t + 4 : t}
-                  stroke={resolveColor(d.color, i)}
-                  strokeDasharray={`${seg} ${c - seg}`}
-                  strokeDashoffset={-(acc + gap / 2)}
-                  opacity={active !== null && active !== i ? 0.45 : 1}
-                  className="cursor-pointer transition-[opacity,stroke-width] duration-150"
-                  onPointerEnter={() => setActive(i)}
-                  onPointerLeave={() => setActive(null)}
+                  strokeWidth={t}
+                  strokeDasharray={semi ? `${span} ${c}` : undefined}
+                  className={total === 0 ? "stroke-default-200" : "stroke-default-100"}
                 />
-              );
-              acc += len;
-              return el;
-            })}
+              )}
+              {data.map((d, i) => {
+                const len = (Math.max(0, d.value) / (total || 1)) * span;
+                const seg = drawn ? Math.max(0, len - gap) : 0;
+                const offset = drawn ? acc + gap / 2 : 0;
+                const el = (
+                  <circle
+                    key={d.name}
+                    cx={size / 2}
+                    cy={size / 2}
+                    r={r}
+                    fill="none"
+                    strokeWidth={active === i ? t + pad * 2 : t}
+                    stroke={colour(d, i)}
+                    strokeDasharray={`${seg} ${c - seg}`}
+                    strokeDashoffset={-offset}
+                    opacity={active !== null && active !== i ? 0.4 : 1}
+                    className="cursor-pointer"
+                    style={{
+                      transition:
+                        "stroke-dasharray 700ms cubic-bezier(0.65,0,0.35,1), stroke-dashoffset 700ms cubic-bezier(0.65,0,0.35,1), opacity 150ms, stroke-width 150ms",
+                    }}
+                    onPointerEnter={() => setActive(i)}
+                  />
+                );
+                acc += len;
+                return el;
+              })}
+            </g>
           </svg>
-          {variant === "donut" && (
+          {variant !== "pie" && (
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center"
+              className={cx(
+                "pointer-events-none absolute inset-x-0 flex flex-col items-center text-center",
+                semi ? "bottom-0" : "inset-y-0 justify-center",
+              )}
             >
               <span className="text-xl font-semibold text-foreground tabular-nums">
                 {a ? format(a.value) : (label ?? format(total))}
@@ -143,7 +174,7 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
               >
                 <span
                   className="size-2.5 shrink-0 rounded-full"
-                  style={{ background: resolveColor(d.color, i) }}
+                  style={{ background: colour(d, i) }}
                 />
                 <span className="text-default-700">{d.name}</span>
                 <span className="ms-auto ps-3 font-medium text-foreground tabular-nums">

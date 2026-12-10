@@ -146,7 +146,7 @@ const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
             <span
               key={`${t}-${i}`}
               className={cx(
-                "inline-flex h-6 max-w-full items-center gap-1 rounded-md bg-default-200/70 ps-2 pe-0.5 text-xs font-medium text-default-800 dark:bg-default-200",
+                "sb-pop-in inline-flex h-6 max-w-full items-center gap-1 rounded-md border border-default-200 bg-content1 ps-2 pe-0.5 text-xs font-medium text-default-800 shadow-xs",
                 classNames?.tag,
               )}
             >
@@ -159,7 +159,7 @@ const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
                     e.stopPropagation();
                     remove(i);
                   }}
-                  className="sb inline-flex size-5 items-center justify-center rounded text-default-500 hover:bg-default-300 hover:text-foreground"
+                  className="sb inline-flex size-5 items-center justify-center rounded text-default-500 transition-colors hover:bg-default-100 hover:text-foreground"
                 >
                   <Icon name="close" size={12} />
                 </button>

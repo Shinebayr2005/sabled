@@ -18,6 +18,8 @@ interface Common extends FieldBaseProps {
   defaultExpandedKeys?: string[];
   /** Expand every branch when the panel opens. */
   expandAll?: boolean;
+  /** Single mode: let parents be picked too. By default pressing a parent opens it. */
+  selectableParents?: boolean;
   clearable?: boolean;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -85,6 +87,7 @@ const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>((props, ref) => {
     searchable = false,
     defaultExpandedKeys,
     expandAll = false,
+    selectableParents = false,
     clearable = true,
     open: openProp,
     onOpenChange,
@@ -177,6 +180,7 @@ const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>((props, ref) => {
                 setOpen(false);
               }}
               checkable={multiple}
+              selectBranches={multiple || selectableParents}
               checkedKeys={multiple ? list : undefined}
               onCheckedChange={
                 multiple

@@ -23,6 +23,11 @@ export interface AppShellProps extends React.HTMLAttributes<HTMLDivElement> {
   collapsedWidth?: string;
   /** Aside width. Default 18rem. */
   asideWidth?: string;
+  /**
+   * Height of the viewport the shell fills. Default "100dvh". Set it (e.g. "24rem")
+   * when the shell sits inside a scrolling box instead of the page.
+   */
+  height?: string;
   /** On small screens: is the sidebar panel open? */
   sidebarOpen?: boolean;
   /** Called when the small-screen panel asks to close (backdrop click, Escape). */
@@ -51,6 +56,7 @@ const AppShell = forwardRef<HTMLDivElement, AppShellProps>(
       sidebarCollapsed = false,
       collapsedWidth = "4rem",
       asideWidth = "18rem",
+      height = "100dvh",
       sidebarOpen = false,
       onSidebarOpenChange,
       sidebarLabel = "Main",
@@ -80,7 +86,7 @@ const AppShell = forwardRef<HTMLDivElement, AppShellProps>(
         data-sidebar-open={sidebarOpen || undefined}
         data-collapsed={sidebarCollapsed || undefined}
         className={cx(
-          "sb sb-app-shell min-h-dvh bg-background text-foreground",
+          "sb sb-app-shell min-h-(--sb-shell-h) bg-background text-foreground",
           className,
           classNames?.base,
         )}
@@ -90,6 +96,7 @@ const AppShell = forwardRef<HTMLDivElement, AppShellProps>(
             "--sb-sidebar-w": sidebar ? (sidebarCollapsed ? collapsedWidth : sidebarWidth) : "0px",
             "--sb-sidebar-full": sidebarWidth,
             "--sb-aside-w": aside ? asideWidth : "0px",
+            "--sb-shell-h": height,
             ...style,
           } as React.CSSProperties
         }
@@ -105,41 +112,45 @@ const AppShell = forwardRef<HTMLDivElement, AppShellProps>(
             {header}
           </header>
         )}
-        {sidebar && (
-          <>
-            <div
-              aria-hidden
-              onClick={() => onSidebarOpenChange?.(false)}
-              className={cx("sb-app-shell-backdrop bg-overlay/50", classNames?.backdrop)}
-            />
-            <nav
-              id={sidebarId}
-              aria-label={sidebarLabel}
+        <div className="flex items-start">
+          {sidebar && (
+            <>
+              <div
+                aria-hidden
+                onClick={() => onSidebarOpenChange?.(false)}
+                className={cx("sb-app-shell-backdrop bg-overlay/50", classNames?.backdrop)}
+              />
+              <nav
+                id={sidebarId}
+                aria-label={sidebarLabel}
+                className={cx(
+                  "sb-app-shell-sidebar overflow-x-hidden overflow-y-auto overscroll-contain border-e border-divider bg-background",
+                  classNames?.sidebar,
+                )}
+              >
+                {sidebar}
+              </nav>
+            </>
+          )}
+          <div className="sb-app-shell-body flex min-h-[calc(var(--sb-shell-h)-var(--sb-header-h))] min-w-0 flex-1 flex-col">
+            <Main className={cx("min-w-0 flex-1", classNames?.main)}>{children}</Main>
+            {footer && (
+              <footer className={cx("border-t border-divider", classNames?.footer)}>
+                {footer}
+              </footer>
+            )}
+          </div>
+          {aside && (
+            <aside
               className={cx(
-                "sb-app-shell-sidebar overflow-y-auto overscroll-contain border-e border-divider bg-background",
-                classNames?.sidebar,
+                "sb-app-shell-aside overflow-y-auto border-s border-divider bg-background",
+                classNames?.aside,
               )}
             >
-              {sidebar}
-            </nav>
-          </>
-        )}
-        <div className="sb-app-shell-body flex min-h-[calc(100dvh-var(--sb-header-h))] flex-col">
-          <Main className={cx("min-w-0 flex-1", classNames?.main)}>{children}</Main>
-          {footer && (
-            <footer className={cx("border-t border-divider", classNames?.footer)}>{footer}</footer>
+              {aside}
+            </aside>
           )}
         </div>
-        {aside && (
-          <aside
-            className={cx(
-              "sb-app-shell-aside overflow-y-auto border-s border-divider bg-background",
-              classNames?.aside,
-            )}
-          >
-            {aside}
-          </aside>
-        )}
       </div>
     );
   },

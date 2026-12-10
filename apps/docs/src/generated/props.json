@@ -541,6 +541,13 @@
       "description": "Header height (any CSS length). Default 3.5rem."
     },
     {
+      "name": "height",
+      "type": "string",
+      "default": "100dvh",
+      "required": false,
+      "description": "Height of the viewport the shell fills. Default \"100dvh\". Set it (e.g. \"24rem\")\nwhen the shell sits inside a scrolling box instead of the page."
+    },
+    {
       "name": "mainAs",
       "type": "ElementType",
       "default": "\"main\"",
@@ -929,10 +936,17 @@
       "description": ""
     },
     {
+      "name": "animate",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Grow the bars in on mount. Default true."
+    },
+    {
       "name": "color",
       "type": "string | number",
       "required": false,
-      "description": "Colour for every bar (series slot 1-8 or CSS). Default slot 1."
+      "description": "One colour for every bar (series slot 1-8 or CSS). Default slot 1."
     },
     {
       "name": "format",
@@ -948,11 +962,31 @@
       "description": "Called when a row is clicked (rows become buttons)."
     },
     {
+      "name": "palette",
+      "type": "string[] | \"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\" | \"categorical\"",
+      "required": false,
+      "description": "Colour each row from a palette instead (see ChartPalette)."
+    },
+    {
+      "name": "showPercent",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Show each row's share of the total next to the value."
+    },
+    {
       "name": "sort",
       "type": "\"none\" | \"desc\" | \"asc\"",
       "default": "\"desc\"",
       "required": false,
       "description": "Sort by value. Default \"desc\"."
+    },
+    {
+      "name": "variant",
+      "type": "\"line\" | \"tinted\"",
+      "default": "\"tinted\"",
+      "required": false,
+      "description": "\"tinted\": a soft bar behind the label (default). \"line\": the label above a\nthin bar."
     }
   ],
   "Blockquote": [
@@ -3900,6 +3934,13 @@
       "description": ""
     },
     {
+      "name": "animate",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Draw the ring in on mount. Default true."
+    },
+    {
       "name": "format",
       "type": "(v: number) => string",
       "default": "(v) => v.toLocaleString()",
@@ -3918,6 +3959,13 @@
       "default": "\"right\"",
       "required": false,
       "description": "Legend position. Default \"right\"."
+    },
+    {
+      "name": "palette",
+      "type": "string[] | \"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\" | \"categorical\"",
+      "default": "\"categorical\"",
+      "required": false,
+      "description": "Where slice colours come from (see ChartPalette). A slice's own `color` wins."
     },
     {
       "name": "size",
@@ -3941,10 +3989,10 @@
     },
     {
       "name": "variant",
-      "type": "\"donut\" | \"pie\"",
+      "type": "\"donut\" | \"pie\" | \"semi\"",
       "default": "\"donut\"",
       "required": false,
-      "description": "\"pie\" fills the centre."
+      "description": "\"pie\" fills the centre; \"semi\" is a half ring (a gauge)."
     }
   ],
   "Drawer": [
@@ -8527,6 +8575,12 @@
       "description": "Form name; the selected value(s) are submitted under it."
     },
     {
+      "name": "native",
+      "type": "boolean",
+      "required": false,
+      "description": "Use the browser's own select: the system picker on phones, no popup\nscript, best for long simple lists. Styled like the other fields. Not\nwith `multiple`, `searchable` or `renderOption`. The ref is then the `<select>`."
+    },
+    {
       "name": "noOptionsText",
       "type": "string",
       "default": "No options found",
@@ -8703,7 +8757,7 @@
       "type": "boolean",
       "default": "true",
       "required": false,
-      "description": "Show the collapse toggle at the bottom. Default true."
+      "description": "Show the round collapse toggle on the edge. Default true."
     },
     {
       "name": "defaultCollapsed",
@@ -9148,17 +9202,24 @@
       "description": ""
     },
     {
-      "name": "area",
+      "name": "animate",
       "type": "boolean",
       "default": "true",
       "required": false,
-      "description": "Fill under the line. Default true."
+      "description": "Draw the line in on mount. Default true."
     },
     {
       "name": "color",
       "type": "string | number",
       "required": false,
       "description": "Series slot 1-8 or a CSS colour. Default slot 1."
+    },
+    {
+      "name": "curve",
+      "type": "\"linear\" | \"smooth\"",
+      "default": "\"linear\"",
+      "required": false,
+      "description": "\"smooth\" bends through the points without overshooting. Default \"linear\"."
     },
     {
       "name": "format",
@@ -9187,6 +9248,12 @@
       "default": "true",
       "required": false,
       "description": "Dot on the last value. Default true."
+    },
+    {
+      "name": "variant",
+      "type": "\"area\" | \"line\" | \"bar\"",
+      "required": false,
+      "description": "\"area\" (line with a soft fill, default), \"line\", or \"bar\" (one bar per value)."
     },
     {
       "name": "width",
@@ -11381,6 +11448,13 @@
       "description": ""
     },
     {
+      "name": "selectBranches",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Whether nodes with children can be selected. When false, pressing one opens or closes it. Default true."
+    },
+    {
       "name": "selectedKeys",
       "type": "string[]",
       "required": false,
@@ -11538,6 +11612,12 @@
       "type": "boolean",
       "required": false,
       "description": "Show a search field that filters the tree."
+    },
+    {
+      "name": "selectableParents",
+      "type": "boolean",
+      "required": false,
+      "description": "Single mode: let parents be picked too. By default pressing a parent opens it."
     },
     {
       "name": "size",
