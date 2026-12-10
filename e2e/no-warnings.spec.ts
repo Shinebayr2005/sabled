@@ -1,0 +1,50 @@
+import { expect, test, type Page } from "@playwright/test";
+
+/**
+ * Every docs page must render without a deprecation warning, a React warning
+ * or a console error: the docs are the reference code people copy, so an old
+ * prop name or a key warning here would spread into their apps.
+ */
+
+const CHUNKS = 4;
+
+const pagesOf = async (page: Page) => {
+  await page.goto("/docs");
+  const links = await page
+    .locator(
+      'nav a[href^="/components/"], nav a[href="/docs"], nav a[href="/installation"], nav a[href="/theming"], nav a[href="/migration"]',
+    )
+    .evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute("href")!))]);
+  expect(links.length).toBeGreaterThan(100);
+  return links;
+};
+
+const noisy = (text: string) =>
+  text.includes("[sabled]") ||
+  /^Warning: /.test(text) ||
+  /Each child in a list|unique "key"|validateDOMNesting|Cannot update a component/.test(text);
+
+for (let chunk = 0; chunk < CHUNKS; chunk++) {
+  test(`docs pages render without warnings (${chunk + 1}/${CHUNKS})`, async ({ page }) => {
+    test.setTimeout(240_000);
+    const all = await pagesOf(page);
+    const mine = all.filter((_, i) => i % CHUNKS === chunk);
+    const problems: string[] = [];
+    let current = "";
+    page.on("console", (m) => {
+      const text = m.text();
+      // demo images come from the network; a failed fetch is not a code problem
+      if (text.startsWith("Failed to load resource")) return;
+      if (m.type() === "error" || (m.type() === "warning" && noisy(text)))
+        problems.push(`${current}: ${m.type()}: ${text.slice(0, 300)}`);
+    });
+    page.on("pageerror", (e) => problems.push(`${current}: pageerror: ${e.message}`));
+    for (const href of mine) {
+      current = href;
+      await page.goto(href);
+      await page.locator("main h1").first().waitFor();
+      await page.waitForTimeout(150);
+    }
+    expect(problems, problems.join("\n")).toEqual([]);
+  });
+}
