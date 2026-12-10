@@ -1,129 +1,196 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
+  AppShell,
   Avatar,
   Badge,
+  Burger,
   Button,
+  CommandPalette,
   Dropdown,
-  Input,
+  Kbd,
+  Menu,
+  ThemeToggle,
   Tooltip,
+  Tour,
   confirm,
   message,
-  setTheme,
+  type Command,
 } from "sabled";
+import {
+  BellIcon,
+  FolderIcon,
+  GearIcon,
+  HomeIcon,
+  PlusIcon,
+  SearchIcon,
+  UsersIcon,
+} from "./icons";
 import Overview from "./pages/Overview";
+import Projects from "./pages/Projects";
 import Settings from "./pages/Settings";
 import Users from "./pages/Users";
 
-type Page = "overview" | "users" | "settings";
+type Page = "overview" | "users" | "projects" | "settings";
 
-const NAV: { id: Page; label: string }[] = [
-  { id: "overview", label: "Overview" },
-  { id: "users", label: "Users" },
-  { id: "settings", label: "Settings" },
+const NAV = [
+  { key: "overview", label: "Overview", icon: <HomeIcon /> },
+  { key: "users", label: "Users", icon: <UsersIcon />, end: "48" },
+  { key: "projects", label: "Projects", icon: <FolderIcon /> },
+  { type: "divider" as const, key: "d1" },
+  { key: "settings", label: "Settings", icon: <GearIcon /> },
 ];
 
-const SearchIcon = () => (
-  <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2">
-    <circle cx="11" cy="11" r="7" />
-    <path d="m20 20-3.5-3.5" />
-  </svg>
-);
-const BellIcon = () => (
-  <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2">
-    <path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4" />
-  </svg>
-);
-
 export default function App() {
-  const [page, setPage] = useState<Page>("users");
-  const [dark, setDark] = useState(() => matchMedia("(prefers-color-scheme: dark)").matches);
+  const [page, setPage] = useState<Page>("overview");
+  const [mobileNav, setMobileNav] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
+  const [palette, setPalette] = useState(false);
+  const [tour, setTour] = useState(false);
   const [query, setQuery] = useState("");
+  const [newProject, setNewProject] = useState(false);
 
-  useEffect(() => {
-    setTheme({ mode: dark ? "dark" : "light" });
-  }, [dark]);
+  const go = (p: Page) => {
+    setPage(p);
+    setMobileNav(false);
+  };
+
+  const commands: Command[] = [
+    { key: "overview", label: "Go to Overview", group: "Pages", icon: <HomeIcon />, onSelect: () => go("overview") },
+    { key: "users", label: "Go to Users", group: "Pages", icon: <UsersIcon />, onSelect: () => go("users") },
+    { key: "projects", label: "Go to Projects", group: "Pages", icon: <FolderIcon />, onSelect: () => go("projects") },
+    { key: "settings", label: "Go to Settings", group: "Pages", icon: <GearIcon />, onSelect: () => go("settings") },
+    {
+      key: "new-project",
+      label: "New project",
+      group: "Actions",
+      icon: <PlusIcon />,
+      shortcut: "N",
+      keywords: ["create"],
+      onSelect: () => {
+        go("projects");
+        setNewProject(true);
+      },
+    },
+    { key: "tour", label: "Take the tour", group: "Help", onSelect: () => setTour(true) },
+  ];
 
   return (
-    <div className="flex min-h-screen">
-      <aside className="hidden w-60 shrink-0 flex-col border-r border-zinc-200 bg-white px-3 py-4 md:flex dark:border-zinc-800 dark:bg-zinc-900">
-        <div className="mb-6 px-3 text-lg font-semibold tracking-tight">Acme admin</div>
-        <nav className="flex flex-col gap-1">
-          {NAV.map((n) => (
-            <button
-              key={n.id}
-              type="button"
-              onClick={() => setPage(n.id)}
-              aria-current={page === n.id ? "page" : undefined}
-              className={`rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors ${
-                page === n.id
-                  ? "bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-white"
-                  : "text-zinc-600 hover:bg-zinc-50 dark:text-zinc-400 dark:hover:bg-zinc-800/60"
-              }`}
-            >
-              {n.label}
-            </button>
-          ))}
-        </nav>
-      </aside>
-
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-16 items-center gap-3 border-b border-zinc-200 bg-white px-4 sm:px-6 dark:border-zinc-800 dark:bg-zinc-900">
-          <Input
-            aria-label="Search"
-            placeholder="Search users…"
-            startContent={<SearchIcon />}
-            value={query}
-            onValueChange={(v) => {
-              setQuery(v);
-              if (v) setPage("users");
-            }}
-            clearable
-            className="max-w-xs"
-          />
-          <div className="ml-auto flex items-center gap-2">
-            <Button variant="ghost" size="sm" onClick={() => setDark((d) => !d)}>
-              {dark ? "Light" : "Dark"}
-            </Button>
-            <Tooltip content="3 unread">
-              <Badge content={3} color="danger" size="sm">
-                <Button iconOnly variant="ghost" aria-label="Notifications">
-                  <BellIcon />
-                </Button>
-              </Badge>
+    <>
+      <AppShell
+        sidebarCollapsed={collapsed}
+        sidebarOpen={mobileNav}
+        onSidebarOpenChange={setMobileNav}
+        header={
+          <div className="flex w-full items-center gap-2 px-3 sm:px-4">
+            <Burger
+              size="sm"
+              open={mobileNav}
+              onOpenChange={setMobileNav}
+              aria-label="Navigation"
+              className="md:hidden"
+            />
+            <Tooltip content={collapsed ? "Expand sidebar" : "Collapse sidebar"}>
+              <Button
+                iconOnly
+                variant="ghost"
+                size="sm"
+                aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+                onClick={() => setCollapsed((c) => !c)}
+                className="max-md:hidden"
+              >
+                <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden>
+                  <rect x="2.75" y="3.75" width="14.5" height="12.5" rx="2.5" stroke="currentColor" strokeWidth="1.5" />
+                  <path d="M7.5 4v12" stroke="currentColor" strokeWidth="1.5" />
+                </svg>
+              </Button>
             </Tooltip>
-            <Dropdown
-              aria-label="Account"
-              placement="bottom-end"
-              items={[
-                { key: "profile", label: "Profile" },
-                { key: "settings", label: "Settings" },
-                { type: "divider" },
-                { key: "logout", label: "Log out", color: "danger" },
-              ]}
-              onAction={async (key) => {
-                if (key === "settings" || key === "profile") setPage("settings");
-                if (key === "logout") {
-                  const ok = await confirm({
-                    title: "Log out?",
-                    content: "You will need to sign in again.",
-                  });
-                  if (ok) message.info("Logged out (not really)");
-                }
-              }}
-            >
-              <button type="button" aria-label="Account menu" className="rounded-full">
-                <Avatar name="Ada Lovelace" size="sm" color="primary" />
-              </button>
-            </Dropdown>
-          </div>
-        </header>
+            <span className="font-semibold tracking-tight">Acme admin</span>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
-          {page === "overview" && <Overview onOpenUsers={() => setPage("users")} />}
+            <button
+              type="button"
+              id="search-button"
+              onClick={() => setPalette(true)}
+              className="ms-4 flex h-9 w-full max-w-xs items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-3 text-sm text-zinc-500 transition-colors hover:border-zinc-300 max-sm:hidden dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+            >
+              <SearchIcon />
+              <span className="flex-1 text-start">Search or jump to…</span>
+              <Kbd>Ctrl K</Kbd>
+            </button>
+
+            <div className="ms-auto flex items-center gap-1">
+              <ThemeToggle />
+              <Tooltip content="3 unread">
+                <Badge content={3} color="danger" size="sm">
+                  <Button iconOnly variant="ghost" size="sm" aria-label="Notifications">
+                    <BellIcon />
+                  </Button>
+                </Badge>
+              </Tooltip>
+              <Dropdown
+                aria-label="Account"
+                placement="bottom-end"
+                items={[
+                  { key: "settings", label: "Settings" },
+                  { key: "tour", label: "Take the tour" },
+                  { type: "divider" },
+                  { key: "logout", label: "Log out", color: "danger" },
+                ]}
+                onAction={async (key) => {
+                  if (key === "settings") go("settings");
+                  if (key === "tour") setTour(true);
+                  if (key === "logout") {
+                    const ok = await confirm({
+                      title: "Log out?",
+                      content: "You will need to sign in again.",
+                    });
+                    if (ok) message.info("Logged out (not really)");
+                  }
+                }}
+              >
+                <button type="button" aria-label="Account menu" className="ms-1 rounded-full">
+                  <Avatar name="Ada Lovelace" size="sm" color="primary" />
+                </button>
+              </Dropdown>
+            </div>
+          </div>
+        }
+        sidebar={
+          <div className="p-1" id="main-nav">
+            <Menu
+              collapsed={collapsed && !mobileNav}
+              selectedKey={page}
+              onSelectedKeyChange={(k) => go(k as Page)}
+              items={NAV}
+            />
+          </div>
+        }
+      >
+        <div className="p-4 sm:p-6 lg:p-8">
+          {page === "overview" && <Overview onOpenUsers={() => go("users")} />}
           {page === "users" && <Users query={query} onQueryChange={setQuery} />}
+          {page === "projects" && (
+            <Projects creating={newProject} onCreatingChange={setNewProject} />
+          )}
           {page === "settings" && <Settings />}
-        </main>
-      </div>
-    </div>
+        </div>
+      </AppShell>
+
+      <CommandPalette
+        open={palette}
+        onOpenChange={setPalette}
+        commands={commands}
+        placeholder="Search pages and actions…"
+      />
+
+      <Tour
+        open={tour}
+        onOpenChange={setTour}
+        steps={[
+          { title: "Welcome to Acme admin", description: "A quick look around: three stops." },
+          { target: "#main-nav", title: "Navigation", description: "Every page lives here. Collapse it to an icon rail from the header.", placement: "right" },
+          { target: "#search-button", title: "Jump anywhere", description: "Press Ctrl K to search pages and run actions.", placement: "bottom" },
+        ]}
+      />
+    </>
   );
 }
