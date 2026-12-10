@@ -215,7 +215,7 @@ describe("layout", () => {
         main
       </AppShell>,
     );
-    expect(screen.getByRole("navigation", { name: "Main" })).toBeInTheDocument();
+    expect(screen.getByRole("complementary", { name: "Sidebar" })).toBeInTheDocument();
     expect(screen.getByRole("main")).toHaveTextContent("main");
     fireEvent.keyDown(document, { key: "Escape" });
     expect(onChange).toHaveBeenCalledWith(false);

@@ -4,7 +4,7 @@
  * Input and Select (same heights, colours, label sizes).
  */
 import React from "react";
-import { cx } from "./cx";
+import { cx, fullWidthClass } from "./cx";
 import { fieldClasses, fieldRingWithin, type FieldColor, type FieldVariant } from "./fieldStyles";
 import type { SbSize } from "./props";
 
@@ -129,7 +129,7 @@ export function FieldFrame({
       className={cx(
         "sb",
         group && "m-0 min-w-0 border-0 p-0",
-        fullWidth ? "w-full" : "inline-block",
+        fullWidth ? fullWidthClass(true, className, classNames?.base) : "inline-block",
         className,
         classNames?.base,
       )}

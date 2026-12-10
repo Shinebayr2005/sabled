@@ -1,5 +1,6 @@
 import "../../styles/base.css";
 import "./styles.css";
+import { fullWidthClass } from "../../utils/cx";
 import React, {
   forwardRef,
   useEffect,
@@ -277,7 +278,9 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       .trim();
 
     return (
-      <div className={`sb ${fullWidth ? "w-full" : ""} ${className} ${classNames?.base ?? ""}`}>
+      <div
+        className={`sb ${fullWidthClass(fullWidth, className, classNames?.base)} ${className} ${classNames?.base ?? ""}`}
+      >
         {label && (
           <label htmlFor={textareaId} className={`${labelClasses} ${classNames?.label ?? ""}`}>
             {label}

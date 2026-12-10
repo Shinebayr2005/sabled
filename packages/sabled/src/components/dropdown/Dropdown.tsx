@@ -114,8 +114,8 @@ const Dropdown: React.FC<DropdownProps> = ({
   className,
   classNames,
 }) => {
-  const isOpen = renamed("Check", "isOpen", "open", legacyIsOpen, rawIsOpen);
-  const isDisabled = renamed("Check", "isDisabled", "disabled", legacyIsDisabled, rawIsDisabled);
+  const isOpen = renamed("Dropdown", "isOpen", "open", legacyIsOpen, rawIsOpen);
+  const isDisabled = renamed("Dropdown", "isDisabled", "disabled", legacyIsDisabled, rawIsDisabled);
   const [open, setOpen] = useControllable(isOpen, defaultOpen, onOpenChange);
   const [selected, setSelected] = useControllable(
     selectedKeys,

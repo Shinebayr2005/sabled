@@ -142,11 +142,11 @@ function Table<T extends object>({
   className,
   classNames,
 }: TableProps<T>) {
-  const isLoading = renamed("SortIcon", "isLoading", "loading", legacyIsLoading, rawIsLoading);
-  const isStriped = renamed("SortIcon", "isStriped", "striped", legacyIsStriped, rawIsStriped);
-  const isCompact = renamed("SortIcon", "isCompact", "compact", legacyIsCompact, rawIsCompact);
+  const isLoading = renamed("Table", "isLoading", "loading", legacyIsLoading, rawIsLoading);
+  const isStriped = renamed("Table", "isStriped", "striped", legacyIsStriped, rawIsStriped);
+  const isCompact = renamed("Table", "isCompact", "compact", legacyIsCompact, rawIsCompact);
   const isHeaderSticky = renamed(
-    "SortIcon",
+    "Table",
     "isHeaderSticky",
     "stickyHeader",
     legacyIsHeaderSticky,

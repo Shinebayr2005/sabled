@@ -130,7 +130,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
     const t = setTimeout(() => {
       setIsVisible(false);
       restoreBodyScroll();
-    }, 300);
+    }, 200);
     return () => clearTimeout(t);
   }, [isOpen, isVisible, restoreBodyScroll]);
 
@@ -146,7 +146,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
       setIsVisible(false);
       restoreBodyScroll();
       onCloseRef.current();
-    }, 300); // Match animation duration
+    }, 200); // match the 200ms exit transition
   }, [restoreBodyScroll]);
 
   useEffect(() => {
@@ -169,7 +169,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
 
   return (
     <div
-      className={`sb fixed inset-0 z-50 overflow-y-auto transition-all duration-300 ease-out ${
+      className={`sb fixed inset-0 z-50 overflow-y-auto transition-all duration-200 ease-[cubic-bezier(.16,1,.3,1)] ${
         !isAnimating ? backdropClasses[backdrop] : "bg-overlay/0 backdrop-blur-none"
       } ${classNames?.backdrop ?? ""}`}
     >
@@ -192,7 +192,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
           aria-labelledby={title ? titleId : undefined}
           className={`
           relative w-full ${sizeClasses[size]} ${outside ? "" : "max-h-[90vh]"} bg-content1 rounded-xl shadow-2xl
-          border border-default-200/50 transition-all duration-300 ease-out
+          border border-default-200/50 transition-all duration-200 ease-[cubic-bezier(.16,1,.3,1)]
           ${
             !isAnimating
               ? "scale-100 opacity-100 translate-y-0"
@@ -204,15 +204,15 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
           {/* Header */}
           {(title || showCloseButton) && (
             <div
-              className={`flex items-center justify-between p-6 border-b border-default-200/80 bg-gradient-to-r from-default-50/50 to-content1/50 rounded-t-xl ${classNames?.header ?? ""}`}
+              className={`flex items-center justify-between p-6 border-b border-default-200/80 rounded-t-xl ${classNames?.header ?? ""}`}
             >
               {title && (
                 <h2
                   id={titleId}
-                  className={`sb text-xl font-bold text-default-900 transition-all duration-400 ease-out ${
+                  className={`sb text-xl font-bold text-default-900 transition-[opacity,translate] duration-200 ease-out ${
                     !isAnimating ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
                   } ${classNames?.title ?? ""}`}
-                  style={{ transitionDelay: !isAnimating ? "100ms" : "0ms" }}
+                  style={{ transitionDelay: !isAnimating ? "40ms" : "0ms" }}
                 >
                   {title}
                 </h2>
@@ -222,10 +222,10 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
                   type="button"
                   aria-label="Close"
                   onClick={() => requestClose()}
-                  className={`sb text-default-400 hover:text-default-600 transition-all duration-400 ease-out p-1 rounded-full hover:bg-default-100 active:scale-95 ${
+                  className={`sb text-default-400 hover:text-default-600 transition-[opacity,translate,color,background-color,scale] duration-200 ease-out p-1 rounded-full hover:bg-default-100 active:scale-95 ${
                     !isAnimating ? "opacity-100 scale-100" : "opacity-0 scale-75"
                   } ${classNames?.closeButton ?? ""}`}
-                  style={{ transitionDelay: !isAnimating ? "150ms" : "0ms" }}
+                  style={{ transitionDelay: !isAnimating ? "60ms" : "0ms" }}
                 >
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
@@ -242,10 +242,10 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
 
           {/* Content */}
           <div
-            className={`p-6 ${outside ? "" : "overflow-y-auto max-h-[calc(90vh-8rem)]"} custom-scrollbar transition-all duration-400 ease-out ${
+            className={`p-6 ${outside ? "" : "overflow-y-auto max-h-[calc(90vh-8rem)]"} custom-scrollbar transition-[opacity,translate] duration-200 ease-out ${
               !isAnimating ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             } ${classNames?.body ?? ""}`}
-            style={{ transitionDelay: !isAnimating ? "200ms" : "0ms" }}
+            style={{ transitionDelay: !isAnimating ? "80ms" : "0ms" }}
           >
             {children}
           </div>
@@ -253,10 +253,10 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
           {/* Footer */}
           {footer && (
             <div
-              className={`border-t border-default-200/80 p-6 bg-gradient-to-r from-default-50/50 to-content1/50 rounded-b-xl transition-all duration-400 ease-out ${
+              className={`border-t border-default-200/80 p-6 rounded-b-xl transition-[opacity,translate] duration-200 ease-out ${
                 !isAnimating ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               } ${classNames?.footer ?? ""}`}
-              style={{ transitionDelay: !isAnimating ? "250ms" : "0ms" }}
+              style={{ transitionDelay: !isAnimating ? "100ms" : "0ms" }}
             >
               {footer}
             </div>

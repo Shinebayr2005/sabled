@@ -1,5 +1,6 @@
 import "../../styles/base.css";
 import "./styles.css";
+import { fullWidthClass } from "../../utils/cx";
 import React, { forwardRef, useId, useImperativeHandle, useRef, useState } from "react";
 import { useFormField } from "../form/context";
 import { fieldClasses, fieldRing } from "../../utils/fieldStyles";
@@ -252,7 +253,9 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     ]);
 
     return (
-      <div className={`sb ${fullWidth ? "w-full" : ""} ${className} ${classNames?.base ?? ""}`}>
+      <div
+        className={`sb ${fullWidthClass(fullWidth, className, classNames?.base)} ${className} ${classNames?.base ?? ""}`}
+      >
         {label && (
           <label htmlFor={inputId} className={`${labelClasses} ${classNames?.label ?? ""}`}>
             {label}

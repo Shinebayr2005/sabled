@@ -12,7 +12,7 @@ export interface AvatarGroupProps {
   max?: number;
   /** The real number of people, when you only pass some of them. */
   total?: number;
-  /** Size for every avatar in the group. */
+  /** Size for every avatar in the group. Default: the first avatar's size, else "md". */
   size?: AvatarSize;
   radius?: AvatarRadius;
   /** Lay avatars side by side with a gap instead of overlapping. */
@@ -31,7 +31,8 @@ const countSize: Record<AvatarSize, string> = {
   md: "min-w-10 h-10 px-1.5 text-sm",
   lg: "min-w-14 h-14 px-2 text-base",
 };
-const overlap: Record<AvatarSize, string> = { sm: "-ms-2", md: "-ms-2.5", lg: "-ms-3.5" };
+// enough overlap to read as a stack, little enough to keep initials whole
+const overlap: Record<AvatarSize, string> = { sm: "-ms-1.5", md: "-ms-2", lg: "-ms-3" };
 const radiusClass: Record<AvatarRadius, string> = {
   none: "rounded-none",
   sm: "rounded-sm",
@@ -46,7 +47,7 @@ const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(function Avatar
     children,
     max = 5,
     total,
-    size = "md",
+    size: sizeProp,
     radius = "full",
     grid: rawIsGrid = false,
     isGrid: legacyIsGrid,
@@ -60,6 +61,9 @@ const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(function Avatar
   const items = React.Children.toArray(children).filter(
     React.isValidElement,
   ) as React.ReactElement<AvatarProps>[];
+  // a group of size="sm" avatars is a small group, even without its own size
+  const size: AvatarSize =
+    sizeProp ?? (overlap[items[0]?.props.size as AvatarSize] ? items[0].props.size! : "md");
   const shown = items.slice(0, max);
   const extra = (total ?? items.length) - shown.length;
   // a ring in the page colour separates overlapping avatars
@@ -76,7 +80,11 @@ const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(function Avatar
         React.cloneElement(child, {
           size: child.props.size ?? size,
           radius: child.props.radius ?? radius,
-          className: cx(child.props.className, gapRing, !isGrid && i > 0 && overlap[size]),
+          className: cx(
+            child.props.className,
+            gapRing,
+            !isGrid && i > 0 && (overlap[child.props.size as AvatarSize] ?? overlap[size]),
+          ),
         }),
       )}
       {extra > 0 &&

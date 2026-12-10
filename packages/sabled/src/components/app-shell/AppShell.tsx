@@ -32,7 +32,7 @@ export interface AppShellProps extends React.HTMLAttributes<HTMLDivElement> {
   sidebarOpen?: boolean;
   /** Called when the small-screen panel asks to close (backdrop click, Escape). */
   onSidebarOpenChange?: (open: boolean) => void;
-  /** Accessible name of the sidebar's navigation landmark. Default "Main". */
+  /** Accessible name of the sidebar landmark (an aside; put a Menu inside for the nav). Default "Sidebar". */
   sidebarLabel?: string;
   /** Element for the content area. Default `main`; use `div` when the shell sits inside another page's main. */
   mainAs?: React.ElementType;
@@ -59,7 +59,7 @@ const AppShell = forwardRef<HTMLDivElement, AppShellProps>(
       height = "100dvh",
       sidebarOpen = false,
       onSidebarOpenChange,
-      sidebarLabel = "Main",
+      sidebarLabel = "Sidebar",
       mainAs: Main = "main",
       className,
       classNames,
@@ -120,7 +120,9 @@ const AppShell = forwardRef<HTMLDivElement, AppShellProps>(
                 onClick={() => onSidebarOpenChange?.(false)}
                 className={cx("sb-app-shell-backdrop bg-overlay/50", classNames?.backdrop)}
               />
-              <nav
+              {/* an aside, not a nav: the sidebar usually holds a Menu, which is
+                  the nav landmark itself (two nested navs read twice) */}
+              <aside
                 id={sidebarId}
                 aria-label={sidebarLabel}
                 className={cx(
@@ -129,7 +131,7 @@ const AppShell = forwardRef<HTMLDivElement, AppShellProps>(
                 )}
               >
                 {sidebar}
-              </nav>
+              </aside>
             </>
           )}
           <div className="sb-app-shell-body flex min-h-[calc(var(--sb-shell-h)-var(--sb-header-h))] min-w-0 flex-1 flex-col">

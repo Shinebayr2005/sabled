@@ -165,9 +165,23 @@ const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(
       className: row,
       ...props,
     };
-    return renderLink ? (
-      <>{renderLink({ ...a, children: inside })}</>
-    ) : (
+    if (renderLink) return <>{renderLink({ ...a, children: inside })}</>;
+    // no href: an in-app action (state-driven pages). An <a> without href is
+    // not focusable, so render a real button that keyboards can reach.
+    if (!href) {
+      const { href: _href, ...rest } = a;
+      return (
+        <button
+          ref={ref as unknown as React.Ref<HTMLButtonElement>}
+          type="button"
+          disabled={disabled}
+          {...(rest as unknown as React.ButtonHTMLAttributes<HTMLButtonElement>)}
+        >
+          {inside}
+        </button>
+      );
+    }
+    return (
       <a ref={ref} {...a}>
         {inside}
       </a>

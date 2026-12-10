@@ -1,0 +1,13 @@
+---
+"sabled": patch
+---
+
+Fixes found while building a second example app (projects, wizard, tour):
+
+- `fullWidth` fields (Input, Textarea, DateRangePicker and the other framed fields) no longer add `w-full` when you pass your own `w-*` class, so `className="w-72"` works.
+- AvatarGroup takes its size from the avatars inside when `size` isn't set, and overlaps them by the right amount for each size.
+- Menu and NavLink items without `href` render a `<button>`, so they can be reached with Tab and picked with Enter.
+- AppShell renders its sidebar as an `<aside>` (labelled "Sidebar"), so a `<nav>` inside it, such as Menu, stays the page's main navigation landmark.
+- Modal: the header and footer use the panel colour instead of a faint gradient, and the open and close motion takes 200 ms instead of 300–400 ms.
+- `Select native` is as tall as the other fields in the same row.
+- Deprecation warnings from Dropdown and Table name the component you used, not an internal one.

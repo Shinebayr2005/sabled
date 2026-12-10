@@ -112,7 +112,7 @@ const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
               onValueChange?.(e.target.value);
             }}
             className={cx(
-              "sb h-full min-h-[inherit] w-full cursor-pointer appearance-none bg-transparent ps-3 pe-9 font-medium text-foreground outline-none disabled:cursor-not-allowed",
+              "sb w-full cursor-pointer appearance-none self-stretch bg-transparent ps-3 pe-9 font-medium text-foreground outline-none disabled:cursor-not-allowed",
               classNames?.select,
             )}
             {...props}
