@@ -75,64 +75,82 @@ const BarList = forwardRef<HTMLUListElement, BarListProps>(
       <ul
         ref={ref}
         className={cx(
-          "sb sb-chart m-0 flex list-none flex-col p-0",
-          variant === "line" ? "gap-3" : "gap-1.5",
+          // one grid for every row, so the value column and the bar tracks line up
+          "sb sb-chart m-0 grid list-none content-start grid-cols-[minmax(0,1fr)_auto] p-0",
+          "gap-1",
           className,
         )}
         {...props}
       >
         {rows.map((r, i) => {
           const c = colourOf(r, i);
-          const w = drawn ? `${(Math.max(0, r.value) / max) * 100}%` : "0%";
-          const grow = {
-            width: w,
+          const share = Math.round((Math.max(0, r.value) / total) * 100);
+          const grow: React.CSSProperties = {
+            width: drawn ? `${(Math.max(0, r.value) / max) * 100}%` : "0%",
             transition: `width 700ms cubic-bezier(0.16,1,0.3,1) ${i * 40}ms`,
           };
+          const interactive = !!(r.href || onItemClick);
           const value = (
-            <span className="shrink-0 text-sm font-medium text-foreground tabular-nums">
+            <span className="flex shrink-0 items-baseline justify-end gap-2 text-sm font-semibold text-foreground tabular-nums">
               {format(r.value)}
               {showPercent && (
-                <span className="ms-2 font-normal text-default-600">
-                  {Math.round((Math.max(0, r.value) / total) * 100)}%
-                </span>
+                <span className="w-9 text-end text-xs font-medium text-default-500">{share}%</span>
               )}
             </span>
           );
           const label = (
-            <span
-              className={cx(
-                "relative flex min-w-0 items-center gap-2 text-sm",
-                "text-foreground",
-                variant !== "line" && "ps-2.5",
+            <span className="relative flex min-w-0 items-center gap-2 text-sm font-medium text-foreground">
+              {r.icon && (
+                <span className="flex shrink-0 text-default-600 [&>svg]:size-4">{r.icon}</span>
               )}
-            >
-              {r.icon && <span className="flex shrink-0 [&>svg]:size-4">{r.icon}</span>}
               <span className="truncate">{r.name}</span>
+              {r.href && (
+                <svg
+                  aria-hidden
+                  viewBox="0 0 16 16"
+                  className="size-3.5 shrink-0 -translate-x-1 text-default-500 opacity-0 transition-[opacity,translate] duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+                >
+                  <path
+                    d="M5.5 10.5l5-5M6.5 5.5h4v4"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              )}
             </span>
           );
           const inner =
             variant === "line" ? (
-              <span className="flex w-full flex-col gap-1.5">
+              <span className="col-span-2 flex w-full flex-col gap-2">
                 <span className="flex items-center gap-4">
                   <span className="min-w-0 flex-1">{label}</span>
                   {value}
                 </span>
                 <span
                   aria-hidden
-                  className="h-1.5 w-full overflow-hidden rounded-full bg-default-100"
+                  className="h-2 w-full overflow-hidden rounded-full bg-default-100"
                 >
-                  <span className="block h-full rounded-full" style={{ ...grow, background: c }} />
+                  <span
+                    className="block h-full rounded-full"
+                    style={{
+                      ...grow,
+                      background: `linear-gradient(90deg, color-mix(in oklab, ${c} 55%, transparent), ${c})`,
+                    }}
+                  />
                 </span>
               </span>
             ) : (
               <>
-                <span className="relative flex h-8 min-w-0 flex-1 items-center">
+                <span className="relative flex h-9 min-w-0 flex-1 items-center overflow-hidden rounded-lg bg-default-100/60 px-3">
                   <span
                     aria-hidden
-                    className="absolute inset-y-0 start-0 rounded-s-sm rounded-e-[4px]"
+                    className="absolute inset-y-0 start-0 rounded-lg transition-[filter] duration-200 group-hover:saturate-[1.8] group-focus-visible:saturate-[1.8]"
                     style={{
                       ...grow,
-                      background: `color-mix(in oklab, ${c} 28%, transparent)`,
+                      background: `linear-gradient(90deg, color-mix(in oklab, ${c} 14%, transparent), color-mix(in oklab, ${c} 32%, transparent))`,
                     }}
                   />
                   {label}
@@ -141,23 +159,22 @@ const BarList = forwardRef<HTMLUListElement, BarListProps>(
               </>
             );
           const cls = cx(
-            "flex w-full items-center gap-4 rounded-md text-start transition-colors",
-            variant === "line" && "px-1 py-0.5",
+            "group col-span-2 grid w-full grid-cols-subgrid items-center gap-x-4 rounded-lg text-start",
+            variant === "line" ? "px-2 py-1.5" : "py-0.5",
+            interactive &&
+              "cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-focus",
+            interactive &&
+              variant === "line" &&
+              "transition-colors duration-200 hover:bg-default-100/70",
           );
-          const interactiveCls =
-            "hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-focus";
           return (
-            <li key={r.name}>
+            <li key={r.name} className="col-span-2 grid grid-cols-subgrid">
               {r.href ? (
-                <a href={r.href} className={cx(cls, interactiveCls, "no-underline")}>
+                <a href={r.href} className={cx(cls, "no-underline")}>
                   {inner}
                 </a>
               ) : onItemClick ? (
-                <button
-                  type="button"
-                  onClick={() => onItemClick(r)}
-                  className={cx(cls, interactiveCls)}
-                >
+                <button type="button" onClick={() => onItemClick(r)} className={cls}>
                   {inner}
                 </button>
               ) : (

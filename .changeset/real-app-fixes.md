@@ -11,3 +11,4 @@ Fixes found while building a second example app (projects, wizard, tour):
 - Modal: the header and footer use the panel colour instead of a faint gradient, and the open and close motion takes 200 ms instead of 300–400 ms.
 - `Select native` is as tall as the other fields in the same row.
 - Deprecation warnings from Dropdown and Table name the component you used, not an internal one.
+- BarList has a new look: every row gets a faint track so short bars still read, bars fill with a soft gradient, link rows show an arrow on hover, and values and tracks line up in one column across rows.
