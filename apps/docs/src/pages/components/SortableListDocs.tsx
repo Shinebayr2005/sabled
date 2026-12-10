@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { DragHandle, SortableList } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const SortableListDocs = () => {
   const [tasks, setTasks] = useState([
@@ -14,8 +15,17 @@ const SortableListDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          Drag the grip. With the keyboard: Tab to a grip, Space to pick up, arrow keys to move,
-          Space to drop, Escape to cancel. Screen readers hear every step.
+          <Tx
+            mn={
+              <>
+                Бариулаас чирнэ. Keyboard-оор: бариул руу Tab, авахад Space, шилжүүлэхэд сум,
+                тавихад Space, цуцлахад Escape. Screen reader алхам бүрийг сонсоно.
+              </>
+            }
+          >
+            Drag the grip. With the keyboard: Tab to a grip, Space to pick up, arrow keys to move,
+            Space to drop, Escape to cancel. Screen readers hear every step.
+          </Tx>
         </p>
         <Example
           className="w-full"

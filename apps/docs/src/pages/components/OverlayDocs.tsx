@@ -1,11 +1,21 @@
 import { Overlay } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const OverlayDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        A dimming layer for your own compositions: image captions, locked cards, custom modals.
+        <Tx
+          mn={
+            <>
+              Өөрийн бүтээлүүдэд зориулсан бүдгэрүүлэх давхарга: зургийн тайлбар, түгжигдсэн card,
+              өөрийн modal.
+            </>
+          }
+        >
+          A dimming layer for your own compositions: image captions, locked cards, custom modals.
+        </Tx>
       </p>
       <Example
         className="w-full"

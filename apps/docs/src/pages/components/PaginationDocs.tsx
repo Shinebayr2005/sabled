@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Pagination } from "sabled";
 import { Playground } from "../../components/Playground";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const Controlled = () => {
   const [page, setPage] = useState(4);
@@ -35,8 +36,17 @@ const PaginationDocs = () => (
 
     <Section title="Many pages">
       <p className="leading-relaxed text-ink-muted">
-        Long ranges collapse into dots, and the number of buttons stays the same, so the controls
-        don't move under the pointer. Clicking the dots jumps several pages.
+        <Tx
+          mn={
+            <>
+              Урт хүрээ цэгүүд болж хумигдах ба товчны тоо тогтмол тул удирдлага заагчийн доор
+              хөдлөхгүй. Цэгүүд дээр дарахад хэд хэдэн хуудсаар үсэрнэ.
+            </>
+          }
+        >
+          Long ranges collapse into dots, and the number of buttons stays the same, so the controls
+          don't move under the pointer. Clicking the dots jumps several pages.
+        </Tx>
       </p>
       <Example code={`<Pagination total={50} defaultPage={20} />`}>
         <Pagination total={50} defaultPage={20} />

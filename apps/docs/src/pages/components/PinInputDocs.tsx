@@ -2,6 +2,7 @@ import { useState } from "react";
 import { PinInput } from "sabled";
 import { Playground } from "../../components/Playground";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const PinInputDocs = () => {
   const [done, setDone] = useState("");
@@ -18,8 +19,17 @@ const PinInputDocs = () => {
       </Section>
       <Section title="Completing">
         <p className="mb-4 text-sm text-ink-muted">
-          Paste a whole code into any box, or let the phone fill it from an SMS.{" "}
-          <code>onComplete</code> fires once every box is filled.
+          <Tx
+            mn={
+              <>
+                Бүтэн кодыг дурын нүдэнд буулгах эсвэл утсанд SMS-ээс бөглүүлнэ. Бүх нүд бөглөгдөхөд{" "}
+                <code>onComplete</code> нэг удаа ажиллана.
+              </>
+            }
+          >
+            Paste a whole code into any box, or let the phone fill it from an SMS.{" "}
+            <code>onComplete</code> fires once every box is filled.
+          </Tx>
         </p>
         <Example
           className="flex flex-col items-start gap-2"

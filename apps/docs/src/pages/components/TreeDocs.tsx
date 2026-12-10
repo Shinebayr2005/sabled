@@ -3,6 +3,7 @@ import { Tree } from "sabled";
 import type { TreeNode } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
 import { Playground } from "../../components/Playground";
+import { Tx } from "../../Tx";
 
 const folder = (
   <svg viewBox="0 0 16 16" width="16" height="16" fill="none">
@@ -157,17 +158,37 @@ const TreeDocs = () => (
         <Explorer />
       </Example>
       <p className="leading-relaxed text-ink-muted">
-        Each node is <code>{"{ key, label, children?, icon?, disabled? }"}</code>. Arrow keys move
-        and open folders, Home and End jump to the ends, Enter selects (and calls{" "}
-        <code>onAction</code>), and typing a letter jumps to the next matching node.
+        <Tx
+          mn={
+            <>
+              Зангилаа бүр <code>{"{ key, label, children?, icon?, disabled? }"}</code>. Сум товч
+              шилжиж хавтас нээж, Home болон End төгсгөлүүд рүү үсэрч, Enter сонгож (
+              <code>onAction</code> дуудна), үсэг бичихэд дараагийн таарах зангилаа руу үсэрнэ.
+            </>
+          }
+        >
+          Each node is <code>{"{ key, label, children?, icon?, disabled? }"}</code>. Arrow keys move
+          and open folders, Home and End jump to the ends, Enter selects (and calls{" "}
+          <code>onAction</code>), and typing a letter jumps to the next matching node.
+        </Tx>
       </p>
     </Section>
 
     <Section title="Checkboxes">
       <p className="leading-relaxed text-ink-muted">
-        With <code>checkable</code>, checking a parent checks everything under it, and a parent with
-        some children checked shows a dash. <code>checkedKeys</code> lists every fully checked node,
-        parents included. Space toggles the focused node.
+        <Tx
+          mn={
+            <>
+              <code>checkable</code>-тэй үед эцгийг чагтлахад доорх бүгд чагтлагдах ба зарим хүүхэд
+              нь чагтлагдсан эцэг зураас харуулна. <code>checkedKeys</code> эцгүүдийг оролцуулан
+              бүрэн чагтлагдсан бүх зангилааг жагсаана. Space focus-тэй зангилааг солино.
+            </>
+          }
+        >
+          With <code>checkable</code>, checking a parent checks everything under it, and a parent
+          with some children checked shows a dash. <code>checkedKeys</code> lists every fully
+          checked node, parents included. Space toggles the focused node.
+        </Tx>
       </p>
       <Example
         code={`<Tree
@@ -201,11 +222,28 @@ const TreeDocs = () => (
     <Section title="Accessibility">
       <ul className="list-disc space-y-1.5 pl-5 leading-relaxed text-ink-muted">
         <li>
-          Follows the WAI-ARIA tree pattern: one Tab stop, arrow-key navigation, and each node's
-          level, position and expanded, selected or checked state are announced.
+          <Tx
+            mn={
+              <>
+                WAI-ARIA tree загварыг дагана: нэг Tab зогсоол, сум товчоор шилжих, зангилаа бүрийн
+                түвшин, байрлал, нээлттэй, сонгогдсон эсвэл чагтлагдсан төлөв зарлагдана.
+              </>
+            }
+          >
+            Follows the WAI-ARIA tree pattern: one Tab stop, arrow-key navigation, and each node's
+            level, position and expanded, selected or checked state are announced.
+          </Tx>
         </li>
         <li>
-          Give the tree a name with <code>aria-label</code> or <code>aria-labelledby</code>.
+          <Tx
+            mn={
+              <>
+                Модонд <code>aria-label</code> эсвэл <code>aria-labelledby</code>-аар нэр өг.
+              </>
+            }
+          >
+            Give the tree a name with <code>aria-label</code> or <code>aria-labelledby</code>.
+          </Tx>
         </li>
       </ul>
     </Section>

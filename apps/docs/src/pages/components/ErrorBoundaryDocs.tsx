@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button, ErrorBoundary } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 function Chart({ broken }: { broken: boolean }) {
   if (broken) throw new Error("Cannot read properties of undefined (reading 'points')");
@@ -19,8 +20,18 @@ const ErrorBoundaryDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          One broken widget shouldn't blank the page. Wrap it; the fallback gets the error and a
-          <code> reset</code>. Report with onError; reset on route change with resetKeys.
+          <Tx
+            mn={
+              <>
+                Нэг эвдэрсэн widget бүх хуудсыг хоосон болгох ёсгүй. Түүнийг ороо; fallback алдаа
+                болон <code> reset</code> авна. onError-оор мэдээлж, resetKeys-ээр маршрут
+                солигдоход reset хийнэ.
+              </>
+            }
+          >
+            One broken widget shouldn't blank the page. Wrap it; the fallback gets the error and a
+            <code> reset</code>. Report with onError; reset on route change with resetKeys.
+          </Tx>
         </p>
         <Example
           code={`<ErrorBoundary onError={report} resetKeys={[pathname]}>\n  <Chart />\n</ErrorBoundary>`}

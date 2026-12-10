@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { EventCalendar, type CalendarEvent } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const now = new Date();
 const d = (day: number) => new Date(now.getFullYear(), now.getMonth(), day);
@@ -21,7 +22,9 @@ const EventCalendarDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          Arrow keys move between days, Page Up / Page Down change the month, Enter selects.
+          <Tx mn={<>Сум товч өдрүүд хооронд, Page Up / Page Down сарыг сольж, Enter сонгоно.</>}>
+            Arrow keys move between days, Page Up / Page Down change the month, Enter selects.
+          </Tx>
         </p>
         <Example
           className="w-full"

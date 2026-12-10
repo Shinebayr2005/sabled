@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AngleSlider } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const AngleSliderDocs = () => {
   const [a, setA] = useState(135);
@@ -8,7 +9,13 @@ const AngleSliderDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          Drag around the dial or use the arrow keys; Shift or Page Up/Down step by 15°.
+          <Tx
+            mn={
+              <>Дугуйг чирэх эсвэл сум товч ашиглана; Shift эсвэл Page Up/Down 15°-аар алхална.</>
+            }
+          >
+            Drag around the dial or use the arrow keys; Shift or Page Up/Down step by 15°.
+          </Tx>
         </p>
         <Example
           code={`const [angle, setAngle] = useState(135);

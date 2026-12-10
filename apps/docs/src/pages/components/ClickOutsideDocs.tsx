@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Button, ClickOutside } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const ClickOutsideDocs = () => {
   const [open, setOpen] = useState(false);
@@ -10,8 +11,17 @@ const ClickOutsideDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          Calls <code>onDismiss</code> on a press outside or on Escape. Pass the opener in{" "}
-          <code>ignore</code> so its own click doesn't count.
+          <Tx
+            mn={
+              <>
+                Гадна дарах эсвэл Escape үед <code>onDismiss</code> дуудна. Нээгчийн өөрийнх нь
+                даралт тооцогдохгүйн тулд түүнийг <code>ignore</code>-д дамжуулна.
+              </>
+            }
+          >
+            Calls <code>onDismiss</code> on a press outside or on Escape. Pass the opener in{" "}
+            <code>ignore</code> so its own click doesn't count.
+          </Tx>
         </p>
         <Example
           code={`<ClickOutside active={open} ignore={[buttonRef]} onDismiss={() => setOpen(false)}>…</ClickOutside>`}

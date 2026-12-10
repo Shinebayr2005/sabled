@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Avatar, Button, VirtualList, type VirtualListHandle } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const names = ["Ana Bat", "Bold Erdene", "Saraa Dorj", "Temuulen Gan", "Nomin Od", "Khulan Bayar"];
 
@@ -10,8 +11,18 @@ const VirtualListDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          100,000 rows, about 20 in the DOM at a time. Rows can be any height: they are measured as
-          they render. The box is focusable, so arrow keys and Page Down scroll it.
+          <Tx
+            mn={
+              <>
+                100,000 мөр, DOM-д нэг удаад 20 орчим. Мөрүүд дурын өндөртэй байж болно: render
+                хийгдэхдээ хэмжигдэнэ. Хайрцаг focus авах боломжтой тул сум товч, Page Down
+                гүйлгэнэ.
+              </>
+            }
+          >
+            100,000 rows, about 20 in the DOM at a time. Rows can be any height: they are measured
+            as they render. The box is focusable, so arrow keys and Page Down scroll it.
+          </Tx>
         </p>
         <Example
           className="w-full"

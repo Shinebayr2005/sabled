@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button, Checkbox, Sheet } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const Demo = () => {
   const [open, setOpen] = useState(false);
@@ -37,9 +38,19 @@ const SheetDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        A bottom sheet for phones. Drag the handle down past a quarter of its height, or flick it,
-        to close; it follows your finger and springs back otherwise. It traps focus, locks scrolling
-        and closes with Escape. On wide screens it is centred with a max width.
+        <Tx
+          mn={
+            <>
+              Утсанд зориулсан доод хуудас. Хаахын тулд бариулыг өндрийнх нь дөрөвний нэгээс цааш
+              доош чирэх эсвэл шидэнэ; хуруугаа дагаж, бусад үед буцаж үсэрнэ. Focus-ийг барьж,
+              гүйлгээг түгжиж, Escape-ээр хаагдана. Өргөн дэлгэц дээр дээд өргөнтэйгээр голлоно.
+            </>
+          }
+        >
+          A bottom sheet for phones. Drag the handle down past a quarter of its height, or flick it,
+          to close; it follows your finger and springs back otherwise. It traps focus, locks
+          scrolling and closes with Escape. On wide screens it is centred with a max width.
+        </Tx>
       </p>
       <Example
         code={`<Sheet open={open} onOpenChange={setOpen} title="Filters" footer={...}>…</Sheet>`}

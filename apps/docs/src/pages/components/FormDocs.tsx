@@ -15,6 +15,7 @@ import {
 } from "sabled";
 import type { FormErrors, FormValues } from "sabled";
 import { Callout, Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -147,18 +148,39 @@ const FormDocs = () => (
         <Signup />
       </Example>
       <Callout tone="tip" title="Validation without a schema">
-        Give fields a <code>name</code> and the usual rules (<code>required</code>,{" "}
-        <code>type="email"</code>, <code>pattern</code>, <code>maxLength</code>). On submit, Form
-        runs the browser's checks, shows each message under its field in the browser's language, and
-        focuses the first problem. A field's message clears as soon as it's edited.
+        <Tx
+          mn={
+            <>
+              Талбаруудад <code>name</code> болон ердийн дүрмүүд (<code>required</code>,{" "}
+              <code>type="email"</code>, <code>pattern</code>, <code>maxLength</code>) өг. Илгээхэд
+              Form браузерын шалгалтуудыг ажиллуулж, мессеж бүрийг талбарынх нь доор браузерын
+              хэлээр харуулж, эхний алдаанд focus хийнэ. Талбарыг засмагц мессеж нь арилна.
+            </>
+          }
+        >
+          Give fields a <code>name</code> and the usual rules (<code>required</code>,{" "}
+          <code>type="email"</code>, <code>pattern</code>, <code>maxLength</code>). On submit, Form
+          runs the browser's checks, shows each message under its field in the browser's language,
+          and focuses the first problem. A field's message clears as soon as it's edited.
+        </Tx>
       </Callout>
     </Section>
 
     <Section title="Your own rules">
       <p className="leading-relaxed text-ink-muted">
-        <code>validate</code> gets the values once the built-in checks pass and returns messages by
-        field name (it may be async). Values are plain strings, keyed by name; fields that submit
-        several values, like a checkbox group, give an array.
+        <Tx
+          mn={
+            <>
+              <code>validate</code> нь бэлэн шалгалтууд давсны дараа утгуудыг авч, талбарын нэрээр
+              мессеж буцаана (async байж болно). Утгууд нь нэрээр түлхүүрлэсэн энгийн string;
+              checkbox бүлэг гэх мэт хэд хэдэн утга илгээдэг талбар массив өгнө.
+            </>
+          }
+        >
+          <code>validate</code> gets the values once the built-in checks pass and returns messages
+          by field name (it may be async). Values are plain strings, keyed by name; fields that
+          submit several values, like a checkbox group, give an array.
+        </Tx>
       </p>
       <Example
         code={`<Form
@@ -183,8 +205,17 @@ const FormDocs = () => (
 
     <Section title="Server errors">
       <p className="leading-relaxed text-ink-muted">
-        Put the server's answer in <code>validationErrors</code>. Each message shows under its field
-        until that field is edited; a new object shows them all again.
+        <Tx
+          mn={
+            <>
+              Серверийн хариуг <code>validationErrors</code>-д хийнэ. Мессеж бүр тухайн талбар
+              засагдах хүртэл доор нь харагдана; шинэ объект бүгдийг дахин харуулна.
+            </>
+          }
+        >
+          Put the server's answer in <code>validationErrors</code>. Each message shows under its
+          field until that field is edited; a new object shows them all again.
+        </Tx>
       </p>
       <Example
         code={`const [errors, setErrors] = useState<FormErrors>();
@@ -207,10 +238,21 @@ const FormDocs = () => (
 
     <Section title="Custom fields">
       <p className="leading-relaxed text-ink-muted">
-        Every sabled field that takes a <code>name</code> reads its message from the surrounding
-        Form. Your own fields can do the same with <code>useFormField(name)</code>, which returns{" "}
-        <code>{"{ error, clear }"}</code>; <code>useFormSubmitting()</code> tells you when an async
-        submit is running.
+        <Tx
+          mn={
+            <>
+              <code>name</code> авдаг sabled-ийн талбар бүр мессежээ хүрээлж буй Form-оос уншина.
+              Өөрийн талбарууд <code>{"{ error, clear }"}</code> буцаадаг{" "}
+              <code>useFormField(name)</code>-ээр мөн адил хийж болно;{" "}
+              <code>useFormSubmitting()</code> async илгээлт явагдаж байгааг хэлнэ.
+            </>
+          }
+        >
+          Every sabled field that takes a <code>name</code> reads its message from the surrounding
+          Form. Your own fields can do the same with <code>useFormField(name)</code>, which returns{" "}
+          <code>{"{ error, clear }"}</code>; <code>useFormSubmitting()</code> tells you when an
+          async submit is running.
+        </Tx>
       </p>
     </Section>
 

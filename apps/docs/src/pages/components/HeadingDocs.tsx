@@ -1,6 +1,7 @@
 import { Heading } from "sabled";
 import { Playground } from "../../components/Playground";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const HeadingDocs = () => (
   <div>
@@ -31,8 +32,17 @@ const HeadingDocs = () => (
 
     <Section title="Level vs size">
       <p className="mb-4 text-sm text-ink-muted">
-        <code>level</code> is for the document outline (screen readers jump by it);{" "}
-        <code>size</code> only changes the look.
+        <Tx
+          mn={
+            <>
+              <code>level</code> нь баримтын бүтцэд зориулагдсан (screen reader түүгээр үсэрдэг);{" "}
+              <code>size</code> зөвхөн харагдах байдлыг өөрчилнө.
+            </>
+          }
+        >
+          <code>level</code> is for the document outline (screen readers jump by it);{" "}
+          <code>size</code> only changes the look.
+        </Tx>
       </p>
       <Example code={`<Heading level={2} size={5}>A small h2</Heading>`}>
         <Heading level={2} size={5}>

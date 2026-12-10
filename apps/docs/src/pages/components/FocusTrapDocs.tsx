@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button, FocusTrap, Input } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const FocusTrapDocs = () => {
   const [active, setActive] = useState(false);
@@ -8,9 +9,19 @@ const FocusTrapDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          While active, Tab cycles inside. It focuses <code>[data-autofocus]</code> first and hands
-          focus back to where it was when it ends. Modal, Drawer and CommandPalette use the same
-          trap.
+          <Tx
+            mn={
+              <>
+                Идэвхтэй үед Tab дотроо эргэлдэнэ. Эхлээд <code>[data-autofocus]</code>-д focus
+                хийж, дуусахад focus-ийг байсан газарт нь буцаана. Modal, Drawer, CommandPalette
+                ижил хавх ашигладаг.
+              </>
+            }
+          >
+            While active, Tab cycles inside. It focuses <code>[data-autofocus]</code> first and
+            hands focus back to where it was when it ends. Modal, Drawer and CommandPalette use the
+            same trap.
+          </Tx>
         </p>
         <Example code={`<FocusTrap active={editing}>…</FocusTrap>`}>
           <div className="flex flex-col gap-3">

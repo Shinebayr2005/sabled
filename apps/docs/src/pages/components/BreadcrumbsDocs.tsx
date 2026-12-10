@@ -1,12 +1,15 @@
 import { Breadcrumbs } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
 import { I } from "../../components/navIcons";
+import { Tx } from "../../Tx";
 
 const BreadcrumbsDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        A nav landmark with an ordered list; the last item is the current page.
+        <Tx mn={<>Эрэмбэлсэн жагсаалттай nav landmark; сүүлийн зүйл нь одоогийн хуудас.</>}>
+          A nav landmark with an ordered list; the last item is the current page.
+        </Tx>
       </p>
       <Example
         code={`<Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Projects", href: "/projects" }, { label: "sabled" }]} />`}

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Banner, Button } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const BannerDocs = () => {
   const [shown, setShown] = useState(true);
@@ -8,8 +9,17 @@ const BannerDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          A full-width strip for the whole site: releases, outages, sales. Put it above the Navbar;
-          `sticky` keeps it in view.
+          <Tx
+            mn={
+              <>
+                Бүх сайтад зориулсан бүтэн өргөнтэй тууз: шинэ хувилбар, тасалдал, хямдрал.
+                Navbar-ын дээр байрлуулна; `sticky` нь харагдах хэсэгт байлгана.
+              </>
+            }
+          >
+            A full-width strip for the whole site: releases, outages, sales. Put it above the
+            Navbar; `sticky` keeps it in view.
+          </Tx>
         </p>
         <Example
           className="w-full p-0"

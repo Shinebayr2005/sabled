@@ -1,5 +1,6 @@
 import { Avatar, Marquee } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const logos = ["Acme", "Globex", "Initech", "Umbrella", "Hooli", "Stark", "Wayne", "Tyrell"];
 
@@ -7,8 +8,17 @@ const MarqueeDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        Pauses on hover and focus, and stops for people who prefer reduced motion. Copies are hidden
-        from screen readers.
+        <Tx
+          mn={
+            <>
+              Hover болон focus үед зогсох ба хөдөлгөөн багасгахыг хүссэн хүмүүст зогсонги байна.
+              Хуулбарууд screen reader-ээс нуугдана.
+            </>
+          }
+        >
+          Pauses on hover and focus, and stops for people who prefer reduced motion. Copies are
+          hidden from screen readers.
+        </Tx>
       </p>
       <Example
         className="w-full"

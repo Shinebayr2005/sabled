@@ -1,6 +1,7 @@
 import { Button, Card, Empty } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
 import { Playground } from "../../components/Playground";
+import { Tx } from "../../Tx";
 
 const EmptyDocs = () => (
   <div>
@@ -21,8 +22,17 @@ const EmptyDocs = () => (
 
     <Section title="With title and action">
       <p className="leading-relaxed text-ink-muted">
-        Say why it's empty and what to do next. Actions go in{" "}
-        <code className="prose-code">children</code>.
+        <Tx
+          mn={
+            <>
+              Яагаад хоосон, дараа нь юу хийхийг хэл. Үйлдлүүд{" "}
+              <code className="prose-code">children</code>-д орно.
+            </>
+          }
+        >
+          Say why it's empty and what to do next. Actions go in{" "}
+          <code className="prose-code">children</code>.
+        </Tx>
       </p>
       <Example
         code={`<Empty
@@ -45,8 +55,17 @@ const EmptyDocs = () => (
 
     <Section title="Presets">
       <p className="leading-relaxed text-ink-muted">
-        Built-in pictures for common cases, drawn with theme colours so they follow dark mode and
-        your brand.
+        <Tx
+          mn={
+            <>
+              Түгээмэл тохиолдлуудад зориулсан бэлэн зургууд, theme-ийн өнгөөр зурагдсан тул бараан
+              горим болон брэндийг чинь дагана.
+            </>
+          }
+        >
+          Built-in pictures for common cases, drawn with theme colours so they follow dark mode and
+          your brand.
+        </Tx>
       </p>
       <Example
         className="w-full"
@@ -73,7 +92,15 @@ const EmptyDocs = () => (
 
     <Section title="Small">
       <p className="leading-relaxed text-ink-muted">
-        <code className="prose-code">size="sm"</code> fits inside tables, dropdowns and cards.
+        <Tx
+          mn={
+            <>
+              <code className="prose-code">size="sm"</code> хүснэгт, dropdown, card дотор багтана.
+            </>
+          }
+        >
+          <code className="prose-code">size="sm"</code> fits inside tables, dropdowns and cards.
+        </Tx>
       </p>
       <Example
         code={`<Card>
@@ -106,7 +133,16 @@ const EmptyDocs = () => (
         />
       </Example>
       <p className="leading-relaxed text-ink-muted">
-        Pass <code className="prose-code">image={"{null}"}</code> to show text only.
+        <Tx
+          mn={
+            <>
+              Зөвхөн текст харуулах бол <code className="prose-code">image={"{null}"}</code>{" "}
+              дамжуулна.
+            </>
+          }
+        >
+          Pass <code className="prose-code">image={"{null}"}</code> to show text only.
+        </Tx>
       </p>
     </Section>
 

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ContextMenu } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const ContextMenuDocs = () => {
   const [last, setLast] = useState("—");
@@ -8,8 +9,17 @@ const ContextMenuDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          Right-click (or long-press) the area. With the keyboard, focus it and press Shift+F10 or
-          the Menu key.
+          <Tx
+            mn={
+              <>
+                Талбай дээр баруун товч дарна (эсвэл удаан дарна). Keyboard-оор focus хийгээд
+                Shift+F10 эсвэл Menu товч дарна.
+              </>
+            }
+          >
+            Right-click (or long-press) the area. With the keyboard, focus it and press Shift+F10 or
+            the Menu key.
+          </Tx>
         </p>
         <Example
           className="w-full"

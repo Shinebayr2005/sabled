@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button, Steps } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
 import { Playground } from "../../components/Playground";
+import { Tx } from "../../Tx";
 
 const checkout = [
   { title: "Cart", description: "3 items" },
@@ -59,14 +60,31 @@ const StepsDocs = () => (
         <Steps items={checkout} current={1} aria-label="Checkout" />
       </Example>
       <p className="leading-relaxed text-ink-muted">
-        Horizontal steps stack vertically on narrow screens, so long titles never get squeezed.
+        <Tx
+          mn={
+            <>
+              Хэвтээ алхмууд нарийн дэлгэц дээр босоо байрладаг тул урт гарчиг хэзээ ч шахагдахгүй.
+            </>
+          }
+        >
+          Horizontal steps stack vertically on narrow screens, so long titles never get squeezed.
+        </Tx>
       </p>
     </Section>
 
     <Section title="Navigable">
       <p className="leading-relaxed text-ink-muted">
-        With <code>onChange</code> each step becomes a button, so people can go back to a step
-        they've done. Mark steps that can't be reached yet with <code>disabled</code>.
+        <Tx
+          mn={
+            <>
+              <code>onChange</code>-тэй үед алхам бүр товч болж, хүмүүс хийсэн алхам руугаа буцаж
+              болно. Одоохондоо хүрэх боломжгүй алхмуудыг <code>disabled</code>-ээр тэмдэглэ.
+            </>
+          }
+        >
+          With <code>onChange</code> each step becomes a button, so people can go back to a step
+          they've done. Mark steps that can't be reached yet with <code>disabled</code>.
+        </Tx>
       </p>
       <Example
         code={`const [step, setStep] = useState(1);
@@ -116,12 +134,30 @@ const StepsDocs = () => (
     <Section title="Accessibility">
       <ul className="list-disc space-y-1.5 pl-5 leading-relaxed text-ink-muted">
         <li>
-          An ordered list inside a <code>nav</code> (named with <code>aria-label</code>, "Progress"
-          by default).
+          <Tx
+            mn={
+              <>
+                <code>nav</code> доторх эрэмбэлсэн жагсаалт (<code>aria-label</code>-аар нэрлэгдэнэ,
+                анхдагч "Progress").
+              </>
+            }
+          >
+            An ordered list inside a <code>nav</code> (named with <code>aria-label</code>,
+            "Progress" by default).
+          </Tx>
         </li>
         <li>
-          The current step has <code>aria-current="step"</code>, and every title ends with its
-          status for screen readers ("Shipping, current").
+          <Tx
+            mn={
+              <>
+                Одоогийн алхам <code>aria-current="step"</code>-тэй бөгөөд гарчиг бүр screen
+                reader-т зориулж төлөвөөр төгсөнө ("Shipping, current").
+              </>
+            }
+          >
+            The current step has <code>aria-current="step"</code>, and every title ends with its
+            status for screen readers ("Shipping, current").
+          </Tx>
         </li>
       </ul>
     </Section>

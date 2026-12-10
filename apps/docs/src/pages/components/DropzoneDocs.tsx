@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Dropzone, Switch, type FileRejection } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const Demo = () => {
   const [files, setFiles] = useState<File[]>([]);
@@ -41,10 +42,22 @@ const DropzoneDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        Drop files or press it (click, Enter or Space) to choose. Files are checked against{" "}
-        <code>accept</code>, <code>maxSize</code> and <code>maxFiles</code>; screen readers hear how
-        many were added or rejected. With <code>fullScreen</code>, dragging files anywhere over the
-        window shows a page-wide target. For a list with progress, use Upload.
+        <Tx
+          mn={
+            <>
+              Файлаа чирж оруулах эсвэл дарж (click, Enter, Space) сонгоно. Файлууд{" "}
+              <code>accept</code>, <code>maxSize</code>, <code>maxFiles</code>-ээр шалгагдана;
+              screen reader хэд нэмэгдсэн эсвэл татгалзагдсаныг сонсоно. <code>fullScreen</code>-тэй
+              үед цонхны хаана ч файл чирэхэд бүтэн хуудасны бай гарч ирнэ. Явцтай жагсаалтад Upload
+              ашигла.
+            </>
+          }
+        >
+          Drop files or press it (click, Enter or Space) to choose. Files are checked against{" "}
+          <code>accept</code>, <code>maxSize</code> and <code>maxFiles</code>; screen readers hear
+          how many were added or rejected. With <code>fullScreen</code>, dragging files anywhere
+          over the window shows a page-wide target. For a list with progress, use Upload.
+        </Tx>
       </p>
       <Example
         className="w-full"

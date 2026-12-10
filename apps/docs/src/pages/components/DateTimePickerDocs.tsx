@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { DateTimePicker } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const DateTimePickerDocs = () => {
   const [d, setD] = useState<Date | null>(null);
@@ -8,7 +9,13 @@ const DateTimePickerDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          A calendar and time columns in one popup. Changing the day keeps the time.
+          <Tx
+            mn={
+              <>Нэг popup доторх календарь ба цагийн баганууд. Өдрийг солиход цаг хэвээр үлдэнэ.</>
+            }
+          >
+            A calendar and time columns in one popup. Changing the day keeps the time.
+          </Tx>
         </p>
         <Example
           className="w-full max-w-xs"

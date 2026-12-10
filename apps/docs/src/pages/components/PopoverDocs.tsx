@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button, Input, Popover } from "sabled";
 import { Callout, Example, PropTable, Section } from "../../components/DocComponents";
 import { Playground } from "../../components/Playground";
+import { Tx } from "../../Tx";
 
 const ShareForm = () => {
   const [open, setOpen] = useState(false);
@@ -65,9 +66,19 @@ const PopoverDocs = () => (
         </Popover>
       </Example>
       <Callout title="Popover or Tooltip?">
-        A Tooltip is a short hint you can't interact with. Use a Popover when the content holds
-        links, buttons or a form. It opens on click, takes focus, and closes with Escape, an outside
-        click, or when focus moves away.
+        <Tx
+          mn={
+            <>
+              Tooltip нь харилцах боломжгүй богино зөвлөмж. Агуулга нь холбоос, товч, маягттай бол
+              Popover ашигла. Дарахад нээгдэж, focus авч, Escape, гадна дарах эсвэл focus гарахад
+              хаагдана.
+            </>
+          }
+        >
+          A Tooltip is a short hint you can't interact with. Use a Popover when the content holds
+          links, buttons or a form. It opens on click, takes focus, and closes with Escape, an
+          outside click, or when focus moves away.
+        </Tx>
       </Callout>
     </Section>
 
@@ -96,8 +107,17 @@ const PopoverDocs = () => (
 
     <Section title="Placement">
       <p className="leading-relaxed text-ink-muted">
-        The popover flips to the other side when there isn't room, and slides along the edge to stay
-        on screen.
+        <Tx
+          mn={
+            <>
+              Зай хүрэхгүй бол popover нөгөө тал руугаа шилжиж, дэлгэцэнд үлдэхийн тулд ирмэгээ
+              дагаж гулсана.
+            </>
+          }
+        >
+          The popover flips to the other side when there isn't room, and slides along the edge to
+          stay on screen.
+        </Tx>
       </p>
       <Example
         className="flex flex-wrap gap-3"

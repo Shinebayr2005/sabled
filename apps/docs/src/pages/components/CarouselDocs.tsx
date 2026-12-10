@@ -1,5 +1,6 @@
 import { Card, Carousel } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const ids = ["1018", "1015", "1039", "1043", "1044"];
 const slide = (id: string, i: number) => (
@@ -15,7 +16,9 @@ const CarouselDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        A native scroll-snap track: swipe, trackpad and arrow keys all work.
+        <Tx mn={<>Браузерын scroll-snap зам: шудрах, trackpad, сум товч бүгд ажиллана.</>}>
+          A native scroll-snap track: swipe, trackpad and arrow keys all work.
+        </Tx>
       </p>
       <Example className="w-full" code={`<Carousel aria-label="Landscapes">{slides}</Carousel>`}>
         <Carousel aria-label="Landscapes" className="w-full">
@@ -25,7 +28,9 @@ const CarouselDocs = () => (
     </Section>
     <Section title="Several per view, autoplay">
       <p className="mb-4 text-sm text-ink-muted">
-        Autoplay pauses on hover and focus, and has a pause button.
+        <Tx mn={<>Автомат тоглуулалт hover болон focus үед зогсох ба түр зогсоох товчтой.</>}>
+          Autoplay pauses on hover and focus, and has a pause button.
+        </Tx>
       </p>
       <Example
         className="w-full"

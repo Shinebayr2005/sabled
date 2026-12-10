@@ -1,12 +1,22 @@
 import { Link, NumberFormatter, StatCard } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const StatCardDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        A KPI tile. The delta says up or down in words for screen readers, and{" "}
-        <code>invertDelta</code> flips the colour for numbers where down is good.
+        <Tx
+          mn={
+            <>
+              KPI хавтан. Өөрчлөлт өсөх, буурахыг screen reader-т үгээр хэлж, буурах нь сайн тоонд{" "}
+              <code>invertDelta</code> өнгийг эсрэгээр нь болгоно.
+            </>
+          }
+        >
+          A KPI tile. The delta says up or down in words for screen readers, and{" "}
+          <code>invertDelta</code> flips the colour for numbers where down is good.
+        </Tx>
       </p>
       <Example
         className="w-full"

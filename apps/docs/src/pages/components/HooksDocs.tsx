@@ -12,6 +12,7 @@ import {
   usePagination,
 } from "sabled";
 import { CodeBlock, Example, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const DisclosureDemo = () => {
   const [opened, { open, close }] = useDisclosure();
@@ -130,9 +131,19 @@ const HooksDocs = () => (
   <div>
     <Section title="Import">
       <p className="mb-4 text-sm text-ink-muted">
-        The hooks the components are built on, plus everyday helpers. Import them from{" "}
-        <code>sabled</code>, or from <code>sabled/hooks</code> in apps that only want hooks (no
-        component code or CSS, about 3 kB for all of them).
+        <Tx
+          mn={
+            <>
+              Компонентуудын суурь болсон hook-ууд болон өдөр тутмын туслахууд. <code>sabled</code>
+              -ээс, эсвэл зөвхөн hook хэрэгтэй апп бол <code>sabled/hooks</code>-оос import хийнэ
+              (компонентын код, CSS байхгүй, бүгд нийлээд 3 kB орчим).
+            </>
+          }
+        >
+          The hooks the components are built on, plus everyday helpers. Import them from{" "}
+          <code>sabled</code>, or from <code>sabled/hooks</code> in apps that only want hooks (no
+          component code or CSS, about 3 kB for all of them).
+        </Tx>
       </p>
       <CodeBlock code={`import { useDisclosure, useHotkeys } from "sabled/hooks";`} />
     </Section>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Avatar, Button, FileButton } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const AvatarPicker = () => {
   const [src, setSrc] = useState<string>();
@@ -36,8 +37,18 @@ const FileButtonDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        Opens the system file picker from any button. No drop area and no list: you decide what
-        happens with the files. Picking the same file twice still fires <code>onChange</code>.
+        <Tx
+          mn={
+            <>
+              Дурын товчноос системийн файл сонгогчийг нээнэ. Чирэх талбар ч, жагсаалт ч байхгүй:
+              файлуудыг юу хийхийг өөрөө шийднэ. Нэг файлыг хоёр удаа сонгоход ч{" "}
+              <code>onChange</code> ажиллана.
+            </>
+          }
+        >
+          Opens the system file picker from any button. No drop area and no list: you decide what
+          happens with the files. Picking the same file twice still fires <code>onChange</code>.
+        </Tx>
       </p>
       <Example
         code={`<FileButton accept="image/*" onChange={([file]) => setSrc(URL.createObjectURL(file))}>

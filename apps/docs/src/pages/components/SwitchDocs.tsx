@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Switch } from "sabled";
 import { Playground } from "../../components/Playground";
 import { Callout, Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const Saving = () => {
   const [on, setOn] = useState(true);
@@ -62,8 +63,17 @@ const SwitchDocs = () => (
         <Switch>Bluetooth</Switch>
       </Example>
       <Callout title="Switch or Checkbox?">
-        A switch applies its change right away. When the choice is only saved after the reader
-        presses a Submit button, use a Checkbox.
+        <Tx
+          mn={
+            <>
+              Switch өөрчлөлтөө тэр даруй хэрэгжүүлнэ. Сонголт зөвхөн Submit товч дарсны дараа
+              хадгалагдах бол Checkbox ашигла.
+            </>
+          }
+        >
+          A switch applies its change right away. When the choice is only saved after the reader
+          presses a Submit button, use a Checkbox.
+        </Tx>
       </Callout>
     </Section>
 
@@ -128,9 +138,19 @@ const SwitchDocs = () => (
 
     <Section title="Loading">
       <p className="leading-relaxed text-ink-muted">
-        While the change is being saved, <code className="prose-code">loading</code> shows a spinner
-        in the thumb and ignores clicks, so the switch never shows a state the server hasn't
-        accepted.
+        <Tx
+          mn={
+            <>
+              Өөрчлөлт хадгалагдаж байх үед <code className="prose-code">loading</code> бариулд
+              spinner харуулж, даралтыг үл тооно, тиймээс switch сервер хүлээж аваагүй төлөвийг
+              хэзээ ч харуулахгүй.
+            </>
+          }
+        >
+          While the change is being saved, <code className="prose-code">loading</code> shows a
+          spinner in the thumb and ignores clicks, so the switch never shows a state the server
+          hasn't accepted.
+        </Tx>
       </p>
       <Example
         code={`const [on, setOn] = useState(true);

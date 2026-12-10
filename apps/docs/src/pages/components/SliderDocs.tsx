@@ -3,6 +3,7 @@ import { Slider } from "sabled";
 import { Playground } from "../../components/Playground";
 import type { SliderValue } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const Controlled = () => {
   const [value, setValue] = useState<SliderValue>(40);
@@ -38,8 +39,17 @@ const SliderDocs = () => (
 
     <Section title="Range">
       <p className="leading-relaxed text-ink-muted">
-        Pass a pair to get two thumbs. They can meet but not pass each other. Pressing the track
-        moves the nearest thumb.
+        <Tx
+          mn={
+            <>
+              Хоёр бариултай болохын тулд хос утга дамжуулна. Тэд уулзаж болох ч бие биенээ
+              давахгүй. Зам дээр дарахад хамгийн ойрын бариул шилжинэ.
+            </>
+          }
+        >
+          Pass a pair to get two thumbs. They can meet but not pass each other. Pressing the track
+          moves the nearest thumb.
+        </Tx>
       </p>
       <Example
         className="max-w-md"
@@ -92,8 +102,17 @@ const SliderDocs = () => (
 
     <Section title="Controlled">
       <p className="leading-relaxed text-ink-muted">
-        <code>onChange</code> fires while dragging; <code>onChangeEnd</code> once, when the pointer
-        is released or a key is pressed. Save or fetch in <code>onChangeEnd</code>.
+        <Tx
+          mn={
+            <>
+              <code>onChange</code> чирэх үед ажиллана; <code>onChangeEnd</code> заагч суллагдах
+              эсвэл товч дарагдахад нэг удаа. Хадгалах, татах ажлыг <code>onChangeEnd</code>-д хий.
+            </>
+          }
+        >
+          <code>onChange</code> fires while dragging; <code>onChangeEnd</code> once, when the
+          pointer is released or a key is pressed. Save or fetch in <code>onChangeEnd</code>.
+        </Tx>
       </p>
       <Example
         code={`const [value, setValue] = useState<SliderValue>(40);
@@ -121,17 +140,53 @@ const SliderDocs = () => (
     <Section title="Accessibility">
       <ul className="list-disc space-y-1.5 pl-5 leading-relaxed text-ink-muted">
         <li>
-          Each thumb is a <code>slider</code>: arrow keys move one step, Page Up and Page Down a
-          tenth of the range, Home and End to the ends.
+          <Tx
+            mn={
+              <>
+                Бариул бүр <code>slider</code>: сум товч нэг алхам, Page Up болон Page Down хүрээний
+                аравны нэг, Home болон End төгсгөлүүд рүү шилжүүлнэ.
+              </>
+            }
+          >
+            Each thumb is a <code>slider</code>: arrow keys move one step, Page Up and Page Down a
+            tenth of the range, Home and End to the ends.
+          </Tx>
         </li>
         <li>
-          Range thumbs are named "Minimum" and "Maximum"; change them with <code>thumbLabels</code>.
+          <Tx
+            mn={
+              <>
+                Хүрээний бариулууд "Minimum", "Maximum" гэж нэрлэгдэнэ; <code>thumbLabels</code>-ээр
+                өөрчилнө.
+              </>
+            }
+          >
+            Range thumbs are named "Minimum" and "Maximum"; change them with{" "}
+            <code>thumbLabels</code>.
+          </Tx>
         </li>
         <li>
-          Screen readers hear the formatted value (<code>formatOptions</code>), e.g. "$200".
+          <Tx
+            mn={
+              <>
+                Screen reader форматтай утгыг (<code>formatOptions</code>) сонсоно, ж.нь "$200".
+              </>
+            }
+          >
+            Screen readers hear the formatted value (<code>formatOptions</code>), e.g. "$200".
+          </Tx>
         </li>
         <li>
-          With <code>name</code>, hidden inputs carry the value in a regular form submit.
+          <Tx
+            mn={
+              <>
+                <code>name</code>-тэй үед нуугдмал input-ууд утгыг энгийн маягтын илгээлтээр
+                дамжуулна.
+              </>
+            }
+          >
+            With <code>name</code>, hidden inputs carry the value in a regular form submit.
+          </Tx>
         </li>
       </ul>
     </Section>

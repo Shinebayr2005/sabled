@@ -3,6 +3,7 @@ import { Upload } from "sabled";
 import type { UploadContext, UploadFile } from "sabled";
 import { Callout, Example, PropTable, Section } from "../../components/DocComponents";
 import { Playground } from "../../components/Playground";
+import { Tx } from "../../Tx";
 
 /** Pretend upload for the demos: ticks up over ~2 s, and fails for names with "fail". */
 const fakeUpload = (file: File, { onProgress, signal }: UploadContext) =>
@@ -68,11 +69,23 @@ const UploadDocs = () => (
         />
       </Example>
       <Callout title="Bring your own upload">
-        <code>upload</code> gets each file plus <code>onProgress</code> and an abort{" "}
-        <code>signal</code>. Resolve when it's done (optionally with the file's URL), or throw: the
-        error's message is shown and the file can be retried. Removing a file while it uploads
-        aborts the signal. Leave <code>upload</code> out to just collect files for a form. In the
-        demos, a file with "fail" in its name fails.
+        <Tx
+          mn={
+            <>
+              <code>upload</code> файл бүрийг <code>onProgress</code> болон зогсоох{" "}
+              <code>signal</code>-тай хамт авна. Дуусахад resolve хий (файлын URL-тай байж болно),
+              эсвэл throw: алдааны мессеж харагдаж, файлыг дахин оролдож болно. Байршуулж байх үед
+              файлыг устгавал signal зогсоно. Маягтад файл цуглуулах л бол <code>upload</code>-ийг
+              орхи. Жишээнд нэрэндээ "fail" гэсэн файл амжилтгүй болно.
+            </>
+          }
+        >
+          <code>upload</code> gets each file plus <code>onProgress</code> and an abort{" "}
+          <code>signal</code>. Resolve when it's done (optionally with the file's URL), or throw:
+          the error's message is shown and the file can be retried. Removing a file while it uploads
+          aborts the signal. Leave <code>upload</code> out to just collect files for a form. In the
+          demos, a file with "fail" in its name fails.
+        </Tx>
       </Callout>
     </Section>
 
@@ -89,8 +102,17 @@ const UploadDocs = () => (
         />
       </Example>
       <p className="leading-relaxed text-ink-muted">
-        With <code>maxCount={"{1}"}</code> a new file replaces the old one. Files can be dropped on
-        the button too.
+        <Tx
+          mn={
+            <>
+              <code>maxCount={"{1}"}</code>-тэй үед шинэ файл хуучныг орлоно. Файлыг товч дээр ч
+              чирж оруулж болно.
+            </>
+          }
+        >
+          With <code>maxCount={"{1}"}</code> a new file replaces the old one. Files can be dropped
+          on the button too.
+        </Tx>
       </p>
     </Section>
 
@@ -118,9 +140,19 @@ const UploadDocs = () => (
 
     <Section title="Validation">
       <p className="leading-relaxed text-ink-muted">
-        Files that don't match <code>accept</code>, are over <code>maxSize</code>, go past{" "}
-        <code>maxCount</code>, or fail your <code>validate</code> check stay in the list with the
-        reason, so people know why nothing happened.
+        <Tx
+          mn={
+            <>
+              <code>accept</code>-д таараагүй, <code>maxSize</code>-аас их, <code>maxCount</code>
+              -аас хэтэрсэн, эсвэл таны <code>validate</code> шалгалтад тэнцээгүй файлууд
+              шалтгаантайгаа жагсаалтад үлддэг тул хүмүүс юу болсныг мэднэ.
+            </>
+          }
+        >
+          Files that don't match <code>accept</code>, are over <code>maxSize</code>, go past{" "}
+          <code>maxCount</code>, or fail your <code>validate</code> check stay in the list with the
+          reason, so people know why nothing happened.
+        </Tx>
       </p>
       <Example
         code={`<Upload
@@ -151,11 +183,35 @@ const UploadDocs = () => (
 
     <Section title="Accessibility">
       <ul className="list-disc space-y-1.5 pl-5 leading-relaxed text-ink-muted">
-        <li>The drop area is a real button: Tab to it and press Enter or Space to pick files.</li>
-        <li>Each uploading file has a labelled progress bar.</li>
         <li>
-          Uploads, failures, rejections and removals are announced through a live region, and every
-          remove and retry button names its file.
+          <Tx
+            mn={
+              <>
+                Чирэх талбар нь жинхэнэ товч: түүн рүү Tab хийгээд файл сонгохын тулд Enter эсвэл
+                Space дарна.
+              </>
+            }
+          >
+            The drop area is a real button: Tab to it and press Enter or Space to pick files.
+          </Tx>
+        </li>
+        <li>
+          <Tx mn={<>Байршуулж буй файл бүр шошготой progress мөртэй.</>}>
+            Each uploading file has a labelled progress bar.
+          </Tx>
+        </li>
+        <li>
+          <Tx
+            mn={
+              <>
+                Байршуулалт, алдаа, татгалзал, устгалт live region-оор зарлагдах ба устгах, дахин
+                оролдох товч бүр файлаа нэрлэнэ.
+              </>
+            }
+          >
+            Uploads, failures, rejections and removals are announced through a live region, and
+            every remove and retry button names its file.
+          </Tx>
         </li>
       </ul>
     </Section>

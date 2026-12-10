@@ -52,6 +52,32 @@
     }
   ],
   "landing": [],
+  "migration": [
+    {
+      "title": "What changes in 1.0",
+      "id": "what-changes-in-1-0"
+    },
+    {
+      "title": "Boolean props",
+      "id": "boolean-props"
+    },
+    {
+      "title": "Other props",
+      "id": "other-props"
+    },
+    {
+      "title": "Prop values",
+      "id": "prop-values"
+    },
+    {
+      "title": "Components",
+      "id": "components"
+    },
+    {
+      "title": "Find old names",
+      "id": "find-old-names"
+    }
+  ],
   "theming": [
     {
       "title": "Theme builder",

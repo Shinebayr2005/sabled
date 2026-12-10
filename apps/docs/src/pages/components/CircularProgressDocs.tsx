@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { CircularProgress, RingProgress } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const CircularProgressDocs = () => {
   const [v, setV] = useState(10);
@@ -22,7 +23,9 @@ const CircularProgressDocs = () => {
       </Section>
       <Section title="RingProgress">
         <p className="mb-4 text-sm text-ink-muted">
-          A ring split into parts; each section is a percentage of the whole.
+          <Tx mn={<>Хэсгүүдэд хуваагдсан цагираг; хэсэг бүр нийтийн хувь.</>}>
+            A ring split into parts; each section is a percentage of the whole.
+          </Tx>
         </p>
         <Example
           code={`<RingProgress label={<b>76%</b>} sections={[{ value: 40, color: "primary", label: "Apps" }, …]} />`}

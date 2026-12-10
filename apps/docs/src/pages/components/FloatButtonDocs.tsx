@@ -1,5 +1,6 @@
 import { BackTop, FloatButton, FloatButtonGroup } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const Chat = () => (
   <svg
@@ -23,7 +24,9 @@ const FloatButtonDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        Floats in a corner of the window (here, of the box).
+        <Tx mn={<>Цонхны (энд бол хайрцгийн) нэг буланд хөвнө.</>}>
+          Floats in a corner of the window (here, of the box).
+        </Tx>
       </p>
       <Example
         className={frame}
@@ -66,8 +69,17 @@ const FloatButtonDocs = () => (
     </Section>
     <Section title="Back to top">
       <p className="mb-4 text-sm text-ink-muted">
-        <code>BackTop</code> appears after the page scrolls past <code>visibilityHeight</code>{" "}
-        (400px by default). Scroll this page down to see it.
+        <Tx
+          mn={
+            <>
+              Хуудас <code>visibilityHeight</code>-ээс (анхдагч 400px) цааш гүйлгэгдэхэд{" "}
+              <code>BackTop</code> гарч ирнэ. Харахын тулд энэ хуудсыг доош гүйлгээрэй.
+            </>
+          }
+        >
+          <code>BackTop</code> appears after the page scrolls past <code>visibilityHeight</code>{" "}
+          (400px by default). Scroll this page down to see it.
+        </Tx>
       </p>
       <BackTop offset={[24, 88]} />
       <Example code={`<BackTop />`}>

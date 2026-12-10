@@ -1,12 +1,22 @@
 import { Avatar, Button, HoverCard } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const HoverCardDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        Extra context on hover or keyboard focus. Keep the trigger useful without it: the card is a
-        bonus, so don't hide the only way to an action inside.
+        <Tx
+          mn={
+            <>
+              Hover эсвэл keyboard focus үеийн нэмэлт мэдээлэл. Үүнгүйгээр ч нээгч хэрэгтэй байх
+              ёстой: card бол нэмэлт, тиймээс үйлдэл рүү хүрэх цорын ганц замыг дотор нь бүү нуу.
+            </>
+          }
+        >
+          Extra context on hover or keyboard focus. Keep the trigger useful without it: the card is
+          a bonus, so don't hide the only way to an action inside.
+        </Tx>
       </p>
       <Example
         code={`<HoverCard content={<Profile />}>\n  <a href="/u/ana">@ana</a>\n</HoverCard>`}

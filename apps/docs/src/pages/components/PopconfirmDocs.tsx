@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button, Popconfirm } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const PopconfirmDocs = () => {
   const [rows, setRows] = useState(["Invoice #1024", "Invoice #1025", "Invoice #1026"]);
@@ -8,8 +9,17 @@ const PopconfirmDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          A lighter confirm next to the button. Focus goes to OK; Escape or a click outside cancels.
-          Return a promise from onConfirm to show a loading button.
+          <Tx
+            mn={
+              <>
+                Товчны хажууд гарах хөнгөн баталгаажуулалт. Focus OK руу очно; Escape эсвэл гадна
+                дарах цуцална. Ачаалж буй товч харуулахын тулд onConfirm-оос promise буцаа.
+              </>
+            }
+          >
+            A lighter confirm next to the button. Focus goes to OK; Escape or a click outside
+            cancels. Return a promise from onConfirm to show a loading button.
+          </Tx>
         </p>
         <Example
           className="w-full"

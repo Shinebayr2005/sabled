@@ -1,13 +1,24 @@
 import { Meter } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const MeterDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        A level inside a known range, not a task in progress (that's Progress). With{" "}
-        <code>low</code>,<code> high</code> and <code>optimum</code> the colour follows the zone,
-        like HTML's meter.
+        <Tx
+          mn={
+            <>
+              Ажлын явц биш, мэдэгдэж буй хүрээн доторх түвшин (тэр нь Progress). <code>low</code>,
+              <code> high</code>, <code>optimum</code>-тай үед өнгө нь HTML-ийн meter шиг бүсээ
+              дагана.
+            </>
+          }
+        >
+          A level inside a known range, not a task in progress (that's Progress). With{" "}
+          <code>low</code>,<code> high</code> and <code>optimum</code> the colour follows the zone,
+          like HTML's meter.
+        </Tx>
       </p>
       <Example
         className="w-full"

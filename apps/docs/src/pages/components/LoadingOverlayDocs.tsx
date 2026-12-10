@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button, Input, LoadingOverlay } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const LoadingOverlayDocs = () => {
   const [busy, setBusy] = useState(false);
@@ -8,8 +9,17 @@ const LoadingOverlayDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          Covers its positioned parent and blocks clicks while something loads. Put it inside a
-          <code> relative</code> box.
+          <Tx
+            mn={
+              <>
+                Байрлалтай эцэг элементээ бүрхэж, ачаалах үед даралтыг хаана. <code> relative</code>{" "}
+                хайрцаг дотор байрлуул.
+              </>
+            }
+          >
+            Covers its positioned parent and blocks clicks while something loads. Put it inside a
+            <code> relative</code> box.
+          </Tx>
         </p>
         <Example
           code={`<div className="relative">\n  <LoadingOverlay visible={saving} label="Saving" showLabel />\n  <form>…</form>\n</div>`}

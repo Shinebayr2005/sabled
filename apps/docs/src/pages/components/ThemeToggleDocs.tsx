@@ -1,12 +1,22 @@
 import { ThemeToggle } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const ThemeToggleDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        Sets sabled's light or dark mode, remembers it, and reveals the new theme in a circle from
-        the button where the browser has View Transitions. Reduced motion switches instantly.
+        <Tx
+          mn={
+            <>
+              sabled-ийн цайвар, бараан горимыг тохируулж, санаж, View Transitions-тэй браузерт шинэ
+              theme-ийг товчноос тойрог хэлбэрээр дэлгэнэ. Хөдөлгөөн багасгах үед шууд солигдоно.
+            </>
+          }
+        >
+          Sets sabled's light or dark mode, remembers it, and reveals the new theme in a circle from
+          the button where the browser has View Transitions. Reduced motion switches instantly.
+        </Tx>
       </p>
       <Example code={`<ThemeToggle />`}>
         <div className="flex items-center gap-3">

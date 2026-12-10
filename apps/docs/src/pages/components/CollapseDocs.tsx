@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button, Collapse, Transition } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const CollapseDocs = () => {
   const [open, setOpen] = useState(false);
@@ -10,8 +11,17 @@ const CollapseDocs = () => {
     <div>
       <Section title="Collapse">
         <p className="mb-4 text-sm text-ink-muted">
-          Animates height without measuring (CSS grid rows), so content can change while open.
-          Closed content is hidden from keyboard and screen readers.
+          <Tx
+            mn={
+              <>
+                Хэмжилтгүйгээр өндрийг анимацлана (CSS grid мөр), тиймээс нээлттэй үед агуулга
+                өөрчлөгдөж болно. Хаалттай агуулга keyboard болон screen reader-ээс нуугдана.
+              </>
+            }
+          >
+            Animates height without measuring (CSS grid rows), so content can change while open.
+            Closed content is hidden from keyboard and screen readers.
+          </Tx>
         </p>
         <Example
           code={`<Button aria-expanded={open} aria-controls="more" onClick={() => setOpen(!open)}>Details</Button>\n<Collapse id="more" open={open}>…</Collapse>`}
@@ -40,7 +50,9 @@ const CollapseDocs = () => {
       </Section>
       <Section title="Transition">
         <p className="mb-4 text-sm text-ink-muted">
-          Mounts and unmounts one child with a preset animation.
+          <Tx mn={<>Нэг хүүхэд элементийг бэлэн анимацтайгаар mount, unmount хийнэ.</>}>
+            Mounts and unmounts one child with a preset animation.
+          </Tx>
         </p>
         <Example code={`<Transition show={show} transition="pop">\n  <div>…</div>\n</Transition>`}>
           <div className="flex flex-col gap-4">

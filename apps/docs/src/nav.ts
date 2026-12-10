@@ -65,6 +65,14 @@ export const groups: DocGroup[] = [
           "Change colors, corner radius and light/dark mode at runtime — no provider, no rebuild.",
         Page: lazy(() => import("./pages/Theming")),
       },
+      {
+        id: "migration",
+        title: "Migrating to 1.0",
+        path: "/migration",
+        description:
+          "Every name renamed during 0.x, old and new side by side, and how to find what is left.",
+        Page: lazy(() => import("./pages/Migration")),
+      },
     ],
   },
   {

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button, Portal } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const PortalDocs = () => {
   const [on, setOn] = useState(false);
@@ -8,8 +9,19 @@ const PortalDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          Renders its children into <code>document.body</code> (or any target), outside overflow and
-          z-index traps. React events still bubble through your tree. Nothing renders on the server.
+          <Tx
+            mn={
+              <>
+                Хүүхдүүдээ overflow болон z-index-ийн хавхнаас гадна <code>document.body</code>{" "}
+                (эсвэл дурын бай) руу render хийнэ. React event-үүд таны модоор дамжин хөөрсөөр.
+                Сервер дээр юу ч render хийгдэхгүй.
+              </>
+            }
+          >
+            Renders its children into <code>document.body</code> (or any target), outside overflow
+            and z-index traps. React events still bubble through your tree. Nothing renders on the
+            server.
+          </Tx>
         </p>
         <Example code={`<Portal>\n  <div className="fixed bottom-4 right-4">…</div>\n</Portal>`}>
           <div className="h-24 overflow-hidden rounded-xl border border-line p-4">

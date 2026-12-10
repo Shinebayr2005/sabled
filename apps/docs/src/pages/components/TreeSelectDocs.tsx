@@ -1,5 +1,6 @@
 import { TreeSelect } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const data = [
   {
@@ -34,7 +35,9 @@ const TreeSelectDocs = () => (
     </Section>
     <Section title="Multiple with search">
       <p className="mb-4 text-sm text-ink-muted">
-        Checking a branch checks everything under it; the value keeps the leaves.
+        <Tx mn={<>Салааг чагтлахад доорх бүгд чагтлагдана; утга навчнуудыг хадгална.</>}>
+          Checking a branch checks everything under it; the value keeps the leaves.
+        </Tx>
       </p>
       <Example
         className="w-full max-w-xs"

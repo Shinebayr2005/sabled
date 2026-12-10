@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Autocomplete, Combobox } from "sabled";
 import { Playground } from "../../components/Playground";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const countries = [
   { value: "mn", label: "Mongolia", group: "Asia" },
@@ -32,8 +33,17 @@ const ComboboxDocs = () => {
       </Section>
       <Section title="Controlled, with groups">
         <p className="mb-4 text-sm text-ink-muted">
-          Strict: the value is always one of the options. Text that matches nothing snaps back when
-          the field loses focus.
+          <Tx
+            mn={
+              <>
+                Хатуу: утга үргэлж сонголтуудын нэг байна. Юутай ч таарахгүй текст талбараас focus
+                гарахад буцаж сэргэнэ.
+              </>
+            }
+          >
+            Strict: the value is always one of the options. Text that matches nothing snaps back
+            when the field loses focus.
+          </Tx>
         </p>
         <Example
           className="flex w-full max-w-xs flex-col gap-2"
@@ -47,7 +57,9 @@ const ComboboxDocs = () => {
       </Section>
       <Section title="Autocomplete">
         <p className="mb-4 text-sm text-ink-muted">
-          Suggests options but keeps whatever the person types.
+          <Tx mn={<>Сонголт санал болгох боловч хүний бичсэнийг хадгална.</>}>
+            Suggests options but keeps whatever the person types.
+          </Tx>
         </p>
         <Example
           className="flex w-full max-w-xs flex-col gap-2"

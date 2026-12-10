@@ -1,5 +1,6 @@
 import { Kbd } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const KbdDocs = () => (
   <div>
@@ -11,8 +12,17 @@ const KbdDocs = () => (
 
     <Section title="Shortcuts">
       <p className="mb-4 text-sm text-ink-muted">
-        <code>mod</code> shows ⌘ on Apple devices and Ctrl elsewhere. Symbol keys keep a spoken name
-        for screen readers.
+        <Tx
+          mn={
+            <>
+              <code>mod</code> Apple төхөөрөмж дээр ⌘, бусад дээр Ctrl харуулна. Тэмдэгт товчнууд
+              screen reader-т уншигдах нэртэй.
+            </>
+          }
+        >
+          <code>mod</code> shows ⌘ on Apple devices and Ctrl elsewhere. Symbol keys keep a spoken
+          name for screen readers.
+        </Tx>
       </p>
       <Example
         className="flex flex-col items-start gap-3"

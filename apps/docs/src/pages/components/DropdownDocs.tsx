@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button, Dropdown, message } from "sabled";
 import { Callout, Example, PropTable, Section } from "../../components/DocComponents";
 import { Playground } from "../../components/Playground";
+import { Tx } from "../../Tx";
 
 const Icon = ({ d }: { d: string }) => (
   <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden>
@@ -102,9 +103,19 @@ const DropdownDocs = () => (
         </Dropdown>
       </Example>
       <Callout title="Keyboard">
-        Enter, Space or ↓ on the trigger opens the menu and focuses the first item; ↑ focuses the
-        last. Arrows move, typing a letter jumps to the item that starts with it, Escape closes and
-        returns focus to the trigger.
+        <Tx
+          mn={
+            <>
+              Нээгч дээр Enter, Space эсвэл ↓ цэсийг нээж эхний зүйлд focus хийнэ; ↑ сүүлийнхэд
+              focus хийнэ. Сум шилжүүлж, үсэг бичихэд тэр үсгээр эхэлсэн зүйл рүү үсэрч, Escape хааж
+              focus-ийг нээгч рүү буцаана.
+            </>
+          }
+        >
+          Enter, Space or ↓ on the trigger opens the menu and focuses the first item; ↑ focuses the
+          last. Arrows move, typing a letter jumps to the item that starts with it, Escape closes
+          and returns focus to the trigger.
+        </Tx>
       </Callout>
     </Section>
 
@@ -203,8 +214,17 @@ const DropdownDocs = () => (
 
     <Section title="Multiple selection">
       <p className="leading-relaxed text-ink-muted">
-        With <code className="prose-code">selectionMode="multiple"</code> the menu stays open so you
-        can tick several items.
+        <Tx
+          mn={
+            <>
+              <code className="prose-code">selectionMode="multiple"</code>-тэй үед хэд хэдэн зүйл
+              чагтлахын тулд цэс нээлттэй үлдэнэ.
+            </>
+          }
+        >
+          With <code className="prose-code">selectionMode="multiple"</code> the menu stays open so
+          you can tick several items.
+        </Tx>
       </p>
       <Example
         code={`const [cols, setCols] = useState(["name", "email", "role"]);

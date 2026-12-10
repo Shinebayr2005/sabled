@@ -1,6 +1,7 @@
 import { Accordion, AccordionItem, Avatar } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
 import { Playground } from "../../components/Playground";
+import { Tx } from "../../Tx";
 
 const faq = [
   {
@@ -140,9 +141,21 @@ const AccordionDocs = () => (
 
     <Section title="Accessibility">
       <p className="leading-relaxed text-ink-muted">
-        Each title is a button inside a heading (<code className="prose-code">h3</code> by default;
-        set <code className="prose-code">headingLevel</code> to fit your page). The arrow keys move
-        between titles. A closed panel animates shut, then leaves the tab order.
+        <Tx
+          mn={
+            <>
+              Гарчиг бүр нь гарчиг элемент доторх товч (анхдагчаар{" "}
+              <code className="prose-code">h3</code>; хуудсандаа тааруулж{" "}
+              <code className="prose-code">headingLevel</code>-ийг өөрчилнө). Сум товчоор гарчгууд
+              хооронд шилжинэ. Хаагдсан хэсэг анимацтайгаар хумигдаж, дараа нь Tab-ын дарааллаас
+              гарна.
+            </>
+          }
+        >
+          Each title is a button inside a heading (<code className="prose-code">h3</code> by
+          default; set <code className="prose-code">headingLevel</code> to fit your page). The arrow
+          keys move between titles. A closed panel animates shut, then leaves the tab order.
+        </Tx>
       </p>
     </Section>
 

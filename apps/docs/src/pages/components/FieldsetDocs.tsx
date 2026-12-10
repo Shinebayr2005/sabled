@@ -1,5 +1,6 @@
 import { Button, Fieldset, Input, Switch } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const FieldsetDocs = () => (
   <div>
@@ -37,7 +38,9 @@ const FieldsetDocs = () => (
     </Section>
     <Section title="Disabled">
       <p className="mb-4 text-sm text-ink-muted">
-        A disabled fieldset disables every control inside it, natively.
+        <Tx mn={<>Идэвхгүй fieldset доторх бүх удирдлагыг браузерын түвшинд идэвхгүй болгоно.</>}>
+          A disabled fieldset disables every control inside it, natively.
+        </Tx>
       </p>
       <Example
         className="w-full max-w-md"

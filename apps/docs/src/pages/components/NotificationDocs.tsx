@@ -2,6 +2,7 @@ import { Button, notification } from "sabled";
 import type { NotificationPlacement } from "sabled";
 import { Callout, Example, PropTable, Section } from "../../components/DocComponents";
 import { Playground } from "../../components/Playground";
+import { Tx } from "../../Tx";
 
 const placements: NotificationPlacement[] = [
   "top-left",
@@ -38,8 +39,17 @@ const NotificationPlay = (props: Record<string, unknown>) => (
 const NotificationDocs = () => (
   <div>
     <Callout tone="tip" title="No provider, no state">
-      Import <code className="prose-code">notification</code> and call it from any event handler.
-      The first call adds the notification area to the page for you.
+      <Tx
+        mn={
+          <>
+            <code className="prose-code">notification</code>-ийг import хийгээд дурын event
+            handler-ээс дуудна. Анхны дуудлага мэдэгдлийн хэсгийг хуудсанд өөрөө нэмнэ.
+          </>
+        }
+      >
+        Import <code className="prose-code">notification</code> and call it from any event handler.
+        The first call adds the notification area to the page for you.
+      </Tx>
     </Callout>
 
     <Section title="Playground">
@@ -102,9 +112,19 @@ notification.error("Sync failed", "We'll try again in a minute.");`}
         </Button>
       </Example>
       <Callout title="Notification or message?">
-        <code>message()</code> is a one-line toast for quick confirmations. A notification has a
-        title, a description and actions, and stays a little longer: use it for things people may
-        want to read or act on.
+        <Tx
+          mn={
+            <>
+              <code>message()</code> нь хурдан баталгаажуулалтад зориулсан нэг мөр toast.
+              Notification гарчиг, тайлбар, үйлдлүүдтэй бөгөөд арай удаан байна: хүмүүс уншиж эсвэл
+              хариу үйлдэл хийх зүйлд ашигла.
+            </>
+          }
+        >
+          <code>message()</code> is a one-line toast for quick confirmations. A notification has a
+          title, a description and actions, and stays a little longer: use it for things people may
+          want to read or act on.
+        </Tx>
       </Callout>
     </Section>
 
@@ -143,9 +163,19 @@ notification.error("Sync failed", "We'll try again in a minute.");`}
 
     <Section title="Update in place">
       <p className="leading-relaxed text-ink-muted">
-        Open a notification with a <code>key</code>, then open another with the same key to replace
-        its content without adding a second card. <code>duration: 0</code> keeps it until it's
-        updated or closed.
+        <Tx
+          mn={
+            <>
+              Notification-ийг <code>key</code>-тэй нээгээд, ижил key-тэй өөрийг нээвэл хоёр дахь
+              card нэмэлгүйгээр агуулгыг нь солино. <code>duration: 0</code> шинэчлэгдэх эсвэл
+              хаагдах хүртэл байлгана.
+            </>
+          }
+        >
+          Open a notification with a <code>key</code>, then open another with the same key to
+          replace its content without adding a second card. <code>duration: 0</code> keeps it until
+          it's updated or closed.
+        </Tx>
       </p>
       <Example
         code={`notification.info({ key: "deploy", title: "Deploying…", duration: 0, closable: false });
@@ -183,14 +213,36 @@ notification.config({ placement: "bottom-right", duration: 6000, maxCount: 3 });
     <Section title="Accessibility">
       <ul className="list-disc space-y-1.5 pl-5 leading-relaxed text-ink-muted">
         <li>
-          Errors are announced right away (<code>role="alert"</code>); other types politely (
-          <code>role="status"</code>).
+          <Tx
+            mn={
+              <>
+                Алдаа тэр даруй зарлагдана (<code>role="alert"</code>); бусад төрөл эелдгээр ({" "}
+                <code>role="status"</code>).
+              </>
+            }
+          >
+            Errors are announced right away (<code>role="alert"</code>); other types politely (
+            <code>role="status"</code>).
+          </Tx>
         </li>
         <li>
-          The countdown pauses while the pointer is over a card or focus is inside it, so actions
-          stay reachable.
+          <Tx
+            mn={
+              <>
+                Заагч card дээр эсвэл focus дотор нь байх үед тоолуур зогсдог тул үйлдлүүд хүрэх
+                боломжтой хэвээр.
+              </>
+            }
+          >
+            The countdown pauses while the pointer is over a card or focus is inside it, so actions
+            stay reachable.
+          </Tx>
         </li>
-        <li>Cards slide in only when the system allows motion.</li>
+        <li>
+          <Tx mn={<>Систем хөдөлгөөнийг зөвшөөрсөн үед л card-ууд гулсаж орж ирнэ.</>}>
+            Cards slide in only when the system allows motion.
+          </Tx>
+        </li>
       </ul>
     </Section>
 

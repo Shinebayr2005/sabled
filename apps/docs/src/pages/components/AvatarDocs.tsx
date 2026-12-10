@@ -1,6 +1,7 @@
 import { Avatar, AvatarGroup } from "sabled";
 import { Playground } from "../../components/Playground";
 import { CodeBlock, Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const AvatarDocs = () => {
   return (
@@ -123,8 +124,17 @@ const AvatarDocs = () => {
         </Example>
         <div className="mt-4">
           <p className="text-ink-muted mb-2">
-            When the image fails to load, the avatar falls back to showing initials from the name
-            prop or a custom fallback element.
+            <Tx
+              mn={
+                <>
+                  Зураг ачаалагдахгүй бол avatar нь name prop-оос гаргасан эхний үсгүүд эсвэл өөрийн
+                  fallback элементийг харуулна.
+                </>
+              }
+            >
+              When the image fails to load, the avatar falls back to showing initials from the name
+              prop or a custom fallback element.
+            </Tx>
           </p>
           <CodeBlock
             code={`<Avatar 
@@ -143,9 +153,19 @@ const AvatarDocs = () => {
 
       <Section title="Avatar Group">
         <p className="leading-relaxed text-ink-muted">
-          <code>AvatarGroup</code> overlaps the avatars with a ring in the page colour, and turns
-          the people past <code>max</code> into a count. Pass <code>total</code> when you only load
-          the first few.
+          <Tx
+            mn={
+              <>
+                <code>AvatarGroup</code> avatar-уудыг хуудасны өнгөтэй хүрээгээр давхцуулж,{" "}
+                <code>max</code>-аас илүү хүмүүсийг тоо болгоно. Зөвхөн эхний хэдийг ачаалсан бол{" "}
+                <code>total</code> дамжуулна.
+              </>
+            }
+          >
+            <code>AvatarGroup</code> overlaps the avatars with a ring in the page colour, and turns
+            the people past <code>max</code> into a count. Pass <code>total</code> when you only
+            load the first few.
+          </Tx>
         </p>
         <Example
           className="flex flex-col items-start gap-5"

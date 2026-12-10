@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { InfiniteScroll } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const InfiniteScrollDocs = () => {
   const [rows, setRows] = useState(12);
@@ -8,8 +9,18 @@ const InfiniteScrollDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          Scroll the box: the next page loads before you reach the end. Keyboard users get a “Load
-          more” button when they Tab to the end, and a failed load shows a retry.
+          <Tx
+            mn={
+              <>
+                Хайрцгийг гүйлгээрэй: төгсгөлд хүрэхээс өмнө дараагийн хуудас ачаалагдана. Keyboard
+                хэрэглэгч төгсгөлд Tab хийхэд “Load more” товч гарч, амжилтгүй ачаалалт дахин
+                оролдох товч харуулна.
+              </>
+            }
+          >
+            Scroll the box: the next page loads before you reach the end. Keyboard users get a “Load
+            more” button when they Tab to the end, and a failed load shows a retry.
+          </Tx>
         </p>
         <Example
           className="w-full"

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AlertDialog, Button } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const AlertDialogDocs = () => {
   const [open, setOpen] = useState(false);
@@ -9,9 +10,19 @@ const AlertDialogDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          The same dialog as <code>confirm()</code>, written as JSX with an <code>open</code> state.
-          Use whichever fits: the function for one-off questions, this when the dialog lives in your
-          tree.
+          <Tx
+            mn={
+              <>
+                <code>confirm()</code>-тэй ижил цонх, гэхдээ <code>open</code> төлөвтэй JSX
+                хэлбэрээр бичигдсэн. Тохирохыг нь сонго: нэг удаагийн асуултад функц, цонх модонд
+                чинь байрлах үед энийг.
+              </>
+            }
+          >
+            The same dialog as <code>confirm()</code>, written as JSX with an <code>open</code>{" "}
+            state. Use whichever fits: the function for one-off questions, this when the dialog
+            lives in your tree.
+          </Tx>
         </p>
         <Example
           code={`<AlertDialog open={open} onOpenChange={setOpen} type="danger" title="Delete project?" content="…" confirmText="Delete" onConfirm={remove} />`}

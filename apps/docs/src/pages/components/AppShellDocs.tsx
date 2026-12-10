@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AppShell, Burger, Menu } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
 import { I } from "../../components/navIcons";
+import { Tx } from "../../Tx";
 
 const AppShellDocs = () => {
   const [open, setOpen] = useState(false);
@@ -10,8 +11,17 @@ const AppShellDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          The frame below is the real component inside a sized box (normally it fills the page). On
-          narrow screens the sidebar opens over the content.
+          <Tx
+            mn={
+              <>
+                Доорх хүрээ нь хэмжээтэй хайрцаг доторх жинхэнэ компонент (ердөө бол бүх хуудсыг
+                дүүргэнэ). Нарийн дэлгэц дээр sidebar агуулгын дээгүүр нээгдэнэ.
+              </>
+            }
+          >
+            The frame below is the real component inside a sized box (normally it fills the page).
+            On narrow screens the sidebar opens over the content.
+          </Tx>
         </p>
         <Example
           className="w-full"

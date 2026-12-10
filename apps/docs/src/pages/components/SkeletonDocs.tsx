@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Avatar, Button, Card, Skeleton } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
 import { Playground } from "../../components/Playground";
+import { Tx } from "../../Tx";
 
 const ProfileCard = () => {
   const [loaded, setLoaded] = useState(false);
@@ -46,8 +47,17 @@ const SkeletonDocs = () => (
 
     <Section title="Basic Usage">
       <p className="leading-relaxed text-ink-muted">
-        Size a block with <code className="prose-code">className</code>, or draw a paragraph with{" "}
-        <code className="prose-code">lines</code>.
+        <Tx
+          mn={
+            <>
+              Блокийн хэмжээг <code className="prose-code">className</code>-ээр тогтоох эсвэл{" "}
+              <code className="prose-code">lines</code>-ээр догол мөр зурна.
+            </>
+          }
+        >
+          Size a block with <code className="prose-code">className</code>, or draw a paragraph with{" "}
+          <code className="prose-code">lines</code>.
+        </Tx>
       </p>
       <Example
         className="flex w-full max-w-sm flex-col gap-4"
@@ -61,10 +71,22 @@ const SkeletonDocs = () => (
 
     <Section title="Wrapping content">
       <p className="leading-relaxed text-ink-muted">
-        Wrap the real content and toggle <code className="prose-code">loaded</code>. The placeholder
-        takes the content's exact size, so nothing jumps when it arrives. Only one block needs a{" "}
-        <code className="prose-code">label</code>; pass <code className="prose-code">label=""</code>{" "}
-        to the others so a screen reader says “Loading” once.
+        <Tx
+          mn={
+            <>
+              Жинхэнэ агуулгыг ороож <code className="prose-code">loaded</code>-ийг солино.
+              Орлуулагч агуулгын яг хэмжээг авдаг тул ирэхэд юу ч үсрэхгүй. Зөвхөн нэг блокт{" "}
+              <code className="prose-code">label</code> хэрэгтэй; screen reader “Loading” гэж нэг л
+              удаа хэлэхийн тулд бусдад <code className="prose-code">label=""</code> дамжуулна.
+            </>
+          }
+        >
+          Wrap the real content and toggle <code className="prose-code">loaded</code>. The
+          placeholder takes the content's exact size, so nothing jumps when it arrives. Only one
+          block needs a <code className="prose-code">label</code>; pass{" "}
+          <code className="prose-code">label=""</code> to the others so a screen reader says
+          “Loading” once.
+        </Tx>
       </p>
       <Example
         code={`<Skeleton loaded={loaded} radius="full" label="Loading profile">
@@ -93,7 +115,9 @@ const SkeletonDocs = () => (
         <Skeleton animation="none" className="h-10" label="" />
       </Example>
       <p className="leading-relaxed text-ink-muted">
-        Both animations stop when the reader has asked for reduced motion.
+        <Tx mn={<>Уншигч хөдөлгөөн багасгахыг хүссэн үед хоёр анимац хоёулаа зогсоно.</>}>
+          Both animations stop when the reader has asked for reduced motion.
+        </Tx>
       </p>
     </Section>
 

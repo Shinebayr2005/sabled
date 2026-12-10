@@ -31,7 +31,11 @@ const ModalOptionsDemo = () => {
         backdrop="transparent"
       </Button>
       <Modal open={demo === "top"} onClose={close} title="Near the top" placement="top">
-        <p className="text-ink-muted">Good for command palettes and search.</p>
+        <p className="text-ink-muted">
+          <Tx mn={<>Command palette болон хайлтад тохиромжтой.</>}>
+            Good for command palettes and search.
+          </Tx>
+        </p>
       </Modal>
       <Modal open={demo === "inside"} onClose={close} title="Body scrolls">
         {paragraphs}
@@ -45,7 +49,9 @@ const ModalOptionsDemo = () => {
         {paragraphs}
       </Modal>
       <Modal open={demo === "opaque"} onClose={close} title="Opaque backdrop" backdrop="opaque">
-        <p className="text-ink-muted">Dimmed, without blur.</p>
+        <p className="text-ink-muted">
+          <Tx mn={<>Бүдгэрүүлсэн, blur-гүй.</>}>Dimmed, without blur.</Tx>
+        </p>
       </Modal>
       <Modal
         open={demo === "transparent"}
@@ -53,13 +59,16 @@ const ModalOptionsDemo = () => {
         title="Transparent backdrop"
         backdrop="transparent"
       >
-        <p className="text-ink-muted">The page stays fully visible.</p>
+        <p className="text-ink-muted">
+          <Tx mn={<>Хуудас бүрэн харагдсаар байна.</>}>The page stays fully visible.</Tx>
+        </p>
       </Modal>
     </>
   );
 };
 import { CodeBlock, Example, PropTable, Section, SubSection } from "../../components/DocComponents";
 import { Playground } from "../../components/Playground";
+import { Tx } from "../../Tx";
 
 const ModalPlay = (props: Record<string, unknown>) => {
   const [open, setOpen] = useState(false);
@@ -202,7 +211,9 @@ const ModalDocs = () => {
       <Section title="Configuration Options">
         <SubSection title="Close on Overlay Click">
           <p className="text-ink-muted mb-4">
-            By default, clicking the overlay closes the modal. You can disable this:
+            <Tx mn={<>Анхдагчаар overlay дээр дарахад modal хаагдана. Үүнийг унтрааж болно:</>}>
+              By default, clicking the overlay closes the modal. You can disable this:
+            </Tx>
           </p>
           <CodeBlock
             code={`<Modal closeOnOverlayClick={false}>
@@ -213,7 +224,9 @@ const ModalDocs = () => {
 
         <SubSection title="Close on Escape">
           <p className="text-ink-muted mb-4">
-            By default, pressing Escape closes the modal. You can disable this:
+            <Tx mn={<>Анхдагчаар Escape дарахад modal хаагдана. Үүнийг унтрааж болно:</>}>
+              By default, pressing Escape closes the modal. You can disable this:
+            </Tx>
           </p>
           <CodeBlock
             code={`<Modal closeOnEscape={false}>
@@ -223,7 +236,11 @@ const ModalDocs = () => {
         </SubSection>
 
         <SubSection title="Hide Close Button">
-          <p className="text-ink-muted mb-4">You can hide the close button in the header:</p>
+          <p className="text-ink-muted mb-4">
+            <Tx mn={<>Гарчгийн хаах товчийг нууж болно:</>}>
+              You can hide the close button in the header:
+            </Tx>
+          </p>
           <CodeBlock
             code={`<Modal showCloseButton={false}>
   {/* Content */}

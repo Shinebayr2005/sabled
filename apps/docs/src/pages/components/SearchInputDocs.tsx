@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { SearchInput } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const SearchInputDocs = () => {
   const [q, setQ] = useState("");
@@ -8,7 +9,15 @@ const SearchInputDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          Enter runs <code>onSearch</code>; the clear button runs it with an empty string.
+          <Tx
+            mn={
+              <>
+                Enter <code>onSearch</code> ажиллуулна; цэвэрлэх товч хоосон string-тэй ажиллуулна.
+              </>
+            }
+          >
+            Enter runs <code>onSearch</code>; the clear button runs it with an empty string.
+          </Tx>
         </p>
         <Example
           className="flex w-full max-w-sm flex-col gap-2"
@@ -31,7 +40,9 @@ const SearchInputDocs = () => {
         </Example>
       </Section>
       <Section title="API Reference">
-        <p className="mb-4 text-sm text-ink-muted">Also takes every Input prop.</p>
+        <p className="mb-4 text-sm text-ink-muted">
+          <Tx mn={<>Input-ийн бүх prop-ыг мөн авна.</>}>Also takes every Input prop.</Tx>
+        </p>
         <PropTable of="SearchInput" />
       </Section>
     </div>

@@ -1,11 +1,21 @@
 import { Button, Result } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const ResultDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        The end of a flow or a whole-page state. Error codes fill in their own title and text.
+        <Tx
+          mn={
+            <>
+              Урсгалын төгсгөл эсвэл бүтэн хуудасны төлөв. Алдааны кодууд гарчиг, текстээ өөрсдөө
+              бөглөнө.
+            </>
+          }
+        >
+          The end of a flow or a whole-page state. Error codes fill in their own title and text.
+        </Tx>
       </p>
       <Example
         className="w-full"

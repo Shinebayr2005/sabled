@@ -1,12 +1,22 @@
 import { Avatar, Button, Navbar, NavbarLink } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const NavbarDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        Below the md breakpoint the links move into a menu behind the Burger. Narrow the window to
-        try it.
+        <Tx
+          mn={
+            <>
+              md breakpoint-оос доош холбоосууд Burger-ийн ард цэс рүү шилжинэ. Туршихын тулд цонхоо
+              нарийсга.
+            </>
+          }
+        >
+          Below the md breakpoint the links move into a menu behind the Burger. Narrow the window to
+          try it.
+        </Tx>
       </p>
       <Example
         className="w-full p-0"

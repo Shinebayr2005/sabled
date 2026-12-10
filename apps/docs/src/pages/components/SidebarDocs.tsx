@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Avatar, Burger, Menu, Sidebar } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
 import { I } from "../../components/navIcons";
+import { Tx } from "../../Tx";
 
 const SidebarDocs = () => {
   const [collapsed, setCollapsed] = useState(false);
@@ -10,7 +11,13 @@ const SidebarDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          On desktop it collapses to an icon rail; on phones it is hidden and opens as a drawer.
+          <Tx
+            mn={
+              <>Desktop дээр дүрсний мөр болж хумигдана; утсан дээр нуугдаж drawer болж нээгдэнэ.</>
+            }
+          >
+            On desktop it collapses to an icon rail; on phones it is hidden and opens as a drawer.
+          </Tx>
         </p>
         <Example
           className="w-full p-0"

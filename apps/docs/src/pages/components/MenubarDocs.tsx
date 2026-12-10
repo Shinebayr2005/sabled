@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Menubar } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const MenubarDocs = () => {
   const [last, setLast] = useState("—");
@@ -8,8 +9,17 @@ const MenubarDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          Left/Right move between menus (also while one is open), Down or Enter opens, hover
-          switches once a menu is open.
+          <Tx
+            mn={
+              <>
+                Зүүн/Баруун цэсүүд хооронд шилжинэ (нэг нь нээлттэй үед ч), Доош эсвэл Enter нээж,
+                цэс нээлттэй үед hover сольж харуулна.
+              </>
+            }
+          >
+            Left/Right move between menus (also while one is open), Down or Enter opens, hover
+            switches once a menu is open.
+          </Tx>
         </p>
         <Example
           code={`<Menubar menus={[{ key: "file", label: "File", items: [...] }, …]} onAction={(menu, item) => …} />`}

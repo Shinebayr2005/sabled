@@ -1,11 +1,14 @@
 import { BarList } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const BarListDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        Ranked values with their labels in place: no legend to look up.
+        <Tx mn={<>Эрэмбэлсэн утгууд шошготойгоо хамт: хайх тайлбар (legend) хэрэггүй.</>}>
+          Ranked values with their labels in place: no legend to look up.
+        </Tx>
       </p>
       <Example
         className="w-full"
@@ -30,9 +33,19 @@ const BarListDocs = () => (
     </Section>
     <Section title="Variants and colours">
       <p className="mb-4 text-sm text-ink-muted">
-        <code>variant="line"</code> puts the label above a thin bar. Pick one <code>color</code>, or
-        a <code>palette</code>: the categorical hues, shades of a theme colour, or your own array.{" "}
-        <code>showPercent</code> adds each row's share.
+        <Tx
+          mn={
+            <>
+              <code>variant="line"</code> шошгыг нимгэн мөрний дээр гаргана. Нэг <code>color</code>{" "}
+              эсвэл <code>palette</code> сонгоно: ангиллын өнгөнүүд, theme-ийн нэг өнгөний сүүдрүүд,
+              эсвэл өөрийн массив. <code>showPercent</code> мөр бүрийн эзлэх хувийг нэмнэ.
+            </>
+          }
+        >
+          <code>variant="line"</code> puts the label above a thin bar. Pick one <code>color</code>,
+          or a <code>palette</code>: the categorical hues, shades of a theme colour, or your own
+          array. <code>showPercent</code> adds each row's share.
+        </Tx>
       </p>
       <Example
         className="w-full"

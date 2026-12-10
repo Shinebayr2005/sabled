@@ -1,12 +1,22 @@
 import { Sparkline } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const SparklineDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        A trend without axes, sized for tables and text. Screen readers hear the range; hover for
-        the value at a point.
+        <Tx
+          mn={
+            <>
+              Хүснэгт, текстэд тохирсон хэмжээтэй тэнхлэггүй хандлага. Screen reader хүрээг сонсоно;
+              цэг дээрх утгыг hover-оор харна.
+            </>
+          }
+        >
+          A trend without axes, sized for tables and text. Screen readers hear the range; hover for
+          the value at a point.
+        </Tx>
       </p>
       <Example
         className="w-full"
@@ -42,8 +52,18 @@ const SparklineDocs = () => (
     </Section>
     <Section title="Variants">
       <p className="mb-4 text-sm text-ink-muted">
-        <code>variant</code> picks area, line or bar; <code>curve="smooth"</code> bends through the
-        points without overshooting them. Lines draw themselves in on mount.
+        <Tx
+          mn={
+            <>
+              <code>variant</code> area, line, bar-ийн аль нэгийг сонгоно;{" "}
+              <code>curve="smooth"</code> цэгүүдийг хэтрүүлэлгүйгээр нугалж дайрна. Mount үед
+              шугамууд өөрсдөө зурагдана.
+            </>
+          }
+        >
+          <code>variant</code> picks area, line or bar; <code>curve="smooth"</code> bends through
+          the points without overshooting them. Lines draw themselves in on mount.
+        </Tx>
       </p>
       <Example
         code={`<Sparkline variant="area" curve="smooth" aria-label="Signups" data={d} />

@@ -1,5 +1,6 @@
 import { Button, Chip, Descriptions } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const items = [
   { label: "Order", children: "#SB-1024" },
@@ -22,7 +23,13 @@ const DescriptionsDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        A real description list (dl, dt, dd) in a responsive grid: one column on phones.
+        <Tx
+          mn={
+            <>Жинхэнэ тайлбарын жагсаалт (dl, dt, dd) responsive grid-д: утсан дээр нэг багана.</>
+          }
+        >
+          A real description list (dl, dt, dd) in a responsive grid: one column on phones.
+        </Tx>
       </p>
       <Example
         className="w-full"

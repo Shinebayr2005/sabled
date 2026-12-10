@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Highlight, Input } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const rows = [
   "Ulaanbaatar office",
@@ -16,7 +17,15 @@ const HighlightDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          Marks every match of one or more terms, ignoring case and accents.
+          <Tx
+            mn={
+              <>
+                Нэг буюу хэд хэдэн үгийн таарц бүрийг том жижиг үсэг, өргөлт үл хамааран тэмдэглэнэ.
+              </>
+            }
+          >
+            Marks every match of one or more terms, ignoring case and accents.
+          </Tx>
         </p>
         <Example code={`<Highlight highlight={query}>{row.name}</Highlight>`}>
           <div className="flex w-full max-w-sm flex-col gap-3">

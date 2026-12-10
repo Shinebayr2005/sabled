@@ -1,11 +1,20 @@
 import { CloseButton } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const CloseButtonDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        Named "Close" for screen readers unless you pass another <code>aria-label</code>.
+        <Tx
+          mn={
+            <>
+              Өөр <code>aria-label</code> дамжуулаагүй бол screen reader-т "Close" гэж нэрлэгдэнэ.
+            </>
+          }
+        >
+          Named "Close" for screen readers unless you pass another <code>aria-label</code>.
+        </Tx>
       </p>
       <Example
         className="flex items-center gap-3"

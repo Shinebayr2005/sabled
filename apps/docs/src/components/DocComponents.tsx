@@ -360,25 +360,28 @@ interface CalloutProps {
 }
 
 /** A short aside in the reading flow (not an alert: nothing went wrong). */
-export const Callout = ({ title, tone = "note", children }: CalloutProps) => (
-  <div
-    role="note"
-    className={`my-5 rounded-xl border px-4 py-3.5 text-sm leading-relaxed ${
-      tone === "tip"
-        ? "border-emerald-500/25 bg-emerald-500/[0.06] text-ink-muted"
-        : "border-line bg-sunken text-ink-muted"
-    }`}
-  >
-    {title && (
-      <p
-        className={`mb-1 font-semibold ${tone === "tip" ? "text-emerald-700 dark:text-emerald-400" : "text-ink"}`}
-      >
-        {title}
-      </p>
-    )}
-    {children}
-  </div>
-);
+export const Callout = ({ title, tone = "note", children }: CalloutProps) => {
+  const lang = useLang();
+  return (
+    <div
+      role="note"
+      className={`my-5 rounded-xl border px-4 py-3.5 text-sm leading-relaxed ${
+        tone === "tip"
+          ? "border-emerald-500/25 bg-emerald-500/[0.06] text-ink-muted"
+          : "border-line bg-sunken text-ink-muted"
+      }`}
+    >
+      {title && (
+        <p
+          className={`mb-1 font-semibold ${tone === "tip" ? "text-emerald-700 dark:text-emerald-400" : "text-ink"}`}
+        >
+          {heading(lang, title)}
+        </p>
+      )}
+      {children}
+    </div>
+  );
+};
 
 /** URL-safe id from a heading ("Icon Only" -> "icon-only"). */
 const slug = (text: string) =>

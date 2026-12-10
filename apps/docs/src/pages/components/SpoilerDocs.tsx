@@ -1,11 +1,14 @@
 import { Spoiler } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const SpoilerDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        The button appears only when the content is taller than maxHeight.
+        <Tx mn={<>Агуулга maxHeight-аас өндөр үед л товч гарч ирнэ.</>}>
+          The button appears only when the content is taller than maxHeight.
+        </Tx>
       </p>
       <Example code={`<Spoiler maxHeight={96}>…</Spoiler>`}>
         <Spoiler maxHeight={96} className="max-w-md text-sm text-ink-muted">

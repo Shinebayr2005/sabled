@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { TagsInput } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const TagsInputDocs = () => {
   const [tags, setTags] = useState(["design", "react"]);
@@ -8,8 +9,17 @@ const TagsInputDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          Enter or comma adds a tag, Backspace in the empty field removes the last one, and a pasted
-          list becomes several tags.
+          <Tx
+            mn={
+              <>
+                Enter эсвэл таслал tag нэмж, хоосон талбарт Backspace сүүлийнхийг устгаж, буулгасан
+                жагсаалт хэд хэдэн tag болно.
+              </>
+            }
+          >
+            Enter or comma adds a tag, Backspace in the empty field removes the last one, and a
+            pasted list becomes several tags.
+          </Tx>
         </p>
         <Example
           className="w-full max-w-md"

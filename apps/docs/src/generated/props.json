@@ -576,9 +576,9 @@
     {
       "name": "sidebarLabel",
       "type": "string",
-      "default": "Main",
+      "default": "Sidebar",
       "required": false,
-      "description": "Accessible name of the sidebar's navigation landmark. Default \"Main\"."
+      "description": "Accessible name of the sidebar landmark (an aside; put a Menu inside for the nav). Default \"Sidebar\"."
     },
     {
       "name": "sidebarOpen",
@@ -760,9 +760,8 @@
     {
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
-      "default": "\"md\"",
       "required": false,
-      "description": "Size for every avatar in the group."
+      "description": "Size for every avatar in the group. Default: the first avatar's size, else \"md\"."
     },
     {
       "name": "total",

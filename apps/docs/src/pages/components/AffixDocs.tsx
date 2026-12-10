@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Affix, Button, ScrollArea } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const AffixDocs = () => {
   const [stuck, setStuck] = useState(false);
@@ -8,8 +9,17 @@ const AffixDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          Scroll the box: the bar sticks to the top and gets <code>data-stuck</code>, which the
-          example uses for a shadow.
+          <Tx
+            mn={
+              <>
+                Хайрцгийг гүйлгээд үзээрэй: мөр дээд талдаа наалдаж, <code>data-stuck</code> авна.
+                Жишээ үүнийг сүүдэр гаргахад ашиглажээ.
+              </>
+            }
+          >
+            Scroll the box: the bar sticks to the top and gets <code>data-stuck</code>, which the
+            example uses for a shadow.
+          </Tx>
         </p>
         <Example
           className="w-full"

@@ -1,5 +1,6 @@
 import { CopyButton, Input } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const CopyButtonDocs = () => (
   <div>
@@ -33,7 +34,9 @@ const CopyButtonDocs = () => (
     </Section>
     <Section title="Custom content">
       <p className="mb-4 text-sm text-ink-muted">
-        Pass a function as children to draw your own content from the copied state.
+        <Tx mn={<>Хуулсан төлөвөөс өөрийн агуулгыг зурахын тулд children-д функц дамжуулна.</>}>
+          Pass a function as children to draw your own content from the copied state.
+        </Tx>
       </p>
       <Example
         code={`<CopyButton value={url} variant="outlined">

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ToggleGroup, ToggleGroupItem } from "sabled";
 import { Example, PropTable, Section, SubSection } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const ToggleGroupDocs = () => {
   const [marks, setMarks] = useState<string[]>(["b"]);
@@ -8,8 +9,17 @@ const ToggleGroupDocs = () => {
     <div>
       <Section title="Single">
         <p className="mb-4 text-sm text-ink-muted">
-          One item pressed at a time. Add <code>required</code> to stop the last one being
-          unpressed. Arrow keys move between items.
+          <Tx
+            mn={
+              <>
+                Нэг удаад нэг зүйл дарагдсан. Сүүлийнх нь дарагдаагүй болохоос сэргийлэхэд{" "}
+                <code>required</code> нэм. Сум товч зүйлс хооронд шилжинэ.
+              </>
+            }
+          >
+            One item pressed at a time. Add <code>required</code> to stop the last one being
+            unpressed. Arrow keys move between items.
+          </Tx>
         </p>
         <Example
           code={`<ToggleGroup aria-label="Text alignment" defaultValue="left" required>

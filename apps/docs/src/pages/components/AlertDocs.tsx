@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Alert, Button } from "sabled";
 import { Playground } from "../../components/Playground";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const colors = ["default", "primary", "secondary", "success", "warning", "danger"] as const;
 
@@ -52,10 +53,22 @@ const AlertDocs = () => (
 
     <Section title="Colors">
       <p className="leading-relaxed text-ink-muted">
-        Each color brings its own icon. <code className="prose-code">warning</code> and{" "}
-        <code className="prose-code">danger</code> use{" "}
-        <code className="prose-code">role="alert"</code> so screen readers announce them at once;
-        the others use <code className="prose-code">role="status"</code> and wait their turn.
+        <Tx
+          mn={
+            <>
+              Өнгө бүр өөрийн дүрс тэмдэгтэй. <code className="prose-code">warning</code> болон{" "}
+              <code className="prose-code">danger</code> нь{" "}
+              <code className="prose-code">role="alert"</code> ашигладаг тул screen reader тэр даруй
+              уншина; бусад нь <code className="prose-code">role="status"</code> ашиглаж ээлжээ
+              хүлээнэ.
+            </>
+          }
+        >
+          Each color brings its own icon. <code className="prose-code">warning</code> and{" "}
+          <code className="prose-code">danger</code> use{" "}
+          <code className="prose-code">role="alert"</code> so screen readers announce them at once;
+          the others use <code className="prose-code">role="status"</code> and wait their turn.
+        </Tx>
       </p>
       <Example
         className="flex flex-col gap-3"
@@ -109,9 +122,20 @@ const AlertDocs = () => (
 
     <Section title="Closable">
       <p className="leading-relaxed text-ink-muted">
-        With <code className="prose-code">closable</code> the alert hides itself. Pass{" "}
-        <code className="prose-code">visible</code> and <code className="prose-code">onClose</code>{" "}
-        to control it yourself, for example to remember that it was dismissed.
+        <Tx
+          mn={
+            <>
+              <code className="prose-code">closable</code>-тай үед alert өөрөө нуугдана. Хаасныг
+              санах гэх мэтээр өөрөө удирдах бол <code className="prose-code">visible</code> болон{" "}
+              <code className="prose-code">onClose</code> дамжуулна.
+            </>
+          }
+        >
+          With <code className="prose-code">closable</code> the alert hides itself. Pass{" "}
+          <code className="prose-code">visible</code> and{" "}
+          <code className="prose-code">onClose</code> to control it yourself, for example to
+          remember that it was dismissed.
+        </Tx>
       </p>
       <Example
         code={`const [visible, setVisible] = useState(true);

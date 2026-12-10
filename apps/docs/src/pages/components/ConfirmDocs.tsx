@@ -1,6 +1,7 @@
 import { confirm, message, Button } from "sabled";
 import { Callout, Example, PropTable, Section } from "../../components/DocComponents";
 import { Playground } from "../../components/Playground";
+import { Tx } from "../../Tx";
 
 const ConfirmPlay = (props: Record<string, unknown>) => (
   <Button
@@ -20,8 +21,17 @@ const ConfirmDocs = () => {
   return (
     <div>
       <Callout tone="tip" title="No provider, no state">
-        Call <code className="prose-code">confirm()</code> from any event handler and await the
-        answer. sabled mounts the dialog for you and removes it when it closes.
+        <Tx
+          mn={
+            <>
+              Дурын event handler-ээс <code className="prose-code">confirm()</code> дуудаж хариултыг
+              await хийнэ. sabled цонхыг өөрөө mount хийж, хаагдахад устгана.
+            </>
+          }
+        >
+          Call <code className="prose-code">confirm()</code> from any event handler and await the
+          answer. sabled mounts the dialog for you and removes it when it closes.
+        </Tx>
       </Callout>
 
       <Section title="Playground">
@@ -75,8 +85,17 @@ const ConfirmDocs = () => {
 
       <Section title="Await the answer">
         <p className="text-ink-muted mb-4">
-          <code>confirm()</code> returns a promise: <code>true</code> when the user confirms,{" "}
-          <code>false</code> when they cancel, press Escape or close the dialog.
+          <Tx
+            mn={
+              <>
+                <code>confirm()</code> promise буцаана: хэрэглэгч зөвшөөрвөл <code>true</code>,
+                цуцлах, Escape дарах эсвэл цонхыг хаавал <code>false</code>.
+              </>
+            }
+          >
+            <code>confirm()</code> returns a promise: <code>true</code> when the user confirms,{" "}
+            <code>false</code> when they cancel, press Escape or close the dialog.
+          </Tx>
         </p>
         <Example
           code={`const ok = await confirm({ title: "Delete this file?", type: "danger" });
@@ -100,9 +119,19 @@ if (ok) deleteFile();`}
 
       <Section title="Async confirm">
         <p className="text-ink-muted mb-4">
-          Return a promise from <code>onConfirm</code>: the confirm button shows a spinner and the
-          dialog stays open until it settles. If it rejects, the dialog stays open so the user can
-          retry or cancel.
+          <Tx
+            mn={
+              <>
+                <code>onConfirm</code>-оос promise буцаа: батлах товч spinner харуулж, promise
+                дуустал цонх нээлттэй байна. Reject болбол хэрэглэгч дахин оролдох эсвэл цуцлахын
+                тулд цонх нээлттэй үлдэнэ.
+              </>
+            }
+          >
+            Return a promise from <code>onConfirm</code>: the confirm button shows a spinner and the
+            dialog stays open until it settles. If it rejects, the dialog stays open so the user can
+            retry or cancel.
+          </Tx>
         </p>
         <Example
           code={`confirm({
@@ -127,7 +156,9 @@ if (ok) deleteFile();`}
 
       <Section title="Types">
         <p className="text-ink-muted mb-4">
-          Confirm dialogs support different types with appropriate icons and colors:
+          <Tx mn={<>Confirm цонх тохирох дүрс, өнгөтэй өөр өөр төрлүүдийг дэмждэг:</>}>
+            Confirm dialogs support different types with appropriate icons and colors:
+          </Tx>
         </p>
         <Example
           className="flex flex-wrap gap-4"

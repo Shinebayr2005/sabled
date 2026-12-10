@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Input, QRCode } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const QRCodeDocs = () => {
   const [v, setV] = useState("https://github.com/Shinebayr2005/sabled");
@@ -8,7 +9,16 @@ const QRCodeDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          Encoded in the browser with no dependencies, drawn as one SVG path. Unicode text works.
+          <Tx
+            mn={
+              <>
+                Браузерт ямар ч хамааралгүйгээр кодлогдож, нэг SVG path болж зурагдана. Unicode
+                текст ажиллана.
+              </>
+            }
+          >
+            Encoded in the browser with no dependencies, drawn as one SVG path. Unicode text works.
+          </Tx>
         </p>
         <Example code={`<QRCode value="https://github.com/Shinebayr2005/sabled" />`}>
           <div className="flex flex-wrap items-center gap-6">
@@ -19,7 +29,11 @@ const QRCodeDocs = () => {
       </Section>
       <Section title="Colours, levels and a logo">
         <p className="mb-4 text-sm text-ink-muted">
-          With an icon the level defaults to H, so the code still reads with the middle covered.
+          <Tx
+            mn={<>Дүрс тэмдэгтэй үед түвшин анхдагчаар H тул голыг нь халхалсан ч код уншигдана.</>}
+          >
+            With an icon the level defaults to H, so the code still reads with the middle covered.
+          </Tx>
         </p>
         <Example code={`<QRCode value="…" color="#4f46e5" icon="/logo.svg" />`}>
           <div className="flex flex-wrap items-center gap-6">

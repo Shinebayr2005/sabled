@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Splitter, SplitterPanel } from "sabled";
 import { Example, PropTable, Section, SubSection } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const Pane = ({ children }: { children: string }) => (
   <div className="flex h-full items-center justify-center p-4 text-sm text-ink-muted">
@@ -14,7 +15,13 @@ const SplitterDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          Drag the line, or focus it with Tab and use the arrow keys (Shift for bigger steps).
+          <Tx
+            mn={
+              <>Шугамыг чирэх эсвэл Tab-аар focus хийгээд сум товч ашиглана (том алхамд Shift).</>
+            }
+          >
+            Drag the line, or focus it with Tab and use the arrow keys (Shift for bigger steps).
+          </Tx>
         </p>
         <Example
           className="w-full"

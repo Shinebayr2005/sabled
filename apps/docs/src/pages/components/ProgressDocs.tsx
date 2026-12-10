@@ -1,6 +1,7 @@
 import { Progress } from "sabled";
 import { Playground } from "../../components/Playground";
 import { CodeBlock, Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const ProgressDocs = () => {
   return (
@@ -109,7 +110,9 @@ const ProgressDocs = () => {
         </Example>
         <div className="mt-4">
           <p className="text-ink-muted mb-2">
-            Use indeterminate progress when the completion percentage is unknown.
+            <Tx mn={<>Дуусах хувь тодорхойгүй үед indeterminate progress ашигла.</>}>
+              Use indeterminate progress when the completion percentage is unknown.
+            </Tx>
           </p>
           <CodeBlock code={`<Progress indeterminate color="primary" />`} />
         </div>

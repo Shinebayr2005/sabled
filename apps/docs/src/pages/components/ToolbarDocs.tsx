@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button, Toolbar, ToolbarSeparator } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const ToolbarDocs = () => {
   const [on, setOn] = useState<Record<string, boolean>>({ Bold: true });
@@ -8,8 +9,17 @@ const ToolbarDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          One Tab stop for a group of controls; arrow keys move inside, Home/End jump. Tab into it
-          and try.
+          <Tx
+            mn={
+              <>
+                Бүлэг удирдлагад нэг Tab зогсоол; сум товч дотор шилжиж, Home/End үсэрнэ. Tab-аар
+                орж туршаад үзээрэй.
+              </>
+            }
+          >
+            One Tab stop for a group of controls; arrow keys move inside, Home/End jump. Tab into it
+            and try.
+          </Tx>
         </p>
         <Example
           code={`<Toolbar aria-label="Text formatting">\n  <Button …>Bold</Button>\n  <ToolbarSeparator />\n  …\n</Toolbar>`}

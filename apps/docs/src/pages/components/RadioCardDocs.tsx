@@ -1,11 +1,18 @@
 import { RadioCard, RadioGroup } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const RadioCardDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        Real radios underneath: arrow keys move the choice, and the value posts with a form.
+        <Tx
+          mn={
+            <>Доор нь жинхэнэ radio: сум товч сонголтыг шилжүүлж, утга маягттай хамт илгээгдэнэ.</>
+          }
+        >
+          Real radios underneath: arrow keys move the choice, and the value posts with a form.
+        </Tx>
       </p>
       <Example
         className="w-full max-w-md"

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Checkbox, CheckboxGroup } from "sabled";
 import { Playground } from "../../components/Playground";
 import { Example, PropTable, Section, SubSection } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const CheckboxDocs = () => {
   const [checked, setChecked] = useState(false);
@@ -108,9 +109,19 @@ const CheckboxDocs = () => {
 
       <Section title="Group">
         <p className="leading-relaxed text-ink-muted">
-          <code>CheckboxGroup</code> holds one answer made of several options. Its value is the list
-          of checked <code>value</code>s, and it shares its label, name, color and disabled or
-          invalid state with the checkboxes inside.
+          <Tx
+            mn={
+              <>
+                <code>CheckboxGroup</code> хэд хэдэн сонголтоос бүрдэх нэг хариултыг агуулна. Утга
+                нь чагтлагдсан <code>value</code>-уудын жагсаалт бөгөөд label, name, color, disabled
+                эсвэл invalid төлөвөө доторх checkbox-уудтай хуваалцана.
+              </>
+            }
+          >
+            <code>CheckboxGroup</code> holds one answer made of several options. Its value is the
+            list of checked <code>value</code>s, and it shares its label, name, color and disabled
+            or invalid state with the checkboxes inside.
+          </Tx>
         </p>
         <Example
           className="grid gap-8 sm:grid-cols-2"

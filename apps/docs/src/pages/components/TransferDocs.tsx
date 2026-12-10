@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Transfer } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const perms = [
   { value: "read", label: "Read projects", description: "See every project" },
@@ -18,7 +19,9 @@ const TransferDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          Tick items and move them with the arrows, or double-click an item to move it.
+          <Tx mn={<>Зүйлсийг чагтлаад сумаар шилжүүлэх эсвэл зүйл дээр давхар дарж шилжүүлнэ.</>}>
+            Tick items and move them with the arrows, or double-click an item to move it.
+          </Tx>
         </p>
         <Example
           className="w-full"

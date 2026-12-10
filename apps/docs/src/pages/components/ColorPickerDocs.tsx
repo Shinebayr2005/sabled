@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ColorInput, ColorPicker } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const swatches = [
   "#ef4444",
@@ -21,8 +22,17 @@ const ColorPickerDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          Drag in the area or use arrow keys (Shift for bigger steps). The eyedropper appears in
-          browsers that support it.
+          <Tx
+            mn={
+              <>
+                Талбайд чирэх эсвэл сум товч ашиглана (том алхамд Shift). Дэмждэг браузерт
+                eyedropper гарч ирнэ.
+              </>
+            }
+          >
+            Drag in the area or use arrow keys (Shift for bigger steps). The eyedropper appears in
+            browsers that support it.
+          </Tx>
         </p>
         <Example
           code={`const [color, setColor] = useState("#6366f1");
@@ -44,7 +54,9 @@ const ColorPickerDocs = () => {
         </Example>
       </Section>
       <Section title="ColorInput">
-        <p className="mb-4 text-sm text-ink-muted">A form field that opens the picker.</p>
+        <p className="mb-4 text-sm text-ink-muted">
+          <Tx mn={<>Сонгогч нээдэг маягтын талбар.</>}>A form field that opens the picker.</Tx>
+        </p>
         <Example
           className="w-full max-w-xs"
           code={`<ColorInput label="Brand colour" defaultValue="#6366f1" swatches={swatches} name="brand" />`}

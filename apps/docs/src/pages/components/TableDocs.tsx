@@ -3,6 +3,7 @@ import { Avatar, Chip, Pagination, Table } from "sabled";
 import type { SortDescriptor, TableColumn } from "sabled";
 import { Callout, Example, PropTable, Section } from "../../components/DocComponents";
 import { Playground } from "../../components/Playground";
+import { Tx } from "../../Tx";
 
 interface Member {
   id: string;
@@ -208,24 +209,56 @@ const TableDocs = () => (
         <Table aria-label="Team members" columns={columns} data={members} />
       </Example>
       <p className="leading-relaxed text-ink-muted">
-        A column shows <code>row[key]</code> unless you pass <code>dataIndex</code> or{" "}
-        <code>render</code>. Rows are keyed by their <code>key</code> or <code>id</code> field, or
-        by <code>rowKey</code>. On narrow screens the table scrolls sideways and becomes a Tab stop
-        so keyboard users can scroll it too.
+        <Tx
+          mn={
+            <>
+              <code>dataIndex</code> эсвэл <code>render</code> дамжуулаагүй бол багана{" "}
+              <code>row[key]</code>-ийг харуулна. Мөрүүд <code>key</code> эсвэл <code>id</code>{" "}
+              талбараар, эсвэл <code>rowKey</code>-ээр түлхүүрлэгдэнэ. Нарийн дэлгэц дээр хүснэгт
+              хажуу тийш гүйлгэгдэж, keyboard хэрэглэгч ч гүйлгэж чадахаар Tab-ын зогсоол болно.
+            </>
+          }
+        >
+          A column shows <code>row[key]</code> unless you pass <code>dataIndex</code> or{" "}
+          <code>render</code>. Rows are keyed by their <code>key</code> or <code>id</code> field, or
+          by <code>rowKey</code>. On narrow screens the table scrolls sideways and becomes a Tab
+          stop so keyboard users can scroll it too.
+        </Tx>
       </p>
     </Section>
 
     <Section title="Sorting">
       <p className="leading-relaxed text-ink-muted">
-        Mark columns <code>sortable</code> (or give a <code>sorter</code> function) and the header
-        becomes a button. Values compare as numbers, dates or text with natural number order.
-        Headers report their state with <code>aria-sort</code>.
+        <Tx
+          mn={
+            <>
+              Багануудыг <code>sortable</code> гэж тэмдэглэ (эсвэл <code>sorter</code> функц өг),
+              тэгвэл гарчиг товч болно. Утгууд тоо, огноо эсвэл тооны байгалийн дараалалтай текст
+              хэлбэрээр харьцуулагдана. Гарчгууд төлөвөө <code>aria-sort</code>-оор мэдээлнэ.
+            </>
+          }
+        >
+          Mark columns <code>sortable</code> (or give a <code>sorter</code> function) and the header
+          becomes a button. Values compare as numbers, dates or text with natural number order.
+          Headers report their state with <code>aria-sort</code>.
+        </Tx>
       </p>
       <Callout title="Sorting on the server">
-        Pass <code>manualSort</code> and the table only reports <code>onSortChange</code>: fetch the
-        sorted rows yourself. The paging example below works this way. Use it for client-side paging
-        too: the table only sorts the rows it is given, so sort the whole list first and pass one
-        page.
+        <Tx
+          mn={
+            <>
+              <code>manualSort</code> дамжуулбал хүснэгт зөвхөн <code>onSortChange</code>-ийг
+              мэдээлнэ: эрэмбэлсэн мөрүүдийг өөрөө тат. Доорх хуудаслалтын жишээ ингэж ажилладаг.
+              Клиент талын хуудаслалтад ч ашигла: хүснэгт зөвхөн өгсөн мөрүүдээ эрэмбэлдэг тул
+              эхлээд бүх жагсаалтыг эрэмбэлээд нэг хуудсыг дамжуул.
+            </>
+          }
+        >
+          Pass <code>manualSort</code> and the table only reports <code>onSortChange</code>: fetch
+          the sorted rows yourself. The paging example below works this way. Use it for client-side
+          paging too: the table only sorts the rows it is given, so sort the whole list first and
+          pass one page.
+        </Tx>
       </Callout>
     </Section>
 
@@ -246,9 +279,19 @@ const TableDocs = () => (
         <Selectable />
       </Example>
       <p className="leading-relaxed text-ink-muted">
-        Clicking a row toggles it (links and buttons inside cells keep working). The header checkbox
-        selects every row that can be selected, and shows a dash when only some are. Use{" "}
-        <code>onRowAction</code> instead to open a row.
+        <Tx
+          mn={
+            <>
+              Мөр дээр дарахад сонгогдоно/болиулна (нүдэн доторх холбоос, товч ажилласаар). Гарчгийн
+              checkbox сонгож болох бүх мөрийг сонгох ба зарим нь л сонгогдсон үед зураас харуулна.
+              Мөрийг нээхийн тулд оронд нь <code>onRowAction</code> ашигла.
+            </>
+          }
+        >
+          Clicking a row toggles it (links and buttons inside cells keep working). The header
+          checkbox selects every row that can be selected, and shows a dash when only some are. Use{" "}
+          <code>onRowAction</code> instead to open a row.
+        </Tx>
       </p>
     </Section>
 

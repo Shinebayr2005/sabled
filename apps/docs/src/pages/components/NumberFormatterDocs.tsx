@@ -1,6 +1,7 @@
 import type React from "react";
 import { NumberFormatter } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const Row = ({ label, children }: { label: string; children: React.ReactNode }) => (
   <div className="flex items-baseline justify-between gap-4 border-b border-line py-2 text-sm last:border-0">
@@ -13,7 +14,16 @@ const NumberFormatterDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        Intl.NumberFormat as a component, with tabular figures so columns line up.
+        <Tx
+          mn={
+            <>
+              Intl.NumberFormat-ийг компонент болгосон, баганууд тэгшрэхийн тулд тоонууд ижил
+              өргөнтэй.
+            </>
+          }
+        >
+          Intl.NumberFormat as a component, with tabular figures so columns line up.
+        </Tx>
       </p>
       <Example
         className="w-full"

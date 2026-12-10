@@ -1,5 +1,6 @@
 import { Mentions } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const people = [
   { value: "bat", label: "Bat-Erdene", description: "Design" },
@@ -13,7 +14,16 @@ const MentionsDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        Type <code>@</code> to mention someone. Arrows move, Enter or Tab inserts, Escape closes.
+        <Tx
+          mn={
+            <>
+              Хэн нэгнийг дурдахын тулд <code>@</code> бичнэ. Сум шилжүүлж, Enter эсвэл Tab оруулж,
+              Escape хаана.
+            </>
+          }
+        >
+          Type <code>@</code> to mention someone. Arrows move, Enter or Tab inserts, Escape closes.
+        </Tx>
       </p>
       <Example
         className="w-full max-w-md"

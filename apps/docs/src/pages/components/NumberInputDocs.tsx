@@ -2,6 +2,7 @@ import { useState } from "react";
 import { NumberInput } from "sabled";
 import { Playground } from "../../components/Playground";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const Controlled = () => {
   const [guests, setGuests] = useState<number | null>(2);
@@ -36,16 +37,38 @@ const NumberInputDocs = () => (
         <NumberInput label="Quantity" defaultValue={1} min={1} max={99} />
       </Example>
       <p className="leading-relaxed text-ink-muted">
-        Arrow keys step by <code>step</code>; hold Shift, or use Page Up and Page Down, to move ten
-        steps. Home and End jump to <code>min</code> and <code>max</code>. Typed values are kept to
-        the limits when the field loses focus. Press and hold a stepper button to keep counting.
+        <Tx
+          mn={
+            <>
+              Сум товч <code>step</code>-ээр алхална; Shift дарж эсвэл Page Up, Page Down ашиглан
+              арван алхам шилжинэ. Home болон End <code>min</code>, <code>max</code> руу үсэрнэ.
+              Бичсэн утга талбараас focus гарахад хязгаартаа тааруулагдана. Тоолсоор байхын тулд
+              алхамын товчийг дарж барина.
+            </>
+          }
+        >
+          Arrow keys step by <code>step</code>; hold Shift, or use Page Up and Page Down, to move
+          ten steps. Home and End jump to <code>min</code> and <code>max</code>. Typed values are
+          kept to the limits when the field loses focus. Press and hold a stepper button to keep
+          counting.
+        </Tx>
       </p>
     </Section>
 
     <Section title="Formatting">
       <p className="leading-relaxed text-ink-muted">
-        <code>formatOptions</code> takes the options of <code>Intl.NumberFormat</code>. The
-        formatted value shows when the field isn't focused; while typing you edit the plain number.
+        <Tx
+          mn={
+            <>
+              <code>formatOptions</code> нь <code>Intl.NumberFormat</code>-ийн тохиргоог авна.
+              Талбар focus-гүй үед форматтай утга харагдана; бичих үед энгийн тоог засна.
+            </>
+          }
+        >
+          <code>formatOptions</code> takes the options of <code>Intl.NumberFormat</code>. The
+          formatted value shows when the field isn't focused; while typing you edit the plain
+          number.
+        </Tx>
       </p>
       <Example
         className="grid gap-4 sm:grid-cols-3"
@@ -92,8 +115,17 @@ const NumberInputDocs = () => (
         <Controlled />
       </Example>
       <p className="leading-relaxed text-ink-muted">
-        An empty field is <code>null</code>, not <code>0</code>, so you can tell "not filled in"
-        from zero.
+        <Tx
+          mn={
+            <>
+              Хоосон талбар <code>0</code> биш <code>null</code> тул "бөглөөгүй"-г тэгээс ялгаж
+              болно.
+            </>
+          }
+        >
+          An empty field is <code>null</code>, not <code>0</code>, so you can tell "not filled in"
+          from zero.
+        </Tx>
       </p>
     </Section>
 
@@ -145,13 +177,33 @@ const NumberInputDocs = () => (
     <Section title="Accessibility">
       <ul className="list-disc space-y-1.5 pl-5 leading-relaxed text-ink-muted">
         <li>
-          The field is a <code>spinbutton</code> with its value, limits and formatted text exposed.
+          <Tx
+            mn={
+              <>
+                Талбар нь утга, хязгаар, форматтай текстээ гаргасан <code>spinbutton</code>.
+              </>
+            }
+          >
+            The field is a <code>spinbutton</code> with its value, limits and formatted text
+            exposed.
+          </Tx>
         </li>
         <li>
-          The stepper buttons stay out of the Tab order (the arrow keys do the same job), so Tab
-          moves straight to the next field.
+          <Tx
+            mn={
+              <>
+                Алхамын товчнууд Tab дараалалд ордоггүй (сум товч ижил үүрэгтэй), тиймээс Tab шууд
+                дараагийн талбар руу шилжинэ.
+              </>
+            }
+          >
+            The stepper buttons stay out of the Tab order (the arrow keys do the same job), so Tab
+            moves straight to the next field.
+          </Tx>
         </li>
-        <li>On phones a numeric keypad opens.</li>
+        <li>
+          <Tx mn={<>Утсан дээр тоон гар нээгдэнэ.</>}>On phones a numeric keypad opens.</Tx>
+        </li>
       </ul>
     </Section>
 

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Calendar, DatePicker } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
 import { Playground } from "../../components/Playground";
+import { Tx } from "../../Tx";
 
 const today = new Date();
 const inDays = (n: number) => new Date(today.getFullYear(), today.getMonth(), today.getDate() + n);
@@ -36,9 +37,19 @@ const DatePickerDocs = () => (
         <DatePicker label="Due date" />
       </Example>
       <p className="leading-relaxed text-ink-muted">
-        In the calendar, arrow keys move by day and week, Home and End to the start and end of the
-        week, Page Up and Page Down by month (with Shift, by year). Enter picks the date; Escape
-        closes without changing it. Weeks start on the locale's first day.
+        <Tx
+          mn={
+            <>
+              Календарьт сум товч өдөр, долоо хоногоор, Home болон End долоо хоногийн эхлэл, төгсгөл
+              рүү, Page Up болон Page Down сараар (Shift-тэй бол жилээр) шилжинэ. Enter огноог
+              сонгоно; Escape өөрчлөлтгүй хаана. Долоо хоног locale-ийн эхний өдрөөс эхэлнэ.
+            </>
+          }
+        >
+          In the calendar, arrow keys move by day and week, Home and End to the start and end of the
+          week, Page Up and Page Down by month (with Shift, by year). Enter picks the date; Escape
+          closes without changing it. Weeks start on the locale's first day.
+        </Tx>
       </p>
     </Section>
 
@@ -117,7 +128,16 @@ const DatePickerDocs = () => (
 
     <Section title="Calendar on its own">
       <p className="leading-relaxed text-ink-muted">
-        The calendar inside the picker is exported too, for pages where a date is always visible.
+        <Tx
+          mn={
+            <>
+              Сонгогч доторх календарь мөн экспортлогдсон бөгөөд огноо үргэлж харагдах хуудсанд
+              зориулагдсан.
+            </>
+          }
+        >
+          The calendar inside the picker is exported too, for pages where a date is always visible.
+        </Tx>
       </p>
       <Example code={`<Calendar defaultValue={new Date()} onChange={setDate} />`}>
         <div className="rounded-xl border border-line p-3">
@@ -129,16 +149,44 @@ const DatePickerDocs = () => (
     <Section title="Accessibility">
       <ul className="list-disc space-y-1.5 pl-5 leading-relaxed text-ink-muted">
         <li>
-          The field is a button named by its label and value ("Due date, May 2, 2026"); Arrow Down
-          opens the calendar too.
+          <Tx
+            mn={
+              <>
+                Талбар нь label болон утгаараа нэрлэгдсэн товч ("Due date, May 2, 2026"); Сум доош
+                мөн календарийг нээнэ.
+              </>
+            }
+          >
+            The field is a button named by its label and value ("Due date, May 2, 2026"); Arrow Down
+            opens the calendar too.
+          </Tx>
         </li>
         <li>
-          The calendar is a dialog with a grid of days; each day is read in full ("Saturday, May 2,
-          2026"), today is marked <code>aria-current="date"</code>, and the month heading is
-          announced as it changes.
+          <Tx
+            mn={
+              <>
+                Календарь нь өдрүүдийн grid бүхий dialog; өдөр бүр бүтнээрээ уншигдана ("Saturday,
+                May 2, 2026"), өнөөдөр <code>aria-current="date"</code>-ээр тэмдэглэгдэж, сарын
+                гарчиг өөрчлөгдөхөд зарлагдана.
+              </>
+            }
+          >
+            The calendar is a dialog with a grid of days; each day is read in full ("Saturday, May
+            2, 2026"), today is marked <code>aria-current="date"</code>, and the month heading is
+            announced as it changes.
+          </Tx>
         </li>
         <li>
-          With <code>name</code>, a hidden input submits the date as <code>YYYY-MM-DD</code>.
+          <Tx
+            mn={
+              <>
+                <code>name</code>-тэй үед нуугдмал input огноог <code>YYYY-MM-DD</code> хэлбэрээр
+                илгээнэ.
+              </>
+            }
+          >
+            With <code>name</code>, a hidden input submits the date as <code>YYYY-MM-DD</code>.
+          </Tx>
         </li>
       </ul>
     </Section>

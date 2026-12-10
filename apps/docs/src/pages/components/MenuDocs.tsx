@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Menu, Switch, type MenuEntry } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
 import { I } from "../../components/navIcons";
+import { Tx } from "../../Tx";
 
 const items: MenuEntry[] = [
   { key: "home", label: "Dashboard", icon: I.home, href: "#" },
@@ -40,8 +41,17 @@ const MenuDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          Navigation, so it is a nav with links (not an ARIA menu). The branch holding the selected
-          item starts open.
+          <Tx
+            mn={
+              <>
+                Навигаци тул холбоосуудтай nav (ARIA menu биш). Сонгогдсон зүйлийг агуулсан салаа
+                нээлттэй эхэлнэ.
+              </>
+            }
+          >
+            Navigation, so it is a nav with links (not an ARIA menu). The branch holding the
+            selected item starts open.
+          </Tx>
         </p>
         <Example
           code={`<Menu items={items} selectedKey={key} onSelectedKeyChange={setKey} collapsed={collapsed} />`}

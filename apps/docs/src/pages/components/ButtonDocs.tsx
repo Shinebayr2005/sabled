@@ -8,6 +8,7 @@ import {
   Section,
   SubSection,
 } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const ButtonDocs = () => {
   return (
@@ -52,8 +53,17 @@ const ButtonDocs = () => {
 
       <Section title="Variants">
         <p className="text-ink-muted mb-4">
-          Every variant works with every color: default, primary, secondary, success, warning and
-          danger.
+          <Tx
+            mn={
+              <>
+                Variant бүр өнгө бүртэй ажиллана: default, primary, secondary, success, warning,
+                danger.
+              </>
+            }
+          >
+            Every variant works with every color: default, primary, secondary, success, warning and
+            danger.
+          </Tx>
         </p>
         {(["solid", "flat", "outlined", "ghost", "shadow", "faded"] as const).map((variant) => (
           <SubSection key={variant} title={variant[0].toUpperCase() + variant.slice(1)}>
@@ -324,9 +334,19 @@ const ButtonDocs = () => {
 
       <Section title="Button Group">
         <p className="leading-relaxed text-ink-muted">
-          <code>ButtonGroup</code> joins related buttons into one bar and hands them its variant,
-          color and size; a button's own prop still wins. Give the group an <code>aria-label</code>{" "}
-          so screen readers know what the buttons are for.
+          <Tx
+            mn={
+              <>
+                <code>ButtonGroup</code> холбоотой товчнуудыг нэг мөр болгож, variant, color,
+                size-аа тэдэнд өгнө; товчны өөрийн prop давуу эрхтэй хэвээр. Товчнууд юунд
+                зориулагдсаныг screen reader мэдэхийн тулд бүлэгт <code>aria-label</code> өг.
+              </>
+            }
+          >
+            <code>ButtonGroup</code> joins related buttons into one bar and hands them its variant,
+            color and size; a button's own prop still wins. Give the group an{" "}
+            <code>aria-label</code> so screen readers know what the buttons are for.
+          </Tx>
         </p>
         <Example
           className="flex flex-col items-start gap-4"

@@ -1,5 +1,6 @@
 import { Cascader } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const places = [
   {
@@ -30,7 +31,16 @@ const CascaderDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        Arrow keys move inside a column; Right opens the next one, Left goes back, Enter picks.
+        <Tx
+          mn={
+            <>
+              Сум товч багана дотор шилжинэ; Баруун нь дараагийнхыг нээж, Зүүн нь буцаж, Enter
+              сонгоно.
+            </>
+          }
+        >
+          Arrow keys move inside a column; Right opens the next one, Left goes back, Enter picks.
+        </Tx>
       </p>
       <Example
         className="w-full max-w-xs"

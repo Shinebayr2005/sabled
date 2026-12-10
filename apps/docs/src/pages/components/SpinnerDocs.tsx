@@ -9,7 +9,11 @@ const WrapDemo = () => {
       <Spinner spinning={loading} delay={200}>
         <div className="rounded-xl border border-line p-5">
           <h4 className="font-semibold text-ink mb-1">Monthly report</h4>
-          <p className="text-sm text-ink-muted mb-3">Content stays in place, dimmed and inert.</p>
+          <p className="text-sm text-ink-muted mb-3">
+            <Tx mn={<>Агуулга байрандаа бүдгэрч, идэвхгүй болно.</>}>
+              Content stays in place, dimmed and inert.
+            </Tx>
+          </p>
           <Button size="sm" variant="flat">
             Download
           </Button>
@@ -24,6 +28,7 @@ const WrapDemo = () => {
   );
 };
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const SpinnerDocs = () => {
   return (

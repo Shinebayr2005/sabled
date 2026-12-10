@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Avatar, Chip } from "sabled";
 import { Playground } from "../../components/Playground";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const colors = ["default", "primary", "secondary", "success", "warning", "danger"] as const;
 
@@ -68,8 +69,17 @@ const ChipDocs = () => (
 
     <Section title="Variants">
       <p className="leading-relaxed text-ink-muted">
-        <code className="prose-code">flat</code> is the default and the quietest.{" "}
-        <code className="prose-code">dot</code> suits statuses in dense lists.
+        <Tx
+          mn={
+            <>
+              <code className="prose-code">flat</code> нь анхдагч бөгөөд хамгийн тайван.{" "}
+              <code className="prose-code">dot</code> нь нягт жагсаалт дахь төлөвт тохирно.
+            </>
+          }
+        >
+          <code className="prose-code">flat</code> is the default and the quietest.{" "}
+          <code className="prose-code">dot</code> suits statuses in dense lists.
+        </Tx>
       </p>
       <Example
         className="flex flex-col gap-3"
@@ -117,9 +127,19 @@ const ChipDocs = () => (
 
     <Section title="Removable">
       <p className="leading-relaxed text-ink-muted">
-        <code className="prose-code">onClose</code> adds a close button. Give it a{" "}
-        <code className="prose-code">closeLabel</code> that names the chip, so a screen reader says
-        “Remove React”, not just “Remove”.
+        <Tx
+          mn={
+            <>
+              <code className="prose-code">onClose</code> хаах товч нэмнэ. Screen reader зөвхөн
+              «Remove» биш «Remove React» гэж хэлэхийн тулд chip-ийг нэрлэсэн{" "}
+              <code className="prose-code">closeLabel</code> өг.
+            </>
+          }
+        >
+          <code className="prose-code">onClose</code> adds a close button. Give it a{" "}
+          <code className="prose-code">closeLabel</code> that names the chip, so a screen reader
+          says “Remove React”, not just “Remove”.
+        </Tx>
       </p>
       <Example
         code={`const [tags, setTags] = useState(["React", "TypeScript", "Design systems"]);

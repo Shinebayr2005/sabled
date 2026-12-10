@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Tab, Tabs } from "sabled";
 import { Callout, Example, PropTable, Section } from "../../components/DocComponents";
 import { Playground } from "../../components/Playground";
+import { Tx } from "../../Tx";
 
 const Panel = ({ children }: { children: ReactNode }) => (
   <p className="text-sm leading-relaxed text-ink-muted">{children}</p>
@@ -63,8 +64,17 @@ const TabsDocs = () => (
         <Tabs aria-label="Dashboard">{basic}</Tabs>
       </Example>
       <Callout title="Keyboard">
-        Tab moves into the list once; the arrow keys move between tabs, Home and End jump to the
-        ends. The indicator slides to the selected tab.
+        <Tx
+          mn={
+            <>
+              Tab жагсаалт руу нэг удаа орно; сум товч tab-ууд хооронд шилжиж, Home болон End
+              төгсгөлүүд рүү үсэрнэ. Заагч сонгогдсон tab руу гулсана.
+            </>
+          }
+        >
+          Tab moves into the list once; the arrow keys move between tabs, Home and End jump to the
+          ends. The indicator slides to the selected tab.
+        </Tx>
       </Callout>
     </Section>
 

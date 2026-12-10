@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { TimePicker } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const TimePickerDocs = () => {
   const [t, setT] = useState<string | null>("09:30");
@@ -8,8 +9,17 @@ const TimePickerDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          Each column is a listbox: Tab between hours and minutes, arrows to change. The value is
-          always a 24-hour "HH:mm" string.
+          <Tx
+            mn={
+              <>
+                Багана бүр listbox: цаг, минут хооронд Tab, солиход сум. Утга үргэлж 24 цагийн
+                "HH:mm" string.
+              </>
+            }
+          >
+            Each column is a listbox: Tab between hours and minutes, arrows to change. The value is
+            always a 24-hour "HH:mm" string.
+          </Tx>
         </p>
         <Example
           className="w-full max-w-xs"

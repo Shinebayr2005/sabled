@@ -1,6 +1,7 @@
 import { message, Button } from "sabled";
 import { Callout, Example, PropTable, Section, SubSection } from "../../components/DocComponents";
 import { Playground } from "../../components/Playground";
+import { Tx } from "../../Tx";
 
 const MessagePlay = (props: Record<string, unknown>) => (
   <Button onClick={() => message(props)}>Show message</Button>
@@ -10,8 +11,17 @@ const MessageDocs = () => {
   return (
     <div>
       <Callout tone="tip" title="No provider, no state">
-        Import <code className="prose-code">message</code> and call it from any event handler. There
-        is nothing to mount or configure.
+        <Tx
+          mn={
+            <>
+              <code className="prose-code">message</code>-ийг import хийгээд дурын event handler-ээс
+              дуудна. Mount хийх, тохируулах юу ч байхгүй.
+            </>
+          }
+        >
+          Import <code className="prose-code">message</code> and call it from any event handler.
+          There is nothing to mount or configure.
+        </Tx>
       </Callout>
 
       <Section title="Playground">
@@ -59,10 +69,21 @@ message.warning('Please be careful!');`}
 
       <Section title="Loading and promises">
         <p className="text-ink-muted mb-4">
-          <code>message.promise()</code> shows a loading message while the promise runs and turns it
-          into a success or error message. It returns the same promise, so you can still await it.
-          For manual control, keep the id from <code>message.loading()</code> and call{" "}
-          <code>message.update()</code>.
+          <Tx
+            mn={
+              <>
+                <code>message.promise()</code> promise ажиллах хооронд ачаалж буй мессеж харуулж,
+                амжилт эсвэл алдааны мессеж болгоно. Ижил promise буцаадаг тул await хийсээр болно.
+                Гараар удирдах бол <code>message.loading()</code>-ийн id-г хадгалаад{" "}
+                <code>message.update()</code> дуудна.
+              </>
+            }
+          >
+            <code>message.promise()</code> shows a loading message while the promise runs and turns
+            it into a success or error message. It returns the same promise, so you can still await
+            it. For manual control, keep the id from <code>message.loading()</code> and call{" "}
+            <code>message.update()</code>.
+          </Tx>
         </p>
         <Example
           className="flex flex-wrap gap-3"
@@ -121,7 +142,9 @@ message.update(id, { type: "success", text: "Uploaded" });`}
 
       <Section title="Variants">
         <p className="text-ink-muted mb-4">
-          Messages support 5 different visual variants to match your design needs:
+          <Tx mn={<>Мессеж дизайнд тань тааруулах 5 өөр харагдах variant-тай:</>}>
+            Messages support 5 different visual variants to match your design needs:
+          </Tx>
         </p>
         <Example
           className="space-y-4"
@@ -245,9 +268,19 @@ message.success({ text: 'Connected', variant: 'ghost' });`}
 
       <Section title="Stacked">
         <p className="mb-4 text-sm text-ink-muted">
-          With <code>stack: true</code> the newest message sits in front and older ones peek out
-          behind it; hover or focus the stack to fan it out. Turn it on for everything with{" "}
-          <code>message.config({"{ stack: true }"})</code>.
+          <Tx
+            mn={
+              <>
+                <code>stack: true</code>-тэй үед хамгийн шинэ мессеж урд, хуучнууд нь ард нь
+                цухуйна; дэлгэхийн тулд stack дээр hover эсвэл focus хийнэ. Бүгдэд нь{" "}
+                <code>message.config({"{ stack: true }"})</code>-ээр асаана.
+              </>
+            }
+          >
+            With <code>stack: true</code> the newest message sits in front and older ones peek out
+            behind it; hover or focus the stack to fan it out. Turn it on for everything with{" "}
+            <code>message.config({"{ stack: true }"})</code>.
+          </Tx>
         </p>
         <Example
           code={`message.success({ text: "Saved", stack: true, position: "bottom-right" });`}

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { DateRangePicker, rangePresets, type DateRange } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const DateRangePickerDocs = () => {
   const [r, setR] = useState<DateRange | null>(null);
@@ -8,8 +9,17 @@ const DateRangePickerDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          Click the first day, then the last; the range previews as you hover or move with the arrow
-          keys.
+          <Tx
+            mn={
+              <>
+                Эхний өдрийг, дараа нь сүүлийнхийг дарна; hover эсвэл сум товчоор шилжихэд хүрээ
+                урьдчилан харагдана.
+              </>
+            }
+          >
+            Click the first day, then the last; the range previews as you hover or move with the
+            arrow keys.
+          </Tx>
         </p>
         <Example
           className="w-full max-w-sm"
@@ -27,7 +37,9 @@ const DateRangePickerDocs = () => {
       </Section>
       <Section title="Presets">
         <p className="mb-4 text-sm text-ink-muted">
-          A preset value can be a function, so "Last 7 days" is worked out when it is clicked.
+          <Tx mn={<>Бэлэн утга функц байж болох тул "Last 7 days" дарагдах үедээ тооцоологдоно.</>}>
+            A preset value can be a function, so "Last 7 days" is worked out when it is clicked.
+          </Tx>
         </p>
         <Example
           className="w-full max-w-sm"

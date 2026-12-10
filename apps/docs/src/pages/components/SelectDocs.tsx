@@ -1,6 +1,7 @@
 import { Select } from "sabled";
 import { Example, PropTable, Section, SubSection } from "../../components/DocComponents";
 import { Playground } from "../../components/Playground";
+import { Tx } from "../../Tx";
 
 const options = [
   { value: "react", label: "React" },
@@ -196,9 +197,19 @@ const SelectDocs = () => {
 
       <Section title="Native">
         <p className="mb-4 text-sm text-ink-muted">
-          <code>native</code> uses the browser's own select with the same field look: the system
-          picker on phones and no popup script. Good for long, simple lists such as countries.
-          Groups become <code>optgroup</code>s.
+          <Tx
+            mn={
+              <>
+                <code>native</code> нь талбарын ижил харагдацтай браузерын өөрийн select-ийг
+                ашиглана: утсан дээр системийн сонгогч, popup script байхгүй. Улс гэх мэт урт,
+                энгийн жагсаалтад тохиромжтой. Бүлгүүд <code>optgroup</code> болно.
+              </>
+            }
+          >
+            <code>native</code> uses the browser's own select with the same field look: the system
+            picker on phones and no popup script. Good for long, simple lists such as countries.
+            Groups become <code>optgroup</code>s.
+          </Tx>
         </p>
         <Example
           className="w-full"

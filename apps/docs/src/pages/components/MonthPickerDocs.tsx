@@ -1,11 +1,14 @@
 import { MonthPicker, YearPicker } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const MonthPickerDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        Arrow keys move in the grid, Page Up / Page Down change the year.
+        <Tx mn={<>Сум товч grid дотор шилжиж, Page Up / Page Down жилийг солино.</>}>
+          Arrow keys move in the grid, Page Up / Page Down change the year.
+        </Tx>
       </p>
       <Example className="w-full max-w-xs" code={`<MonthPicker label="Billing month" />`}>
         <MonthPicker label="Billing month" />

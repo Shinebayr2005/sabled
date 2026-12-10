@@ -1,5 +1,6 @@
 import { Image, ImageGroup } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const pics = [
   { id: "1018", alt: "Mountain valley" },
@@ -13,8 +14,17 @@ const ImageDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        Lazy by default, shimmers while loading. With <code>preview</code> a click opens the viewer:
-        arrows, + / − to zoom, R to rotate, Esc to close.
+        <Tx
+          mn={
+            <>
+              Анхдагчаар lazy, ачаалах үед гялалзана. <code>preview</code>-тэй үед дарахад үзэгч
+              нээгдэнэ: сум, + / − томруулах, R эргүүлэх, Esc хаах.
+            </>
+          }
+        >
+          Lazy by default, shimmers while loading. With <code>preview</code> a click opens the
+          viewer: arrows, + / − to zoom, R to rotate, Esc to close.
+        </Tx>
       </p>
       <Example code={`<Image src="…" alt="Mountain valley" width={320} height={200} preview />`}>
         <Image
@@ -28,7 +38,11 @@ const ImageDocs = () => (
       </Example>
     </Section>
     <Section title="Group">
-      <p className="mb-4 text-sm text-ink-muted">Images inside an ImageGroup share one viewer.</p>
+      <p className="mb-4 text-sm text-ink-muted">
+        <Tx mn={<>ImageGroup доторх зургууд нэг үзэгчийг хуваалцана.</>}>
+          Images inside an ImageGroup share one viewer.
+        </Tx>
+      </p>
       <Example code={`<ImageGroup>\n  <Image preview … />\n  <Image preview … />\n</ImageGroup>`}>
         <ImageGroup className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {pics.map((p) => (

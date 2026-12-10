@@ -1,6 +1,7 @@
 import { Grid, GridItem } from "sabled";
 import { Example, PropTable, Section, SubSection } from "../../components/DocComponents";
 import { DemoBox } from "./_demo";
+import { Tx } from "../../Tx";
 
 const GridDocs = () => (
   <div>
@@ -23,8 +24,17 @@ const GridDocs = () => (
 
     <Section title="Responsive columns">
       <p className="mb-4 text-sm text-ink-muted">
-        One value per breakpoint; each one applies from that width up (sm 40rem, md 48rem, lg 64rem,
-        xl 80rem). Resize the window to see it change.
+        <Tx
+          mn={
+            <>
+              Breakpoint бүрт нэг утга; тус бүр тэр өргөнөөс дээш үйлчилнэ (sm 40rem, md 48rem, lg
+              64rem, xl 80rem). Өөрчлөгдөхийг харахын тулд цонхны хэмжээг өөрчил.
+            </>
+          }
+        >
+          One value per breakpoint; each one applies from that width up (sm 40rem, md 48rem, lg
+          64rem, xl 80rem). Resize the window to see it change.
+        </Tx>
       </p>
       <Example
         className="w-full"

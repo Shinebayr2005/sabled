@@ -1,13 +1,25 @@
 import { DonutChart } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const DonutChartDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        Parts of a whole, at most 8 slices (fold the rest into “Other”). Hover a slice or a legend
-        row; screen readers get a table. Colours come from a palette checked for colour blindness in
-        light and dark; override <code>--sb-series-1…8</code> for your brand.
+        <Tx
+          mn={
+            <>
+              Бүхэл зүйлийн хэсгүүд, дээд тал нь 8 зүсэм (үлдсэнийг “Other”-д нэгтгэ). Зүсэм эсвэл
+              legend мөр дээр hover хийнэ; screen reader хүснэгт авна. Өнгө нь цайвар, бараан горимд
+              өнгөний сохролд шалгагдсан palette-аас ирнэ; брэнддээ тааруулж{" "}
+              <code>--sb-series-1…8</code>-ийг дарж бичнэ.
+            </>
+          }
+        >
+          Parts of a whole, at most 8 slices (fold the rest into “Other”). Hover a slice or a legend
+          row; screen readers get a table. Colours come from a palette checked for colour blindness
+          in light and dark; override <code>--sb-series-1…8</code> for your brand.
+        </Tx>
       </p>
       <Example
         className="w-full"
@@ -41,9 +53,19 @@ const DonutChartDocs = () => (
     </Section>
     <Section title="Variants and palettes">
       <p className="mb-4 text-sm text-ink-muted">
-        <code>variant="semi"</code> is a half ring for gauges and budgets. <code>palette</code>{" "}
-        switches to shades of one theme colour or your own colours; a slice's <code>color</code>{" "}
-        still wins.
+        <Tx
+          mn={
+            <>
+              <code>variant="semi"</code> нь хэмжүүр, төсөвт зориулсан хагас цагираг.{" "}
+              <code>palette</code> theme-ийн нэг өнгөний сүүдрүүд эсвэл өөрийн өнгө рүү шилжүүлнэ;
+              зүсмийн <code>color</code> давуу эрхтэй хэвээр.
+            </>
+          }
+        >
+          <code>variant="semi"</code> is a half ring for gauges and budgets. <code>palette</code>{" "}
+          switches to shades of one theme colour or your own colours; a slice's <code>color</code>{" "}
+          still wins.
+        </Tx>
       </p>
       <Example
         className="w-full"

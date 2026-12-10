@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Input, Result, Stepper } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const Demo = ({ vertical }: { vertical?: boolean }) => {
   const [email, setEmail] = useState("");
@@ -49,9 +50,19 @@ const StepperDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        A wizard built on Steps: one panel at a time, Back and Next, and <code>validate</code> (sync
-        or async) to stay on a step until it is valid. Focus moves to the new panel and finished
-        steps can be revisited.
+        <Tx
+          mn={
+            <>
+              Steps дээр суурилсан wizard: нэг удаад нэг самбар, Back ба Next, мөн алхам хүчинтэй
+              болтол түүн дээр байлгах <code>validate</code> (sync эсвэл async). Focus шинэ самбар
+              руу шилжиж, дууссан алхмууд руу буцаж болно.
+            </>
+          }
+        >
+          A wizard built on Steps: one panel at a time, Back and Next, and <code>validate</code>{" "}
+          (sync or async) to stay on a step until it is valid. Focus moves to the new panel and
+          finished steps can be revisited.
+        </Tx>
       </p>
       <Example
         className="w-full"

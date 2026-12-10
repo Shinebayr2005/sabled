@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button, CommandPalette, Kbd, type Command } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
 import { I } from "../../components/navIcons";
+import { Tx } from "../../Tx";
 
 const CommandPaletteDocs = () => {
   const [open, setOpen] = useState(false);
@@ -44,8 +45,17 @@ const CommandPaletteDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          Opens with ⌘K / Ctrl+K anywhere on the page (set <code>hotkey</code> to change or
-          disable). Keywords match too: try “dark”.
+          <Tx
+            mn={
+              <>
+                Хуудасны хаана ч ⌘K / Ctrl+K-аар нээгдэнэ (өөрчлөх эсвэл унтраахад{" "}
+                <code>hotkey</code>). Түлхүүр үгс ч таарна: “dark” гэж оролдоод үзээрэй.
+              </>
+            }
+          >
+            Opens with ⌘K / Ctrl+K anywhere on the page (set <code>hotkey</code> to change or
+            disable). Keywords match too: try “dark”.
+          </Tx>
         </p>
         <Example
           code={`<CommandPalette open={open} onOpenChange={setOpen} commands={commands} onSelect={(c) => …} hotkey="mod+j" />`}

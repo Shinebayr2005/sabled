@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button, Card, Countdown, Statistic } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const StatisticDocs = () => {
   const [target, setTarget] = useState(() => Date.now() + 1000 * 60 * 60 * 26);
@@ -42,7 +43,9 @@ const StatisticDocs = () => {
       </Section>
       <Section title="Formatting">
         <p className="mb-4 text-sm text-ink-muted">
-          Any Intl.NumberFormat option: currency, compact, units.
+          <Tx mn={<>Intl.NumberFormat-ийн дурын тохиргоо: валют, авсаархан, нэгж.</>}>
+            Any Intl.NumberFormat option: currency, compact, units.
+          </Tx>
         </p>
         <Example
           code={`<Statistic label="ARR" value={1250000} formatOptions={{ notation: "compact", style: "currency", currency: "USD" }} />`}

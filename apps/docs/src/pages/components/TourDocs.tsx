@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button, Input, Tour } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const Demo = () => {
   const [open, setOpen] = useState(false);
@@ -45,9 +46,19 @@ const TourDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        A guided walkthrough. Each step points at an element (a selector, a ref or a function) or
-        sits in the centre. The page is dimmed around a spotlight, the target scrolls into view,
-        focus stays in the card and Escape skips.
+        <Tx
+          mn={
+            <>
+              Чиглүүлсэн танилцуулга. Алхам бүр элемент (selector, ref эсвэл функц) рүү зааж эсвэл
+              голд байрлана. Хуудас spotlight-ийн эргэн тойронд бүдгэрч, бай харагдах хэсэгт
+              гүйлгэгдэж, focus card дотор үлдэж, Escape алгасна.
+            </>
+          }
+        >
+          A guided walkthrough. Each step points at an element (a selector, a ref or a function) or
+          sits in the centre. The page is dimmed around a spotlight, the target scrolls into view,
+          focus stays in the card and Escape skips.
+        </Tx>
       </p>
       <Example
         className="w-full"

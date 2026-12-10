@@ -1,12 +1,22 @@
 import { Editable } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const EditableDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        Click the text (or focus it and press Enter). Enter or leaving the field saves, Escape puts
-        the old text back.
+        <Tx
+          mn={
+            <>
+              Текст дээр дарна (эсвэл focus хийгээд Enter). Enter эсвэл талбараас гарах нь хадгалж,
+              Escape хуучин текстийг буцаана.
+            </>
+          }
+        >
+          Click the text (or focus it and press Enter). Enter or leaving the field saves, Escape
+          puts the old text back.
+        </Tx>
       </p>
       <Example
         className="flex flex-col items-start gap-4"

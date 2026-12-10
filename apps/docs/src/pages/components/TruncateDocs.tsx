@@ -1,12 +1,22 @@
 import { Truncate } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const TruncateDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        Cuts with CSS, so it follows the container. Middle keeps the end visible: file extensions,
-        hashes, IDs. The full text is in the tooltip and read in full by screen readers.
+        <Tx
+          mn={
+            <>
+              CSS-ээр тасалдаг тул container-ийг дагана. Middle төгсгөлийг харагдуулна: файлын
+              өргөтгөл, hash, ID. Бүтэн текст tooltip-д байх ба screen reader бүтнээр нь уншина.
+            </>
+          }
+        >
+          Cuts with CSS, so it follows the container. Middle keeps the end visible: file extensions,
+          hashes, IDs. The full text is in the tooltip and read in full by screen readers.
+        </Tx>
       </p>
       <Example className="w-full" code={`<Truncate position="middle">{fileName}</Truncate>`}>
         <div className="flex w-64 flex-col gap-3 rounded-xl border border-line p-3 text-sm">

@@ -3,6 +3,7 @@ import { Button, Checkbox, Drawer, Input, Select, Slider, Switch } from "sabled"
 import type { DrawerPlacement } from "sabled";
 import { Callout, Example, PropTable, Section } from "../../components/DocComponents";
 import { Playground } from "../../components/Playground";
+import { Tx } from "../../Tx";
 
 const FiltersDrawer = () => {
   const [open, setOpen] = useState(false);
@@ -169,9 +170,19 @@ const DrawerDocs = () => (
         <FiltersDrawer />
       </Example>
       <Callout title="Drawer or Modal?">
-        Both are modal dialogs: focus stays inside, the page doesn't scroll, and Escape closes them.
-        A Drawer suits longer content that relates to the page behind it, such as filters, details
-        or a form. Use a Modal for a short decision.
+        <Tx
+          mn={
+            <>
+              Хоёулаа modal dialog: focus дотор нь үлдэж, хуудас гүйлгэгдэхгүй, Escape хаана. Drawer
+              нь шүүлтүүр, дэлгэрэнгүй, маягт гэх мэт ард байгаа хуудастай холбоотой урт агуулгад
+              тохирно. Богино шийдвэрт Modal ашигла.
+            </>
+          }
+        >
+          Both are modal dialogs: focus stays inside, the page doesn't scroll, and Escape closes
+          them. A Drawer suits longer content that relates to the page behind it, such as filters,
+          details or a form. Use a Modal for a short decision.
+        </Tx>
       </Callout>
     </Section>
 
@@ -189,9 +200,19 @@ const DrawerDocs = () => (
 
     <Section title="Size, backdrop and closing">
       <p className="leading-relaxed text-ink-muted">
-        <code>size</code> runs from <code>sm</code> to <code>full</code>. With{" "}
-        <code>closeOnOverlayClick={"{false}"}</code> a stray click outside won't throw away a
-        half-filled form; Escape and the close button still work.
+        <Tx
+          mn={
+            <>
+              <code>size</code> нь <code>sm</code>-ээс <code>full</code> хүртэл.{" "}
+              <code>closeOnOverlayClick={"{false}"}</code>-тэй үед гадна санамсаргүй дарахад хагас
+              бөглөсөн маягт алга болохгүй; Escape болон хаах товч ажилласаар.
+            </>
+          }
+        >
+          <code>size</code> runs from <code>sm</code> to <code>full</code>. With{" "}
+          <code>closeOnOverlayClick={"{false}"}</code> a stray click outside won't throw away a
+          half-filled form; Escape and the close button still work.
+        </Tx>
       </p>
       <Example
         code={`<Drawer
@@ -213,11 +234,28 @@ const DrawerDocs = () => (
     <Section title="Accessibility">
       <ul className="list-disc space-y-1.5 pl-5 leading-relaxed text-ink-muted">
         <li>
-          The panel is a <code>dialog</code> with <code>aria-modal</code>, named by its title (or{" "}
-          <code>aria-label</code> when there is none).
+          <Tx
+            mn={
+              <>
+                Самбар нь <code>aria-modal</code>-тай <code>dialog</code> бөгөөд гарчгаараа
+                (гарчиггүй бол <code>aria-label</code>-аар) нэрлэгдэнэ.
+              </>
+            }
+          >
+            The panel is a <code>dialog</code> with <code>aria-modal</code>, named by its title (or{" "}
+            <code>aria-label</code> when there is none).
+          </Tx>
         </li>
-        <li>Focus moves into the drawer, stays there, and returns to the trigger on close.</li>
-        <li>The slide is skipped when the system asks for reduced motion.</li>
+        <li>
+          <Tx mn={<>Focus drawer руу шилжиж, тэнд үлдэх ба хаагдахад нээгч рүү буцна.</>}>
+            Focus moves into the drawer, stays there, and returns to the trigger on close.
+          </Tx>
+        </li>
+        <li>
+          <Tx mn={<>Систем хөдөлгөөн багасгахыг хүсвэл гулсах анимац алгасагдана.</>}>
+            The slide is skipped when the system asks for reduced motion.
+          </Tx>
+        </li>
       </ul>
     </Section>
 

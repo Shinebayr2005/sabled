@@ -1,5 +1,6 @@
 import { Anchor } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const sections = ["Overview", "Install", "Usage", "Theming", "FAQ"];
 
@@ -7,8 +8,17 @@ const AnchorDocs = () => (
   <div>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
-        Follows the scroll of the page or of any container; the docs' own “On this page” works the
-        same way.
+        <Tx
+          mn={
+            <>
+              Хуудасны эсвэл дурын container-ийн гүйлгээг дагана; docs-ын «Энэ хуудсанд» хэсэг яг
+              ингэж ажилладаг.
+            </>
+          }
+        >
+          Follows the scroll of the page or of any container; the docs' own “On this page” works the
+          same way.
+        </Tx>
       </p>
       <Example
         className="w-full"

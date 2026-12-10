@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button, Pill, PillGroup } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 
 const all = ["React", "Tailwind", "TypeScript", "Vite", "a11y"];
 
@@ -10,7 +11,9 @@ const PillDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          Compact values such as active filters. Smaller and simpler than Chip.
+          <Tx mn={<>Идэвхтэй шүүлтүүр гэх мэт авсаархан утгууд. Chip-ээс жижиг, энгийн.</>}>
+            Compact values such as active filters. Smaller and simpler than Chip.
+          </Tx>
         </p>
         <Example
           code={`<PillGroup>\n  {tags.map((t) => <Pill key={t} onRemove={() => remove(t)}>{t}</Pill>)}\n</PillGroup>`}
