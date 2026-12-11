@@ -288,6 +288,70 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
       setPos(t, getPos(t) + by);
       t.style.scrollSnapType = snap;
     };
+    const atMax = (t: HTMLElement) => {
+      const max = vertical ? t.scrollHeight - t.clientHeight : t.scrollWidth - t.clientWidth;
+      return max > 0 && Math.abs(getPos(t)) >= max - 2;
+    };
+    /** Where the track is, in (fractional) real slides: 2.5 is halfway from the third to the fourth. */
+    const progressOf = (t: HTMLElement) => {
+      const els = slideEls();
+      const n = nearest(t);
+      const nb = els[n + 1] ? n + 1 : n - 1;
+      const sn = els[n] ? shift(els[n], t) : 0;
+      const step = els[nb] ? (shift(els[nb], t) - sn) * (nb > n ? 1 : -1) : 0;
+      const p = n - (step ? sn / step : 0) - k;
+      if (cloned) return ((p % count) + count) % count;
+      return !centered && atMax(t) ? last : Math.min(last, Math.max(0, p));
+    };
+
+    // the pagination follows the track as it moves, painted straight onto the
+    // dots (no re-render per frame); `live` turns their transitions off while
+    // they track a drag or scroll, so they glide only between resting places
+    const pagerRef = useRef<HTMLDivElement>(null);
+    const paint = (p: number, live: boolean) => {
+      const g = pagerRef.current;
+      if (!g) return;
+      if (live) g.dataset.live = "";
+      else delete g.dataset.live;
+      const n = last + 1;
+      const dist = (i: number) => {
+        const d = Math.abs(p - i);
+        return cloned ? Math.min(d, n - d) : d;
+      };
+      const tint = (w: number) =>
+        w > 0.01
+          ? `color-mix(in oklab, var(--color-primary) ${Math.round(w * 100)}%, var(--color-default-300))`
+          : "";
+      const kind = g.dataset.kind;
+      if (kind === "progress") {
+        (g.firstElementChild as HTMLElement).style.scale = `${Math.min(1, (p + 1) / n)} 1`;
+        return;
+      }
+      if (kind === "dynamic") {
+        const strip = g.firstElementChild as HTMLElement;
+        strip.style.setProperty("--sb-x", `${31 - Math.min(p, last) * 14}px`);
+        [...strip.children].forEach((el, i) => {
+          const b = el as HTMLElement;
+          const d = dist(i);
+          b.style.scale = String(
+            d <= 1
+              ? 1 - 0.2 * d
+              : d <= 2
+                ? 0.8 - 0.25 * (d - 1)
+                : Math.max(0.3, 0.55 - 0.25 * (d - 2)),
+          );
+          b.style.opacity = String(Math.min(1, Math.max(0, 3 - d)));
+          b.style.backgroundColor = tint(1 - d);
+        });
+        return;
+      }
+      [...g.children].forEach((el, i) => {
+        const b = el as HTMLElement;
+        const w = Math.max(0, 1 - dist(i));
+        b.style.width = `${8 + 16 * w}px`;
+        b.style.backgroundColor = tint(w);
+      });
+    };
 
     /** Set while a scroll we started is running, so the dots don't flick through the slides on the way. */
     const seeking = useRef(false);
@@ -295,11 +359,13 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
     const lastAim = useRef<number | null>(null);
     const coasting = useRef(0); // free mode: the momentum frame after a mouse drag
     const settleSoon = useRef<(ms: number) => void>(() => {});
+    const paintRef = useLatest(paint);
     const scrollTo = useCallback(
       (i: number, smooth = true) => {
         const t = track.current;
         const el = slideEls()[i];
         if (!t || !el) return;
+        paintRef.current(cloned ? realOf(i) : Math.min(i, last), false);
         const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
         const d = distance(el, t);
         // where the track will really stop (a slide near the end can't reach the start edge)
@@ -323,7 +389,8 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
         t.scrollTo?.({ ...by, behavior: smooth && !reduce ? "smooth" : "auto" });
       },
 
-      [distance, vertical, centered],
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+      [distance, vertical, centered, cloned, k, count, last],
     );
 
     // follow the index (unless the change came from the user scrolling)
@@ -335,6 +402,11 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
       }
       scrollTo(cur + k);
     }, [cur, scrollTo, stacked, k]);
+
+    // paint the pagination for where the track starts
+    useLayoutEffect(() => {
+      if (!stacked) paintRef.current(curRef.current, false);
+    }, [stacked, paginationProp, dots, last, curRef, paintRef]);
 
     // loop: start on the real slides, past the copies in front
     useLayoutEffect(() => {
@@ -390,6 +462,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
           jump(t, n < k ? r.len : n >= k + count ? -r.len : 0);
         }
         measure();
+        paintRef.current(progressOf(t), false);
       };
       settleSoon.current = (ms) => {
         clearTimeout(idle);
@@ -404,7 +477,10 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
         if (freeMode && cloned && !mouseDrag.current?.moved && !coasting.current)
           jump(t, wrapBy(t, getPos(t)));
         cancelAnimationFrame(frame);
-        frame = requestAnimationFrame(measure);
+        frame = requestAnimationFrame(() => {
+          measure();
+          paintRef.current(progressOf(t), true);
+        });
       };
       t.addEventListener("scroll", on, { passive: true });
       t.addEventListener("scrollend", done);
@@ -972,9 +1048,14 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 
             {pagination === "dots" && (
               <div
+                ref={pagerRef}
                 role="group"
                 aria-label="Choose slide"
-                className={cx("flex items-center gap-1.5", classNames?.dots)}
+                data-kind="dots"
+                className={cx(
+                  "flex items-center gap-1.5 data-[live]:[&_*]:!transition-none",
+                  classNames?.dots,
+                )}
               >
                 {Array.from({ length: total }, (_, i) => (
                   <button
@@ -994,14 +1075,24 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 
             {pagination === "dynamic" && (
               <div
+                ref={pagerRef}
                 role="group"
                 aria-label="Choose slide"
-                className={cx("relative h-3 w-[4.375rem] overflow-hidden", classNames?.dots)}
+                data-kind="dynamic"
+                className={cx(
+                  "relative h-3 w-[4.375rem] overflow-hidden data-[live]:[&_*]:!transition-none",
+                  classNames?.dots,
+                )}
               >
                 {/* the strip slides so the current dot sits in the middle; 14px per dot */}
                 <div
                   className="absolute inset-y-0 start-0 flex items-center gap-1.5 transition-transform duration-300 ease-out [transform:translateX(var(--sb-x))] rtl:[transform:translateX(calc(var(--sb-x)*-1))]"
-                  style={{ "--sb-x": `${31 - cur * 14}px` } as React.CSSProperties}
+                  // the slide effect paints these as the track moves
+                  style={
+                    stacked
+                      ? ({ "--sb-x": `${31 - cur * 14}px` } as React.CSSProperties)
+                      : undefined
+                  }
                 >
                   {Array.from({ length: total }, (_, i) => {
                     const d = Math.abs(i - cur);
@@ -1017,10 +1108,14 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                           "size-2 shrink-0 rounded-full transition-[scale,background-color,opacity] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
                           i === cur ? "bg-primary" : "bg-default-300 hover:bg-default-400",
                         )}
-                        style={{
-                          scale: d === 0 ? 1 : d === 1 ? 0.8 : d === 2 ? 0.55 : 0.3,
-                          opacity: d > 2 ? 0 : 1,
-                        }}
+                        style={
+                          stacked
+                            ? {
+                                scale: d === 0 ? 1 : d === 1 ? 0.8 : d === 2 ? 0.55 : 0.3,
+                                opacity: d > 2 ? 0 : 1,
+                              }
+                            : undefined
+                        }
                       />
                     );
                   })}
@@ -1041,19 +1136,21 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 
             {pagination === "progress" && (
               <div
+                ref={pagerRef}
+                data-kind="progress"
                 role="progressbar"
                 aria-label="Slide"
                 aria-valuemin={1}
                 aria-valuemax={total}
                 aria-valuenow={cur + 1}
                 className={cx(
-                  "h-1 flex-1 overflow-hidden rounded-full bg-default-200",
+                  "h-1 flex-1 overflow-hidden rounded-full bg-default-200 data-[live]:[&_*]:!transition-none",
                   classNames?.dots,
                 )}
               >
                 <div
                   className="h-full origin-left rounded-full bg-primary transition-[scale] duration-500 ease-out rtl:origin-right"
-                  style={{ scale: `${(cur + 1) / total} 1` }}
+                  style={stacked ? { scale: `${(cur + 1) / total} 1` } : undefined}
                 />
               </div>
             )}
