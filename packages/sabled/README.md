@@ -7,26 +7,26 @@
 
 A modern React component library designed for practical, accessible, and beautiful user interfaces. Built with TailwindCSS and TypeScript, Sabled offers zero-setup APIs for Confirm dialogs and Message notifications, making it easy to create production-ready UIs with minimal configuration.
 
-## ✨ Features
+## Features
 
-- 🎯 **15+ Production-Ready Components** - Featuring powerful Confirm dialogs and Message notifications
-- 🚀 **Zero Setup Required** - No providers, context, or configuration needed
-- 🪄 **No CSS Imports Needed** - Styles are automatically included; just use the components
-- 💬 **Imperative APIs** - Call Confirm and Message directly from anywhere in your code
-- 🎨 **Modern Design System** - Clean, cohesive components with a focus on usability and consistency
-- ⚡ **Performance Optimized** - Tree-shakeable: `{ Button }` is about 5 kB with its styles
-- 🔧 **Highly Customizable** - Multiple variants, colors, and sizes for every component
-- 📱 **Responsive Design** - Works beautifully on all screen sizes
-- ♿ **Accessibility First** - ARIA compliant with keyboard navigation
-- 💪 **TypeScript Native** - Full type safety and IntelliSense support
+- **160+ Production-Ready Components** - Featuring powerful Confirm dialogs and Message notifications
+- **Zero Setup Required** - No providers, context, or configuration needed
+- **No CSS Imports Needed** - Styles are automatically included; just use the components
+- **Imperative APIs** - Call Confirm and Message directly from anywhere in your code
+- **Modern Design System** - Clean, cohesive components with a focus on usability and consistency
+- **Performance Optimized** - Tree-shakeable: `{ Button }` is about 6 kB with its styles
+- **Highly Customizable** - Multiple variants, colors, and sizes for every component
+- **Responsive Design** - Works beautifully on all screen sizes
+- **Accessibility First** - ARIA compliant with keyboard navigation
+- **TypeScript Native** - Full type safety and IntelliSense support
 
-## 🚀 Installation
+## Installation
 
 ```bash
 npm install sabled
 ```
 
-## 🎬 Quick Start
+## Quick Start
 
 ```tsx
 import { Confirm, Message, Button, Input, Card } from "sabled";
@@ -100,7 +100,7 @@ function App() {
 }
 ```
 
-## 🌗 Theming and dark mode
+## Theming and dark mode
 
 Colors are CSS variables. Override them from your own CSS — no provider needed:
 
@@ -154,20 +154,22 @@ const id = message.loading("Uploading…");
 message.update(id, { type: "success", text: "Uploaded" });
 ```
 
-## 🖥️ Server rendering (Next.js)
+## Server rendering (Next.js)
 
-Components work in the App Router as they are (every module is marked `"use client"`). Styles are injected in the browser, so server-rendered HTML is unstyled until the JavaScript loads. To ship the styles in the server HTML, import the static stylesheet once — sabled then skips its runtime injection:
+No setup needed here either: components work in the App Router as they are (every module is marked `"use client"`) and inject their own styles in the browser.
+
+Optional: server-rendered HTML shows unstyled for a moment until the JavaScript loads. If you want the first paint styled too, import the static stylesheet once and sabled skips its runtime injection:
 
 ```tsx
 // app/layout.tsx
 import "sabled/styles.css";
 ```
 
-## 📦 Bundle size
+## Bundle size
 
-The ESM build has one file per component, and each component injects only its own CSS (plus a small shared base once). `import { Button } from "sabled"` ships about 5 kB (brotli) including styles. Styles target browsers with `color-mix()` and `@property` support (2023+).
+The ESM build has one file per component, and each component injects only its own CSS (plus a small shared base once). `import { Button } from "sabled"` ships about 6 kB (brotli) including styles. Styles target browsers with `color-mix()` and `@property` support (2023+).
 
-## 🎨 Message Variants (NEW!)
+## Message Variants
 
 The Message component now supports 5 different visual variants to match your design needs:
 
@@ -188,4 +190,4 @@ Message.warning({ text: "Review required", variant: "outlined" });
 Message.success({ text: "Connected", variant: "ghost" });
 ```
 
-**Made with ❤️ by SHINEE** - Trying to make great UIs easily.
+**Made by SHINEE** - Trying to make great UIs easily.
