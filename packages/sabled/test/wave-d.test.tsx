@@ -340,11 +340,17 @@ describe("message stack", () => {
     expect(byId(3).style.scale).toBe("0.95");
     expect(byId(1).style.visibility).toBe("hidden");
     expect(byId(1).style.pointerEvents).toBe("none");
+    expect(c.style.display).toBe("grid");
+    expect(byId(3).style.gridArea).toBe("1 / 1");
     byId(4).dispatchEvent(new Event("pointerover", { bubbles: true }));
     expect(c.dataset.expanded).toBe("true");
     expect(byId(3).style.scale).toBe("");
     expect(byId(1).style.pointerEvents).toBe("auto");
+    vi.useFakeTimers();
     byId(4).dispatchEvent(new Event("pointerout", { bubbles: true }));
+    expect(c.dataset.expanded).toBe("true"); // waits a beat for the gap
+    vi.advanceTimersByTime(200);
+    vi.useRealTimers();
     expect(c.dataset.expanded).toBe("false");
     expect(byId(2).style.scale).toBe("0.9");
     c.remove();

@@ -165,6 +165,25 @@ describe("Carousel", () => {
     fireEvent.click(screen.getByRole("button", { name: "Previous slide" }));
     expect(fn).toHaveBeenLastCalledWith(4);
   });
+  it("slide loop goes round through hidden copies at both ends", () => {
+    const fn = vi.fn();
+    const { container } = render(
+      <Carousel aria-label="P" loop slidesPerView={3} onIndexChange={fn}>
+        {five}
+      </Carousel>,
+    );
+    const copies = container.querySelectorAll<HTMLElement>("[data-clone]");
+    expect(copies).toHaveLength(8); // 4 a side: 3 in view and one more
+    copies.forEach((c) => {
+      expect(c).toHaveAttribute("aria-hidden", "true");
+      expect(c.inert).toBe(true);
+    });
+    expect(screen.getAllByRole("group", { name: /of 5/ })).toHaveLength(5);
+    // every slide can lead when going round, so a dot for each
+    expect(screen.getAllByRole("button", { name: /Go to slide/ })).toHaveLength(5);
+    fireEvent.click(screen.getByRole("button", { name: "Previous slide" }));
+    expect(fn).toHaveBeenLastCalledWith(4);
+  });
   it("cards follow a drag and move on release", async () => {
     const fn = vi.fn();
     const { container } = render(

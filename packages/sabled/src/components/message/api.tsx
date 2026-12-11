@@ -302,6 +302,12 @@ const message = (config: MessageConfig) => {
         }
       }
 
+      if (isStacked(container)) {
+        // share the stack's one grid cell from the start, so nothing reflows
+        wrapper.style.gridArea = "1 / 1";
+        wrapper.style.marginBottom = "0px";
+      }
+
       const root = mountInHost(wrapper);
 
       // Clean dismissMessage function with proper cleanup
@@ -359,6 +365,10 @@ const message = (config: MessageConfig) => {
           }
         });
 
+        // Stacked messages share one grid cell: the rest just glide to
+        // their new places while this one slides out
+        if (stacked) return finish();
+
         // Smooth wrapper collapse
         wrapper.style.height = wrapper.offsetHeight + "px";
         wrapper.style.overflow = "hidden";
@@ -372,7 +382,6 @@ const message = (config: MessageConfig) => {
 
           // Animate remaining messages to new positions
           setTimeout(() => {
-            if (stacked) return layoutStack(container);
             siblings.forEach((sibling) => {
               if (sibling !== wrapper && messagePositions.has(sibling)) {
                 const siblingMessage = sibling.querySelector(
@@ -408,7 +417,11 @@ const message = (config: MessageConfig) => {
           }, 50);
         });
 
-        // Clean up after animation completes
+        finish();
+      };
+
+      // Clean up after the exit animation completes
+      const finish = () =>
         setTimeout(() => {
           try {
             // Clean unmount of React component
@@ -417,7 +430,7 @@ const message = (config: MessageConfig) => {
             if (wrapper.parentNode) {
               wrapper.parentNode.removeChild(wrapper);
             }
-            if (stacked) layoutStack(container);
+            if (isStacked(container)) layoutStack(container);
             // Remove from tracking
             activeMessages.delete(id);
             messageConfigs.delete(id);
@@ -427,7 +440,6 @@ const message = (config: MessageConfig) => {
             console.warn("Error cleaning up message:", error);
           }
         }, 400);
-      };
 
       const render = () =>
         root.render(

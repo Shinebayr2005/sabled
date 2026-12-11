@@ -1497,7 +1497,7 @@
       "type": "boolean",
       "default": "false",
       "required": false,
-      "description": "Scroll freely without snapping to slides (slide effect)."
+      "description": "Scroll freely without snapping to slides; a mouse throw coasts on and slows down (slide effect)."
     },
     {
       "name": "gap",
@@ -1517,7 +1517,7 @@
       "type": "boolean",
       "default": "false",
       "required": false,
-      "description": "Go round: after the last slide comes the first."
+      "description": "Go round: after the last slide comes the first, gliding on without rewinding."
     },
     {
       "name": "mousewheel",
