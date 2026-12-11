@@ -28,7 +28,7 @@ export interface AlertProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "
   hideIcon?: boolean;
   /** A button or link shown at the end, e.g. "Retry". */
   action?: React.ReactNode;
-  /** Show a close button. The alert hides itself unless `isVisible` is controlled. */
+  /** Show a close button. The alert hides itself unless `visible` is controlled. */
   closable?: boolean;
   /** @deprecated Use `closable`. Removed in 1.0. */
   isClosable?: boolean;

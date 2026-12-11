@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import commonProps from "../common-props.json";
 import generatedProps from "../generated/props.json";
 import { usePageDark } from "../theme";
 import { Link } from "./Link";
@@ -230,6 +231,29 @@ const withCode = (text: string) =>
   );
 
 const generated = generatedProps as Record<string, PropRow[]>;
+/** Shared wording for props the source leaves undocumented (size, color…). */
+const common = commonProps as Record<string, string>;
+
+// Mongolian prop descriptions (keyed by the English text), loaded the first
+// time a table is shown in Mongolian so English readers never download them.
+let mnDescriptions: Record<string, string> | null = null;
+let mnLoading: Promise<void> | null = null;
+const useMnDescriptions = () => {
+  const lang = useLang();
+  const [, setLoaded] = useState(false);
+  useEffect(() => {
+    if (lang !== "mn" || mnDescriptions) return;
+    mnLoading ??= import("../props-mn.json").then((m) => {
+      mnDescriptions = m.default;
+    });
+    let live = true;
+    mnLoading.then(() => live && setLoaded(true));
+    return () => {
+      live = false;
+    };
+  }, [lang]);
+  return (text: string) => (lang === "mn" && mnDescriptions?.[text]) || text;
+};
 
 const mergeRows = (of: string | undefined, manual: PropRow[]): PropRow[] => {
   const gen = of ? generated[of] : undefined;
@@ -237,7 +261,8 @@ const mergeRows = (of: string | undefined, manual: PropRow[]): PropRow[] => {
   const byName = new Map(manual.map((r) => [r.name, r]));
   const rows = gen.map((g) => ({
     ...g,
-    description: g.description || byName.get(g.name)?.description || "",
+    // the JSDoc wins, then the shared wording, then the page's own row
+    description: g.description || common[g.name] || byName.get(g.name)?.description || "",
   }));
   // keep hand-written rows the types don't cover (e.g. options passed through)
   for (const m of manual) if (!gen.some((g) => g.name === m.name)) rows.push(m);
@@ -266,6 +291,7 @@ const Code = ({
  */
 export const PropTable = ({ props: manual = [], of }: PropTableProps) => {
   const t = useT();
+  const describe = useMnDescriptions();
   const rows = mergeRows(of, manual);
   return (
     <div className="my-5">
@@ -316,7 +342,7 @@ export const PropTable = ({ props: manual = [], of }: PropTableProps) => {
                   )}
                 </td>
                 <td className="px-4 py-3 leading-relaxed text-ink-muted">
-                  {withCode(p.description)}
+                  {withCode(describe(p.description))}
                 </td>
               </tr>
             ))}
@@ -344,7 +370,9 @@ export const PropTable = ({ props: manual = [], of }: PropTableProps) => {
               <Code tone="type">{p.type}</Code>
             </div>
             {p.description && (
-              <p className="mt-1.5 leading-relaxed text-ink-muted">{withCode(p.description)}</p>
+              <p className="mt-1.5 leading-relaxed text-ink-muted">
+                {withCode(describe(p.description))}
+              </p>
             )}
           </li>
         ))}

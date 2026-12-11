@@ -2,7 +2,7 @@
 // docs' API tables always match the real props (names, types, defaults).
 //   node scripts/gen-props.mjs   (runs before dev/build)
 import { withCustomConfig } from "react-docgen-typescript";
-import { readdirSync, writeFileSync, mkdirSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -86,3 +86,21 @@ for (const doc of parser.parse(files)) {
 mkdirSync(join(docs, "src", "generated"), { recursive: true });
 writeFileSync(join(docs, "src", "generated", "props.json"), JSON.stringify(out, null, 2) + "\n");
 console.log(`gen-props: ${Object.keys(out).length} components`);
+
+// Mongolian descriptions live in src/props-mn.json, keyed by the English text.
+// Report the ones a JSDoc change left without a translation.
+const mn = JSON.parse(readFileSync(join(docs, "src", "props-mn.json"), "utf8"));
+const common = JSON.parse(readFileSync(join(docs, "src", "common-props.json"), "utf8"));
+const missing = new Set(
+  [
+    ...Object.values(out)
+      .flat()
+      .map((p) => p.description),
+    ...Object.values(common),
+  ].filter((d) => d && !(d in mn)),
+);
+if (missing.size)
+  console.warn(
+    `gen-props: ${missing.size} prop descriptions have no Mongolian text in src/props-mn.json:\n` +
+      [...missing].map((d) => `  - ${d}`).join("\n"),
+  );

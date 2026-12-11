@@ -19,7 +19,7 @@ export interface FormProps extends Omit<
    * submit buttons as loading until it settles.
    */
   onSubmit?: (values: FormValues, event: React.FormEvent<HTMLFormElement>) => unknown;
-  /** Your own checks, after the built-in ones (`isRequired`, `type="email"`, `pattern`…). */
+  /** Your own checks, after the built-in ones (`required`, `type="email"`, `pattern`…). */
   validate?: (values: FormValues) => FormErrors | void | Promise<FormErrors | void>;
   /** Errors from elsewhere, e.g. the server. Each clears when its field is edited. */
   validationErrors?: FormErrors;

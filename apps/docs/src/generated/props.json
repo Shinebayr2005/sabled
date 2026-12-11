@@ -164,7 +164,7 @@
       "type": "boolean",
       "default": "false",
       "required": false,
-      "description": "Show a close button. The alert hides itself unless `isVisible` is controlled."
+      "description": "Show a close button. The alert hides itself unless `visible` is controlled."
     },
     {
       "name": "closeLabel",
@@ -4898,7 +4898,7 @@
       "name": "validate",
       "type": "(values: FormValues) => void | FormErrors | Promise<void | FormErrors>",
       "required": false,
-      "description": "Your own checks, after the built-in ones (`isRequired`, `type=\"email\"`, `pattern`…)."
+      "description": "Your own checks, after the built-in ones (`required`, `type=\"email\"`, `pattern`…)."
     },
     {
       "name": "validationErrors",
