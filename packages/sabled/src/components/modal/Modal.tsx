@@ -222,7 +222,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
                   type="button"
                   aria-label="Close"
                   onClick={() => requestClose()}
-                  className={`sb text-default-400 hover:text-default-600 transition-[opacity,translate,color,background-color,scale] duration-200 ease-out p-1 rounded-full hover:bg-default-100 active:scale-95 ${
+                  className={`sb-press sb-press-sm sb text-default-400 hover:text-default-600 transition-[opacity,translate,color,background-color,scale] duration-200 ease-out p-1 rounded-full hover:bg-default-100 ${
                     !isAnimating ? "opacity-100 scale-100" : "opacity-0 scale-75"
                   } ${classNames?.closeButton ?? ""}`}
                   style={{ transitionDelay: !isAnimating ? "60ms" : "0ms" }}

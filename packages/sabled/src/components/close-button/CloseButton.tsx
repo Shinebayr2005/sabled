@@ -25,7 +25,7 @@ const CloseButton = forwardRef<HTMLButtonElement, CloseButtonProps>(
       type={type}
       aria-label={props["aria-label"] ?? "Close"}
       className={cx(
-        "sb inline-flex shrink-0 items-center justify-center rounded-md text-default-500 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:bg-default-200 disabled:pointer-events-none disabled:opacity-50",
+        "sb-press sb-press-sm sb inline-flex shrink-0 items-center justify-center rounded-md text-default-500 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:bg-default-200 disabled:pointer-events-none disabled:opacity-50",
         sizes[size][0],
         className,
       )}

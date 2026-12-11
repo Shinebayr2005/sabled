@@ -1,5 +1,6 @@
 import "../../styles/base.css";
 import "./styles.css";
+import { setPressDepth } from "../../utils/press";
 import React, { forwardRef } from "react";
 import { renamed, renamedValue } from "../../utils/deprecate";
 import { OUTLINED_RENAMES } from "../../utils/renames";
@@ -154,9 +155,7 @@ const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
       ? "hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
       : "";
 
-  const pressableClasses = pressable
-    ? "cursor-pointer active:scale-[0.97] transition-transform duration-150"
-    : "";
+  const pressableClasses = pressable ? "cursor-pointer sb-press" : "";
 
   const blurClasses = isBlurred ? "backdrop-blur-md bg-content1/70" : "";
 
@@ -184,6 +183,10 @@ const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
       role={isPressable ? "button" : rest.role}
       tabIndex={pressable ? 0 : isPressable ? -1 : rest.tabIndex}
       onClick={pressable ? onClick : undefined}
+      onPointerDown={(e: React.PointerEvent<HTMLDivElement>) => {
+        rest.onPointerDown?.(e);
+        if (pressable) setPressDepth(e.currentTarget);
+      }}
       onKeyDown={(e: React.KeyboardEvent<HTMLDivElement>) => {
         rest.onKeyDown?.(e);
         // Enter / Space activate it like a native button

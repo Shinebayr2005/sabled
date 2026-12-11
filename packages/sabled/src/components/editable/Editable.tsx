@@ -162,7 +162,7 @@ const Editable = forwardRef<HTMLDivElement, EditableProps>(
             onClick={start}
             aria-label={`${ariaLabel}: ${saved || placeholder}`}
             className={cx(
-              "sb -mx-1.5 max-w-full rounded-md px-1.5 py-0.5 text-start break-words whitespace-pre-wrap transition-colors hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:hover:bg-transparent",
+              "sb -mx-1.5 max-w-[calc(100%+0.75rem)] rounded-md px-1.5 py-0.5 text-start break-words whitespace-pre-wrap transition-colors hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:hover:bg-transparent",
               !saved && "text-default-400",
             )}
           >

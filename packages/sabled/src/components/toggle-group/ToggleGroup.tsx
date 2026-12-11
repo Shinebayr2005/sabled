@@ -176,7 +176,7 @@ export const ToggleGroupItem = forwardRef<HTMLButtonElement, ToggleGroupItemProp
           !iconOnly && togglePad[g.size],
           toggleVariant[g.variant],
           togglePressed[g.color],
-          g.attached && "active:scale-100 focus-visible:z-10",
+          g.attached && "[--sb-press:1] focus-visible:z-10",
           className,
         )}
         {...props}

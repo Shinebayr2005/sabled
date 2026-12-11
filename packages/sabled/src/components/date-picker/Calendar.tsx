@@ -224,7 +224,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
   const nextDisabled = isDisabled || (!!max && nextMonth > max);
 
   const navButton =
-    "inline-flex size-8 items-center justify-center rounded-lg text-default-600 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-40";
+    "sb-press sb-press-sm inline-flex size-8 items-center justify-center rounded-lg text-default-600 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-40";
 
   return (
     <div
@@ -267,7 +267,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
             onClick={() =>
               setView(view === "days" ? "months" : view === "months" ? "years" : "days")
             }
-            className="inline-flex h-8 items-center gap-1 rounded-lg px-2 transition-colors hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-focus"
+            className="sb-press inline-flex h-8 items-center gap-1 rounded-lg px-2 transition-colors hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-focus"
           >
             {view === "days"
               ? monthLabel
@@ -349,7 +349,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
                   setView(view === "years" ? "months" : "days");
                 }}
                 className={cx(
-                  "h-11 rounded-lg text-small transition-colors focus-visible:outline-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-40",
+                  "sb-press h-11 rounded-lg text-small transition-colors focus-visible:outline-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-40",
                   current
                     ? "bg-primary font-semibold text-primary-foreground"
                     : isNow
@@ -426,7 +426,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
                         }}
                         onMouseEnter={onDayHover ? () => onDayHover(d) : undefined}
                         className={cx(
-                          "relative inline-flex size-9 items-center justify-center rounded-lg tabular-nums outline-none transition-colors",
+                          "sb-press relative inline-flex size-9 items-center justify-center rounded-lg tabular-nums outline-none transition-colors",
                           "focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1",
                           isSelected
                             ? "bg-primary font-semibold text-primary-foreground"

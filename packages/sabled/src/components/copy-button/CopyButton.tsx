@@ -71,7 +71,7 @@ const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(
           onCopy?.(text);
         }}
         className={cx(
-          "sb inline-flex shrink-0 items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50",
+          "sb-press sb inline-flex shrink-0 items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50",
           showLabel || children ? padded : box,
           variants[variant],
           copied ? "text-success-600" : "text-default-600 hover:text-foreground",

@@ -3,6 +3,7 @@ import "./styles.css";
 import React, { forwardRef, useRef } from "react";
 import { useButtonGroup } from "./context";
 import { useFormSubmitting } from "../form/context";
+import { setPressDepth } from "../../utils/press";
 import { renamed, renamedValue } from "../../utils/deprecate";
 import { OUTLINED_RENAMES } from "../../utils/renames";
 
@@ -245,6 +246,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     // Start the wave on press, not on release, so it feels immediate.
     const handlePointerDown = (event: React.PointerEvent<HTMLElement>) => {
       onPointerDown?.(event as React.PointerEvent<HTMLButtonElement>);
+      // icon buttons press a little deeper; wide ones sink a fixed few px
+      if (!disableAnimation && !isIconOnly) setPressDepth(event.currentTarget);
       if (rippleEnabled && event.button === 0 && rippleLayerRef.current) {
         spawnRipple(rippleLayerRef.current, event.clientX, event.clientY);
       }
@@ -265,12 +268,12 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const baseClasses = `
     relative inline-flex items-center justify-center
     font-medium
-    transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-200 ease-out
+    transition-[scale,background-color,border-color,color,box-shadow,opacity] duration-200 ease-out
     focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
     disabled:opacity-50 disabled:pointer-events-none
     overflow-hidden
     ${fullWidth ? "w-full" : ""}
-    ${!disableAnimation ? "active:scale-[0.97]" : ""}
+    ${!disableAnimation ? "sb-press" : ""}
   `
       .replace(/\s+/g, " ")
       .trim();

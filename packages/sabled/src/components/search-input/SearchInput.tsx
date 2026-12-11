@@ -69,7 +69,7 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
               onClick={run}
               aria-label={typeof searchButton === "string" ? undefined : "Search"}
               className={cx(
-                "sb -me-1.5 inline-flex h-7 items-center justify-center rounded-md bg-primary px-2.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus",
+                "sb-press sb -me-1.5 inline-flex h-7 items-center justify-center rounded-md bg-primary px-2.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus",
               )}
             >
               {typeof searchButton === "string" ? searchButton : <Icon name="search" size={14} />}

@@ -48,6 +48,34 @@
 }
 
 /*
+ * Press feedback shared by everything that can be pressed (buttons, chips,
+ * tabs, pagination, icon buttons...): a quick shrink while held and an eased
+ * return. `scale` (not transform) so it stacks with translate/rotate already
+ * on the element. The doubled class outranks single utility classes such as
+ * transition-colors, so every pressable moves with the same timing.
+ * --sb-press sets the depth: 0.97 by default, 0.93 for icon-sized controls
+ * (.sb-press-sm), and Button sets it from its width so a long button sinks
+ * as far as a short one instead of collapsing by 20px.
+ */
+@layer utilities {
+  .sb-press.sb-press {
+    transition-property:
+      color, background-color, border-color, outline-color, text-decoration-color, fill, stroke,
+      opacity, box-shadow, scale, translate, rotate;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+    transition-duration: 200ms;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .sb-press.sb-press:active:not(:disabled, [aria-disabled="true"], [data-disabled]) {
+    scale: var(--sb-press, 0.97);
+    transition-duration: 80ms;
+  }
+  .sb-press-sm {
+    --sb-press: 0.93;
+  }
+}
+
+/*
  * Reduced motion for every component at once: transitions and entrance
  * animations finish at once. Loading spinners keep turning (they carry
  * meaning) and a few components fine-tune this in their own styles.css.

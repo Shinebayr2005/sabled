@@ -125,7 +125,7 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
         ${radiusClasses[radius]}
         ${shouldShowFallback ? colorClasses[color] : ""}
         ${isBordered ? `ring-2 ring-offset-2 ${ringClasses[color]}` : ""}
-        ${onClick && !isDisabled ? "cursor-pointer hover:scale-105 active:scale-95" : ""}
+        ${onClick && !isDisabled ? "cursor-pointer sb-press sb-press-sm" : ""}
         ${isDisabled ? "opacity-50 cursor-not-allowed" : ""}
         transition-transform duration-200 ease-out
         ${className}

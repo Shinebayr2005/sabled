@@ -40,7 +40,7 @@ const SortableListDocs = () => {
             {(t, { handleProps, dragging }) => (
               <div
                 className={
-                  "flex items-center gap-2 rounded-xl border bg-background px-2 py-2 text-sm " +
+                  "flex items-center gap-2 rounded-xl border bg-content1 px-2 py-2 text-sm " +
                   (dragging ? "border-primary shadow-lg" : "border-line")
                 }
               >

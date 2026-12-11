@@ -178,7 +178,7 @@ const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
               disabled={off}
               onClick={() => pick(it.value)}
               className={cx(
-                "inline-flex items-center justify-center font-medium whitespace-nowrap text-default-600 transition-colors duration-200 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50",
+                "sb-press inline-flex items-center justify-center font-medium whitespace-nowrap text-default-600 transition-colors duration-200 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50",
                 sizes[size],
                 radius === "full" ? "rounded-full" : "rounded-md",
                 fullWidth && "flex-1",

@@ -72,7 +72,7 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(
         title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         onClick={() => setCollapsed(!collapsed)}
         className={cx(
-          "group/toggle absolute top-1/2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-default-500 transition-[color,background-color,opacity,scale] duration-150 hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus active:scale-90",
+          "group/toggle absolute top-1/2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-default-500 transition-[color,background-color,opacity,scale] duration-150 hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus sb-press sb-press-sm",
           collapsed
             ? // over the logo, shown on hover or keyboard focus
               cx(

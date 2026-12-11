@@ -12,7 +12,7 @@ export const toggleSize: Record<SbSize, string> = {
 export const togglePad: Record<SbSize, string> = { sm: "px-2", md: "px-3", lg: "px-4" };
 
 export const toggleBase =
-  "sb inline-flex shrink-0 items-center justify-center rounded-lg font-medium transition-[background-color,color,border-color,scale] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50";
+  "sb inline-flex shrink-0 items-center justify-center rounded-lg font-medium transition-[background-color,color,border-color,scale] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sb-press disabled:pointer-events-none disabled:opacity-50";
 
 export const toggleVariant: Record<ToggleVariant, string> = {
   flat: "border-2 border-transparent bg-default-100 text-default-700 hover:bg-default-200",

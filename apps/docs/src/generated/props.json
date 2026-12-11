@@ -2886,6 +2886,13 @@
       "description": ""
     },
     {
+      "name": "commandShortcuts",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Run a command when its `shortcut` is pressed, palette open or not. Default true."
+    },
+    {
       "name": "defaultOpen",
       "type": "boolean",
       "default": "false",
@@ -2943,6 +2950,12 @@
       "default": "Type a command or search…",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "shortcutScope",
+      "type": "RefObject<HTMLElement | null>",
+      "required": false,
+      "description": "Where the shortcuts listen: the whole page (default) or only while focus is\ninside this element, e.g. an editor area. Plain keys (\"n\", \"?\") never fire\nwhile typing in a text field; combos with Ctrl, ⌘ or Alt always do."
     }
   ],
   "Confirm": [
@@ -11415,6 +11428,13 @@
       "default": "[]",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "expandAction",
+      "type": "false | \"click\" | \"doubleClick\"",
+      "default": "\"click\"",
+      "required": false,
+      "description": "What opens a node with children: a press on the row (`\"click\"`, default),\na double click (`\"doubleClick\"`), or only the arrow (`false`). In a\ncheckable tree without selection a press checks, so only the arrow opens."
     },
     {
       "name": "expandedKeys",

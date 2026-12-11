@@ -5,7 +5,7 @@ import PlainApp from "./PlainApp";
 // Note: no docs CSS is imported here on purpose.
 if (new URLSearchParams(location.search).has("dark")) {
   document.documentElement.classList.add("dark");
-  document.body.style.background = "#000";
+  document.body.style.background = "#0b0b0d";
   document.body.style.color = "#fafafa";
 }
 

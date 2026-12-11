@@ -208,7 +208,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
   }, [cursor, animate]);
 
   const base = cx(
-    "inline-flex items-center justify-center px-2 font-medium tabular-nums outline-none transition-colors",
+    "sb-press inline-flex items-center justify-center px-2 font-medium tabular-nums outline-none transition-colors",
     "focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
     "disabled:pointer-events-none disabled:opacity-50",
     sizeClass[size],

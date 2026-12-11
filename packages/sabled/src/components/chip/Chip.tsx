@@ -164,7 +164,7 @@ const Chip = forwardRef<HTMLSpanElement, ChipProps>(
             disabled={isDisabled}
             onClick={onClose}
             className={cx(
-              "-mr-1 inline-flex shrink-0 items-center justify-center rounded-full p-0.5 opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-focus",
+              "sb-press sb-press-sm -mr-1 inline-flex shrink-0 items-center justify-center rounded-full p-0.5 opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-focus",
               classNames?.closeButton,
             )}
           >

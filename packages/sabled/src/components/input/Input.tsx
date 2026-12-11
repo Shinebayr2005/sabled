@@ -284,7 +284,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             disabled={isDisabled}
             readOnly={isReadOnly}
             required={isRequired}
-            className={`sb 
+            className={`sb [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none
             ${inputClasses}
             ${startContent ? sizeClasses[size].startPadding : sizeClasses[size].startEdge}
             ${endContent || canClear || passwordToggle ? sizeClasses[size].endPadding : sizeClasses[size].endEdge}

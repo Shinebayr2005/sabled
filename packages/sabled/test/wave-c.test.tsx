@@ -304,12 +304,76 @@ describe("CommandPalette", () => {
         ]}
       />,
     );
-    fireEvent.keyDown(document, { key: "k", ctrlKey: true, metaKey: true });
+    fireEvent.keyDown(document, { key: "k", ctrlKey: true });
     const input = screen.getByRole("combobox", { name: "Search commands" });
     fireEvent.change(input, { target: { value: "dark" } });
     expect(screen.getAllByRole("option")).toHaveLength(1);
     fireEvent.change(input, { target: { value: "new" } });
     fireEvent.keyDown(input, { key: "Enter" });
     expect(run).toHaveBeenCalled();
+  });
+
+  it("opens on other keyboard layouts by physical key", () => {
+    render(<CommandPalette commands={[{ key: "a", label: "A" }]} />);
+    fireEvent.keyDown(document, { key: "к", code: "KeyK", ctrlKey: true });
+    expect(screen.getByRole("dialog", { name: "Command palette" })).toBeInTheDocument();
+  });
+
+  it("runs a command from its shortcut, but not while typing a plain key", () => {
+    const create = vi.fn();
+    const help = vi.fn();
+    render(
+      <>
+        <input aria-label="Notes" />
+        <CommandPalette
+          commands={[
+            { key: "new", label: "New file", shortcut: "mod+n", onSelect: create },
+            { key: "help", label: "Help", shortcut: "?", onSelect: help },
+          ]}
+        />
+      </>,
+    );
+    const notes = screen.getByRole("textbox", { name: "Notes" });
+    fireEvent.keyDown(notes, { key: "?", shiftKey: true });
+    expect(help).not.toHaveBeenCalled();
+    fireEvent.keyDown(document.body, { key: "?", shiftKey: true });
+    expect(help).toHaveBeenCalledTimes(1);
+    fireEvent.keyDown(notes, { key: "n", ctrlKey: true });
+    expect(create).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("shortcutScope limits shortcuts to focus inside an element", () => {
+    const run = vi.fn();
+    const Demo = () => {
+      const area = React.useRef<HTMLDivElement>(null);
+      return (
+        <>
+          <button>Outside</button>
+          <div ref={area}>
+            <button>Inside</button>
+          </div>
+          <CommandPalette
+            shortcutScope={area}
+            commands={[{ key: "x", label: "X", shortcut: "mod+e", onSelect: run }]}
+          />
+        </>
+      );
+    };
+    render(<Demo />);
+    fireEvent.keyDown(screen.getByRole("button", { name: "Outside" }), { key: "e", ctrlKey: true });
+    expect(run).not.toHaveBeenCalled();
+    fireEvent.keyDown(screen.getByRole("button", { name: "Inside" }), { key: "e", ctrlKey: true });
+    expect(run).toHaveBeenCalledTimes(1);
+  });
+
+  it("shows shortcuts in the platform's style", () => {
+    render(
+      <CommandPalette
+        defaultOpen
+        commands={[{ key: "p", label: "Print", shortcut: "mod+shift+p" }]}
+      />,
+    );
+    expect(screen.getByText("Ctrl+Shift+P")).toBeInTheDocument();
   });
 });

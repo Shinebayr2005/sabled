@@ -109,7 +109,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             checked:
               "border-default-900 bg-default-900 shadow-md shadow-default-500/40 scale-[1.02]",
             hover:
-              "hover:border-default-400 hover:shadow-sm hover:scale-[1.01] active:scale-[0.98] transition-all duration-200 ease-in-out",
+              "hover:border-default-400 hover:shadow-sm sb-press transition-all duration-200 ease-in-out",
             dot: "bg-content1",
             focus:
               "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-default-500",
@@ -118,7 +118,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             base: "border-2 border-default-300/70 bg-content1 shadow-sm backdrop-blur-sm",
             checked: "border-default-700 bg-default-50/80 ring-2 ring-default-500/40 shadow-md",
             hover:
-              "hover:bg-default-50/60 hover:border-default-600 hover:shadow-sm active:scale-[0.98] transition-all duration-200 ease-in-out",
+              "hover:bg-default-50/60 hover:border-default-600 hover:shadow-sm sb-press transition-all duration-200 ease-in-out",
             dot: "bg-default-700",
             focus:
               "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-default-500",
@@ -126,8 +126,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
           light: {
             base: "border border-default-200/30 bg-default-500/5",
             checked: "bg-default-500/10 border-default-400/40 ring-1 ring-default-300/40",
-            hover:
-              "hover:bg-default-500/10 active:scale-[0.98] transition-all duration-200 ease-in-out",
+            hover: "hover:bg-default-500/10 sb-press transition-all duration-200 ease-in-out",
             dot: "bg-default-700",
             focus:
               "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-default-400",
@@ -136,7 +135,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             base: "border border-transparent bg-transparent",
             checked: "bg-default-100/80 border border-default-200/60 shadow-sm backdrop-blur-sm",
             hover:
-              "hover:bg-default-50/40 hover:border-default-200/40 active:scale-[0.98] transition-all duration-200 ease-in-out",
+              "hover:bg-default-50/40 hover:border-default-200/40 sb-press transition-all duration-200 ease-in-out",
             dot: "bg-default-700",
             focus:
               "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-default-400",
@@ -145,7 +144,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             base: "border-0 bg-default-100/60 shadow-inner",
             checked: "bg-default-200/80 shadow-md ring-1 ring-default-300/50",
             hover:
-              "hover:bg-default-100/70 hover:shadow-sm active:scale-[0.98] transition-all duration-200 ease-in-out",
+              "hover:bg-default-100/70 hover:shadow-sm sb-press transition-all duration-200 ease-in-out",
             dot: "bg-default-700",
             focus:
               "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-default-400",
@@ -157,7 +156,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             checked:
               "border-primary bg-gradient-to-r from-primary to-primary-600 shadow-md shadow-primary/40 scale-[1.02]",
             hover:
-              "hover:border-primary/80 hover:shadow-sm hover:scale-[1.01] active:scale-[0.98] transition-all duration-200 ease-in-out",
+              "hover:border-primary/80 hover:shadow-sm sb-press transition-all duration-200 ease-in-out",
             dot: "bg-content1",
             focus:
               "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-primary",
@@ -166,7 +165,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             base: "border-2 border-primary/50 bg-content1 shadow-sm backdrop-blur-sm",
             checked: "border-primary bg-primary/8 ring-2 ring-primary/40 shadow-md border-primary",
             hover:
-              "hover:bg-primary/5 hover:border-primary/80 hover:shadow-sm active:scale-[0.98] transition-all duration-200 ease-in-out",
+              "hover:bg-primary/5 hover:border-primary/80 hover:shadow-sm sb-press transition-all duration-200 ease-in-out",
             dot: "bg-primary",
             focus:
               "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-primary",
@@ -174,8 +173,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
           light: {
             base: "border border-primary/20 bg-primary/5",
             checked: "bg-primary/10 border-primary/30 ring-1 ring-primary/40",
-            hover:
-              "hover:bg-primary/10 active:scale-[0.98] transition-all duration-200 ease-in-out",
+            hover: "hover:bg-primary/10 sb-press transition-all duration-200 ease-in-out",
             dot: "bg-primary",
             focus:
               "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-primary",
@@ -184,7 +182,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             base: "border border-transparent bg-transparent",
             checked: "bg-primary/8 border border-primary/30 shadow-sm backdrop-blur-sm",
             hover:
-              "hover:bg-primary/4 hover:border-primary/20 active:scale-[0.98] transition-all duration-200 ease-in-out",
+              "hover:bg-primary/4 hover:border-primary/20 sb-press transition-all duration-200 ease-in-out",
             dot: "bg-primary",
             focus:
               "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-primary",
@@ -193,7 +191,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             base: "border-0 bg-primary/8 shadow-inner",
             checked: "bg-primary/20 shadow-md ring-1 ring-primary/40",
             hover:
-              "hover:bg-primary/12 hover:shadow-sm active:scale-[0.98] transition-all duration-200 ease-in-out",
+              "hover:bg-primary/12 hover:shadow-sm sb-press transition-all duration-200 ease-in-out",
             dot: "bg-primary",
             focus:
               "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-primary",
@@ -205,7 +203,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             checked:
               "border-info-600 bg-gradient-to-r from-info-500 to-info-700 shadow-md shadow-info-500/40 scale-[1.02]",
             hover:
-              "hover:border-info-400 hover:shadow-sm hover:scale-[1.01] active:scale-[0.98] transition-all duration-200 ease-in-out",
+              "hover:border-info-400 hover:shadow-sm sb-press transition-all duration-200 ease-in-out",
             dot: "bg-content1",
             focus:
               "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-info-500",
@@ -215,7 +213,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             checked:
               "border-info-600 bg-info-500/8 ring-2 ring-info-500/40 shadow-md border-info-600",
             hover:
-              "hover:bg-info-500/5 hover:border-info-600/80 hover:shadow-sm active:scale-[0.98] transition-all duration-200 ease-in-out",
+              "hover:bg-info-500/5 hover:border-info-600/80 hover:shadow-sm sb-press transition-all duration-200 ease-in-out",
             dot: "bg-info-600",
             focus:
               "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-info-500",
@@ -223,8 +221,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
           light: {
             base: "border border-info-200/30 bg-info-500/5",
             checked: "bg-info-500/10 border-info-400/40 ring-1 ring-info-300/40",
-            hover:
-              "hover:bg-info-500/10 active:scale-[0.98] transition-all duration-200 ease-in-out",
+            hover: "hover:bg-info-500/10 sb-press transition-all duration-200 ease-in-out",
             dot: "bg-info-600",
             focus:
               "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-info-500",
@@ -233,7 +230,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             base: "border border-transparent bg-transparent",
             checked: "bg-info-500/8 border border-info-500/30 shadow-sm backdrop-blur-sm",
             hover:
-              "hover:bg-info-500/4 hover:border-info-500/20 active:scale-[0.98] transition-all duration-200 ease-in-out",
+              "hover:bg-info-500/4 hover:border-info-500/20 sb-press transition-all duration-200 ease-in-out",
             dot: "bg-info-600",
             focus:
               "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-info-500",
@@ -242,7 +239,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             base: "border-0 bg-info-500/8 shadow-inner",
             checked: "bg-info-500/20 shadow-md ring-1 ring-info-500/40",
             hover:
-              "hover:bg-info-500/12 hover:shadow-sm active:scale-[0.98] transition-all duration-200 ease-in-out",
+              "hover:bg-info-500/12 hover:shadow-sm sb-press transition-all duration-200 ease-in-out",
             dot: "bg-info-600",
             focus:
               "peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-info-500",
@@ -430,7 +427,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
               transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]
               transform-gpu
               ${isChecked ? "scale-105" : "scale-100"}
-              ${!finalDisabled ? "hover:scale-105 active:scale-95" : ""}
+              ${!finalDisabled ? "sb-press sb-press-sm" : ""}
               ${classNames?.control ?? ""}
             `}
             onClick={handleClick}

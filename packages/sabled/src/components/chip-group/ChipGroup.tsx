@@ -99,7 +99,7 @@ const ChipGroup = forwardRef<HTMLDivElement, ChipGroupProps>((props, ref) => {
             disabled={disabled || it.disabled}
             onClick={() => toggle(it.value)}
             className={cx(
-              "inline-flex items-center rounded-full border font-medium transition-[background-color,color,border-color,scale] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50",
+              "sb-press inline-flex items-center rounded-full border font-medium transition-[background-color,color,border-color,scale] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50",
               sizes[size],
               idle[variant],
               on[color],

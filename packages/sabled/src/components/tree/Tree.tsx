@@ -35,6 +35,12 @@ export interface TreeProps {
   checkable?: boolean;
   /** Whether nodes with children can be selected. When false, pressing one opens or closes it. Default true. */
   selectBranches?: boolean;
+  /**
+   * What opens a node with children: a press on the row (`"click"`, default),
+   * a double click (`"doubleClick"`), or only the arrow (`false`). In a
+   * checkable tree without selection a press checks, so only the arrow opens.
+   */
+  expandAction?: "click" | "doubleClick" | false;
   /** Fully checked nodes, parents included. */
   checkedKeys?: string[];
   defaultCheckedKeys?: string[];
@@ -93,6 +99,7 @@ const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
     selectedKeys,
     defaultSelectedKeys = [],
     selectBranches = true,
+    expandAction = "click",
     onSelectionChange,
     checkable = false,
     checkedKeys,
@@ -375,10 +382,19 @@ const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
             onClick={() => {
               setFocusKey(node.key);
               if (itemDisabled("Tree", node)) return;
-              if (checkable && selectionMode === "none") toggleCheck(node);
+              const checks = checkable && selectionMode === "none";
+              if (checks) toggleCheck(node);
               else select(node);
+              // a press that checks stays a check; select() already opens
+              // branches that can't be selected
+              if (hasKids && expandAction === "click" && !checks && selectBranches)
+                setOpen(node.key, !isOpen);
             }}
-            onDoubleClick={() => !itemDisabled("Tree", node) && onAction?.(node.key)}
+            onDoubleClick={() => {
+              if (itemDisabled("Tree", node)) return;
+              if (hasKids && expandAction === "doubleClick") setOpen(node.key, !isOpen);
+              onAction?.(node.key);
+            }}
             style={{ paddingInlineStart: `${(level - 1) * 1.25 + 0.25}rem` }}
             className={cx(
               "sb-tree-row flex cursor-pointer select-none items-center gap-1.5 rounded-md pe-2 outline-none",

@@ -615,3 +615,30 @@ describe("Form", () => {
     expect(save).not.toBeDisabled();
   });
 });
+
+describe("Tree expandAction", () => {
+  const data = [{ key: "src", label: "src", children: [{ key: "a", label: "a.ts" }] }];
+  it("opens a branch on a row press by default, and selects it", async () => {
+    const onSelectionChange = vi.fn();
+    render(<Tree aria-label="Files" data={data} onSelectionChange={onSelectionChange} />);
+    const row = screen.getByRole("treeitem", { name: "src" });
+    await userEvent.click(row);
+    expect(row).toHaveAttribute("aria-expanded", "true");
+    expect(onSelectionChange).toHaveBeenLastCalledWith(["src"]);
+    await userEvent.click(row);
+    expect(row).toHaveAttribute("aria-expanded", "false");
+  });
+  it("doubleClick opens on a double click only; false leaves it to the arrow", async () => {
+    const { unmount } = render(<Tree aria-label="Files" data={data} expandAction="doubleClick" />);
+    const row = screen.getByRole("treeitem", { name: "src" });
+    await userEvent.click(row);
+    expect(row).toHaveAttribute("aria-expanded", "false");
+    await userEvent.dblClick(row);
+    expect(row).toHaveAttribute("aria-expanded", "true");
+    unmount();
+    render(<Tree aria-label="Files" data={data} expandAction={false} />);
+    const row2 = screen.getByRole("treeitem", { name: "src" });
+    await userEvent.click(row2);
+    expect(row2).toHaveAttribute("aria-expanded", "false");
+  });
+});

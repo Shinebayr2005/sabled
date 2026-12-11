@@ -499,6 +499,7 @@ const headings: Record<string, string> = {
   "Next.js": "Next.js",
   "Server rendering": "Server рендер",
   "Basic Usage": "Үндсэн хэрэглээ",
+  "Shortcuts in one area": "Нэг хэсэг доторх товчлол",
   "API Reference": "API",
   Sizes: "Хэмжээ",
   Variants: "Variant-ууд",

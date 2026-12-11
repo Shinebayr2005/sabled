@@ -34,7 +34,7 @@ const Burger = forwardRef<HTMLButtonElement, BurgerProps>(
         if (!e.defaultPrevented) onOpenChange?.(!open);
       }}
       className={cx(
-        "sb relative inline-flex shrink-0 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+        "sb-press sb-press-sm sb relative inline-flex shrink-0 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
         box[size],
         className,
       )}

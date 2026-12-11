@@ -517,28 +517,28 @@ const Message: React.FC<MessageProps> = ({
                 {description}
               </div>
             )}
-            {action && (
-              <div className="mt-2.5 flex">
-                <button
-                  type="button"
-                  onClick={action.onClick}
-                  className={`sb inline-flex h-7 items-center rounded-md px-2.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${
-                    variant === "solid"
-                      ? "bg-current/20 hover:bg-current/30"
-                      : "bg-current/10 hover:bg-current/15"
-                  } ${classNames?.action ?? ""}`}
-                >
-                  {action.label}
-                </button>
-              </div>
-            )}
           </div>
+          {action && (
+            <div className="ms-3 flex shrink-0 self-center">
+              <button
+                type="button"
+                onClick={action.onClick}
+                className={`sb-press sb inline-flex h-7 items-center rounded-md px-2.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${
+                  variant === "solid"
+                    ? "bg-current/20 hover:bg-current/30"
+                    : "bg-current/10 hover:bg-current/15"
+                } ${classNames?.action ?? ""}`}
+              >
+                {action.label}
+              </button>
+            </div>
+          )}
         </div>
 
         {closable && (
           <button
             type="button"
-            className={`sb ml-4 transition-opacity flex-shrink-0 w-6 h-6 flex items-center justify-center rounded focus:outline-none focus:ring-2 focus:ring-current focus:ring-opacity-50 ${
+            className={`sb-press sb-press-sm sb ml-4 transition-opacity flex-shrink-0 w-6 h-6 flex items-center justify-center rounded focus:outline-none focus:ring-2 focus:ring-current focus:ring-opacity-50 ${
               variant === "solid"
                 ? "text-current opacity-80 hover:opacity-100 hover:bg-content1/20"
                 : "text-current opacity-60 hover:opacity-100 hover:bg-overlay/10"

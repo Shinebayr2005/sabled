@@ -25,6 +25,7 @@ import { useFocusTrap } from "../../hooks/useFocusTrap";
 import { useLatest } from "../../hooks/useLatest";
 import { usePresence } from "../../hooks/usePresence";
 import { lockScroll, unlockScroll } from "../../utils/scrollLock";
+import { formatHotkey, hasModifier, isTyping, matchHotkey, parseHotkey } from "../../utils/hotkey";
 
 export interface Command {
   key: string;
@@ -33,7 +34,11 @@ export interface Command {
   icon?: React.ReactNode;
   /** Heading the command is listed under. */
   group?: string;
-  /** Shortcut hint shown at the end, e.g. "⌘N". Display only. */
+  /**
+   * Keyboard shortcut that runs the command without opening the palette, e.g.
+   * "mod+n" (⌘N / Ctrl+N), "shift+d" or "?". Shown at the end of the row in
+   * the reader's platform style. Turn running off with `commandShortcuts={false}`.
+   */
   shortcut?: string;
   /** Extra words that should match, e.g. synonyms. */
   keywords?: string[];
@@ -50,6 +55,14 @@ export interface CommandPaletteProps {
   onSelect?: (command: Command) => void;
   /** Keyboard shortcut that opens it: "mod+k" (⌘K / Ctrl+K) by default; `false` for none. */
   hotkey?: string | false;
+  /** Run a command when its `shortcut` is pressed, palette open or not. Default true. */
+  commandShortcuts?: boolean;
+  /**
+   * Where the shortcuts listen: the whole page (default) or only while focus is
+   * inside this element, e.g. an editor area. Plain keys ("n", "?") never fire
+   * while typing in a text field; combos with Ctrl, ⌘ or Alt always do.
+   */
+  shortcutScope?: React.RefObject<HTMLElement | null>;
   placeholder?: string;
   emptyText?: React.ReactNode;
   /** Keep the text after closing. */
@@ -58,19 +71,6 @@ export interface CommandPaletteProps {
   footer?: React.ReactNode;
   className?: string;
 }
-
-const isMac = () => typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
-const matchHotkey = (e: KeyboardEvent, hk: string) => {
-  const parts = hk.toLowerCase().split("+");
-  const key = parts.pop();
-  const mod = parts.includes("mod");
-  return (
-    e.key.toLowerCase() === key &&
-    (mod ? (isMac() ? e.metaKey : e.ctrlKey) : true) &&
-    parts.includes("shift") === e.shiftKey &&
-    parts.includes("alt") === e.altKey
-  );
-};
 
 /**
  * A searchable list of commands in a dialog (⌘K / Ctrl+K). Type to filter,
@@ -85,6 +85,8 @@ const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
       onOpenChange,
       onSelect,
       hotkey = "mod+k",
+      commandShortcuts = true,
+      shortcutScope,
       placeholder = "Type a command or search…",
       emptyText = "No results",
       keepQuery = false,
@@ -102,17 +104,45 @@ const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
     useFocusTrap(box, open);
     const id = useId();
     const toggle = useLatest(() => setOpen(!open));
+    const runShortcut = useLatest((c: Command) => {
+      setOpen(false);
+      c.onSelect?.();
+      onSelect?.(c);
+    });
+    // parsed once per change of the list, not on every key press
+    const shortcuts = useMemo(
+      () =>
+        commandShortcuts
+          ? commands.filter((c) => c.shortcut).map((c) => [parseHotkey(c.shortcut!), c] as const)
+          : [],
+      [commands, commandShortcuts],
+    );
     useEffect(() => {
-      if (!hotkey) return;
+      const open = hotkey ? parseHotkey(hotkey) : null;
+      if (!open && !shortcuts.length) return;
       const on = (e: KeyboardEvent) => {
-        if (matchHotkey(e, hotkey)) {
+        if (e.defaultPrevented || e.isComposing) return;
+        const scope = shortcutScope?.current;
+        const inPalette = !!box.current?.contains(e.target as Node);
+        if (scope && !inPalette && !scope.contains(e.target as Node)) return;
+        const typing = isTyping(e.target);
+        if (open && matchHotkey(e, open) && (!typing || hasModifier(open))) {
           e.preventDefault();
           toggle.current();
+          return;
+        }
+        for (const [h, c] of shortcuts) {
+          if (c.disabled || !matchHotkey(e, h)) continue;
+          // plain keys type into fields, the palette's search box included
+          if (typing && !hasModifier(h)) return;
+          e.preventDefault();
+          runShortcut.current(c);
+          return;
         }
       };
       document.addEventListener("keydown", on);
       return () => document.removeEventListener("keydown", on);
-    }, [hotkey, toggle]);
+    }, [hotkey, shortcuts, shortcutScope, toggle, runShortcut]);
     useEffect(() => {
       if (!open) return;
       lockScroll();
@@ -238,8 +268,8 @@ const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
                       )}
                     </span>
                     {c.shortcut && (
-                      <kbd className="shrink-0 font-sans text-xs text-default-600">
-                        {c.shortcut}
+                      <kbd className="shrink-0 rounded-md border border-default-200 bg-default-100 px-1.5 py-0.5 font-sans text-xs text-default-600">
+                        {formatHotkey(c.shortcut)}
                       </kbd>
                     )}
                   </>
