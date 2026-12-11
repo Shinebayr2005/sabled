@@ -106,7 +106,7 @@
       "name": "message() only",
       "path": "dist/esm/index.js",
       "import": "{ message }",
-      "limit": "9.4 kB"
+      "limit": "9.8 kB"
     },
     {
       "name": "Switch only",

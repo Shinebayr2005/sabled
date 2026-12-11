@@ -265,12 +265,12 @@ const Message: React.FC<MessageProps> = ({
   const getSizeStyle = () => {
     switch (size) {
       case "small":
-        return "text-xs p-3 min-w-[200px] max-w-[320px]";
+        return `text-xs p-3 ${action ? "min-w-[min(260px,calc(100vw-2rem))]" : "min-w-[200px]"} max-w-[320px]`;
       case "large":
-        return "text-base p-5 min-w-[280px] max-w-[500px]";
+        return `text-base p-5 ${action ? "min-w-[min(340px,calc(100vw-2rem))]" : "min-w-[280px]"} max-w-[500px]`;
       case "medium":
       default:
-        return "text-sm p-4 min-w-[240px] max-w-[400px]";
+        return `text-sm p-4 ${action ? "min-w-[min(300px,calc(100vw-2rem))]" : "min-w-[240px]"} max-w-[400px]`;
     }
   };
 
@@ -497,8 +497,9 @@ const Message: React.FC<MessageProps> = ({
         </div>
       )}
 
-      <div className="flex items-start justify-between">
-        <div className="flex items-start flex-1 min-w-0">
+      {/* one line: icon, text, action and close share a centre line */}
+      <div className={`flex justify-between ${description ? "items-start" : "items-center"}`}>
+        <div className={`flex flex-1 min-w-0 ${description ? "items-start" : "items-center"}`}>
           {getTypeIcon()}
           <div className="flex flex-col flex-1 min-w-0">
             {text && (
@@ -519,7 +520,8 @@ const Message: React.FC<MessageProps> = ({
             )}
           </div>
           {action && (
-            <div className="ms-3 flex shrink-0 self-center">
+            // pushed to the end; a message with an action gets room so it doesn't hug the text
+            <div className="ms-auto flex shrink-0 self-center ps-4">
               <button
                 type="button"
                 onClick={action.onClick}

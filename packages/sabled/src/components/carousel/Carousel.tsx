@@ -220,10 +220,15 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
       (el: HTMLElement, t: HTMLElement) => {
         const s = el.getBoundingClientRect();
         const r = t.getBoundingClientRect();
+        const cs = getComputedStyle(t);
         if (vertical)
-          return centered ? s.top + s.height / 2 - (r.top + r.height / 2) : s.top - r.top;
+          return centered
+            ? s.top + s.height / 2 - (r.top + r.height / 2)
+            : s.top - (r.top + parseFloat(cs.paddingTop || "0"));
         if (centered) return s.left + s.width / 2 - (r.left + r.width / 2);
-        return rtlOf(t) ? r.right - s.right : s.left - r.left;
+        return cs.direction === "rtl"
+          ? r.right - parseFloat(cs.paddingRight || "0") - s.right
+          : s.left - (r.left + parseFloat(cs.paddingLeft || "0"));
       },
       [vertical, centered],
     );
@@ -232,6 +237,10 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
         (c) => (c as HTMLElement).dataset.slide !== undefined,
       ) as HTMLElement[];
 
+    /** Set while a scroll we started is running, so the dots don't flick through the slides on the way. */
+    const seeking = useRef(false);
+    const seekMoved = useRef(false);
+    const settleSoon = useRef<(ms: number) => void>(() => {});
     const scrollTo = useCallback(
       (i: number, smooth = true) => {
         const t = track.current;
@@ -239,8 +248,24 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
         if (!t || !el) return;
         const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
         const d = distance(el, t);
-        const by = vertical ? { top: d } : { left: rtlOf(t) && !centered ? -d : d };
-        t.scrollBy?.({ ...by, behavior: smooth && !reduce ? "smooth" : "auto" });
+        // where the track will really stop (a slide near the end can't reach the start edge)
+        const now = vertical ? t.scrollTop : t.scrollLeft;
+        const max = vertical ? t.scrollHeight - t.clientHeight : t.scrollWidth - t.clientWidth;
+        const rtl = !vertical && rtlOf(t);
+        const want = now + (rtl && !centered ? -d : d);
+        const to = rtl ? Math.min(0, Math.max(-max, want)) : Math.min(max, Math.max(0, want));
+        if (Math.abs(to - now) < 1) {
+          // nothing will scroll, so end any seek without re-measuring
+          seeking.current = false;
+          t.style.scrollSnapType = "";
+          return;
+        }
+        // the seek ends when this scroll stops (scrollend, or a quiet moment)
+        seeking.current = true;
+        seekMoved.current = false;
+        // absolute, so a second call during the glide aims at the same place
+        const by = vertical ? { top: to } : { left: to };
+        t.scrollTo?.({ ...by, behavior: smooth && !reduce ? "smooth" : "auto" });
       },
 
       [distance, vertical, centered],
@@ -261,33 +286,57 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
       const t = track.current;
       if (!t || stacked) return;
       let frame = 0;
-      const on = () => {
-        cancelAnimationFrame(frame);
-        frame = requestAnimationFrame(() => {
-          const els = slideEls();
-          if (!els.length) return;
-          let best = 0;
-          let min = Infinity;
-          els.forEach((el, i) => {
-            const d = Math.abs(distance(el, t));
-            if (d < min) [min, best] = [d, i];
-          });
-          const max = vertical ? t.scrollHeight - t.clientHeight : t.scrollWidth - t.clientWidth;
-          const pos = Math.abs(vertical ? t.scrollTop : t.scrollLeft);
-          const end = max > 0 && pos >= max - 2;
-          setAtEnd(end);
-          if (end && !centered) best = Math.max(best, Math.min(last, els.length - 1));
-          best = Math.min(best, last);
-          if (best !== curRef.current) {
-            fromScroll.current = true;
-            setLatest.current(best);
-          }
+      let idle = 0;
+      const hasScrollEnd = "onscrollend" in t;
+      const measure = () => {
+        const els = slideEls();
+        if (!els.length) return;
+        let best = 0;
+        let min = Infinity;
+        els.forEach((el, i) => {
+          const d = Math.abs(distance(el, t));
+          if (d < min) [min, best] = [d, i];
         });
+        const max = vertical ? t.scrollHeight - t.clientHeight : t.scrollWidth - t.clientWidth;
+        const pos = Math.abs(vertical ? t.scrollTop : t.scrollLeft);
+        const end = max > 0 && pos >= max - 2;
+        setAtEnd(end);
+        if (end && !centered) best = Math.max(best, Math.min(last, els.length - 1));
+        best = Math.min(best, last);
+        if (best !== curRef.current) {
+          fromScroll.current = true;
+          setLatest.current(best);
+        }
+      };
+      // the scroll has stopped: snapping comes back after a mouse drag, the index follows
+      const done = () => {
+        // a late scrollend from an earlier scroll must not end a seek that hasn't moved yet
+        if (seeking.current && !seekMoved.current) return;
+        if (mouseDrag.current?.moved) return; // the pointer is still holding the track
+        clearTimeout(idle);
+        seeking.current = false;
+        t.style.scrollSnapType = "";
+        measure();
+      };
+      settleSoon.current = (ms) => {
+        clearTimeout(idle);
+        idle = window.setTimeout(done, ms);
+      };
+      const on = () => {
+        seekMoved.current = true;
+        // browsers without scrollend: a quiet moment ends the scroll
+        if (!hasScrollEnd) settleSoon.current(250);
+        if (seeking.current) return;
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(measure);
       };
       t.addEventListener("scroll", on, { passive: true });
+      t.addEventListener("scrollend", done);
       return () => {
         cancelAnimationFrame(frame);
+        clearTimeout(idle);
         t.removeEventListener("scroll", on);
+        t.removeEventListener("scrollend", done);
       };
     }, [stacked, distance, vertical, centered, last, curRef, setLatest, count]);
 
@@ -330,8 +379,38 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
     const dragState = useRef<{ start: number; size: number; moved: boolean; id: number } | null>(
       null,
     );
+    // slide effect: touch and trackpads scroll natively; a mouse drags the track
+    const mouseDrag = useRef<{
+      start: number;
+      scroll: number;
+      from: number;
+      moved: boolean;
+      id: number;
+    } | null>(null);
+    const [mouseDragging, setMouseDragging] = useState(false);
+    const swallowClick = () => {
+      // keep the click that ends a drag from pressing links inside the slide
+      const stop = (ev: Event) => {
+        ev.stopPropagation();
+        ev.preventDefault();
+      };
+      window.addEventListener("click", stop, { capture: true, once: true });
+      setTimeout(() => window.removeEventListener("click", stop, { capture: true }), 0);
+    };
     const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-      if (!stacked || e.button !== 0 || count < 2) return;
+      if (!stacked) {
+        if (e.pointerType !== "mouse" || e.button !== 0) return;
+        const t = e.currentTarget;
+        mouseDrag.current = {
+          start: vertical ? e.clientY : e.clientX,
+          scroll: vertical ? t.scrollTop : t.scrollLeft,
+          from: cur,
+          moved: false,
+          id: e.pointerId,
+        };
+        return;
+      }
+      if (e.button !== 0 || count < 2) return;
       const size = vertical ? e.currentTarget.offsetHeight : e.currentTarget.offsetWidth;
       dragState.current = {
         start: vertical ? e.clientY : e.clientX,
@@ -341,6 +420,22 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
       };
     };
     const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+      const m = mouseDrag.current;
+      if (m && m.id === e.pointerId) {
+        const t = e.currentTarget;
+        const delta = (vertical ? e.clientY : e.clientX) - m.start;
+        if (!m.moved && Math.abs(delta) > 5) {
+          m.moved = true;
+          seeking.current = false;
+          t.setPointerCapture?.(e.pointerId);
+          t.style.scrollSnapType = "none"; // follow the pointer exactly
+          setMouseDragging(true);
+        }
+        if (!m.moved) return;
+        if (vertical) t.scrollTop = m.scroll - delta;
+        else t.scrollLeft = m.scroll - delta;
+        return;
+      }
       const d = dragState.current;
       if (!d || d.id !== e.pointerId) return;
       let delta = (vertical ? e.clientY : e.clientX) - d.start;
@@ -356,19 +451,41 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
       setDrag(Math.max(-1, Math.min(1, frac)));
     };
     const endDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+      const m = mouseDrag.current;
+      if (m && m.id === e.pointerId) {
+        mouseDrag.current = null;
+        if (!m.moved) return;
+        setMouseDragging(false);
+        swallowClick();
+        let delta = (vertical ? e.clientY : e.clientX) - m.start;
+        if (!vertical && rtlOf(e.currentTarget)) delta = -delta;
+        if (freeMode) {
+          e.currentTarget.style.scrollSnapType = "";
+          return;
+        }
+        // land on the nearest slide; a short flick still moves one
+        const t = e.currentTarget;
+        const els = slideEls();
+        let near = curRef.current;
+        let min = Infinity;
+        els.forEach((el, i) => {
+          const dd = Math.abs(distance(el, t));
+          if (dd < min) [min, near] = [dd, i];
+        });
+        if (near === m.from && Math.abs(delta) > 40) near = m.from + (delta < 0 ? 1 : -1);
+        near = Math.min(last, Math.max(0, near));
+        fromScroll.current = false;
+        setLatest.current(near);
+        scrollTo(near);
+        return;
+      }
       const d = dragState.current;
       if (!d || d.id !== e.pointerId) return;
       dragState.current = null;
       if (d.moved) {
         if (drag < -0.18) go(cur + 1);
         else if (drag > 0.18) go(cur - 1);
-        // keep the click that ends a drag from pressing links inside the slide
-        const stop = (ev: Event) => {
-          ev.stopPropagation();
-          ev.preventDefault();
-        };
-        window.addEventListener("click", stop, { capture: true, once: true });
-        setTimeout(() => window.removeEventListener("click", stop, { capture: true }), 0);
+        swallowClick();
       }
       setDrag(0);
     };
@@ -486,7 +603,8 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
             onPointerMove={onPointerMove}
             onPointerUp={endDrag}
             onPointerCancel={endDrag}
-            data-dragging={drag !== 0 || undefined}
+            data-dragging={drag !== 0 || mouseDragging || undefined}
+            onDragStart={(e) => !stacked && e.preventDefault()}
             className={cx(
               "sb-carousel-track rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
               stacked
@@ -497,9 +615,11 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                     effect === "cards" && (vertical ? "pb-12" : "pe-12"),
                   )
                 : cx(
-                    "sb-carousel flex overflow-auto overscroll-contain",
+                    // a 4px inset (pulled back with margins) so slide borders and shadows aren't cut
+                    "sb-carousel flex overflow-auto overscroll-contain -m-1 scroll-p-1 p-1",
                     !freeMode && "snap-mandatory",
-                    vertical ? "h-full flex-col snap-y" : "snap-x",
+                    vertical ? "h-[calc(100%+0.5rem)] flex-col snap-y" : "snap-x",
+                    "[@media(pointer:fine)]:cursor-grab data-[dragging]:cursor-grabbing data-[dragging]:select-none",
                   ),
               classNames?.viewport,
             )}
