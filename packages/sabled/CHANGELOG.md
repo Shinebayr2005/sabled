@@ -31,6 +31,17 @@
   - DonutChart (`variant` donut, pie or semi), BarList (`variant` tinted or line, `showPercent`) and Sparkline (`variant` area, line or bar, `curve="smooth"`) take a `palette` and animate in. DonutChart no longer clips the hovered slice.
   - TagsInput tags stay visible on the field's hover colour; AngleSlider text can't be selected while dragging; nested Menu and NavLink items open with a height animation; hover states in Cascader, TimePicker, Pill and SignaturePad ease instead of snapping.
 
+- 6d757a0: Carousel: Swiper-style options. `effect` (`slide`, `fade`, `cards`, `coverflow`; the stacked ones follow a mouse or finger drag), `pagination` (`dots`, `dynamic`, `fraction`, `progress`, `none`), `breakpoints` measured on the carousel's own width, fractional and `"auto"` `slidesPerView`, `centered`, `freeMode`, `mousewheel`, `thumbnails`, `arrows="hover"` and an autoplay ring that fills until the next slide. Arrows, dots and thumbnails share the press feel; vertical carousels take their height from `className`. `dots={false}` still works.
+- 2024b0d: Feedback from real use:
+
+  - One press feel for everything that can be pressed: buttons, icon buttons (close, burger, copy, theme toggle), chips, tabs, pagination, toggles, segmented controls, calendar days, pressable cards and avatars. A full-width Button now sinks about 4px like a short one instead of shrinking by 20px.
+  - CommandPalette: a command's `shortcut` (e.g. `"mod+n"`, `"?"`) now runs it from anywhere on the page and is shown in the reader's platform style (⌘N / Ctrl+N). Shortcuts match the physical key, so they also work on Cyrillic and other layouts. Plain keys never fire while typing in a field. New `shortcutScope` limits shortcuts to focus inside an element; `commandShortcuts={false}` turns command shortcuts off. `useHotkeys` / `matchHotkey` share the same matching.
+  - Tree: a press on a row with children opens or closes it, as in MUI and most file trees. `expandAction="doubleClick"` or `false` (arrow only) keeps the old behaviour.
+  - message(): the `action` button sits at the right end of the message. notification(): actions align to the right.
+  - SearchInput no longer shows the browser's own clear button next to the sabled one.
+  - Editable no longer wraps short text onto two lines.
+  - Dark theme: `background` is #0b0b0d instead of pure black, so Navbar and other page-level surfaces sit on dark pages without looking like holes.
+
 ### Patch Changes
 
 - 53e513a: Fixes found while building a real admin dashboard with sabled:
@@ -64,6 +75,10 @@
   - Deprecation warnings from Dropdown and Table name the component you used, not an internal one.
   - BarList has a new look: every row gets a faint track so short bars still read, bars fill with a soft gradient, link rows show an arrow on hover, and values and tracks line up in one column across rows.
   - DonutChart, Sparkline and StatCard match the new BarList: the DonutChart legend lines up value and share in columns (bottom legends show the share), bar sparklines fade towards the base, the last point has a soft halo, and StatCard puts the sparkline beside the number with the change on its own line, so nothing wraps in narrow cards.
+
+- bb15464: Carousel: a mouse can drag the slide track (touch and trackpads still scroll natively), the dots no longer flick through every slide while a dot or arrow press glides to its target, and slide borders and shadows at the edges are no longer cut. Message: with an `action`, the toast gets room and the button sits at the end, on one line with the text and the close button.
+- 43619b1: Carousel: `loop` on the slide effect now goes round seamlessly through hidden copies at both ends instead of rewinding past every slide, mouse drags carry on round, and a `freeMode` throw coasts on and slows down with the drag's speed. Message: stacked messages arrive, leave and fan out without jumping.
+- 880ace1: Carousel: on the slide effect the dots, dynamic dots and progress bar follow the track as it is dragged or scrolled, morphing between slides instead of jumping at the halfway point, and glide when a slide is chosen.
 
 ## 0.6.0
 
