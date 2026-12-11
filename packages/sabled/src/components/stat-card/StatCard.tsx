@@ -47,7 +47,7 @@ const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
       <div
         ref={ref}
         className={cx(
-          "sb flex flex-col gap-3 rounded-xl border border-default-200 bg-content1 p-5 text-foreground shadow-sm",
+          "sb flex flex-col gap-3 rounded-xl border border-default-200 bg-content1 p-5 text-foreground shadow-xs",
           className,
         )}
         {...props}
@@ -55,61 +55,61 @@ const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
         <div className="flex items-start justify-between gap-3">
           <span className="text-sm font-medium text-default-600">{label}</span>
           {icon && (
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-default-100 text-default-700 [&>svg]:size-4">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-default-100 text-default-700 ring-1 ring-default-200/70 ring-inset [&>svg]:size-[18px]">
               {icon}
             </span>
           )}
         </div>
-        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
-          <div className="flex flex-col gap-1">
-            <span className="text-3xl leading-none font-semibold tracking-tight tabular-nums">
-              {value}
-            </span>
-            {delta !== undefined && (
-              <span className="flex flex-wrap items-center gap-1.5 text-sm">
-                <span
-                  className={cx(
-                    "inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-xs font-semibold tabular-nums",
-                    good === null
-                      ? "bg-default-100 text-default-700"
-                      : good
-                        ? "bg-success/15 text-success-700"
-                        : "bg-danger/15 text-danger-700",
-                  )}
-                >
-                  {!flat && (
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden
-                      className={up ? undefined : "rotate-180"}
-                    >
-                      <path d="M12 19V5M5 12l7-7 7 7" />
-                    </svg>
-                  )}
-                  <span className="sr-only">{flat ? "No change" : up ? "Up" : "Down"}</span>
-                  {Math.abs(delta)}%
-                </span>
-                {deltaLabel && <span className="text-default-600">{deltaLabel}</span>}
-              </span>
-            )}
-          </div>
+        <div className="flex items-end justify-between gap-4">
+          <span className="min-w-0 text-3xl leading-none font-semibold tracking-tight tabular-nums">
+            {value}
+          </span>
           {trend && trend.length > 1 && (
             <Sparkline
               data={trend}
-              width={96}
-              height={36}
+              width={88}
+              height={40}
+              className="shrink-0"
+              curve="smooth"
               aria-label={`${name} trend`}
               color={good === false ? 8 : 1}
             />
           )}
         </div>
+        {delta !== undefined && (
+          <span className="flex flex-wrap items-center gap-1.5 text-sm">
+            <span
+              className={cx(
+                "inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums",
+                good === null
+                  ? "bg-default-100 text-default-700"
+                  : good
+                    ? "bg-success/15 text-success-700"
+                    : "bg-danger/15 text-danger-700",
+              )}
+            >
+              {!flat && (
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden
+                  className={up ? undefined : "rotate-180"}
+                >
+                  <path d="M12 19V5M5 12l7-7 7 7" />
+                </svg>
+              )}
+              <span className="sr-only">{flat ? "No change" : up ? "Up" : "Down"}</span>
+              {Math.abs(delta)}%
+            </span>
+            {deltaLabel && <span className="text-default-600">{deltaLabel}</span>}
+          </span>
+        )}
         {footer && <div className="border-t border-default-200 pt-3 text-sm">{footer}</div>}
       </div>
     );

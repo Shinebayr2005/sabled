@@ -132,6 +132,14 @@ const Sparkline = forwardRef<SVGSVGElement, SparklineProps>(
         onPointerLeave={() => setHover(null)}
         {...props}
       >
+        {variant === "bar" && (
+          <defs>
+            <linearGradient id={`${id}-bar`} x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stopColor={c} />
+              <stop offset="1" stopColor={c} stopOpacity="0.55" />
+            </linearGradient>
+          </defs>
+        )}
         {variant === "bar" &&
           data.map((v, i) => {
             const bw = Math.max(1, (width - pad * 2) / n - 2);
@@ -144,7 +152,7 @@ const Sparkline = forwardRef<SVGSVGElement, SparklineProps>(
                 width={bw}
                 height={drawn ? Math.max(1, height - top) : 0}
                 rx={Math.min(2, bw / 2)}
-                fill={c}
+                fill={`url(#${id}-bar)`}
                 opacity={hover === null || hover === i ? 1 : 0.45}
                 style={{
                   transition: `y 500ms cubic-bezier(0.16,1,0.3,1) ${i * 15}ms, height 500ms cubic-bezier(0.16,1,0.3,1) ${i * 15}ms, opacity 120ms`,
@@ -156,7 +164,7 @@ const Sparkline = forwardRef<SVGSVGElement, SparklineProps>(
           <>
             <defs>
               <linearGradient id={id} x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stopColor={c} stopOpacity="0.25" />
+                <stop offset="0" stopColor={c} stopOpacity="0.3" />
                 <stop offset="1" stopColor={c} stopOpacity="0" />
               </linearGradient>
             </defs>
@@ -193,6 +201,15 @@ const Sparkline = forwardRef<SVGSVGElement, SparklineProps>(
                 strokeWidth="1"
               />
             )}
+            <circle
+              aria-hidden
+              cx={x(h)}
+              cy={y(data[h])}
+              r="6"
+              fill={c}
+              opacity={drawn ? 0.18 : 0}
+              style={{ transition: "opacity 200ms ease-out 600ms" }}
+            />
             <circle
               style={{ opacity: drawn ? 1 : 0, transition: "opacity 200ms ease-out 600ms" }}
               cx={x(h)}

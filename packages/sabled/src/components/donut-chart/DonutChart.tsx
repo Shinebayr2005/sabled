@@ -145,10 +145,10 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
                 semi ? "bottom-0" : "inset-y-0 justify-center",
               )}
             >
-              <span className="text-xl font-semibold text-foreground tabular-nums">
+              <span className="text-2xl leading-tight font-semibold tracking-tight text-foreground tabular-nums">
                 {a ? format(a.value) : (label ?? format(total))}
               </span>
-              <span className="max-w-[70%] truncate text-xs text-default-600">
+              <span className="max-w-[70%] truncate text-xs font-medium text-default-500">
                 {a ? `${a.name} · ${pct(a.value)}` : sublabel}
               </span>
             </div>
@@ -158,28 +158,41 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
           <ul
             aria-hidden
             className={cx(
-              "m-0 flex list-none gap-x-4 gap-y-1.5 p-0 text-sm",
-              legend === "bottom" ? "flex-wrap justify-center" : "flex-col",
+              "m-0 list-none p-0 text-sm",
+              legend === "bottom"
+                ? "flex flex-wrap justify-center gap-x-1 gap-y-1"
+                : "grid grid-cols-[auto_minmax(0,1fr)_auto_auto] gap-y-0.5",
             )}
           >
             {data.map((d, i) => (
               <li
                 key={d.name}
                 className={cx(
-                  "flex items-center gap-2 transition-opacity",
-                  active !== null && active !== i && "opacity-50",
+                  "items-center gap-x-2.5 rounded-md px-2 py-1 transition-[opacity,background-color] duration-150",
+                  legend === "bottom" ? "flex" : "col-span-4 grid grid-cols-subgrid",
+                  active === i && "bg-default-100/70",
+                  active !== null && active !== i && "opacity-45",
                 )}
                 onPointerEnter={() => setActive(i)}
                 onPointerLeave={() => setActive(null)}
               >
                 <span
-                  className="size-2.5 shrink-0 rounded-full"
+                  className="size-2.5 shrink-0 rounded-[3px]"
                   style={{ background: colour(d, i) }}
                 />
-                <span className="text-default-700">{d.name}</span>
-                <span className="ms-auto ps-3 font-medium text-foreground tabular-nums">
-                  {format(d.value)}
-                </span>
+                <span className="truncate text-default-700">{d.name}</span>
+                {legend === "bottom" ? (
+                  <span className="text-default-500 tabular-nums">{pct(d.value)}</span>
+                ) : (
+                  <>
+                    <span className="ps-4 text-end font-semibold text-foreground tabular-nums">
+                      {format(d.value)}
+                    </span>
+                    <span className="w-12 text-end text-xs text-default-500 tabular-nums">
+                      {pct(d.value)}
+                    </span>
+                  </>
+                )}
               </li>
             ))}
           </ul>

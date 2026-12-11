@@ -12,3 +12,4 @@ Fixes found while building a second example app (projects, wizard, tour):
 - `Select native` is as tall as the other fields in the same row.
 - Deprecation warnings from Dropdown and Table name the component you used, not an internal one.
 - BarList has a new look: every row gets a faint track so short bars still read, bars fill with a soft gradient, link rows show an arrow on hover, and values and tracks line up in one column across rows.
+- DonutChart, Sparkline and StatCard match the new BarList: the DonutChart legend lines up value and share in columns (bottom legends show the share), bar sparklines fade towards the base, the last point has a soft halo, and StatCard puts the sparkline beside the number with the change on its own line, so nothing wraps in narrow cards.
