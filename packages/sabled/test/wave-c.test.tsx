@@ -1,7 +1,7 @@
 // Wave C (1.0): data display and navigation.
 import React, { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { axeViolations } from "./axe";
 import { waveC } from "./wave-c-cases";
 import { encodeQr } from "../src/components/qr-code/qr";
@@ -126,6 +126,126 @@ describe("Carousel", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: "Pause slides" }));
     expect(screen.getByRole("button", { name: "Play slides" })).toBeInTheDocument();
+  });
+  const five = ["A", "B", "C", "D", "E"].map((t) => <div key={t}>{t}</div>);
+  it("shows a fraction, a progress bar or dynamic dots", () => {
+    const { rerender, unmount } = render(
+      <Carousel aria-label="P" pagination="fraction" defaultIndex={2}>
+        {five}
+      </Carousel>,
+    );
+    expect(screen.getByText("3")).toBeInTheDocument();
+    expect(screen.getByText(/\/ 5/)).toBeInTheDocument();
+    rerender(
+      <Carousel aria-label="P" pagination="progress" defaultIndex={2}>
+        {five}
+      </Carousel>,
+    );
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "3");
+    unmount();
+    render(
+      <Carousel aria-label="P" pagination="dynamic" defaultIndex={0}>
+        {five}
+      </Carousel>,
+    );
+    expect(screen.getAllByRole("button", { name: /Go to slide/ })).toHaveLength(5);
+    expect(screen.getByRole("button", { name: "Go to slide 5" })).toHaveAttribute("tabindex", "-1");
+  });
+  it("stacked effects hide the slides out of view and go round with loop", () => {
+    const fn = vi.fn();
+    const { container } = render(
+      <Carousel aria-label="P" effect="fade" loop onIndexChange={fn}>
+        {five}
+      </Carousel>,
+    );
+    const slides = container.querySelectorAll("[data-slide]");
+    expect(slides[0]).not.toHaveAttribute("aria-hidden");
+    expect(slides[1]).toHaveAttribute("aria-hidden", "true");
+    expect((slides[1].firstElementChild as HTMLElement).inert).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: "Previous slide" }));
+    expect(fn).toHaveBeenLastCalledWith(4);
+  });
+  it("cards follow a drag and move on release", async () => {
+    const fn = vi.fn();
+    const { container } = render(
+      <Carousel aria-label="P" effect="cards" onIndexChange={fn}>
+        {five}
+      </Carousel>,
+    );
+    const track = container.querySelector(".sb-carousel-track") as HTMLElement;
+    Object.defineProperty(track, "offsetWidth", { value: 400 });
+    fireEvent.pointerDown(track, { button: 0, clientX: 300, pointerId: 1 });
+    fireEvent.pointerMove(track, { clientX: 200, pointerId: 1 });
+    expect(track).toHaveAttribute("data-dragging", "true");
+    fireEvent.pointerUp(track, { clientX: 200, pointerId: 1 });
+    expect(fn).toHaveBeenLastCalledWith(1);
+    // the click that ends a drag is swallowed once; let that guard expire
+    await new Promise((r) => setTimeout(r, 0));
+  });
+  it("pressing a coverflow neighbour goes to it", () => {
+    const fn = vi.fn();
+    const { container } = render(
+      <Carousel aria-label="P" effect="coverflow" onIndexChange={fn}>
+        {five}
+      </Carousel>,
+    );
+    fireEvent.click(container.querySelectorAll("[data-slide]")[2]);
+    expect(fn).toHaveBeenLastCalledWith(2);
+  });
+  it("thumbnails pick a slide and replace the dots", () => {
+    const fn = vi.fn();
+    render(
+      <Carousel
+        aria-label="P"
+        effect="fade"
+        onIndexChange={fn}
+        thumbnails={["a", "b", "c", "d", "e"].map((t) => (
+          <span key={t}>{t}</span>
+        ))}
+      >
+        {five}
+      </Carousel>,
+    );
+    const thumbs = screen.getAllByRole("button", { name: /Go to slide/ });
+    expect(thumbs).toHaveLength(5);
+    fireEvent.click(thumbs[3]);
+    expect(fn).toHaveBeenLastCalledWith(3);
+    expect(thumbs[3]).toHaveAttribute("aria-current", "true");
+  });
+  it("autoplay advances and pause stops it", () => {
+    vi.useFakeTimers();
+    const fn = vi.fn();
+    render(
+      <Carousel aria-label="P" autoplay={1000} onIndexChange={fn}>
+        {five}
+      </Carousel>,
+    );
+    act(() => vi.advanceTimersByTime(1000));
+    expect(fn).toHaveBeenLastCalledWith(1);
+    fireEvent.click(screen.getByRole("button", { name: "Pause slides" }));
+    fn.mockClear();
+    act(() => vi.advanceTimersByTime(3000));
+    expect(fn).not.toHaveBeenCalled();
+    vi.useRealTimers();
+  });
+  it("keeps the old dots={false}", () => {
+    render(
+      <Carousel aria-label="P" dots={false}>
+        {five}
+      </Carousel>,
+    );
+    expect(screen.queryByRole("button", { name: /Go to slide/ })).toBeNull();
+  });
+  it("has no axe violations in each effect", async () => {
+    for (const effect of ["slide", "fade", "cards", "coverflow"] as const) {
+      const { container, unmount } = render(
+        <Carousel aria-label="P" effect={effect} pagination="dynamic">
+          {five}
+        </Carousel>,
+      );
+      expect(await axeViolations(container)).toEqual([]);
+      unmount();
+    }
   });
 });
 

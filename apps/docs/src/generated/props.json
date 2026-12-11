@@ -1434,22 +1434,42 @@
     },
     {
       "name": "arrows",
-      "type": "boolean",
-      "default": "true",
+      "type": "false | true | \"hover\"",
+      "default": "\"true\"",
       "required": false,
-      "description": "Previous/next arrows. Default true."
+      "description": "Previous/next arrows: `true` (default), `false`, or `\"hover\"` to show them on hover and focus only."
     },
     {
       "name": "autoplay",
       "type": "number",
       "required": false,
-      "description": "Advance every N ms. Pauses on hover, focus and with a pause button."
+      "description": "Advance every N ms. Pauses on hover and focus, and has a pause button."
+    },
+    {
+      "name": "autoplayProgress",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "A ring around the pause button that fills until the next slide. Default true."
+    },
+    {
+      "name": "breakpoints",
+      "type": "Record<number, CarouselBreakpoint>",
+      "required": false,
+      "description": "Settings from a carousel width up, e.g. `{ 640: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }`.\nMeasured on the carousel itself, so it also works in sidebars and cards."
+    },
+    {
+      "name": "centered",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Keep the current slide in the middle (slide effect)."
     },
     {
       "name": "classNames",
       "type": "Partial<Record<CarouselSlot, string>>",
       "required": false,
-      "description": ""
+      "description": "Extra classes for inner parts (`className` styles the outer element)."
     },
     {
       "name": "defaultIndex",
@@ -1463,7 +1483,21 @@
       "type": "boolean",
       "default": "true",
       "required": false,
-      "description": "Dot buttons under the slides. Default true."
+      "description": "`false` hides the pagination, same as `pagination=\"none\"`."
+    },
+    {
+      "name": "effect",
+      "type": "\"slide\" | \"fade\" | \"cards\" | \"coverflow\"",
+      "default": "\"slide\"",
+      "required": false,
+      "description": "`slide` (default): a native scroll-snap track. `fade`: slides cross-fade.\n`cards`: a stack you swipe through. `coverflow`: the current slide in\nfront with its neighbours turned away. The last three follow a drag."
+    },
+    {
+      "name": "freeMode",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Scroll freely without snapping to slides (slide effect)."
     },
     {
       "name": "gap",
@@ -1476,14 +1510,21 @@
       "name": "index",
       "type": "number",
       "required": false,
-      "description": "Current slide (the first visible one)."
+      "description": "Current slide (the first visible one, or the centred one with `centered`)."
     },
     {
       "name": "loop",
       "type": "boolean",
       "default": "false",
       "required": false,
-      "description": "Go back to the start after the last slide."
+      "description": "Go round: after the last slide comes the first."
+    },
+    {
+      "name": "mousewheel",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Scroll wheel and trackpad swipes move one slide at a time."
     },
     {
       "name": "onIndexChange",
@@ -1499,11 +1540,23 @@
       "description": ""
     },
     {
-      "name": "slidesPerView",
-      "type": "number",
-      "default": "1",
+      "name": "pagination",
+      "type": "\"none\" | \"progress\" | \"dots\" | \"dynamic\" | \"fraction\"",
       "required": false,
-      "description": "Slides visible at once. Default 1."
+      "description": "Position indicator under the slides. Default `\"dots\"` (`\"none\"` with `thumbnails`)."
+    },
+    {
+      "name": "slidesPerView",
+      "type": "number | \"auto\"",
+      "default": "\"1\"",
+      "required": false,
+      "description": "Slides visible at once; fractions show a peek of the next one. `\"auto\"` keeps each slide's own width. Default 1."
+    },
+    {
+      "name": "thumbnails",
+      "type": "ReactNode[]",
+      "required": false,
+      "description": "Small previews under the slides, one per slide, that pick it when pressed."
     }
   ],
   "Cascader": [
@@ -1566,7 +1619,7 @@
     },
     {
       "name": "expandTrigger",
-      "type": "\"click\" | \"hover\"",
+      "type": "\"hover\" | \"click\"",
       "default": "\"click\"",
       "required": false,
       "description": "Open the next column on hover instead of click."
@@ -7553,7 +7606,7 @@
     },
     {
       "name": "trigger",
-      "type": "\"click\" | \"hover\"",
+      "type": "\"hover\" | \"click\"",
       "default": "\"click\"",
       "required": false,
       "description": "Open on click (default) or on hover and focus."
@@ -11185,7 +11238,7 @@
     },
     {
       "name": "trigger",
-      "type": "\"click\" | \"hover\" | \"focus\"",
+      "type": "\"hover\" | \"click\" | \"focus\"",
       "default": "\"hover\"",
       "required": false,
       "description": "What opens it: \"hover\" (hover + keyboard focus), \"focus\" only, or \"click\" (toggle)."

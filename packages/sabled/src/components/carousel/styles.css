@@ -12,3 +12,31 @@
     display: none;
   }
 }
+
+/*
+ * Stacked effects (fade, cards, coverflow): each slide moves to its place
+ * with one eased transition; while the track is dragged they follow the
+ * pointer with none. backface-visibility keeps coverflow edges crisp.
+ */
+@layer components {
+  .sb-carousel-stacked {
+    transition:
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 420ms ease,
+      filter 420ms ease;
+    backface-visibility: hidden;
+    will-change: transform, opacity;
+  }
+  [data-dragging] > .sb-carousel-stacked {
+    transition: none;
+  }
+  .sb-carousel-ring {
+    stroke-dashoffset: var(--sb-ring);
+    animation: sb-carousel-ring linear forwards;
+  }
+}
+@keyframes sb-carousel-ring {
+  to {
+    stroke-dashoffset: 0;
+  }
+}

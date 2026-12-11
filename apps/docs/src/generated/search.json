@@ -488,12 +488,40 @@
   ],
   "carousel": [
     {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
       "title": "Basic Usage",
       "id": "basic-usage"
     },
     {
-      "title": "Several per view, autoplay",
-      "id": "several-per-view-autoplay"
+      "title": "Effects",
+      "id": "effects"
+    },
+    {
+      "title": "Pagination",
+      "id": "pagination"
+    },
+    {
+      "title": "Several per view and breakpoints",
+      "id": "several-per-view-and-breakpoints"
+    },
+    {
+      "title": "Centered, free mode and auto width",
+      "id": "centered-free-mode-and-auto-width"
+    },
+    {
+      "title": "Autoplay",
+      "id": "autoplay"
+    },
+    {
+      "title": "Thumbnails gallery",
+      "id": "thumbnails-gallery"
+    },
+    {
+      "title": "Vertical",
+      "id": "vertical"
     },
     {
       "title": "API Reference",

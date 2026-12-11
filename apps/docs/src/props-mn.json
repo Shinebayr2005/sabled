@@ -957,5 +957,19 @@
   "danger for destructive actions.": "Устгах мэт үйлдэлд danger.",
   "e.g. \"image/*,.pdf\"": "ж.нь \"image/*,.pdf\"",
   "h1–h6. Default 2. Sets the document outline; `size` changes only the look.": "h1–h6. Анхдагч 2. Баримтын бүтцийг тогтооно; `size` зөвхөн харагдах байдлыг өөрчилнө.",
-  "object-fit. Default \"cover\".": "object-fit. Анхдагч \"cover\"."
+  "object-fit. Default \"cover\".": "object-fit. Анхдагч \"cover\".",
+  "Previous/next arrows: `true` (default), `false`, or `\"hover\"` to show them on hover and focus only.": "Өмнөх/дараах сум: `true` (анхдагч), `false`, эсвэл зөвхөн hover, focus үед харуулах `\"hover\"`.",
+  "Advance every N ms. Pauses on hover and focus, and has a pause button.": "N ms тутамд шилжинэ. Hover, focus үед зогсох ба түр зогсоох товчтой.",
+  "A ring around the pause button that fills until the next slide. Default true.": "Түр зогсоох товчийг тойрсон, дараагийн slide хүртэл дүүрэх цагираг. Анхдагч true.",
+  "Settings from a carousel width up, e.g. `{ 640: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }`.\nMeasured on the carousel itself, so it also works in sidebars and cards.": "Carousel-ийн тодорхой өргөнөөс дээших тохиргоо, жишээ нь `{ 640: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }`.\nCarousel-ийн өөрийн өргөнөөр хэмжигддэг тул sidebar, card дотор ч ажиллана.",
+  "Keep the current slide in the middle (slide effect).": "Одоогийн slide-ийг голд барина (slide эффект).",
+  "`false` hides the pagination, same as `pagination=\"none\"`.": "`false` бол хуудаслалтыг нууна, `pagination=\"none\"`-тэй адил.",
+  "`slide` (default): a native scroll-snap track. `fade`: slides cross-fade.\n`cards`: a stack you swipe through. `coverflow`: the current slide in\nfront with its neighbours turned away. The last three follow a drag.": "`slide` (анхдагч): браузерын scroll-snap зам. `fade`: slide-ууд зөөлөн солигдоно.\n`cards`: шудардаг овоо. `coverflow`: одоогийн slide урд, хөршүүд нь\nэргэсэн байна. Сүүлийн гурав нь чирэхийг дагана.",
+  "Scroll freely without snapping to slides (slide effect).": "Slide дээр зогсолгүй чөлөөтэй гүйлгэнэ (slide эффект).",
+  "Current slide (the first visible one, or the centred one with `centered`).": "Одоогийн slide (харагдах эхнийх, `centered` үед голд байгаа нь).",
+  "Go round: after the last slide comes the first.": "Тойрно: сүүлийн slide-ийн дараа эхнийх нь ирнэ.",
+  "Scroll wheel and trackpad swipes move one slide at a time.": "Хулганы дугуй, trackpad-аар нэг нэг slide-аар шилжинэ.",
+  "Position indicator under the slides. Default `\"dots\"` (`\"none\"` with `thumbnails`).": "Slide-уудын доорх байрлалын заагч. Анхдагч `\"dots\"` (`thumbnails`-тай үед `\"none\"`).",
+  "Slides visible at once; fractions show a peek of the next one. `\"auto\"` keeps each slide's own width. Default 1.": "Нэг дор харагдах slide-ийн тоо; бутархай бол дараагийнх нь цухуйна. `\"auto\"` slide бүрийн өөрийн өргөнийг хадгална. Анхдагч 1.",
+  "Small previews under the slides, one per slide, that pick it when pressed.": "Slide-уудын доорх жижиг урьдчилсан зургууд, slide бүрт нэг, дарахад тэр slide-ийг сонгоно."
 }

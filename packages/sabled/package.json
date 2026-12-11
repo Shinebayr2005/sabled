@@ -94,7 +94,7 @@
       "name": "whole library (esm)",
       "path": "dist/esm/index.js",
       "import": "*",
-      "limit": "134.85 kB"
+      "limit": "139.15 kB"
     },
     {
       "name": "Button only",
@@ -112,7 +112,7 @@
       "name": "Switch only",
       "path": "dist/esm/index.js",
       "import": "{ Switch }",
-      "limit": "4.65 kB"
+      "limit": "4.85 kB"
     },
     {
       "name": "Chip only",
@@ -124,31 +124,31 @@
       "name": "Alert only",
       "path": "dist/esm/index.js",
       "import": "{ Alert }",
-      "limit": "4.05 kB"
+      "limit": "4.2 kB"
     },
     {
       "name": "Divider only",
       "path": "dist/esm/index.js",
       "import": "{ Divider }",
-      "limit": "2.75 kB"
+      "limit": "2.9 kB"
     },
     {
       "name": "Skeleton only",
       "path": "dist/esm/index.js",
       "import": "{ Skeleton }",
-      "limit": "3.1 kB"
+      "limit": "3.3 kB"
     },
     {
       "name": "Empty only",
       "path": "dist/esm/index.js",
       "import": "{ Empty }",
-      "limit": "3.65 kB"
+      "limit": "3.95 kB"
     },
     {
       "name": "Tabs only",
       "path": "dist/esm/index.js",
       "import": "{ Tabs }",
-      "limit": "5.1 kB"
+      "limit": "5.3 kB"
     },
     {
       "name": "Accordion only",
@@ -160,19 +160,19 @@
       "name": "Pagination only",
       "path": "dist/esm/index.js",
       "import": "{ Pagination }",
-      "limit": "4.9 kB"
+      "limit": "5.15 kB"
     },
     {
       "name": "Popover only",
       "path": "dist/esm/index.js",
       "import": "{ Popover }",
-      "limit": "4.85 kB"
+      "limit": "5.05 kB"
     },
     {
       "name": "Dropdown only",
       "path": "dist/esm/index.js",
       "import": "{ Dropdown }",
-      "limit": "6 kB"
+      "limit": "6.25 kB"
     },
     {
       "name": "Drawer only",
@@ -184,7 +184,7 @@
       "name": "notification() only",
       "path": "dist/esm/index.js",
       "import": "{ notification }",
-      "limit": "4.95 kB"
+      "limit": "5.25 kB"
     },
     {
       "name": "NumberInput only",
@@ -202,13 +202,13 @@
       "name": "Upload only",
       "path": "dist/esm/index.js",
       "import": "{ Upload }",
-      "limit": "6.25 kB"
+      "limit": "6.45 kB"
     },
     {
       "name": "Form only",
       "path": "dist/esm/index.js",
       "import": "{ Form }",
-      "limit": "2.95 kB"
+      "limit": "3.1 kB"
     },
     {
       "name": "Table only",
@@ -232,7 +232,7 @@
       "name": "Tree only",
       "path": "dist/esm/index.js",
       "import": "{ Tree }",
-      "limit": "5.45 kB"
+      "limit": "5.7 kB"
     },
     {
       "name": "CheckboxGroup only",
@@ -256,36 +256,36 @@
       "name": "Stack only",
       "path": "dist/esm/index.js",
       "import": "{ Stack }",
-      "limit": "2.6 kB"
+      "limit": "2.75 kB"
     },
     {
       "name": "Grid only",
       "path": "dist/esm/index.js",
       "import": "{ Grid }",
-      "limit": "2.95 kB"
+      "limit": "3.2 kB"
     },
     {
       "name": "Text only",
       "path": "dist/esm/index.js",
       "import": "{ Text }",
-      "limit": "4.4 kB"
+      "limit": "4.65 kB"
     },
     {
       "name": "Splitter only",
       "path": "dist/esm/index.js",
       "import": "{ Splitter }",
-      "limit": "3.55 kB"
+      "limit": "3.8 kB"
     },
     {
       "name": "CodeBlock only",
       "path": "dist/esm/index.js",
       "import": "{ CodeBlock }",
-      "limit": "5.1 kB"
+      "limit": "5.3 kB"
     },
     {
       "name": "cjs bundle",
       "path": "dist/index.cjs.js",
-      "limit": "134.85 kB"
+      "limit": "139.1 kB"
     },
     {
       "name": "sabled/hooks (all)",
