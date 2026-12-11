@@ -1,5 +1,70 @@
 # sabled
 
+## 0.7.0
+
+### Minor Changes
+
+- c8db91c: Over 100 components: every component from Waves A to D of the roadmap ships in this release, each with forwardRef, `classNames`, SSR support, axe checks in light and dark, and a docs page.
+
+  - Layout and typography: Stack, Flex, Grid, Container, Center, Space, AspectRatio, ScrollArea, Splitter, Affix, AppShell, Masonry, Text, Heading, Link, Kbd, Code, Blockquote, Mark, List, VisuallyHidden.
+  - Buttons and form: CloseButton, CopyButton, Toggle, ToggleGroup, SegmentedControl, FloatButton, SearchInput, PinInput, TagsInput, Editable, Rating, Combobox, Autocomplete, Mentions, TreeSelect, Cascader, Transfer, TimePicker, DateRangePicker, DateTimePicker, MonthPicker, YearPicker, ColorPicker, ColorInput, AngleSlider, Dropzone, FileButton, SignaturePad.
+  - Data display: StatCard, Sparkline, BarList, DonutChart, VirtualList, InfiniteScroll, SortableList, Descriptions, Statistic, Countdown, Timeline, Image, ImageGroup, Lightbox, Carousel, EventCalendar, QRCode, Marquee, Watermark. Charts share a palette checked for colour-blind separation (`--sb-series-1..8`) and include data tables for screen readers.
+  - Navigation: Breadcrumbs, Navbar, Sidebar, Menu, NavLink, Anchor, CommandPalette, ContextMenu, Menubar, Burger, Stepper.
+  - Feedback and overlay: Banner, Result, Popconfirm, AlertDialog, HoverCard, LoadingOverlay, Overlay, CircularProgress, RingProgress, Meter, Sheet, Tour.
+  - Utility: Collapse, Transition, Portal, FocusTrap, ClickOutside, ThemeToggle, Highlight, Truncate, Spoiler, Toolbar, Pill, NumberFormatter, RelativeTime, ErrorBoundary.
+  - Empty has eight built-in `preset` pictures.
+  - Message has a Sonner-style `stack` mode.
+  - New `sabled/hooks` entry (also exported from `sabled`): useDisclosure, useMediaQuery, useReducedMotion, useDebouncedValue, useDebouncedCallback, useThrottledCallback, useLocalStorage, useHotkeys, useClickOutside, useIntersection, useResizeObserver, usePagination, plus the hooks the components use (useControllable, useFocusTrap, useDismiss, useFloating, usePresence, useLatest, useClipboard).
+
+  Fixes:
+
+  - Message at a bottom position puts the newest message at the edge, as top positions do.
+  - Coloured text no longer gets darker in dark mode (the colour scale flips there). Link `color="primary"` uses step 700, keeping 4.5:1 contrast on dark cards.
+
+- 915dbf3: Select, fields, calendar and chart polish.
+
+  - `<Select native>` renders the browser's own select with the same field look (system picker on phones, optgroups from `group`). `NativeSelect` is deprecated in its favour.
+  - Input, Textarea, Select, DatePicker and NumberInput share one variant set: `filled`, `faded`, `outlined`, `underlined` and `borderless`.
+  - Calendar, DatePicker and DateRangePicker: press the month title to pick a month, then a year, so a date years back is a few presses away.
+  - AppShell gains `height` and sticky columns: the header and sidebar stay in place while the content scrolls. Sidebar puts its collapse toggle on the edge and centres the collapsed rail.
+  - TreeSelect in single mode opens a parent on press instead of picking it; `selectableParents` opts back in. Tree gains `selectBranches`.
+  - DonutChart (`variant` donut, pie or semi), BarList (`variant` tinted or line, `showPercent`) and Sparkline (`variant` area, line or bar, `curve="smooth"`) take a `palette` and animate in. DonutChart no longer clips the hovered slice.
+  - TagsInput tags stay visible on the field's hover colour; AngleSlider text can't be selected while dragging; nested Menu and NavLink items open with a height animation; hover states in Cascader, TimePicker, Pill and SignaturePad ease instead of snapping.
+
+### Patch Changes
+
+- 53e513a: Fixes found while building a real admin dashboard with sabled:
+
+  - Dark mode: light shades (`bg-danger-50` and friends) now mix towards the dark surface instead of black, so they no longer look darker than the panel they sit on. Invalid and coloured filled fields use a see-through tint, so the error shows in the field, not only in the text under it.
+  - `notification` with an `action` (e.g. "Undo") stays 10 s by default instead of 4.5 s, so there is time to reach the button. An explicit `duration` still wins.
+  - Steps (horizontal) stayed vertical in apps whose own Tailwind sheet has `.flex-col`; responsive classes now use split ranges (`max-sm:` / `sm:`). Same fix for Modal `placement="top"`.
+  - Tabs (vertical), RadioGroup and the notification stacks no longer put two classes for the same property on one element.
+  - `SelectOption` is exported, so option lists can be typed.
+
+- 599c643: Motion and form-control polish:
+
+  - Popover, Dropdown, Select, DatePicker and Tooltip animate out as well as in, and follow their trigger while the page scrolls instead of catching up afterwards. Tooltip flips to the other side when there is no room.
+  - Select: `searchable` types into the field itself (no second input in the list); a `loading` Select can't be opened or picked from.
+  - Checkbox has its own box with a drawn-in tick and an indeterminate dash, and the label is centred on it. Table row selection uses it too, with a matching radio for `selectionMode="single"`.
+  - Switch: thumb icons and the loading ring stay visible in dark mode; the track grows to fit its text.
+  - Radio: the label sits closer to the control.
+  - Message: `showProgress` is a thin bar that runs and pauses on hover; `action` renders as a small button. `bordered` is deprecated, use `variant="outlined"`.
+  - Skeleton: `circle` is deprecated, use `radius="full"` with a square size.
+  - Tabs keep their indicator in place when `fullWidth` changes, and the list only spans the row with `fullWidth`. Pagination slides the active page highlight. Tree rows grow and fold when opened and closed.
+  - Textarea follows the resize handle without lag. Upload in picture mode shows thumbnails at a usable size, including for images added while the list was in text mode.
+
+- f1135ad: Fixes found while building a second example app (projects, wizard, tour):
+
+  - `fullWidth` fields (Input, Textarea, DateRangePicker and the other framed fields) no longer add `w-full` when you pass your own `w-*` class, so `className="w-72"` works.
+  - AvatarGroup takes its size from the avatars inside when `size` isn't set, and overlaps them by the right amount for each size.
+  - Menu and NavLink items without `href` render a `<button>`, so they can be reached with Tab and picked with Enter.
+  - AppShell renders its sidebar as an `<aside>` (labelled "Sidebar"), so a `<nav>` inside it, such as Menu, stays the page's main navigation landmark.
+  - Modal: the header and footer use the panel colour instead of a faint gradient, and the open and close motion takes 200 ms instead of 300–400 ms.
+  - `Select native` is as tall as the other fields in the same row.
+  - Deprecation warnings from Dropdown and Table name the component you used, not an internal one.
+  - BarList has a new look: every row gets a faint track so short bars still read, bars fill with a soft gradient, link rows show an arrow on hover, and values and tracks line up in one column across rows.
+  - DonutChart, Sparkline and StatCard match the new BarList: the DonutChart legend lines up value and share in columns (bottom legends show the share), bar sparklines fade towards the base, the last point has a soft halo, and StatCard puts the sparkline beside the number with the change on its own line, so nothing wraps in narrow cards.
+
 ## 0.6.0
 
 ### Minor Changes
