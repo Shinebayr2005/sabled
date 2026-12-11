@@ -234,6 +234,28 @@ const SearchDialog = ({
 
   const optionId = (i: number) => `${listId}-${i}`;
 
+  // keys work wherever focus ended up in the dialog (a click on a heading or
+  // the scrollbar takes it off the input): Esc closes, the rest go to the input
+  const keyRef = useRef(onKeyDown);
+  useEffect(() => {
+    keyRef.current = onKeyDown;
+  });
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      const input = inputRef.current;
+      if (!input || e.target === input || e.defaultPrevented) return;
+      if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        input.focus(); // the typed letter lands in the input
+        return;
+      }
+      keyRef.current(e as unknown as React.KeyboardEvent);
+      if (e.key !== "Escape") input.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
     <div
       className="search-root fixed inset-0 z-[70] flex items-start justify-center px-4 pt-[12vh]"
@@ -251,6 +273,10 @@ const SearchDialog = ({
         role="dialog"
         aria-modal="true"
         aria-label={t("search.label")}
+        // a press inside the panel keeps the input focused (options still get their click)
+        onMouseDown={(e) => {
+          if (e.target !== inputRef.current) e.preventDefault();
+        }}
         className="search-panel relative flex max-h-[min(36rem,76vh)] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-line bg-panel shadow-2xl"
       >
         <div className="flex items-center gap-3 border-b border-line px-4">
