@@ -4,3 +4,65 @@
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "./";
 @source "../../utils/listbox.tsx";
+
+.sb-transfer {
+  container: sb-transfer / inline-size;
+  overflow-wrap: anywhere;
+}
+.sb-transfer-actions:dir(rtl) svg {
+  rotate: 180deg;
+}
+.sb-transfer input[type="search"]:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+.sb-transfer-list {
+  height: var(--sb-transfer-height);
+}
+@container sb-transfer (width < 26rem) {
+  .sb-transfer > section,
+  .sb-transfer > .sb-transfer-actions {
+    flex-basis: 100%;
+  }
+  .sb-transfer > section > ul {
+    height: auto;
+    min-height: min(4.5rem, var(--sb-transfer-height));
+    max-height: min(10rem, var(--sb-transfer-height));
+  }
+  .sb-transfer-actions {
+    flex-direction: row;
+  }
+  .sb-transfer-actions button svg {
+    rotate: 90deg;
+  }
+  .sb-transfer li > label {
+    width: 100%;
+    min-height: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sb-transfer-actions svg {
+    transition: rotate 160ms ease-out;
+  }
+  .sb-transfer-actions button {
+    transition:
+      opacity 150ms,
+      background-color 150ms,
+      transform 120ms;
+  }
+  .sb-transfer-actions button:active {
+    transform: scale(0.96);
+  }
+  .sb-transfer li {
+    transition: background-color 150ms;
+    animation: sb-transfer-enter 160ms ease-out;
+  }
+}
+@keyframes sb-transfer-enter {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}

@@ -153,7 +153,7 @@ const Image = forwardRef<HTMLImageElement, ImageProps>(
     return (
       <span
         className={cx(
-          "sb relative inline-block overflow-hidden bg-default-100 align-middle",
+          "sb relative inline-block max-w-full overflow-hidden bg-default-100 align-middle",
           radii[radius],
           wrapperClassName,
         )}

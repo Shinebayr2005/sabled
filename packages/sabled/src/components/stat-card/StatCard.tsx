@@ -60,8 +60,8 @@ const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
             </span>
           )}
         </div>
-        <div className="flex items-end justify-between gap-4">
-          <span className="min-w-0 text-3xl leading-none font-semibold tracking-tight tabular-nums">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <span className="min-w-0 [overflow-wrap:anywhere] text-3xl leading-none font-semibold tracking-tight tabular-nums">
             {value}
           </span>
           {trend && trend.length > 1 && (

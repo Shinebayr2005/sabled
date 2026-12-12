@@ -1,6 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useRef, useState } from "react";
+import { useResizeObserver } from "../../hooks/useObservers";
 import { cx } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
@@ -95,6 +96,15 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
       sel && sel.getMonth() === shown.getMonth() ? day(sel) : shown,
     );
     const grid = useRef<HTMLTableElement>(null);
+    const { ref: measure, width } = useResizeObserver<HTMLTableElement>();
+    const gridRef = React.useCallback(
+      (node: HTMLTableElement | null) => {
+        grid.current = node;
+        measure(node);
+      },
+      [measure],
+    );
+    const compact = width > 0 && width < 560;
     const moved = useRef(false);
     useEffect(() => {
       if (!moved.current) return;
@@ -118,6 +128,10 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
       (_, i) => new Date(start.getFullYear(), start.getMonth(), start.getDate() + i),
     );
     const title = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(first);
+    const selectedEvents =
+      sel && sel.getMonth() === first.getMonth() && sel.getFullYear() === first.getFullYear()
+        ? byDay.get(keyOf(sel))
+        : undefined;
     const wdShort = new Intl.DateTimeFormat(locale, { weekday: "short" });
     const wdLong = new Intl.DateTimeFormat(locale, { weekday: "long" });
     const full = new Intl.DateTimeFormat(locale, {
@@ -144,13 +158,21 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
     return (
       <div
         ref={ref}
-        className={cx("sb flex flex-col gap-3 text-sm", className, classNames?.base)}
+        data-compact={compact || undefined}
+        className={cx(
+          "sb sb-event-calendar flex min-w-0 flex-col gap-3 text-sm",
+          className,
+          classNames?.base,
+        )}
         {...props}
       >
         <div className={cx("flex items-center gap-2", classNames?.header)}>
           <h2
             aria-live="polite"
-            className="my-0 ms-0 me-auto text-lg font-semibold text-foreground"
+            className={cx(
+              "my-0 ms-0 me-auto font-semibold text-foreground",
+              compact ? "text-sm" : "text-lg",
+            )}
           >
             {title}
           </h2>
@@ -174,7 +196,7 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
           </button>
         </div>
         <table
-          ref={grid}
+          ref={gridRef}
           role="grid"
           aria-label={title}
           className={cx(
@@ -263,39 +285,59 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
                         <span aria-hidden>{d.getDate()}</span>
                         <span className="sr-only">{full.format(d)}</span>
                       </span>
-                      <span className="flex flex-col gap-0.5">
-                        {evs.slice(0, maxEvents).map((ev, i) => {
-                          const cls = cx(
-                            "relative block w-full truncate rounded-md py-0.5 ps-2.5 pe-1 text-start text-xs font-medium before:absolute before:inset-y-1 before:start-1 before:w-0.5 before:rounded-full",
-                            chip[ev.color ?? "primary"],
-                            classNames?.event,
-                          );
-                          return onEventClick ? (
-                            <button
-                              key={ev.key ?? i}
-                              type="button"
-                              tabIndex={-1}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                onEventClick(ev);
-                              }}
-                              className={cx(cls, "hover:brightness-95")}
-                            >
-                              {ev.title}
-                            </button>
-                          ) : (
-                            <span key={ev.key ?? i} className={cls}>
-                              {ev.title}
+                      {compact ? (
+                        <span className="flex justify-center gap-0.5">
+                          {evs.slice(0, Math.min(3, maxEvents)).map((event, i) => (
+                            <span
+                              key={event.key ?? i}
+                              aria-hidden
+                              className={cx(
+                                "size-1.5 overflow-hidden rounded-full before:block before:size-full",
+                                chip[event.color ?? "primary"],
+                              )}
+                            />
+                          ))}
+                          {evs.length > 0 && (
+                            <span className="sr-only">
+                              {evs.length} {evs.length === 1 ? "event" : "events"}
                             </span>
-                          );
-                        })}
-                        {evs.length > maxEvents && (
-                          <span className="ps-1 text-xs font-medium text-default-600">
-                            +{evs.length - maxEvents} more
-                          </span>
-                        )}
-                        {renderCell?.(d)}
-                      </span>
+                          )}
+                        </span>
+                      ) : (
+                        <span className="flex flex-col gap-0.5">
+                          {evs.slice(0, maxEvents).map((ev, i) => {
+                            const cls = cx(
+                              "relative block w-full truncate rounded-md py-0.5 ps-2.5 pe-1 text-start text-xs font-medium before:absolute before:inset-y-1 before:start-1 before:w-0.5 before:rounded-full",
+                              chip[ev.color ?? "primary"],
+                              classNames?.event,
+                            );
+                            return onEventClick ? (
+                              <button
+                                key={ev.key ?? i}
+                                type="button"
+                                tabIndex={-1}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  onEventClick(ev);
+                                }}
+                                className={cx(cls, "hover:brightness-95")}
+                              >
+                                {ev.title}
+                              </button>
+                            ) : (
+                              <span key={ev.key ?? i} className={cls}>
+                                {ev.title}
+                              </span>
+                            );
+                          })}
+                          {evs.length > maxEvents && (
+                            <span className="ps-1 text-xs font-medium text-default-600">
+                              +{evs.length - maxEvents} more
+                            </span>
+                          )}
+                        </span>
+                      )}
+                      {renderCell?.(d)}
                     </td>
                   );
                 })}
@@ -303,6 +345,32 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
             ))}
           </tbody>
         </table>
+        {compact && sel && selectedEvents && (
+          <div aria-live="polite" className="flex min-w-0 flex-col gap-1.5">
+            <strong className="text-xs font-medium text-default-600">{full.format(sel)}</strong>
+            {selectedEvents.map((ev, i) => {
+              const cls = cx(
+                "relative w-full rounded-lg px-3 py-2 text-start text-sm font-medium [overflow-wrap:anywhere] before:absolute before:inset-y-2 before:start-1 before:w-0.5 before:rounded-full",
+                chip[ev.color ?? "primary"],
+                classNames?.event,
+              );
+              return onEventClick ? (
+                <button
+                  type="button"
+                  key={ev.key ?? i}
+                  className={cls}
+                  onClick={() => onEventClick(ev)}
+                >
+                  {ev.title}
+                </button>
+              ) : (
+                <div key={ev.key ?? i} className={cls}>
+                  {ev.title}
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     );
   },

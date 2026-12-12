@@ -3,3 +3,62 @@
 @reference "../../styles/theme.css";
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "./";
+
+/* Keep explicit horizontal steps in one row, with labels below the indicators. */
+@container steps (width < 40rem) {
+  .sb-steps-row > ol {
+    flex-direction: row;
+  }
+  .sb-steps-row > ol > li {
+    flex: 1 1 0;
+    min-width: 0;
+    --sb-step-radius: 1rem;
+  }
+  .sb-steps-row[data-size="sm"] > ol > li {
+    --sb-step-radius: 0.75rem;
+  }
+  .sb-steps-row .sb-step-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.25rem;
+    padding-inline: 2px;
+    overflow-wrap: anywhere;
+  }
+  .sb-steps-row .sb-step-content > span:last-child {
+    max-width: 100%;
+  }
+  .sb-steps-row .sb-step-title {
+    font-size: 0.75rem;
+  }
+  .sb-steps-row > ol > li > .sb-step-line {
+    position: absolute;
+    inset-block-start: calc(var(--sb-step-radius) - 1px);
+    inset-inline-start: calc(50% + var(--sb-step-radius) + 0.25rem);
+    width: max(0px, calc(100% - 2 * var(--sb-step-radius) - 0.5rem));
+    height: 2px;
+    margin: 0;
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  nav[data-orientation="horizontal"] > ol > li > .sb-step-content {
+    animation: sb-step-row 160ms ease-out;
+  }
+  nav[data-orientation="vertical"] > ol > li > .sb-step-content {
+    animation: sb-step-column 160ms ease-out;
+  }
+}
+@keyframes sb-step-row {
+  from {
+    opacity: 0.6;
+    transform: translateY(3px);
+  }
+}
+@keyframes sb-step-column {
+  from {
+    opacity: 0.6;
+    transform: translateX(3px);
+  }
+}

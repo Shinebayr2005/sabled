@@ -48,7 +48,7 @@ const LoadingOverlay = forwardRef<HTMLDivElement, LoadingOverlayProps>(
         data-state={p.state}
         className={cx(
           "sb sb-loading-overlay inset-0 flex flex-col items-center justify-center gap-3 bg-background/60",
-          fixed ? "fixed" : "absolute",
+          fixed ? "fixed" : "absolute rounded-[inherit]",
           blur && "backdrop-blur-[2px]",
           className,
         )}

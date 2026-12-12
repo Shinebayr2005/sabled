@@ -144,7 +144,7 @@ const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
         aria-disabled={disabled || undefined}
         onKeyDown={onKey}
         className={cx(
-          "sb relative isolate items-center bg-default-100 p-1",
+          "sb relative isolate min-w-0 max-w-full items-center bg-default-100 p-1",
           fullWidth ? "flex w-full" : "inline-flex",
           round,
           disabled && "opacity-50",
@@ -176,7 +176,7 @@ const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
               disabled={off}
               onClick={() => pick(it.value)}
               className={cx(
-                "sb-press inline-flex items-center justify-center font-medium whitespace-nowrap text-default-600 transition-colors duration-200 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50",
+                "sb-press inline-flex min-w-0 items-center justify-center font-medium whitespace-nowrap text-default-600 transition-colors duration-200 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50",
                 sizes[size],
                 radius === "full" ? "rounded-full" : "rounded-md",
                 fullWidth && "flex-1",

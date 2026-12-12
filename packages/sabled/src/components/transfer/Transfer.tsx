@@ -28,7 +28,7 @@ export interface TransferProps extends Omit<
   /** Search fields above each list. */
   searchable?: boolean;
   filter?: (option: ListOption, query: string) => boolean;
-  /** List height in px. Default 240. */
+  /** List height in px. Default 240. Capped at 10rem in narrow containers. */
   height?: number;
   disabled?: boolean;
   renderItem?: (option: ListOption) => React.ReactNode;
@@ -112,7 +112,10 @@ function Pane({
           </label>
         </div>
       )}
-      <ul className="overflow-auto p-1" style={{ height }}>
+      <ul
+        className="sb-transfer-list overflow-auto p-1"
+        style={{ "--sb-transfer-height": height + "px" } as React.CSSProperties}
+      >
         {shown.length === 0 && (
           <li className="flex h-full items-center justify-center text-sm text-default-400">
             {q ? "No results" : "Empty"}
@@ -154,7 +157,7 @@ function Pane({
 }
 
 /**
- * Two lists side by side: tick items and move them across. For picking
+ * Two lists that stack in narrow containers: tick items and move them across. For picking
  * permissions, columns or team members from a long list.
  */
 const Transfer = forwardRef<HTMLDivElement, TransferProps>(
@@ -204,7 +207,7 @@ const Transfer = forwardRef<HTMLDivElement, TransferProps>(
     return (
       <div
         ref={ref}
-        className={cx("sb flex w-full items-stretch gap-3 max-sm:flex-col", className)}
+        className={cx("sb sb-transfer flex w-full flex-wrap items-stretch gap-3", className)}
         {...props}
       >
         <Pane
@@ -219,7 +222,7 @@ const Transfer = forwardRef<HTMLDivElement, TransferProps>(
           renderItem={renderItem}
           onMoveOne={(v) => toRight([v])}
         />
-        <div className="flex items-center justify-center gap-2 sm:flex-col">
+        <div className="sb-transfer-actions flex flex-col items-center justify-center gap-2">
           <button
             type="button"
             className={btn}
@@ -230,7 +233,7 @@ const Transfer = forwardRef<HTMLDivElement, TransferProps>(
             disabled={disabled || leftPick.length === 0}
             onClick={() => toRight(leftPick)}
           >
-            <Icon name="chevronRight" size={16} className="max-sm:rotate-90 rtl:rotate-180" />
+            <Icon name="chevronRight" size={16} />
           </button>
           <button
             type="button"
@@ -242,7 +245,7 @@ const Transfer = forwardRef<HTMLDivElement, TransferProps>(
             disabled={disabled || rightPick.length === 0}
             onClick={() => toLeft(rightPick)}
           >
-            <Icon name="chevronLeft" size={16} className="max-sm:rotate-90 rtl:rotate-180" />
+            <Icon name="chevronLeft" size={16} />
           </button>
         </div>
         <Pane

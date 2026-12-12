@@ -111,10 +111,12 @@ const Splitter = forwardRef<HTMLDivElement, SplitterProps>(
         setDragging(null);
         window.removeEventListener("pointermove", move);
         window.removeEventListener("pointerup", up);
+        window.removeEventListener("pointercancel", up);
         onResizeEnd?.(latest.current);
       };
       window.addEventListener("pointermove", move);
       window.addEventListener("pointerup", up);
+      window.addEventListener("pointercancel", up);
     };
 
     const onKey = (i: number) => (e: React.KeyboardEvent) => {

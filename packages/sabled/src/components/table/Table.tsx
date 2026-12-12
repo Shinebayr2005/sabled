@@ -241,7 +241,7 @@ function Table<T extends object>({
         <table
           aria-label={caption ? undefined : ariaLabel}
           aria-busy={isLoading || undefined}
-          className={cx("w-full border-collapse text-small", classNames?.table)}
+          className={cx("sb-table w-full border-collapse text-small", classNames?.table)}
         >
           {caption && (
             <caption className="px-4 pb-1 pt-3 text-start font-semibold text-foreground">
@@ -418,6 +418,7 @@ function Table<T extends object>({
                     {columns.map((col) => (
                       <td
                         key={col.key}
+                        data-column-label={typeof col.title === "string" ? col.title : undefined}
                         style={columnStyle(col)}
                         className={cx(
                           "text-foreground",

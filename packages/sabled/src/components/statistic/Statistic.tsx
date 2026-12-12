@@ -85,7 +85,12 @@ const Statistic = forwardRef<HTMLDivElement, StatisticProps>(
       }),
       ...formatOptions,
     });
-    const text = num === null ? value : fmt.format(shown ?? num);
+    // Keep whole-number metrics stable while the count animates.
+    const display =
+      num !== null && Number.isInteger(num) && precision === undefined && !formatOptions
+        ? Math.round(shown ?? num)
+        : (shown ?? num);
+    const text = display === null ? value : fmt.format(display);
     const good = trend !== undefined && (invertTrend ? trend < 0 : trend > 0);
     return (
       <div

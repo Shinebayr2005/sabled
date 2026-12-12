@@ -3,3 +3,23 @@
 @reference "../../styles/theme.css";
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "./";
+
+.sb-event-calendar[data-compact] table :is(th, td) {
+  text-align: center;
+}
+.sb-event-calendar[data-compact] th > span {
+  padding-inline: 0;
+}
+.sb-event-calendar[data-compact] td {
+  height: 3.25rem;
+  padding: 0.375rem 0;
+}
+.sb-event-calendar[data-compact] td[aria-selected="true"] {
+  background: color-mix(in oklab, var(--color-primary) 10%, var(--color-content1));
+}
+.sb-event-calendar[data-compact] > div:first-child {
+  gap: 0.25rem;
+}
+.sb-event-calendar[data-compact] > div:first-child > button {
+  flex-shrink: 0;
+}

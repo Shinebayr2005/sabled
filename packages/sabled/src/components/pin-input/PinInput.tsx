@@ -131,7 +131,7 @@ const PinInput = forwardRef<HTMLDivElement, PinInputProps>(
         labelId={`${id}-l`}
         helperId={`${id}-h`}
         fullWidth={false}
-        className={className}
+        className={cx("min-w-0 max-w-full", className)}
       >
         <div
           ref={root}
@@ -199,7 +199,7 @@ const PinInput = forwardRef<HTMLDivElement, PinInputProps>(
                   }
                 }}
                 className={cx(
-                  "sb text-center font-semibold tabular-nums transition-[background-color,border-color,box-shadow] duration-150 outline-none placeholder:text-default-300 disabled:cursor-not-allowed disabled:opacity-50",
+                  "sb min-w-0 text-center font-semibold tabular-nums transition-[background-color,border-color,box-shadow] duration-150 outline-none placeholder:text-default-300 disabled:cursor-not-allowed disabled:opacity-50",
                   box[size],
                   fieldClasses(tone, variant, !!c),
                   variant !== "underlined" && fieldRadius[radius],

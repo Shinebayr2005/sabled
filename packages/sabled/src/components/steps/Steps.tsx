@@ -27,7 +27,7 @@ export interface StepsProps {
   onChange?: (index: number) => void;
   /** State of the current step: `error` marks it red, `finish` marks it done. */
   status?: "process" | "error" | "finish";
-  /** `horizontal` stacks vertically on narrow screens. */
+  /** Explicit orientation is preserved. Omit it to stack on narrow screens. */
   orientation?: "horizontal" | "vertical";
   size?: "sm" | "md";
   /** Names the list for screen readers. */
@@ -76,7 +76,7 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
     defaultCurrent = 0,
     onChange,
     status = "process",
-    orientation = "horizontal",
+    orientation,
     size = "md",
     "aria-label": ariaLabel = "Progress",
     className,
@@ -92,13 +92,25 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
     i < current ? "finish" : i > current ? "wait" : status;
 
   return (
-    <nav ref={ref} aria-label={ariaLabel} className={cx("sb w-full", className, classNames?.base)}>
+    <nav
+      ref={ref}
+      data-orientation={orientation}
+      data-size={size}
+      aria-label={ariaLabel}
+      className={cx(
+        "sb w-full",
+        !vertical && "@container/steps",
+        orientation === "horizontal" && "sb-steps-row",
+        className,
+        classNames?.base,
+      )}
+    >
       <ol
         className={cx(
           "m-0 flex list-none p-0",
-          // responsive pairs never overlap (max-sm: / sm:), so an app's own
-          // .flex-col or .w-0.5 can't override the sm: half
-          vertical ? "flex-col" : "max-sm:flex-col sm:flex-row sm:gap-3",
+          vertical
+            ? "flex-col"
+            : "@max-[40rem]/steps:flex-col @[40rem]/steps:flex-row @[40rem]/steps:gap-3",
         )}
       >
         {items.map((item, i) => {
@@ -113,8 +125,8 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
                 "relative flex",
                 vertical
                   ? "flex-col"
-                  : "max-sm:flex-col sm:min-w-0 sm:flex-row sm:items-start sm:gap-3",
-                !last && !vertical && "sm:flex-1",
+                  : "@max-[40rem]/steps:flex-col @[40rem]/steps:min-w-0 @[40rem]/steps:flex-row @[40rem]/steps:items-start @[40rem]/steps:gap-3",
+                !last && !vertical && "@[40rem]/steps:flex-1",
                 classNames?.item,
               )}
             >
@@ -128,7 +140,7 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
                   : {})}
                 aria-current={i === current ? "step" : undefined}
                 className={cx(
-                  "group flex min-w-0 items-start gap-3 rounded-lg text-start outline-none",
+                  "sb-step-content group flex min-w-0 items-start gap-3 rounded-lg text-start outline-none",
                   onChange && "focus-visible:ring-2 focus-visible:ring-focus",
                   clickable && "cursor-pointer",
                   !!item.disabled && "cursor-not-allowed opacity-50",
@@ -148,7 +160,7 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
                 <span className={cx("flex min-w-0 flex-col", size === "sm" ? "pt-0.5" : "pt-1")}>
                   <span
                     className={cx(
-                      "font-medium leading-5",
+                      "sb-step-title font-medium leading-5",
                       size === "sm" ? "text-tiny" : "text-small",
                       state === "error"
                         ? "text-danger-600"
@@ -178,17 +190,17 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
                 <span
                   aria-hidden
                   className={cx(
-                    "shrink-0 rounded-full transition-colors",
+                    "sb-step-line shrink-0 rounded-full transition-colors",
                     i < current ? "bg-primary" : "bg-default-200",
                     // vertical: a line under the circle; horizontal: fills the gap to the
                     // next step, level with the circles' centres (from sm up)
                     vertical
                       ? cx("my-1 min-h-6 w-0.5", size === "sm" ? "ms-[11px]" : "ms-[15px]")
                       : cx(
-                          "max-sm:my-1 max-sm:min-h-6 max-sm:w-0.5 sm:h-0.5 sm:min-w-6 sm:flex-1",
+                          "@max-[40rem]/steps:my-1 @max-[40rem]/steps:min-h-6 @max-[40rem]/steps:w-0.5 @[40rem]/steps:h-0.5 @[40rem]/steps:min-w-6 @[40rem]/steps:flex-1",
                           size === "sm"
-                            ? "max-sm:ms-[11px] sm:mt-[11px]"
-                            : "max-sm:ms-[15px] sm:mt-[15px]",
+                            ? "@max-[40rem]/steps:ms-[11px] @[40rem]/steps:mt-[11px]"
+                            : "@max-[40rem]/steps:ms-[15px] @[40rem]/steps:mt-[15px]",
                         ),
                     classNames?.connector,
                   )}

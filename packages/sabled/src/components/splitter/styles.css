@@ -30,3 +30,12 @@
 .sb-splitter-handle:focus-visible::after {
   opacity: 1;
 }
+
+@media (pointer: coarse) {
+  [data-orientation="horizontal"] > .sb-splitter-handle::before {
+    inset: 0 -12px;
+  }
+  [data-orientation="vertical"] > .sb-splitter-handle::before {
+    inset: -12px 0;
+  }
+}
