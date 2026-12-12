@@ -23,6 +23,7 @@ try {
   if (
     button.code.includes("sb-plot-body") ||
     button.code.includes("sb-data-table") ||
+    button.code.includes("sb-business") ||
     button.code.includes("No chart SVG found")
   )
     throw Error("unused styles");
