@@ -1,0 +1,62 @@
+@layer components {
+  .sb-plot {
+    min-width: 0;
+    width: 100%;
+    font-size: 12px;
+    color: var(--color-foreground);
+  }
+  .sb-plot-body {
+    position: relative;
+    border-radius: var(--radius-md, 6px);
+    touch-action: pan-y;
+  }
+  .sb-plot-body:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+  .sb-plot-key,
+  .sb-plot-key span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sb-plot-key {
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-bottom: 12px;
+  }
+  .sb-plot-key i {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+  }
+  .sb-plot-tip {
+    position: absolute;
+    top: 12px;
+    max-width: 65%;
+    overflow-wrap: anywhere;
+    padding: 8px 12px;
+    border-radius: 8px;
+    pointer-events: none;
+    background: var(--color-foreground);
+    color: var(--color-background);
+  }
+  .sb-plot .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sb-plot-in {
+      animation: sb-plot-enter 0.36s ease-out;
+    }
+  }
+  @keyframes sb-plot-enter {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+  }
+}

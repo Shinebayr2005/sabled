@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 
 /**
  * Watches an element's visibility. Use the returned callback as the ref:
@@ -26,14 +26,17 @@ export function useIntersection<T extends Element = Element>(
 /** An element's content box size, kept current. Use the returned callback as the ref. */
 export function useResizeObserver<T extends Element = Element>() {
   const [size, setSize] = useState({ width: 0, height: 0 });
+  const observer = useRef<ResizeObserver | null>(null);
   const ref = useCallback((el: T | null) => {
+    observer.current?.disconnect();
+    observer.current = null;
     if (!el || typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver(([e]) => {
       const { width, height } = e.contentRect;
       setSize((s) => (s.width === width && s.height === height ? s : { width, height }));
     });
     ro.observe(el);
-    return () => ro.disconnect();
+    observer.current = ro;
   }, []);
   return { ref, ...size };
 }
