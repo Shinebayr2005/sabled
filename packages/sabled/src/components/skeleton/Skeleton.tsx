@@ -2,7 +2,6 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
 import { cx } from "../../utils/cx";
-import { renamed, warnOnce } from "../../utils/deprecate";
 
 export type SkeletonAnimation = "pulse" | "wave" | "none";
 export type SkeletonRadius = "none" | "sm" | "md" | "lg" | "full";
@@ -13,15 +12,11 @@ export type SkeletonSlot = "base" | "line";
 export interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Show the real content (`children`) instead of the placeholder. */
   loaded?: boolean;
-  /** @deprecated Use `loaded`. Removed in 1.0. */
-  isLoaded?: boolean;
   /**
    * Draw a paragraph of this many text lines (the last one shorter).
    * Without it, size the block with `className` or wrap the content it stands for.
    */
   lines?: number;
-  /** @deprecated Use `radius="full"` with a square size (`className="size-10"`). Removed in 1.0. */
-  circle?: boolean;
   animation?: SkeletonAnimation;
   radius?: SkeletonRadius;
   /** Announced while loading. Pass "" on extra blocks so a page says it once. */
@@ -51,10 +46,8 @@ const animationClass: Record<SkeletonAnimation, string> = {
 const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
   (
     {
-      loaded: rawIsLoaded = false,
-      isLoaded: legacyIsLoaded,
+      loaded: isLoaded = false,
       lines,
-      circle: legacyCircle,
       animation = "pulse",
       radius,
       label = "Loading",
@@ -65,13 +58,6 @@ const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
     },
     ref,
   ) => {
-    const isLoaded = renamed("Skeleton", "isLoaded", "loaded", legacyIsLoaded, rawIsLoaded);
-    if (legacyCircle !== undefined)
-      warnOnce(
-        "Skeleton.circle",
-        'Skeleton: `circle` is deprecated, use `radius="full"` with a square size. It will be removed in 1.0.',
-      );
-    const circle = !!legacyCircle;
     if (isLoaded) return <>{children}</>;
 
     // One announcement is enough: extra blocks can pass label="" to stay silent.
@@ -110,13 +96,7 @@ const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
       <div
         ref={ref}
         {...live}
-        className={cx(
-          block,
-          radiusClass[radius ?? (circle ? "full" : "lg")],
-          circle && "aspect-square",
-          className,
-          classNames?.base,
-        )}
+        className={cx(block, radiusClass[radius ?? "lg"], className, classNames?.base)}
         {...props}
       >
         {/* the hidden content gives the placeholder its exact size */}

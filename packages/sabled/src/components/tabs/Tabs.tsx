@@ -4,14 +4,10 @@ import React, { forwardRef, useEffect, useId, useLayoutEffect, useRef, useState 
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import type { SbColor, SbSize } from "../../utils/props";
-import { itemDisabled, renamed, renamedValue } from "../../utils/deprecate";
-import { OUTLINED_RENAMES } from "../../utils/renames";
 
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 export type TabsVariant = "solid" | "underlined" | "outlined" | "light";
-/** Old TabsVariant values, accepted until 1.0. */
-type LegacyTabsVariant = "bordered";
 export type TabsColor = SbColor;
 export type TabsSize = SbSize;
 export type TabsRadius = "none" | "sm" | "md" | "lg" | "full";
@@ -28,8 +24,6 @@ export interface TabProps {
   /** Panel content. */
   children?: React.ReactNode;
   disabled?: boolean;
-  /** @deprecated Use `disabled`. Removed in 1.0. */
-  isDisabled?: boolean;
   /** Accessible name when `title` is only an icon. */
   "aria-label"?: string;
 }
@@ -46,7 +40,7 @@ export interface TabsProps {
   /** Initially selected tab id when uncontrolled (defaults to the first enabled tab). */
   defaultSelectedKey?: string;
   onSelectionChange?: (key: string) => void;
-  variant?: TabsVariant | LegacyTabsVariant;
+  variant?: TabsVariant;
   color?: TabsColor;
   size?: TabsSize;
   radius?: TabsRadius;
@@ -55,8 +49,6 @@ export interface TabsProps {
   /** Stretch the tab list to the full width. */
   fullWidth?: boolean;
   disabled?: boolean;
-  /** @deprecated Use `disabled`. Removed in 1.0. */
-  isDisabled?: boolean;
   /**
    * `automatic`: arrow keys select as they move (best when panels are cheap).
    * `manual`: arrow keys move focus, Enter or Space selects.
@@ -134,14 +126,13 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
     selectedKey,
     defaultSelectedKey,
     onSelectionChange,
-    variant: rawVariant = "solid",
+    variant = "solid",
     color = "default",
     size = "md",
     radius = "md",
     placement = "top",
     fullWidth = false,
-    disabled: rawIsDisabled = false,
-    isDisabled: legacyIsDisabled,
+    disabled: isDisabled = false,
     keyboardActivation = "automatic",
     keepMounted = false,
     "aria-label": ariaLabel,
@@ -150,18 +141,11 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
   },
   ref,
 ) {
-  const variant = renamedValue<TabsVariant, LegacyTabsVariant>(
-    "Tabs",
-    "variant",
-    rawVariant,
-    OUTLINED_RENAMES,
-  );
-  const isDisabled = renamed("Tabs", "isDisabled", "disabled", legacyIsDisabled, rawIsDisabled);
   const tabs = React.Children.toArray(children).filter(
     (c): c is React.ReactElement<TabProps> => React.isValidElement(c) && c.type === Tab,
   );
   const items = tabs.map((t) => t.props);
-  const enabled = (t: TabProps) => !isDisabled && !itemDisabled("Tab", t);
+  const enabled = (t: TabProps) => !isDisabled && !t.disabled;
   const firstKey = items.find(enabled)?.id ?? items[0]?.id ?? "";
 
   const [selected, setSelected] = useControllable(

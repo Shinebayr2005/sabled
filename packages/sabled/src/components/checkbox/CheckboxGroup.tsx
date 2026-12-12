@@ -7,7 +7,6 @@ import { useControllable } from "../../hooks/useControllable";
 import { CheckboxGroupContext } from "./context";
 import Checkbox from "./Checkbox";
 import type { SbColor, SbSize } from "../../utils/props";
-import { itemDisabled, renamed } from "../../utils/deprecate";
 
 /** Inner parts of CheckboxGroup that `classNames` can style. */
 export type CheckboxGroupSlot = "base" | "label" | "wrapper" | "description" | "errorMessage";
@@ -29,14 +28,8 @@ export interface CheckboxGroupProps {
   description?: React.ReactNode;
   errorMessage?: React.ReactNode;
   invalid?: boolean;
-  /** @deprecated Use `invalid`. Removed in 1.0. */
-  isInvalid?: boolean;
   disabled?: boolean;
-  /** @deprecated Use `disabled`. Removed in 1.0. */
-  isDisabled?: boolean;
   required?: boolean;
-  /** @deprecated Use `required`. Removed in 1.0. */
-  isRequired?: boolean;
   orientation?: "horizontal" | "vertical";
   color?: SbColor;
   size?: SbSize;
@@ -50,8 +43,6 @@ export interface CheckboxGroupOption {
   value: string;
   label: React.ReactNode;
   disabled?: boolean;
-  /** @deprecated Use `disabled`. Removed in 1.0. */
-  isDisabled?: boolean;
 }
 
 /** Several checkboxes for one question, whose value is the list of checked options. */
@@ -67,12 +58,9 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function Ch
     label,
     description,
     errorMessage: errorMessageProp,
-    invalid: rawIsInvalidProp = false,
-    isInvalid: legacyIsInvalid,
-    disabled: rawIsDisabled = false,
-    isDisabled: legacyIsDisabled,
-    required: rawIsRequired = false,
-    isRequired: legacyIsRequired,
+    invalid: isInvalidProp = false,
+    disabled: isDisabled = false,
+    required: isRequired = false,
     orientation = "vertical",
     color,
     size,
@@ -81,27 +69,6 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function Ch
   },
   ref,
 ) {
-  const isInvalidProp = renamed(
-    "CheckboxGroup",
-    "isInvalid",
-    "invalid",
-    legacyIsInvalid,
-    rawIsInvalidProp,
-  );
-  const isDisabled = renamed(
-    "CheckboxGroup",
-    "isDisabled",
-    "disabled",
-    legacyIsDisabled,
-    rawIsDisabled,
-  );
-  const isRequired = renamed(
-    "CheckboxGroup",
-    "isRequired",
-    "required",
-    legacyIsRequired,
-    rawIsRequired,
-  );
   const field = useFormField(name);
   const isInvalid = isInvalidProp || !!field.error;
   const errorMessage = field.error ?? errorMessageProp;
@@ -166,7 +133,7 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function Ch
           {options?.map((option) => {
             const o = typeof option === "string" ? { value: option, label: option } : option;
             return (
-              <Checkbox key={o.value} value={o.value} disabled={itemDisabled("CheckboxGroup", o)}>
+              <Checkbox key={o.value} value={o.value} disabled={!!o.disabled}>
                 {o.label}
               </Checkbox>
             );

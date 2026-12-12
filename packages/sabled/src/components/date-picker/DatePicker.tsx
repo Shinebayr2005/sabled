@@ -12,12 +12,8 @@ import { useFloating } from "../../hooks/useFloating";
 import { usePresence } from "../../hooks/usePresence";
 import Calendar, { type CalendarProps } from "./Calendar";
 import type { SbSize } from "../../utils/props";
-import { renamed, renamedValue } from "../../utils/deprecate";
-import { FIELD_RENAMES } from "../../utils/renames";
 
 export type DatePickerVariant = "filled" | "faded" | "outlined" | "underlined" | "borderless";
-/** Old DatePickerVariant values, accepted until 1.0. */
-type LegacyDatePickerVariant = "flat" | "bordered";
 
 /** Inner parts of DatePicker that `classNames` can style. */
 export type DatePickerSlot = "base" | "label" | "inputWrapper" | "popover" | "helper";
@@ -37,26 +33,16 @@ export interface DatePickerProps extends Pick<
   /** How the date is written in the field. */
   formatOptions?: Intl.DateTimeFormatOptions;
   invalid?: boolean;
-  /** @deprecated Use `invalid`. Removed in 1.0. */
-  isInvalid?: boolean;
   disabled?: boolean;
-  /** @deprecated Use `disabled`. Removed in 1.0. */
-  isDisabled?: boolean;
   required?: boolean;
-  /** @deprecated Use `required`. Removed in 1.0. */
-  isRequired?: boolean;
   /** Show a button that empties the field. */
   clearable?: boolean;
-  /** @deprecated Use `clearable`. Removed in 1.0. */
-  isClearable?: boolean;
   /** Form name; submits the date as `YYYY-MM-DD`. */
   name?: string;
-  variant?: DatePickerVariant | LegacyDatePickerVariant;
+  variant?: DatePickerVariant;
   size?: SbSize;
   /** Controlled open state of the calendar. */
   open?: boolean;
-  /** @deprecated Use `open`. Removed in 1.0. */
-  isOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
   className?: string;
   /** Extra classes for inner parts (`className` styles the outer element). */
@@ -108,19 +94,14 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
     errorMessage: errorMessageProp,
     placeholder = "Select a date",
     formatOptions = { year: "numeric", month: "short", day: "numeric" },
-    invalid: rawIsInvalidProp = false,
-    isInvalid: legacyIsInvalid,
-    disabled: rawIsDisabled = false,
-    isDisabled: legacyIsDisabled,
-    required: rawIsRequired = false,
-    isRequired: legacyIsRequired,
-    clearable: rawIsClearable = true,
-    isClearable: legacyIsClearable,
+    invalid: isInvalidProp = false,
+    disabled: isDisabled = false,
+    required: isRequired = false,
+    clearable: isClearable = true,
     name,
-    variant: rawVariant = "filled",
+    variant = "filled",
     size = "md",
-    open: rawIsOpen,
-    isOpen: legacyIsOpen,
+    open: isOpen,
     onOpenChange,
     minValue,
     maxValue,
@@ -133,41 +114,6 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
   },
   ref,
 ) {
-  const variant = renamedValue<DatePickerVariant, LegacyDatePickerVariant>(
-    "DatePicker",
-    "variant",
-    rawVariant,
-    FIELD_RENAMES,
-  );
-  const isInvalidProp = renamed(
-    "DatePicker",
-    "isInvalid",
-    "invalid",
-    legacyIsInvalid,
-    rawIsInvalidProp,
-  );
-  const isDisabled = renamed(
-    "DatePicker",
-    "isDisabled",
-    "disabled",
-    legacyIsDisabled,
-    rawIsDisabled,
-  );
-  const isRequired = renamed(
-    "DatePicker",
-    "isRequired",
-    "required",
-    legacyIsRequired,
-    rawIsRequired,
-  );
-  const isClearable = renamed(
-    "DatePicker",
-    "isClearable",
-    "clearable",
-    legacyIsClearable,
-    rawIsClearable,
-  );
-  const isOpen = renamed("DatePicker", "isOpen", "open", legacyIsOpen, rawIsOpen);
   const field = useFormField(name);
   const isInvalid = isInvalidProp || !!field.error;
   const errorMessage = field.error ?? errorMessageProp;

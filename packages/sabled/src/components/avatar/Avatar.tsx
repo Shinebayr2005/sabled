@@ -1,7 +1,6 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useState } from "react";
-import { renamed } from "../../utils/deprecate";
 
 export type AvatarSize = "sm" | "md" | "lg";
 export type AvatarRadius = "none" | "sm" | "md" | "lg" | "full";
@@ -22,11 +21,7 @@ export interface AvatarProps {
   className?: string;
   onClick?: () => void;
   bordered?: boolean;
-  /** @deprecated Use `bordered`. Removed in 1.0. */
-  isBordered?: boolean;
   disabled?: boolean;
-  /** @deprecated Use `disabled`. Removed in 1.0. */
-  isDisabled?: boolean;
   showFallback?: boolean;
   fallback?: React.ReactNode;
   imgProps?: React.ImgHTMLAttributes<HTMLImageElement>;
@@ -56,10 +51,8 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
     className = "",
     classNames,
     onClick,
-    bordered: rawIsBordered = false,
-    isBordered: legacyIsBordered,
-    disabled: rawIsDisabled = false,
-    isDisabled: legacyIsDisabled,
+    bordered: isBordered = false,
+    disabled: isDisabled = false,
     showFallback = true,
     fallback,
     imgProps,
@@ -68,8 +61,6 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
   },
   ref,
 ) {
-  const isBordered = renamed("Avatar", "isBordered", "bordered", legacyIsBordered, rawIsBordered);
-  const isDisabled = renamed("Avatar", "isDisabled", "disabled", legacyIsDisabled, rawIsDisabled);
   const [imgError, setImgError] = useState(false);
   // A new src gets a fresh try, even after the previous one failed.
   useEffect(() => setImgError(false), [src]);

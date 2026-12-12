@@ -3,12 +3,8 @@ import "./styles.css";
 import React, { forwardRef } from "react";
 import { cx } from "../../utils/cx";
 import type { SbColor, SbSize } from "../../utils/props";
-import { renamed, renamedValue } from "../../utils/deprecate";
-import { OUTLINED_RENAMES } from "../../utils/renames";
 
 export type ChipVariant = "solid" | "flat" | "outlined" | "dot";
-/** Old ChipVariant values, accepted until 1.0. */
-type LegacyChipVariant = "bordered";
 export type ChipColor = SbColor;
 export type ChipSize = SbSize;
 export type ChipRadius = "none" | "sm" | "md" | "lg" | "full";
@@ -18,7 +14,7 @@ export type ChipSlot = "base" | "content" | "dot" | "closeButton";
 
 export interface ChipProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, "color"> {
   children?: React.ReactNode;
-  variant?: ChipVariant | LegacyChipVariant;
+  variant?: ChipVariant;
   color?: ChipColor;
   size?: ChipSize;
   radius?: ChipRadius;
@@ -33,8 +29,6 @@ export interface ChipProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, "
   /** Accessible name of the close button. */
   closeLabel?: string;
   disabled?: boolean;
-  /** @deprecated Use `disabled`. Removed in 1.0. */
-  isDisabled?: boolean;
   /** Extra classes for inner parts (`className` styles the chip itself). */
   classNames?: Partial<Record<ChipSlot, string>>;
 }
@@ -106,7 +100,7 @@ const Chip = forwardRef<HTMLSpanElement, ChipProps>(
   (
     {
       children,
-      variant: rawVariant = "flat",
+      variant = "flat",
       color = "default",
       size = "md",
       radius = "full",
@@ -115,21 +109,13 @@ const Chip = forwardRef<HTMLSpanElement, ChipProps>(
       avatar,
       onClose,
       closeLabel = "Remove",
-      disabled: rawIsDisabled = false,
-      isDisabled: legacyIsDisabled,
+      disabled: isDisabled = false,
       className,
       classNames,
       ...props
     },
     ref,
   ) => {
-    const variant = renamedValue<ChipVariant, LegacyChipVariant>(
-      "Chip",
-      "variant",
-      rawVariant,
-      OUTLINED_RENAMES,
-    );
-    const isDisabled = renamed("Chip", "isDisabled", "disabled", legacyIsDisabled, rawIsDisabled);
     return (
       <span
         ref={ref}

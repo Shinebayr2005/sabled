@@ -3,6 +3,8 @@
 @reference "../../styles/theme.css";
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "./";
+/* Variant names and prose are not standalone Tailwind utilities. */
+@source not inline("shadow ring fixed ease-out");
 
 /*
  * Button ripple. One wave per press, grown from the press point with an
@@ -37,5 +39,38 @@
 @media (prefers-reduced-motion: reduce) {
   .sb-ripple {
     display: none;
+  }
+}
+
+@layer components {
+  .sb-button:focus-visible {
+    outline: 2px solid var(--sb-focus-color, var(--color-focus, #006fee));
+    outline-offset: 3px;
+  }
+  .sb-elevated {
+    box-shadow: 0 5px 14px -3px color-mix(in srgb, var(--sb-shadow-color) 30%, transparent);
+  }
+  @media (hover: hover) {
+    .sb-elevated:hover {
+      box-shadow: 0 7px 18px -3px color-mix(in srgb, var(--sb-shadow-color) 42%, transparent);
+    }
+  }
+  .sb-elevated-primary {
+    --sb-shadow-color: var(--color-primary);
+  }
+  .sb-elevated-secondary {
+    --sb-shadow-color: var(--color-secondary);
+  }
+  .sb-elevated-success {
+    --sb-shadow-color: var(--color-success);
+  }
+  .sb-elevated-danger {
+    --sb-shadow-color: var(--color-danger);
+  }
+  .sb-elevated-warning {
+    --sb-shadow-color: var(--color-warning);
+  }
+  .sb-elevated-default-900 {
+    --sb-shadow-color: var(--color-default-900);
   }
 }

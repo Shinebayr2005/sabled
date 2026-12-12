@@ -2,14 +2,10 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useId, useImperativeHandle, useRef } from "react";
 import { useOptionalRadioGroup } from "./context";
-import { renamed, renamedValue } from "../../utils/deprecate";
-import { RADIO_RENAMES } from "../../utils/renames";
 
 export type RadioSize = "sm" | "md" | "lg";
 export type RadioColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 export type RadioVariant = "solid" | "outlined" | "light" | "ghost" | "flat";
-/** Old RadioVariant values, accepted until 1.0. */
-export type LegacyRadioVariant = "bordered" | "soft" | "outline-filled";
 
 /** Inner parts of Radio that `classNames` can style. */
 export type RadioSlot = "base" | "control" | "dot" | "label" | "description";
@@ -21,11 +17,9 @@ interface RadioProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "
   children?: React.ReactNode;
   size?: RadioSize;
   color?: RadioColor;
-  variant?: RadioVariant | LegacyRadioVariant;
+  variant?: RadioVariant;
   description?: string;
   disabled?: boolean;
-  /** @deprecated Use `disabled`. Removed in 1.0. */
-  isDisabled?: boolean;
   className?: string;
 }
 
@@ -36,10 +30,9 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
       children,
       size,
       color,
-      variant: rawVariant,
+      variant,
       description,
-      disabled: rawIsDisabled,
-      isDisabled: legacyIsDisabled,
+      disabled: isDisabled,
       className = "",
       classNames,
       onChange,
@@ -48,13 +41,6 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
     },
     ref,
   ) => {
-    const isDisabled = renamed("Radio", "isDisabled", "disabled", legacyIsDisabled, rawIsDisabled);
-    const variant = renamedValue<RadioVariant, LegacyRadioVariant>(
-      "Radio",
-      "variant",
-      rawVariant,
-      RADIO_RENAMES,
-    );
     const inputRef = useRef<HTMLInputElement>(null);
     useImperativeHandle(ref, () => inputRef.current as HTMLInputElement);
     const generatedId = useId();

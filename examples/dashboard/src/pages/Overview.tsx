@@ -21,9 +21,26 @@ import { useEffect, useState } from "react";
 
 const STATS = [
   { label: "Active users", value: "1,284", delta: 12, trend: [8, 9, 9, 11, 10, 12, 14, 13, 15] },
-  { label: "Monthly revenue", value: "$48.2k", delta: 4.1, trend: [30, 34, 33, 38, 41, 40, 44, 46, 48] },
-  { label: "Open tickets", value: "37", delta: -8, invert: true, trend: [52, 49, 47, 45, 44, 41, 40, 38, 37] },
-  { label: "Error rate", value: "0.4%", delta: 0.1, invert: true, trend: [3, 4, 3, 5, 4, 4, 5, 4, 4] },
+  {
+    label: "Monthly revenue",
+    value: "$48.2k",
+    delta: 4.1,
+    trend: [30, 34, 33, 38, 41, 40, 44, 46, 48],
+  },
+  {
+    label: "Open tickets",
+    value: "37",
+    delta: -8,
+    invert: true,
+    trend: [52, 49, 47, 45, 44, 41, 40, 38, 37],
+  },
+  {
+    label: "Error rate",
+    value: "0.4%",
+    delta: 0.1,
+    invert: true,
+    trend: [3, 4, 3, 5, 4, 4, 5, 4, 4],
+  },
 ];
 
 const PAGES = [

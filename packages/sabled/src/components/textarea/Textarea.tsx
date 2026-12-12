@@ -12,12 +12,8 @@ import React, {
 } from "react";
 import { useFormField } from "../form/context";
 import { fieldClasses, fieldRing } from "../../utils/fieldStyles";
-import { renamed, renamedValue } from "../../utils/deprecate";
-import { FIELD_RENAMES } from "../../utils/renames";
 
 export type TextareaVariant = "filled" | "faded" | "outlined" | "underlined" | "borderless";
-/** Old TextareaVariant values, accepted until 1.0. */
-type LegacyTextareaVariant = "flat" | "bordered";
 export type TextareaSize = "sm" | "md" | "lg";
 export type TextareaColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 export type TextareaRadius = "none" | "sm" | "md" | "lg" | "full";
@@ -32,7 +28,7 @@ export interface TextareaProps extends Omit<
   React.TextareaHTMLAttributes<HTMLTextAreaElement>,
   "size"
 > {
-  variant?: TextareaVariant | LegacyTextareaVariant;
+  variant?: TextareaVariant;
   size?: TextareaSize;
   color?: TextareaColor;
   radius?: TextareaRadius;
@@ -41,22 +37,12 @@ export interface TextareaProps extends Omit<
   errorMessage?: React.ReactNode;
   /** Show a button that empties the field. */
   clearable?: boolean;
-  /** @deprecated Use `clearable`. Removed in 1.0. */
-  isClearable?: boolean;
   /** Called after the clear button empties the field. */
   onClear?: () => void;
   invalid?: boolean;
-  /** @deprecated Use `invalid`. Removed in 1.0. */
-  isInvalid?: boolean;
   required?: boolean;
-  /** @deprecated Use `required`. Removed in 1.0. */
-  isRequired?: boolean;
   disabled?: boolean;
-  /** @deprecated Use `disabled`. Removed in 1.0. */
-  isDisabled?: boolean;
   readOnly?: boolean;
-  /** @deprecated Use `readOnly`. Removed in 1.0. */
-  isReadOnly?: boolean;
   fullWidth?: boolean;
   resize?: "none" | "vertical" | "horizontal" | "both";
   maxLength?: number;
@@ -72,21 +58,17 @@ export interface TextareaProps extends Omit<
 const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
   (
     {
-      variant: rawVariant = "filled",
+      variant = "filled",
       size = "md",
       color = "default",
       radius = "md",
       label,
       description,
       errorMessage: errorMessageProp,
-      invalid: rawIsInvalidProp = false,
-      isInvalid: legacyIsInvalid,
-      required: rawIsRequired = false,
-      isRequired: legacyIsRequired,
-      disabled: rawIsDisabled = false,
-      isDisabled: legacyIsDisabled,
-      readOnly: rawIsReadOnly = false,
-      isReadOnly: legacyIsReadOnly,
+      invalid: isInvalidProp = false,
+      required: isRequired = false,
+      disabled: isDisabled = false,
+      readOnly: isReadOnly = false,
       fullWidth = false,
       resize = "vertical",
       maxLength,
@@ -98,8 +80,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       defaultValue,
       onChange,
       onValueChange,
-      clearable: rawIsClearable = false,
-      isClearable: legacyIsClearable,
+      clearable: isClearable = false,
       onClear,
       classNames,
       onFocus,
@@ -109,47 +90,6 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     },
     ref,
   ) => {
-    const variant = renamedValue<TextareaVariant, LegacyTextareaVariant>(
-      "Textarea",
-      "variant",
-      rawVariant,
-      FIELD_RENAMES,
-    );
-    const isInvalidProp = renamed(
-      "Textarea",
-      "isInvalid",
-      "invalid",
-      legacyIsInvalid,
-      rawIsInvalidProp,
-    );
-    const isRequired = renamed(
-      "Textarea",
-      "isRequired",
-      "required",
-      legacyIsRequired,
-      rawIsRequired,
-    );
-    const isDisabled = renamed(
-      "Textarea",
-      "isDisabled",
-      "disabled",
-      legacyIsDisabled,
-      rawIsDisabled,
-    );
-    const isReadOnly = renamed(
-      "Textarea",
-      "isReadOnly",
-      "readOnly",
-      legacyIsReadOnly,
-      rawIsReadOnly,
-    );
-    const isClearable = renamed(
-      "Textarea",
-      "isClearable",
-      "clearable",
-      legacyIsClearable,
-      rawIsClearable,
-    );
     // inside a <Form>, the form can mark this field invalid by its name
     const field = useFormField(props.name);
     const innerRef = useRef<HTMLTextAreaElement>(null);

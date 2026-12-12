@@ -2,7 +2,6 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { useEffect, useState, useRef, useMemo } from "react";
 import { toLegacySize } from "../../utils/props";
-import { legacySize, renamed, warnOnce } from "../../utils/deprecate";
 
 /** Inner parts of Message that `classNames` can style. */
 export type MessageSlot = "base" | "icon" | "title" | "description" | "action" | "closeButton";
@@ -19,16 +18,12 @@ export interface MessageProps {
   onClose: () => void;
   onDismiss?: () => void;
   closable?: boolean;
-  size?: "sm" | "md" | "lg" | "small" | "medium" | "large";
+  size?: "sm" | "md" | "lg";
   className?: string;
   style?: React.CSSProperties;
   position?: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top" | "bottom";
   showIcon?: boolean;
-  /** @deprecated Use `variant="outlined"`. Removed in 1.0. */
-  bordered?: boolean;
   radius?: "none" | "sm" | "md" | "lg" | "xl" | "full";
-  /** @deprecated Use `radius`. Removed in 1.0. */
-  rounded?: "none" | "sm" | "md" | "lg" | "xl" | "full";
   pauseOnHover?: boolean;
   /** A thin bar along the bottom that empties until the message closes. Pauses with the timer. */
   showProgress?: boolean;
@@ -46,7 +41,7 @@ const Message: React.FC<MessageProps> = ({
   text,
   description,
   type: kind,
-  variant: rawVariant = "default",
+  variant = "default",
   duration = 4000,
   onClose,
   onDismiss,
@@ -57,25 +52,16 @@ const Message: React.FC<MessageProps> = ({
   style,
   position = "top-right",
   showIcon = true,
-  bordered,
-  radius: rawRadius = "lg",
-  rounded: legacyRounded,
+  radius: rounded = "lg",
   pauseOnHover = true,
   showProgress = false,
   action,
   persistent: persistentProp = false,
 }) => {
-  const size = toLegacySize<"small" | "medium" | "large">(legacySize("Message", sizeProp));
-  const rounded = renamed("message", "rounded", "radius", legacyRounded, rawRadius);
+  const size = toLegacySize<"small" | "medium" | "large">(sizeProp);
   // "loading" looks like info, shows a spinner and stays until updated/closed.
   const type = kind === "loading" ? "info" : kind;
   const persistent = persistentProp || kind === "loading";
-  if (bordered !== undefined)
-    warnOnce(
-      "message.bordered",
-      'message: `bordered` is deprecated, use `variant="outlined"`. It will be removed in 1.0.',
-    );
-  const variant = bordered && rawVariant === "default" ? "outlined" : rawVariant;
   const [visible, setVisible] = useState(false);
   const [isExiting, setIsExiting] = useState(false);
   const [isPaused, setIsPaused] = useState(false);

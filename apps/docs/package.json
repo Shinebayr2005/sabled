@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "npm run gen:props && vite",
-    "build": "npm run gen:props && tsc -b && vite build",
+    "build": "npm run gen:props && tsc -b && vite build && node scripts/static-pages.mjs",
     "preview": "vite preview",
     "gen:props": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gen-props.mjs && node scripts/gen-search.mjs"
   },
@@ -28,9 +28,11 @@
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
     "react-docgen-typescript": "^2.4.0",
+    "react-hook-form": "^7.93.0",
     "tailwindcss": "^4.1.18",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.46.4",
-    "vite": "^7.2.4"
+    "vite": "^7.2.4",
+    "zod": "^4.6.7"
   }
 }

@@ -3,7 +3,6 @@ import "./styles.css";
 import React, { forwardRef } from "react";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
-import { itemDisabled } from "../../utils/deprecate";
 
 export type StepStatus = "wait" | "process" | "finish" | "error";
 
@@ -14,8 +13,6 @@ export interface StepItem {
   icon?: React.ReactNode;
   /** Can't be clicked, even when the steps are navigable. */
   disabled?: boolean;
-  /** @deprecated Use `disabled`. Removed in 1.0. */
-  isDisabled?: boolean;
 }
 
 /** Inner parts of Steps that `classNames` can style. */
@@ -107,7 +104,7 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
         {items.map((item, i) => {
           const state = stateOf(i);
           const last = i === items.length - 1;
-          const clickable = !!onChange && !itemDisabled("Steps", item) && i !== current;
+          const clickable = !!onChange && !item.disabled && i !== current;
           const Tag = onChange ? "button" : "div";
           return (
             <li
@@ -125,7 +122,7 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
                 {...(onChange
                   ? {
                       type: "button" as const,
-                      disabled: itemDisabled("Steps", item),
+                      disabled: !!item.disabled,
                       onClick: () => clickable && setCurrent(i),
                     }
                   : {})}
@@ -134,7 +131,7 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
                   "group flex min-w-0 items-start gap-3 rounded-lg text-start outline-none",
                   onChange && "focus-visible:ring-2 focus-visible:ring-focus",
                   clickable && "cursor-pointer",
-                  itemDisabled("Steps", item) && "cursor-not-allowed opacity-50",
+                  !!item.disabled && "cursor-not-allowed opacity-50",
                 )}
               >
                 <span

@@ -1,5 +1,20 @@
 # sabled
 
+## 1.0.0
+
+### Breaking changes
+
+- Use the current 0.7 prop names. For example, replace `isLoading` with `loading`, `isDisabled` with `disabled`, and `isOpen` with `open`. Use short sizes. See the migration page for field, variant and item mappings.
+- Use `Select native` with Select options in place of the separate NativeSelect export. Replace Sparkline's area flag with the line or area variant.
+
+### Features
+
+- LineChart, AreaChart, BarChart and CompositeChart use responsive SVG, accessible data tables and keyboard inspection. Missing values break the line.
+- DataTable supports controlled column visibility, widths, one pinned column and actions on selected keys.
+
+- DataTable adds abortable, server-driven pagination, sorting and search. Pass a stable loadPage function. Selection works across pages with stable row keys.
+- Button uses a visible outline and lighter shadows. Press timing, focus colour and DataTable spacing can be customized with CSS properties.
+
 ## 0.7.1
 
 ### Patch Changes

@@ -2,12 +2,8 @@ import "../../styles/base.css";
 import "./styles.css";
 import { setPressDepth } from "../../utils/press";
 import React, { forwardRef } from "react";
-import { renamed, renamedValue } from "../../utils/deprecate";
-import { OUTLINED_RENAMES } from "../../utils/renames";
 
 export type CardVariant = "flat" | "faded" | "outlined" | "shadow";
-/** Old CardVariant values, accepted until 1.0. */
-type LegacyCardVariant = "bordered";
 export type CardSize = "sm" | "md" | "lg";
 export type CardRadius = "none" | "sm" | "md" | "lg" | "xl";
 
@@ -16,22 +12,14 @@ export type CardSlot = "base" | "cover" | "header" | "title" | "extra" | "body" 
 
 export interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onClick" | "title"> {
   children?: React.ReactNode;
-  variant?: CardVariant | LegacyCardVariant;
+  variant?: CardVariant;
   size?: CardSize;
   radius?: CardRadius;
   className?: string;
   hoverable?: boolean;
-  /** @deprecated Use `hoverable`. Removed in 1.0. */
-  isHoverable?: boolean;
   pressable?: boolean;
-  /** @deprecated Use `pressable`. Removed in 1.0. */
-  isPressable?: boolean;
   blurred?: boolean;
-  /** @deprecated Use `blurred`. Removed in 1.0. */
-  isBlurred?: boolean;
   footerBlurred?: boolean;
-  /** @deprecated Use `footerBlurred`. Removed in 1.0. */
-  isFooterBlurred?: boolean;
   onClick?: (event: React.MouseEvent<HTMLDivElement> | React.KeyboardEvent<HTMLDivElement>) => void;
   /** Custom header content. Overrides `title` / `extra`. */
   header?: React.ReactNode;
@@ -43,12 +31,8 @@ export interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "o
   cover?: React.ReactNode;
   /** Shows a placeholder in place of the body and sets `aria-busy`. */
   loading?: boolean;
-  /** @deprecated Use `loading`. Removed in 1.0. */
-  isLoading?: boolean;
   /** Dims the card and blocks presses. */
   disabled?: boolean;
-  /** @deprecated Use `disabled`. Removed in 1.0. */
-  isDisabled?: boolean;
   /** Extra classes for inner parts. */
   classNames?: Partial<Record<CardSlot, string>>;
   footer?: React.ReactNode;
@@ -60,19 +44,15 @@ export interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "o
 const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
   {
     children,
-    variant: rawVariant = "flat",
+    variant = "flat",
     size = "md",
     radius = "lg",
     className = "",
     classNames,
-    hoverable: rawIsHoverable = false,
-    isHoverable: legacyIsHoverable,
-    pressable: rawIsPressable = false,
-    isPressable: legacyIsPressable,
-    blurred: rawIsBlurred = false,
-    isBlurred: legacyIsBlurred,
-    footerBlurred: rawIsFooterBlurred = false,
-    isFooterBlurred: legacyIsFooterBlurred,
+    hoverable: isHoverable = false,
+    pressable: isPressable = false,
+    blurred: isBlurred = false,
+    footerBlurred: isFooterBlurred = false,
     onClick,
     header,
     footer,
@@ -82,44 +62,12 @@ const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
     title,
     extra,
     cover,
-    loading: rawIsLoading = false,
-    isLoading: legacyIsLoading,
-    disabled: rawIsDisabled = false,
-    isDisabled: legacyIsDisabled,
+    loading: isLoading = false,
+    disabled: isDisabled = false,
     ...rest
   },
   ref,
 ) {
-  const variant = renamedValue<CardVariant, LegacyCardVariant>(
-    "Card",
-    "variant",
-    rawVariant,
-    OUTLINED_RENAMES,
-  );
-  const isHoverable = renamed(
-    "Card",
-    "isHoverable",
-    "hoverable",
-    legacyIsHoverable,
-    rawIsHoverable,
-  );
-  const isPressable = renamed(
-    "Card",
-    "isPressable",
-    "pressable",
-    legacyIsPressable,
-    rawIsPressable,
-  );
-  const isBlurred = renamed("Card", "isBlurred", "blurred", legacyIsBlurred, rawIsBlurred);
-  const isFooterBlurred = renamed(
-    "Card",
-    "isFooterBlurred",
-    "footerBlurred",
-    legacyIsFooterBlurred,
-    rawIsFooterBlurred,
-  );
-  const isLoading = renamed("Card", "isLoading", "loading", legacyIsLoading, rawIsLoading);
-  const isDisabled = renamed("Card", "isDisabled", "disabled", legacyIsDisabled, rawIsDisabled);
   const pressable = isPressable && !isDisabled;
   const sizeClasses = {
     sm: "p-3",

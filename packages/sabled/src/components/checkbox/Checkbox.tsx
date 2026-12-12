@@ -4,9 +4,8 @@ import React, { forwardRef, useEffect, useId, useImperativeHandle, useRef } from
 import { useCheckboxGroup } from "./context";
 import { useFormField } from "../form/context";
 import { toLegacySize, type SbColor, type SbLegacySize, type SbSize } from "../../utils/props";
-import { legacySize, renamed } from "../../utils/deprecate";
 
-export type CheckboxSize = SbSize | SbLegacySize;
+export type CheckboxSize = SbSize;
 export type CheckboxColor = SbColor;
 
 /** Inner parts of Checkbox that `classNames` can style. */
@@ -24,13 +23,7 @@ export interface CheckboxProps extends Omit<
   indeterminate?: boolean;
   /** Marks the checkbox as invalid: red styling and `aria-invalid`. */
   invalid?: boolean;
-  /** @deprecated Use `invalid`. Removed in 1.0. */
-  error?: boolean;
-  /** @deprecated Use `invalid`. Removed in 1.0. */
-  isInvalid?: boolean;
   disabled?: boolean;
-  /** @deprecated Use `disabled`. Removed in 1.0. */
-  isDisabled?: boolean;
   /** Called with the new checked state (simpler than onChange's event). */
   onValueChange?: (checked: boolean) => void;
   /** Extra classes for inner parts (`className` styles the input itself). */
@@ -39,10 +32,6 @@ export interface CheckboxProps extends Omit<
   description?: React.ReactNode;
   /** Shown under the label when `invalid`. */
   errorMessage?: React.ReactNode;
-  /** @deprecated Use `description`. Removed in 1.0. */
-  helperText?: string;
-  /** @deprecated Use `errorMessage`. Removed in 1.0. */
-  errorText?: string;
 }
 
 const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
@@ -53,18 +42,13 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       label: labelProp,
       children,
       indeterminate = false,
-      error: legacyError,
-      invalid: rawIsInvalid = false,
-      isInvalid: legacyIsInvalid,
-      disabled: rawIsDisabled = false,
-      isDisabled: legacyIsDisabled,
+      invalid: isInvalid = false,
+      disabled: isDisabled = false,
       description,
       errorMessage: errorMessageProp,
       onValueChange,
       onChange,
       classNames,
-      helperText: legacyHelperText,
-      errorText: legacyErrorText,
       className = "",
       checked: checkedOwn,
       name,
@@ -73,41 +57,15 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     },
     ref,
   ) => {
-    const isInvalid = renamed(
-      "Checkbox",
-      "error",
-      "invalid",
-      legacyError,
-      renamed("Checkbox", "isInvalid", "invalid", legacyIsInvalid, rawIsInvalid),
-    );
-    const helperText = renamed(
-      "Checkbox",
-      "helperText",
-      "description",
-      legacyHelperText,
-      description,
-    );
-    const errorText = renamed(
-      "Checkbox",
-      "errorText",
-      "errorMessage",
-      legacyErrorText,
-      errorMessageProp,
-    );
-    const isDisabled = renamed(
-      "Checkbox",
-      "isDisabled",
-      "disabled",
-      legacyIsDisabled,
-      rawIsDisabled,
-    );
+    const helperText = description;
+    const errorText = errorMessageProp;
     const label = labelProp ?? children;
     // inside a CheckboxGroup, the group owns checked state, name and look
     const group = useCheckboxGroup();
     const own = props.value === undefined ? undefined : String(props.value);
     const checked = group && own !== undefined ? group.value.includes(own) : checkedOwn;
     const color = colorOwn ?? group?.color ?? "primary";
-    const size = toLegacySize<SbLegacySize>(legacySize("Checkbox", sizeOwn) ?? group?.size ?? "md");
+    const size = toLegacySize<SbLegacySize>(sizeOwn ?? group?.size ?? "md");
     // on its own inside a <Form> (e.g. "I accept the terms"), it shows its own error
     const field = useFormField(group ? undefined : name);
     const error = isInvalid || !!group?.isInvalid || !!field.error;

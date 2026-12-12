@@ -19,7 +19,7 @@ const messageQueue: Array<() => void> = [];
 let isProcessingQueue = false;
 
 // Enhanced configuration
-interface MessageConfig {
+export interface MessageConfig {
   /**
    * Identifies a message. Calling message() again with the same key updates
    * the one already showing instead of stacking a new one.
@@ -32,13 +32,9 @@ interface MessageConfig {
   duration?: number;
   position?: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top" | "bottom";
   closable?: boolean;
-  size?: "sm" | "md" | "lg" | "small" | "medium" | "large";
+  size?: "sm" | "md" | "lg";
   showIcon?: boolean;
-  /** @deprecated Use `variant: "outlined"`. Removed in 1.0. */
-  bordered?: boolean;
   radius?: "none" | "sm" | "md" | "lg" | "xl" | "full";
-  /** @deprecated Use `radius`. Removed in 1.0. */
-  rounded?: "none" | "sm" | "md" | "lg" | "xl" | "full";
   maxCount?: number;
   pauseOnHover?: boolean;
   showProgress?: boolean;
@@ -75,15 +71,7 @@ const VALID_POSITIONS: ValidPosition[] = [
 const defaultConfig: Required<
   Omit<
     MessageConfig,
-    | "key"
-    | "text"
-    | "description"
-    | "action"
-    | "onClose"
-    | "className"
-    | "classNames"
-    | "rounded"
-    | "bordered"
+    "key" | "text" | "description" | "action" | "onClose" | "className" | "classNames"
   >
 > = {
   type: "info",

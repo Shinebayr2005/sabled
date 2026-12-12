@@ -3,13 +3,9 @@ import "./styles.css";
 import React, { forwardRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import type { SbColor } from "../../utils/props";
-import { renamed, renamedValue } from "../../utils/deprecate";
-import { OUTLINED_RENAMES } from "../../utils/renames";
 
 export type AlertColor = SbColor;
 export type AlertVariant = "flat" | "solid" | "outlined";
-/** Old AlertVariant values, accepted until 1.0. */
-type LegacyAlertVariant = "bordered";
 export type AlertRadius = "none" | "sm" | "md" | "lg";
 
 /** Inner parts of Alert that `classNames` can style. */
@@ -21,7 +17,7 @@ export interface AlertProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "
   description?: React.ReactNode;
   children?: React.ReactNode;
   color?: AlertColor;
-  variant?: AlertVariant | LegacyAlertVariant;
+  variant?: AlertVariant;
   radius?: AlertRadius;
   /** Replace the icon that matches `color`. */
   icon?: React.ReactNode;
@@ -30,13 +26,9 @@ export interface AlertProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "
   action?: React.ReactNode;
   /** Show a close button. The alert hides itself unless `visible` is controlled. */
   closable?: boolean;
-  /** @deprecated Use `closable`. Removed in 1.0. */
-  isClosable?: boolean;
   onClose?: () => void;
   /** Control visibility yourself (pair with `onClose`). */
   visible?: boolean;
-  /** @deprecated Use `visible`. Removed in 1.0. */
-  isVisible?: boolean;
   /** Accessible name of the close button. */
   closeLabel?: string;
   /** Extra classes for inner parts (`className` styles the alert itself). */
@@ -129,16 +121,14 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
       description,
       children,
       color = "default",
-      variant: rawVariant = "flat",
+      variant = "flat",
       radius = "lg",
       icon,
       hideIcon = false,
       action,
-      closable: rawIsClosable = false,
-      isClosable: legacyIsClosable,
+      closable: isClosable = false,
       onClose,
-      visible: rawIsVisible,
-      isVisible: legacyIsVisible,
+      visible: isVisible,
       closeLabel = "Close",
       className,
       classNames,
@@ -147,14 +137,6 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
     },
     ref,
   ) => {
-    const variant = renamedValue<AlertVariant, LegacyAlertVariant>(
-      "Alert",
-      "variant",
-      rawVariant,
-      OUTLINED_RENAMES,
-    );
-    const isClosable = renamed("Alert", "isClosable", "closable", legacyIsClosable, rawIsClosable);
-    const isVisible = renamed("Alert", "isVisible", "visible", legacyIsVisible, rawIsVisible);
     const [open, setOpen] = useState(true);
     if (!(isVisible ?? open)) return null;
 

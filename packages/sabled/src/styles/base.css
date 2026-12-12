@@ -12,7 +12,28 @@
 @import "./reset.css";
 
 /* Helper classes that earlier versions shipped as plain CSS; keep emitting them */
-@source inline("text-tiny text-small text-medium rounded-small rounded-medium rounded-large shadow-small shadow-medium shadow-large bg-content1 text-content1-foreground border-divider text-primary-foreground bg-secondary text-secondary-foreground bg-success text-success-foreground bg-warning text-warning-foreground bg-danger text-danger-foreground");
+@source inline("text-tiny text-small text-medium rounded-small rounded-medium rounded-large bg-content1 text-content1-foreground border-divider text-primary-foreground bg-secondary text-secondary-foreground bg-success text-success-foreground bg-warning text-warning-foreground bg-danger text-danger-foreground");
+
+/* Keep legacy shadow helpers without pulling in Tailwind's ring machinery. */
+@layer utilities {
+  .shadow-small {
+    box-shadow: var(--shadow-small, 0 2px 4px rgb(0 0 0 / 10%));
+  }
+  .shadow-medium {
+    box-shadow: var(
+      --shadow-medium,
+      0 4px 6px -1px rgb(0 0 0 / 10%),
+      0 2px 4px -1px rgb(0 0 0 / 6%)
+    );
+  }
+  .shadow-large {
+    box-shadow: var(
+      --shadow-large,
+      0 10px 15px -3px rgb(0 0 0 / 10%),
+      0 4px 6px -2px rgb(0 0 0 / 5%)
+    );
+  }
+}
 
 /*
  * Shared entrance motion: short, eased, transform and opacity only. Used for
@@ -32,7 +53,7 @@
 @keyframes sb-pop-in {
   from {
     opacity: 0;
-    transform: scale(0.85);
+    transform: scale(0.94);
   }
 }
 @keyframes sb-fade-in {
@@ -62,13 +83,13 @@
     transition-property:
       color, background-color, border-color, outline-color, text-decoration-color, fill, stroke,
       opacity, box-shadow, scale, translate, rotate;
-    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
-    transition-duration: 200ms;
+    transition-timing-function: var(--sb-motion-easing, cubic-bezier(0.2, 0, 0, 1));
+    transition-duration: var(--sb-motion-duration, 180ms);
     -webkit-tap-highlight-color: transparent;
   }
   .sb-press.sb-press:active:not(:disabled, [aria-disabled="true"], [data-disabled]) {
     scale: var(--sb-press, 0.97);
-    transition-duration: 80ms;
+    transition-duration: var(--sb-press-duration, 80ms);
   }
   .sb-press-sm {
     --sb-press: 0.93;

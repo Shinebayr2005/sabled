@@ -8,7 +8,7 @@ import type {
 
 const isAction = (i: DropdownItem | DropdownAction | DropdownDivider): i is DropdownAction =>
   !("type" in i);
-const off = (a: DropdownAction) => !!(a.disabled ?? a.isDisabled);
+const off = (a: DropdownAction) => !!a.disabled;
 
 export interface MenuListProps {
   items: DropdownItem[];

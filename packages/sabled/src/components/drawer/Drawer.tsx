@@ -6,7 +6,6 @@ import { cx } from "../../utils/cx";
 import { lockScroll, unlockScroll } from "../../utils/scrollLock";
 import { useFocusTrap } from "../../hooks/useFocusTrap";
 import { useLatest } from "../../hooks/useLatest";
-import { renamed } from "../../utils/deprecate";
 
 export type DrawerPlacement = "left" | "right" | "top" | "bottom";
 export type DrawerSize = "sm" | "md" | "lg" | "xl" | "full";
@@ -18,8 +17,6 @@ export type DrawerSlot =
 
 export interface DrawerProps {
   open?: boolean;
-  /** @deprecated Use `open`. Removed in 1.0. */
-  isOpen?: boolean;
   onClose: () => void;
   title?: React.ReactNode;
   children?: React.ReactNode;
@@ -77,8 +74,7 @@ const backdropClass: Record<DrawerBackdrop, string> = {
 /** A panel that slides in from an edge, for details, filters or a form beside the page. */
 const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
   {
-    open: rawIsOpen = false,
-    isOpen: legacyIsOpen,
+    open: isOpen = false,
     onClose,
     title,
     children,
@@ -95,7 +91,6 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
   },
   ref,
 ) {
-  const isOpen = renamed("Drawer", "isOpen", "open", legacyIsOpen, rawIsOpen);
   // mounted: in the DOM; shown: in its open pose (drives the transition)
   const [mounted, setMounted] = useState(isOpen);
   const [shown, setShown] = useState(false);

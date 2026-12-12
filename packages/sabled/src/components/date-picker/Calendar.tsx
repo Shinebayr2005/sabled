@@ -3,7 +3,6 @@ import "./styles.css";
 import React, { forwardRef, useEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
-import { renamed } from "../../utils/deprecate";
 
 /* ---------- date helpers (local dates, time ignored) ---------- */
 
@@ -57,8 +56,6 @@ export interface CalendarProps {
   /** Move focus to the selected (or today's) date when shown. */
   autoFocus?: boolean;
   disabled?: boolean;
-  /** @deprecated Use `disabled`. Removed in 1.0. */
-  isDisabled?: boolean;
   "aria-label"?: string;
   className?: string;
   /** Range mode (used by DateRangePicker): days from start to end show as selected. */
@@ -92,8 +89,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
     firstDayOfWeek,
     defaultMonth,
     autoFocus = false,
-    disabled: rawIsDisabled = false,
-    isDisabled: legacyIsDisabled,
+    disabled: isDisabled = false,
     "aria-label": ariaLabel,
     className,
     range,
@@ -101,7 +97,6 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
   },
   ref,
 ) {
-  const isDisabled = renamed("Calendar", "isDisabled", "disabled", legacyIsDisabled, rawIsDisabled);
   const [selected, setSelected] = useControllable<Date | null>(
     value,
     defaultValue,

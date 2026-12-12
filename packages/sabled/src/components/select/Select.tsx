@@ -18,8 +18,6 @@ import { toLegacySize, type SbLegacySize, type SbSize } from "../../utils/props"
 import Portal from "../../utils/Portal";
 import { useFloating } from "../../hooks/useFloating";
 import { usePresence } from "../../hooks/usePresence";
-import { legacySize, renamed, renamedValue } from "../../utils/deprecate";
-import { SELECT_RENAMES, SIZE_RENAMES } from "../../utils/renames";
 import { fieldClasses, fieldRing } from "../../utils/fieldStyles";
 import NativeSelect, { type NativeSelectProps } from "../native-select/NativeSelect";
 
@@ -36,8 +34,6 @@ export interface SelectOption {
 export type SelectSlot = "base" | "label" | "trigger" | "value" | "listbox" | "option" | "helper";
 
 export type SelectVariant = "filled" | "faded" | "outlined" | "underlined" | "borderless";
-/** Old SelectVariant values, accepted until 1.0. */
-type LegacySelectVariant = "standard" | "ghost";
 
 export interface SelectProps {
   /** Extra classes for inner parts (`className` styles the trigger). */
@@ -48,33 +44,21 @@ export interface SelectProps {
   onChange?: (value: string | number | (string | number)[]) => void;
   placeholder?: string;
   disabled?: boolean;
-  /** @deprecated Use `disabled`. Removed in 1.0. */
-  isDisabled?: boolean;
-  /** @deprecated Use `invalid`. Removed in 1.0. */
-  error?: boolean;
   /** Marks the field as invalid: red styling and `aria-invalid`. */
   invalid?: boolean;
-  /** @deprecated Use `invalid`. Removed in 1.0. */
-  isInvalid?: boolean;
-  size?: SbSize | SbLegacySize;
+  size?: SbSize;
   /** Same looks as Input: tinted (default), bordered, underline only, or no border. */
-  variant?: SelectVariant | LegacySelectVariant;
+  variant?: SelectVariant;
   color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger";
   label?: string;
   /** Help text under the field. */
   description?: string;
-  /** @deprecated Use `description`. Removed in 1.0. */
-  helperText?: string;
   /** Shown under the field when `invalid`. */
   errorMessage?: string;
-  /** @deprecated Use `errorMessage`. Removed in 1.0. */
-  errorText?: string;
   /** Form name; the selected value(s) are submitted under it. */
   name?: string;
   /** Must have a value before a `<Form>` submits. */
   required?: boolean;
-  /** @deprecated Use `required`. Removed in 1.0. */
-  isRequired?: boolean;
   fullWidth?: boolean;
   searchable?: boolean;
   clearable?: boolean;
@@ -113,22 +97,16 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
     defaultValue,
     onChange,
     placeholder = "Select an option...",
-    disabled: rawDisabledProp = false,
-    isDisabled: legacyIsDisabled,
-    error: legacyError,
-    invalid: rawIsInvalidProp = false,
-    isInvalid: legacyIsInvalid,
+    disabled: disabledProp = false,
+    invalid: isInvalidProp = false,
     size: sizeProp = "md",
-    variant: rawVariant = "filled",
+    variant = "filled",
     color = "default",
     label,
     description,
-    helperText: legacyHelperText,
     errorMessage,
-    errorText: legacyErrorText,
     name,
-    required: rawIsRequired = false,
-    isRequired: legacyIsRequired,
+    required: isRequired = false,
     fullWidth = false,
     searchable = false,
     clearable = false,
@@ -153,35 +131,13 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
   },
   ref,
 ) {
-  const disabledProp = renamed(
-    "Select",
-    "isDisabled",
-    "disabled",
-    legacyIsDisabled,
-    rawDisabledProp,
-  );
-  const isInvalidProp = renamed(
-    "Select",
-    "error",
-    "invalid",
-    legacyError,
-    renamed("Select", "isInvalid", "invalid", legacyIsInvalid, rawIsInvalidProp),
-  );
-  const isRequired = renamed("Select", "isRequired", "required", legacyIsRequired, rawIsRequired);
-  const helperText = renamed("Select", "helperText", "description", legacyHelperText, description);
-  const size = toLegacySize<SbLegacySize>(legacySize("Select", sizeProp));
-  const variant = renamedValue<SelectVariant, LegacySelectVariant>(
-    "Select",
-    "variant",
-    rawVariant,
-    SELECT_RENAMES,
-  );
+  const helperText = description;
+  const size = toLegacySize<SbLegacySize>(sizeProp);
   const disabled = disabledProp;
   const field = useFormField(name);
   const clearField = useLatest(field.clear);
   const isInvalid = isInvalidProp || !!field.error;
-  const errorText =
-    field.error ?? renamed("Select", "errorText", "errorMessage", legacyErrorText, errorMessage);
+  const errorText = field.error ?? errorMessage;
   const error = isInvalid;
   // Determine if component is controlled
   const isControlled = value !== undefined;
@@ -864,7 +820,7 @@ const Select = forwardRef<HTMLElement, SelectProps>(function Select(props, ref) 
       invalid={invalid}
       required={required}
       disabled={disabled}
-      size={(SIZE_RENAMES[size ?? "md"] ?? size ?? "md") as SbSize}
+      size={size ?? "md"}
       variant={
         variant === "faded" ||
         variant === "outlined" ||

@@ -1,3 +1,4 @@
+import NativeSelect from "../src/components/native-select/NativeSelect";
 // Wave B (1.0): buttons and form additions.
 import React, { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
@@ -21,7 +22,6 @@ import {
   PinInput,
   Rating,
   Editable,
-  NativeSelect,
   TagsInput,
   FloatButton,
   FloatButtonGroup,

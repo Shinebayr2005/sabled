@@ -7,12 +7,8 @@ import { useControllable } from "../../hooks/useControllable";
 import { FormValue } from "../../utils/FormValue";
 import { useLatest } from "../../hooks/useLatest";
 import type { SbSize } from "../../utils/props";
-import { renamed, renamedValue } from "../../utils/deprecate";
-import { FIELD_RENAMES } from "../../utils/renames";
 
 export type NumberInputVariant = "filled" | "faded" | "outlined" | "underlined" | "borderless";
-/** Old NumberInputVariant values, accepted until 1.0. */
-type LegacyNumberInputVariant = "flat" | "bordered";
 export type NumberInputSize = SbSize;
 export type NumberInputRadius = "none" | "sm" | "md" | "lg" | "full";
 
@@ -42,22 +38,14 @@ export interface NumberInputProps extends Omit<
   description?: React.ReactNode;
   errorMessage?: React.ReactNode;
   invalid?: boolean;
-  /** @deprecated Use `invalid`. Removed in 1.0. */
-  isInvalid?: boolean;
   disabled?: boolean;
-  /** @deprecated Use `disabled`. Removed in 1.0. */
-  isDisabled?: boolean;
   readOnly?: boolean;
-  /** @deprecated Use `readOnly`. Removed in 1.0. */
-  isReadOnly?: boolean;
   required?: boolean;
-  /** @deprecated Use `required`. Removed in 1.0. */
-  isRequired?: boolean;
   /** Hide the + and − buttons (the arrow keys still work). */
   hideStepper?: boolean;
   startContent?: React.ReactNode;
   endContent?: React.ReactNode;
-  variant?: NumberInputVariant | LegacyNumberInputVariant;
+  variant?: NumberInputVariant;
   size?: NumberInputSize;
   radius?: NumberInputRadius;
   /** Extra classes for inner parts (`className` styles the outer element). */
@@ -125,18 +113,14 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
       label,
       description,
       errorMessage: errorMessageProp,
-      invalid: rawIsInvalidProp = false,
-      isInvalid: legacyIsInvalid,
-      disabled: rawIsDisabled = false,
-      isDisabled: legacyIsDisabled,
-      readOnly: rawIsReadOnly = false,
-      isReadOnly: legacyIsReadOnly,
-      required: rawIsRequired = false,
-      isRequired: legacyIsRequired,
+      invalid: isInvalidProp = false,
+      disabled: isDisabled = false,
+      readOnly: isReadOnly = false,
+      required: isRequired = false,
       hideStepper = false,
       startContent,
       endContent,
-      variant: rawVariant = "filled",
+      variant = "filled",
       size = "md",
       radius = "md",
       className,
@@ -151,40 +135,6 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
     },
     ref,
   ) => {
-    const variant = renamedValue<NumberInputVariant, LegacyNumberInputVariant>(
-      "NumberInput",
-      "variant",
-      rawVariant,
-      FIELD_RENAMES,
-    );
-    const isInvalidProp = renamed(
-      "NumberInput",
-      "isInvalid",
-      "invalid",
-      legacyIsInvalid,
-      rawIsInvalidProp,
-    );
-    const isDisabled = renamed(
-      "NumberInput",
-      "isDisabled",
-      "disabled",
-      legacyIsDisabled,
-      rawIsDisabled,
-    );
-    const isReadOnly = renamed(
-      "NumberInput",
-      "isReadOnly",
-      "readOnly",
-      legacyIsReadOnly,
-      rawIsReadOnly,
-    );
-    const isRequired = renamed(
-      "NumberInput",
-      "isRequired",
-      "required",
-      legacyIsRequired,
-      rawIsRequired,
-    );
     const field = useFormField(name);
     const isInvalid = isInvalidProp || !!field.error;
     const errorMessage = field.error ?? errorMessageProp;

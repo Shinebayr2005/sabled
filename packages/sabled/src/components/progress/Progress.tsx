@@ -1,12 +1,8 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { renamed, renamedValue } from "../../utils/deprecate";
-import { OUTLINED_RENAMES } from "../../utils/renames";
 
 type ProgressVariant = "solid" | "outlined" | "light" | "flat";
-/** Old ProgressVariant values, accepted until 1.0. */
-type LegacyProgressVariant = "bordered";
 type ProgressSize = "sm" | "md" | "lg";
 type ProgressColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 type ProgressRadius = "none" | "sm" | "md" | "lg" | "full";
@@ -23,14 +19,10 @@ interface BaseProgressProps {
   color?: ProgressColor;
   size?: ProgressSize;
   radius?: ProgressRadius;
-  variant?: ProgressVariant | LegacyProgressVariant;
+  variant?: ProgressVariant;
   className?: string;
   indeterminate?: boolean;
-  /** @deprecated Use `indeterminate`. Removed in 1.0. */
-  isIndeterminate?: boolean;
   disabled?: boolean;
-  /** @deprecated Use `disabled`. Removed in 1.0. */
-  isDisabled?: boolean;
   label?: string;
   showValueLabel?: boolean;
   formatOptions?: Intl.NumberFormatOptions;
@@ -40,8 +32,6 @@ interface BaseProgressProps {
 interface LinearProgressProps extends BaseProgressProps {
   orientation?: "horizontal" | "vertical";
   striped?: boolean;
-  /** @deprecated Use `striped`. Removed in 1.0. */
-  isStriped?: boolean;
   disableAnimation?: boolean;
 }
 
@@ -61,32 +51,18 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
     color = "primary",
     size = "md",
     radius = "full",
-    variant: rawVariant = "solid",
+    variant = "solid",
     className = "",
     classNames,
     indeterminate = false,
-    isIndeterminate: legacyIsIndeterminate,
     disabled = false,
-    isDisabled: legacyIsDisabled,
     label,
     showValueLabel = false,
     valueLabel,
     type = "linear",
   } = props;
-  const variant = renamedValue<ProgressVariant, LegacyProgressVariant>(
-    "Progress",
-    "variant",
-    rawVariant,
-    OUTLINED_RENAMES,
-  );
-  const isIndeterminate = renamed(
-    "Progress",
-    "isIndeterminate",
-    "indeterminate",
-    legacyIsIndeterminate,
-    indeterminate,
-  );
-  const isDisabled = renamed("Progress", "isDisabled", "disabled", legacyIsDisabled, disabled);
+  const isIndeterminate = indeterminate;
+  const isDisabled = disabled;
 
   const clampedValue = Math.min(maxValue, Math.max(minValue, value));
   const percentage = ((clampedValue - minValue) / (maxValue - minValue)) * 100;
@@ -324,10 +300,9 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
   const {
     orientation = "horizontal",
     striped = false,
-    isStriped: legacyIsStriped,
     disableAnimation = false,
   } = props as LinearProgressProps;
-  const isStriped = renamed("Progress", "isStriped", "striped", legacyIsStriped, striped);
+  const isStriped = striped;
   const heightClasses = getSizeClasses() as string;
   const isVertical = orientation === "vertical";
 

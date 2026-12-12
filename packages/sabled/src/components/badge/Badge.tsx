@@ -1,12 +1,8 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { renamed, renamedValue } from "../../utils/deprecate";
-import { OUTLINED_RENAMES } from "../../utils/renames";
 
 export type BadgeVariant = "solid" | "flat" | "faded" | "shadow" | "outlined";
-/** Old BadgeVariant values, accepted until 1.0. */
-type LegacyBadgeVariant = "bordered";
 export type BadgeColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 export type BadgeSize = "sm" | "md" | "lg";
 export type BadgeRadius = "none" | "sm" | "md" | "lg" | "full";
@@ -19,7 +15,7 @@ export interface BadgeProps {
   /** Extra classes for inner parts (`className` styles the badge). */
   classNames?: Partial<Record<BadgeSlot, string>>;
   children?: React.ReactNode;
-  variant?: BadgeVariant | LegacyBadgeVariant;
+  variant?: BadgeVariant;
   color?: BadgeColor;
   size?: BadgeSize;
   radius?: BadgeRadius;
@@ -27,15 +23,9 @@ export interface BadgeProps {
   content?: React.ReactNode;
   showOutline?: boolean;
   oneChar?: boolean;
-  /** @deprecated Use `oneChar`. Removed in 1.0. */
-  isOneChar?: boolean;
   dot?: boolean;
-  /** @deprecated Use `dot`. Removed in 1.0. */
-  isDot?: boolean;
   placement?: BadgePlacement;
   invisible?: boolean;
-  /** @deprecated Use `invisible`. Removed in 1.0. */
-  isInvisible?: boolean;
   disableAnimation?: boolean;
   /** Numbers above this show as "max+", e.g. `max={99}` turns 120 into "99+". */
   max?: number;
@@ -46,7 +36,7 @@ export interface BadgeProps {
 const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
   {
     children,
-    variant: rawVariant = "solid",
+    variant = "solid",
     color = "default",
     size = "md",
     radius = "md",
@@ -54,34 +44,16 @@ const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
     classNames,
     content,
     showOutline = false,
-    oneChar: rawIsOneChar = false,
-    isOneChar: legacyIsOneChar,
-    dot: rawIsDotProp = false,
-    isDot: legacyIsDot,
+    oneChar: isOneChar = false,
+    dot: isDotProp = false,
     placement = "top-right",
-    invisible: rawIsInvisible = false,
-    isInvisible: legacyIsInvisible,
+    invisible: isInvisible = false,
     disableAnimation = false,
     max,
     showZero = true,
   },
   ref,
 ) {
-  const variant = renamedValue<BadgeVariant, LegacyBadgeVariant>(
-    "Badge",
-    "variant",
-    rawVariant,
-    OUTLINED_RENAMES,
-  );
-  const isOneChar = renamed("Badge", "isOneChar", "oneChar", legacyIsOneChar, rawIsOneChar);
-  const isDotProp = renamed("Badge", "isDot", "dot", legacyIsDot, rawIsDotProp);
-  const isInvisible = renamed(
-    "Badge",
-    "isInvisible",
-    "invisible",
-    legacyIsInvisible,
-    rawIsInvisible,
-  );
   // An empty string renders a dot (HeroUI behaviour), e.g. an "online" indicator.
   const isDot = isDotProp || content === "";
 

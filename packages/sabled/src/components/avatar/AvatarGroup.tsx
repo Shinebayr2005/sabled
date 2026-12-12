@@ -3,7 +3,6 @@ import "./styles.css";
 import React, { forwardRef } from "react";
 import { cx } from "../../utils/cx";
 import type { AvatarProps, AvatarRadius, AvatarSize } from "./Avatar";
-import { renamed } from "../../utils/deprecate";
 
 export interface AvatarGroupProps {
   /** `<Avatar>` elements. */
@@ -17,8 +16,6 @@ export interface AvatarGroupProps {
   radius?: AvatarRadius;
   /** Lay avatars side by side with a gap instead of overlapping. */
   grid?: boolean;
-  /** @deprecated Use `grid`. Removed in 1.0. */
-  isGrid?: boolean;
   /** Draw the "+N" yourself. */
   renderCount?: (count: number) => React.ReactNode;
   /** Names the group for screen readers, e.g. "Project members". */
@@ -49,15 +46,13 @@ const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(function Avatar
     total,
     size: sizeProp,
     radius = "full",
-    grid: rawIsGrid = false,
-    isGrid: legacyIsGrid,
+    grid: isGrid = false,
     renderCount,
     "aria-label": ariaLabel,
     className,
   },
   ref,
 ) {
-  const isGrid = renamed("AvatarGroup", "isGrid", "grid", legacyIsGrid, rawIsGrid);
   const items = React.Children.toArray(children).filter(
     React.isValidElement,
   ) as React.ReactElement<AvatarProps>[];

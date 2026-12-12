@@ -5,12 +5,8 @@ import React, { forwardRef, useId, useImperativeHandle, useRef, useState } from 
 import { useFormField } from "../form/context";
 import { fieldClasses, fieldRing } from "../../utils/fieldStyles";
 import { useAdornmentPadding } from "../../hooks/useAdornmentPadding";
-import { renamed, renamedValue } from "../../utils/deprecate";
-import { FIELD_RENAMES } from "../../utils/renames";
 
 export type InputVariant = "filled" | "faded" | "outlined" | "underlined" | "borderless";
-/** Old InputVariant values, accepted until 1.0. */
-type LegacyInputVariant = "flat" | "bordered";
 export type InputSize = "sm" | "md" | "lg";
 export type InputColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 export type InputRadius = "none" | "sm" | "md" | "lg" | "full";
@@ -29,7 +25,7 @@ export type InputSlot =
   | "counter";
 
 export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
-  variant?: InputVariant | LegacyInputVariant;
+  variant?: InputVariant;
   size?: InputSize;
   color?: InputColor;
   radius?: InputRadius;
@@ -37,23 +33,13 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
   description?: string;
   errorMessage?: string;
   invalid?: boolean;
-  /** @deprecated Use `invalid`. Removed in 1.0. */
-  isInvalid?: boolean;
   required?: boolean;
-  /** @deprecated Use `required`. Removed in 1.0. */
-  isRequired?: boolean;
   disabled?: boolean;
-  /** @deprecated Use `disabled`. Removed in 1.0. */
-  isDisabled?: boolean;
   readOnly?: boolean;
-  /** @deprecated Use `readOnly`. Removed in 1.0. */
-  isReadOnly?: boolean;
   startContent?: React.ReactNode;
   endContent?: React.ReactNode;
   fullWidth?: boolean;
   clearable?: boolean;
-  /** @deprecated Use `clearable`. Removed in 1.0. */
-  isClearable?: boolean;
   /** With `type="password"`: show an eye button that reveals the text. */
   showPasswordToggle?: boolean;
   /** Show "12/50" under the field; needs `maxLength`. */
@@ -69,26 +55,21 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
 const Input = forwardRef<HTMLInputElement, InputProps>(
   (
     {
-      variant: rawVariant = "filled",
+      variant = "filled",
       size = "md",
       color = "default",
       radius = "md",
       label,
       description,
       errorMessage: errorMessageProp,
-      invalid: rawIsInvalidProp = false,
-      isInvalid: legacyIsInvalid,
-      required: rawIsRequired = false,
-      isRequired: legacyIsRequired,
-      disabled: rawIsDisabled = false,
-      isDisabled: legacyIsDisabled,
-      readOnly: rawIsReadOnly = false,
-      isReadOnly: legacyIsReadOnly,
+      invalid: isInvalidProp = false,
+      required: isRequired = false,
+      disabled: isDisabled = false,
+      readOnly: isReadOnly = false,
       startContent,
       endContent,
       fullWidth = false,
-      clearable: rawClearableProp = false,
-      isClearable: legacyIsClearable,
+      clearable: clearableProp = false,
       showPasswordToggle = true,
       showCharCount = false,
       type,
@@ -107,29 +88,6 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     },
     ref,
   ) => {
-    const variant = renamedValue<InputVariant, LegacyInputVariant>(
-      "Input",
-      "variant",
-      rawVariant,
-      FIELD_RENAMES,
-    );
-    const isInvalidProp = renamed(
-      "Input",
-      "isInvalid",
-      "invalid",
-      legacyIsInvalid,
-      rawIsInvalidProp,
-    );
-    const isRequired = renamed("Input", "isRequired", "required", legacyIsRequired, rawIsRequired);
-    const isDisabled = renamed("Input", "isDisabled", "disabled", legacyIsDisabled, rawIsDisabled);
-    const isReadOnly = renamed("Input", "isReadOnly", "readOnly", legacyIsReadOnly, rawIsReadOnly);
-    const clearableProp = renamed(
-      "Input",
-      "isClearable",
-      "clearable",
-      legacyIsClearable,
-      rawClearableProp,
-    );
     // inside a <Form>, the form can mark this field invalid by its name
     const field = useFormField(props.name);
     const isInvalid = isInvalidProp || !!field.error;
@@ -313,7 +271,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
                   type="button"
                   aria-label="Clear"
                   onClick={handleClear}
-                  className={`sb ${sizeClasses[size].content} text-default-400 hover:text-default-600 transition-colors p-0.5 rounded flex items-center justify-center ${classNames?.clearButton ?? ""}`}
+                  className={`sb ${sizeClasses[size].content} text-default-400 hover:text-default-600 transition-colors min-h-6 min-w-6 p-0.5 rounded flex items-center justify-center ${classNames?.clearButton ?? ""}`}
                 >
                   <svg
                     width="16"
@@ -335,7 +293,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
                   aria-pressed={revealed}
                   aria-controls={inputId}
                   onClick={() => setRevealed((r) => !r)}
-                  className={`sb ${sizeClasses[size].content} text-default-400 hover:text-default-600 transition-colors p-0.5 rounded flex items-center justify-center ${classNames?.passwordToggle ?? ""}`}
+                  className={`sb ${sizeClasses[size].content} text-default-400 hover:text-default-600 transition-colors min-h-6 min-w-6 p-0.5 rounded flex items-center justify-center ${classNames?.passwordToggle ?? ""}`}
                 >
                   <svg
                     width="16"

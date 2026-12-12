@@ -6,6 +6,10 @@
   </picture>
 </p>
 
+> **1.0 preview** — Run `npm run build` and `npm pack -w sabled` in the repository, then install the archive in your app with `npm i ./sabled-1.0.0.tgz`. Registry commands install stable.
+
+Charts include LineChart, AreaChart, BarChart, CompositeChart, Sparkline, BarList and DonutChart. No external chart package is required.
+
 A modern React component library designed for practical, accessible, and beautiful user interfaces. Built with TailwindCSS and TypeScript, Sabled offers zero-setup APIs for Confirm dialogs and Message notifications, making it easy to create production-ready UIs with minimal configuration.
 
 ## Features
@@ -15,11 +19,19 @@ A modern React component library designed for practical, accessible, and beautif
 - **No CSS Imports Needed** - Styles are automatically included; just use the components
 - **Imperative APIs** - Call Confirm and Message directly from anywhere in your code
 - **Modern Design System** - Clean, cohesive components with a focus on usability and consistency
-- **Performance Optimized** - Tree-shakeable: `{ Button }` is about 6 kB with its styles
+- **Performance Optimized** - Tree-shakeable: `{ Button }` is about 5.4 kB with its styles
 - **Highly Customizable** - Multiple variants, colors, and sizes for every component
 - **Responsive Design** - Works beautifully on all screen sizes
 - **Accessibility First** - ARIA compliant with keyboard navigation
 - **TypeScript Native** - Full type safety and IntelliSense support
+
+## Version 1
+
+Upgrade through the latest 0.x release and address its warnings before installing 1.0. See the [migration guide](https://github.com/Shinebayr2005/sabled/blob/main/apps/docs/src/pages/Migration.tsx) and [changelog](CHANGELOG.md). Public exports follow semantic versioning. Breaking changes require a major release and deprecated APIs will stay available for at least one minor release.
+
+`DataTable` accepts a stable `loadPage(query, signal)` callback returning `Promise<{ rows, total }>`. Filter and sort before paging. Pass the signal to fetch and use stable row IDs to preserve selection. [Working dashboard example](https://github.com/Shinebayr2005/sabled/blob/main/apps/docs/src/blocks/Dashboard.tsx).
+
+Use `--sb-motion-duration`, `--sb-motion-easing` and `--sb-press-duration` for press feedback, `--sb-focus-color` for Button focus and `--sb-table-gap` for DataTable spacing. Reduced motion follows the user's OS setting.
 
 ## Installation
 
@@ -30,73 +42,23 @@ npm install sabled
 ## Quick Start
 
 ```tsx
-import { Confirm, Message, Button, Input, Card } from "sabled";
+import { Button, confirm, message } from "sabled";
 
-function App() {
-  const handleDelete = () => {
-    Confirm({
-      title: "Delete Item",
-      message: "Are you sure you want to delete this item? This action cannot be undone.",
-      confirmText: "Delete",
-      cancelText: "Cancel",
-      variant: "danger",
-      onConfirm: () => {
-        // Perform delete action
-        console.log("Item deleted");
-        Message.success({
-          text: "Item deleted successfully!",
-          variant: "solid", // NEW: Use solid variant for emphasis
-          showProgress: true,
-          action: {
-            label: "Undo",
-            onClick: () =>
-              Message.info({
-                text: "Undo feature coming soon!",
-                variant: "minimal", // NEW: Use minimal variant for subtle info
-              }),
-          },
-        });
-      },
-      onCancel: () => {
-        console.log("Delete cancelled");
-        Message.info({
-          text: "Delete operation cancelled",
-          variant: "ghost", // NEW: Use ghost variant for non-intrusive feedback
-        });
-      },
-    });
-  };
-
-  const handleSearch = (value: string) => {
-    console.log("Searching for:", value);
-    if (value.trim()) {
-      Message.info({
-        text: `Searching for: ${value}`,
-        variant: "outlined", // NEW: Use outlined variant for clean look
-        description: "Please wait while we search...",
-        showProgress: true,
-        pauseOnHover: true,
-      });
+export default function PublishButton({ publish }: { publish: () => Promise<void> }) {
+  async function handleClick() {
+    if (!(await confirm({ title: "Publish changes?", confirmText: "Publish" }))) return;
+    try {
+      await publish();
+      message.success("Published");
+    } catch {
+      message.error("Could not publish. Try again.");
     }
-  };
+  }
 
   return (
-    <div className="p-6">
-      <Card variant="bordered" className="p-6">
-        <h2 className="text-xl font-semibold mb-4">User Management</h2>
-        <div className="flex gap-4">
-          <Input
-            label="Search users"
-            placeholder="Type to search..."
-            variant="bordered"
-            onChange={handleSearch}
-          />
-          <Button variant="bordered" color="danger" onClick={handleDelete}>
-            Delete Selected
-          </Button>
-        </div>
-      </Card>
-    </div>
+    <Button color="primary" onClick={handleClick}>
+      Publish
+    </Button>
   );
 }
 ```
@@ -168,27 +130,29 @@ import "sabled/styles.css";
 
 ## Bundle size
 
-The ESM build has one file per component, and each component injects only its own CSS (plus a small shared base once). `import { Button } from "sabled"` ships about 6 kB (brotli) including styles. Styles target browsers with `color-mix()` and `@property` support (2023+).
+The ESM build has one file per component, and each component injects only its own CSS (plus a small shared base once). `import { Button } from "sabled"` ships about 5.4 kB (brotli) including styles. Styles target browsers with `color-mix()` and `@property` support (2023+).
 
 ## Message Variants
 
 The Message component now supports 5 different visual variants to match your design needs:
 
 ```tsx
+import { message } from "sabled";
+
 // Default - Standard appearance
-Message.success("Standard success message");
+message.success("Standard success message");
 
 // Solid - Bold, high contrast for critical messages
-Message.error({ text: "Critical error!", variant: "solid" });
+message.error({ text: "Critical error!", variant: "solid" });
 
 // Minimal - Subtle, low visual impact
-Message.info({ text: "Auto-saved", variant: "minimal" });
+message.info({ text: "Auto-saved", variant: "minimal" });
 
 // Outlined - Clean, professional border design
-Message.warning({ text: "Review required", variant: "outlined" });
+message.warning({ text: "Review required", variant: "outlined" });
 
 // Ghost - Transparent, non-intrusive
-Message.success({ text: "Connected", variant: "ghost" });
+message.success({ text: "Connected", variant: "ghost" });
 ```
 
 **Made by SHINEE** - Trying to make great UIs easily.

@@ -8,7 +8,6 @@ import { useControllable } from "../../hooks/useControllable";
 import { useDismiss } from "../../hooks/useDismiss";
 import { useFloating, type FloatingPlacement } from "../../hooks/useFloating";
 import { usePresence } from "../../hooks/usePresence";
-import { itemDisabled, renamed } from "../../utils/deprecate";
 
 export type DropdownPlacement = FloatingPlacement;
 export type DropdownSelectionMode = "none" | "single" | "multiple";
@@ -25,8 +24,6 @@ export interface DropdownAction {
   /** `danger` for destructive actions. */
   color?: "default" | "danger";
   disabled?: boolean;
-  /** @deprecated Use `disabled`. Removed in 1.0. */
-  isDisabled?: boolean;
   /** Text for type-to-find when `label` isn't a string. */
   textValue?: string;
 }
@@ -60,16 +57,12 @@ export interface DropdownProps {
   closeOnSelect?: boolean;
   /** Controlled open state. */
   open?: boolean;
-  /** @deprecated Use `open`. Removed in 1.0. */
-  isOpen?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
   /** Preferred side; flips when there isn't room. */
   placement?: DropdownPlacement;
   offset?: number;
   disabled?: boolean;
-  /** @deprecated Use `disabled`. Removed in 1.0. */
-  isDisabled?: boolean;
   /** Accessible name of the menu (defaults to the trigger's text). */
   "aria-label"?: string;
   className?: string;
@@ -102,20 +95,16 @@ const Dropdown: React.FC<DropdownProps> = ({
   defaultSelectedKeys = [],
   onSelectionChange,
   closeOnSelect = selectionMode !== "multiple",
-  open: rawIsOpen,
-  isOpen: legacyIsOpen,
+  open: isOpen,
   defaultOpen = false,
   onOpenChange,
   placement = "bottom-start",
   offset = 6,
-  disabled: rawIsDisabled = false,
-  isDisabled: legacyIsDisabled,
+  disabled: isDisabled = false,
   "aria-label": ariaLabel,
   className,
   classNames,
 }) => {
-  const isOpen = renamed("Dropdown", "isOpen", "open", legacyIsOpen, rawIsOpen);
-  const isDisabled = renamed("Dropdown", "isDisabled", "disabled", legacyIsDisabled, rawIsDisabled);
   const [open, setOpen] = useControllable(isOpen, defaultOpen, onOpenChange);
   const [selected, setSelected] = useControllable(
     selectedKeys,
@@ -135,7 +124,7 @@ const Dropdown: React.FC<DropdownProps> = ({
   const actions: DropdownAction[] = items.flatMap((i) =>
     "type" in i && i.type === "section" ? i.items.filter(isAction) : isAction(i) ? [i] : [],
   );
-  const usable = actions.filter((a) => !itemDisabled("Dropdown", a));
+  const usable = actions.filter((a) => !a.disabled);
   const [focusOn, setFocusOn] = useState<"first" | "last" | null>(null);
 
   const focusKey = (key: string | undefined) => key && itemRefs.current.get(key)?.focus();
@@ -163,7 +152,7 @@ const Dropdown: React.FC<DropdownProps> = ({
   }, [visible]);
 
   const choose = (a: DropdownAction) => {
-    if (itemDisabled("Dropdown", a)) return;
+    if (a.disabled) return;
     if (selectionMode === "single") setSelected([a.key]);
     else if (selectionMode === "multiple")
       setSelected(
@@ -246,11 +235,11 @@ const Dropdown: React.FC<DropdownProps> = ({
         }}
         role={role}
         tabIndex={-1}
-        aria-disabled={itemDisabled("Dropdown", a) || undefined}
+        aria-disabled={!!a.disabled || undefined}
         aria-checked={selectionMode === "none" ? undefined : isSel}
         onClick={() => choose(a)}
         onMouseMove={(e) => {
-          if (!itemDisabled("Dropdown", a) && document.activeElement !== e.currentTarget)
+          if (!a.disabled && document.activeElement !== e.currentTarget)
             e.currentTarget.focus({ preventScroll: true });
         }}
         className={cx(
@@ -258,7 +247,7 @@ const Dropdown: React.FC<DropdownProps> = ({
           danger
             ? "text-danger-600 focus:bg-danger-50 focus:text-danger-700"
             : "text-foreground focus:bg-default-100",
-          itemDisabled("Dropdown", a) && "pointer-events-none opacity-50",
+          !!a.disabled && "pointer-events-none opacity-50",
           classNames?.item,
         )}
       >

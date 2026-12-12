@@ -3,30 +3,18 @@ import "./styles.css";
 import React, { forwardRef } from "react";
 import { cx } from "../../utils/cx";
 import { ButtonGroupContext } from "./context";
-import type {
-  ButtonColor,
-  ButtonRadius,
-  ButtonSize,
-  ButtonVariant,
-  LegacyButtonVariant,
-} from "./Button";
-import { renamed, renamedValue } from "../../utils/deprecate";
-import { OUTLINED_RENAMES } from "../../utils/renames";
+import type { ButtonColor, ButtonRadius, ButtonSize, ButtonVariant } from "./Button";
 
 export interface ButtonGroupProps {
   children: React.ReactNode;
   /** Defaults for every Button inside; a Button's own prop still wins. */
-  variant?: ButtonVariant | LegacyButtonVariant;
+  variant?: ButtonVariant;
   color?: ButtonColor;
   size?: ButtonSize;
   radius?: ButtonRadius;
   disabled?: boolean;
-  /** @deprecated Use `disabled`. Removed in 1.0. */
-  isDisabled?: boolean;
   /** Join the buttons into one bar. With `false` they keep a small gap. */
   attached?: boolean;
-  /** @deprecated Use `attached`. Removed in 1.0. */
-  isAttached?: boolean;
   orientation?: "horizontal" | "vertical";
   /** Names the group for screen readers, e.g. "Text alignment". */
   "aria-label"?: string;
@@ -47,40 +35,18 @@ const overlap = {
 const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(function ButtonGroup(
   {
     children,
-    variant: rawVariant,
+    variant,
     color,
     size,
     radius,
-    disabled: rawIsDisabled,
-    isDisabled: legacyIsDisabled,
-    attached: rawIsAttached = true,
-    isAttached: legacyIsAttached,
+    disabled: isDisabled,
+    attached: isAttached = true,
     orientation = "horizontal",
     "aria-label": ariaLabel,
     className,
   },
   ref,
 ) {
-  const variant = renamedValue<ButtonVariant, LegacyButtonVariant>(
-    "ButtonGroup",
-    "variant",
-    rawVariant,
-    OUTLINED_RENAMES,
-  );
-  const isDisabled = renamed(
-    "ButtonGroup",
-    "isDisabled",
-    "disabled",
-    legacyIsDisabled,
-    rawIsDisabled,
-  );
-  const isAttached = renamed(
-    "ButtonGroup",
-    "isAttached",
-    "attached",
-    legacyIsAttached,
-    rawIsAttached,
-  );
   return (
     <ButtonGroupContext.Provider value={{ variant, color, size, radius, isDisabled }}>
       <div

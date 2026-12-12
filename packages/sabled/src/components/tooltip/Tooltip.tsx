@@ -4,15 +4,11 @@ import React, { useState, useRef, useEffect, useId } from "react";
 import Portal from "../../utils/Portal";
 import { useFloating } from "../../hooks/useFloating";
 import { usePresence } from "../../hooks/usePresence";
-import { renamed, renamedValue } from "../../utils/deprecate";
-import { OUTLINED_RENAMES } from "../../utils/renames";
 
 type TooltipPlacement = "top" | "bottom" | "left" | "right";
 type TooltipAnimation = "scale" | "fade" | "slide" | "bounce";
 type TooltipColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger" | "info";
 type TooltipVariant = "solid" | "outlined" | "light" | "flat" | "shadow";
-/** Old TooltipVariant values, accepted until 1.0. */
-type LegacyTooltipVariant = "bordered";
 type TooltipSize = "sm" | "md" | "lg";
 type TooltipTrigger = "hover" | "focus" | "click";
 
@@ -30,19 +26,15 @@ interface TooltipProps {
   closeDelay?: number;
   animation?: TooltipAnimation;
   color?: TooltipColor;
-  variant?: TooltipVariant | LegacyTooltipVariant;
+  variant?: TooltipVariant;
   size?: TooltipSize;
   className?: string;
   disabled?: boolean;
-  /** @deprecated Use `disabled`. Removed in 1.0. */
-  isDisabled?: boolean;
   maxWidth?: string;
   animationDuration?: number;
   exitDuration?: number;
   /** Controlled open state. */
   open?: boolean;
-  /** @deprecated Use `open`. Removed in 1.0. */
-  isOpen?: boolean;
   /** Initial open state when uncontrolled. */
   defaultOpen?: boolean;
   /** Called when the tooltip wants to open or close (hover, focus, click, Escape). */
@@ -62,30 +54,20 @@ const Tooltip: React.FC<TooltipProps> = ({
   closeDelay = 100,
   animation = "scale",
   color = "default",
-  variant: rawVariant = "solid",
+  variant = "solid",
   size = "md",
   className = "",
   classNames,
-  disabled: rawIsDisabled = false,
-  isDisabled: legacyIsDisabled,
+  disabled: isDisabled = false,
   maxWidth = "210px",
   animationDuration,
   exitDuration,
-  open: rawIsOpen,
-  isOpen: legacyIsOpen,
+  open: isOpen,
   defaultOpen = false,
   onOpenChange,
   trigger = "hover",
   offset = 8,
 }) => {
-  const variant = renamedValue<TooltipVariant, LegacyTooltipVariant>(
-    "Tooltip",
-    "variant",
-    rawVariant,
-    OUTLINED_RENAMES,
-  );
-  const isDisabled = renamed("Tooltip", "isDisabled", "disabled", legacyIsDisabled, rawIsDisabled);
-  const isOpen = renamed("Tooltip", "isOpen", "open", legacyIsOpen, rawIsOpen);
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
   const open = !isDisabled && (isOpen ?? internalOpen);
   const setOpen = (next: boolean) => {

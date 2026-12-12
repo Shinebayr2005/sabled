@@ -3,7 +3,6 @@ import "./styles.css";
 import React, { forwardRef, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
-import { renamed } from "../../utils/deprecate";
 
 export type UploadStatus = "uploading" | "done" | "error";
 
@@ -90,8 +89,6 @@ export interface UploadProps {
   /** Hide the file list (e.g. when you render your own). */
   hideList?: boolean;
   disabled?: boolean;
-  /** @deprecated Use `disabled`. Removed in 1.0. */
-  isDisabled?: boolean;
   /** Name for form submission (the hidden file input). */
   name?: string;
   className?: string;
@@ -169,15 +166,13 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
     description,
     listType = "text",
     hideList = false,
-    disabled: rawIsDisabled = false,
-    isDisabled: legacyIsDisabled,
+    disabled: isDisabled = false,
     name,
     className,
     classNames,
   },
   ref,
 ) {
-  const isDisabled = renamed("Upload", "isDisabled", "disabled", legacyIsDisabled, rawIsDisabled);
   const [files, setFiles] = useControllable(fileList, defaultFileList, onChange);
   // the newest list, also written by handlers between renders (async uploads patch it)
   const latest = useRef(files);

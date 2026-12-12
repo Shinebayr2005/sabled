@@ -4,12 +4,8 @@ import React, { forwardRef, useEffect, useLayoutEffect, useRef, useState } from 
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import type { SbColor, SbSize } from "../../utils/props";
-import { renamed, renamedValue } from "../../utils/deprecate";
-import { OUTLINED_RENAMES } from "../../utils/renames";
 
 export type PaginationVariant = "flat" | "outlined" | "light";
-/** Old PaginationVariant values, accepted until 1.0. */
-type LegacyPaginationVariant = "bordered";
 export type PaginationColor = SbColor;
 export type PaginationSize = SbSize;
 export type PaginationRadius = "none" | "sm" | "md" | "lg" | "full";
@@ -33,15 +29,11 @@ export interface PaginationProps {
   showControls?: boolean;
   /** Join the buttons into one group. */
   compact?: boolean;
-  /** @deprecated Use `compact`. Removed in 1.0. */
-  isCompact?: boolean;
-  variant?: PaginationVariant | LegacyPaginationVariant;
+  variant?: PaginationVariant;
   color?: PaginationColor;
   size?: PaginationSize;
   radius?: PaginationRadius;
   disabled?: boolean;
-  /** @deprecated Use `disabled`. Removed in 1.0. */
-  isDisabled?: boolean;
   /** Accessible name of the navigation landmark. */
   "aria-label"?: string;
   className?: string;
@@ -137,34 +129,18 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
     siblings = 1,
     boundaries = 1,
     showControls = true,
-    compact: rawIsCompact = false,
-    isCompact: legacyIsCompact,
-    variant: rawVariant = "flat",
+    compact: isCompact = false,
+    variant = "flat",
     color = "primary",
     size = "md",
     radius = "md",
-    disabled: rawIsDisabled = false,
-    isDisabled: legacyIsDisabled,
+    disabled: isDisabled = false,
     "aria-label": ariaLabel = "Pagination",
     className,
     classNames,
   },
   ref,
 ) {
-  const variant = renamedValue<PaginationVariant, LegacyPaginationVariant>(
-    "Pagination",
-    "variant",
-    rawVariant,
-    OUTLINED_RENAMES,
-  );
-  const isCompact = renamed("Pagination", "isCompact", "compact", legacyIsCompact, rawIsCompact);
-  const isDisabled = renamed(
-    "Pagination",
-    "isDisabled",
-    "disabled",
-    legacyIsDisabled,
-    rawIsDisabled,
-  );
   const pages = Math.max(1, Math.floor(total));
   const [raw, setPage] = useControllable(pageProp, defaultPage, onChange);
   const page = Math.min(Math.max(1, raw), pages);

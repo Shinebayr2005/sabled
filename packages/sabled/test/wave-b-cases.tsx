@@ -1,3 +1,4 @@
+import NativeSelect from "../src/components/native-select/NativeSelect";
 // Wave B samples shared by the behaviour, class-matrix and SSR tests.
 import React from "react";
 import * as S from "../src";
@@ -51,7 +52,7 @@ export const waveB: Record<string, (p: P) => React.ReactElement> = {
   Rating: (p) => <S.Rating defaultValue={3} {...p} />,
   Editable: (p) => <S.Editable defaultValue="Title" {...p} />,
   NativeSelect: (p) => (
-    <S.NativeSelect
+    <NativeSelect
       label="Country"
       options={["Mongolia", { group: "Asia", options: ["Japan"] }]}
       {...p}

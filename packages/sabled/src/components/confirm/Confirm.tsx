@@ -1,10 +1,8 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { useState, useEffect, useId, useRef } from "react";
-import Button, { ButtonColor, ButtonVariant, type LegacyButtonVariant } from "../button/Button";
-import { renamedValue } from "../../utils/deprecate";
+import Button, { ButtonColor, ButtonVariant } from "../button/Button";
 import { useFocusTrap } from "../../hooks/useFocusTrap";
-import { OUTLINED_RENAMES } from "../../utils/renames";
 
 /** Inner parts of the confirm dialog that `classNames` can style. */
 export type ConfirmSlot =
@@ -27,9 +25,9 @@ export interface ConfirmProps {
   confirmText?: string;
   cancelText?: string;
   confirmColor?: ButtonColor;
-  confirmVariant?: ButtonVariant | LegacyButtonVariant;
+  confirmVariant?: ButtonVariant;
   cancelColor?: ButtonColor;
-  cancelVariant?: ButtonVariant | LegacyButtonVariant;
+  cancelVariant?: ButtonVariant;
   width?: string | number;
   className?: string;
   overlayClassName?: string;
@@ -51,9 +49,9 @@ const Confirm: React.FC<ConfirmProps> = ({
   confirmText = "Confirm",
   cancelText = "Cancel",
   confirmColor = "primary",
-  confirmVariant: rawConfirmVariant = "solid",
+  confirmVariant = "solid",
   cancelColor = "default",
-  cancelVariant: rawCancelVariant = "flat",
+  cancelVariant = "flat",
   width = 400,
   className = "",
   overlayClassName = "",
@@ -66,18 +64,6 @@ const Confirm: React.FC<ConfirmProps> = ({
   showCancel = true,
   afterClose,
 }) => {
-  const confirmVariant = renamedValue<ButtonVariant, LegacyButtonVariant>(
-    "confirm",
-    "confirmVariant",
-    rawConfirmVariant,
-    OUTLINED_RENAMES,
-  );
-  const cancelVariant = renamedValue<ButtonVariant, LegacyButtonVariant>(
-    "confirm",
-    "cancelVariant",
-    rawCancelVariant,
-    OUTLINED_RENAMES,
-  );
   const [visible, setVisible] = useState(false);
   const [loading, setLoading] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
