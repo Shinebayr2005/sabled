@@ -57,11 +57,22 @@ export function generateReference(docs, lib, props) {
       .filter((name) => /^[A-Z]/.test(name))
       .map((name) => {
         if (!samples[name]) throw Error("Missing standalone demo for " + name);
+        const example = samples[name];
+        const { outside, setup, jsx } = typeof example === "string" ? { jsx: example } : example;
         return [
           name,
-          'import * as S from "sabled";\nexport default function Demo(){return (' +
-            samples[name] +
-            ");}",
+          [
+            'import * as S from "sabled";',
+            outside,
+            "export default function Demo() {",
+            setup && "  " + setup,
+            "  return (",
+            "    " + jsx,
+            "  );",
+            "}",
+          ]
+            .filter(Boolean)
+            .join("\n"),
         ];
       }),
   );

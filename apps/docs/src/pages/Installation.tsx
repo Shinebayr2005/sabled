@@ -1,3 +1,4 @@
+import { version } from "sabled/package.json";
 import { Callout, CodeBlock, Section } from "../components/DocComponents";
 import { useTx } from "../i18n";
 
@@ -7,14 +8,16 @@ const Installation = () => {
   const tx = useTx();
   return (
     <div>
-      <Section title="0.7.2 preview">
+      <Section title="Local preview">
         <p>
-          Build and pack from the repository root. Copy the archive to your app and install it
-          there. Registry commands below install the stable release.
+          {tx(
+            "Build in the repository root and copy the archive to your app. Registry commands install stable.",
+            "Төслийн үндсэн хавтсанд багц үүсгээд архивыг апп руугаа хуулна. npm сангаас суулгах команд нь нийтлэгдсэн хувилбарыг суулгана.",
+          )}
         </p>
         <CodeBlock
           language="bash"
-          code={"npm run build\nnpm pack -w sabled\n# In your app\nnpm i ./sabled-0.7.2.tgz"}
+          code={`npm run build\nnpm pack -w sabled\n# In your app\nnpm i ./sabled-${version}.tgz`}
         />
       </Section>
       <Section title="Requirements">

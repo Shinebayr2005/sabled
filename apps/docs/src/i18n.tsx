@@ -482,6 +482,7 @@ const headings: Record<string, string> = {
   "With title and action": "Гарчиг ба үйлдэлтэй",
   Wrapping: "Мөр шилжилт",
   Playground: "Playground",
+  "Local preview": "Локал хувилбар",
   "Upgrading from 0.7.1": "0.7.1-ээс шинэчлэх",
   "Boolean props": "Boolean prop-ууд",
   "Other props": "Бусад prop-ууд",

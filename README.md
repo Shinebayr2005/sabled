@@ -6,7 +6,7 @@
   </picture>
 </p>
 
-> **0.7.2 preview** — Run `npm run build` and `npm pack -w sabled` in the repository, then install the archive in your app with `npm i ./sabled-0.7.2.tgz`. Registry commands install stable. **Breaking change** — replace deprecated 0.7.1 props and NativeSelect before upgrading.
+> **0.7.3 preview** — Run `npm run build` and `npm pack -w sabled` in the repository, then install the archive in your app with `npm i ./sabled-0.7.3.tgz`. Registry commands install stable. **Breaking change** — replace deprecated 0.7.1 props and NativeSelect before upgrading.
 
 Charts include LineChart, AreaChart, BarChart, CompositeChart, Sparkline, BarList and DonutChart. No external chart package is required.
 

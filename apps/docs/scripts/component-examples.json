@@ -156,17 +156,32 @@
   "CompositeChart": "<S.CompositeChart aria-label=\"Sales\" labels={[\"Jan\",\"Feb\",\"Mar\"]} series={[{name:\"Sales\",values:[12,18,15]},{type:\"bar\",name:\"Costs\",values:[7,10,9]}]} />",
   "LineChart": "<S.LineChart aria-label=\"Sales\" labels={[\"Jan\",\"Feb\",\"Mar\"]} series={[{name:\"Sales\",values:[12,18,15]}]} />",
   "BackTop": "<S.BackTop />",
-  "Confirm": "<S.Confirm title=\"Save changes?\" content=\"Update this record.\" />",
-  "DataTable": "<S.DataTable columns={[{key:\"name\",title:\"Name\"}]} loadPage={async()=>({rows:[{name:\"Ada\"}],total:1})} />",
-  "Drawer": "<S.Drawer open onClose={()=>{}}>Details</S.Drawer>",
+  "Confirm": {
+    "setup": "const [opened, controls] = S.useDisclosure(false);",
+    "jsx": "<>\n      <S.Button onClick={controls.open}>Open Confirm</S.Button>\n      {opened && <S.Confirm title=\"Save changes?\" onConfirm={controls.close} onCancel={controls.close} />}\n    </>"
+  },
+  "DataTable": {
+    "outside": "const loadPage = async () => ({rows:[{id:\"1\", name:\"Ada\"}], total:1});",
+    "jsx": "<S.DataTable columns={[{key:\"name\",title:\"Name\"}]} loadPage={loadPage} />"
+  },
+  "Drawer": {
+    "setup": "const [opened, controls] = S.useDisclosure(false);",
+    "jsx": "<>\n      <S.Button onClick={controls.open}>Open Drawer</S.Button>\n      <S.Drawer open={opened} onClose={controls.close}>Details</S.Drawer>\n    </>"
+  },
   "Dropdown": "<S.Dropdown items={[{key:\"edit\",label:\"Edit\"}]}><S.Button>Actions</S.Button></S.Dropdown>",
   "ErrorFallback": "<S.ErrorFallback error={new Error(\"Offline\")} reset={()=>location.reload()} />",
-  "Form": "<S.Form><S.Input name=\"email\" label=\"Email\"/></S.Form>",
-  "Lightbox": "<S.Lightbox images={[]} open={false} onOpenChange={()=>{}}/>",
+  "Form": "<S.Form onSubmit={() => S.message.success(\"Saved\")}><S.Input type=\"email\" name=\"email\" label=\"Email\" required /><S.Button type=\"submit\">Save</S.Button></S.Form>",
+  "Lightbox": {
+    "setup": "const [opened, controls] = S.useDisclosure(false);",
+    "jsx": "<>\n      <S.Button onClick={controls.open}>Open Lightbox</S.Button>\n      <S.Lightbox images={[{src:\"/photo.jpg\",alt:\"Landscape\"}]} open={opened} onOpenChange={controls.set} />\n    </>"
+  },
   "Message": "<S.Message id={1} text=\"Saved\" type=\"success\" onClose={()=>{}}/>",
-  "Modal": "<S.Modal open onClose={()=>{}}>Details</S.Modal>",
+  "Modal": {
+    "setup": "const [opened, controls] = S.useDisclosure(false);",
+    "jsx": "<>\n      <S.Button onClick={controls.open}>Open Modal</S.Button>\n      <S.Modal open={opened} onClose={controls.close}>Details</S.Modal>\n    </>"
+  },
   "Popover": "<S.Popover content=\"Details\"><S.Button>Show</S.Button></S.Popover>",
-  "Table": "<S.Table columns={[{key:\"name\",title:\"Name\"}]} data={[{name:\"Ada\"}]} />",
+  "Table": "<S.Table columns={[{key:\"name\",title:\"Name\"}]} data={[{id:\"1\",name:\"Ada\"}]} />",
   "Transition": "<S.Transition show><div>Ready</div></S.Transition>",
   "Tree": "<S.Tree data={[{key:\"a\",label:\"Alpha\"}]}/> "
 }

@@ -2,6 +2,9 @@ import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from "nod
 import { resolve, join } from "node:path";
 import { execFileSync } from "node:child_process";
 import ts from "typescript";
+import { createRequire } from "node:module";
+import { createElement } from "react";
+import { renderToString } from "react-dom/server";
 mkdirSync("dist", { recursive: true });
 const dir = mkdtempSync(resolve("dist/examples-"));
 try {
@@ -47,7 +50,27 @@ try {
       }),
     );
     process.exitCode = 1;
-  } else console.log(files.length + " standalone examples passed");
+  } else {
+    const require = createRequire(import.meta.url);
+    for (const file of files) {
+      const compiled = file + ".cjs";
+      const { outputText } = ts.transpileModule(readFileSync(file, "utf8"), {
+        fileName: file,
+        compilerOptions: {
+          jsx: ts.JsxEmit.ReactJSX,
+          module: ts.ModuleKind.CommonJS,
+          target: ts.ScriptTarget.ES2020,
+        },
+      });
+      writeFileSync(compiled, outputText);
+      try {
+        renderToString(createElement(require(compiled).default));
+      } catch (cause) {
+        throw new Error("SSR failed for " + file, { cause });
+      }
+    }
+    console.log(files.length + " standalone examples passed TypeScript and SSR");
+  }
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }

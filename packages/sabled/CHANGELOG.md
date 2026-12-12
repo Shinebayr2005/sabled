@@ -1,5 +1,11 @@
 # sabled
 
+## 0.7.3
+
+- Reset DataTable to page one when page size changes. Preserve selections on other pages.
+- Keep chart tooltips visible after a tap and respect keyboard-driven activation. Wrap long legends on small screens.
+- Generate installation commands from the package version and render standalone examples on the server during CI.
+
 ## 0.7.2
 
 ### Breaking changes from 0.7.1

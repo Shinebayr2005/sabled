@@ -19,8 +19,8 @@
   ],
   "installation": [
     {
-      "title": "0.7.2 preview",
-      "id": "0-7-2-preview"
+      "title": "Local preview",
+      "id": "local-preview"
     },
     {
       "title": "Requirements",

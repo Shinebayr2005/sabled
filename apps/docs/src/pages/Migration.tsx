@@ -1,3 +1,4 @@
+import { version } from "sabled/package.json";
 import { Callout, CodeBlock, Section } from "../components/DocComponents";
 import { useTx } from "../i18n";
 
@@ -168,7 +169,7 @@ const Migration = () => {
             "Энэ хувилбарт хуучин кодтой нийцэхгүй өөрчлөлт бий. Шинэчлэхийн өмнө доорх хүснэгтийн дагуу хуучин нэршлүүдийг солино. Дараа нь локал багцыг суулгаж, TypeScript, маягт болон диалогийг шалгана.",
           )}
         </p>
-        <CodeBlock code={"npm i ./sabled-0.7.2.tgz\nnpx tsc --noEmit"} language="bash" />
+        <CodeBlock code={`npm i ./sabled-${version}.tgz\nnpx tsc --noEmit`} language="bash" />
       </Section>
       <Section title="Boolean props">
         <p className="mb-4 text-ink-muted">
