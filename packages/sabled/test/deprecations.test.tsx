@@ -11,7 +11,7 @@ import {
   type TableProps,
 } from "../src";
 
-describe("1.0 API", () => {
+describe("0.7.2 API", () => {
   it("rejects retired props and variants in TypeScript", () => {
     expectTypeOf<
       Extract<keyof ButtonProps, "isDisabled" | "isLoading" | "isIconOnly">

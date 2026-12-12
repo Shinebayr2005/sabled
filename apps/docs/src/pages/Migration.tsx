@@ -150,8 +150,8 @@ const Migration = () => {
       <Section title="Changelog">
         <p>
           {tx(
-            "1.0.0 adds DataTable, customizable press timing and a new focus outline. Retired props are listed below.",
-            "1.0.0-д DataTable, дарах хөдөлгөөний хугацааны тохиргоо, фокусын хүрээ нэмэгдсэн. Хассан нэршлүүдийг доор харуулав.",
+            "0.7.2 adds DataTable, customizable press timing and a new focus outline. Deprecated aliases from 0.7.1 are removed.",
+            "0.7.2-д DataTable, дарах хөдөлгөөний хугацааны тохиргоо, фокусын хүрээ нэмэгдсэн. 0.7.1 дээр хуучирсан нэршлүүдийг хассан.",
           )}
         </p>
         <a
@@ -161,39 +161,15 @@ const Migration = () => {
           {tx("Version history", "Хувилбарын түүх")}
         </a>
       </Section>
-      <Section title="What changes in 1.0">
-        <p className="mb-4 text-ink-muted">
+      <Section title="Upgrading from 0.7.1">
+        <p>
           {tx(
-            "1.0 removes the names that were renamed during 0.x. Every old name still works in the latest 0.x release and logs one warning in development, so you can move over a piece at a time:",
-            "1.0 нь 0.x-ийн үед нэр нь өөрчлөгдсөн prop-уудын хуучин нэрийг устгана. Сүүлийн 0.x хувилбарт хуучин нэр бүр ажилласаар, хөгжүүлэлтийн горимд нэг удаа анхааруулга бичдэг тул хэсэг хэсгээр нь шилжиж болно:",
+            "This patch includes breaking changes. Before upgrading, replace deprecated props using the tables below. Then install the local archive, run TypeScript and test forms and dialogs.",
+            "Энэ хувилбарт хуучин кодтой нийцэхгүй өөрчлөлт бий. Шинэчлэхийн өмнө доорх хүснэгтийн дагуу хуучин нэршлүүдийг солино. Дараа нь локал багцыг суулгаж, TypeScript, маягт болон диалогийг шалгана.",
           )}
         </p>
-        <CodeBlock
-          code={`[sabled] Button: \`isLoading\` is deprecated, use \`loading\`. It will be removed in 1.0.`}
-        />
-        <ol className="mt-4 list-decimal list-inside space-y-2 text-ink-muted">
-          <li>{tx("Update to the latest 0.x release.", "Сүүлийн 0.x хувилбар руу шинэчилнэ.")}</li>
-          <li>
-            {tx(
-              "Run the app and open each screen. Fix every [sabled] warning in the console with the tables below.",
-              "Аппаа ажиллуулж дэлгэц бүрийг нээнэ. Console дахь [sabled] анхааруулга бүрийг доорх хүснэгтээр засна.",
-            )}
-          </li>
-          <li>
-            {tx(
-              "Run TypeScript: old names are marked @deprecated, so your editor strikes them through.",
-              "TypeScript ажиллуулна: хуучин нэрс @deprecated тэмдэгтэй тул editor дээр зураастай харагдана.",
-            )}
-          </li>
-          <li>
-            {tx(
-              "When the console is quiet, update to 1.0.",
-              "Console чимээгүй болмогц 1.0 руу шинэчилнэ.",
-            )}
-          </li>
-        </ol>
+        <CodeBlock code={"npm i ./sabled-0.7.2.tgz\nnpx tsc --noEmit"} language="bash" />
       </Section>
-
       <Section title="Boolean props">
         <p className="mb-4 text-ink-muted">
           {tx(
@@ -268,7 +244,7 @@ const Migration = () => {
           code={`// 0.x
 <NativeSelect label="Country" options={["Mongolia"]} />
 
-// 1.0
+// 0.7.2
 <Select native label="Country" options={[{ label: "Mongolia", value: "Mongolia" }]} />`}
         />
       </Section>

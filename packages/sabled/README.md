@@ -6,7 +6,7 @@
   </picture>
 </p>
 
-> **1.0 preview** — Run `npm run build` and `npm pack -w sabled` in the repository, then install the archive in your app with `npm i ./sabled-1.0.0.tgz`. Registry commands install stable.
+> **0.7.2 preview** — Run `npm run build` and `npm pack -w sabled` in the repository, then install the archive in your app with `npm i ./sabled-0.7.2.tgz`. Registry commands install stable. **Breaking change** — replace deprecated 0.7.1 props and NativeSelect before upgrading.
 
 Charts include LineChart, AreaChart, BarChart, CompositeChart, Sparkline, BarList and DonutChart. No external chart package is required.
 
@@ -27,7 +27,7 @@ A modern React component library designed for practical, accessible, and beautif
 
 ## Version 1
 
-Upgrade through the latest 0.x release and address its warnings before installing 1.0. See the [migration guide](https://github.com/Shinebayr2005/sabled/blob/main/apps/docs/src/pages/Migration.tsx) and [changelog](CHANGELOG.md). Public exports follow semantic versioning. Breaking changes require a major release and deprecated APIs will stay available for at least one minor release.
+Migrate deprecated aliases on 0.7.1 before installing 0.7.2. See the [migration guide](https://github.com/Shinebayr2005/sabled/blob/main/apps/docs/src/pages/Migration.tsx) and [changelog](CHANGELOG.md).
 
 `DataTable` accepts a stable `loadPage(query, signal)` callback returning `Promise<{ rows, total }>`. Filter and sort before paging. Pass the signal to fetch and use stable row IDs to preserve selection. [Working dashboard example](https://github.com/Shinebayr2005/sabled/blob/main/apps/docs/src/blocks/Dashboard.tsx).
 

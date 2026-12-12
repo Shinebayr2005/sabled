@@ -75,10 +75,9 @@ export const groups: DocGroup[] = [
       },
       {
         id: "migration",
-        title: "Migrating to 1.0",
+        title: "API compatibility",
         path: "/migration",
-        description:
-          "Every name renamed during 0.x, old and new side by side, and how to find what is left.",
+        description: "Replace deprecated 0.7.1 names before upgrading to 0.7.2.",
         Page: lazy(() => import("./pages/Migration")),
       },
     ],

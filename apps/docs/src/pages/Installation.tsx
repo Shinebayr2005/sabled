@@ -7,14 +7,14 @@ const Installation = () => {
   const tx = useTx();
   return (
     <div>
-      <Section title="1.0 preview">
+      <Section title="0.7.2 preview">
         <p>
           Build and pack from the repository root. Copy the archive to your app and install it
           there. Registry commands below install the stable release.
         </p>
         <CodeBlock
           language="bash"
-          code={"npm run build\nnpm pack -w sabled\n# In your app\nnpm i ./sabled-1.0.0.tgz"}
+          code={"npm run build\nnpm pack -w sabled\n# In your app\nnpm i ./sabled-0.7.2.tgz"}
         />
       </Section>
       <Section title="Requirements">

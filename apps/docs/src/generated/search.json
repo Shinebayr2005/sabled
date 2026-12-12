@@ -19,8 +19,8 @@
   ],
   "installation": [
     {
-      "title": "1.0 preview",
-      "id": "1-0-preview"
+      "title": "0.7.2 preview",
+      "id": "0-7-2-preview"
     },
     {
       "title": "Requirements",
@@ -87,8 +87,8 @@
       "id": "changelog"
     },
     {
-      "title": "What changes in 1.0",
-      "id": "what-changes-in-1-0"
+      "title": "Upgrading from 0.7.1",
+      "id": "upgrading-from-0-7-1"
     },
     {
       "title": "Boolean props",

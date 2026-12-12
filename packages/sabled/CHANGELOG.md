@@ -1,11 +1,12 @@
 # sabled
 
-## 1.0.0
+## 0.7.2
 
-### Breaking changes
+### Breaking changes from 0.7.1
 
 - Use the current 0.7 prop names. For example, replace `isLoading` with `loading`, `isDisabled` with `disabled`, and `isOpen` with `open`. Use short sizes. See the migration page for field, variant and item mappings.
 - Use `Select native` with Select options in place of the separate NativeSelect export. Replace Sparkline's area flag with the line or area variant.
+- Check the migration guide before upgrading. Use variant and radius for message options.
 
 ### Features
 

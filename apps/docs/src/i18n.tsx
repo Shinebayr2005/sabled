@@ -126,7 +126,7 @@ const pageTitles: Record<string, string> = {
   installation: "Суулгах",
   theming: "Theme тохируулах",
   blocks: "Бэлэн загварууд",
-  migration: "1.0 руу шилжих",
+  migration: "API нийцтэй байдал",
 };
 
 /** Page descriptions by page id. */
@@ -247,8 +247,7 @@ const pageDescriptions: Record<string, string> = {
   introduction:
     "Өөрөө стильдэгддэг, хүртээмжтэй React компонентууд: provider, CSS import, тохиргоо шаардлагагүй.",
   installation: "sabled-ийг React, Vite эсвэл Next.js төсөлд нэг командаар нэмнэ.",
-  migration:
-    "0.x-ийн үед өөрчлөгдсөн бүх нэр, хуучин болон шинийг зэрэгцүүлж, үлдсэнийг хэрхэн олох.",
+  migration: "0.7.2-д хассан нэршлүүд болон орлуулах хувилбарууд.",
   theming:
     "Өнгө, булангийн радиус, цайвар/бараан горимыг ажиллаж байхад нь солино: provider ч, дахин build ч хэрэггүй.",
   button: "Үйлдэл эхлүүлэх эсвэл хуудас руу шилжих товч: variant, өнгө, icon, ачаалах төлөвтэй.",
@@ -483,7 +482,7 @@ const headings: Record<string, string> = {
   "With title and action": "Гарчиг ба үйлдэлтэй",
   Wrapping: "Мөр шилжилт",
   Playground: "Playground",
-  "What changes in 1.0": "1.0-д юу өөрчлөгдөх вэ",
+  "Upgrading from 0.7.1": "0.7.1-ээс шинэчлэх",
   "Boolean props": "Boolean prop-ууд",
   "Other props": "Бусад prop-ууд",
   "Prop values": "Prop-ийн утгууд",
