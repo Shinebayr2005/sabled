@@ -1,0 +1,5 @@
+.sb-data-table {
+  display: grid;
+  gap: var(--sb-table-gap, 1rem);
+  grid-template-columns: minmax(0, 1fr);
+}

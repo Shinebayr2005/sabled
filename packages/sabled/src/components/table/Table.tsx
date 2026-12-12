@@ -4,7 +4,6 @@ import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import Checkbox from "../checkbox/Checkbox";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
-import { renamed } from "../../utils/deprecate";
 
 export type SortDirection = "ascending" | "descending";
 
@@ -28,6 +27,7 @@ export interface TableColumn<T> {
   align?: "start" | "center" | "end";
   /** CSS width, e.g. 120 or "30%". */
   width?: number | string;
+  pinned?: boolean;
 }
 
 /** Inner parts of Table that `classNames` can style. */
@@ -60,20 +60,12 @@ export interface TableProps<T> {
   /** Called when a row is clicked (when rows aren't selectable) or Enter is pressed on it. */
   onRowAction?: (key: string, row: T) => void;
   loading?: boolean;
-  /** @deprecated Use `loading`. Removed in 1.0. */
-  isLoading?: boolean;
   /** Shown when there are no rows. */
   emptyContent?: React.ReactNode;
   striped?: boolean;
-  /** @deprecated Use `striped`. Removed in 1.0. */
-  isStriped?: boolean;
   compact?: boolean;
-  /** @deprecated Use `compact`. Removed in 1.0. */
-  isCompact?: boolean;
   /** Keep the header visible while the rows scroll (give the table a max height). */
   stickyHeader?: boolean;
-  /** @deprecated Use `stickyHeader`. Removed in 1.0. */
-  isHeaderSticky?: boolean;
   /** Drop the card around the table. */
   removeWrapper?: boolean;
   className?: string;
@@ -129,29 +121,15 @@ function Table<T extends object>({
   onSelectionChange,
   disabledKeys = [],
   onRowAction,
-  loading: rawIsLoading = false,
-  isLoading: legacyIsLoading,
+  loading: isLoading = false,
   emptyContent = "No data",
-  striped: rawIsStriped = false,
-  isStriped: legacyIsStriped,
-  compact: rawIsCompact = false,
-  isCompact: legacyIsCompact,
-  stickyHeader: rawIsHeaderSticky = false,
-  isHeaderSticky: legacyIsHeaderSticky,
+  striped: isStriped = false,
+  compact: isCompact = false,
+  stickyHeader: isHeaderSticky = false,
   removeWrapper = false,
   className,
   classNames,
 }: TableProps<T>) {
-  const isLoading = renamed("Table", "isLoading", "loading", legacyIsLoading, rawIsLoading);
-  const isStriped = renamed("Table", "isStriped", "striped", legacyIsStriped, rawIsStriped);
-  const isCompact = renamed("Table", "isCompact", "compact", legacyIsCompact, rawIsCompact);
-  const isHeaderSticky = renamed(
-    "Table",
-    "isHeaderSticky",
-    "stickyHeader",
-    legacyIsHeaderSticky,
-    rawIsHeaderSticky,
-  );
   const [sort, setSort] = useControllable<SortDescriptor | null>(
     sortDescriptor,
     defaultSortDescriptor,
@@ -210,12 +188,14 @@ function Table<T extends object>({
     if (selectionMode === "single") setSelected(selectedSet.has(key) ? [] : [key]);
     else setSelected(selectedSet.has(key) ? selected.filter((k) => k !== key) : [...selected, key]);
   };
-  const toggleAll = () =>
+  const toggleAll = () => {
+    const enabledSet = new Set(enabledKeys);
     setSelected(
       allSelected
-        ? selected.filter((k) => !enabledKeys.includes(k))
+        ? selected.filter((k) => !enabledSet.has(k))
         : [...new Set([...selected, ...enabledKeys])],
     );
+  };
 
   const toggleSort = (col: TableColumn<T>) =>
     setSort({
@@ -224,6 +204,14 @@ function Table<T extends object>({
         sort?.column === col.key && sort.direction === "ascending" ? "descending" : "ascending",
     });
 
+  const pinnedColumn = columns.find((col) => col.pinned);
+  const columnStyle = (col: TableColumn<T>): React.CSSProperties => ({
+    width: col.width,
+    minWidth: typeof col.width === "number" ? col.width : undefined,
+    ...(col === pinnedColumn
+      ? { position: "sticky", insetInlineStart: 0, zIndex: 1, background: "var(--color-content1)" }
+      : {}),
+  });
   const cellPad = isCompact ? "px-3 py-1.5" : "px-4 py-3";
   const colCount = columns.length + (selectable ? 1 : 0);
   const rowLabel = (row: T) => {
@@ -262,7 +250,7 @@ function Table<T extends object>({
           )}
           <thead
             className={cx(
-              isHeaderSticky && "sticky top-0 z-[1]",
+              isHeaderSticky && "sticky top-0 z-[2]",
               "[&_th]:bg-default-100",
               classNames?.thead,
             )}
@@ -292,7 +280,7 @@ function Table<T extends object>({
                     key={col.key}
                     scope="col"
                     aria-sort={canSort ? (active ?? "none") : undefined}
-                    style={col.width !== undefined ? { width: col.width } : undefined}
+                    style={columnStyle(col)}
                     className={cx(
                       "whitespace-nowrap text-tiny font-semibold uppercase tracking-wide text-default-600",
                       cellPad,
@@ -430,6 +418,7 @@ function Table<T extends object>({
                     {columns.map((col) => (
                       <td
                         key={col.key}
+                        style={columnStyle(col)}
                         className={cx(
                           "text-foreground",
                           cellPad,

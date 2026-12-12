@@ -1,0 +1,154 @@
+import "./styles.css";
+import React, { useEffect, useMemo, useState } from "react";
+import { useControllable } from "../../hooks/useControllable";
+import Table, { type TableProps, type SortDescriptor } from "../table/Table";
+import Pagination, { type PaginationProps } from "../pagination/Pagination";
+import Input from "../input/Input";
+import Button from "../button/Button";
+
+export interface DataQuery {
+  page: number;
+  pageSize: number;
+  search: string;
+  sort: SortDescriptor | null;
+}
+export interface DataPage<T> {
+  rows: T[];
+  total: number;
+}
+export interface ColumnLayout {
+  hidden?: readonly string[];
+  widths?: Record<string, number>;
+  pinned?: string;
+}
+export interface DataTableProps<T extends object> extends Omit<
+  TableProps<T>,
+  "data" | "loading" | "manualSort" | "sortDescriptor" | "onSortChange"
+> {
+  /** Fetch one page. Keep this function stable and forward the signal to fetch. */
+  loadPage: (query: DataQuery, signal: AbortSignal) => Promise<DataPage<T>>;
+  /** Rows per request. */
+  pageSize?: number;
+  columnLayout?: ColumnLayout;
+  defaultColumnLayout?: ColumnLayout;
+  onColumnLayoutChange?: (layout: ColumnLayout) => void;
+  renderColumnControls?: (
+    layout: ColumnLayout,
+    update: (layout: ColumnLayout) => void,
+  ) => React.ReactNode;
+  renderBulkActions?: (keys: string[], clear: () => void) => React.ReactNode;
+  /** Delay before applying a typed filter, in milliseconds. */
+  debounceMs?: number;
+  searchLabel?: string;
+  errorLabel?: string;
+  retryLabel?: string;
+  paginationProps?: Omit<PaginationProps, "page" | "defaultPage" | "total" | "onChange">;
+}
+
+export default function DataTable<T extends object>({
+  loadPage,
+  pageSize = 10,
+  debounceMs = 250,
+  searchLabel = "Search",
+  errorLabel = "Could not load data",
+  retryLabel = "Retry",
+  paginationProps,
+  defaultSortDescriptor = null,
+  columnLayout,
+  defaultColumnLayout = {},
+  onColumnLayoutChange,
+  renderColumnControls,
+  renderBulkActions,
+  selectedKeys,
+  defaultSelectedKeys = [],
+  onSelectionChange,
+  columns,
+  ...table
+}: DataTableProps<T>) {
+  const [layout, update] = useControllable(columnLayout, defaultColumnLayout, onColumnLayoutChange);
+  const [selected, select] = useControllable(selectedKeys, defaultSelectedKeys, onSelectionChange);
+  const visible = columns.filter((col) => !layout.hidden?.includes(col.key));
+  const shown = (visible.length ? visible : columns.slice(0, 1))
+    .map((col) => {
+      const width = layout.widths?.[col.key];
+      return {
+        ...col,
+        width: width !== undefined && Number.isFinite(width) ? Math.max(48, width) : col.width,
+        pinned: layout.pinned !== undefined ? col.key === layout.pinned : col.pinned,
+      };
+    })
+    .sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned));
+  const [text, setText] = useState("");
+  const [filter, setFilter] = useState("");
+  const [page, setPage] = useState(1);
+  const [sort, setSort] = useState(defaultSortDescriptor);
+  const [attempt, retry] = useState(0);
+  const size = Number.isFinite(pageSize) ? Math.max(1, Math.floor(pageSize)) : 10;
+  const request = useMemo(
+    () => ({ loadPage, attempt, query: { page, pageSize: size, search: filter, sort } }),
+    [loadPage, attempt, page, size, filter, sort],
+  );
+  const [result, setResult] = useState<{ request: typeof request; data: DataPage<T> | null }>();
+  useEffect(() => {
+    if (text === filter) return;
+    const timer = setTimeout(() => {
+      setPage(1);
+      setFilter(text);
+    }, debounceMs);
+    return () => clearTimeout(timer);
+  }, [text, filter, debounceMs]);
+  useEffect(() => {
+    const controller = new AbortController();
+    const run = async () => {
+      try {
+        const data = await request.loadPage(request.query, controller.signal);
+        if (controller.signal.aborted) return;
+        const last = Math.max(1, Math.ceil(data.total / request.query.pageSize));
+        if (request.query.page > last) setPage(last);
+        else setResult({ request, data });
+      } catch {
+        if (!controller.signal.aborted) setResult({ request, data: null });
+      }
+    };
+    void run();
+    return () => controller.abort();
+  }, [request]);
+  const current = result?.request === request ? result.data : undefined;
+  const pages = Math.ceil((result?.data?.total ?? 0) / size);
+  return (
+    <div className="sb-data-table">
+      <Input label={searchLabel} value={text} onValueChange={setText} clearable />
+      {renderColumnControls?.(layout, update)}
+      {selected.length > 0 && renderBulkActions?.(selected, () => select([]))}
+      <Table
+        {...table}
+        columns={shown}
+        selectedKeys={selected}
+        onSelectionChange={select}
+        data={current?.rows ?? []}
+        loading={current === undefined}
+        manualSort
+        sortDescriptor={sort}
+        onSortChange={(next) => {
+          setPage(1);
+          setSort(next);
+        }}
+        emptyContent={
+          current === null ? (
+            <span role="alert">
+              {errorLabel}{" "}
+              <Button size="sm" onClick={() => retry((n) => n + 1)}>
+                {retryLabel}
+              </Button>
+            </span>
+          ) : (
+            table.emptyContent
+          )
+        }
+      />
+      {pages > 1 && (
+        <Pagination {...paginationProps} total={pages} page={page} onChange={setPage} />
+      )}
+    </div>
+  );
+}
