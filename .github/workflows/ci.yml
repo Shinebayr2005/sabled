@@ -33,6 +33,7 @@ jobs:
         run: npm run size
       - name: Build docs
         run: npm run build -w sabled-docs
+      - run: npm run check:examples
 
   e2e:
     runs-on: ubuntu-latest

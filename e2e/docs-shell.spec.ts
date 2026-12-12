@@ -32,3 +32,26 @@ test("search opens with / and goes to a section", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/components\/input#clearable$/);
 });
+
+test("orders can be filtered, cancelled and approved on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  await page.locator('a[href="/components/table#order-approval"]').click();
+  await expect(page.locator("#order-approval")).toBeInViewport();
+  await page.getByLabel("Order or customer").fill("Orkhon");
+  await expect(page.getByRole("button", { name: "Approve SB-106" })).toHaveCount(0);
+  const approve = page.getByRole("button", { name: "Approve SB-104" });
+  await approve.click();
+  await page.getByRole("button", { name: "Cancel", exact: true }).click();
+  await approve.click();
+  await page.getByRole("button", { name: "Approve", exact: true }).click();
+  await expect(page.getByRole("row").filter({ hasText: "SB-104" })).toContainText("Approved");
+});
+
+test("AI reference includes public props and a working example", async ({ request }) => {
+  const reference = await (await request.get("/llms-full.txt")).text();
+  expect(reference).toContain("## Button");
+  expect(reference).toContain("## Table");
+  expect(reference).toContain("await confirm(");
+  expect(reference).toContain("message.success(");
+});

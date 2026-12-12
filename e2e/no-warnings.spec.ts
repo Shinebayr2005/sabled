@@ -12,7 +12,7 @@ const pagesOf = async (page: Page) => {
   await page.goto("/docs");
   const links = await page
     .locator(
-      'nav a[href^="/components/"], nav a[href="/docs"], nav a[href="/installation"], nav a[href="/theming"], nav a[href="/migration"]',
+      'nav a[href^="/components/"], nav a[href="/docs"], nav a[href="/installation"], nav a[href="/theming"], nav a[href="/migration"], nav a[href="/blocks"]',
     )
     .evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute("href")!))]);
   expect(links.length).toBeGreaterThan(100);
