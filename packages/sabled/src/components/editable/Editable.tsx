@@ -13,6 +13,8 @@ export interface EditableProps extends Omit<
   value?: string;
   defaultValue?: string;
   /** Called with the saved text (Enter, blur or the check button). */
+  onSave?: (value: string) => Promise<void>;
+  saveErrorLabel?: string;
   onValueChange?: (value: string) => void;
   /** Called when editing is cancelled (Escape). */
   onCancel?: (previous: string) => void;
@@ -48,6 +50,8 @@ const Editable = forwardRef<HTMLDivElement, EditableProps>(
       value,
       defaultValue = "",
       onValueChange,
+      onSave,
+      saveErrorLabel = "Could not save. Try again.",
       onCancel,
       onEditingChange,
       placeholder = "Click to edit",
@@ -84,7 +88,26 @@ const Editable = forwardRef<HTMLDivElement, EditableProps>(
         field.current?.select();
       });
     };
-    const finish = (save: boolean) => {
+    const [pending, setPending] = useState(false);
+    const [failed, setFailed] = useState(false);
+    const saving = useRef(false);
+    const finish = async (save: boolean) => {
+      if (saving.current) return;
+      setFailed(false);
+      if (save && onSave && saved !== draft) {
+        saving.current = true;
+        setPending(true);
+        try {
+          await onSave(draft);
+        } catch {
+          setFailed(true);
+          requestAnimationFrame(() => field.current?.focus());
+          return;
+        } finally {
+          saving.current = false;
+          setPending(false);
+        }
+      }
       if (save) {
         if (draft !== saved) setSaved(draft);
       } else onCancel?.(saved);
@@ -103,13 +126,17 @@ const Editable = forwardRef<HTMLDivElement, EditableProps>(
           <>
             <Field
               ref={field}
+              readOnly={pending}
+              aria-busy={pending || undefined}
+              aria-invalid={failed || undefined}
               value={draft}
               aria-label={ariaLabel}
               placeholder={placeholder}
               rows={multiline ? 3 : undefined}
-              onChange={(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-                setDraft(e.target.value)
-              }
+              onChange={(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+                setFailed(false);
+                setDraft(e.target.value);
+              }}
               onBlur={(e: React.FocusEvent) => {
                 if (root.current?.contains(e.relatedTarget as Node)) return;
                 finish(submitOnBlur);
@@ -133,10 +160,16 @@ const Editable = forwardRef<HTMLDivElement, EditableProps>(
                 multiline && "resize-y",
               )}
             />
+            {failed && (
+              <span role="alert" className="text-xs text-danger-700">
+                {saveErrorLabel}
+              </span>
+            )}
             {controls && (
               <span className="flex shrink-0 gap-1 self-center">
                 <button
                   type="button"
+                  disabled={pending}
                   aria-label="Save"
                   onClick={() => finish(true)}
                   className="sb inline-flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground hover:opacity-90"
@@ -145,6 +178,7 @@ const Editable = forwardRef<HTMLDivElement, EditableProps>(
                 </button>
                 <button
                   type="button"
+                  disabled={pending}
                   aria-label="Cancel"
                   onClick={() => finish(false)}
                   className="sb inline-flex size-7 items-center justify-center rounded-md bg-default-100 text-default-700 hover:bg-default-200"

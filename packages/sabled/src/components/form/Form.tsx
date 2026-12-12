@@ -83,36 +83,41 @@ const Form = forwardRef<HTMLFormElement, FormProps>(
         target?.focus();
       });
 
+    const submitting = useRef(false);
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault();
       const form = e.currentTarget;
-      if (isSubmitting) return;
-
-      // the browser's own checks, shown as sabled messages instead of bubbles
-      const found: FormErrors = {};
-      for (const el of Array.from(form.elements) as HTMLInputElement[]) {
-        // multi-value fields check `required` on a nameless stand-in
-        const key = el.name || el.dataset.formName;
-        if (!key || !el.willValidate || el.validity.valid) continue;
-        found[key] ??= el.validationMessage;
-      }
-      const values = valuesOf(form);
-      if (!firstError(found) && validate) Object.assign(found, (await validate(values)) ?? {});
-
-      setErrors(found);
-      setCleared(new Set());
-      if (firstError(found)) {
-        focusFirstInvalid();
-        return;
-      }
-      const result = onSubmit?.(values, e);
-      if (result && typeof (result as Promise<unknown>).then === "function") {
-        setSubmitting(true);
-        try {
-          await result;
-        } finally {
-          setSubmitting(false);
+      if (submitting.current) return;
+      submitting.current = true;
+      try {
+        // the browser's own checks, shown as sabled messages instead of bubbles
+        const found: FormErrors = {};
+        for (const el of Array.from(form.elements) as HTMLInputElement[]) {
+          // multi-value fields check `required` on a nameless stand-in
+          const key = el.name || el.dataset.formName;
+          if (!key || !el.willValidate || el.validity.valid) continue;
+          found[key] ??= el.validationMessage;
         }
+        const values = valuesOf(form);
+        if (!firstError(found) && validate) {
+          setSubmitting(true);
+          Object.assign(found, (await validate(values)) ?? {});
+        }
+
+        setErrors(found);
+        setCleared(new Set());
+        if (firstError(found)) {
+          focusFirstInvalid();
+          return;
+        }
+        const result = onSubmit?.(values, e);
+        if (result && typeof (result as Promise<unknown>).then === "function") {
+          setSubmitting(true);
+          await result;
+        }
+      } finally {
+        submitting.current = false;
+        setSubmitting(false);
       }
     };
 
