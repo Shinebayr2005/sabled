@@ -430,7 +430,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
                               : inside
                                 ? "text-primary-700 hover:bg-primary/15"
                                 : "text-foreground hover:bg-default-100",
-                          isToday && !isSelected && "font-semibold text-primary-600",
+                          isToday && !isSelected && "font-semibold text-primary-700",
                         )}
                       >
                         {d.getDate()}

@@ -68,7 +68,7 @@ test.describe("keyboard", () => {
 
   test("Tooltip shows on keyboard focus and is linked to its trigger", async ({ page }) => {
     await openDocs(page, "tooltip");
-    const trigger = page.getByRole("button", { name: "Danger" });
+    const trigger = page.getByRole("button", { name: "Danger", exact: true });
     await trigger.focus();
     const tooltip = page.getByRole("tooltip");
     await expect(tooltip).toBeVisible();
