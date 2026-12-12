@@ -16,27 +16,21 @@ import {
   message,
   type Command,
 } from "sabled";
-import {
-  BellIcon,
-  FolderIcon,
-  GearIcon,
-  HomeIcon,
-  PlusIcon,
-  SearchIcon,
-  UsersIcon,
-} from "./icons";
+import { BellIcon, FolderIcon, GearIcon, HomeIcon, PlusIcon, SearchIcon, UsersIcon } from "./icons";
+import NewProject from "./pages/NewProject";
 import Overview from "./pages/Overview";
 import Projects from "./pages/Projects";
 import Settings from "./pages/Settings";
 import Users from "./pages/Users";
 
-type Page = "overview" | "users" | "projects" | "settings";
+type Page = "overview" | "users" | "projects" | "new" | "settings";
 
 const NAV = [
   { key: "overview", label: "Overview", icon: <HomeIcon /> },
   { key: "users", label: "Users", icon: <UsersIcon />, end: "48" },
   { key: "projects", label: "Projects", icon: <FolderIcon /> },
   { type: "divider" as const, key: "d1" },
+  { key: "new", label: "New project", icon: <FolderIcon /> },
   { key: "settings", label: "Settings", icon: <GearIcon /> },
 ];
 
@@ -55,10 +49,34 @@ export default function App() {
   };
 
   const commands: Command[] = [
-    { key: "overview", label: "Go to Overview", group: "Pages", icon: <HomeIcon />, onSelect: () => go("overview") },
-    { key: "users", label: "Go to Users", group: "Pages", icon: <UsersIcon />, onSelect: () => go("users") },
-    { key: "projects", label: "Go to Projects", group: "Pages", icon: <FolderIcon />, onSelect: () => go("projects") },
-    { key: "settings", label: "Go to Settings", group: "Pages", icon: <GearIcon />, onSelect: () => go("settings") },
+    {
+      key: "overview",
+      label: "Go to Overview",
+      group: "Pages",
+      icon: <HomeIcon />,
+      onSelect: () => go("overview"),
+    },
+    {
+      key: "users",
+      label: "Go to Users",
+      group: "Pages",
+      icon: <UsersIcon />,
+      onSelect: () => go("users"),
+    },
+    {
+      key: "projects",
+      label: "Go to Projects",
+      group: "Pages",
+      icon: <FolderIcon />,
+      onSelect: () => go("projects"),
+    },
+    {
+      key: "settings",
+      label: "Go to Settings",
+      group: "Pages",
+      icon: <GearIcon />,
+      onSelect: () => go("settings"),
+    },
     {
       key: "new-project",
       label: "New project",
@@ -99,7 +117,15 @@ export default function App() {
                 className="max-md:hidden"
               >
                 <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden>
-                  <rect x="2.75" y="3.75" width="14.5" height="12.5" rx="2.5" stroke="currentColor" strokeWidth="1.5" />
+                  <rect
+                    x="2.75"
+                    y="3.75"
+                    width="14.5"
+                    height="12.5"
+                    rx="2.5"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  />
                   <path d="M7.5 4v12" stroke="currentColor" strokeWidth="1.5" />
                 </svg>
               </Button>
@@ -171,6 +197,7 @@ export default function App() {
           {page === "projects" && (
             <Projects creating={newProject} onCreatingChange={setNewProject} />
           )}
+          {page === "new" && <NewProject />}
           {page === "settings" && <Settings />}
         </div>
       </AppShell>
@@ -187,8 +214,18 @@ export default function App() {
         onOpenChange={setTour}
         steps={[
           { title: "Welcome to Acme admin", description: "A quick look around: three stops." },
-          { target: "#main-nav", title: "Navigation", description: "Every page lives here. Collapse it to an icon rail from the header.", placement: "right" },
-          { target: "#search-button", title: "Jump anywhere", description: "Press Ctrl K to search pages and run actions.", placement: "bottom" },
+          {
+            target: "#main-nav",
+            title: "Navigation",
+            description: "Every page lives here. Collapse it to an icon rail from the header.",
+            placement: "right",
+          },
+          {
+            target: "#search-button",
+            title: "Jump anywhere",
+            description: "Press Ctrl K to search pages and run actions.",
+            placement: "bottom",
+          },
         ]}
       />
     </>
