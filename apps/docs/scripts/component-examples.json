@@ -1,4 +1,34 @@
 {
+  "FilterBar": {
+    "outside": "import { useState } from \"react\";",
+    "setup": "const [filters,setFilters]=useState<S.DataFilters>({status:\"paid\"});",
+    "jsx": "<S.FilterBar value={filters} onChange={setFilters} fields={[{key:\"status\",label:\"Status\",type:\"select\",options:[{value:\"paid\",label:\"Paid\"},{value:\"due\",label:\"Due\"}]},{key:\"start\",endKey:\"end\",label:\"Period\",type:\"dates\"},{key:\"min\",type:\"number\",label:\"Minimum\"},{key:\"max\",type:\"number\",label:\"Maximum\"}]}/>"
+  },
+  "DrawerForm": {
+    "outside": "import { useState } from \"react\";",
+    "setup": "const [open,setOpen]=useState(false);const [name,setName]=useState(\"Ana\");",
+    "jsx": "<><S.Button onClick={()=>setOpen(true)}>Edit {name}</S.Button><S.DrawerForm open={open} onOpenChange={setOpen} title=\"Customer\" onSave={async values=>{const next=String(values.name).trim();if(next.length<3)return {name:\"Use at least 3 characters\"};setName(next)}}><S.Input name=\"name\" label=\"Name\" required defaultValue={name}/></S.DrawerForm></>"
+  },
+  "SavedViews": {
+    "outside": "import { useState } from \"react\";",
+    "setup": "const [views,setViews]=useState<Record<string,S.TableView>>({Pending:{filters:{status:\"pending\"}}});const [view,setView]=useState<S.TableView>({filters:{status:\"paid\"}});",
+    "jsx": "<><S.SavedViews views={views} current={view} onChange={setViews} onApply={setView}/><p>Showing {view.filters.status}</p></>"
+  },
+  "Kanban": {
+    "outside": "import { useState } from \"react\";",
+    "setup": "const [cards,setCards]=useState([{id:\"1\",title:\"Invoice\",column:\"todo\"},{id:\"2\",title:\"Review\",column:\"done\"}]);",
+    "jsx": "<S.Kanban cards={cards} columns={[{key:\"todo\",title:\"To do\"},{key:\"done\",title:\"Done\"}]} onMove={(id,column)=>setCards(rows=>rows.map(r=>r.id===id?{...r,column}:r))}/>"
+  },
+  "Scheduler": {
+    "outside": "import { useState } from \"react\";",
+    "setup": "const [date,setDate]=useState(new Date());const start=new Date();start.setHours(10,0,0,0);",
+    "jsx": "<S.Scheduler date={date} onDateChange={setDate} events={[{id:\"1\",title:\"Team review\",start,end:new Date(+start+3600000)}]} onEventClick={e=>S.message.success(e.title)}/>"
+  },
+  "FormBuilder": {
+    "outside": "import { useState } from \"react\";",
+    "setup": "const [result,setResult]=useState(\"\");",
+    "jsx": "<><S.FormBuilder steps={[{title:\"Account\",fields:[{name:\"kind\",label:\"Account type\",required:true},{name:\"company\",label:\"Company\",required:true,when:{field:\"kind\",equals:\"Business\"}}]},{title:\"Contact\",fields:[{name:\"email\",label:\"Email\",type:\"email\",required:true}]}]} onSave={data=>setResult(data.email)}/><span role=\"status\">{result}</span></>"
+  },
   "CloseButton": "<S.CloseButton  />",
   "CopyButton": "<S.CopyButton value=\"x\"  />",
   "Toggle": "(\n    <S.Toggle aria-label=\"Bold\" >\n      B\n    </S.Toggle>\n  )",

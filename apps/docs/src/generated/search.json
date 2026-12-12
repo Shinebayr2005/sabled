@@ -970,6 +970,10 @@
       "id": "server-requests"
     },
     {
+      "title": "CSV",
+      "id": "csv"
+    },
+    {
       "title": "API Reference",
       "id": "api-reference"
     }
@@ -1132,6 +1136,16 @@
       "id": "api-reference"
     }
   ],
+  "drawer-form": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "dropdown": [
     {
       "title": "Playground",
@@ -1268,6 +1282,16 @@
       "id": "api-reference"
     }
   ],
+  "filter-bar": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "flex": [
     {
       "title": "Playground",
@@ -1309,6 +1333,16 @@
     }
   ],
   "focus-trap": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "form-builder": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -1592,6 +1626,16 @@
     {
       "title": "With a button or select",
       "id": "with-a-button-or-select"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "kanban": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
     },
     {
       "title": "API Reference",
@@ -2280,11 +2324,31 @@
       "id": "api-reference"
     }
   ],
+  "saved-views": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "scatter-chart": [
     {
       "title": "Playground",
       "id": "playground"
     },
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "scheduler": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"

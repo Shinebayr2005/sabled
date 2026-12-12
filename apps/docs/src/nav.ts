@@ -590,6 +590,47 @@ export const groups: DocGroup[] = [
     ],
   },
   {
+    title: "Business",
+    pages: [
+      c(
+        "filter-bar",
+        "FilterBar",
+        "Combine status, date and amount filters. On phones, apply or cancel changes in a sheet.",
+        () => import("./pages/components/FilterBarDocs"),
+      ),
+      c(
+        "drawer-form",
+        "DrawerForm",
+        "Create or edit a record. Return field errors from onSave. Try a name shorter than three characters.",
+        () => import("./pages/components/DrawerFormDocs"),
+      ),
+      c(
+        "saved-views",
+        "SavedViews",
+        "Save filters and column layout by name. Store the controlled views in your application to keep them between sessions.",
+        () => import("./pages/components/SavedViewsDocs"),
+      ),
+      c(
+        "kanban",
+        "Kanban",
+        "Drag a card to another column or choose its destination with touch or keyboard.",
+        () => import("./pages/components/KanbanDocs"),
+      ),
+      c(
+        "scheduler",
+        "Scheduler",
+        "Browse a daily agenda in local time. Events spanning midnight appear on both days.",
+        () => import("./pages/components/SchedulerDocs"),
+      ),
+      c(
+        "form-builder",
+        "FormBuilder",
+        "Build a multi-step form from a schema. Enter Business to reveal the company field.",
+        () => import("./pages/components/FormBuilderDocs"),
+      ),
+    ],
+  },
+  {
     title: "Data display",
     pages: [
       c(

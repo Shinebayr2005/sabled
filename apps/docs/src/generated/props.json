@@ -4441,6 +4441,12 @@
       "description": ""
     },
     {
+      "name": "filters",
+      "type": "DataFilters",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "onColumnLayoutChange",
       "type": "(layout: ColumnLayout) => void",
       "required": false,
@@ -4486,6 +4492,12 @@
     {
       "name": "renderColumnControls",
       "type": "(layout: ColumnLayout, update: (layout: ColumnLayout) => void) => ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "renderPageActions",
+      "type": "(rows: readonly T[], visibleKeys: string[]) => ReactNode",
       "required": false,
       "description": ""
     },
@@ -5397,6 +5409,56 @@
       "description": ""
     }
   ],
+  "DrawerForm": [
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "onSave",
+      "type": "(values: FormValues) => void | FormErrors | Promise<void | FormErrors>",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "labels",
+      "type": "Partial<Record<\"save\" | \"cancel\" | \"discard\" | \"error\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "placement",
+      "type": "\"right\" | \"bottom\" | \"left\" | \"top\"",
+      "required": false,
+      "description": "The edge it slides in from."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\" | \"full\" | \"xl\"",
+      "required": false,
+      "description": "Width (left/right) or height (top/bottom)."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    }
+  ],
   "Dropdown": [
     {
       "name": "children",
@@ -5636,15 +5698,28 @@
       "description": ""
     },
     {
+      "name": "onSave",
+      "type": "(value: string) => Promise<void>",
+      "required": false,
+      "description": "Called with the saved text (Enter, blur or the check button)."
+    },
+    {
       "name": "onValueChange",
       "type": "(value: string) => void",
       "required": false,
-      "description": "Called with the saved text (Enter, blur or the check button)."
+      "description": ""
     },
     {
       "name": "placeholder",
       "type": "string",
       "default": "Click to edit",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "saveErrorLabel",
+      "type": "string",
+      "default": "Could not save. Try again.",
       "required": false,
       "description": ""
     },
@@ -5697,7 +5772,7 @@
     },
     {
       "name": "preset",
-      "type": "\"done\" | \"search\" | \"default\" | \"inbox\" | \"folder\" | \"error\" | \"offline\" | \"no-access\" | \"cart\"",
+      "type": "\"done\" | \"search\" | \"default\" | \"error\" | \"inbox\" | \"folder\" | \"offline\" | \"no-access\" | \"cart\"",
       "default": "\"default\"",
       "required": false,
       "description": "A built-in picture: search, inbox, folder, error, offline, no-access, cart, done. Ignored when `image` is set."
@@ -5916,6 +5991,38 @@
       "type": "string",
       "required": false,
       "description": "Form field name."
+    }
+  ],
+  "FilterBar": [
+    {
+      "name": "fields",
+      "type": "readonly FilterField[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "onChange",
+      "type": "(next: DataFilters) => void",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "DataFilters",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "labels",
+      "type": "Partial<Record<\"cancel\" | \"filters\" | \"apply\" | \"clear\", string>>",
+      "required": false,
+      "description": ""
     }
   ],
   "Flex": [
@@ -6221,6 +6328,39 @@
       "type": "FormErrors",
       "required": false,
       "description": "Errors from elsewhere, e.g. the server. Each clears when its field is edited."
+    }
+  ],
+  "FormBuilder": [
+    {
+      "name": "onSave",
+      "type": "(data: Record<string, string>) => void | FormErrors | Promise<void | FormErrors>",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "steps",
+      "type": "readonly BuilderStep[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValues",
+      "type": "Record<string, string>",
+      "default": "{}",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "labels",
+      "type": "Partial<Record<\"next\" | \"submit\" | \"error\" | \"back\", string>>",
+      "required": false,
+      "description": ""
     }
   ],
   "GridItem": [
@@ -6753,6 +6893,45 @@
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
       "default": "\"md\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Kanban": [
+    {
+      "name": "cards",
+      "type": "readonly KanbanCard[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "columns",
+      "type": "readonly { key: string; title: string; }[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "onMove",
+      "type": "(id: string, column: string) => void",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "moveLabel",
+      "type": "string",
+      "default": "Move",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "renderCard",
+      "type": "(card: KanbanCard) => ReactNode",
       "required": false,
       "description": ""
     }
@@ -9384,6 +9563,104 @@
     {
       "name": "title",
       "type": "ReactNode",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "SavedViews": [
+    {
+      "name": "current",
+      "type": "TableView",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "onApply",
+      "type": "(view: TableView) => void",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "onChange",
+      "type": "(views: Record<string, TableView>) => void",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "views",
+      "type": "Record<string, TableView>",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "View name",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "saveLabel",
+      "type": "string",
+      "default": "Save view",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "Scheduler": [
+    {
+      "name": "date",
+      "type": "Date",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "events",
+      "type": "readonly ScheduleEvent[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "onDateChange",
+      "type": "(date: Date) => void",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "emptyContent",
+      "type": "ReactNode",
+      "default": "No events",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "labels",
+      "type": "Partial<Record<\"next\" | \"previous\" | \"today\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "default": "en",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onEventClick",
+      "type": "(event: ScheduleEvent) => void",
       "required": false,
       "description": ""
     }

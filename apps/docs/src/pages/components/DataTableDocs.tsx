@@ -42,6 +42,31 @@ async function loadPage(query: DataQuery, signal: AbortSignal): Promise<DataPage
 }`}
         />
       </Section>
+      <Section title="CSV">
+        <p>
+          {tx(
+            "Use renderPageActions to export visible columns from the loaded page. For all matching records, send the same filters and sort to your server.",
+            "renderPageActions ашиглаж тухайн хуудасны харагдах баганыг татна. Бүх мөрийг татах бол серверт ижил шүүлтүүр, эрэмбэ дамжуулна.",
+          )}
+        </p>
+        <CodeBlock
+          code={`import { exportCSV, type DataQuery } from "sabled";
+const csv = exportCSV([{ customer: "Ану" }], [
+  { title: "Customer", value: row => row.customer }
+]);
+
+async function exportAll(query: DataQuery, signal: AbortSignal) {
+  const { filters, search, sort } = query;
+  const result = await fetch("/api/invoices/export", {
+    method: "POST", signal,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ filters, search, sort })
+  });
+  if (!result.ok) throw new Error("Export failed");
+  return result.blob();
+}`}
+        />
+      </Section>
       <Section title="API Reference">
         <PropTable of="DataTable" />
       </Section>
