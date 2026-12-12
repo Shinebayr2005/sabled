@@ -171,21 +171,38 @@ const ModalDocs = () => {
 
       <Section title="With Footer">
         <Example
-          code={`<Modal 
-  open={isOpen} 
-  onClose={() => setIsOpen(false)}
-  title="Confirm Action"
-  footer={
-    <div className="flex gap-2 justify-end">
-      <Button variant="flat" onClick={onClose}>Cancel</Button>
-      <Button color="primary" onClick={handleConfirm}>Confirm</Button>
-    </div>
-  }
->
-  <p>Are you sure you want to proceed?</p>
-</Modal>`}
+          code={`import { useState } from "react";
+import { Button, Modal } from "sabled";
+
+export default function ActionDialog() {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+  return (
+    <>
+      <Button color="primary" onClick={(event) => {
+        if (event.currentTarget instanceof HTMLElement) event.currentTarget.focus({ preventScroll: true });
+        setOpen(true);
+      }}>Open Modal with Footer</Button>
+      <Modal open={open} onClose={close} title="Confirm Action"
+        footer={<>
+          <Button variant="flat" onClick={close}>Cancel</Button>
+          <Button color="primary" onClick={close}>Confirm</Button>
+        </>}>
+        Are you sure you want to proceed with this action?
+      </Modal>
+    </>
+  );
+}`}
         >
-          <Button color="primary" onClick={() => setFooterOpen(true)}>
+          <Button
+            color="primary"
+            onClick={(event) => {
+              // Pointer activation in WebKit does not focus buttons automatically.
+              if (event.currentTarget instanceof HTMLElement)
+                event.currentTarget.focus({ preventScroll: true });
+              setFooterOpen(true);
+            }}
+          >
             Open Modal with Footer
           </Button>
           <Modal

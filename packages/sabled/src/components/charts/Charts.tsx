@@ -231,14 +231,17 @@ function Plot({
         aria-valuetext={interactive ? summary(active ?? 0) : undefined}
         onFocus={() => setFocus((i) => i ?? 0)}
         onBlur={() => setFocus(null)}
+        onPointerCancel={() => setFocus(null)}
         onPointerMove={interactive ? (e) => setFocus(point(e)) : undefined}
         onPointerLeave={(e) => {
-          if (!e.currentTarget.matches(":focus-visible")) setFocus(null);
+          if (e.pointerType !== "touch" && !e.currentTarget.matches(":focus-visible"))
+            setFocus(null);
         }}
         onClick={
           interactive
             ? (e) => {
-                const i = point(e);
+                const i = e.detail === 0 ? (active ?? 0) : point(e);
+                e.currentTarget.focus({ preventScroll: true });
                 setFocus(i);
                 onSelect?.(i);
               }

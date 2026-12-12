@@ -25,7 +25,12 @@
     gap: 6px 16px;
     margin-bottom: 12px;
   }
+  .sb-plot-key span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
   .sb-plot-key i {
+    flex-shrink: 0;
     width: 10px;
     height: 10px;
     border-radius: 3px;
@@ -34,6 +39,7 @@
     position: absolute;
     top: 12px;
     max-width: min(85%, 22rem);
+    box-shadow: 0 3px 12px rgb(0 0 0 / 12%);
     overflow-wrap: anywhere;
     padding: 8px 12px;
     border-radius: 8px;

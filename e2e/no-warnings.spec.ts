@@ -44,6 +44,10 @@ for (let chunk = 0; chunk < CHUNKS; chunk++) {
       await page.goto(href);
       await page.locator("main h1").first().waitFor();
       await page.waitForTimeout(150);
+      await page.setViewportSize({ width: 360, height: 780 });
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      if (overflow > 1) problems.push(href + " mobile overflow " + overflow + "px");
+      await page.setViewportSize({ width: 1280, height: 720 });
     }
     expect(problems, problems.join("\n")).toEqual([]);
   });

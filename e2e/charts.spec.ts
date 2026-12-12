@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 for (const kind of ["line", "area", "bar", "composite"])
   test(kind + " keyboard chart", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 800 });
-    await page.goto("/components/" + kind + "-chart");
+    await page.goto("/components/" + kind + "-chart", { waitUntil: "domcontentloaded" });
     const plot = page.locator(".sb-plot-body").first();
     await plot.focus();
     await plot.press("ArrowRight");
@@ -60,4 +60,19 @@ test("wizard handles server rejection and retry", async ({ page }) => {
   await form.getByText("Next").click();
   await form.getByText("Save").click();
   await expect(page.getByText("Saved", { exact: true })).toBeVisible();
+});
+
+test.describe("touch", () => {
+  test.use({ hasTouch: true, viewport: { width: 320, height: 720 } });
+  test("tapping a point keeps its tooltip until focus leaves", async ({ page }) => {
+    await page.goto("/components/line-chart");
+    const plot = page.locator(".sb-plot-body").first();
+    await plot.tap({ position: { x: 100, y: 80 } });
+    await expect(plot.locator(".sb-plot-tip")).toBeVisible();
+    await plot.press("End");
+    await plot.evaluate((node) => (node as HTMLElement).click());
+    await expect(plot).toHaveAttribute("aria-valuetext", /Jun/);
+    await plot.evaluate((node) => (node as HTMLElement).blur());
+    await expect(plot.locator(".sb-plot-tip")).toHaveCount(0);
+  });
 });

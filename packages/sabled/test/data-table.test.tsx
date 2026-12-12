@@ -33,3 +33,60 @@ it("retries failed loads and forwards sort and page to the loader", async () => 
   await screen.findByText("row1");
   expect(loadPage.mock.calls[loadPage.mock.calls.length - 1][0].sort?.column).toBe("id");
 });
+
+const paged = async (q: DataQuery) => ({ rows: [{ id: "row" + q.page }], total: 4 });
+it("preserves other pages when toggling select all and clears all through bulk actions", async () => {
+  render(
+    <DataTable
+      columns={columns}
+      loadPage={paged}
+      pageSize={1}
+      selectionMode="multiple"
+      renderBulkActions={(keys, clear) => <button onClick={clear}>{keys.join(",")}</button>}
+    />,
+  );
+  await screen.findByText("row1");
+  const toggle = () => fireEvent.click(screen.getByLabelText("Select all rows"));
+  toggle();
+  fireEvent.click(screen.getByText("2"));
+  await screen.findByText("row2");
+  toggle();
+  expect(screen.getByRole("button", { name: "row1,row2" })).toBeVisible();
+  toggle();
+  fireEvent.click(screen.getByRole("button", { name: "row1" }));
+  expect(screen.queryByRole("button", { name: "row1" })).toBeNull();
+});
+it("resets pagination before requesting a different page size", async () => {
+  const loadPage = vi.fn(paged);
+  const view = render(<DataTable columns={columns} loadPage={loadPage} pageSize={1} />);
+  await screen.findByText("row1");
+  fireEvent.click(screen.getByText("2"));
+  await screen.findByText("row2");
+  view.rerender(<DataTable columns={columns} loadPage={loadPage} pageSize={2} />);
+  await screen.findByText("row1");
+  expect(loadPage.mock.calls.map(([q]) => [q.page, q.pageSize])).toEqual([
+    [1, 1],
+    [2, 1],
+    [1, 2],
+  ]);
+});
+it("respects controlled visibility, pin and minimum widths", async () => {
+  const change = vi.fn();
+  const fields = [...columns, { key: "status", title: "Status" }];
+  const view = render(
+    <DataTable
+      columns={fields}
+      loadPage={paged}
+      columnLayout={{ hidden: ["status"], pinned: "id", widths: { id: 5 } }}
+      onColumnLayoutChange={change}
+      renderColumnControls={(_, update) => <button onClick={() => update({})}>Show</button>}
+    />,
+  );
+  await screen.findByText("row1");
+  expect(screen.getByRole("columnheader")).toHaveStyle({ position: "sticky", minWidth: "48px" });
+  fireEvent.click(screen.getByText("Show"));
+  expect(change).toHaveBeenCalledWith({});
+  expect(screen.queryByText("Status")).toBeNull();
+  view.rerender(<DataTable columns={fields} loadPage={paged} columnLayout={{}} />);
+  expect(screen.getByText("Status")).toBeVisible();
+});

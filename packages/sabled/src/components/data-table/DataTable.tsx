@@ -84,6 +84,12 @@ export default function DataTable<T extends object>({
   const [sort, setSort] = useState(defaultSortDescriptor);
   const [attempt, retry] = useState(0);
   const size = Number.isFinite(pageSize) ? Math.max(1, Math.floor(pageSize)) : 10;
+  // A different page size changes row offsets. Reset before issuing the next request.
+  const [previousSize, setPreviousSize] = useState(size);
+  if (previousSize !== size) {
+    setPreviousSize(size);
+    setPage(1);
+  }
   const request = useMemo(
     () => ({ loadPage, attempt, query: { page, pageSize: size, search: filter, sort } }),
     [loadPage, attempt, page, size, filter, sort],

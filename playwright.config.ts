@@ -17,7 +17,14 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     trace: "retain-on-failure",
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+    ...(["firefox", "webkit"] as const).map((browserName) => ({
+      name: browserName,
+      use: { browserName },
+      testMatch: /(charts|patch|keyboard)\.spec\.ts$/,
+    })),
+  ],
   webServer: {
     command: `npm run dev -w sabled-docs -- --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}`,
