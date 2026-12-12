@@ -12,6 +12,8 @@ export interface ToolbarProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
 }
 
+const ToolbarOrientation = React.createContext<"horizontal" | "vertical">("horizontal");
+
 const ITEMS =
   'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"]), [data-toolbar-item]';
 
@@ -83,7 +85,7 @@ const Toolbar = forwardRef<HTMLDivElement, ToolbarProps>(
         }}
         {...props}
       >
-        {children}
+        <ToolbarOrientation.Provider value={orientation}>{children}</ToolbarOrientation.Provider>
       </div>
     );
   },
@@ -91,8 +93,19 @@ const Toolbar = forwardRef<HTMLDivElement, ToolbarProps>(
 Toolbar.displayName = "Toolbar";
 
 /** A thin divider between toolbar groups. */
-export const ToolbarSeparator = ({ className }: { className?: string }) => (
-  <span role="separator" className={cx("mx-1 h-5 w-px self-center bg-default-200", className)} />
-);
+export const ToolbarSeparator = ({ className }: { className?: string }) => {
+  const horizontal = React.useContext(ToolbarOrientation) === "vertical";
+  return (
+    <span
+      role="separator"
+      aria-orientation={horizontal ? "horizontal" : "vertical"}
+      className={cx(
+        "shrink-0 bg-default-200",
+        horizontal ? "mx-1 my-1 h-px self-stretch" : "mx-1 h-5 w-px self-center",
+        className,
+      )}
+    />
+  );
+};
 
 export default Toolbar;

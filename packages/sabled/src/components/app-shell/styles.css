@@ -77,3 +77,118 @@
     opacity: 0;
   }
 }
+
+.sb-app-shell[data-bottom-nav] {
+  container: sb-shell / inline-size;
+  --sb-phone-display: flex;
+  --sb-wide-display: none;
+}
+@media (min-width: 48rem) {
+  .sb-app-shell[data-bottom-nav] {
+    --sb-phone-display: none;
+    --sb-wide-display: block;
+  }
+}
+.sb-app-shell[data-bottom-nav] > div > .sb-app-shell-sidebar {
+  display: var(--sb-wide-display);
+}
+.sb-app-shell[data-bottom-nav] .sb-app-shell-backdrop {
+  display: none;
+}
+.sb-shell-nav {
+  display: var(--sb-phone-display);
+  position: sticky;
+  bottom: 0;
+  z-index: 32;
+  padding: 4px 2px calc(4px + env(safe-area-inset-bottom, 0px));
+  background: var(--color-content1);
+  border-top: 1px solid var(--color-divider);
+}
+@container sb-shell (width < 26rem) {
+  .sb-app-shell[data-bottom-nav] > div > .sb-app-shell-sidebar {
+    display: none;
+  }
+  .sb-shell-nav {
+    display: flex;
+  }
+}
+.sb-shell-nav :is(a, button) {
+  min-width: 0;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 10px;
+  gap: 3px;
+  padding: 5px 2px;
+  min-height: 48px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-default-600);
+  text-decoration: none;
+}
+.sb-shell-nav svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.sb-shell-nav span {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.sb-shell-nav
+  :is(a, button):is(
+    :hover,
+    :focus-visible,
+    [aria-expanded="true"],
+    [aria-current="page"],
+    [data-active="true"]
+  ) {
+  background: var(--color-default-100);
+  color: var(--color-foreground);
+}
+.sb-shell-nav :disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.sb-shell-nav > div {
+  position: absolute;
+  inset-inline-end: 6px;
+  bottom: calc(100% + 5px);
+  width: min(15rem, 95%);
+  padding: 5px;
+  max-height: min(50dvh, calc(var(--sb-shell-h) - 7rem));
+  overflow: auto;
+  background: var(--color-content1);
+  border: 1px solid var(--color-divider);
+  border-radius: 12px;
+  box-shadow: 0 6px 24px #0002;
+}
+.sb-shell-nav > div :is(a, button) {
+  flex-direction: row;
+  justify-content: start;
+  width: 100%;
+  padding-inline: 12px;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.sb-shell-nav :is(a, button):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+.sb-shell-nav [aria-current="page"] svg,
+.sb-shell-nav [data-active="true"] svg {
+  color: var(--color-primary);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sb-shell-nav :is(a, button) {
+    transition:
+      background-color 150ms,
+      color 150ms;
+  }
+}

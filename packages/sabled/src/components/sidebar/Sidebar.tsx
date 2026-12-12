@@ -164,7 +164,7 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(
           aria-label={ariaLabel}
           data-collapsed={collapsed || undefined}
           className={cx(
-            "sb hidden h-full shrink-0 flex-col border-e border-default-200 bg-content1 transition-[width] duration-200 motion-reduce:transition-none md:flex",
+            "sb max-md:hidden h-full shrink-0 flex-col border-e border-default-200 bg-content1 transition-[width] duration-200 motion-reduce:transition-none md:flex",
             className,
             classNames?.base,
           )}
@@ -182,18 +182,17 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(
         >
           {body(false)}
         </aside>
-        {mobileOpen && (
-          <Drawer
-            open={mobileOpen}
-            onClose={() => onMobileOpenChange?.(false)}
-            placement="left"
-            size="sm"
-            aria-label={ariaLabel}
-          >
-            {/* undo the drawer body's padding: the sidebar parts bring their own */}
-            <div className="-mx-6 -my-3 flex min-h-full flex-col">{body(true)}</div>
-          </Drawer>
-        )}
+        {/* Drawer stays mounted through its exit transition. */}
+        <Drawer
+          open={mobileOpen}
+          onClose={() => onMobileOpenChange?.(false)}
+          placement="left"
+          size="sm"
+          aria-label={ariaLabel}
+        >
+          {/* undo the drawer body's padding: the sidebar parts bring their own */}
+          <div className="-mx-6 -my-3 flex min-h-full flex-col">{body(true)}</div>
+        </Drawer>
       </>
     );
   },

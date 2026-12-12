@@ -208,6 +208,19 @@ describe("layout", () => {
     expect(onSizesChange).toHaveBeenLastCalledWith([90, 10]);
   });
 
+  it("AppShell renders More only for a fifth mobile destination", () => {
+    const items = ["One", "Two", "Three", "Four", "Five"].map((key) => ({
+      key,
+      label: key,
+      href: "#" + key,
+    }));
+    const { container, rerender } = render(<AppShell mobileNav={{ items: items.slice(0, 4) }} />);
+    expect(container.querySelectorAll(".sb-shell-nav a")).toHaveLength(4);
+    expect(container.querySelector(".sb-shell-nav button")).toBeNull();
+    rerender(<AppShell mobileNav={{ items, moreLabel: "Бусад" }} />);
+    expect(container.querySelector(".sb-shell-nav button")).toHaveTextContent("Бусад");
+    expect(container.querySelector(".sb-shell-nav a[href='#Five']")).toBeInTheDocument();
+  });
   it("AppShell closes the small-screen sidebar on Escape and backdrop click", () => {
     const onChange = vi.fn();
     const { container } = render(

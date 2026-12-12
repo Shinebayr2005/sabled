@@ -32,7 +32,12 @@ export interface MenubarProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
 const Menubar = forwardRef<HTMLDivElement, MenubarProps>(
   ({ menus, onAction, "aria-label": ariaLabel = "Menu", className, ...props }, ref) => {
     const [openIdx, setOpenIdx] = useState<number | null>(null);
-    const [focusIdx, setFocusIdx] = useState(0);
+    const [focusIdx, setFocusIdx] = useState(() =>
+      Math.max(
+        0,
+        menus.findIndex((item) => !item.disabled),
+      ),
+    );
     const [focusItem, setFocusItem] = useState<"first" | "last">("first");
     const triggers = useRef<(HTMLButtonElement | null)[]>([]);
     // one ref object per opening, so the menu re-measures against the new trigger
@@ -69,7 +74,7 @@ const Menubar = forwardRef<HTMLDivElement, MenubarProps>(
         role="menubar"
         aria-label={ariaLabel}
         className={cx(
-          "sb inline-flex items-center gap-0.5 rounded-xl border border-default-200 bg-content1 p-1",
+          "sb inline-flex w-fit max-w-full flex-wrap items-center gap-0.5 rounded-xl border border-default-200 bg-content1 p-1",
           className,
         )}
         {...props}
@@ -87,7 +92,13 @@ const Menubar = forwardRef<HTMLDivElement, MenubarProps>(
             aria-disabled={mn.disabled || undefined}
             tabIndex={i === focusIdx ? 0 : -1}
             onClick={() => (mn.disabled ? undefined : openIdx === i ? close(false) : openAt(i))}
-            onMouseEnter={() => openIdx !== null && openIdx !== i && !mn.disabled && openAt(i)}
+            onPointerEnter={(e) =>
+              e.pointerType === "mouse" &&
+              openIdx !== null &&
+              openIdx !== i &&
+              !mn.disabled &&
+              openAt(i)
+            }
             onFocus={() => setFocusIdx(i)}
             onKeyDown={(e) => {
               const next = rtl() ? "ArrowLeft" : "ArrowRight";
@@ -107,7 +118,7 @@ const Menubar = forwardRef<HTMLDivElement, MenubarProps>(
               e.preventDefault();
             }}
             className={cx(
-              "rounded-lg px-3 py-1.5 text-sm text-foreground outline-none transition-colors hover:bg-default-100 focus-visible:ring-2 focus-visible:ring-focus aria-expanded:bg-default-100",
+              "cursor-pointer rounded-lg px-3 py-2 text-sm text-foreground outline-none transition-colors hover:bg-default-100 focus-visible:ring-2 focus-visible:ring-focus aria-expanded:bg-default-100",
               mn.disabled && "pointer-events-none opacity-50",
             )}
           >

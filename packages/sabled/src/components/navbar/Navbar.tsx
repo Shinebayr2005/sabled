@@ -92,7 +92,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
       <header
         ref={ref}
         className={cx(
-          "sb z-40 w-full transition-transform duration-200 motion-reduce:transition-none",
+          "sb @container/navbar z-40 w-full transition-transform duration-200 motion-reduce:transition-none",
           sticky && "sticky top-0",
           blurred ? "bg-background/75 backdrop-blur-lg backdrop-saturate-150" : "bg-background",
           bordered && "border-b border-default-200",
@@ -104,7 +104,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
       >
         <div
           className={cx(
-            "mx-auto flex h-16 items-center gap-4 px-[clamp(1rem,3vw,1.5rem)]",
+            "mx-auto flex h-16 items-center gap-2 px-2 @[24rem]/navbar:gap-4 @[24rem]/navbar:px-4",
             widths[maxWidth],
             classNames?.inner,
           )}
@@ -114,7 +114,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
               open={open}
               onOpenChange={setOpen}
               aria-controls={id}
-              className="-ms-2 md:hidden"
+              className="-ms-2 @[48rem]/navbar:hidden"
             />
           )}
           {brand && (
@@ -131,7 +131,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
             <nav
               aria-label="Main"
               className={cx(
-                "hidden flex-1 items-center justify-center gap-1 md:flex",
+                "@max-[48rem]/navbar:hidden flex-1 items-center justify-center gap-1 @[48rem]/navbar:flex",
                 classNames?.content,
               )}
             >
@@ -139,7 +139,11 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
             </nav>
           )}
           {end && (
-            <div className={cx("ms-auto flex items-center gap-2", classNames?.end)}>{end}</div>
+            <div
+              className={cx("ms-auto flex items-center gap-2 whitespace-nowrap", classNames?.end)}
+            >
+              {end}
+            </div>
           )}
         </div>
         {mobile && open && (
@@ -147,7 +151,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
             id={id}
             aria-label="Main"
             className={cx(
-              "sb-navbar-menu flex flex-col gap-1 border-t border-default-200 px-4 py-3 md:hidden [&_a]:rounded-lg [&_a]:px-3 [&_a]:py-2",
+              "sb-navbar-menu flex flex-col gap-1 border-t border-default-200 px-4 py-3 @[48rem]/navbar:hidden [&_a]:rounded-lg [&_a]:px-3 [&_a]:py-2",
               classNames?.menu,
             )}
           >
