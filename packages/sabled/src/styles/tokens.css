@@ -122,6 +122,7 @@
  */
 .light,
 [data-theme="light"] {
+  --color-focus: var(--color-primary);
   --sb-tint: #ffffff;
   --sb-shade: #000000;
   --color-default-50: #fafafa;
@@ -213,6 +214,7 @@
 
 .dark,
 [data-theme="dark"] {
+  --color-focus: var(--color-primary);
   /* Light shades (50–400) mix towards the usual dark surface, not black:
      black made bg-danger-50 and friends darker than the panel they sit on. */
   --sb-tint: #18181b;

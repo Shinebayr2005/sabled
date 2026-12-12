@@ -51,7 +51,7 @@
     box-shadow: 0 5px 14px -3px color-mix(in srgb, var(--sb-shadow-color) 30%, transparent);
   }
   @media (hover: hover) {
-    .sb-elevated:hover {
+    .sb-elevated:hover:not(:disabled, [aria-disabled="true"], [data-disabled]) {
       box-shadow: 0 7px 18px -3px color-mix(in srgb, var(--sb-shadow-color) 42%, transparent);
     }
   }

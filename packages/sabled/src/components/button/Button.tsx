@@ -136,7 +136,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const { onPointerDown, ...buttonProps } = rest;
 
     const sizeClasses = isIconOnly
-      ? { sm: "w-8 h-8 text-sm", md: "w-10 h-10 text-sm", lg: "w-12 h-12 text-base" }
+      ? { sm: "size-8 text-sm", md: "size-10 text-sm", lg: "size-12 text-base" }
       : {
           sm: "px-3 py-1.5 text-sm min-h-8",
           md: "px-4 py-2 text-sm min-h-10",
@@ -231,28 +231,19 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       onClick?.(event);
     };
 
-    const baseClasses = `
-    relative inline-flex items-center justify-center
-    font-medium
-    sb-button
-    disabled:opacity-50 disabled:pointer-events-none
-    overflow-hidden
-    ${fullWidth ? "w-full" : ""}
-    ${!disableAnimation ? "sb-press" : ""}
-  `
-      .replace(/\s+/g, " ")
-      .trim();
-
     const inactive = disabled || loading;
-    const classes = `sb
-        ${baseClasses}
-        ${sizeClasses[size]}
-        ${colorClasses[color][variant]}
-        ${radiusClasses[radius]}
-        ${className}
-      `
-      .replace(/\s+/g, " ")
-      .trim();
+    const classes = [
+      "sb sb-button relative inline-flex items-center justify-center font-medium overflow-hidden",
+      inactive && "opacity-50 pointer-events-none",
+      fullWidth && "w-full",
+      !disableAnimation && "sb-press",
+      sizeClasses[size],
+      colorClasses[color][variant],
+      radiusClasses[radius],
+      className,
+    ]
+      .filter(Boolean)
+      .join(" ");
 
     const content = (
       <>
@@ -271,7 +262,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
             className={`${isIconOnly ? "" : "mr-2"} ${classNames?.spinner ?? ""}`}
             aria-hidden="true"
           >
-            <span className="block w-4 h-4 border-2 border-x-current border-b-current border-t-transparent rounded-full animate-spin" />
+            <span className="block size-4 border-2 border-x-current border-b-current border-t-transparent rounded-full animate-spin" />
           </span>
         )}
 

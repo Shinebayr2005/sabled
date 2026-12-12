@@ -88,7 +88,11 @@ const slim = () => ({
       });
       // 3. drop fallbacks of sabled tokens
       rule.walkDecls((d) => {
-        d.value = stripTokenFallbacks(d.value);
+        // Fold only Tailwind's fixed quarter-rem spacing. Keep variable math intact.
+        d.value = stripTokenFallbacks(d.value).replace(
+          /calc\(0?\.25rem\s*\*\s*(-?\d+(?:\.\d+)?)\)/g,
+          (_, factor) => Number(factor) / 4 + "rem",
+        );
       });
     });
   },

@@ -4,7 +4,7 @@
  * its own). Override --sb-series-1…8 to use your brand's hues.
  */
 @layer base {
-  .sb-chart {
+  :where(:root, .light, [data-theme="light"]) {
     --sb-series-1: #257de0;
     --sb-series-2: #f47230;
     --sb-series-3: #00b894;
@@ -14,8 +14,7 @@
     --sb-series-7: #6a4ce2;
     --sb-series-8: #ec4647;
   }
-  .dark .sb-chart,
-  .sb-chart.dark {
+  :where(.dark, [data-theme="dark"]) {
     --sb-series-1: #338ced;
     --sb-series-2: #e76624;
     --sb-series-3: #00a888;

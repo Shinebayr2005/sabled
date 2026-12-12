@@ -11,7 +11,7 @@
     touch-action: pan-y;
   }
   .sb-plot-body:focus-visible {
-    outline: 2px solid var(--color-focus);
+    outline: 2px solid var(--sb-focus-color, var(--color-focus));
     outline-offset: 3px;
   }
   .sb-plot-key,
@@ -33,7 +33,7 @@
   .sb-plot-tip {
     position: absolute;
     top: 12px;
-    max-width: 65%;
+    max-width: min(85%, 22rem);
     overflow-wrap: anywhere;
     padding: 8px 12px;
     border-radius: 8px;
@@ -50,7 +50,7 @@
   }
   @media (prefers-reduced-motion: no-preference) {
     .sb-plot-in {
-      animation: sb-plot-enter 0.36s ease-out;
+      animation: sb-plot-enter var(--sb-motion-duration, 360ms) var(--sb-motion-easing, ease-out);
     }
   }
   @keyframes sb-plot-enter {

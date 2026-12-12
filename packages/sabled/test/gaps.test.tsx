@@ -12,7 +12,7 @@ describe("Button", () => {
       </Button>,
     );
     const btn = screen.getByRole("button", { name: "Settings" });
-    expect(btn).toHaveClass("w-10", "h-10");
+    expect(btn).toHaveClass("size-10");
     expect(btn.className).not.toContain("px-4");
   });
 

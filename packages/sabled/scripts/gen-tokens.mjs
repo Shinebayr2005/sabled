@@ -130,6 +130,7 @@ ${vars(surfaces.light).join("\n")}
  */
 .light,
 [data-theme="light"] {
+  --color-focus: var(--color-primary);
   --sb-tint: #ffffff;
   --sb-shade: #000000;
 ${vars(neutralLight, "--color-default-").join("\n")}
@@ -140,6 +141,7 @@ ${shadeFormulas().join("\n")}
 
 .dark,
 [data-theme="dark"] {
+  --color-focus: var(--color-primary);
   --sb-tint: #000000;
   --sb-shade: #ffffff;
 ${vars(neutralDark, "--color-default-").join("\n")}

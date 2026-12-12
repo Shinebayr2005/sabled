@@ -20,6 +20,8 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const src = join(root, "src");
 const files = [
   join(src, "styles", "base.css"),
+  join(src, "styles", "chart.css"),
+  join(src, "styles", "float.css"),
   ...readdirSync(join(src, "components"))
     .sort()
     .map((dir) => join(src, "components", dir, "styles.css")),
@@ -32,10 +34,18 @@ const processor = postcss([
   cssnano({ preset: ["default", { calc: false }] }),
 ]);
 
+// Tailwind repeats identical property registrations in each independent sheet.
+const properties = new Map();
 let out = "";
 for (const file of files) {
   const result = await processor.process(readFileSync(file, "utf8"), { from: file });
-  out += result.css;
+  result.root.walkAtRules("property", (rule) => {
+    const previous = properties.get(rule.params);
+    const definition = rule.toString();
+    if (previous === definition) rule.remove();
+    else properties.set(rule.params, definition);
+  });
+  out += result.root.toString();
 }
 // Marker read by injectStyle(): static stylesheet present, skip injection.
 out += "@layer base{:root{--sb-static-css:1}}";
