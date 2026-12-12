@@ -1,5 +1,14 @@
 # sabled
 
+## 0.9.4 — Business components (local build)
+
+This archive combines development milestones 0.9.0 through 0.9.4.
+
+- Add FilterBar, SavedViews, DrawerForm, Kanban, Scheduler and FormBuilder. Import exportCSV separately to create a CSV Blob from selected columns and rows.
+- DataTable accepts filters and renderPageActions. Filter changes reset pagination and cancel in-flight requests. Editable supports asynchronous onSave and preserves failed edits. Form guards against duplicate submits during async validation.
+- Share picker styles and use a single set of Radio variant rules across colors. Radio fills, shadows and focus rings have changed.
+- Add bilingual documentation, a local order workflow, and standalone TypeScript examples for the new components.
+
 ## 0.8.4 — Chart interactions and playground consistency
 
 - Improve narrow layouts for Transfer and EventCalendar, respect explicit Steps orientation and align Toolbar separators. Restore Sidebar and AppShell transitions and match LoadingOverlay to rounded cards.
