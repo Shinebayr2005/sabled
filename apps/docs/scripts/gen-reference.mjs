@@ -120,9 +120,9 @@ export function generateReference(docs, lib, props) {
   }
   const summary = [
     "# Sabled UI " + version,
-    "> React + TypeScript. Local preview. Run npm pack -w sabled in the repository, then npm i ./sabled-" +
+    "> React + TypeScript. Install with npm i sabled@" +
       version +
-      ".tgz from the archive directory. No provider or CSS import required.",
+      ". No provider or CSS import required.",
     "Use named imports from sabled. In Next.js put interactive code in a client component.",
     "Call confirm and message in event handlers. Await confirm and stop on cancellation.",
     "Use visible labels or aria-label for icon buttons. Keep keyboard focus visible.",

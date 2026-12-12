@@ -1,4 +1,3 @@
-import { version } from "sabled/package.json";
 import { Callout, CodeBlock, Section } from "../components/DocComponents";
 import { useTx } from "../i18n";
 
@@ -8,18 +7,6 @@ const Installation = () => {
   const tx = useTx();
   return (
     <div>
-      <Section title="Local preview">
-        <p>
-          {tx(
-            "Build in the repository root and copy the archive to your app. Registry commands install stable.",
-            "Төслийн үндсэн хавтсанд багц үүсгээд архивыг апп руугаа хуулна. npm сангаас суулгах команд нь нийтлэгдсэн хувилбарыг суулгана.",
-          )}
-        </p>
-        <CodeBlock
-          language="bash"
-          code={`npm run build\nnpm pack -w sabled\n# In your app\nnpm i ./sabled-${version}.tgz`}
-        />
-      </Section>
       <Section title="Requirements">
         <ul className="list-disc list-inside space-y-2 text-ink-muted">
           <li>{tx("React 18.0.0 or higher", "React 18.0.0 эсвэл түүнээс дээш")}</li>

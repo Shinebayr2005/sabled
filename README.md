@@ -6,10 +6,6 @@
   </picture>
 </p>
 
-> **0.7.3 preview** — Run `npm run build` and `npm pack -w sabled` in the repository, then install the archive in your app with `npm i ./sabled-0.7.3.tgz`. Registry commands install stable. **Breaking change** — replace deprecated 0.7.1 props and NativeSelect before upgrading.
-
-Charts include LineChart, AreaChart, BarChart, CompositeChart, Sparkline, BarList and DonutChart. No external chart package is required.
-
 Modern React UI components — zero setup, no CSS imports, imperative `confirm()` and `message()`.
 
 ```sh
@@ -26,7 +22,7 @@ import { Button, message } from "sabled";
 
 See the [package README](packages/sabled/README.md) for theming, SSR and async examples.
 
-Explore the [DataTable dashboard](apps/docs/src/blocks/Dashboard.tsx), sign-in and settings examples at `/blocks`. Export theme presets from `/theming`. Check `/migration` before upgrading from 0.7.1.
+Explore the [DataTable dashboard](apps/docs/src/blocks/Dashboard.tsx), sign-in and settings examples at `/blocks`. Export theme presets from `/theming`.
 
 The docs serve a generated AI index at `/llms.txt` and a longer reference at
 `/llms-full.txt`. Both are regenerated from the workspace during docs development

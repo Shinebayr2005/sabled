@@ -118,7 +118,7 @@ const Header = ({ menuOpen = false, onMenuClick, landing = false, children }: He
           rel="noopener noreferrer"
           className="hidden rounded-full border border-line px-2 py-0.5 font-mono text-[0.7rem] text-ink-muted transition-colors hover:border-line-strong hover:text-ink sm:inline-block"
         >
-          v{version} preview
+          v{version}
         </a>
 
         {landing && (

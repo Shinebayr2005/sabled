@@ -72,7 +72,7 @@ export default function Hero() {
           className="inline-flex items-center gap-2 rounded-full border border-line bg-panel/70 py-1 pl-1 pr-3 text-xs text-ink-muted backdrop-blur transition-colors hover:border-line-strong hover:text-ink"
         >
           <span className="rounded-full bg-accent px-2 py-0.5 font-mono text-[0.68rem] font-semibold text-canvas">
-            v{pkg.version} preview
+            v{pkg.version}
           </span>
           {tx(
             `${componentPages.length} components, no provider`,

@@ -165,11 +165,11 @@ const Migration = () => {
       <Section title="Upgrading from 0.7.1">
         <p>
           {tx(
-            "This patch includes breaking changes. Before upgrading, replace deprecated props using the tables below. Then install the local archive, run TypeScript and test forms and dialogs.",
-            "Энэ хувилбарт хуучин кодтой нийцэхгүй өөрчлөлт бий. Шинэчлэхийн өмнө доорх хүснэгтийн дагуу хуучин нэршлүүдийг солино. Дараа нь локал багцыг суулгаж, TypeScript, маягт болон диалогийг шалгана.",
+            "Upgrading from 0.7.1 requires API changes. Before upgrading, replace deprecated props using the tables below. Then install the package, run TypeScript and test forms and dialogs.",
+            "Энэ хувилбарт хуучин кодтой нийцэхгүй өөрчлөлт бий. Шинэчлэхийн өмнө доорх хүснэгтийн дагуу хуучин нэршлүүдийг солино. Дараа нь багцыг суулгаж, TypeScript, маягт болон диалогийг шалгана.",
           )}
         </p>
-        <CodeBlock code={`npm i ./sabled-${version}.tgz\nnpx tsc --noEmit`} language="bash" />
+        <CodeBlock code={`npm i sabled@${version}\nnpx tsc --noEmit`} language="bash" />
       </Section>
       <Section title="Boolean props">
         <p className="mb-4 text-ink-muted">
