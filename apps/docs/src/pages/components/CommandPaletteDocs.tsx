@@ -72,7 +72,7 @@ const CommandPaletteDocs = () => {
         >
           {(previewProps) => (
             <>
-              <div className="flex items-center gap-4">
+              <div className="flex flex-wrap items-center gap-3">
                 <Button onClick={() => setOpen(true)}>Open palette</Button>
                 <span className="text-sm text-ink-muted">
                   or <Kbd>Ctrl</Kbd> <Kbd>J</Kbd> · Last: {last}

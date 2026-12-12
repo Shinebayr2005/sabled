@@ -1,4 +1,5 @@
 {
+  "On phones replace the drawer with four navigation items and a More disclosure.": "Утсан дээр хажуугийн цэсийг доод навигациар солино. Эхний дөрвөн холбоос шууд харагдаж, бусад нь нэмэлт цэсэнд орно.",
   "Fetch one page. Keep this function stable and forward the signal to fetch.": "Нэг хуудас авна. Функцийн лавлагааг тогтвортой байлгаж, signal-ийг fetch рүү дамжуулна.",
   "Delay before applying a typed filter, in milliseconds.": "Шүүлт хийхээс өмнө хүлээх хугацаа, миллисекундээр.",
   "Rows per request.": "Нэг хүсэлтээр авах мөрийн тоо.",
@@ -475,6 +476,7 @@
   "Link rel, used with `href` (defaults to \"noopener noreferrer\" for `target=\"_blank\"`).": "Холбоосын rel, `href`-тэй хамт (`target=\"_blank\"` үед анхдагч \"noopener noreferrer\").",
   "Link target URL.": "Холбоосын URL.",
   "Link target, used with `href`.": "Холбоосын target, `href`-тэй хамт.",
+  "List height in px. Default 240. Capped at 10rem in narrow containers.": "Жагсаалтын өндөр пикселээр. Анхдагч утга 240. Нарийн зайд дээд өндөр 10rem байна.",
   "List height in px. Default 240.": "Жагсаалтын өндөр px-ээр. Анхдагч 240.",
   "Listen only while true. Default true.": "Зөвхөн true үед сонсоно. Анхдагч true.",
   "Load the next page. Return a promise; no new call starts until it settles.": "Дараагийн хуудсыг ачаална. Promise буцаа; дуустал шинэ дуудлага эхлэхгүй.",
@@ -943,7 +945,7 @@
   "`foreground` (default), `muted` for secondary text, or a theme colour.": "`foreground` (анхдагч), хоёрдогч текстэд `muted`, эсвэл theme-ийн өнгө.",
   "`horizontal` (default) puts panels side by side, `vertical` stacks them.": "`horizontal` (анхдагч) самбаруудыг зэрэгцүүлж, `vertical` давхарлана.",
   "`horizontal` or `vertical`.": "`horizontal` эсвэл `vertical`.",
-  "`horizontal` stacks vertically on narrow screens.": "`horizontal` нарийн дэлгэцэнд босоо байрлана.",
+  "Explicit orientation is preserved. Omit it to stack on narrow screens.": "Заасан чиглэлийг хадгална. Чиглэл заагаагүй бол нарийн зайд босоо байрлана.",
   "`horizontal`: label beside the value; `vertical`: label above.": "`horizontal`: шошго утгын хажууд; `vertical`: шошго дээр.",
   "`hover` (default) shows the thin scrollbar on hover only; `always` keeps it.": "`hover` (анхдагч) нимгэн scrollbar-ыг зөвхөн hover үед харуулна; `always` үргэлж харуулна.",
   "`inline-flex` in a `<span>`, to centre an icon or badge inside text.": "Текст дотор дүрс эсвэл badge голлуулахын тулд `<span>` доторх `inline-flex`.",
@@ -977,5 +979,9 @@
   "Small previews under the slides, one per slide, that pick it when pressed.": "Slide-уудын доорх жижиг урьдчилсан зургууд, slide бүрт нэг, дарахад тэр slide-ийг сонгоно.",
   "Category labels in display order. Each category has one value per series.": "Ангиллын нэрсийг харуулах дарааллаар өгнө. Ангилал бүр цуваа тус бүрд нэг утгатай.",
   "A name and values for each series. Use null for gaps, color for a CSS color or slot 1–8, and type for CompositeChart.": "Цуваа бүрд нэр болон утгууд өгнө. Тасарсан хэсэгт null, color-д CSS өнгө эсвэл 1–8 дугаар, CompositeChart-д type өгнө.",
-  "Selected category index, starting at zero. Triggered by click, Enter or Space.": "Сонгосон ангиллын индекс тэгээс эхэлнэ. Дарах, Enter эсвэл Space товчоор идэвхжинэ."
+  "Selected category index, starting at zero. Triggered by click, Enter or Space.": "Сонгосон ангиллын индекс тэгээс эхэлнэ. Дарах, Enter эсвэл Space товчоор идэвхжинэ.",
+  "Show keyboard-accessible start and end sliders and a reset control.": "Мужийн эхлэл, төгсгөлийг гараар удирдах гулсуур болон сэргээх товчийг харуулна.",
+  "Inclusive start and end indices. ScatterChart uses visible points sorted by X.": "Эхлэл ба төгсгөлийн индексийг хоёуланг нь багтаана. ScatterChart нь харагдах цэгүүдийг X утгаар эрэмбэлнэ.",
+  "Receives the new inclusive range after a slider change or reset.": "Гулсуур өөрчлөгдөх эсвэл мужийг сэргээхэд шинэ индексүүдийг авна.",
+  "Render a custom tooltip from the data index and accessible summary.": "Өгөгдлийн индекс, тайлбараар өөрийн tooltip-ийг үүсгэнэ."
 }

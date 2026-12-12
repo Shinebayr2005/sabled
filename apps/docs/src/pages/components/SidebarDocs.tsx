@@ -28,6 +28,7 @@ const SidebarDocs = () => {
             <>
               <div className="flex h-96 w-full overflow-hidden rounded-xl border border-line">
                 <Sidebar
+                  className="demo-sidebar"
                   collapsed={collapsed}
                   onCollapsedChange={setCollapsed}
                   mobileOpen={mobile}
@@ -60,7 +61,11 @@ const SidebarDocs = () => {
                   />
                 </Sidebar>
                 <div className="flex-1 bg-surface p-4">
-                  <Burger open={mobile} onOpenChange={setMobile} className="md:hidden" />
+                  <Burger
+                    open={mobile}
+                    onOpenChange={setMobile}
+                    className="demo-sidebar-toggle md:hidden"
+                  />
                   <p className="text-sm text-ink-muted">Page content</p>
                 </div>
               </div>

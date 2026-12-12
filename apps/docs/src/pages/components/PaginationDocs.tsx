@@ -21,10 +21,11 @@ const PaginationDocs = () => (
     <Section title="Playground">
       <Playground
         of="Pagination"
+        initial={{size:"sm"}}
         component={Pagination as never}
         include={["variant", "color", "size", "radius", "compact", "showControls", "disabled"]}
-        fixedProps={{ total: 10, defaultPage: 3 }}
-        fixedCode={["total={10}", "defaultPage={3}"]}
+        fixedProps={{ total: 10, defaultPage: 3, siblings: 0 }}
+        fixedCode={["total={10}", "defaultPage={3}", "siblings={0}"]}
       />
     </Section>
 

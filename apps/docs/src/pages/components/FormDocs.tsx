@@ -22,7 +22,7 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const Signup = () => {
   const [result, setResult] = useState<FormValues | null>(null);
   return (
-    <div className="flex w-full flex-col gap-6 lg:flex-row">
+    <div className="flex w-full flex-wrap gap-6">
       <Form
         className="w-full max-w-md"
         onSubmit={async (values) => {
@@ -53,7 +53,7 @@ const Signup = () => {
           Create account
         </Button>
       </Form>
-      <pre className="m-0 min-h-24 flex-1 overflow-auto rounded-lg bg-sunken p-3 text-xs">
+      <pre className="m-0 min-h-24 min-w-0 flex-[1_1_15rem] whitespace-pre-wrap [overflow-wrap:anywhere] rounded-lg bg-sunken p-3 text-xs">
         {result ? JSON.stringify(result, null, 2) : "Submit to see the values"}
       </pre>
     </div>

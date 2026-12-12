@@ -17,7 +17,7 @@ const StatisticDocs = () => {
         >
           {(previewProps) => (
             <>
-              <div className="grid w-full gap-4 sm:grid-cols-3">
+              <div className="metric-demo w-full">
                 <Card className="p-5">
                   <Statistic
                     label="Revenue"

@@ -60,7 +60,7 @@ const CarouselDocs = () => (
         fixedProps={{ "aria-label": "Slides", children: tiles(6), className: "w-full" }}
         fixedCode={['aria-label="Slides"']}
         childrenCode="{slides}"
-        frame={(node) => <div className="w-full max-w-xl">{node}</div>}
+        frame={(node) => <div className="w-full max-w-xl px-1">{node}</div>}
       />
     </Section>
 

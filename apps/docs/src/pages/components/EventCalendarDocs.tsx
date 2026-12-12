@@ -22,19 +22,28 @@ const EventCalendarDocs = () => {
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          <Tx mn={<>Сум товч өдрүүд хооронд, Page Up / Page Down сарыг сольж, Enter сонгоно.</>}>
-            Arrow keys move between days, Page Up / Page Down change the month, Enter selects.
+          <Tx
+            mn={
+              <>
+                Нарийн дэлгэц дээр өдрөө сонгож бүх үйл явдлыг харна. Сум товч өдрүүд хооронд, Page
+                Up / Page Down сарыг сольж, Enter сонгоно.
+              </>
+            }
+          >
+            Pick a day to see all its events on narrow screens. Arrow keys move between days, Page
+            Up / Page Down change the month, Enter selects.
           </Tx>
         </p>
         <Example
           playground="EventCalendar"
           className="w-full"
-          code={`<EventCalendar events={events} onEventClick={(e) => …} onValueChange={(day) => …} />`}
+          code={`<EventCalendar defaultValue={events[2].date} events={events} onEventClick={(e) => …} onValueChange={(day) => …} />`}
         >
           {(previewProps) => (
             <>
               <div className="flex w-full flex-col gap-2">
                 <EventCalendar
+                  defaultValue={d(9)}
                   events={events}
                   onEventClick={(e) => setPicked(`event: ${e.title}`)}
                   onValueChange={(day) => setPicked(day.toDateString())}

@@ -1,59 +1,24 @@
-import { Button, Input, Select, Switch } from "sabled";
+import { PlaygroundControl, PlaygroundToggle } from "./PlaygroundControl";
+import { Button, Input } from "sabled";
 import { useMemo, useState, type ComponentType, type ReactNode } from "react";
 import generatedProps from "../generated/props.json";
-import { usePageDark } from "../theme";
-import { CodeView } from "./DocComponents";
-import { MoonIcon, SunIcon } from "./icons";
+import { PreviewPanel } from "./DocComponents";
 import { useT } from "../i18n";
 
-interface PropRow {
-  name: string;
-  type: string;
-  default?: string;
-}
-
-type Value = string | boolean | undefined;
-
-export type Control =
-  | { name: string; kind: "enum"; options: string[]; fallback?: string }
-  | { name: string; kind: "boolean"; fallback: boolean }
-  | { name: string; kind: "text"; fallback?: string };
-
+import { controlFor, type Value, type Control, type PropRow } from "./playgroundOptions";
+export type { Control } from "./playgroundOptions";
 const generated = generatedProps as Record<string, PropRow[]>;
-
-/** `"sm" | "md" | "lg"` → ["sm", "md", "lg"]; anything else → null. */
-const literalUnion = (type: string): string[] | null => {
-  const parts = type.split("|").map((p) => p.trim());
-  if (!parts.every((p) => /^"[^"]*"$/.test(p))) return null;
-  return parts.map((p) => p.slice(1, -1));
-};
-
-const unquote = (v?: string) => (v ? v.replace(/^["']|["']$/g, "") : undefined);
-
-/** Builds a control for each listed prop from the library's TypeScript types. */
-const controlsFor = (of: string, include: string[]): Control[] => {
+function controlsFor(of: string, include: string[]) {
   const rows = generated[of] ?? [];
-  const out: Control[] = [];
-  for (const name of include) {
+  return include.flatMap((name) => {
     const row = rows.find((r) => r.name === name);
-    if (!row) continue;
-    const union = literalUnion(row.type.replace(/\s*\|\s*undefined$/, ""));
-    if (union)
-      out.push({
-        name,
-        kind: "enum",
-        options: union,
-        fallback: unquote(row.default),
-      });
-    else if (row.type === "boolean")
-      out.push({ name, kind: "boolean", fallback: row.default === "true" });
-    else out.push({ name, kind: "text", fallback: unquote(row.default) });
-  }
-  return out;
-};
+    return row ? [controlFor(row, of)] : [];
+  });
+}
 
 const attr = (name: string, value: Value, fallback: Value) => {
   if (value === undefined || value === "" || value === fallback) return null;
+  if (typeof value === "number") return name + "={" + value + "}";
   if (value === true) return name;
   if (value === false) return `${name}={false}`;
   return /["&<>\n]/.test(value) ? `${name}={${JSON.stringify(value)}}` : `${name}="${value}"`;
@@ -170,9 +135,8 @@ export const Playground = ({
     return v;
   });
   const [text, setText] = useState(children);
-  const pageDark = usePageDark();
+  const [narrow, setNarrow] = useState(false);
   const [flipped, setFlipped] = useState(false);
-  const dark = flipped ? !pageDark : pageDark;
 
   const set = (name: string, value: Value) => setValues((v) => ({ ...v, [name]: value }));
   const live: Record<string, unknown> = { ...fixedProps };
@@ -192,70 +156,24 @@ export const Playground = ({
   if (text !== undefined) live.children = text;
 
   return (
-    <div className="my-5 overflow-hidden rounded-xl border border-line">
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_17rem]">
-        <div
-          className={`${dark ? "dark" : ""} relative flex flex-col`}
-          data-theme={dark ? "dark" : "light"}
-        >
-          <div className="preview-canvas relative flex min-h-56 flex-1 items-center justify-center px-5 py-10 sm:px-8">
-            <Button
-              variant="ghost"
-              size="sm"
-              iconOnly
-              onClick={() => setFlipped((f) => !f)}
-              aria-label={dark ? t("example.light") : t("example.dark")}
-              aria-pressed={flipped}
-              className="absolute! right-2 top-2 inline-flex size-7 items-center justify-center rounded-md text-ink-faint transition-colors hover:bg-sunken hover:text-ink focus-visible:outline-2 focus-visible:outline-accent"
-            >
-              {dark ? <SunIcon size={14} /> : <MoonIcon size={14} />}
-            </Button>
-            {frame(<Component {...live} />)}
-          </div>
-        </div>
-
-        <form
-          aria-label={t("playground.controls")}
-          onSubmit={(e) => e.preventDefault()}
-          className="flex flex-col gap-4 border-t border-line bg-panel p-4 lg:max-h-[28rem] lg:overflow-y-auto lg:border-l lg:border-t-0"
-        >
+    <PreviewPanel
+      flipped={flipped}
+      setFlipped={setFlipped}
+      code={code}
+      controls={
+        <>
           {text !== undefined && (
             <Input label="children" size="sm" value={text} onValueChange={setText} />
           )}
-          {controls.map((c) => {
-            if (c.kind === "boolean")
-              return (
-                <Switch
-                  key={c.name}
-                  size="sm"
-                  checked={!!values[c.name]}
-                  onValueChange={(v) => set(c.name, v)}
-                >
-                  <span className="font-mono text-xs">{c.name}</span>
-                </Switch>
-              );
-            const value = String(values[c.name] ?? "");
-            if (c.kind === "enum")
-              return (
-                <Select
-                  key={c.name}
-                  size="sm"
-                  label={c.name}
-                  value={value}
-                  options={c.options.map((option) => ({ value: option, label: option }))}
-                  onValueChange={(v) => set(c.name, String(v))}
-                />
-              );
-            return (
-              <Input
-                key={c.name}
-                label={c.name}
-                size="sm"
-                value={value}
-                onValueChange={(v) => set(c.name, v)}
-              />
-            );
-          })}
+          {controls.map((c) => (
+            <PlaygroundControl
+              key={c.name}
+              control={c}
+              value={values[c.name]}
+              onChange={(v) => set(c.name, v ?? c.fallback)}
+            />
+          ))}
+          <PlaygroundToggle label="320 px" checked={narrow} onChange={setNarrow} />
           <Button
             variant="ghost"
             size="sm"
@@ -265,16 +183,22 @@ export const Playground = ({
               for (const c of controls) v[c.name] = initial[c.name] ?? c.fallback;
               setValues(v);
               setText(children);
+              setFlipped(false);
+              setNarrow(false);
             }}
             className="self-start"
           >
             {t("playground.reset")}
           </Button>
-        </form>
+        </>
+      }
+    >
+      <div
+        className="flex min-w-0 w-full items-center justify-center"
+        style={narrow ? { maxWidth: 320 } : undefined}
+      >
+        {frame(<Component {...live} />)}
       </div>
-      <div className="border-t border-line">
-        <CodeView code={code} framed={false} />
-      </div>
-    </div>
+    </PreviewPanel>
   );
 };

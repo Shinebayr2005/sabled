@@ -4,7 +4,7 @@ import { Example, PropTable, Section, SubSection } from "../../components/DocCom
 import { Tx } from "../../Tx";
 
 const Pane = ({ children }: { children: string }) => (
-  <div className="flex h-full items-center justify-center p-4 text-sm text-ink-muted">
+  <div className="flex h-full items-center justify-center px-1 text-center text-sm [overflow-wrap:anywhere] text-ink-muted">
     {children}
   </div>
 );
@@ -28,7 +28,7 @@ const SplitterDocs = () => {
           className="w-full"
           code={`<Splitter className="h-56">
   <SplitterPanel defaultSize={30} min={20}>Files</SplitterPanel>
-  <SplitterPanel>Editor</SplitterPanel>
+  <SplitterPanel min={20}>Editor</SplitterPanel>
 </Splitter>`}
         >
           {(previewProps) => (
@@ -38,7 +38,7 @@ const SplitterDocs = () => {
                   <SplitterPanel defaultSize={30} min={20}>
                     <Pane>Files</Pane>
                   </SplitterPanel>
-                  <SplitterPanel>
+                  <SplitterPanel min={20}>
                     <Pane>Editor</Pane>
                   </SplitterPanel>
                 </Splitter>

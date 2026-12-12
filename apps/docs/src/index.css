@@ -789,3 +789,133 @@ a:focus-visible > .sabled-mark .mark-eyes {
 .search-root[data-closing] {
   pointer-events: none;
 }
+
+.demo-panel {
+  container: playground / inline-size;
+}
+.demo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--d-sunken);
+}
+.demo-layout .preview-canvas {
+  padding-inline: clamp(0.5rem, calc(5cqi - 0.5rem), 1.5rem);
+  color: var(--d-ink);
+}
+.demo-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  align-items: center;
+  gap: 0.75rem 0.5rem;
+  border-top-width: 1px;
+  background: var(--d-sunken);
+}
+.demo-controls > :not(.demo-toggle),
+.demo-controls > .demo-toggle-wide {
+  grid-column: 1/-1;
+}
+.demo-controls > button {
+  justify-self: start;
+}
+.demo-controls .demo-toggle {
+  min-height: 2rem;
+  min-width: 0;
+}
+.demo-controls fieldset button {
+  display: flex;
+  align-items: center;
+  min-height: 1.75rem;
+}
+.demo-controls fieldset button:focus-visible {
+  outline-offset: 1px;
+}
+.demo-controls fieldset legend {
+  font-weight: 500;
+  color: var(--d-ink-muted);
+}
+@container playground (min-width: 41rem) {
+  .demo-layout {
+    grid-template-columns: minmax(0, 1fr) clamp(14rem, 32cqi, 16rem);
+  }
+  .demo-controls {
+    row-gap: 0.5rem;
+    max-height: 30rem;
+    overflow-y: auto;
+    border-top: 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--d-line-strong) transparent;
+  }
+
+  .demo-layout > div:first-child {
+    border-inline-end: 1px solid var(--d-line);
+  }
+}
+@container playground (min-width:41rem) and (max-width:46rem) {
+  .demo-layout .preview-canvas {
+    padding-inline: 0.625rem;
+  }
+}
+@container playground (max-width:40.99rem) {
+  .demo-controls fieldset button {
+    min-height: 2rem;
+  }
+  .demo-layout .preview-canvas {
+    min-height: 11rem;
+  }
+}
+.metric-demo {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@container example (width < 25rem) {
+  .metric-demo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container example (25rem <= width < 38rem) {
+  .metric-demo > :first-child {
+    grid-column: 1/-1;
+  }
+}
+@container example (width >= 38rem) {
+  .metric-demo {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Adapt to the playground's width, including the 320 px desktop simulation. */
+.preview-canvas.flex > div:last-child {
+  container: example / inline-size;
+}
+@media (max-width: 47.99rem) {
+  .preview-canvas .shell-demo-toggle {
+    display: none;
+  }
+}
+@container example (width < 26rem) {
+  .preview-canvas .shell-demo-toggle,
+  .preview-canvas .demo-sidebar {
+    display: none;
+  }
+  .preview-canvas .demo-sidebar-toggle {
+    display: inline-flex;
+  }
+}
+@container example (min-width: 26rem) and (max-width: 36rem) {
+  .preview-canvas .sb-table :is(th, td) {
+    padding-inline: 6px;
+  }
+  .preview-canvas .sb-table td {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  .preview-canvas .sb-table th {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  .preview-canvas .sb-table th:first-child:has(input) {
+    width: 2rem;
+  }
+}

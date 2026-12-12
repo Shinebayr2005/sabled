@@ -19,10 +19,6 @@
   ],
   "installation": [
     {
-      "title": "Local preview",
-      "id": "local-preview"
-    },
-    {
       "title": "Requirements",
       "id": "requirements"
     },
@@ -388,6 +384,10 @@
     }
   ],
   "bar-list": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -1090,6 +1090,10 @@
   ],
   "donut-chart": [
     {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
       "title": "Basic Usage",
       "id": "basic-usage"
     },
@@ -1336,6 +1340,34 @@
       "id": "api-reference"
     }
   ],
+  "funnel-chart": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "gauge-chart": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "grid": [
     {
       "title": "Basic Usage",
@@ -1380,6 +1412,20 @@
     {
       "title": "Level vs size",
       "id": "level-vs-size"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "heatmap": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
     },
     {
       "title": "API Reference",
@@ -2116,6 +2162,20 @@
       "id": "api-reference"
     }
   ],
+  "radar-chart": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "radio-card": [
     {
       "title": "Basic Usage",
@@ -2214,6 +2274,20 @@
     {
       "title": "Statuses",
       "id": "statuses"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "scatter-chart": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
     },
     {
       "title": "API Reference",
@@ -2559,6 +2633,20 @@
     {
       "title": "With dividers",
       "id": "with-dividers"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "stacked-bar-chart": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
     },
     {
       "title": "API Reference",

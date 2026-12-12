@@ -1,7 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
-import "./index.css";
 import App from "./App.tsx";
+// Load responsive docs utilities after the component styles imported by App.
+import "./index.css";
 
 const root = document.getElementById("root")!;
 const app = (

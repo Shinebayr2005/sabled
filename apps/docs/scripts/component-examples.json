@@ -183,5 +183,11 @@
   "Popover": "<S.Popover content=\"Details\"><S.Button>Show</S.Button></S.Popover>",
   "Table": "<S.Table columns={[{key:\"name\",title:\"Name\"}]} data={[{id:\"1\",name:\"Ada\"}]} />",
   "Transition": "<S.Transition show><div>Ready</div></S.Transition>",
-  "Tree": "<S.Tree data={[{key:\"a\",label:\"Alpha\"}]}/> "
+  "Tree": "<S.Tree data={[{key:\"a\",label:\"Alpha\"}]}/> ",
+  "StackedBarChart": "<S.StackedBarChart aria-label={\"Monthly revenue\"} labels={[\"Jan\",\"Feb\",\"Mar\",\"Apr\",\"May\",\"Jun\"]} series={[{\"name\":\"Online\",\"values\":[30,22,40,36,45,52]},{\"name\":\"Store\",\"values\":[12,22,15,21,24,18],\"color\":3},{\"name\":\"Refunds\",\"values\":[-4,-7,-5,-6,-4,-8],\"color\":8}]} zoomable />",
+  "ScatterChart": "<S.ScatterChart aria-label={\"Price and sales\"} series={[{\"name\":\"Retail\",\"points\":[{\"x\":12,\"y\":42},{\"x\":18,\"y\":26},{\"x\":14,\"y\":31},{\"x\":11,\"y\":39},{\"x\":15,\"y\":35},{\"x\":20,\"y\":30},{\"x\":22,\"y\":22},{\"x\":25,\"y\":16},{\"x\":24,\"y\":21},{\"x\":21,\"y\":18}]},{\"name\":\"Online\",\"points\":[{\"x\":11,\"y\":26},{\"x\":13,\"y\":32},{\"x\":16,\"y\":20},{\"x\":18,\"y\":28},{\"x\":19,\"y\":16},{\"x\":23,\"y\":13},{\"x\":25,\"y\":11}]}]} zoomable />",
+  "Heatmap": "<S.Heatmap aria-label={\"Orders by hour\"} columns={[\"08\",\"10\",\"12\",\"14\",\"16\",\"18\",\"20\"]} rows={[{\"name\":\"Mon\",\"values\":[12,19,32,28,16,11,2]},{\"name\":\"Tue\",\"values\":[8,15,28,21,18,15,null]},{\"name\":\"Wed\",\"values\":[12,20,25,33,22,18,6]},{\"name\":\"Thu\",\"values\":[7,18,20,31,30,17,10]},{\"name\":\"Fri\",\"values\":[12,22,33,25,26,19,9]}]} />",
+  "RadarChart": "<S.RadarChart aria-label={\"Team metrics\"} labels={[\"Speed\",\"Quality\",\"Support\",\"Delivery\",\"Stability\"]} series={[{\"name\":\"Team A\",\"values\":[92,82,60,90,78]},{\"name\":\"Team B\",\"values\":[64,94,91,69,86]}]} max={100} />",
+  "GaugeChart": "<S.GaugeChart aria-label={\"Service uptime\"} value={84} target={90} min={0} max={100} color={3} />",
+  "FunnelChart": "<S.FunnelChart aria-label={\"Customer conversion\"} stages={[{\"name\":\"Signed up\",\"value\":1250},{\"name\":\"Verified\",\"value\":920},{\"name\":\"Trial\",\"value\":530},{\"name\":\"Purchased\",\"value\":275}]} />"
 }

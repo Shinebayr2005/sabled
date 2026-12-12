@@ -25,7 +25,7 @@ const StatCardDocs = () => (
       >
         {(previewProps) => (
           <>
-            <div className="grid w-full gap-4 sm:grid-cols-3">
+            <div className="metric-demo w-full">
               <StatCard
                 label="Revenue"
                 value={<NumberFormatter value={48210} currency="USD" locale="en-US" decimals={0} />}

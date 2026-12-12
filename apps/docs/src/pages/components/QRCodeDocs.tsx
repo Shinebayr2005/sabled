@@ -26,9 +26,9 @@ const QRCodeDocs = () => {
         >
           {(previewProps) => (
             <>
-              <div className="flex flex-wrap items-center gap-6">
+              <div className="flex w-full flex-wrap items-center justify-center gap-5">
                 <QRCode value={v || " "} {...previewProps} />
-                <Input label="Value" value={v} onValueChange={setV} className="w-72" />
+                <Input label="Value" value={v} onValueChange={setV} className="w-full max-w-72" />
               </div>
             </>
           )}

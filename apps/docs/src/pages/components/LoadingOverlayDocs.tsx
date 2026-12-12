@@ -23,12 +23,12 @@ const LoadingOverlayDocs = () => {
         </p>
         <Example
           playground="LoadingOverlay"
-          code={`<div className="relative">\n  <LoadingOverlay visible={saving} label="Saving" showLabel />\n  <form>…</form>\n</div>`}
+          code={`<div className="relative isolate overflow-clip rounded-xl">\n  <LoadingOverlay visible={saving} label="Saving" showLabel />\n  <form>…</form>\n</div>`}
         >
           {(previewProps) => (
             <>
               <div className="flex w-full max-w-sm flex-col gap-3">
-                <div className="relative flex flex-col gap-3 rounded-xl border border-line p-4">
+                <div className="relative isolate flex flex-col gap-3 overflow-clip rounded-xl border border-line p-4">
                   <LoadingOverlay visible={busy} label="Saving" showLabel {...previewProps} />
                   <Input label="Name" defaultValue="Ana Bat" />
                   <Input label="Email" defaultValue="ana@example.com" />

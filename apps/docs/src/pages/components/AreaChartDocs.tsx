@@ -1,3 +1,4 @@
+import { ChartPreview } from "../../components/ChartPreview";
 import { AreaChart } from "sabled";
 import { Playground } from "../../components/Playground";
 import { Section, PropTable, Example } from "../../components/DocComponents";
@@ -15,15 +16,31 @@ export default function AreaChartDocs() {
         <Playground
           component={AreaChart as never}
           of="AreaChart"
-          include={["curve", "dots", "grid", "legend", "interactive", "animate"]}
-          initial={{ grid: true, legend: true, interactive: true, animate: true }}
+          include={[
+            "zoomable",
+            "loading",
+            "curve",
+            "dots",
+            "grid",
+            "legend",
+            "interactive",
+            "animate",
+          ]}
+          initial={{
+            zoomable: false,
+            loading: false,
+            grid: true,
+            legend: true,
+            interactive: true,
+            animate: true,
+          }}
           fixedProps={{ labels, series, "aria-label": "Monthly totals" }}
           fixedCode={[
             'aria-label="Monthly totals"',
             "labels={" + JSON.stringify(labels) + "}",
             "series={" + JSON.stringify(series) + "}",
           ]}
-          frame={(node) => <div className="w-full min-w-0">{node}</div>}
+          frame={(node) => <ChartPreview>{node}</ChartPreview>}
         />
       </Section>
       <Section title="Basic Usage">

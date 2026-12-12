@@ -4,7 +4,7 @@ import { Example, PropTable, Section } from "../../components/DocComponents";
 import { Tx } from "../../Tx";
 
 const MenubarDocs = () => {
-  const [last, setLast] = useState("—");
+  const [last, setLast] = useState("");
   return (
     <div>
       <Section title="Basic Usage">
@@ -27,7 +27,7 @@ const MenubarDocs = () => {
         >
           {(previewProps) => (
             <>
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col items-center gap-3">
                 <Menubar
                   onAction={(m, i) => setLast(`${m} → ${i}`)}
                   menus={[
@@ -61,12 +61,13 @@ const MenubarDocs = () => {
                       key: "help",
                       label: "Help",
                       items: [{ key: "docs", label: "Documentation" }],
-                      disabled: true,
                     },
                   ]}
                   {...previewProps}
                 />
-                <span className="text-sm text-ink-muted">Last action: {last}</span>
+                <span role="status" className="text-xs text-ink-muted">
+                  {last || <Tx mn="Үйлдэл сонгоно уу">Choose an action</Tx>}
+                </span>
               </div>
             </>
           )}

@@ -27,7 +27,7 @@ const optionsWithDesc = [
 
 /** Remounts when `multiple` flips, since the value changes shape. */
 const SelectPlay = (props: Record<string, unknown>) => (
-  <Select key={String(props.multiple)} label="Framework" options={options} {...props} />
+  <Select fullWidth key={String(props.multiple)} label="Framework" options={options} {...props} />
 );
 
 const SelectDocs = () => {
@@ -47,7 +47,7 @@ const SelectDocs = () => {
             "invalid",
             "disabled",
           ]}
-          fixedCode={['label="Framework"', "options={options}"]}
+          fixedCode={["fullWidth", 'label="Framework"', "options={options}"]}
           frame={(n) => <div className="w-full max-w-xs">{n}</div>}
         />
       </Section>

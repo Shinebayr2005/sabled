@@ -37,6 +37,7 @@ const StepsDocs = () => (
     <Section title="Playground">
       <Playground
         of="Steps"
+        initial={{ orientation: "horizontal" }}
         component={Steps as never}
         include={["orientation", "size", "status"]}
         fixedProps={{ items: checkout, current: 1, "aria-label": "Checkout" }}
@@ -63,11 +64,13 @@ const StepsDocs = () => (
         <Tx
           mn={
             <>
-              Хэвтээ алхмууд нарийн дэлгэц дээр босоо байрладаг тул урт гарчиг хэзээ ч шахагдахгүй.
+              Чиглэл заагаагүй үед нарийн зайд босоо байрлана. orientation="horizontal" өгвөл хэвтээ
+              хэвээр байна.
             </>
           }
         >
-          Horizontal steps stack vertically on narrow screens, so long titles never get squeezed.
+          Steps stack in narrow containers by default. Set <code>orientation="horizontal"</code> to
+          keep a row.
         </Tx>
       </p>
     </Section>

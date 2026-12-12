@@ -2,85 +2,73 @@ import { useState } from "react";
 import { AppShell, Burger, Menu } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
 import { I } from "../../components/navIcons";
-import { Tx } from "../../Tx";
+import { useTx } from "../../i18n";
 
 const AppShellDocs = () => {
-  const [open, setOpen] = useState(false);
+  const tx = useTx();
+  const [selected, setSelected] = useState("home");
+  const items = [
+    { key: "home", label: tx("Home", "Эхлэл"), icon: I.home },
+    { key: "projects", label: tx("Projects", "Төсөл"), icon: I.folder },
+    { key: "reports", label: tx("Reports", "Тайлан"), icon: I.chart },
+    { key: "inbox", label: tx("Inbox", "Захиа"), icon: I.inbox },
+    { key: "archive", label: tx("Archive", "Архив"), icon: I.folder },
+    { key: "settings", label: tx("Settings", "Тохиргоо"), icon: I.gear },
+  ];
+  const navigation = { items, selectedKey: selected, onSelectedKeyChange: setSelected };
   const [collapsed, setCollapsed] = useState(false);
   return (
     <div>
       <Section title="Basic Usage">
         <p className="mb-4 text-sm text-ink-muted">
-          <Tx
-            mn={
-              <>
-                Доорх хүрээ нь хэмжээтэй хайрцаг доторх жинхэнэ компонент (ердөө бол бүх хуудсыг
-                дүүргэнэ). Нарийн дэлгэц дээр sidebar агуулгын дээгүүр нээгдэнэ.
-              </>
-            }
-          >
-            The frame below is the real component inside a sized box (normally it fills the page).
-            On narrow screens the sidebar opens over the content.
-          </Tx>
+          {tx(
+            "On phones, mobileNav shows four destinations and groups the rest under More. Omit it to keep the drawer.",
+            "Утсан дээр mobileNav эхний дөрвөн холбоосыг доор харуулж, үлдсэнийг Бусад цэсэнд нэгтгэнэ. Энэ тохиргоог өгөөгүй үед хажуугийн цэс хэвээр ажиллана.",
+          )}
         </p>
         <Example
           playground="AppShell"
           className="w-full"
-          code={`const [open, setOpen] = useState(false);
-
-<AppShell
-  header={<Burger open={open} onOpenChange={setOpen} />}
-  sidebar={<Menu items={items} collapsed={collapsed} />}
-  sidebarCollapsed={collapsed}
-  sidebarOpen={open}
-  onSidebarOpenChange={setOpen}
->
-  <Page />
+          code={`const items = ["Home", "Projects", "Reports", "Inbox", "Archive", "Settings"].map(label => ({key: label.toLowerCase(), label}));
+const [selectedKey, onSelectedKeyChange] = useState("home");
+const navigation = { items, selectedKey, onSelectedKeyChange };
+<AppShell sidebar={<Menu {...navigation} />} mobileNav={{...navigation, moreLabel: "More"}}>
+  {selectedKey}
 </AppShell>`}
         >
           {(previewProps) => (
             <>
               <div className="h-96 w-full overflow-auto rounded-lg border border-line [transform:translateZ(0)]">
                 <AppShell
+                  sidebarWidth="min(13rem, 60%)"
                   mainAs="div"
                   height="24rem"
                   header={
                     <div className="flex w-full items-center gap-2 px-3">
                       <Burger
+                        className="shell-demo-toggle"
                         size="sm"
                         aria-label="Toggle navigation"
-                        open={open}
-                        onOpenChange={() =>
-                          window.innerWidth < 768 ? setOpen((o) => !o) : setCollapsed((c) => !c)
-                        }
+                        open={collapsed}
+                        onOpenChange={setCollapsed}
                       />
                       <strong className="text-sm">Acme</strong>
                     </div>
                   }
                   sidebar={
                     <div className="p-1">
-                      <Menu
-                        collapsed={collapsed && !open}
-                        defaultSelectedKey="home"
-                        onSelectedKeyChange={() => setOpen(false)}
-                        items={[
-                          { key: "home", label: "Dashboard", icon: I.home, href: "#" },
-                          { key: "projects", label: "Projects", icon: I.folder, href: "#" },
-                          { key: "reports", label: "Reports", icon: I.chart, href: "#" },
-                          { key: "settings", label: "Settings", icon: I.gear, href: "#" },
-                        ]}
-                      />
+                      <Menu {...navigation} collapsed={collapsed} />
                     </div>
                   }
                   sidebarCollapsed={collapsed}
-                  sidebarOpen={open}
-                  onSidebarOpenChange={setOpen}
+                  mobileNav={{ ...navigation, moreLabel: tx("More", "Бусад") }}
                   {...previewProps}
                 >
                   <div className="flex flex-col gap-3 p-4 text-sm text-ink-muted">
-                    {Array.from({ length: 24 }, (_, i) => (
+                    <strong>{items.find((item) => item.key === selected)?.label}</strong>
+                    {Array.from({ length: 12 }, (_, i) => (
                       <p key={i} className="m-0">
-                        Page content, row {i + 1}. Scroll: the header and sidebar stay put.
+                        {tx("Activity", "Үйл ажиллагаа")} {i + 1}
                       </p>
                     ))}
                   </div>

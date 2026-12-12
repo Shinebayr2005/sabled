@@ -555,6 +555,12 @@
       "description": "Element for the content area. Default `main`; use `div` when the shell sits inside another page's main."
     },
     {
+      "name": "mobileNav",
+      "type": "AppShellMobileNav",
+      "required": false,
+      "description": "On phones replace the drawer with four navigation items and a More disclosure."
+    },
+    {
       "name": "onSidebarOpenChange",
       "type": "(open: boolean) => void",
       "required": false,
@@ -1775,6 +1781,12 @@
       "description": ""
     },
     {
+      "name": "error",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "format",
       "type": "(value: number) => string",
       "required": false,
@@ -1805,10 +1817,40 @@
       "description": ""
     },
     {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onRangeChange",
+      "type": "(range: [number, number]) => void",
+      "required": false,
+      "description": "Receives the new inclusive range after a slider change or reset."
+    },
+    {
       "name": "onSelect",
       "type": "(index: number) => void",
       "required": false,
       "description": "Selected category index, starting at zero. Triggered by click, Enter or Space."
+    },
+    {
+      "name": "range",
+      "type": "readonly [number, number]",
+      "required": false,
+      "description": "Inclusive start and end indices. ScatterChart uses visible points sorted by X."
+    },
+    {
+      "name": "renderTooltip",
+      "type": "(index: number, summary: string) => ReactNode",
+      "required": false,
+      "description": "Render a custom tooltip from the data index and accessible summary."
+    },
+    {
+      "name": "zoomable",
+      "type": "boolean",
+      "required": false,
+      "description": "Show keyboard-accessible start and end sliders and a reset control."
     }
   ],
   "AreaChart": [
@@ -1855,6 +1897,12 @@
       "description": ""
     },
     {
+      "name": "error",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "format",
       "type": "(value: number) => string",
       "required": false,
@@ -1885,10 +1933,40 @@
       "description": ""
     },
     {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onRangeChange",
+      "type": "(range: [number, number]) => void",
+      "required": false,
+      "description": "Receives the new inclusive range after a slider change or reset."
+    },
+    {
       "name": "onSelect",
       "type": "(index: number) => void",
       "required": false,
       "description": "Selected category index, starting at zero. Triggered by click, Enter or Space."
+    },
+    {
+      "name": "range",
+      "type": "readonly [number, number]",
+      "required": false,
+      "description": "Inclusive start and end indices. ScatterChart uses visible points sorted by X."
+    },
+    {
+      "name": "renderTooltip",
+      "type": "(index: number, summary: string) => ReactNode",
+      "required": false,
+      "description": "Render a custom tooltip from the data index and accessible summary."
+    },
+    {
+      "name": "zoomable",
+      "type": "boolean",
+      "required": false,
+      "description": "Show keyboard-accessible start and end sliders and a reset control."
     }
   ],
   "BarChart": [
@@ -1935,6 +2013,12 @@
       "description": ""
     },
     {
+      "name": "error",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "format",
       "type": "(value: number) => string",
       "required": false,
@@ -1965,10 +2049,40 @@
       "description": ""
     },
     {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onRangeChange",
+      "type": "(range: [number, number]) => void",
+      "required": false,
+      "description": "Receives the new inclusive range after a slider change or reset."
+    },
+    {
       "name": "onSelect",
       "type": "(index: number) => void",
       "required": false,
       "description": "Selected category index, starting at zero. Triggered by click, Enter or Space."
+    },
+    {
+      "name": "range",
+      "type": "readonly [number, number]",
+      "required": false,
+      "description": "Inclusive start and end indices. ScatterChart uses visible points sorted by X."
+    },
+    {
+      "name": "renderTooltip",
+      "type": "(index: number, summary: string) => ReactNode",
+      "required": false,
+      "description": "Render a custom tooltip from the data index and accessible summary."
+    },
+    {
+      "name": "zoomable",
+      "type": "boolean",
+      "required": false,
+      "description": "Show keyboard-accessible start and end sliders and a reset control."
     }
   ],
   "CompositeChart": [
@@ -2015,6 +2129,12 @@
       "description": ""
     },
     {
+      "name": "error",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "format",
       "type": "(value: number) => string",
       "required": false,
@@ -2045,10 +2165,630 @@
       "description": ""
     },
     {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onRangeChange",
+      "type": "(range: [number, number]) => void",
+      "required": false,
+      "description": "Receives the new inclusive range after a slider change or reset."
+    },
+    {
       "name": "onSelect",
       "type": "(index: number) => void",
       "required": false,
       "description": "Selected category index, starting at zero. Triggered by click, Enter or Space."
+    },
+    {
+      "name": "range",
+      "type": "readonly [number, number]",
+      "required": false,
+      "description": "Inclusive start and end indices. ScatterChart uses visible points sorted by X."
+    },
+    {
+      "name": "renderTooltip",
+      "type": "(index: number, summary: string) => ReactNode",
+      "required": false,
+      "description": "Render a custom tooltip from the data index and accessible summary."
+    },
+    {
+      "name": "zoomable",
+      "type": "boolean",
+      "required": false,
+      "description": "Show keyboard-accessible start and end sliders and a reset control."
+    }
+  ],
+  "StackedBarChart": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": true,
+      "description": "Defines a string value that labels the current element."
+    },
+    {
+      "name": "labels",
+      "type": "readonly string[]",
+      "required": true,
+      "description": "Category labels in display order. Each category has one value per series."
+    },
+    {
+      "name": "series",
+      "type": "readonly ChartSeries[]",
+      "required": true,
+      "description": "A name and values for each series. Use null for gaps, color for a CSS color or slot 1–8, and type for CompositeChart."
+    },
+    {
+      "name": "animate",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "curve",
+      "type": "\"linear\" | \"smooth\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "dots",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "emptyContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "format",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "grid",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "legend",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onRangeChange",
+      "type": "(range: [number, number]) => void",
+      "required": false,
+      "description": "Receives the new inclusive range after a slider change or reset."
+    },
+    {
+      "name": "onSelect",
+      "type": "(index: number) => void",
+      "required": false,
+      "description": "Selected category index, starting at zero. Triggered by click, Enter or Space."
+    },
+    {
+      "name": "range",
+      "type": "readonly [number, number]",
+      "required": false,
+      "description": "Inclusive start and end indices. ScatterChart uses visible points sorted by X."
+    },
+    {
+      "name": "renderTooltip",
+      "type": "(index: number, summary: string) => ReactNode",
+      "required": false,
+      "description": "Render a custom tooltip from the data index and accessible summary."
+    },
+    {
+      "name": "zoomable",
+      "type": "boolean",
+      "required": false,
+      "description": "Show keyboard-accessible start and end sliders and a reset control."
+    }
+  ],
+  "ChartSkeleton": [
+    {
+      "name": "animate",
+      "type": "boolean",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "shape",
+      "type": "\"mixed\" | \"area\" | \"line\" | \"radar\" | \"gauge\" | \"scatter\" | \"heatmap\" | \"funnel\" | \"bar\" | \"stack\"",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "FunnelChart": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "stages",
+      "type": "readonly { name: string; value: number; color?: ChartColor | undefined; }[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "animate",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "emptyContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "format",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onSelect",
+      "type": "(index: number) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "renderTooltip",
+      "type": "(index: number, summary: string) => ReactNode",
+      "required": false,
+      "description": "Render a custom tooltip from the data index and accessible summary."
+    }
+  ],
+  "Heatmap": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "columns",
+      "type": "readonly string[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "rows",
+      "type": "readonly { name: string; values: readonly (number | null)[]; }[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "animate",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "string | number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "emptyContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "format",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onSelect",
+      "type": "(index: number) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "renderTooltip",
+      "type": "(index: number, summary: string) => ReactNode",
+      "required": false,
+      "description": "Render a custom tooltip from the data index and accessible summary."
+    }
+  ],
+  "RadarChart": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "labels",
+      "type": "readonly string[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "series",
+      "type": "readonly { name: string; color?: ChartColor | undefined; values: readonly number[]; }[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "animate",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "emptyContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "format",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "legend",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onSelect",
+      "type": "(index: number) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "renderTooltip",
+      "type": "(index: number, summary: string) => ReactNode",
+      "required": false,
+      "description": "Render a custom tooltip from the data index and accessible summary."
+    }
+  ],
+  "GaugeChart": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "animate",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "string | number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "emptyContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "format",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onSelect",
+      "type": "(index: number) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "renderTooltip",
+      "type": "(index: number, summary: string) => ReactNode",
+      "required": false,
+      "description": "Render a custom tooltip from the data index and accessible summary."
+    },
+    {
+      "name": "target",
+      "type": "number",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "ScatterChart": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "series",
+      "type": "readonly { name: string; color?: ChartColor | undefined; points: readonly ScatterPoint[]; }[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "animate",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "emptyContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "format",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "legend",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onRangeChange",
+      "type": "(range: [number, number]) => void",
+      "required": false,
+      "description": "Receives the new inclusive range after a slider change or reset."
+    },
+    {
+      "name": "onSelect",
+      "type": "(index: number) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "range",
+      "type": "readonly [number, number]",
+      "required": false,
+      "description": "Inclusive start and end indices. ScatterChart uses visible points sorted by X."
+    },
+    {
+      "name": "renderTooltip",
+      "type": "(index: number, summary: string) => ReactNode",
+      "required": false,
+      "description": "Render a custom tooltip from the data index and accessible summary."
+    },
+    {
+      "name": "zoomable",
+      "type": "boolean",
+      "required": false,
+      "description": "Show keyboard-accessible start and end sliders and a reset control."
     }
   ],
   "Checkbox": [
@@ -10331,9 +11071,8 @@
     {
       "name": "orientation",
       "type": "\"horizontal\" | \"vertical\"",
-      "default": "\"horizontal\"",
       "required": false,
-      "description": "`horizontal` stacks vertically on narrow screens."
+      "description": "Explicit orientation is preserved. Omit it to stack on narrow screens."
     },
     {
       "name": "size",
@@ -11800,7 +12539,7 @@
       "type": "number",
       "default": "240",
       "required": false,
-      "description": "List height in px. Default 240."
+      "description": "List height in px. Default 240. Capped at 10rem in narrow containers."
     },
     {
       "name": "name",

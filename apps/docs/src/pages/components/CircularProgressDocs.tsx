@@ -18,7 +18,7 @@ const CircularProgressDocs = () => {
         >
           {(previewProps) => (
             <>
-              <div className="flex flex-wrap items-end gap-8">
+              <div className="grid grid-cols-2 items-center justify-items-center gap-6 @[23rem]/example:grid-cols-4">
                 <CircularProgress value={v} showValue label="Uploading" {...previewProps} />
                 <CircularProgress
                   value={72}

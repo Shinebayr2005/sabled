@@ -481,6 +481,60 @@ export const groups: DocGroup[] = [
     pages: [
       {
         ...c(
+          "funnel-chart",
+          "FunnelChart",
+          "Follow each stage from signup to purchase. Percentages use the first stage as the denominator.",
+          () => import("./pages/components/FunnelChartDocs"),
+        ),
+        source: "packages/sabled/src/components/charts",
+      },
+      {
+        ...c(
+          "gauge-chart",
+          "GaugeChart",
+          "Track a KPI against a target. The marker shows the target. The upper bound must exceed the lower bound.",
+          () => import("./pages/components/GaugeChartDocs"),
+        ),
+        source: "packages/sabled/src/components/charts",
+      },
+      {
+        ...c(
+          "radar-chart",
+          "RadarChart",
+          "Compare teams on a shared scale. Use three or more axes and non-negative values.",
+          () => import("./pages/components/RadarChartDocs"),
+        ),
+        source: "packages/sabled/src/components/charts",
+      },
+      {
+        ...c(
+          "heatmap",
+          "Heatmap",
+          "Compare hourly orders. Missing cells use null. Use arrow keys to move between rows and columns.",
+          () => import("./pages/components/HeatmapDocs"),
+        ),
+        source: "packages/sabled/src/components/charts",
+      },
+      {
+        ...c(
+          "scatter-chart",
+          "ScatterChart",
+          "Compare unit price (X) and units sold (Y). Range indices follow ascending X order.",
+          () => import("./pages/components/ScatterChartDocs"),
+        ),
+        source: "packages/sabled/src/components/charts",
+      },
+      {
+        ...c(
+          "stacked-bar-chart",
+          "StackedBarChart",
+          "Separate revenue and refunds around zero. Select a series to hide it.",
+          () => import("./pages/components/StackedBarChartDocs"),
+        ),
+        source: "packages/sabled/src/components/charts",
+      },
+      {
+        ...c(
           "line-chart",
           "LineChart",
           "Compare trends over time across several series.",

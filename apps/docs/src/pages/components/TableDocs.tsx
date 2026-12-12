@@ -76,9 +76,9 @@ const columns: TableColumn<Member>[] = [
     title: "Member",
     sortable: true,
     render: (m) => (
-      <div className="flex items-center gap-3">
+      <div className="flex min-w-0 items-center gap-2">
         <Avatar name={m.name} size="sm" />
-        <div className="flex flex-col">
+        <div className="flex min-w-0 flex-col">
           <span className="font-medium">{m.name}</span>
           <span className="text-tiny text-default-600">{m.email}</span>
         </div>

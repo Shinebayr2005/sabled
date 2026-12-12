@@ -22,7 +22,7 @@ const TimelineDocs = () => (
       >
         {(previewProps) => (
           <>
-            <Timeline items={order} className="w-80" {...previewProps} />
+            <Timeline items={order} className="w-full max-w-80" {...previewProps} />
           </>
         )}
       </Example>

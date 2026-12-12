@@ -1,4 +1,6 @@
-import { Button, Checkbox, Select } from "sabled";
+import { controlFor } from "./playgroundOptions";
+import { PlaygroundControl, PlaygroundToggle } from "./PlaygroundControl";
+import { Button } from "sabled";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import commonProps from "../common-props.json";
 import generatedProps from "../generated/props.json";
@@ -154,6 +156,70 @@ export const CodeBlock = ({ code }: CodeBlockProps) => (
   </div>
 );
 
+export function PreviewPanel({
+  children,
+  controls,
+  code,
+  flipped,
+  setFlipped,
+}: {
+  children: ReactNode;
+  controls?: ReactNode;
+  code?: string;
+  flipped: boolean;
+  setFlipped: (value: boolean) => void;
+}) {
+  const t = useT();
+  const pageDark = usePageDark();
+  const dark = flipped ? !pageDark : pageDark;
+  return (
+    <div className="demo-panel my-5 overflow-hidden rounded-xl border border-line">
+      <div className={controls ? "demo-layout" : undefined}>
+        <div
+          className={dark ? "dark flex min-w-0 flex-col" : "flex min-w-0 flex-col"}
+          data-theme={dark ? "dark" : "light"}
+        >
+          <div
+            className={
+              controls
+                ? "preview-canvas relative flex min-h-56 min-w-0 flex-1 items-center justify-center py-10"
+                : "preview-canvas relative px-5 py-8 sm:px-8"
+            }
+          >
+            <Button
+              variant="ghost"
+              size="sm"
+              iconOnly
+              onClick={() => setFlipped(!flipped)}
+              aria-label={dark ? t("example.light") : t("example.dark")}
+              aria-pressed={flipped}
+              className="absolute! right-2 top-2 inline-flex size-7 items-center justify-center rounded-md text-ink-faint transition-colors hover:bg-sunken hover:text-ink focus-visible:outline-2 focus-visible:outline-accent"
+            >
+              {dark ? <SunIcon size={14} /> : <MoonIcon size={14} />}
+            </Button>
+
+            {children}
+          </div>
+        </div>
+        {controls && (
+          <form
+            aria-label={t("playground.controls")}
+            onSubmit={(e) => e.preventDefault()}
+            className="demo-controls min-w-0 border-line p-4"
+          >
+            {controls}
+          </form>
+        )}
+      </div>
+      {code && (
+        <div className="border-t border-line">
+          <CodeView code={code} framed={false} />
+        </div>
+      )}
+    </div>
+  );
+}
+
 interface ExampleProps {
   playground?: string;
   children: ReactNode | ((props: Record<string, string | boolean>) => ReactNode);
@@ -169,7 +235,6 @@ interface ExampleProps {
  * because a sabled app's dark mode is just a `dark` class on any ancestor.
  */
 export const Example = ({ children, code, playground, className = "" }: ExampleProps) => {
-  const mn = useLang() === "mn";
   const [narrow, setNarrow] = useState(false);
   const [rtl, setRtl] = useState(false);
   const [revision, reset] = useState(0);
@@ -186,7 +251,7 @@ export const Example = ({ children, code, playground, className = "" }: ExampleP
               (p.type === "boolean" || /^"[^"]+"( \| "[^"]+")+$/.test(p.type)) &&
               !new RegExp("\\s" + p.name + "(?:=|\\s|/|>)").test(code),
           )
-          .slice(0, 4)
+          .map((row) => controlFor(row, playground))
       : [];
   const attrs = Object.entries(values)
     .map(
@@ -204,96 +269,62 @@ export const Example = ({ children, code, playground, className = "" }: ExampleP
         "\n</div>"
       : edited;
   const t = useT();
-  const pageDark = usePageDark();
   const [flipped, setFlipped] = useState(false);
-  const dark = flipped ? !pageDark : pageDark;
-
   return (
-    <div className="my-5 overflow-hidden rounded-xl border border-line">
-      {playground && (
-        <div
-          role="group"
-          aria-label={t("playground.controls")}
-          className="flex flex-wrap items-center gap-3 border-b border-line bg-sunken/60 px-4 py-3 text-xs"
-        >
-          <span className="font-medium">{mn ? "Туршилт" : "Playground"}</span>
-          {controls.map((p) => {
-            const choices =
-              p.type === "boolean"
-                ? ["true", "false"]
-                : p.type.split(" | ").map((x) => x.slice(1, -1));
-            return (
-              <div className="w-36 max-w-full" key={p.name}>
-                <Select
-                  size="sm"
-                  label={p.name}
-                  value={String(values[p.name] ?? "__default")}
-                  options={[
-                    { label: mn ? "Анхны" : "Default", value: "__default" },
-                    ...choices.map((value) => ({ value, label: value })),
-                  ]}
-                  onValueChange={(value) => {
-                    const next = { ...values };
-                    if (value === "__default") delete next[p.name];
-                    else next[p.name] = p.type === "boolean" ? value === "true" : String(value);
-                    setValues(next);
-                  }}
-                />
-              </div>
-            );
-          })}
-          <Checkbox size="sm" checked={narrow} onValueChange={setNarrow}>
-            320 px
-          </Checkbox>
-          <Checkbox size="sm" checked={rtl} onValueChange={setRtl}>
-            RTL
-          </Checkbox>
-          <Button
-            variant="ghost"
-            size="sm"
-            type="button"
-            className="ml-auto text-accent-ink hover:underline"
-            onClick={() => {
-              setValues({});
-              setNarrow(false);
-              setRtl(false);
-              setFlipped(false);
-              reset(revision + 1);
-            }}
-          >
-            {t("playground.reset")}
-          </Button>
-        </div>
-      )}
-      <div className={`${dark ? "dark" : ""} relative`} data-theme={dark ? "dark" : "light"}>
-        <div className="preview-canvas relative px-5 py-8 sm:px-8 sm:py-10">
-          <Button
-            variant="ghost"
-            size="sm"
-            iconOnly
-            onClick={() => setFlipped((f) => !f)}
-            aria-label={dark ? t("example.light") : t("example.dark")}
-            aria-pressed={flipped}
-            className="absolute! right-2 top-2 inline-flex size-7 items-center justify-center rounded-md text-ink-faint transition-colors hover:bg-sunken hover:text-ink focus-visible:outline-2 focus-visible:outline-accent"
-          >
-            {dark ? <SunIcon size={14} /> : <MoonIcon size={14} />}
-          </Button>
-          <div
-            key={revision}
-            dir={rtl ? "rtl" : undefined}
-            style={narrow ? { maxWidth: 320, marginInline: "auto" } : undefined}
-            className={className}
-          >
-            {typeof children === "function" ? children(values) : children}
-          </div>
-        </div>
+    <PreviewPanel
+      flipped={flipped}
+      setFlipped={setFlipped}
+      code={previewCode}
+      controls={
+        playground && (
+          <>
+            {controls.map((p) => (
+              <PlaygroundControl
+                key={p.name}
+                control={p}
+                value={values[p.name]}
+                onChange={(value) => {
+                  const next = { ...values };
+                  if (value === undefined || value === p.fallback) delete next[p.name];
+                  else if (typeof value !== "number") next[p.name] = value;
+                  setValues(next);
+                }}
+              />
+            ))}
+            <PlaygroundToggle label="320 px" checked={narrow} onChange={setNarrow} />
+            <PlaygroundToggle label="RTL" checked={rtl} onChange={setRtl} />
+            <Button
+              variant="ghost"
+              size="sm"
+              type="button"
+              className="self-start"
+              onClick={() => {
+                setValues({});
+                setNarrow(false);
+                setRtl(false);
+                setFlipped(false);
+                reset(revision + 1);
+              }}
+            >
+              {t("playground.reset")}
+            </Button>
+          </>
+        )
+      }
+    >
+      <div
+        key={revision}
+        dir={rtl ? "rtl" : undefined}
+        style={narrow ? { maxWidth: 320, marginInline: "auto" } : undefined}
+        className={
+          playground
+            ? "w-full min-w-0 " + (className || "grid grid-cols-1 justify-items-center")
+            : className
+        }
+      >
+        {typeof children === "function" ? children(values) : children}
       </div>
-      {previewCode && (
-        <div className="border-t border-line">
-          <CodeView code={previewCode} framed={false} />
-        </div>
-      )}
-    </div>
+    </PreviewPanel>
   );
 };
 

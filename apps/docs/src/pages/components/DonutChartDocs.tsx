@@ -1,9 +1,32 @@
+import { Playground } from "../../components/Playground";
+import { ChartPreview } from "../../components/ChartPreview";
 import { DonutChart } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
 import { Tx } from "../../Tx";
 
+const sample = {
+  "aria-label": "Traffic by source",
+  data: [
+    { name: "Search", value: 4800 },
+    { name: "Direct", value: 3100 },
+    { name: "Social", value: 1900 },
+    { name: "Referral", value: 1200 },
+    { name: "Email", value: 600 },
+  ],
+};
 const DonutChartDocs = () => (
   <div>
+    <Section title="Playground">
+      <Playground
+        of="DonutChart"
+        component={DonutChart as never}
+        include={["variant", "legend", "animate"]}
+        initial={{ variant: "donut", legend: "right", animate: true }}
+        fixedProps={sample}
+        fixedCode={['aria-label="Traffic by source"', "data={" + JSON.stringify(sample.data) + "}"]}
+        frame={(node) => <ChartPreview>{node}</ChartPreview>}
+      />
+    </Section>
     <Section title="Basic Usage">
       <p className="mb-4 text-sm text-ink-muted">
         <Tx
@@ -22,39 +45,33 @@ const DonutChartDocs = () => (
         </Tx>
       </p>
       <Example
-        playground="DonutChart"
         className="w-full"
         code={`<DonutChart aria-label="Traffic by source" data={[{ name: "Search", value: 4800 }, …]} />`}
       >
-        {(previewProps) => (
-          <>
-            <div className="flex flex-wrap gap-10">
-              <DonutChart
-                aria-label="Traffic by source"
-                data={[
-                  { name: "Search", value: 4800 },
-                  { name: "Direct", value: 3100 },
-                  { name: "Social", value: 1900 },
-                  { name: "Referral", value: 1200 },
-                  { name: "Email", value: 600 },
-                ]}
-                {...previewProps}
-              />
-              <DonutChart
-                aria-label="Budget"
-                variant="pie"
-                size={120}
-                legend="bottom"
-                format={(v) => `₮${(v / 1000).toFixed(0)}k`}
-                data={[
-                  { name: "Rent", value: 900000 },
-                  { name: "Food", value: 450000 },
-                  { name: "Transport", value: 150000 },
-                ]}
-              />
-            </div>
-          </>
-        )}
+        <div className="flex flex-wrap gap-10">
+          <DonutChart
+            aria-label="Traffic by source"
+            data={[
+              { name: "Search", value: 4800 },
+              { name: "Direct", value: 3100 },
+              { name: "Social", value: 1900 },
+              { name: "Referral", value: 1200 },
+              { name: "Email", value: 600 },
+            ]}
+          />
+          <DonutChart
+            aria-label="Budget"
+            variant="pie"
+            size={120}
+            legend="bottom"
+            format={(v) => `₮${(v / 1000).toFixed(0)}k`}
+            data={[
+              { name: "Rent", value: 900000 },
+              { name: "Food", value: 450000 },
+              { name: "Transport", value: 150000 },
+            ]}
+          />
+        </div>
       </Example>
     </Section>
     <Section title="Variants and palettes">

@@ -27,10 +27,10 @@ const AnchorDocs = () => (
       >
         {(previewProps) => (
           <>
-            <div className="flex w-full gap-6">
+            <div className="flex w-full gap-2 @[23rem]/example:gap-3">
               <div
                 id="anchor-demo"
-                className="h-64 flex-1 overflow-auto rounded-xl border border-line p-4"
+                className="h-64 min-w-0 flex-1 overflow-auto [overflow-wrap:anywhere] rounded-xl border border-line p-3 @[23rem]/example:p-4"
               >
                 {sections.map((s) => (
                   <section key={s} id={`demo-${s.toLowerCase()}`} className="mb-6">
@@ -44,7 +44,7 @@ const AnchorDocs = () => (
                 ))}
               </div>
               <Anchor
-                className="w-40 shrink-0 self-start"
+                className="w-24 shrink-0 self-start @[23rem]/example:w-32"
                 offset={8}
                 container={() => document.getElementById("anchor-demo")}
                 items={sections.map((s) => ({ href: `#demo-${s.toLowerCase()}`, title: s }))}
