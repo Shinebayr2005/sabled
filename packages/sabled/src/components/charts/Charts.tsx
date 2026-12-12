@@ -1,8 +1,17 @@
+import { useChartTip } from "../../utils/useChartTip";
+import { ChartSkeleton } from "./ChartSkeleton";
 import "../../styles/base.css";
 import "../../styles/chart.css";
 import "./styles.css";
 import React, { useState, useId } from "react";
-import { ChartTable, resolveColor, type ChartColor } from "../../utils/chart";
+import {
+  useLegend,
+  useWindowedRange,
+  fraction,
+  type RangeOptions,
+  type PlotOptions,
+} from "./shared";
+import { ChartTable, type ChartColor } from "../../utils/chart";
 import { monotone } from "../../utils/monotone";
 import { useResizeObserver } from "../../hooks/useObservers";
 import { cx } from "../../utils/cx";
@@ -13,10 +22,11 @@ export interface ChartSeries {
   color?: ChartColor;
   type?: "line" | "area" | "bar";
 }
-export interface CartesianChartProps extends Omit<
-  React.HTMLAttributes<HTMLDivElement>,
-  "onSelect"
-> {
+export interface CartesianChartProps
+  extends
+    Omit<React.HTMLAttributes<HTMLDivElement>, "onSelect" | "onRangeChange">,
+    RangeOptions,
+    PlotOptions {
   "aria-label": string;
   /** Category labels in display order. Each category has one value per series. */
   labels: readonly string[];
@@ -34,11 +44,21 @@ export interface CartesianChartProps extends Omit<
   /** Selected category index, starting at zero. Triggered by click, Enter or Space. */
   onSelect?: (index: number) => void;
 }
-type Kind = NonNullable<ChartSeries["type"]> | "mixed";
+type Kind = NonNullable<ChartSeries["type"]> | "mixed" | "stack";
 const decimal = /* @__PURE__ */ new Intl.NumberFormat("en-US", { maximumSignificantDigits: 5 });
+function value(s: ChartSeries, i: number) {
+  const v = s.values[i];
+  return Number.isFinite(v) ? v : null;
+}
 function Plot({
   kind,
-  labels,
+  labels: source,
+  range,
+  zoomable,
+  onRangeChange,
+  loading,
+  error,
+  renderTooltip,
   series,
   height = 260,
   curve = "linear",
@@ -57,32 +77,68 @@ function Plot({
   const { ref, width } = useResizeObserver<HTMLDivElement>();
   const id = useId();
   const [focus, setFocus] = useState<number | null>(null);
+  const { ref: tipRef, track, keyboard } = useChartTip(focus ?? -1);
+  const { first, last, controls } = useWindowedRange(source.length, {
+    range,
+    zoomable,
+    onRangeChange,
+  });
+  const labels = React.useMemo(() => source.slice(first, last + 1), [source, first, last]);
   const n = labels.length;
-  const items = series.map((s, i) => ({
+  const { items: visible, key, dim } = useLegend(series, legend);
+  const table = React.useMemo(
+    () => (
+      <ChartTable
+        caption={label}
+        head={["Category", ...visible.map((s) => s.name)]}
+        rows={labels.map((t, i) => [t, ...visible.map((s) => value(s, first + i) ?? "—")])}
+      />
+    ),
+    [first, labels, visible, label],
+  );
+  const stack = kind === "stack";
+  const items = visible.map((s) => ({
     ...s,
-    index: i,
-    color: resolveColor(s.color, i),
-    kind: kind === "mixed" ? (s.type ?? "line") : kind,
+    kind: stack ? "bar" : kind === "mixed" ? (s.type ?? "line") : kind,
   }));
   const bars = items.filter((s) => s.kind === "bar");
-  const value = (s: ChartSeries, i: number) => {
-    const v = s.values[i];
-    return typeof v === "number" && Number.isFinite(v) ? v : null;
-  };
+
   let min = Infinity,
     max = -Infinity;
+  const pos: number[] = [],
+    neg: number[] = [];
   for (const s of items)
     for (let i = 0; i < n; i++) {
-      const v = value(s, i);
+      const v = value(s, first + i);
       if (v !== null) {
-        min = Math.min(min, v);
-        max = Math.max(max, v);
+        const sums = v < 0 ? neg : pos;
+        const total = stack ? (sums[i] = (sums[i] ?? 0) + v) : v;
+        min = Math.min(min, total);
+        max = Math.max(max, total);
       }
     }
-  if (min === Infinity)
+  const h = Number.isFinite(height) ? Math.max(120, height) : 260;
+  if (loading)
     return (
-      <div {...props} className={cx("sb", className)} role="status">
-        {emptyContent}
+      <ChartSkeleton
+        {...props}
+        className={cx("sb sb-chart sb-plot", className)}
+        shape={kind}
+        height={h}
+        animate={animate}
+        label={label}
+      />
+    );
+  if (error || !Number.isFinite(min) || !Number.isFinite(max))
+    return (
+      <div {...props} className={cx("sb", className)} role={error ? "alert" : "status"}>
+        {error || (
+          <>
+            {series.length > 1 && key}
+            {emptyContent}
+            {controls}
+          </>
+        )}
       </div>
     );
   if (items.some((s) => s.kind !== "line")) {
@@ -91,12 +147,11 @@ function Plot({
   }
   if (min === max) {
     const pad = Math.abs(min) * 0.1 || 1;
-    min -= pad;
-    max += pad;
+    min = Math.max(-Number.MAX_VALUE, min - pad);
+    max = Math.min(Number.MAX_VALUE, max + pad);
   }
-  const w = Math.max(160, width || 560),
-    h = Number.isFinite(height) ? Math.max(120, height) : 260;
-  const ticks = Array.from({ length: 5 }, (_, i) => max - ((max - min) * i) / 4);
+  const w = Math.max(160, width || 560);
+  const ticks = Array.from({ length: 5 }, (_, i) => max * (1 - i / 4) + min * (i / 4));
   const left = Math.min(w * 0.36, Math.max(36, ...ticks.map((v) => format(v).length * 7 + 12)));
   const right = w - 16,
     bottom = h - 30,
@@ -104,32 +159,36 @@ function Plot({
   const step = (right - left) / Math.max(1, bars.length ? n : n - 1);
   const x = (i: number) =>
     n === 1 ? (left + right) / 2 : left + (i + (bars.length ? 0.5 : 0)) * step;
-  const y = (v: number) => top + ((max - v) / (max - min)) * (bottom - top);
+  const y = (v: number) => top + fraction(v, max, min) * (bottom - top);
   const active = interactive && focus !== null && focus < n ? focus : null;
   const summary = (i: number) =>
     [
       labels[i],
       ...items.map((s) => {
-        const v = value(s, i);
+        const v = value(s, first + i);
         return s.name + " " + (v === null ? "—" : format(v));
       }),
     ].join(" · ");
   const stride = Math.max(1, Math.ceil(62 / step));
+  pos.length = neg.length = 0;
   function draw(s: (typeof items)[number]) {
     const color = s.color;
     if (s.kind === "bar") {
-      const size = (step * 0.74) / bars.length;
+      const size = (step * 0.74) / (stack ? 1 : bars.length);
       return labels.map((_, i) => {
-        const v = value(s, i);
+        const v = value(s, first + i);
         if (v === null) return null;
+        const sums = v < 0 ? neg : pos,
+          base = stack ? (sums[i] ?? 0) : 0;
+        if (stack) sums[i] = base + v;
         return (
           <rect
             key={i}
-            x={x(i) - step * 0.37 + bars.indexOf(s) * size}
-            y={y(Math.max(v, 0))}
+            x={x(i) - step * 0.37 + (stack ? 0 : bars.indexOf(s)) * size}
+            y={y(base + Math.max(v, 0))}
             width={size * 0.92}
-            height={Math.abs(y(v) - y(0))}
-            rx={Math.min(size * 0.15, 4)}
+            height={Math.abs(y(base + v) - y(base))}
+            rx={stack ? 0 : Math.min(size * 0.15, 4)}
             fill={color}
           />
         );
@@ -138,7 +197,7 @@ function Plot({
     const runs: [number, number][][] = [];
     let run: [number, number][] = [];
     for (let i = 0; i < n; i++) {
-      const v = value(s, i);
+      const v = value(s, first + i);
       if (v === null) {
         run = [];
         continue;
@@ -207,21 +266,14 @@ function Plot({
       {...props}
       ref={ref}
       className={cx("sb sb-chart sb-plot", className)}
+      data-motion={animate}
       role="group"
       aria-label={label}
     >
-      {legend && (
-        <div className="sb-plot-key">
-          {items.map((s) => (
-            <span key={s.index}>
-              <i style={{ background: s.color }} />
-              {s.name}
-            </span>
-          ))}
-        </div>
-      )}
+      {key}
       <div
         className="sb-plot-body"
+        data-motion={animate}
         role={interactive ? "slider" : "img"}
         tabIndex={interactive ? 0 : undefined}
         aria-label={label}
@@ -232,7 +284,14 @@ function Plot({
         onFocus={() => setFocus((i) => i ?? 0)}
         onBlur={() => setFocus(null)}
         onPointerCancel={() => setFocus(null)}
-        onPointerMove={interactive ? (e) => setFocus(point(e)) : undefined}
+        onPointerMove={
+          interactive
+            ? (e) => {
+                track(e);
+                setFocus(point(e));
+              }
+            : undefined
+        }
         onPointerLeave={(e) => {
           if (e.pointerType !== "touch" && !e.currentTarget.matches(":focus-visible"))
             setFocus(null);
@@ -240,16 +299,18 @@ function Plot({
         onClick={
           interactive
             ? (e) => {
+                if (e.detail) track(e);
                 const i = e.detail === 0 ? (active ?? 0) : point(e);
                 e.currentTarget.focus({ preventScroll: true });
                 setFocus(i);
-                onSelect?.(i);
+                onSelect?.(first + i);
               }
             : undefined
         }
         onKeyDown={
           interactive
             ? (e) => {
+                keyboard();
                 const i = active ?? 0;
                 switch (e.key) {
                   case "ArrowUp":
@@ -271,7 +332,7 @@ function Plot({
                     break;
                   case "Enter":
                   case " ":
-                    onSelect?.(i);
+                    onSelect?.(first + i);
                     break;
                   default:
                     return;
@@ -328,12 +389,19 @@ function Plot({
           )}
           <g className={animate ? "sb-plot-in" : undefined}>
             {["area", "bar", "line"].map((type) =>
-              items.filter((s) => s.kind === type).map((s) => <g key={s.index}>{draw(s)}</g>),
+              items
+                .filter((s) => s.kind === type)
+                .map((s) => (
+                  <g key={s.index} data-kind={s.kind} data-dim={dim(s.name)}>
+                    {draw(s)}
+                  </g>
+                )),
             )}
           </g>
           {active !== null && (
-            <g>
+            <g className="sb-plot-cursor">
               <line
+                data-point={active}
                 x1={x(active)}
                 x2={x(active)}
                 y1={top}
@@ -342,7 +410,7 @@ function Plot({
                 opacity=".4"
               />
               {items.map((s) => {
-                const v = value(s, active);
+                const v = value(s, first + active);
                 return v === null || s.kind === "bar" ? null : (
                   <circle
                     key={s.index}
@@ -359,20 +427,28 @@ function Plot({
           )}
         </svg>
         {active !== null && (
-          <div
-            className="sb-plot-tip"
-            aria-hidden="true"
-            style={x(active) > w / 2 ? { left: 8 } : { right: 8 }}
-          >
-            {summary(active)}
+          <div className="sb-plot-tip" aria-hidden="true" ref={tipRef}>
+            {renderTooltip ? (
+              renderTooltip(first + active, summary(active))
+            ) : (
+              <>
+                <strong>{labels[active]}</strong>
+                {items.map((s) => {
+                  const v = value(s, first + active);
+                  return (
+                    <div key={s.index} className="sb-tip-row">
+                      <i style={{ background: s.color }} />
+                      {s.name} <b>{v === null ? "—" : format(v)}</b>
+                    </div>
+                  );
+                })}
+              </>
+            )}
           </div>
         )}
       </div>
-      <ChartTable
-        caption={label}
-        head={["Category", ...items.map((s) => s.name)]}
-        rows={labels.map((t, i) => [t, ...items.map((s) => value(s, i) ?? "—")])}
-      />
+      {controls}
+      {table}
     </div>
   );
 }
@@ -387,4 +463,8 @@ export function BarChart(props: CartesianChartProps) {
 }
 export function CompositeChart(props: CartesianChartProps) {
   return <Plot {...props} kind="mixed" />;
+}
+
+export function StackedBarChart(props: CartesianChartProps) {
+  return <Plot {...props} kind="stack" />;
 }

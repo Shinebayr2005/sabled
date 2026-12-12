@@ -72,10 +72,11 @@ const Sparkline = forwardRef<SVGSVGElement, SparklineProps>(
     const summary = n
       ? `${label}. ${n} values from ${format(data[0])} to ${format(data[n - 1])}, low ${format(min)}, high ${format(max)}.`
       : `${label}. No data.`;
-    const h = hover ?? (showLast ? n - 1 : null);
+    const h = hover !== null && hover < n ? hover : showLast ? n - 1 : null;
     return (
       <svg
         ref={ref}
+        data-motion={animate}
         role="img"
         aria-label={summary}
         width={width}
@@ -175,10 +176,13 @@ const Sparkline = forwardRef<SVGSVGElement, SparklineProps>(
               r="6"
               fill={c}
               opacity={drawn ? 0.18 : 0}
-              style={{ transition: "opacity 200ms ease-out 600ms" }}
+              style={{ transition: "opacity 200ms ease-out, cx 90ms ease-out, cy 90ms ease-out" }}
             />
             <circle
-              style={{ opacity: drawn ? 1 : 0, transition: "opacity 200ms ease-out 600ms" }}
+              style={{
+                opacity: drawn ? 1 : 0,
+                transition: "opacity 200ms ease-out, cx 90ms ease-out, cy 90ms ease-out",
+              }}
               cx={x(h)}
               cy={y(data[h])}
               r="3.5"
@@ -186,17 +190,18 @@ const Sparkline = forwardRef<SVGSVGElement, SparklineProps>(
               className="stroke-background"
               strokeWidth="2"
             />
-            {hover !== null && (
-              <text
-                x={Math.min(Math.max(x(h), 16), width - 16)}
-                y={-6}
-                textAnchor="middle"
-                className="fill-foreground text-[10px] font-semibold tabular-nums"
-              >
-                {format(data[h])}
-              </text>
-            )}
           </g>
+        )}
+        {hover !== null && h !== null && h < n && (
+          <text
+            style={{ transition: "x 90ms ease-out" }}
+            x={Math.min(Math.max(x(h), 16), width - 16)}
+            y={-6}
+            textAnchor="middle"
+            className="fill-foreground text-[10px] font-semibold tabular-nums"
+          >
+            {format(data[h])}
+          </text>
         )}
       </svg>
     );

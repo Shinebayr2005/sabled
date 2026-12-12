@@ -74,6 +74,7 @@ const BarList = forwardRef<HTMLUListElement, BarListProps>(
     return (
       <ul
         ref={ref}
+        data-motion={animate}
         className={cx(
           // one grid for every row, so the value column and the bar tracks line up
           "sb sb-chart m-0 grid list-none content-start grid-cols-[minmax(0,1fr)_auto] p-0",
@@ -163,9 +164,7 @@ const BarList = forwardRef<HTMLUListElement, BarListProps>(
             variant === "line" ? "px-2 py-1.5" : "py-0.5",
             interactive &&
               "cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-focus",
-            interactive &&
-              variant === "line" &&
-              "transition-colors duration-200 hover:bg-default-100/70",
+            variant === "line" && "transition-colors duration-200 hover:bg-default-100/70",
           );
           return (
             <li key={r.name} className="col-span-2 grid grid-cols-subgrid">

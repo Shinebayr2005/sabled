@@ -8,6 +8,7 @@
   ],
   "scripts": {
     "check:browser-examples": "node apps/docs/scripts/check-browser-examples.mjs",
+    "bench:charts": "node apps/docs/scripts/bench-charts.mjs",
     "check:examples": "node apps/docs/scripts/check-examples.mjs",
     "build": "npm run build -w sabled",
     "dev": "npm run dev -w sabled-docs",

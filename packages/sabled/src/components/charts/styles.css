@@ -35,18 +35,6 @@
     height: 10px;
     border-radius: 3px;
   }
-  .sb-plot-tip {
-    position: absolute;
-    top: 12px;
-    max-width: min(85%, 22rem);
-    box-shadow: 0 3px 12px rgb(0 0 0 / 12%);
-    overflow-wrap: anywhere;
-    padding: 8px 12px;
-    border-radius: 8px;
-    pointer-events: none;
-    background: var(--color-foreground);
-    color: var(--color-background);
-  }
   .sb-plot .sr-only {
     position: absolute;
     width: 1px;
@@ -64,5 +52,143 @@
       opacity: 0;
       transform: translateY(5px);
     }
+  }
+}
+
+@layer components {
+  .sb-plot-key button,
+  .sb-plot-range button {
+    cursor: pointer;
+    background: none;
+    color: inherit;
+    border: 0;
+    padding: 4px;
+    border-radius: 5px;
+    font: inherit;
+    min-width: 0;
+  }
+  .sb-plot-key button[aria-pressed="false"] {
+    text-decoration: line-through;
+  }
+  .sb-plot-key button[aria-pressed="false"] i {
+    opacity: 0.3;
+  }
+  .sb-plot-key button:hover,
+  .sb-plot-range button:hover {
+    background: var(--color-default-100);
+  }
+  .sb-plot-range {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .sb-plot-range input {
+    min-width: 0;
+    flex: 1;
+    accent-color: var(--color-primary);
+  }
+  .sb-plot [data-point] {
+    cursor: crosshair;
+  }
+}
+
+@keyframes sb-plot-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+.sb-plot-skeleton {
+  opacity: 0.16;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sb-plot-skeleton[data-animate="true"] {
+    animation: sb-plot-pulse 1.7s ease-in-out infinite;
+  }
+}
+
+.sb-plot [data-dim="true"] {
+  opacity: 0.24;
+}
+.sb-plot-key button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+.sb-tip-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sb-tip-row b {
+  margin-inline-start: auto;
+}
+.sb-tip-row i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sb-plot[data-motion="true"] {
+    & [data-dim],
+    & .sb-plot-key i,
+    & .sb-plot-key button,
+    & [data-point] rect,
+    & circle[data-point] {
+      transition:
+        opacity 150ms,
+        background-color 150ms,
+        fill-opacity 150ms,
+        r 150ms;
+    }
+    & .sb-plot-key button:is(:hover, :focus-visible) i {
+      scale: 1.15;
+    }
+    & .sb-plot-key i {
+      transition:
+        opacity 150ms,
+        scale 150ms;
+    }
+    & .sb-plot-cursor circle {
+      transition:
+        cx 100ms ease-out,
+        cy 100ms ease-out;
+    }
+    & .sb-plot-in path[pathLength="1"] {
+      animation: sb-gauge-draw 480ms ease-out;
+    }
+  }
+}
+@keyframes sb-gauge-draw {
+  from {
+    stroke-dasharray: 0 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sb-plot-in [data-kind="bar"] {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: sb-bars-in 320ms ease-out;
+  }
+  .sb-plot-in :is([data-kind="line"], [data-kind="area"]) {
+    animation: sb-trace 460ms ease-out;
+  }
+  .sb-plot-in circle[pointer-events="none"] {
+    transition:
+      cx 95ms ease-out,
+      cy 95ms ease-out;
+  }
+}
+@keyframes sb-bars-in {
+  from {
+    transform: scaleY(0.92);
+  }
+}
+@keyframes sb-trace {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 -8px 0 0);
   }
 }

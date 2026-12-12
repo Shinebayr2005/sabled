@@ -1,3 +1,4 @@
+import { useChartTip } from "../../utils/useChartTip";
 import "../../styles/base.css";
 import "../../styles/chart.css";
 import "./styles.css";
@@ -61,6 +62,8 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
     ref,
   ) => {
     const [active, setActive] = useState<number | null>(null);
+    const tip = useChartTip(active ?? -1);
+    const [overSlice, setOverSlice] = useState(false);
     const drawn = useDrawIn() || !animate;
     const total = data.reduce((s, d) => s + Math.max(0, d.value), 0);
     const semi = variant === "semi";
@@ -84,18 +87,31 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
     return (
       <div
         ref={ref}
+        data-motion={animate}
         className={cx(
-          "sb sb-chart inline-flex items-center gap-6",
+          "sb sb-chart inline-flex max-w-full flex-wrap items-center justify-center gap-4",
           legend === "bottom" && "flex-col",
           className,
         )}
         {...props}
       >
-        <div className="relative shrink-0" style={{ width: size, height: h }}>
+        <div
+          data-motion={animate}
+          onPointerMove={tip.track}
+          onPointerCancel={() => {
+            setActive(null);
+            setOverSlice(false);
+          }}
+          className="relative shrink-0"
+          style={{ width: size, height: h }}
+        >
           <svg width={size} height={h} viewBox={`0 0 ${size} ${h}`} aria-hidden>
             <g
               transform={`rotate(${semi ? 180 : -90} ${size / 2} ${size / 2})`}
-              onPointerLeave={() => setActive(null)}
+              onPointerLeave={() => {
+                setOverSlice(false);
+                setActive(null);
+              }}
             >
               {(total === 0 || variant !== "pie") && (
                 <circle
@@ -129,7 +145,10 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
                       transition:
                         "stroke-dasharray 700ms cubic-bezier(0.65,0,0.35,1), stroke-dashoffset 700ms cubic-bezier(0.65,0,0.35,1), opacity 150ms, stroke-width 150ms",
                     }}
-                    onPointerEnter={() => setActive(i)}
+                    onPointerEnter={() => {
+                      setOverSlice(true);
+                      setActive(i);
+                    }}
                   />
                 );
                 acc += len;
@@ -137,6 +156,11 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
               })}
             </g>
           </svg>
+          {overSlice && a && (
+            <div aria-hidden ref={tip.ref} className="sb-plot-tip">
+              {a.name} · {format(a.value)} ({pct(a.value)})
+            </div>
+          )}
           {variant !== "pie" && (
             <div
               aria-hidden
@@ -173,7 +197,10 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
                   active === i && "bg-default-100/70",
                   active !== null && active !== i && "opacity-45",
                 )}
-                onPointerEnter={() => setActive(i)}
+                onPointerEnter={() => {
+                  setOverSlice(false);
+                  setActive(i);
+                }}
                 onPointerLeave={() => setActive(null)}
               >
                 <span
