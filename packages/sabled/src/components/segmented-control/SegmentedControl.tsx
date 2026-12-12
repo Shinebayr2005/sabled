@@ -3,6 +3,7 @@ import "./styles.css";
 import React, { forwardRef, useId, useImperativeHandle, useLayoutEffect, useRef } from "react";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
+import { FormValue } from "../../utils/FormValue";
 import type { SbColor, SbSize } from "../../utils/props";
 
 export interface SegmentedOption {
@@ -76,11 +77,8 @@ const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
     ref,
   ) => {
     const items = options.map((o) => (typeof o === "string" ? { value: o, label: o } : o));
-    const [current, setCurrent] = useControllable(
-      value,
-      defaultValue ?? items.find((i) => !i.disabled)?.value ?? "",
-      onValueChange,
-    );
+    const initial = defaultValue ?? items.find((i) => !i.disabled)?.value ?? "";
+    const [current, setCurrent] = useControllable(value, initial, onValueChange);
     const root = useRef<HTMLDivElement>(null);
     const thumbRef = useRef<HTMLSpanElement>(null);
     const moved = useRef(false);
@@ -190,7 +188,7 @@ const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
             </button>
           );
         })}
-        {name && <input type="hidden" name={name} value={current} />}
+        <FormValue name={name} value={current} onReset={() => setCurrent(initial)} />
       </div>
     );
   },

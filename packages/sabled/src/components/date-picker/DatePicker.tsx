@@ -4,6 +4,7 @@ import "./styles.css";
 import React, { forwardRef, useId, useRef } from "react";
 import { useFormField } from "../form/context";
 import Portal from "../../utils/Portal";
+import { FormValue } from "../../utils/FormValue";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import { useDismiss } from "../../hooks/useDismiss";
@@ -292,7 +293,13 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
             </svg>
           </button>
         )}
-        {name && <input type="hidden" name={name} value={date ? iso(date) : ""} />}
+        <FormValue
+          name={name}
+          value={date ? iso(date) : ""}
+          required={isRequired}
+          disabled={isDisabled}
+          onReset={() => setDateState(defaultValue)}
+        />
       </div>
       {helper && (
         <p

@@ -116,6 +116,7 @@ const Cascader = forwardRef<HTMLDivElement, CascaderProps>(
     return (
       <div ref={root} className={cx(field.fullWidth === false ? "inline-block" : "w-full")}>
         <PickerField
+          onFormReset={() => setValState(defaultValue)}
           {...field}
           invalid={field.invalid || !!form.error}
           errorMessage={form.error ?? field.errorMessage}

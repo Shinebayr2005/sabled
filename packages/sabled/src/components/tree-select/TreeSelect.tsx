@@ -95,9 +95,10 @@ const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>((props, ref) => {
     emptyText = "No results",
     ...field
   } = props as TreeSelectSingleProps & { multiple?: boolean };
+  const initial = (defaultValue ?? (multiple ? [] : null)) as string | string[] | null;
   const [val, setVal] = useControllable<string | string[] | null>(
     value as string | string[] | null | undefined,
-    (defaultValue ?? (multiple ? [] : null)) as string | string[] | null,
+    initial,
     onValueChange as (v: string | string[] | null) => void,
   );
   const [innerOpen, setInnerOpen] = useState(false);
@@ -131,6 +132,7 @@ const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>((props, ref) => {
   return (
     <div ref={root} className={cx(field.fullWidth === false ? "inline-block" : "w-full")}>
       <PickerField
+        onFormReset={() => setVal(initial)}
         {...field}
         invalid={field.invalid || !!form.error}
         errorMessage={form.error ?? field.errorMessage}
@@ -143,7 +145,7 @@ const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>((props, ref) => {
         placeholder={placeholder}
         onClear={clearable ? () => setVal(multiple ? [] : null) : undefined}
         name={name}
-        formValue={shownKeys}
+        formValue={multiple ? shownKeys : (shownKeys[0] ?? "")}
         panelClassName="min-w-56"
         initialFocus={searchable ? () => search.current : undefined}
       >

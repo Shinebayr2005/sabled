@@ -3,6 +3,7 @@ import "./styles.css";
 import React, { forwardRef, useId, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
+import { useFormReset } from "../../hooks/useFormReset";
 import { useFormField } from "../form/context";
 import { FieldFrame, fieldBox, type FieldBaseProps } from "../../utils/field";
 import { FloatingPanel } from "../../utils/FloatingPanel";
@@ -105,6 +106,7 @@ const Mentions = forwardRef<HTMLTextAreaElement, MentionsProps>(
     const [active, setActive] = useState(0);
     const [focused, setFocused] = useState(false);
     const area = useRef<HTMLTextAreaElement>(null);
+    useFormReset(area, () => setText(defaultValue));
     const box = useRef<HTMLDivElement>(null);
     useImperativeHandle(ref, () => area.current!, []);
     const auto = useId();

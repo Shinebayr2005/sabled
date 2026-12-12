@@ -4,6 +4,7 @@ import React, { forwardRef, useId, useMemo, useState } from "react";
 import { cx } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
+import { FormValue } from "../../utils/FormValue";
 import Checkbox from "../checkbox/Checkbox";
 import {
   defaultFilter,
@@ -256,7 +257,7 @@ const Transfer = forwardRef<HTMLDivElement, TransferProps>(
           renderItem={renderItem}
           onMoveOne={(v) => toLeft([v])}
         />
-        {name && chosen.map((v) => <input key={v} type="hidden" name={name} value={v} />)}
+        <FormValue name={name} value={chosen} onReset={() => setChosen(defaultValue)} />
       </div>
     );
   },

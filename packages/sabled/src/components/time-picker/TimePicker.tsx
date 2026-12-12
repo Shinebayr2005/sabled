@@ -81,6 +81,7 @@ const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
     return (
       <div ref={root} className={cx(field.fullWidth === false ? "inline-block" : "w-full")}>
         <PickerField
+          onFormReset={() => setVal(defaultValue)}
           {...field}
           invalid={field.invalid || !!form.error}
           errorMessage={form.error ?? field.errorMessage}

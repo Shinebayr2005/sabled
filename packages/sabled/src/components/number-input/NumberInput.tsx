@@ -4,6 +4,7 @@ import React, { forwardRef, useEffect, useId, useRef, useState } from "react";
 import { useFormField } from "../form/context";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
+import { FormValue } from "../../utils/FormValue";
 import { useLatest } from "../../hooks/useLatest";
 import type { SbSize } from "../../utils/props";
 import { renamed, renamedValue } from "../../utils/deprecate";
@@ -145,6 +146,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
       onBlur,
       onFocus,
       onKeyDown,
+      name,
       ...props
     },
     ref,
@@ -183,7 +185,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
       legacyIsRequired,
       rawIsRequired,
     );
-    const field = useFormField(props.name);
+    const field = useFormField(name);
     const isInvalid = isInvalidProp || !!field.error;
     const errorMessage = field.error ?? errorMessageProp;
     const [current, setCurrent] = useControllable<number | null>(
@@ -376,6 +378,14 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
               classNames?.input,
             )}
             {...props}
+          />
+          {/* the plain number, not the formatted text ("1000", not "1,000") */}
+          <FormValue
+            name={name}
+            value={current === null ? "" : String(current)}
+            required={isRequired}
+            disabled={isDisabled}
+            onReset={() => setCurrent(defaultValue)}
           />
           {endContent && (
             <span className="flex items-center pr-3 text-default-600">{endContent}</span>

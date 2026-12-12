@@ -9,6 +9,7 @@ import { cx } from "./cx";
 import { Icon } from "./icons";
 import { FieldFrame, fieldBox, type FieldBaseProps } from "./field";
 import { FloatingPanel } from "./FloatingPanel";
+import { FormValue } from "./FormValue";
 import { useLatest } from "../hooks/useLatest";
 import type { FloatingPlacement } from "../hooks/useFloating";
 
@@ -34,6 +35,8 @@ export interface PickerFieldProps extends FieldBaseProps {
   name?: string;
   /** Hidden inputs for forms. */
   formValue?: string | string[];
+  /** Put the value back to its default when the surrounding form is reset. */
+  onFormReset?: () => void;
   className?: string;
   classNames?: Partial<Record<"base" | "label" | "trigger" | "panel" | "helper", string>>;
   children: React.ReactNode;
@@ -70,6 +73,7 @@ export function PickerField({
   id: idProp,
   name,
   formValue,
+  onFormReset,
   className,
   classNames,
   children,
@@ -184,10 +188,13 @@ export function PickerField({
             )}
           />
         </span>
-        {name &&
-          (Array.isArray(formValue) ? formValue : formValue != null ? [formValue] : []).map(
-            (v, i) => <input key={i} type="hidden" name={name} value={v} />,
-          )}
+        <FormValue
+          name={name}
+          value={formValue}
+          required={required}
+          disabled={disabled}
+          onReset={onFormReset}
+        />
       </div>
       <FloatingPanel
         ref={panel}

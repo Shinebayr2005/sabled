@@ -2,6 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useId, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
+import { FormValue } from "../../utils/FormValue";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
 import { useFormField } from "../form/context";
@@ -291,7 +292,13 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
               />
             </button>
           )}
-          {name && <input type="hidden" name={name} value={val ?? ""} />}
+          <FormValue
+            name={name}
+            value={val}
+            required={required}
+            disabled={disabled}
+            onReset={() => setVal(defaultValue)}
+          />
         </div>
         <FloatingPanel
           open={open && (shown.length > 0 || loading || !allowCustomValue)}

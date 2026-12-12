@@ -3,6 +3,7 @@ import "./styles.css";
 import React, { forwardRef, useId, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
+import { FormValue } from "../../utils/FormValue";
 import type { SbColor, SbSize } from "../../utils/props";
 
 export interface RatingProps extends Omit<
@@ -156,7 +157,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(
             </span>
           );
         })}
-        {name && <input type="hidden" id={id} name={name} value={val} />}
+        <FormValue id={id} name={name} value={String(val)} onReset={() => setVal(defaultValue)} />
       </div>
     );
   },

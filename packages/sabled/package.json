@@ -190,13 +190,13 @@
       "name": "NumberInput only",
       "path": "dist/esm/index.js",
       "import": "{ NumberInput }",
-      "limit": "5.7 kB"
+      "limit": "6.05 kB"
     },
     {
       "name": "Slider only",
       "path": "dist/esm/index.js",
       "import": "{ Slider }",
-      "limit": "5.25 kB"
+      "limit": "5.5 kB"
     },
     {
       "name": "Upload only",
@@ -220,7 +220,7 @@
       "name": "DatePicker only",
       "path": "dist/esm/index.js",
       "import": "{ DatePicker }",
-      "limit": "8.75 kB"
+      "limit": "8.95 kB"
     },
     {
       "name": "Steps only",

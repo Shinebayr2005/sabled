@@ -2,6 +2,8 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useId, useImperativeHandle, useRef } from "react";
 import { cx } from "../../utils/cx";
+import { FormValue } from "../../utils/FormValue";
+import { useFormField } from "../form/context";
 import { useControllable } from "../../hooks/useControllable";
 import { FieldFrame, fieldRadius, type FieldRadius } from "../../utils/field";
 import {
@@ -70,7 +72,7 @@ const PinInput = forwardRef<HTMLDivElement, PinInputProps>(
       label,
       description,
       errorMessage,
-      invalid = false,
+      invalid: invalidProp = false,
       disabled = false,
       required = false,
       autoFocus = false,
@@ -86,6 +88,8 @@ const PinInput = forwardRef<HTMLDivElement, PinInputProps>(
     ref,
   ) => {
     const [val, setVal] = useControllable(value, defaultValue, onValueChange);
+    const field = useFormField(name);
+    const invalid = invalidProp || !!field.error;
     const inputs = useRef<(HTMLInputElement | null)[]>([]);
     const root = useRef<HTMLDivElement>(null);
     useImperativeHandle(ref, () => root.current!, []);
@@ -97,6 +101,7 @@ const PinInput = forwardRef<HTMLDivElement, PinInputProps>(
     const commit = (next: string[]) => {
       const joined = next.join("").slice(0, length);
       setVal(joined);
+      field.clear();
       if (joined.length === length && next.every(Boolean)) onComplete?.(joined);
     };
     const focus = (i: number) => {
@@ -119,7 +124,7 @@ const PinInput = forwardRef<HTMLDivElement, PinInputProps>(
       <FieldFrame
         label={label}
         description={description}
-        errorMessage={errorMessage}
+        errorMessage={field.error ?? errorMessage}
         invalid={invalid}
         required={required}
         size={size}
@@ -203,7 +208,13 @@ const PinInput = forwardRef<HTMLDivElement, PinInputProps>(
               />
             </React.Fragment>
           ))}
-          {name && <input type="hidden" name={name} value={val} />}
+          <FormValue
+            name={name}
+            value={val}
+            required={required}
+            disabled={disabled}
+            onReset={() => setVal(defaultValue)}
+          />
         </div>
       </FieldFrame>
     );

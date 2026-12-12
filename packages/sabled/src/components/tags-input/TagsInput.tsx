@@ -2,6 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useId, useImperativeHandle, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
+import { FormValue } from "../../utils/FormValue";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
 import { useFormField } from "../form/context";
@@ -233,7 +234,13 @@ const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
               <Icon name="close" size={14} />
             </button>
           )}
-          {name && tags.map((t, i) => <input key={i} type="hidden" name={name} value={t} />)}
+          <FormValue
+            name={name}
+            value={tags}
+            required={required}
+            disabled={disabled}
+            onReset={() => setTags(defaultValue)}
+          />
         </div>
       </FieldFrame>
     );

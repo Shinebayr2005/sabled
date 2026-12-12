@@ -12,6 +12,7 @@ import React, {
   useImperativeHandle,
 } from "react";
 import { useFormField } from "../form/context";
+import { FormValue } from "../../utils/FormValue";
 import { useLatest } from "../../hooks/useLatest";
 import { toLegacySize, type SbLegacySize, type SbSize } from "../../utils/props";
 import Portal from "../../utils/Portal";
@@ -772,22 +773,23 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
         </Portal>
       )}
 
-      {name && multiple && Array.isArray(currentValue)
-        ? currentValue.map((v) => <input key={String(v)} type="hidden" name={name} value={v} />)
-        : null}
-      {(name || isRequired) && (
-        // invisible stand-in the browser can validate (required) and submit
-        <input
-          tabIndex={-1}
-          aria-hidden
-          name={multiple ? undefined : name}
-          required={isRequired}
-          disabled={disabled}
-          value={Array.isArray(currentValue) ? currentValue.join(",") : String(currentValue ?? "")}
-          onChange={() => {}}
-          className="pointer-events-none absolute bottom-0 left-0 h-px w-px opacity-0"
-        />
-      )}
+      <FormValue
+        name={name}
+        value={
+          Array.isArray(currentValue)
+            ? currentValue.map(String)
+            : currentValue == null
+              ? ""
+              : String(currentValue)
+        }
+        required={isRequired}
+        disabled={disabled}
+        onReset={() =>
+          setInternalValue(
+            multiple ? (defaultValue as (string | number)[]) || [] : defaultValue || "",
+          )
+        }
+      />
       {(helperText || errorText) && (
         <p id={helperId} className={`sb mt-1 text-sm ${helperColor} ${classNames?.helper ?? ""}`}>
           {error && errorText ? errorText : helperText}

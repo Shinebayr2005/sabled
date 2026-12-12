@@ -3,6 +3,7 @@ import "./styles.css";
 import React, { forwardRef, useId, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
+import { FormValue } from "../../utils/FormValue";
 import type { SbColor, SbSize } from "../../utils/props";
 import { renamed } from "../../utils/deprecate";
 
@@ -328,7 +329,11 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
           ))}
         </div>
       )}
-      {name && values.map((v, i) => <input key={i} type="hidden" name={name} value={v} />)}
+      <FormValue
+        name={name}
+        value={range ? values.map(String) : String(current)}
+        onReset={() => setCurrent(defaultValue ?? min)}
+      />
     </div>
   );
 });

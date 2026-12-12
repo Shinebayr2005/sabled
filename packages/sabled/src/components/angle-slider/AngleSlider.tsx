@@ -3,6 +3,7 @@ import "./styles.css";
 import React, { forwardRef, useRef } from "react";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
+import { FormValue } from "../../utils/FormValue";
 
 export interface AngleSliderProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
@@ -161,7 +162,7 @@ const AngleSlider = forwardRef<HTMLDivElement, AngleSliderProps>(
             </span>
           )}
         </div>
-        {name && <input type="hidden" name={name} value={deg} />}
+        <FormValue name={name} value={String(deg)} onReset={() => setDeg(defaultValue)} />
       </div>
     );
   },

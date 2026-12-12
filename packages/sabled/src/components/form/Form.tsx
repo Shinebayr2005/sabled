@@ -91,8 +91,10 @@ const Form = forwardRef<HTMLFormElement, FormProps>(
       // the browser's own checks, shown as sabled messages instead of bubbles
       const found: FormErrors = {};
       for (const el of Array.from(form.elements) as HTMLInputElement[]) {
-        if (!el.name || !el.willValidate || el.validity.valid) continue;
-        found[el.name] ??= el.validationMessage;
+        // multi-value fields check `required` on a nameless stand-in
+        const key = el.name || el.dataset.formName;
+        if (!key || !el.willValidate || el.validity.valid) continue;
+        found[key] ??= el.validationMessage;
       }
       const values = valuesOf(form);
       if (!firstError(found) && validate) Object.assign(found, (await validate(values)) ?? {});
