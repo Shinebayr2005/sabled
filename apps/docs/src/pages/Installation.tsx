@@ -43,7 +43,7 @@ const Installation = () => {
         <p className="text-ink-muted mb-4">
           {tx(
             "Import a component and use it. No provider, no setup.",
-            "Компонентоо import хийгээд шууд ашиглана. Provider ч, тохиргоо ч хэрэггүй.",
+            "Компонентоо импортлоод шууд ашиглаарай. Provider тохируулах шаардлагагүй.",
           )}
         </p>
         <CodeBlock
@@ -71,11 +71,11 @@ export default function App() {
       <Section title="No CSS Import Needed">
         <Callout
           tone="tip"
-          title={tx("Styles come with the components", "Стиль компоненттойгоо хамт ирнэ")}
+          title={tx("Styles come with the components", "CSS тусад нь оруулах шаардлагагүй")}
         >
           {tx(
             "Each component adds its own stylesheet the first time it is used, so there is no CSS file to import and no Tailwind setup in your app. Unused components add nothing.",
-            "Компонент бүр анх ашиглагдахдаа өөрийн стилийг нэмдэг. Тиймээс CSS файл import хийх, апп дээрээ Tailwind тохируулах шаардлагагүй. Ашиглаагүй компонент юу ч нэмэхгүй.",
+            "Компонентыг анх ашиглахад загвар нь автоматаар ачаалагдана. Tailwind тохируулах шаардлагагүй. Ашиглаагүй компонентын CSS багцад орохгүй.",
           )}
         </Callout>
       </Section>
@@ -91,9 +91,9 @@ export default function App() {
             </>,
             <>
               Компонентууд App Router дээр шууд ажиллана (модуль бүр {code('"use client"')} гэж
-              тэмдэглэгдсэн). Стиль browser дээр нэмэгддэг тул server-ийн HTML хэсэг хугацаанд
-              стильгүй харагдана. Стилийг server HTML-д оруулахын тулд root layout-доо статик
-              стилийг нэг удаа import хийнэ. Тэгвэл sabled ажиллах үедээ стиль нэмэхээ алгасна.
+              тэмдэглэгдсэн). Хөтөч загварыг ачаалж амжаагүй үед серверээс ирсэн хуудас хэсэг зуур
+              загваргүй харагдаж болно. Үүнээс сэргийлэхийн тулд үндсэн layout файлдаа доорх CSS-ийг
+              нэг удаа импортлоорой. Sabled UI загварыг давхар ачаалахгүй.
             </>,
           )}
         </p>
@@ -107,7 +107,7 @@ import "sabled/styles.css";`}
         <p className="text-ink-muted mb-4">
           {tx(
             "sabled is written in TypeScript and ships its types, so you get IntelliSense and type checking with no extra package.",
-            "sabled TypeScript-ээр бичигдсэн бөгөөд төрлөө хамт түгээдэг. Нэмэлт багцгүйгээр IntelliSense, төрлийн шалгалт ажиллана.",
+            "TypeScript-ийн төрлийн тодорхойлолтууд багцад багтсан тул IntelliSense ашиглах, өгөгдлийн төрлийг шалгахад нэмэлт сан суулгах шаардлагагүй.",
           )}
         </p>
         <CodeBlock
@@ -130,7 +130,7 @@ function MyButton(props: Partial<ButtonProps>) {
             </>,
             <>
               sabled таны Tailwind тохиргоотой зэрэгцэн ажиллана. {code("className")}-ээр класс
-              нэмж, {code("classNames")}-ээр дотоод хэсгүүдийг стильдэнэ.
+              нэмж, {code("classNames")}-ээр дотоод хэсэг бүрийн загварыг өөрчилнө.
             </>,
           )}
         </p>

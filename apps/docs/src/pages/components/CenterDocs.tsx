@@ -1,9 +1,16 @@
+import { Tx } from "../../Tx";
 import { Center, Spinner } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
 
 const CenterDocs = () => (
   <div>
     <Section title="Basic Usage">
+      <p>
+        <Tx mn="Center нь агуулгыг хэвтээ, босоо хоёр чиглэлд голлуулна. Доорх жишээнд ачааллын тэмдгийг голд нь харуулахын тулд гаднах хэсгийн өндрийг зааж өгсөн. Өндөр заагаагүй үед тэмдгийн дээр, доор сул зай үлдэхгүй.">
+          Center aligns content along both axes. Give the wrapper a height so there is room above
+          and below the spinner. Without a height, the wrapper grows only as tall as its content.
+        </Tx>
+      </p>
       <Example
         playground="Center"
         className="w-full"

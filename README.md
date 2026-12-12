@@ -6,6 +6,8 @@
   </picture>
 </p>
 
+[Documentation](https://sabled.vercel.app/docs) · [Components](https://sabled.vercel.app/components/button) · [Монгол заавар](https://sabled.vercel.app/mn/docs)
+
 Modern React UI components — zero setup, no CSS imports, imperative `confirm()` and `message()`.
 
 ```sh

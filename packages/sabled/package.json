@@ -347,7 +347,7 @@
     "url": "git+https://github.com/Shinebayr2005/sabled.git",
     "directory": "packages/sabled"
   },
-  "homepage": "https://github.com/Shinebayr2005/sabled#readme",
+  "homepage": "https://sabled.vercel.app/",
   "bugs": {
     "url": "https://github.com/Shinebayr2005/sabled/issues"
   }

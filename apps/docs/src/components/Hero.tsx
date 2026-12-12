@@ -29,7 +29,7 @@ export const InstallPill = ({ className = "" }: { className?: string }) => {
           setCopied(false);
         }
       }}
-      aria-label={copied ? tx("Copied", "Хуулсан") : tx(`Copy “${INSTALL}”`, `“${INSTALL}” хуулах`)}
+      aria-label={copied ? tx("Copied", "Хууллаа") : tx(`Copy “${INSTALL}”`, `“${INSTALL}” хуулах`)}
       className={`group inline-flex h-12 items-center gap-3 rounded-full border border-line bg-panel/80! pl-5! pr-2! py-0! font-mono! font-normal! text-sm text-ink! backdrop-blur transition-colors hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${className}`}
     >
       <span className="text-ink-faint">$</span>
@@ -76,14 +76,14 @@ export default function Hero() {
           </span>
           {tx(
             `${componentPages.length} components, no provider`,
-            `${componentPages.length} компонент, provider-гүй`,
+            `${componentPages.length} бэлэн компонент`,
           )}
           <span aria-hidden="true">→</span>
         </Link>
 
         <h1 className="mt-8 max-w-[14ch] text-[clamp(2.9rem,9vw,7.6rem)] font-semibold leading-[0.92] tracking-[-0.055em] text-ink">
-          {tx("React components that style ", "Өөрсдийгөө ")}
-          <SelfStyling>{tx("themselves.", "загварчилдаг")}</SelfStyling>
+          {tx("React components that style ", "Загвар нь ")}
+          <SelfStyling>{tx("themselves.", "бэлэн")}</SelfStyling>
           {tx("", " React компонентууд.")}
         </h1>
 
@@ -91,7 +91,7 @@ export default function Hero() {
           <p className="text-lg leading-relaxed text-ink-muted sm:text-xl">
             {tx(
               "No provider. No CSS import. No setup. Import a component and it brings its own styles, keyboard support and dark mode.",
-              "Provider, CSS import, тохиргоо хэрэггүй. Компонентоо импортлоход л загвар, гарын удирдлага, бараан горимоо өөрөө авчирна.",
+              "Компонентоо импортлоод л ашиглаарай. CSS файл тусад нь оруулах, Provider тохируулах шаардлагагүй. Бараан горим, гарын товчлуурын удирдлага ч бэлэн.",
             )}
           </p>
           <div className="flex flex-wrap items-center gap-3 lg:justify-end">

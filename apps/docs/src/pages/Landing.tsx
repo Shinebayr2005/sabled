@@ -116,7 +116,7 @@ const Showcase = () => {
       title: tx("Publish this release?", "Энэ хувилбарыг нийтлэх үү?"),
       content: tx(
         "One await, no state and no JSX for the dialog.",
-        "Нэг await, dialog-д state ч JSX ч хэрэггүй.",
+        "Баталгаажуулах цонхны хариуг await ашиглан авна. Тусдаа state үүсгэх шаардлагагүй.",
       ),
       confirmText: tx("Publish", "Нийтлэх"),
       cancelText: tx("Cancel", "Болих"),
@@ -133,12 +133,12 @@ const Showcase = () => {
     <section aria-labelledby="showcase-title" className="mx-auto max-w-[80rem] px-5 sm:px-8">
       <div className="flex flex-col gap-6 border-t border-line pt-10 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <Eyebrow>{tx("Live, not a screenshot", "Зураг биш, жинхэнэ компонент")}</Eyebrow>
+          <Eyebrow>{tx("Live, not a screenshot", "Өөрөө туршаад үзээрэй")}</Eyebrow>
           <h2
             id="showcase-title"
             className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl"
           >
-            {tx("Theme it with one call.", "Нэг дуудлагаар theme солих.")}
+            {tx("Theme it with one call.", "Нэг функцээр загвараа солиорой.")}
           </h2>
         </div>
         <div className="flex flex-wrap items-center gap-5">
@@ -321,18 +321,18 @@ const ZeroSetup = () => {
         <div>
           <Eyebrow>{tx("The whole setup", "Бүх тохиргоо")}</Eyebrow>
           <h2 className="mt-3 text-4xl font-semibold tracking-[-0.04em] text-ink sm:text-5xl">
-            {tx("Install. Import. Done.", "Суулга. Импортло. Боллоо.")}
+            {tx("Install. Import. Done.", "Суулгаад шууд ашиглаарай.")}
           </h2>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-muted">
             {tx(
               "Each component injects only its own stylesheet the first time it renders. Your page's CSS still wins, and server rendering just works.",
-              "Компонент бүр анх зурагдахдаа зөвхөн өөрийн загварыг оруулна. Таны хуудасны CSS давамгайлсаар, server rendering ч шууд ажиллана.",
+              "Компонент анх харагдахдаа өөрт хэрэгтэй загвараа л ачаална. Та өөрийн CSS-ээр загварыг нь өөрчилж болно. Сервер дээр ч ажиллана.",
             )}
           </p>
           <div className="mt-12 grid grid-cols-3 gap-6">
             <Stat value="0" label={tx("providers", "provider")} />
             <Stat value="0" label={tx("CSS imports", "CSS import")} />
-            <Stat value="1" label={tx("line to import", "мөр импорт")} />
+            <Stat value="1" label={tx("line to import", "мөр код")} />
           </div>
         </div>
         <div className="relative">
@@ -367,7 +367,7 @@ const ZeroSetup = () => {
             </pre>
             <div className="flex items-center justify-between gap-4 border-t border-line bg-sunken px-6 py-4">
               <span className="font-mono text-xs text-ink-faint">
-                {tx("No <Provider>, no styles.css", "<Provider> ч, styles.css ч алга")}
+                {tx("No <Provider>, no styles.css", "<Provider>, styles.css шаардлагагүй")}
               </span>
               <Button
                 color="primary"
@@ -408,12 +408,12 @@ const BundleSize = () => {
         <Reveal>
           <Eyebrow>{tx("Tree-shakeable", "Tree-shake")}</Eyebrow>
           <h2 className="mt-3 text-4xl font-semibold tracking-[-0.04em] text-ink sm:text-5xl">
-            {tx("You ship what you import.", "Импортолсноо л илгээнэ.")}
+            {tx("You ship what you import.", "Ашигласан компонент л багцад орно.")}
           </h2>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-muted">
             {tx(
               "Every component is its own module with its own CSS. These budgets (minified + brotli) are checked on every commit, so they can't creep up unnoticed.",
-              "Компонент бүр өөрийн CSS-тэй тусдаа модуль. Эдгээр хязгаарыг (minify + brotli) commit бүрт шалгадаг тул мэдэгдэлгүй томрохгүй.",
+              "Компонент бүр өөрийн CSS-тэй. Кодын өөрчлөлт бүрийн дараа файлуудыг шахаж, хэмжээ нь тогтоосон хязгаараас хэтэрсэн эсэхийг шалгадаг.",
             )}
           </p>
         </Reveal>
@@ -464,31 +464,31 @@ const Principles = () => {
       t: tx("Accessible by default", "Анхнаасаа хүртээмжтэй"),
       d: tx(
         "WAI-ARIA patterns, focus management and labels. Every page is checked with axe in light and dark mode.",
-        "WAI-ARIA загвар, focus удирдлага, label. Хуудас бүрийг цайвар, бараан горимд axe-ээр шалгадаг.",
+        "Компонентууд WAI-ARIA тэмдэглэгээтэй. Хуудас бүрийн хүртээмжийг цайвар, бараан горимд axe ашиглан шалгадаг.",
       ),
     },
     {
       k: "02",
-      t: tx("Keyboard first", "Гарын товчлуур тэргүүнд"),
+      t: tx("Keyboard first", "Гараас удирдах боломжтой"),
       d: tx(
         "Arrow keys in menus, tabs and calendars, Escape to close, focus returns where it came from.",
-        "Цэс, таб, календарт сумтай товч, Escape-ээр хаах, focus буцаад ирсэн газраа очно.",
+        "Цэс, таб, хуанли дотор сумтай товчоор шилжинэ. Escape дарж цэсийг хаахад өмнөх товч руу буцна.",
       ),
     },
     {
       k: "03",
-      t: tx("Feedback is one function", "Мэдэгдэл нэг функц"),
+      t: tx("Feedback is one function", "Нэг дуудлагаар мэдэгдэл харуулна"),
       d: tx(
         "confirm(), message() and notification() work from any event handler, without state or JSX.",
-        "confirm(), message(), notification() ямар ч event handler-оос state, JSX-гүй ажиллана.",
+        "Товч дарахад confirm(), message() эсвэл notification() дуудахад л хангалттай.",
       ),
     },
     {
       k: "04",
-      t: tx("Typed and themeable", "Төрөлжсөн, theme-тэй"),
+      t: tx("Typed and themeable", "TypeScript болон загварын тохиргоо"),
       d: tx(
         "Written in TypeScript. setTheme() changes colours, radius and font at runtime, for the page or one element.",
-        "TypeScript-ээр бичигдсэн. setTheme() өнгө, радиус, фонтыг ажиллаж байхад нь хуудас эсвэл нэг элементэд солино.",
+        "Санг TypeScript дээр бичсэн. setTheme() ашиглан хуудас бүхэлд нь эсвэл ганц элементийн өнгө, булангийн дугуйралт, үсгийн хэлбэрийг өөрчилж болно.",
       ),
     },
   ];
@@ -497,7 +497,7 @@ const Principles = () => {
       <Reveal>
         <Eyebrow>{tx("Principles", "Зарчим")}</Eyebrow>
         <h2 className="mt-3 max-w-2xl text-4xl font-semibold tracking-[-0.04em] text-ink sm:text-5xl">
-          {tx("The boring parts, done properly.", "Уйтгартай хэсгүүдийг зөв хийсэн.")}
+          {tx("The boring parts, done properly.", "Өдөр тутам хэрэг болох боломжууд")}
         </h2>
       </Reveal>
       <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
@@ -566,12 +566,12 @@ const Closing = () => {
       <FocusRings />
       <div className="relative mx-auto max-w-[80rem] px-5 py-28 text-center sm:px-8 lg:py-40">
         <h2 className="mx-auto max-w-[16ch] text-[clamp(2.6rem,7vw,6rem)] font-semibold leading-[0.95] tracking-[-0.055em] text-ink">
-          {tx("Ship the interface. Skip the setup.", "Интерфейсээ гарга. Тохиргоог алгас.")}
+          {tx("Ship the interface. Skip the setup.", "Анхны компонентоо туршаад үзээрэй.")}
         </h2>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
           <InstallPill />
           <Link href="/installation" className={primaryCta}>
-            {tx("Read the docs", "Баримт бичиг унших")}
+            {tx("Read the docs", "Заавар үзэх")}
             <span aria-hidden="true">→</span>
           </Link>
         </div>
@@ -589,12 +589,12 @@ const Footer = () => {
           <SabledMark className="size-6" />
           sabled v{pkg.version} · {tx("MIT licensed", "MIT лиценз")}
         </p>
-        <nav aria-label={tx("Footer", "Хөл")} className="flex flex-wrap gap-5">
+        <nav aria-label={tx("Footer", "Хуудасны доод цэс")} className="flex flex-wrap gap-5">
           <a href="/llms.txt" className="hover:text-ink">
             {tx("AI reference", "AI лавлах")}
           </a>
           <Link href="/docs" className="hover:text-ink">
-            {tx("Docs", "Баримт")}
+            {tx("Docs", "Заавар")}
           </Link>
           <a href={REPO} className="hover:text-ink" target="_blank" rel="noopener noreferrer">
             GitHub

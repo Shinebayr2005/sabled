@@ -1,3 +1,4 @@
+import { Tx } from "../../Tx";
 import { Container } from "sabled";
 import { Playground } from "../../components/Playground";
 import { Example, PropTable, Section } from "../../components/DocComponents";
@@ -20,6 +21,13 @@ const ContainerDocs = () => (
     </Section>
 
     <Section title="Page layout">
+      <p>
+        <Tx mn="Том дэлгэц дээр агуулга хэр өргөн харагдахыг size тохиргоогоор хязгаарлана. Жижиг дэлгэц дээр өргөн нь боломжит зайдаа таарна. Хуудасны хоёр захад аль хэдийн зай авсан бол padded тохиргоог унтраагаарай.">
+          Use size to limit the width of a page on large screens. On smaller screens the container
+          follows the available width. Turn off padded when an outer layout already provides side
+          spacing.
+        </Tx>
+      </p>
       <Example
         className="w-full"
         code={`<Container size="lg">

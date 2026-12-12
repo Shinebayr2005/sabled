@@ -158,7 +158,9 @@ ${[
             </div>
 
             <div>
-              <p className="text-sm font-medium text-ink mb-2">{tx("Radius", "Радиус")}</p>
+              <p className="text-sm font-medium text-ink mb-2">
+                {tx("Radius", "Булангийн дугуйралт")}
+              </p>
               <div className="flex gap-2">
                 {RADII.map((r) => (
                   <Button
@@ -258,7 +260,7 @@ ${[
                 setMode("light");
               }}
             >
-              {tx("Reset theme", "Анхны загвар")}
+              {tx("Reset theme", "Анхны загварыг сэргээх")}
             </Button>
             <a
               className="rounded-lg border border-line px-3 py-2 text-sm text-accent-ink transition-colors hover:bg-sunken"
@@ -286,7 +288,7 @@ ${[
         <p className="text-ink-muted mb-4">
           {tx(
             "Every color is a CSS variable, and its 50–900 shades are derived from it. Override them in your own stylesheet; it wins over sabled's defaults.",
-            "Өнгө бүр CSS хувьсагч бөгөөд 50–900 өнгөний түвшин үүнээс гаргагдана. Өөрийн стильд дарж бичихэд sabled-ийн анхдагч утгаас давуу эрхтэй.",
+            "Үндсэн өнгө бүрийг CSS хувьсагчаар заана. Тэр өнгөнөөс 50–900 хүртэлх туяаг автоматаар үүсгэнэ. Өөрийн CSS файлд хувьсагчийн утгыг өөрчилж болно.",
           )}
         </p>
         <CodeBlock
@@ -308,9 +310,9 @@ ${[
               over sabled&apos;s defaults.
             </>,
             <>
-              <code>className</code> нь компонентын үндсэн элементийг стильдэнэ. Дотоод хэсгүүдийг
-              стильдэхийн тулд slot бүрт нэг утгатай <code>classNames</code> дамжуулна. Таны
-              Tailwind класс sabled-ийн анхдагчаас давуу эрхтэй.
+              Үндсэн элементийн загварыг <code>className</code> ашиглан өөрчилнө. Доторх хэсэг бүрд
+              өөр загвар өгөх бол <code>classNames</code> ашиглаарай. Таны заасан Tailwind класс
+              анхны загварыг орлоно.
             </>,
           )}
         </p>
@@ -350,7 +352,7 @@ ${[
         <p className="text-ink-muted mt-4 text-sm">
           {tx(
             "Every component takes classNames; the slots each one has are listed in its API table and show up in your editor's autocomplete.",
-            "Бүх компонент classNames авна. Тус бүрийн slot-ууд нь API хүснэгтэд байгаа бөгөөд editor-ийн autocomplete-д харагдана.",
+            "Компонент бүрийн аль хэсгийг classNames ашиглан өөрчилж болохыг API хүснэгтээс харна уу. Код бичих үед засварлагч эдгээр нэрийг санал болгоно.",
           )}
         </p>
       </Section>
@@ -363,7 +365,7 @@ ${[
               to <code>&lt;html&gt;</code> or any container, or call <code>setTheme</code>.
             </>,
             <>
-              Бараан горимыг өөрөө асаана. <code>&lt;html&gt;</code> эсвэл дурын container-т{" "}
+              Бараан горимыг идэвхжүүлэхийн тулд <code>&lt;html&gt;</code> эсвэл сонгосон элементдээ{" "}
               <code>class="dark"</code> (эсвэл <code>data-theme="dark"</code>) нэмэх, эсвэл{" "}
               <code>setTheme</code> дуудна.
             </>,
