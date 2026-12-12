@@ -6,7 +6,9 @@ import Pagination, { type PaginationProps } from "../pagination/Pagination";
 import Input from "../input/Input";
 import Button from "../button/Button";
 
+export type DataFilters = Record<string, string | number | boolean>;
 export interface DataQuery {
+  filters?: DataFilters;
   page: number;
   pageSize: number;
   search: string;
@@ -29,6 +31,7 @@ export interface DataTableProps<T extends object> extends Omit<
   loadPage: (query: DataQuery, signal: AbortSignal) => Promise<DataPage<T>>;
   /** Rows per request. */
   pageSize?: number;
+  filters?: DataFilters;
   columnLayout?: ColumnLayout;
   defaultColumnLayout?: ColumnLayout;
   onColumnLayoutChange?: (layout: ColumnLayout) => void;
@@ -36,6 +39,7 @@ export interface DataTableProps<T extends object> extends Omit<
     layout: ColumnLayout,
     update: (layout: ColumnLayout) => void,
   ) => React.ReactNode;
+  renderPageActions?: (rows: readonly T[], visibleKeys: string[]) => React.ReactNode;
   renderBulkActions?: (keys: string[], clear: () => void) => React.ReactNode;
   /** Delay before applying a typed filter, in milliseconds. */
   debounceMs?: number;
@@ -48,6 +52,7 @@ export interface DataTableProps<T extends object> extends Omit<
 export default function DataTable<T extends object>({
   loadPage,
   pageSize = 10,
+  filters,
   debounceMs = 250,
   searchLabel = "Search",
   errorLabel = "Could not load data",
@@ -58,6 +63,7 @@ export default function DataTable<T extends object>({
   defaultColumnLayout = {},
   onColumnLayoutChange,
   renderColumnControls,
+  renderPageActions,
   renderBulkActions,
   selectedKeys,
   defaultSelectedKeys = [],
@@ -84,15 +90,32 @@ export default function DataTable<T extends object>({
   const [sort, setSort] = useState(defaultSortDescriptor);
   const [attempt, retry] = useState(0);
   const size = Number.isFinite(pageSize) ? Math.max(1, Math.floor(pageSize)) : 10;
-  // A different page size changes row offsets. Reset before issuing the next request.
+  // Compare primitive filters by value even if the parent creates a fresh object.
+  const filterKey = JSON.stringify(filters, Object.keys(filters ?? {}).sort());
+  const [previousFilters, setPreviousFilters] = useState(filterKey);
+  if (previousFilters !== filterKey) {
+    setPreviousFilters(filterKey);
+    setPage(1);
+  }
+  // A different page size changes row offsets.
   const [previousSize, setPreviousSize] = useState(size);
   if (previousSize !== size) {
     setPreviousSize(size);
     setPage(1);
   }
   const request = useMemo(
-    () => ({ loadPage, attempt, query: { page, pageSize: size, search: filter, sort } }),
-    [loadPage, attempt, page, size, filter, sort],
+    () => ({
+      loadPage,
+      attempt,
+      query: {
+        page,
+        pageSize: size,
+        search: filter,
+        sort,
+        ...(filterKey ? { filters: JSON.parse(filterKey) as DataFilters } : {}),
+      },
+    }),
+    [loadPage, attempt, page, size, filter, sort, filterKey],
   );
   const [result, setResult] = useState<{ request: typeof request; data: DataPage<T> | null }>();
   useEffect(() => {
@@ -125,6 +148,11 @@ export default function DataTable<T extends object>({
     <div className="sb-data-table">
       <Input label={searchLabel} value={text} onValueChange={setText} clearable />
       {renderColumnControls?.(layout, update)}
+      {current &&
+        renderPageActions?.(
+          current.rows,
+          shown.map((column) => column.key),
+        )}
       {selected.length > 0 && renderBulkActions?.(selected, () => select([]))}
       <Table
         {...table}
