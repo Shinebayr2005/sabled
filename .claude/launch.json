@@ -4,48 +4,25 @@
     {
       "name": "sabled-docs",
       "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "run",
-        "dev",
-        "-w",
-        "sabled-docs",
-        "--",
-        "--port",
-        "5173",
-        "--strictPort"
-      ],
+      "runtimeArgs": ["run", "dev", "-w", "sabled-docs", "--", "--port", "5173", "--strictPort"],
       "port": 5173
     },
     {
       "name": "example-vite",
       "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "--prefix",
-        "examples/vite-app",
-        "run",
-        "preview"
-      ],
+      "runtimeArgs": ["--prefix", "examples/vite-app", "run", "preview"],
       "port": 4173
     },
     {
       "name": "example-next",
       "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "--prefix",
-        "examples/next-app",
-        "start"
-      ],
+      "runtimeArgs": ["--prefix", "examples/next-app", "start"],
       "port": 4174
     },
     {
       "name": "example-dashboard",
       "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "--prefix",
-        "examples/dashboard",
-        "run",
-        "dev"
-      ],
+      "runtimeArgs": ["--prefix", "examples/dashboard", "run", "dev"],
       "port": 4175
     }
   ]
