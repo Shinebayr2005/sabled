@@ -1,4 +1,5 @@
 import "../../styles/base.css";
+import "../picker-base/styles.css";
 import "./styles.css";
 import React, { forwardRef, useImperativeHandle, useRef, useState } from "react";
 import { cx } from "../../utils/cx";

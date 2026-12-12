@@ -1,0 +1,8 @@
+/* Utilities used by this component only (see styles/base.css). */
+@layer theme, base, components, utilities;
+@reference "../../styles/theme.css";
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../../utils/field.tsx";
+@source "../../utils/fieldStyles.ts";
+@source "../../utils/FloatingPanel.tsx";
+@source "../../utils/picker.tsx";

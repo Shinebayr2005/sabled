@@ -3,3 +3,53 @@
 @reference "../../styles/theme.css";
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "./";
+
+@layer components {
+  .sb-radio-control {
+    --sb-radio-soft: color-mix(in oklab, var(--sb-radio-accent) 12%, transparent);
+    border: 2px solid var(--color-default-300);
+    background: var(--color-content1);
+  }
+  .sb-radio-dot {
+    background: var(--sb-radio-accent);
+  }
+  .sb-radio-control[data-variant="outlined"] {
+    border-color: color-mix(in oklab, var(--sb-radio-accent) 55%, transparent);
+  }
+  .sb-radio-control[data-variant="light"] {
+    border-color: var(--sb-radio-soft);
+    background: var(--sb-radio-soft);
+  }
+  .sb-radio-control[data-variant="ghost"] {
+    border-color: transparent;
+    background: transparent;
+  }
+  .sb-radio-control[data-variant="flat"] {
+    border-color: transparent;
+    background: var(--sb-radio-soft);
+  }
+  input:enabled + .sb-radio-control:hover {
+    border-color: var(--sb-radio-accent);
+    box-shadow: 0 0 0 3px var(--sb-radio-soft);
+  }
+  input:checked + .sb-radio-control {
+    border-color: var(--sb-radio-accent);
+    background: var(--sb-radio-soft);
+    box-shadow: 0 0 0 2px var(--sb-radio-soft);
+  }
+  input:checked + .sb-radio-control[data-variant="solid"] {
+    background: var(--sb-radio-accent);
+    box-shadow: 0 2px 5px var(--sb-radio-soft);
+  }
+  input:checked + .sb-radio-control[data-variant="solid"] .sb-radio-dot {
+    background: var(--color-content1);
+  }
+  input:checked + .sb-radio-control:is([data-variant="flat"], [data-variant="ghost"]) {
+    border-color: transparent;
+    background: color-mix(in oklab, var(--sb-radio-accent) 20%, transparent);
+  }
+  input:focus-visible + .sb-radio-control {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+}

@@ -46,9 +46,17 @@ describe("component stylesheets source every file their classes come from", () =
     const css = join(root, dir, "styles.css");
     if (!existsSync(css)) continue;
     it(dir, () => {
-      const sheet = readFileSync(css, "utf8");
-      const sources = [...sheet.matchAll(/@source\s+"([^"]+)"/g)].map((m) =>
-        resolve(join(root, dir), m[1]),
+      // Count only CSS actually imported by this component, including shared sheets.
+      const sheets = new Set([css]);
+      for (const file of readdirSync(join(root, dir)).filter((f) => f.endsWith(".tsx"))) {
+        const src = readFileSync(join(root, dir, file), "utf8");
+        for (const match of src.matchAll(/import\s+"(\.[^"]+\.css)"/g))
+          sheets.add(resolve(root, dir, match[1]));
+      }
+      const sources = [...sheets].flatMap((path) =>
+        [...readFileSync(path, "utf8").matchAll(/@source\s+"([^"]+)"/g)].map((m) =>
+          resolve(dirname(path), m[1]),
+        ),
       );
       const covered = (f: string) =>
         sources.some((s) => f === s || (!/\.\w+$/.test(s) && f.startsWith(s)));

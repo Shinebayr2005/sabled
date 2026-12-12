@@ -7,7 +7,7 @@
 // It uses the same PostCSS pipeline as the JS build, and adds a marker that
 // tells the runtime injector (src/utils/injectStyle.ts) to stand down, so
 // styles are not added twice.
-import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import postcss from "postcss";
@@ -24,7 +24,8 @@ const files = [
   join(src, "styles", "float.css"),
   ...readdirSync(join(src, "components"))
     .sort()
-    .map((dir) => join(src, "components", dir, "styles.css")),
+    .map((dir) => join(src, "components", dir, "styles.css"))
+    .filter(existsSync),
 ];
 
 const processor = postcss([
