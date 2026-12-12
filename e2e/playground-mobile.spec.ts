@@ -36,29 +36,35 @@ test("Splitter panels fit after resizing at both limits", async ({ page }) => {
   }
 });
 
-test("component previews fit a 320px phone and narrow desktop simulation", async ({ page }) => {
-  test.setTimeout(180000);
-  await page.goto("/components/button");
-  const links = page.locator('aside a[href^="/components/"]');
-  const paths = await links.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("href")!));
-  expect(paths.length).toBeGreaterThan(100);
-  for (const path of paths) {
-    await page.setViewportSize({ width: 1440, height: 800 });
-    await page
-      .locator('aside a[href="' + path + '"]')
-      .evaluate((el) => (el as HTMLElement).click());
-    await page.waitForURL("**" + path);
-    const controls = page.getByRole("form", { name: "Playground controls" }).first();
-    await controls.getByRole("switch", { name: "320 px" }).press("Space");
-    for (const width of [1440, 320]) {
-      if (width === 320) await page.setViewportSize({ width, height: 740 });
-      await page.evaluate(
-        () =>
-          new Promise<void>((done) =>
-            requestAnimationFrame(() => requestAnimationFrame(() => done())),
-          ),
-      );
-      expect.soft(await horizontalOverflow(controls), path + " at " + width).toEqual([]);
+const batches = 5;
+for (let batch = 0; batch < batches; batch++)
+  test(`component previews fit a 320px phone and narrow desktop simulation (${batch + 1}/${batches})`, async ({
+    page,
+  }) => {
+    test.setTimeout(180000);
+    await page.goto("/components/button");
+    const links = page.locator('aside a[href^="/components/"]');
+    const paths = await links.evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute("href")!),
+    );
+    expect(paths.length).toBeGreaterThan(100);
+    for (const path of paths.filter((_, index) => index % batches === batch)) {
+      await page.setViewportSize({ width: 1440, height: 800 });
+      await page
+        .locator('aside a[href="' + path + '"]')
+        .evaluate((el) => (el as HTMLElement).click());
+      await page.waitForURL("**" + path);
+      const controls = page.getByRole("form", { name: "Playground controls" }).first();
+      await controls.getByRole("switch", { name: "320 px" }).press("Space");
+      for (const width of [1440, 320]) {
+        if (width === 320) await page.setViewportSize({ width, height: 740 });
+        await page.evaluate(
+          () =>
+            new Promise<void>((done) =>
+              requestAnimationFrame(() => requestAnimationFrame(() => done())),
+            ),
+        );
+        expect.soft(await horizontalOverflow(controls), path + " at " + width).toEqual([]);
+      }
     }
-  }
-});
+  });
