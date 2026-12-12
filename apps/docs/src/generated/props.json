@@ -259,7 +259,7 @@
     },
     {
       "name": "cancelVariant",
-      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"bordered\" | \"solid\" | \"faded\" | \"ghost\"",
+      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"solid\" | \"faded\" | \"ghost\"",
       "required": false,
       "description": ""
     },
@@ -295,7 +295,7 @@
     },
     {
       "name": "confirmVariant",
-      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"bordered\" | \"solid\" | \"faded\" | \"ghost\"",
+      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"solid\" | \"faded\" | \"ghost\"",
       "required": false,
       "description": ""
     },
@@ -1731,6 +1731,326 @@
       "description": "`inline-flex` in a `<span>`, to centre an icon or badge inside text."
     }
   ],
+  "LineChart": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": true,
+      "description": "Defines a string value that labels the current element."
+    },
+    {
+      "name": "labels",
+      "type": "readonly string[]",
+      "required": true,
+      "description": "Category labels in display order. Each category has one value per series."
+    },
+    {
+      "name": "series",
+      "type": "readonly ChartSeries[]",
+      "required": true,
+      "description": "A name and values for each series. Use null for gaps, color for a CSS color or slot 1–8, and type for CompositeChart."
+    },
+    {
+      "name": "animate",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "curve",
+      "type": "\"linear\" | \"smooth\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "dots",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "emptyContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "format",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "grid",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "legend",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onSelect",
+      "type": "(index: number) => void",
+      "required": false,
+      "description": "Selected category index, starting at zero. Triggered by click, Enter or Space."
+    }
+  ],
+  "AreaChart": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": true,
+      "description": "Defines a string value that labels the current element."
+    },
+    {
+      "name": "labels",
+      "type": "readonly string[]",
+      "required": true,
+      "description": "Category labels in display order. Each category has one value per series."
+    },
+    {
+      "name": "series",
+      "type": "readonly ChartSeries[]",
+      "required": true,
+      "description": "A name and values for each series. Use null for gaps, color for a CSS color or slot 1–8, and type for CompositeChart."
+    },
+    {
+      "name": "animate",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "curve",
+      "type": "\"linear\" | \"smooth\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "dots",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "emptyContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "format",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "grid",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "legend",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onSelect",
+      "type": "(index: number) => void",
+      "required": false,
+      "description": "Selected category index, starting at zero. Triggered by click, Enter or Space."
+    }
+  ],
+  "BarChart": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": true,
+      "description": "Defines a string value that labels the current element."
+    },
+    {
+      "name": "labels",
+      "type": "readonly string[]",
+      "required": true,
+      "description": "Category labels in display order. Each category has one value per series."
+    },
+    {
+      "name": "series",
+      "type": "readonly ChartSeries[]",
+      "required": true,
+      "description": "A name and values for each series. Use null for gaps, color for a CSS color or slot 1–8, and type for CompositeChart."
+    },
+    {
+      "name": "animate",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "curve",
+      "type": "\"linear\" | \"smooth\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "dots",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "emptyContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "format",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "grid",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "legend",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onSelect",
+      "type": "(index: number) => void",
+      "required": false,
+      "description": "Selected category index, starting at zero. Triggered by click, Enter or Space."
+    }
+  ],
+  "CompositeChart": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": true,
+      "description": "Defines a string value that labels the current element."
+    },
+    {
+      "name": "labels",
+      "type": "readonly string[]",
+      "required": true,
+      "description": "Category labels in display order. Each category has one value per series."
+    },
+    {
+      "name": "series",
+      "type": "readonly ChartSeries[]",
+      "required": true,
+      "description": "A name and values for each series. Use null for gaps, color for a CSS color or slot 1–8, and type for CompositeChart."
+    },
+    {
+      "name": "animate",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "curve",
+      "type": "\"linear\" | \"smooth\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "dots",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "emptyContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "format",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "grid",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "legend",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onSelect",
+      "type": "(index: number) => void",
+      "required": false,
+      "description": "Selected category index, starting at zero. Triggered by click, Enter or Space."
+    }
+  ],
   "Checkbox": [
     {
       "name": "children",
@@ -3034,7 +3354,7 @@
     },
     {
       "name": "cancelVariant",
-      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"bordered\" | \"solid\" | \"faded\" | \"ghost\"",
+      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"solid\" | \"faded\" | \"ghost\"",
       "default": "\"flat\"",
       "required": false,
       "description": ""
@@ -3075,7 +3395,7 @@
     },
     {
       "name": "confirmVariant",
-      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"bordered\" | \"solid\" | \"faded\" | \"ghost\"",
+      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"solid\" | \"faded\" | \"ghost\"",
       "default": "\"solid\"",
       "required": false,
       "description": ""
@@ -3280,6 +3600,196 @@
       "name": "variant",
       "type": "\"flat\" | \"outlined\" | \"ghost\"",
       "default": "\"ghost\"",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "DataTable": [
+    {
+      "name": "columns",
+      "type": "TableColumn<T>[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "loadPage",
+      "type": "(query: DataQuery, signal: AbortSignal) => Promise<DataPage<T>>",
+      "required": true,
+      "description": "Fetch one page. Keep this function stable and forward the signal to fetch."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Names the table for screen readers (or use `caption`)."
+    },
+    {
+      "name": "caption",
+      "type": "ReactNode",
+      "required": false,
+      "description": "A visible title above the table."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<TableSlot, string>>",
+      "required": false,
+      "description": "Extra classes for inner parts (`className` styles the outer element)."
+    },
+    {
+      "name": "columnLayout",
+      "type": "ColumnLayout",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "compact",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "debounceMs",
+      "type": "number",
+      "default": "250",
+      "required": false,
+      "description": "Delay before applying a typed filter, in milliseconds."
+    },
+    {
+      "name": "defaultColumnLayout",
+      "type": "ColumnLayout",
+      "default": "{}",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultSelectedKeys",
+      "type": "string[]",
+      "default": "[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultSortDescriptor",
+      "type": "null | SortDescriptor",
+      "default": "null",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabledKeys",
+      "type": "string[]",
+      "required": false,
+      "description": "Rows that can't be selected."
+    },
+    {
+      "name": "emptyContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown when there are no rows."
+    },
+    {
+      "name": "errorLabel",
+      "type": "string",
+      "default": "Could not load data",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onColumnLayoutChange",
+      "type": "(layout: ColumnLayout) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onRowAction",
+      "type": "(key: string, row: T) => void",
+      "required": false,
+      "description": "Called when a row is clicked (when rows aren't selectable) or Enter is pressed on it."
+    },
+    {
+      "name": "onSelectionChange",
+      "type": "(keys: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "pageSize",
+      "type": "number",
+      "default": "10",
+      "required": false,
+      "description": "Rows per request."
+    },
+    {
+      "name": "paginationProps",
+      "type": "Omit<PaginationProps, \"onChange\" | \"page\" | \"total\" | \"defaultPage\">",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "removeWrapper",
+      "type": "boolean",
+      "required": false,
+      "description": "Drop the card around the table."
+    },
+    {
+      "name": "renderBulkActions",
+      "type": "(keys: string[], clear: () => void) => ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "renderColumnControls",
+      "type": "(layout: ColumnLayout, update: (layout: ColumnLayout) => void) => ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "retryLabel",
+      "type": "string",
+      "default": "Retry",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "rowKey",
+      "type": "string | number | symbol | (row: T) => string",
+      "required": false,
+      "description": "Field (or function) giving each row a unique key. Defaults to `key`, then `id`."
+    },
+    {
+      "name": "searchLabel",
+      "type": "string",
+      "default": "Search",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "selectedKeys",
+      "type": "string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "selectionMode",
+      "type": "\"single\" | \"multiple\" | \"none\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "stickyHeader",
+      "type": "boolean",
+      "required": false,
+      "description": "Keep the header visible while the rows scroll (give the table a max height)."
+    },
+    {
+      "name": "striped",
+      "type": "boolean",
       "required": false,
       "description": ""
     }
@@ -4447,7 +4957,7 @@
     },
     {
       "name": "preset",
-      "type": "\"done\" | \"search\" | \"default\" | \"error\" | \"inbox\" | \"folder\" | \"offline\" | \"no-access\" | \"cart\"",
+      "type": "\"done\" | \"search\" | \"default\" | \"inbox\" | \"folder\" | \"error\" | \"offline\" | \"no-access\" | \"cart\"",
       "default": "\"default\"",
       "required": false,
       "description": "A built-in picture: search, inbox, folder, error, offline, no-access, cart, done. Ignored when `image` is set."
@@ -6585,92 +7095,6 @@
     {
       "name": "variant",
       "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\" | \"borderless\"",
-      "required": false,
-      "description": ""
-    }
-  ],
-  "NativeSelect": [
-    {
-      "name": "classNames",
-      "type": "Partial<Record<\"base\" | \"label\" | \"select\" | \"helper\", string>>",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "color",
-      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
-      "default": "\"default\"",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "description",
-      "type": "ReactNode",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "errorMessage",
-      "type": "ReactNode",
-      "required": false,
-      "description": "Shown instead of the description when `invalid` (or when a surrounding Form reports an error)."
-    },
-    {
-      "name": "fullWidth",
-      "type": "boolean",
-      "default": "true",
-      "required": false,
-      "description": "Stretch to the width of the container."
-    },
-    {
-      "name": "invalid",
-      "type": "boolean",
-      "default": "false",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "label",
-      "type": "ReactNode",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "onValueChange",
-      "type": "(value: string) => void",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "options",
-      "type": "(string | NativeSelectOption | NativeSelectGroup)[]",
-      "required": false,
-      "description": "Strings, objects or `{ group, options }` for an optgroup. Or pass <option> children."
-    },
-    {
-      "name": "placeholder",
-      "type": "string",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "radius",
-      "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
-      "default": "\"md\"",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "size",
-      "type": "\"sm\" | \"md\" | \"lg\"",
-      "default": "\"md\"",
-      "required": false,
-      "description": ""
-    },
-    {
-      "name": "variant",
-      "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\" | \"borderless\"",
-      "default": "\"filled\"",
       "required": false,
       "description": ""
     }

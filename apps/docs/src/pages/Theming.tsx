@@ -5,6 +5,8 @@ import {
   Button,
   Card,
   Checkbox,
+  ColorInput,
+  FileButton,
   Input,
   Progress,
   resetTheme,
@@ -60,7 +62,37 @@ const PRESETS: { name: string; colors: Colors }[] = [
 
 const RADII: ThemeRadius[] = ["none", "sm", "md", "lg"];
 
+function contrast(hex: string) {
+  const [r, g, b] = [1, 3, 5].map((start) => {
+    const c = parseInt(hex.slice(start, start + 2), 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  const light = 0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05;
+  return { white: 1.05 / light, black: light / 0.05 };
+}
 const Theming = () => {
+  const [invalid, setInvalid] = useState(false);
+  async function loadTheme([file]: File[]) {
+    try {
+      if (file.size > 16384) throw Error();
+      const { mode, radius, ...palette } = JSON.parse(await file.text());
+      if (
+        !["dark", "light"].includes(mode) ||
+        !RADII.includes(radius) ||
+        Object.keys(palette).length !== Object.keys(DEFAULTS).length ||
+        Object.keys(DEFAULTS).some(
+          (key) => typeof palette[key] !== "string" || !/^#[a-f0-9]{6}$/i.test(palette[key]),
+        )
+      )
+        throw Error();
+      setColors(palette as Colors);
+      setRadius(radius);
+      setMode(mode);
+      setInvalid(false);
+    } catch {
+      setInvalid(true);
+    }
+  }
   const previewRef = useRef<HTMLDivElement>(null);
   const [colors, setColors] = useState<Colors>(DEFAULTS);
   const [radius, setRadius] = useState<ThemeRadius>("md");
@@ -112,16 +144,16 @@ ${[
             <div className="space-y-2">
               <p className="text-sm font-medium text-ink">{tx("Colors", "Өнгө")}</p>
               {(Object.keys(colors) as (keyof Colors)[]).map((key) => (
-                <label key={key} className="flex items-center gap-3 text-sm text-ink">
-                  <input
-                    type="color"
-                    value={colors[key]}
-                    onChange={(e) => setColors((c) => ({ ...c, [key]: e.target.value }))}
-                    className="h-8 w-10 cursor-pointer rounded border border-line bg-panel p-0.5"
-                  />
-                  <span className="w-20 capitalize">{key}</span>
-                  <code className="text-xs text-ink-muted">{colors[key]}</code>
-                </label>
+                <ColorInput
+                  key={key}
+                  label={key.charAt(0).toUpperCase() + key.slice(1)}
+                  size="sm"
+                  value={colors[key]}
+                  swatches={PRESETS.map((preset) => preset.colors[key])}
+                  onValueChange={(hex) => {
+                    if (hex) setColors((current) => ({ ...current, [key]: hex }));
+                  }}
+                />
               ))}
             </div>
 
@@ -196,6 +228,56 @@ ${[
           </div>
         </div>
         <div className="mt-4">
+          <div className="flex flex-wrap gap-3 text-xs mb-3">
+            {Object.entries(colors).map(([name, hex]) => {
+              const { white, black } = contrast(hex);
+              return (
+                <span
+                  key={name}
+                  style={{ background: hex, color: white > black ? "white" : "black", padding: 6 }}
+                >
+                  {name} {Math.max(white, black).toFixed(2)}:1
+                </span>
+              );
+            })}
+          </div>
+          <div className="flex flex-wrap items-center justify-end gap-3">
+            {invalid && (
+              <span role="alert">{tx("Invalid theme JSON", "JSON загвар буруу байна")}</span>
+            )}
+            <FileButton accept=".json,application/json" onChange={loadTheme}>
+              <Button size="sm">{tx("Import JSON", "JSON оруулах")}</Button>
+            </FileButton>
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => {
+                setInvalid(false);
+                setColors(DEFAULTS);
+                setRadius("md");
+                setMode("light");
+              }}
+            >
+              {tx("Reset theme", "Анхны загвар")}
+            </Button>
+            <a
+              className="rounded-lg border border-line px-3 py-2 text-sm text-accent-ink transition-colors hover:bg-sunken"
+              download="sabled-theme.json"
+              href={
+                "data:application/json;charset=utf-8," +
+                encodeURIComponent(JSON.stringify({ ...colors, radius, mode }, null, 2))
+              }
+            >
+              {tx("Download JSON", "JSON татах")}
+            </a>
+            <a
+              className="rounded-lg bg-ink px-3 py-2 text-sm text-canvas transition-opacity hover:opacity-85"
+              download="sabled-theme.ts"
+              href={"data:text/plain;charset=utf-8," + encodeURIComponent(code)}
+            >
+              {tx("Download TypeScript", "TypeScript татах")}
+            </a>
+          </div>
           <CodeBlock code={code} />
         </div>
       </Section>

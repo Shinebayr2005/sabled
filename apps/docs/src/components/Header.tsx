@@ -1,6 +1,7 @@
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { flushSync } from "react-dom";
-import { Tooltip } from "sabled";
+import { Button, Tooltip } from "sabled";
+import { useClient } from "../useClient";
 import { version } from "sabled/package.json";
 import { Link } from "./Link";
 import { SabledMark } from "../brand/SabledMark";
@@ -13,7 +14,9 @@ const THEME_KEY = "sabled-docs-theme";
 /** Docs light/dark switch. Toggles `class="dark"` on <html>, which is all a
  *  sabled app needs to do. The initial class is set in index.html. */
 const useDocsTheme = () => {
-  const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
+  const [dark, setDark] = useState(
+    () => typeof document !== "undefined" && document.documentElement.classList.contains("dark"),
+  );
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
     try {
@@ -24,7 +27,7 @@ const useDocsTheme = () => {
   }, [dark]);
   // the new theme spreads out from the button as a circle (View Transitions);
   // browsers without them, and reduced motion, just switch
-  const toggle = (e: MouseEvent<HTMLElement>) => {
+  const toggle = (e: MouseEvent<Element>) => {
     const next = !document.documentElement.classList.contains("dark");
     const apply = () => {
       document.documentElement.classList.toggle("dark", next);
@@ -84,7 +87,8 @@ interface HeaderProps {
 }
 
 const Header = ({ menuOpen = false, onMenuClick, landing = false, children }: HeaderProps) => {
-  const [dark, toggleDark] = useDocsTheme();
+  const [activeDark, toggleDark] = useDocsTheme();
+  const dark = useClient() && activeDark;
   const t = useT();
   const lang = useLang();
   return (
@@ -93,16 +97,18 @@ const Header = ({ menuOpen = false, onMenuClick, landing = false, children }: He
         className={`mx-auto flex h-full items-center gap-3 ${landing ? "max-w-[80rem] px-5 sm:px-8" : "max-w-[96rem] px-4 sm:px-6"}`}
       >
         {!landing && (
-          <button
-            type="button"
+          <Button
+            variant="ghost"
+            size="sm"
+            iconOnly
             onClick={onMenuClick}
             aria-label={menuOpen ? t("nav.close") : t("nav.open")}
             aria-expanded={menuOpen}
             aria-controls="docs-sidebar"
-            className={`${iconButton} -ml-2 lg:hidden`}
+            className={`${iconButton} -ml-2 lg:hidden!`}
           >
             {menuOpen ? <CloseIcon size={18} /> : <MenuIcon size={18} />}
-          </button>
+          </Button>
         )}
 
         <Logo />
@@ -112,11 +118,11 @@ const Header = ({ menuOpen = false, onMenuClick, landing = false, children }: He
           rel="noopener noreferrer"
           className="hidden rounded-full border border-line px-2 py-0.5 font-mono text-[0.7rem] text-ink-muted transition-colors hover:border-line-strong hover:text-ink sm:inline-block"
         >
-          v{version}
+          v{version} preview
         </a>
 
         {landing && (
-          <nav aria-label={t("nav.docs")} className="ml-4 hidden items-center gap-1 md:flex">
+          <nav aria-label={t("nav.docs")} className="ml-4 hidden items-center gap-1 lg:flex">
             <Link
               href="/docs"
               className="rounded-md px-3 py-1.5 text-sm text-ink-muted transition-colors hover:text-ink"
@@ -129,31 +135,41 @@ const Header = ({ menuOpen = false, onMenuClick, landing = false, children }: He
             >
               {t("landing.components")}
             </Link>
+            <Link
+              href="/blocks"
+              className="rounded-md px-3 py-1.5 text-sm text-ink-muted transition-colors hover:text-ink"
+            >
+              {lang === "mn" ? "Загварууд" : "Blocks"}
+            </Link>
           </nav>
         )}
         <div className="flex flex-1 justify-end md:justify-center">{children}</div>
 
         <nav aria-label="Site" className="flex items-center gap-0.5">
           <HeaderIcon label={t("lang.switch")}>
-            <button
+            <Button
+              variant="ghost"
+              size="sm"
               type="button"
               onClick={() => setLang(lang === "mn" ? "en" : "mn")}
               aria-label={`${lang === "mn" ? "EN" : "МН"}: ${t("lang.switch")}`}
               className={`${iconButton} w-auto px-2 font-mono text-xs font-semibold`}
             >
               {lang === "mn" ? "EN" : "МН"}
-            </button>
+            </Button>
           </HeaderIcon>
           <HeaderIcon label={dark ? t("theme.light") : t("theme.dark")}>
-            <button
-              type="button"
+            <Button
+              variant="ghost"
+              size="sm"
+              iconOnly
               onClick={toggleDark}
               aria-label={dark ? t("theme.light") : t("theme.dark")}
               aria-pressed={dark}
               className={iconButton}
             >
               {dark ? <SunIcon size={18} /> : <MoonIcon size={18} />}
-            </button>
+            </Button>
           </HeaderIcon>
           <HeaderIcon label="GitHub">
             <a

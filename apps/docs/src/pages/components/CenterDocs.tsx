@@ -5,14 +5,22 @@ const CenterDocs = () => (
   <div>
     <Section title="Basic Usage">
       <Example
+        playground="Center"
         className="w-full"
         code={`<Center className="h-40">
   <Spinner label="Loading" />
 </Center>`}
       >
-        <Center className="h-40 w-full rounded-lg border border-dashed border-line">
-          <Spinner label="Loading" />
-        </Center>
+        {(previewProps) => (
+          <>
+            <Center
+              className="h-40 w-full rounded-lg border border-dashed border-line"
+              {...previewProps}
+            >
+              <Spinner label="Loading" />
+            </Center>
+          </>
+        )}
       </Example>
     </Section>
 

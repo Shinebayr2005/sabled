@@ -5,14 +5,20 @@ const CheckboxCardDocs = () => (
   <div>
     <Section title="Basic Usage">
       <Example
+        playground="CheckboxCard"
         className="w-full max-w-md"
         code={`<CheckboxCard title="Email alerts" description="Get a message when a build fails." defaultChecked />`}
       >
-        <CheckboxCard
-          title="Email alerts"
-          description="Get a message when a build fails."
-          defaultChecked
-        />
+        {(previewProps) => (
+          <>
+            <CheckboxCard
+              title="Email alerts"
+              description="Get a message when a build fails."
+              defaultChecked
+              {...previewProps}
+            />
+          </>
+        )}
       </Example>
     </Section>
     <Section title="In a group">

@@ -16,22 +16,36 @@ const PillDocs = () => {
           </Tx>
         </p>
         <Example
+          playground="Pill"
           code={`<PillGroup>\n  {tags.map((t) => <Pill key={t} onRemove={() => remove(t)}>{t}</Pill>)}\n</PillGroup>`}
         >
-          <div className="flex flex-col gap-3">
-            <PillGroup>
-              {tags.map((t) => (
-                <Pill key={t} onRemove={() => setTags((x) => x.filter((y) => y !== t))}>
-                  {t}
-                </Pill>
-              ))}
-            </PillGroup>
-            {tags.length < all.length && (
-              <Button size="sm" variant="flat" onClick={() => setTags(all)} className="self-start">
-                Reset
-              </Button>
-            )}
-          </div>
+          {(previewProps) => (
+            <>
+              <div className="flex flex-col gap-3">
+                <PillGroup>
+                  {tags.map((t) => (
+                    <Pill
+                      key={t}
+                      onRemove={() => setTags((x) => x.filter((y) => y !== t))}
+                      {...previewProps}
+                    >
+                      {t}
+                    </Pill>
+                  ))}
+                </PillGroup>
+                {tags.length < all.length && (
+                  <Button
+                    size="sm"
+                    variant="flat"
+                    onClick={() => setTags(all)}
+                    className="self-start"
+                  >
+                    Reset
+                  </Button>
+                )}
+              </div>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="Colours and sizes">

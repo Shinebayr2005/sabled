@@ -22,30 +22,36 @@ const ContextMenuDocs = () => {
           </Tx>
         </p>
         <Example
+          playground="ContextMenu"
           className="w-full"
           code={`<ContextMenu items={items} onAction={(key) => …}>\n  <div tabIndex={0}>Right-click here</div>\n</ContextMenu>`}
         >
-          <div className="flex w-full flex-col gap-2">
-            <ContextMenu
-              onAction={setLast}
-              items={[
-                { key: "cut", label: "Cut", shortcut: "Ctrl X" },
-                { key: "copy", label: "Copy", shortcut: "Ctrl C" },
-                { key: "paste", label: "Paste", shortcut: "Ctrl V" },
-                { type: "divider" },
-                { key: "rename", label: "Rename…" },
-                { key: "delete", label: "Delete", color: "danger" },
-              ]}
-            >
-              <div
-                tabIndex={0}
-                className="flex h-40 w-full items-center justify-center rounded-xl border-2 border-dashed border-line text-sm text-ink-muted outline-none focus-visible:ring-2 focus-visible:ring-primary"
-              >
-                Right-click here
+          {(previewProps) => (
+            <>
+              <div className="flex w-full flex-col gap-2">
+                <ContextMenu
+                  onAction={setLast}
+                  items={[
+                    { key: "cut", label: "Cut", shortcut: "Ctrl X" },
+                    { key: "copy", label: "Copy", shortcut: "Ctrl C" },
+                    { key: "paste", label: "Paste", shortcut: "Ctrl V" },
+                    { type: "divider" },
+                    { key: "rename", label: "Rename…" },
+                    { key: "delete", label: "Delete", color: "danger" },
+                  ]}
+                  {...previewProps}
+                >
+                  <div
+                    tabIndex={0}
+                    className="flex h-40 w-full items-center justify-center rounded-xl border-2 border-dashed border-line text-sm text-ink-muted outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    Right-click here
+                  </div>
+                </ContextMenu>
+                <span className="text-sm text-ink-muted">Last action: {last}</span>
               </div>
-            </ContextMenu>
-            <span className="text-sm text-ink-muted">Last action: {last}</span>
-          </div>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="API Reference">

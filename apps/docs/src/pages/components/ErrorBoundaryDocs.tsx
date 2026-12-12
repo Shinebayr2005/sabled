@@ -34,22 +34,27 @@ const ErrorBoundaryDocs = () => {
           </Tx>
         </p>
         <Example
+          playground="ErrorBoundary"
           code={`<ErrorBoundary onError={report} resetKeys={[pathname]}>\n  <Chart />\n</ErrorBoundary>`}
         >
-          <div className="flex w-full max-w-sm flex-col gap-3">
-            <Button
-              size="sm"
-              variant="flat"
-              color="danger"
-              onClick={() => setBroken(true)}
-              className="self-start"
-            >
-              Break the chart
-            </Button>
-            <ErrorBoundary onReset={() => setBroken(false)}>
-              <Chart broken={broken} />
-            </ErrorBoundary>
-          </div>
+          {(previewProps) => (
+            <>
+              <div className="flex w-full max-w-sm flex-col gap-3">
+                <Button
+                  size="sm"
+                  variant="flat"
+                  color="danger"
+                  onClick={() => setBroken(true)}
+                  className="self-start"
+                >
+                  Break the chart
+                </Button>
+                <ErrorBoundary onReset={() => setBroken(false)} {...previewProps}>
+                  <Chart broken={broken} />
+                </ErrorBoundary>
+              </div>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="API Reference">

@@ -21,16 +21,21 @@ const MarqueeDocs = () => (
         </Tx>
       </p>
       <Example
+        playground="Marquee"
         className="w-full"
         code={`<Marquee>{logos.map((l) => <span key={l}>{l}</span>)}</Marquee>`}
       >
-        <Marquee className="w-full" duration={25}>
-          {logos.map((l) => (
-            <span key={l} className="text-xl font-semibold tracking-tight text-ink-muted">
-              {l}
-            </span>
-          ))}
-        </Marquee>
+        {(previewProps) => (
+          <>
+            <Marquee className="w-full" duration={25} {...previewProps}>
+              {logos.map((l) => (
+                <span key={l} className="text-xl font-semibold tracking-tight text-ink-muted">
+                  {l}
+                </span>
+              ))}
+            </Marquee>
+          </>
+        )}
       </Example>
     </Section>
     <Section title="Reverse and vertical">

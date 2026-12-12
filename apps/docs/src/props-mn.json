@@ -1,4 +1,7 @@
 {
+  "Fetch one page. Keep this function stable and forward the signal to fetch.": "Нэг хуудас авна. Функцийн лавлагааг тогтвортой байлгаж, signal-ийг fetch рүү дамжуулна.",
+  "Delay before applying a typed filter, in milliseconds.": "Шүүлт хийхээс өмнө хүлээх хугацаа, миллисекундээр.",
+  "Rows per request.": "Нэг хүсэлтээр авах мөрийн тоо.",
   "\"HH:mm\" or \"HH:mm:ss\" (24-hour), or null.": "\"HH:mm\" эсвэл \"HH:mm:ss\" (24 цаг), эсвэл null.",
   "\"area\" (line with a soft fill, default), \"line\", or \"bar\" (one bar per value).": "\"area\" (зөөлөн дүүргэлттэй шугам, анхдагч), \"line\" эсвэл \"bar\" (утга бүрт нэг багана).",
   "\"auto\" says \"yesterday\", \"now\"; \"always\" says \"1 day ago\". Default \"auto\".": "\"auto\" нь \"yesterday\", \"now\" гэнэ; \"always\" нь \"1 day ago\" гэнэ. Анхдагч \"auto\".",
@@ -971,5 +974,8 @@
   "Scroll wheel and trackpad swipes move one slide at a time.": "Хулганы дугуй, trackpad-аар нэг нэг slide-аар шилжинэ.",
   "Position indicator under the slides. Default `\"dots\"` (`\"none\"` with `thumbnails`).": "Slide-уудын доорх байрлалын заагч. Анхдагч `\"dots\"` (`thumbnails`-тай үед `\"none\"`).",
   "Slides visible at once; fractions show a peek of the next one. `\"auto\"` keeps each slide's own width. Default 1.": "Нэг дор харагдах slide-ийн тоо; бутархай бол дараагийнх нь цухуйна. `\"auto\"` slide бүрийн өөрийн өргөнийг хадгална. Анхдагч 1.",
-  "Small previews under the slides, one per slide, that pick it when pressed.": "Slide-уудын доорх жижиг урьдчилсан зургууд, slide бүрт нэг, дарахад тэр slide-ийг сонгоно."
+  "Small previews under the slides, one per slide, that pick it when pressed.": "Slide-уудын доорх жижиг урьдчилсан зургууд, slide бүрт нэг, дарахад тэр slide-ийг сонгоно.",
+  "Category labels in display order. Each category has one value per series.": "Ангиллын нэрсийг харуулах дарааллаар өгнө. Ангилал бүр цуваа тус бүрд нэг утгатай.",
+  "A name and values for each series. Use null for gaps, color for a CSS color or slot 1–8, and type for CompositeChart.": "Цуваа бүрд нэр болон утгууд өгнө. Тасарсан хэсэгт null, color-д CSS өнгө эсвэл 1–8 дугаар, CompositeChart-д type өгнө.",
+  "Selected category index, starting at zero. Triggered by click, Enter or Space.": "Сонгосон ангиллын индекс тэгээс эхэлнэ. Дарах, Enter эсвэл Space товчоор идэвхжинэ."
 }

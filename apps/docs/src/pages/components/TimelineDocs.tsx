@@ -16,8 +16,15 @@ const order = [
 const TimelineDocs = () => (
   <div>
     <Section title="Basic Usage">
-      <Example code={`<Timeline items={[{ title: "Order placed", time: "9 Dec, 09:12" }, …]} />`}>
-        <Timeline items={order} className="w-80" />
+      <Example
+        playground="Timeline"
+        code={`<Timeline items={[{ title: "Order placed", time: "9 Dec, 09:12" }, …]} />`}
+      >
+        {(previewProps) => (
+          <>
+            <Timeline items={order} className="w-80" {...previewProps} />
+          </>
+        )}
       </Example>
     </Section>
     <Section title="Alternate sides">

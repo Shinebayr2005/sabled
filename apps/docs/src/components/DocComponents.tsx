@@ -1,3 +1,4 @@
+import { Button, Checkbox, Select } from "sabled";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import commonProps from "../common-props.json";
 import generatedProps from "../generated/props.json";
@@ -63,7 +64,13 @@ const CopyButton = ({ text, className = "" }: { text: string; className?: string
   };
 
   return (
-    <button type="button" onClick={copy} className={`${toolButton} ${className}`}>
+    <Button
+      variant="ghost"
+      size="sm"
+      type="button"
+      onClick={copy}
+      className={`${toolButton} ${className}`}
+    >
       {status === "copied" ? (
         <CheckIcon size={14} className="text-emerald-600 dark:text-emerald-400" />
       ) : (
@@ -76,7 +83,7 @@ const CopyButton = ({ text, className = "" }: { text: string; className?: string
             ? t("code.failed")
             : t("code.copy")}
       </span>
-    </button>
+    </Button>
   );
 };
 
@@ -98,7 +105,7 @@ export const CodeView = ({ code, framed }: { code: string; framed: boolean }) =>
     >
       <CopyButton
         text={trimmed}
-        className="absolute right-2 top-2 z-10 bg-sunken max-sm:w-7 max-sm:justify-center max-sm:px-0"
+        className="absolute! right-2 top-2 z-10 bg-sunken max-sm:w-7 max-sm:justify-center max-sm:px-0"
       />
       <div
         id={id}
@@ -117,7 +124,9 @@ export const CodeView = ({ code, framed }: { code: string; framed: boolean }) =>
       </div>
       {long && (
         <div className="flex justify-center border-t border-line py-1.5">
-          <button
+          <Button
+            variant="ghost"
+            size="sm"
             type="button"
             aria-expanded={expanded}
             aria-controls={id}
@@ -125,7 +134,7 @@ export const CodeView = ({ code, framed }: { code: string; framed: boolean }) =>
             className={toolButton}
           >
             {expanded ? t("code.showLess") : t("code.showAll", { n: lines })}
-          </button>
+          </Button>
         </div>
       )}
     </div>
@@ -146,7 +155,8 @@ export const CodeBlock = ({ code }: CodeBlockProps) => (
 );
 
 interface ExampleProps {
-  children: ReactNode;
+  playground?: string;
+  children: ReactNode | ((props: Record<string, string | boolean>) => ReactNode);
   /** Source shown under the preview. Omit for a preview on its own. */
   code?: string;
   /** Layout classes for the preview area, e.g. "flex flex-wrap gap-4". */
@@ -158,7 +168,41 @@ interface ExampleProps {
  * The canvas can be switched to the other theme on its own, which works
  * because a sabled app's dark mode is just a `dark` class on any ancestor.
  */
-export const Example = ({ children, code, className = "" }: ExampleProps) => {
+export const Example = ({ children, code, playground, className = "" }: ExampleProps) => {
+  const mn = useLang() === "mn";
+  const [narrow, setNarrow] = useState(false);
+  const [rtl, setRtl] = useState(false);
+  const [revision, reset] = useState(0);
+  const [values, setValues] = useState<Record<string, string | boolean>>({});
+  const tag = "<" + playground;
+  const controls =
+    typeof children === "function" && playground && code?.match(new RegExp(tag + "(?=[\\s/>])"))
+      ? ((generatedProps as Record<string, { name: string; type: string }[]>)[playground] ?? [])
+          .filter(
+            (p) =>
+              /^(size|color|variant|radius|bordered|disabled|compact|striped|orientation|placement|shadow|align|direction|fullWidth|clearable|readOnly|showValueLabel|animated|loop|vertical|gap|wrap|inverted|withBorder|underline)$/.test(
+                p.name,
+              ) &&
+              (p.type === "boolean" || /^"[^"]+"( \| "[^"]+")+$/.test(p.type)) &&
+              !new RegExp("\\s" + p.name + "(?:=|\\s|/|>)").test(code),
+          )
+          .slice(0, 4)
+      : [];
+  const attrs = Object.entries(values)
+    .map(
+      ([key, v]) => " " + key + "=" + (typeof v === "boolean" ? "{" + v + "}" : JSON.stringify(v)),
+    )
+    .join("");
+  const edited = attrs ? code?.replace(new RegExp(tag + "(?=[\\s/>])"), tag + attrs) : code;
+  const previewCode =
+    (narrow || rtl) && edited?.trimStart().startsWith("<")
+      ? "<div" +
+        (rtl ? ' dir="rtl"' : "") +
+        (narrow ? " style={{maxWidth: 320}}" : "") +
+        ">\n" +
+        edited +
+        "\n</div>"
+      : edited;
   const t = useT();
   const pageDark = usePageDark();
   const [flipped, setFlipped] = useState(false);
@@ -166,23 +210,87 @@ export const Example = ({ children, code, className = "" }: ExampleProps) => {
 
   return (
     <div className="my-5 overflow-hidden rounded-xl border border-line">
+      {playground && (
+        <div
+          role="group"
+          aria-label={t("playground.controls")}
+          className="flex flex-wrap items-center gap-3 border-b border-line bg-sunken/60 px-4 py-3 text-xs"
+        >
+          <span className="font-medium">{mn ? "Туршилт" : "Playground"}</span>
+          {controls.map((p) => {
+            const choices =
+              p.type === "boolean"
+                ? ["true", "false"]
+                : p.type.split(" | ").map((x) => x.slice(1, -1));
+            return (
+              <div className="w-36 max-w-full" key={p.name}>
+                <Select
+                  size="sm"
+                  label={p.name}
+                  value={String(values[p.name] ?? "__default")}
+                  options={[
+                    { label: mn ? "Анхны" : "Default", value: "__default" },
+                    ...choices.map((value) => ({ value, label: value })),
+                  ]}
+                  onValueChange={(value) => {
+                    const next = { ...values };
+                    if (value === "__default") delete next[p.name];
+                    else next[p.name] = p.type === "boolean" ? value === "true" : String(value);
+                    setValues(next);
+                  }}
+                />
+              </div>
+            );
+          })}
+          <Checkbox size="sm" checked={narrow} onValueChange={setNarrow}>
+            320 px
+          </Checkbox>
+          <Checkbox size="sm" checked={rtl} onValueChange={setRtl}>
+            RTL
+          </Checkbox>
+          <Button
+            variant="ghost"
+            size="sm"
+            type="button"
+            className="ml-auto text-accent-ink hover:underline"
+            onClick={() => {
+              setValues({});
+              setNarrow(false);
+              setRtl(false);
+              setFlipped(false);
+              reset(revision + 1);
+            }}
+          >
+            {t("playground.reset")}
+          </Button>
+        </div>
+      )}
       <div className={`${dark ? "dark" : ""} relative`} data-theme={dark ? "dark" : "light"}>
         <div className="preview-canvas relative px-5 py-8 sm:px-8 sm:py-10">
-          <button
-            type="button"
+          <Button
+            variant="ghost"
+            size="sm"
+            iconOnly
             onClick={() => setFlipped((f) => !f)}
             aria-label={dark ? t("example.light") : t("example.dark")}
             aria-pressed={flipped}
-            className="absolute right-2 top-2 inline-flex size-7 items-center justify-center rounded-md text-ink-faint transition-colors hover:bg-sunken hover:text-ink focus-visible:outline-2 focus-visible:outline-accent"
+            className="absolute! right-2 top-2 inline-flex size-7 items-center justify-center rounded-md text-ink-faint transition-colors hover:bg-sunken hover:text-ink focus-visible:outline-2 focus-visible:outline-accent"
           >
             {dark ? <SunIcon size={14} /> : <MoonIcon size={14} />}
-          </button>
-          <div className={className}>{children}</div>
+          </Button>
+          <div
+            key={revision}
+            dir={rtl ? "rtl" : undefined}
+            style={narrow ? { maxWidth: 320, marginInline: "auto" } : undefined}
+            className={className}
+          >
+            {typeof children === "function" ? children(values) : children}
+          </div>
         </div>
       </div>
-      {code && (
+      {previewCode && (
         <div className="border-t border-line">
-          <CodeView code={code} framed={false} />
+          <CodeView code={previewCode} framed={false} />
         </div>
       )}
     </div>

@@ -4,10 +4,18 @@ import { Example, PropTable, Section } from "../../components/DocComponents";
 const MarkDocs = () => (
   <div>
     <Section title="Basic Usage">
-      <Example className="max-w-md" code={`<p>Search results for <Mark>button</Mark></p>`}>
-        <p className="text-sm text-ink">
-          A <Mark>button</Mark> triggers an action; a link goes somewhere.
-        </p>
+      <Example
+        playground="Mark"
+        className="max-w-md"
+        code={`<p>Search results for <Mark>button</Mark></p>`}
+      >
+        {(previewProps) => (
+          <>
+            <p className="text-sm text-ink">
+              A <Mark {...previewProps}>button</Mark> triggers an action; a link goes somewhere.
+            </p>
+          </>
+        )}
       </Example>
     </Section>
 

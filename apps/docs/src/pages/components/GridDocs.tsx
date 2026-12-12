@@ -7,6 +7,7 @@ const GridDocs = () => (
   <div>
     <Section title="Basic Usage">
       <Example
+        playground="Grid"
         className="w-full"
         code={`<Grid cols={3} gap="sm">
   <Box>1</Box>
@@ -14,11 +15,15 @@ const GridDocs = () => (
   <Box>3</Box>
 </Grid>`}
       >
-        <Grid cols={3} gap="sm" className="w-full">
-          {[1, 2, 3].map((n) => (
-            <DemoBox key={n}>{n}</DemoBox>
-          ))}
-        </Grid>
+        {(previewProps) => (
+          <>
+            <Grid cols={3} gap="sm" className="w-full" {...previewProps}>
+              {[1, 2, 3].map((n) => (
+                <DemoBox key={n}>{n}</DemoBox>
+              ))}
+            </Grid>
+          </>
+        )}
       </Example>
     </Section>
 

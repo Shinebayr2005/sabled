@@ -113,6 +113,7 @@ const groupTitles: Record<string, string> = {
   Layout: "Байршил",
   Typography: "Типографи",
   Form: "Форм",
+  Charts: "График",
   "Data display": "Өгөгдөл харуулах",
   Navigation: "Навигаци",
   Feedback: "Хариу үйлдэл",
@@ -124,11 +125,15 @@ const pageTitles: Record<string, string> = {
   introduction: "Танилцуулга",
   installation: "Суулгах",
   theming: "Theme тохируулах",
+  blocks: "Бэлэн загварууд",
   migration: "1.0 руу шилжих",
 };
 
 /** Page descriptions by page id. */
 const pageDescriptions: Record<string, string> = {
+  blocks: "Хяналтын самбар, нэвтрэх маягт, тохиргооны кодыг хуулж ашиглаарай.",
+  "data-table":
+    "Серверээс хайх, эрэмбэлэх, мөр сонгох, хуудаслах, хүсэлтийг цуцлах боломжтой хүснэгт.",
   stack: "Хүүхдүүдийг багана эсвэл мөрөнд жигд зайтай, хүсвэл тусгаарлагчтай байрлуулна.",
   flex: "Чиглэл, зай, тэгшлэл, мөр шилжилтийн prop-уудтай flexbox container.",
   grid: "Responsive баганатай, багана эзлэх эсвэл алгасах зүйлстэй CSS grid.",
@@ -184,6 +189,10 @@ const pageDescriptions: Record<string, string> = {
   fieldset: "Нэг дор идэвхгүй болгож болох гарчигтай талбаруудын бүлэг.",
   "input-group": "Input, нэмэлт, select, товчнуудыг нэг мөр болгон нэгтгэнэ.",
   "stat-card": "Том тоо, өөрчлөлт, хандлагатай KPI хавтан.",
+  "line-chart": "Олон цувааны өөрчлөлтийг шугамаар харьцуулна.",
+  "area-chart": "Хэмжээний өөрчлөлтийг будсан талбайгаар харуулна.",
+  "bar-chart": "Эерэг болон сөрөг утгуудыг бүлэг баганаар харьцуулна.",
+  "composite-chart": "Багана, шугам, талбайг нэг тэнхлэгт хослуулна.",
   sparkline: "Хүснэгт, текст, card-д зориулсан жижиг хандлагын шугам.",
   "bar-list": "Шошготой эрэмбэлсэн хэвтээ мөрнүүд: шилдэг хуудас, улсууд.",
   "donut-chart": "Бүхэл зүйлийн хэсгүүдийг legend болон өгөгдлийн хүснэгттэй цагираг хэлбэрээр.",
@@ -544,6 +553,13 @@ const headings: Record<string, string> = {
   Orientation: "Чиглэл",
   Validation: "Шалгалт",
   Sorting: "Эрэмбэлэх",
+  "Keyboard navigation": "Гараар удирдах",
+  Changelog: "Хувилбарын өөрчлөлт",
+  "Server requests": "Серверийн хүсэлт",
+  Dashboard: "Хяналтын самбар",
+  "Sign in": "Нэвтрэх",
+  Settings: "Тохиргоо",
+  "Order approval": "Захиалга батлах",
   Selection: "Сонголт",
 };
 

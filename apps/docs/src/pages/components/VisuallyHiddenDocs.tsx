@@ -11,14 +11,19 @@ const VisuallyHiddenDocs = () => (
         </Tx>
       </p>
       <Example
+        playground="VisuallyHidden"
         code={`<Button isIconOnly>
   <TrashIcon />
   <VisuallyHidden>Delete file</VisuallyHidden>
 </Button>`}
       >
-        <Button variant="flat">
-          🗑<VisuallyHidden>Delete file</VisuallyHidden>
-        </Button>
+        {(previewProps) => (
+          <>
+            <Button variant="flat">
+              🗑<VisuallyHidden {...previewProps}>Delete file</VisuallyHidden>
+            </Button>
+          </>
+        )}
       </Example>
     </Section>
 

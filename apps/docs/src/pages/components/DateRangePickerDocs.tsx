@@ -22,17 +22,22 @@ const DateRangePickerDocs = () => {
           </Tx>
         </p>
         <Example
+          playground="DateRangePicker"
           className="w-full max-w-sm"
           code={`const [range, setRange] = useState<DateRange | null>(null);
 
 <DateRangePicker label="Stay" value={range} onValueChange={setRange} />`}
         >
-          <div className="flex w-full flex-col gap-2">
-            <DateRangePicker label="Stay" value={r} onValueChange={setR} />
-            <span className="text-sm text-ink-muted">
-              Value: {r ? `${r.start.toDateString()} → ${r.end.toDateString()}` : "null"}
-            </span>
-          </div>
+          {(previewProps) => (
+            <>
+              <div className="flex w-full flex-col gap-2">
+                <DateRangePicker label="Stay" value={r} onValueChange={setR} {...previewProps} />
+                <span className="text-sm text-ink-muted">
+                  Value: {r ? `${r.start.toDateString()} → ${r.end.toDateString()}` : "null"}
+                </span>
+              </div>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="Presets">

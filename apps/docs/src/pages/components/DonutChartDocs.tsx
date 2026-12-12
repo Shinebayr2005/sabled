@@ -22,33 +22,39 @@ const DonutChartDocs = () => (
         </Tx>
       </p>
       <Example
+        playground="DonutChart"
         className="w-full"
         code={`<DonutChart aria-label="Traffic by source" data={[{ name: "Search", value: 4800 }, …]} />`}
       >
-        <div className="flex flex-wrap gap-10">
-          <DonutChart
-            aria-label="Traffic by source"
-            data={[
-              { name: "Search", value: 4800 },
-              { name: "Direct", value: 3100 },
-              { name: "Social", value: 1900 },
-              { name: "Referral", value: 1200 },
-              { name: "Email", value: 600 },
-            ]}
-          />
-          <DonutChart
-            aria-label="Budget"
-            variant="pie"
-            size={120}
-            legend="bottom"
-            format={(v) => `₮${(v / 1000).toFixed(0)}k`}
-            data={[
-              { name: "Rent", value: 900000 },
-              { name: "Food", value: 450000 },
-              { name: "Transport", value: 150000 },
-            ]}
-          />
-        </div>
+        {(previewProps) => (
+          <>
+            <div className="flex flex-wrap gap-10">
+              <DonutChart
+                aria-label="Traffic by source"
+                data={[
+                  { name: "Search", value: 4800 },
+                  { name: "Direct", value: 3100 },
+                  { name: "Social", value: 1900 },
+                  { name: "Referral", value: 1200 },
+                  { name: "Email", value: 600 },
+                ]}
+                {...previewProps}
+              />
+              <DonutChart
+                aria-label="Budget"
+                variant="pie"
+                size={120}
+                legend="bottom"
+                format={(v) => `₮${(v / 1000).toFixed(0)}k`}
+                data={[
+                  { name: "Rent", value: 900000 },
+                  { name: "Food", value: 450000 },
+                  { name: "Transport", value: 150000 },
+                ]}
+              />
+            </div>
+          </>
+        )}
       </Example>
     </Section>
     <Section title="Variants and palettes">

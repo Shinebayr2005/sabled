@@ -23,22 +23,29 @@ const PortalDocs = () => {
             server.
           </Tx>
         </p>
-        <Example code={`<Portal>\n  <div className="fixed bottom-4 right-4">…</div>\n</Portal>`}>
-          <div className="h-24 overflow-hidden rounded-xl border border-line p-4">
-            <Button size="sm" onClick={() => setOn(!on)}>
-              {on ? "Remove" : "Add"} a corner note
-            </Button>
-            {on && (
-              <Portal>
-                <div
-                  role="status"
-                  className="fixed end-4 bottom-4 z-50 rounded-xl bg-default-900 px-4 py-3 text-sm text-default-50 shadow-lg"
-                >
-                  I live in document.body, not in the clipped box.
-                </div>
-              </Portal>
-            )}
-          </div>
+        <Example
+          playground="Portal"
+          code={`<Portal>\n  <div className="fixed bottom-4 right-4">…</div>\n</Portal>`}
+        >
+          {(previewProps) => (
+            <>
+              <div className="h-24 overflow-hidden rounded-xl border border-line p-4">
+                <Button size="sm" onClick={() => setOn(!on)}>
+                  {on ? "Remove" : "Add"} a corner note
+                </Button>
+                {on && (
+                  <Portal {...previewProps}>
+                    <div
+                      role="status"
+                      className="fixed end-4 bottom-4 z-50 rounded-xl bg-default-900 px-4 py-3 text-sm text-default-50 shadow-lg"
+                    >
+                      I live in document.body, not in the clipped box.
+                    </div>
+                  </Portal>
+                )}
+              </div>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="API Reference">

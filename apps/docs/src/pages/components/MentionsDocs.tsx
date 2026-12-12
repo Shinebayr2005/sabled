@@ -26,10 +26,20 @@ const MentionsDocs = () => (
         </Tx>
       </p>
       <Example
+        playground="Mentions"
         className="w-full max-w-md"
         code={`<Mentions label="Comment" options={people} placeholder="Write a comment…" />`}
       >
-        <Mentions label="Comment" options={people} placeholder="Write a comment, try @sa" />
+        {(previewProps) => (
+          <>
+            <Mentions
+              label="Comment"
+              options={people}
+              placeholder="Write a comment, try @sa"
+              {...previewProps}
+            />
+          </>
+        )}
       </Example>
     </Section>
     <Section title="Several triggers">

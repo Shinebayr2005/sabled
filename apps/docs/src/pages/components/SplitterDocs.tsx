@@ -24,22 +24,27 @@ const SplitterDocs = () => {
           </Tx>
         </p>
         <Example
+          playground="Splitter"
           className="w-full"
           code={`<Splitter className="h-56">
   <SplitterPanel defaultSize={30} min={20}>Files</SplitterPanel>
   <SplitterPanel>Editor</SplitterPanel>
 </Splitter>`}
         >
-          <div className="h-56 w-full overflow-hidden rounded-lg border border-line">
-            <Splitter>
-              <SplitterPanel defaultSize={30} min={20}>
-                <Pane>Files</Pane>
-              </SplitterPanel>
-              <SplitterPanel>
-                <Pane>Editor</Pane>
-              </SplitterPanel>
-            </Splitter>
-          </div>
+          {(previewProps) => (
+            <>
+              <div className="h-56 w-full overflow-hidden rounded-lg border border-line">
+                <Splitter {...previewProps}>
+                  <SplitterPanel defaultSize={30} min={20}>
+                    <Pane>Files</Pane>
+                  </SplitterPanel>
+                  <SplitterPanel>
+                    <Pane>Editor</Pane>
+                  </SplitterPanel>
+                </Splitter>
+              </div>
+            </>
+          )}
         </Example>
       </Section>
 

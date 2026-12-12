@@ -148,7 +148,7 @@ const HooksDocs = () => (
       <CodeBlock code={`import { useDisclosure, useHotkeys } from "sabled/hooks";`} />
     </Section>
     <Section title="useDisclosure">
-      <Example code={`const [opened, { open, close }] = useDisclosure();`}>
+      <Example playground="Hooks" code={`const [opened, { open, close }] = useDisclosure();`}>
         <DisclosureDemo />
       </Example>
     </Section>

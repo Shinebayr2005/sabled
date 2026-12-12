@@ -5,8 +5,12 @@ import { Tx } from "../../Tx";
 const KbdDocs = () => (
   <div>
     <Section title="Basic Usage">
-      <Example code={`<Kbd>Esc</Kbd>`}>
-        <Kbd>Esc</Kbd>
+      <Example playground="Kbd" code={`<Kbd>Esc</Kbd>`}>
+        {(previewProps) => (
+          <>
+            <Kbd {...previewProps}>Esc</Kbd>
+          </>
+        )}
       </Example>
     </Section>
 

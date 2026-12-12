@@ -54,21 +54,27 @@ const MenuDocs = () => {
           </Tx>
         </p>
         <Example
+          playground="Menu"
           code={`<Menu items={items} selectedKey={key} onSelectedKeyChange={setKey} collapsed={collapsed} />`}
         >
-          <div className="flex flex-col gap-4">
-            <Switch checked={collapsed} onValueChange={setCollapsed}>
-              Collapsed
-            </Switch>
-            <div className="w-64 rounded-xl border border-line p-2">
-              <Menu
-                items={items}
-                selectedKey={sel}
-                onSelectedKeyChange={setSel}
-                collapsed={collapsed}
-              />
-            </div>
-          </div>
+          {(previewProps) => (
+            <>
+              <div className="flex flex-col gap-4">
+                <Switch checked={collapsed} onValueChange={setCollapsed}>
+                  Collapsed
+                </Switch>
+                <div className="w-64 rounded-xl border border-line p-2">
+                  <Menu
+                    items={items}
+                    selectedKey={sel}
+                    onSelectedKeyChange={setSel}
+                    collapsed={collapsed}
+                    {...previewProps}
+                  />
+                </div>
+              </div>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="API Reference">

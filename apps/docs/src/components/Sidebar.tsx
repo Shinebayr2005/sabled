@@ -1,3 +1,4 @@
+import { Button } from "sabled";
 import { useEffect, useRef } from "react";
 import { groups } from "../nav";
 import { Link } from "./Link";
@@ -97,14 +98,16 @@ const Sidebar = ({ path, open, onClose }: SidebarProps) => {
         >
           <div className="flex h-(--header-h) shrink-0 items-center justify-between border-b border-line px-4">
             <Logo />
-            <button
-              type="button"
+            <Button
+              variant="ghost"
+              size="sm"
+              iconOnly
               onClick={onClose}
               aria-label={t("nav.close")}
               className={`${iconButton} -mr-2`}
             >
               <CloseIcon size={18} />
-            </button>
+            </Button>
           </div>
           <div className="flex-1 overflow-y-auto overscroll-contain px-3 pt-6">
             <NavList path={path} onNavigate={onClose} />

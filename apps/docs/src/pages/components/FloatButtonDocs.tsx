@@ -29,12 +29,22 @@ const FloatButtonDocs = () => (
         </Tx>
       </p>
       <Example
+        playground="FloatButton"
         className={frame}
         code={`<FloatButton icon={<ChatIcon />} aria-label="Chat, 3 unread" badge={3} />
 <FloatButton icon={<HelpIcon />} aria-label="Help" color="default" position="bottom-start" />`}
       >
-        <FloatButton icon={<Chat />} aria-label="Chat, 3 unread" badge={3} />
-        <FloatButton icon={<Help />} aria-label="Help" color="default" position="bottom-start" />
+        {(previewProps) => (
+          <>
+            <FloatButton icon={<Chat />} aria-label="Chat, 3 unread" badge={3} {...previewProps} />
+            <FloatButton
+              icon={<Help />}
+              aria-label="Help"
+              color="default"
+              position="bottom-start"
+            />
+          </>
+        )}
       </Example>
     </Section>
     <Section title="Shapes">

@@ -109,26 +109,21 @@ const SpinnerDocs = () => {
 
       <Section title="Usage with Button">
         <Example
-          code={`<button disabled className="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg">
-  <Spinner size="sm" color="default" className="text-white" />
-  <span>Loading...</span>
-</button>`}
+          code={`<Button color="primary" disabled startContent={<Spinner size="sm" className="text-white" />}>
+  Loading...
+</Button>`}
         >
-          <div className="flex items-center gap-4">
-            <button
-              className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg disabled:opacity-70"
+          <div className="flex flex-wrap items-center gap-4">
+            <Button
+              color="primary"
               disabled
+              startContent={<Spinner size="sm" className="text-white" />}
             >
-              <Spinner size="sm" color="default" className="text-white" />
-              <span>Loading...</span>
-            </button>
-            <button
-              className="inline-flex items-center gap-2 px-4 py-2 bg-sunken text-ink rounded-lg disabled:opacity-70"
-              disabled
-            >
-              <Spinner size="sm" />
-              <span>Processing</span>
-            </button>
+              Loading...
+            </Button>
+            <Button variant="flat" disabled startContent={<Spinner size="sm" />}>
+              Processing
+            </Button>
           </div>
         </Example>
       </Section>

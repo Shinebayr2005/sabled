@@ -20,11 +20,18 @@ const QRCodeDocs = () => {
             Encoded in the browser with no dependencies, drawn as one SVG path. Unicode text works.
           </Tx>
         </p>
-        <Example code={`<QRCode value="https://github.com/Shinebayr2005/sabled" />`}>
-          <div className="flex flex-wrap items-center gap-6">
-            <QRCode value={v || " "} />
-            <Input label="Value" value={v} onValueChange={setV} className="w-72" />
-          </div>
+        <Example
+          playground="QRCode"
+          code={`<QRCode value="https://github.com/Shinebayr2005/sabled" />`}
+        >
+          {(previewProps) => (
+            <>
+              <div className="flex flex-wrap items-center gap-6">
+                <QRCode value={v || " "} {...previewProps} />
+                <Input label="Value" value={v} onValueChange={setV} className="w-72" />
+              </div>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="Colours, levels and a logo">

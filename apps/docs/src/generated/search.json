@@ -1,5 +1,27 @@
 {
+  "blocks": [
+    {
+      "title": "Dashboard",
+      "id": "dashboard"
+    },
+    {
+      "title": "Sign in",
+      "id": "sign-in"
+    },
+    {
+      "title": "Settings",
+      "id": "settings"
+    },
+    {
+      "title": "React Hook Form + Zod",
+      "id": "react-hook-form-zod"
+    }
+  ],
   "installation": [
+    {
+      "title": "1.0 preview",
+      "id": "1-0-preview"
+    },
     {
       "title": "Requirements",
       "id": "requirements"
@@ -15,6 +37,10 @@
     {
       "title": "Install via pnpm",
       "id": "install-via-pnpm"
+    },
+    {
+      "title": "Vite",
+      "id": "vite"
     },
     {
       "title": "Usage",
@@ -43,6 +69,10 @@
       "id": "try-it"
     },
     {
+      "title": "Keyboard navigation",
+      "id": "keyboard-navigation"
+    },
+    {
       "title": "Principles",
       "id": "principles"
     },
@@ -51,8 +81,11 @@
       "id": "components"
     }
   ],
-  "landing": [],
   "migration": [
+    {
+      "title": "Changelog",
+      "id": "changelog"
+    },
     {
       "title": "What changes in 1.0",
       "id": "what-changes-in-1-0"
@@ -140,7 +173,7 @@
       "id": "api-reference"
     }
   ],
-  "alertdialog": [
+  "alert-dialog": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -194,7 +227,7 @@
       "id": "api-reference"
     }
   ],
-  "angleslider": [
+  "angle-slider": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -208,7 +241,7 @@
       "id": "api-reference"
     }
   ],
-  "appshell": [
+  "app-shell": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -218,7 +251,21 @@
       "id": "api-reference"
     }
   ],
-  "aspectratio": [
+  "area-chart": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "aspect-ratio": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -326,7 +373,21 @@
       "id": "api-reference"
     }
   ],
-  "barlist": [
+  "bar-chart": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "bar-list": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -556,7 +617,7 @@
       "id": "api-reference"
     }
   ],
-  "checkboxcard": [
+  "checkbox-card": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -657,7 +718,7 @@
       "id": "api-reference"
     }
   ],
-  "chipgroup": [
+  "chip-group": [
     {
       "title": "Multiple",
       "id": "multiple"
@@ -671,7 +732,7 @@
       "id": "api-reference"
     }
   ],
-  "circularprogress": [
+  "circular-progress": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -685,7 +746,7 @@
       "id": "api-reference"
     }
   ],
-  "clickoutside": [
+  "click-outside": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -695,7 +756,7 @@
       "id": "api-reference"
     }
   ],
-  "closebutton": [
+  "close-button": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -747,7 +808,7 @@
       "id": "api-reference"
     }
   ],
-  "colorpicker": [
+  "color-picker": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -783,7 +844,7 @@
       "id": "api-reference"
     }
   ],
-  "commandpalette": [
+  "command-palette": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -791,6 +852,20 @@
     {
       "title": "Shortcuts in one area",
       "id": "shortcuts-in-one-area"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "composite-chart": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
     },
     {
       "title": "API Reference",
@@ -853,7 +928,7 @@
       "id": "api-reference"
     }
   ],
-  "contextmenu": [
+  "context-menu": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -863,7 +938,7 @@
       "id": "api-reference"
     }
   ],
-  "copybutton": [
+  "copy-button": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -881,7 +956,25 @@
       "id": "api-reference"
     }
   ],
-  "datepicker": [
+  "data-table": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "Column layout & bulk actions",
+      "id": "column-layout-bulk-actions"
+    },
+    {
+      "title": "Server requests",
+      "id": "server-requests"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "date-picker": [
     {
       "title": "Playground",
       "id": "playground"
@@ -919,7 +1012,7 @@
       "id": "api-reference"
     }
   ],
-  "daterangepicker": [
+  "date-range-picker": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -937,7 +1030,7 @@
       "id": "api-reference"
     }
   ],
-  "datetimepicker": [
+  "date-time-picker": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -995,7 +1088,7 @@
       "id": "api-reference"
     }
   ],
-  "donutchart": [
+  "donut-chart": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -1119,7 +1212,7 @@
       "id": "api-reference"
     }
   ],
-  "errorboundary": [
+  "error-boundary": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -1129,7 +1222,7 @@
       "id": "api-reference"
     }
   ],
-  "eventcalendar": [
+  "event-calendar": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -1157,7 +1250,7 @@
       "id": "api-reference"
     }
   ],
-  "filebutton": [
+  "file-button": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -1189,7 +1282,7 @@
       "id": "api-reference"
     }
   ],
-  "floatbutton": [
+  "float-button": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -1211,7 +1304,7 @@
       "id": "api-reference"
     }
   ],
-  "focustrap": [
+  "focus-trap": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -1337,7 +1430,7 @@
       "id": "all-hooks"
     }
   ],
-  "hovercard": [
+  "hover-card": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -1369,7 +1462,7 @@
       "id": "api-reference"
     }
   ],
-  "infinitescroll": [
+  "infinite-scroll": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -1445,7 +1538,7 @@
       "id": "api-reference"
     }
   ],
-  "inputgroup": [
+  "input-group": [
     {
       "title": "Addons",
       "id": "addons"
@@ -1471,6 +1564,20 @@
     {
       "title": "Sizes",
       "id": "sizes"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "line-chart": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
     },
     {
       "title": "API Reference",
@@ -1527,7 +1634,7 @@
       "parent": "API Reference"
     }
   ],
-  "loadingoverlay": [
+  "loading-overlay": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -1719,7 +1826,7 @@
       "id": "api-reference"
     }
   ],
-  "monthpicker": [
+  "month-picker": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -1743,7 +1850,7 @@
       "id": "api-reference"
     }
   ],
-  "navlink": [
+  "nav-link": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -1787,7 +1894,7 @@
       "id": "api-reference"
     }
   ],
-  "numberformatter": [
+  "number-formatter": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -1797,7 +1904,7 @@
       "id": "api-reference"
     }
   ],
-  "numberinput": [
+  "number-input": [
     {
       "title": "Playground",
       "id": "playground"
@@ -1889,7 +1996,7 @@
       "id": "api-reference"
     }
   ],
-  "pininput": [
+  "pin-input": [
     {
       "title": "Playground",
       "id": "playground"
@@ -1995,7 +2102,7 @@
       "id": "api-reference"
     }
   ],
-  "qrcode": [
+  "qr-code": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -2009,7 +2116,7 @@
       "id": "api-reference"
     }
   ],
-  "radiocard": [
+  "radio-card": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -2089,7 +2196,7 @@
       "id": "api-reference"
     }
   ],
-  "relativetime": [
+  "relative-time": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -2113,7 +2220,7 @@
       "id": "api-reference"
     }
   ],
-  "scrollarea": [
+  "scroll-area": [
     {
       "title": "Playground",
       "id": "playground"
@@ -2127,7 +2234,7 @@
       "id": "api-reference"
     }
   ],
-  "searchinput": [
+  "search-input": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -2141,7 +2248,7 @@
       "id": "api-reference"
     }
   ],
-  "segmentedcontrol": [
+  "segmented-control": [
     {
       "title": "Playground",
       "id": "playground"
@@ -2248,7 +2355,7 @@
       "id": "api-reference"
     }
   ],
-  "signaturepad": [
+  "signature-pad": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -2318,7 +2425,7 @@
       "id": "api-reference"
     }
   ],
-  "sortablelist": [
+  "sortable-list": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -2458,7 +2565,7 @@
       "id": "api-reference"
     }
   ],
-  "statcard": [
+  "stat-card": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -2600,6 +2707,10 @@
     {
       "title": "API Reference",
       "id": "api-reference"
+    },
+    {
+      "title": "Order approval",
+      "id": "order-approval"
     }
   ],
   "tabs": [
@@ -2640,7 +2751,7 @@
       "id": "api-reference"
     }
   ],
-  "tagsinput": [
+  "tags-input": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -2721,7 +2832,7 @@
       "id": "api-reference"
     }
   ],
-  "themetoggle": [
+  "theme-toggle": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -2749,7 +2860,7 @@
       "id": "api-reference"
     }
   ],
-  "timepicker": [
+  "time-picker": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -2785,7 +2896,7 @@
       "id": "api-reference"
     }
   ],
-  "togglegroup": [
+  "toggle-group": [
     {
       "title": "Single",
       "id": "single"
@@ -2927,7 +3038,7 @@
       "id": "api-reference"
     }
   ],
-  "treeselect": [
+  "tree-select": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -2985,7 +3096,7 @@
       "id": "api-reference"
     }
   ],
-  "virtuallist": [
+  "virtual-list": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -2995,7 +3106,7 @@
       "id": "api-reference"
     }
   ],
-  "visuallyhidden": [
+  "visually-hidden": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -3022,6 +3133,5 @@
       "title": "API Reference",
       "id": "api-reference"
     }
-  ],
-  "_demo": []
+  ]
 }

@@ -6,13 +6,18 @@ const CopyButtonDocs = () => (
   <div>
     <Section title="Basic Usage">
       <Example
+        playground="CopyButton"
         className="flex items-center gap-3"
         code={`<CopyButton value="npm install sabled" />
 <CopyButton value="npm install sabled" variant="outlined" showLabel />`}
       >
-        <CopyButton value="npm install sabled" />
-        <CopyButton value="npm install sabled" variant="flat" />
-        <CopyButton value="npm install sabled" variant="outlined" showLabel />
+        {(previewProps) => (
+          <>
+            <CopyButton value="npm install sabled" {...previewProps} />
+            <CopyButton value="npm install sabled" variant="flat" />
+            <CopyButton value="npm install sabled" variant="outlined" showLabel />
+          </>
+        )}
       </Example>
     </Section>
     <Section title="Inside a field">

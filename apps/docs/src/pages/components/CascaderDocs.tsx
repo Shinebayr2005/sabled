@@ -43,10 +43,20 @@ const CascaderDocs = () => (
         </Tx>
       </p>
       <Example
+        playground="Cascader"
         className="w-full max-w-xs"
         code={`<Cascader label="Address" options={places} placeholder="City / district / khoroo" />`}
       >
-        <Cascader label="Address" options={places} placeholder="City / district / khoroo" />
+        {(previewProps) => (
+          <>
+            <Cascader
+              label="Address"
+              options={places}
+              placeholder="City / district / khoroo"
+              {...previewProps}
+            />
+          </>
+        )}
       </Example>
     </Section>
     <Section title="Hover and pick any level">

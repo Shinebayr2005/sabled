@@ -1,4 +1,5 @@
-import { useId, useMemo, useState, type ComponentType, type ReactNode } from "react";
+import { Button, Input, Select, Switch } from "sabled";
+import { useMemo, useState, type ComponentType, type ReactNode } from "react";
 import generatedProps from "../generated/props.json";
 import { usePageDark } from "../theme";
 import { CodeView } from "./DocComponents";
@@ -55,7 +56,7 @@ const attr = (name: string, value: Value, fallback: Value) => {
   if (value === undefined || value === "" || value === fallback) return null;
   if (value === true) return name;
   if (value === false) return `${name}={false}`;
-  return `${name}="${value}"`;
+  return /["&<>\n]/.test(value) ? `${name}={${JSON.stringify(value)}}` : `${name}="${value}"`;
 };
 
 /** `fn({ a: "x", b: true })` for imperative APIs such as confirm(). */
@@ -139,9 +140,6 @@ interface PlaygroundProps {
   tag?: string;
 }
 
-const segBase =
-  "h-7 rounded-md px-2 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent";
-
 /**
  * Live props playground: change a control, the preview and its code update.
  * Controls come from the component's TypeScript types (props.json), so a new
@@ -175,7 +173,6 @@ export const Playground = ({
   const pageDark = usePageDark();
   const [flipped, setFlipped] = useState(false);
   const dark = flipped ? !pageDark : pageDark;
-  const id = useId();
 
   const set = (name: string, value: Value) => setValues((v) => ({ ...v, [name]: value }));
   const live: Record<string, unknown> = { ...fixedProps };
@@ -183,7 +180,15 @@ export const Playground = ({
 
   const code = call
     ? toCall(call, values, controls, fixedCode)
-    : toCode(tag ?? of, values, controls, text ?? childrenCode, fixedCode);
+    : toCode(
+        tag ?? of,
+        values,
+        controls,
+        text !== undefined && /[<>{}&\n]/.test(text)
+          ? "{" + JSON.stringify(text) + "}"
+          : (text ?? childrenCode),
+        fixedCode,
+      );
   if (text !== undefined) live.children = text;
 
   return (
@@ -194,15 +199,17 @@ export const Playground = ({
           data-theme={dark ? "dark" : "light"}
         >
           <div className="preview-canvas relative flex min-h-56 flex-1 items-center justify-center px-5 py-10 sm:px-8">
-            <button
-              type="button"
+            <Button
+              variant="ghost"
+              size="sm"
+              iconOnly
               onClick={() => setFlipped((f) => !f)}
               aria-label={dark ? t("example.light") : t("example.dark")}
               aria-pressed={flipped}
-              className="absolute right-2 top-2 inline-flex size-7 items-center justify-center rounded-md text-ink-faint transition-colors hover:bg-sunken hover:text-ink focus-visible:outline-2 focus-visible:outline-accent"
+              className="absolute! right-2 top-2 inline-flex size-7 items-center justify-center rounded-md text-ink-faint transition-colors hover:bg-sunken hover:text-ink focus-visible:outline-2 focus-visible:outline-accent"
             >
               {dark ? <SunIcon size={14} /> : <MoonIcon size={14} />}
-            </button>
+            </Button>
             {frame(<Component {...live} />)}
           </div>
         </div>
@@ -213,76 +220,45 @@ export const Playground = ({
           className="flex flex-col gap-4 border-t border-line bg-panel p-4 lg:max-h-[28rem] lg:overflow-y-auto lg:border-l lg:border-t-0"
         >
           {text !== undefined && (
-            <label className="flex flex-col gap-1.5">
-              <span className="font-mono text-xs text-ink-muted">children</span>
-              <input
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-                className="h-8 rounded-md border border-line bg-canvas px-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-accent"
-              />
-            </label>
+            <Input label="children" size="sm" value={text} onValueChange={setText} />
           )}
           {controls.map((c) => {
-            const labelId = `${id}-${c.name}`;
             if (c.kind === "boolean")
               return (
-                <label key={c.name} className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-xs text-ink-muted">{c.name}</span>
-                  <input
-                    type="checkbox"
-                    role="switch"
-                    checked={!!values[c.name]}
-                    onChange={(e) => set(c.name, e.target.checked)}
-                    className="peer sr-only"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="relative h-5 w-9 shrink-0 rounded-full bg-line-strong transition-colors peer-checked:bg-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent after:absolute after:left-0.5 after:top-0.5 after:size-4 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-4"
-                  />
-                </label>
+                <Switch
+                  key={c.name}
+                  size="sm"
+                  checked={!!values[c.name]}
+                  onValueChange={(v) => set(c.name, v)}
+                >
+                  <span className="font-mono text-xs">{c.name}</span>
+                </Switch>
               );
+            const value = String(values[c.name] ?? "");
             if (c.kind === "enum")
               return (
-                <div
+                <Select
                   key={c.name}
-                  role="radiogroup"
-                  aria-labelledby={labelId}
-                  className="flex flex-col gap-1.5"
-                >
-                  <span id={labelId} className="font-mono text-xs text-ink-muted">
-                    {c.name}
-                  </span>
-                  <div className="flex flex-wrap gap-1">
-                    {c.options.map((o) => {
-                      const on = values[c.name] === o;
-                      return (
-                        <button
-                          key={o}
-                          type="button"
-                          role="radio"
-                          aria-checked={on}
-                          onClick={() => set(c.name, o)}
-                          className={`${segBase} ${on ? "bg-accent-soft text-accent-ink" : "text-ink-muted hover:bg-sunken hover:text-ink"}`}
-                        >
-                          {o}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
+                  size="sm"
+                  label={c.name}
+                  value={value}
+                  options={c.options.map((option) => ({ value: option, label: option }))}
+                  onValueChange={(v) => set(c.name, String(v))}
+                />
               );
             return (
-              <label key={c.name} className="flex flex-col gap-1.5">
-                <span className="font-mono text-xs text-ink-muted">{c.name}</span>
-                <input
-                  value={(values[c.name] as string) ?? ""}
-                  onChange={(e) => set(c.name, e.target.value)}
-                  className="h-8 rounded-md border border-line bg-canvas px-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-accent"
-                />
-              </label>
+              <Input
+                key={c.name}
+                label={c.name}
+                size="sm"
+                value={value}
+                onValueChange={(v) => set(c.name, v)}
+              />
             );
           })}
-          <button
+          <Button
+            variant="ghost"
+            size="sm"
             type="button"
             onClick={() => {
               const v: Record<string, Value> = {};
@@ -290,10 +266,10 @@ export const Playground = ({
               setValues(v);
               setText(children);
             }}
-            className={`${segBase} self-start text-ink-muted hover:bg-sunken hover:text-ink`}
+            className="self-start"
           >
             {t("playground.reset")}
-          </button>
+          </Button>
         </form>
       </div>
       <div className="border-t border-line">

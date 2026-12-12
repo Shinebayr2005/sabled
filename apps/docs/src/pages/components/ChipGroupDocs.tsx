@@ -8,19 +8,25 @@ const ChipGroupDocs = () => {
     <div>
       <Section title="Multiple">
         <Example
+          playground="ChipGroup"
           className="flex flex-col items-start gap-3"
           code={`const [tags, setTags] = useState(["React"]);
 
 <ChipGroup multiple options={["React", "Vue", "Svelte", "Solid", "Angular"]} value={tags} onValueChange={setTags} />`}
         >
-          <ChipGroup
-            aria-label="Frameworks"
-            multiple
-            options={["React", "Vue", "Svelte", "Solid", "Angular"]}
-            value={tags}
-            onValueChange={setTags}
-          />
-          <span className="text-sm text-ink-muted">Selected: {tags.join(", ") || "none"}</span>
+          {(previewProps) => (
+            <>
+              <ChipGroup
+                aria-label="Frameworks"
+                multiple
+                options={["React", "Vue", "Svelte", "Solid", "Angular"]}
+                value={tags}
+                onValueChange={setTags}
+                {...previewProps}
+              />
+              <span className="text-sm text-ink-muted">Selected: {tags.join(", ") || "none"}</span>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="Single, outlined">

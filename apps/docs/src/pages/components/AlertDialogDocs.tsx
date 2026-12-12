@@ -25,25 +25,31 @@ const AlertDialogDocs = () => {
           </Tx>
         </p>
         <Example
+          playground="AlertDialog"
           code={`<AlertDialog open={open} onOpenChange={setOpen} type="danger" title="Delete project?" content="…" confirmText="Delete" onConfirm={remove} />`}
         >
-          <div className="flex items-center gap-4">
-            <Button color="danger" variant="flat" onClick={() => setOpen(true)}>
-              Delete project
-            </Button>
-            <span className="text-sm text-ink-muted">Last: {last}</span>
-            <AlertDialog
-              open={open}
-              onOpenChange={setOpen}
-              type="danger"
-              title="Delete project?"
-              content="All 24 files and their history will be removed for everyone."
-              confirmText="Delete"
-              confirmColor="danger"
-              onConfirm={() => setLast("deleted")}
-              onCancel={() => setLast("cancelled")}
-            />
-          </div>
+          {(previewProps) => (
+            <>
+              <div className="flex items-center gap-4">
+                <Button color="danger" variant="flat" onClick={() => setOpen(true)}>
+                  Delete project
+                </Button>
+                <span className="text-sm text-ink-muted">Last: {last}</span>
+                <AlertDialog
+                  open={open}
+                  onOpenChange={setOpen}
+                  type="danger"
+                  title="Delete project?"
+                  content="All 24 files and their history will be removed for everyone."
+                  confirmText="Delete"
+                  confirmColor="danger"
+                  onConfirm={() => setLast("deleted")}
+                  onCancel={() => setLast("cancelled")}
+                  {...previewProps}
+                />
+              </div>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="API Reference">

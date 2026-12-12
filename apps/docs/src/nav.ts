@@ -34,6 +34,7 @@ const c = (
   path: `/components/${id}`,
   description,
   component,
+  importName: id === "confirm" || id === "message" ? id : undefined,
   source: `packages/sabled/src/components/${id}`,
   Page: lazy(load),
 });
@@ -64,6 +65,13 @@ export const groups: DocGroup[] = [
         description:
           "Change colors, corner radius and light/dark mode at runtime — no provider, no rebuild.",
         Page: lazy(() => import("./pages/Theming")),
+      },
+      {
+        id: "blocks",
+        title: "Blocks",
+        path: "/blocks",
+        description: "Copy a working dashboard, sign-in form or settings panel into your app.",
+        Page: lazy(() => import("./pages/Blocks")),
       },
       {
         id: "migration",
@@ -470,14 +478,44 @@ export const groups: DocGroup[] = [
     ],
   },
   {
-    title: "Data display",
+    title: "Charts",
     pages: [
-      c(
-        "stat-card",
-        "StatCard",
-        "A KPI tile with a big number, change and trend.",
-        () => import("./pages/components/StatCardDocs"),
-      ),
+      {
+        ...c(
+          "line-chart",
+          "LineChart",
+          "Compare trends over time across several series.",
+          () => import("./pages/components/LineChartDocs"),
+        ),
+        source: "packages/sabled/src/components/charts",
+      },
+      {
+        ...c(
+          "area-chart",
+          "AreaChart",
+          "Show changes in volume with shaded areas.",
+          () => import("./pages/components/AreaChartDocs"),
+        ),
+        source: "packages/sabled/src/components/charts",
+      },
+      {
+        ...c(
+          "bar-chart",
+          "BarChart",
+          "Compare grouped values above and below zero.",
+          () => import("./pages/components/BarChartDocs"),
+        ),
+        source: "packages/sabled/src/components/charts",
+      },
+      {
+        ...c(
+          "composite-chart",
+          "CompositeChart",
+          "Combine bars, lines and areas on one scale.",
+          () => import("./pages/components/CompositeChartDocs"),
+        ),
+        source: "packages/sabled/src/components/charts",
+      },
       c(
         "sparkline",
         "Sparkline",
@@ -495,6 +533,17 @@ export const groups: DocGroup[] = [
         "DonutChart",
         "Parts of a whole as a ring, with legend and data table.",
         () => import("./pages/components/DonutChartDocs"),
+      ),
+    ],
+  },
+  {
+    title: "Data display",
+    pages: [
+      c(
+        "stat-card",
+        "StatCard",
+        "A KPI tile with a big number, change and trend.",
+        () => import("./pages/components/StatCardDocs"),
       ),
       c(
         "virtual-list",
@@ -579,6 +628,12 @@ export const groups: DocGroup[] = [
         "Table",
         "Rows of data with sorting, row selection, and loading and empty states.",
         () => import("./pages/components/TableDocs"),
+      ),
+      c(
+        "data-table",
+        "DataTable",
+        "Server-side search, sorting, selection and pagination with cancellable requests.",
+        () => import("./pages/components/DataTableDocs"),
       ),
       c(
         "descriptions",

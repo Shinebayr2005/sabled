@@ -27,10 +27,15 @@ const TreeSelectDocs = () => (
   <div>
     <Section title="Basic Usage">
       <Example
+        playground="TreeSelect"
         className="w-full max-w-xs"
         code={`<TreeSelect label="Team" data={data} placeholder="Choose a team" />`}
       >
-        <TreeSelect label="Team" data={data} placeholder="Choose a team" />
+        {(previewProps) => (
+          <>
+            <TreeSelect label="Team" data={data} placeholder="Choose a team" {...previewProps} />
+          </>
+        )}
       </Example>
     </Section>
     <Section title="Multiple with search">

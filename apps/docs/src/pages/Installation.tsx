@@ -7,6 +7,16 @@ const Installation = () => {
   const tx = useTx();
   return (
     <div>
+      <Section title="1.0 preview">
+        <p>
+          Build and pack from the repository root. Copy the archive to your app and install it
+          there. Registry commands below install the stable release.
+        </p>
+        <CodeBlock
+          language="bash"
+          code={"npm run build\nnpm pack -w sabled\n# In your app\nnpm i ./sabled-1.0.0.tgz"}
+        />
+      </Section>
       <Section title="Requirements">
         <ul className="list-disc list-inside space-y-2 text-ink-muted">
           <li>{tx("React 18.0.0 or higher", "React 18.0.0 эсвэл түүнээс дээш")}</li>
@@ -26,6 +36,19 @@ const Installation = () => {
         <CodeBlock code="pnpm add sabled" language="bash" />
       </Section>
 
+      <Section title="Vite">
+        <p>
+          {tx(
+            "Use the React TypeScript template. Place the example below in src/App.tsx.",
+            "React TypeScript загвараар эхлээд доорх жишээг src/App.tsx дотор оруулна.",
+          )}
+        </p>
+        <CodeBlock
+          code={
+            "npm create vite@latest my-app -- --template react-ts\ncd my-app\nnpm install sabled\nnpm run dev"
+          }
+        />
+      </Section>
       <Section title="Usage">
         <p className="text-ink-muted mb-4">
           {tx(
@@ -36,7 +59,7 @@ const Installation = () => {
         <CodeBlock
           code={`import { Button, Input, Card, confirm, message } from "sabled";
 
-function App() {
+export default function App() {
   const remove = async () => {
     if (await confirm({ title: "Delete this project?", type: "danger" })) {
       message.success("Project deleted");

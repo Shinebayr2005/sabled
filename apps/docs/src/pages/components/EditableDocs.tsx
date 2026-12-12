@@ -19,12 +19,22 @@ const EditableDocs = () => (
         </Tx>
       </p>
       <Example
+        playground="Editable"
         className="flex flex-col items-start gap-4"
         code={`<Editable size="lg" defaultValue="Q3 planning" aria-label="Document title" />
 <Editable defaultValue="" placeholder="Add a description" aria-label="Description" />`}
       >
-        <Editable size="lg" defaultValue="Q3 planning" aria-label="Document title" />
-        <Editable defaultValue="" placeholder="Add a description" aria-label="Description" />
+        {(previewProps) => (
+          <>
+            <Editable
+              size="lg"
+              defaultValue="Q3 planning"
+              aria-label="Document title"
+              {...previewProps}
+            />
+            <Editable defaultValue="" placeholder="Add a description" aria-label="Description" />
+          </>
+        )}
       </Example>
     </Section>
     <Section title="Controls and multiline">

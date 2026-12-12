@@ -1,4 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import Hero from "./components/Hero";
+import { useClient } from "./useClient";
 import Header from "./components/Header";
 import Search from "./components/Search";
 import Sidebar from "./components/Sidebar";
@@ -39,6 +41,7 @@ const PageSkeleton = () => (
 );
 
 function App() {
+  const client = useClient();
   const path = usePath();
   const page = findPage(path);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -61,7 +64,19 @@ function App() {
       : page
         ? `${page.title} · sabled`
         : "Not found · sabled";
-  }, [page, landing]);
+    const description =
+      page?.description ??
+      (landing
+        ? "React components with automatic styles, accessible controls and no provider."
+        : "Page not found.");
+    for (const selector of ['meta[name="description"]', 'meta[property="og:description"]']) {
+      document.querySelector(selector)?.setAttribute("content", description);
+    }
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", document.title);
+    document
+      .querySelector('link[rel="canonical"]')
+      ?.setAttribute("href", new URL(path, location.origin).href);
+  }, [page, landing, path]);
   useEffect(() => {
     if (window.location.hash) scrollToHash(window.location.hash);
   }, []);
@@ -79,9 +94,12 @@ function App() {
           <Search />
         </Header>
         <main id="content" tabIndex={-1} className="outline-none">
-          <Suspense fallback={<div className="min-h-dvh" />}>
-            <Landing />
-          </Suspense>
+          <Hero />
+          {client && (
+            <Suspense fallback={<div className="min-h-dvh" />}>
+              <Landing />
+            </Suspense>
+          )}
         </main>
       </div>
     );

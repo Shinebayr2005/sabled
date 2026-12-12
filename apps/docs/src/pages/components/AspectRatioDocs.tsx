@@ -11,25 +11,30 @@ const AspectRatioDocs = () => (
   <div>
     <Section title="Basic Usage">
       <Example
+        playground="AspectRatio"
         className="grid w-full max-w-lg grid-cols-3 gap-3"
         code={`<AspectRatio ratio={16 / 9}>
   <img src="/cover.jpg" alt="Mountains at dusk" />
 </AspectRatio>`}
       >
-        {[
-          [16 / 9, "16 / 9"],
-          [1, "1"],
-          [3 / 4, "3 / 4"],
-        ].map(([r, label]) => (
-          <figure key={label} className="m-0">
-            <AspectRatio ratio={r as number} className="rounded-lg">
-              <img src={img} alt="An illustrated landscape" />
-            </AspectRatio>
-            <figcaption className="mt-1 text-center font-mono text-xs text-ink-muted">
-              {label}
-            </figcaption>
-          </figure>
-        ))}
+        {(previewProps) => (
+          <>
+            {[
+              [16 / 9, "16 / 9"],
+              [1, "1"],
+              [3 / 4, "3 / 4"],
+            ].map(([r, label]) => (
+              <figure key={label} className="m-0">
+                <AspectRatio ratio={r as number} className="rounded-lg" {...previewProps}>
+                  <img src={img} alt="An illustrated landscape" />
+                </AspectRatio>
+                <figcaption className="mt-1 text-center font-mono text-xs text-ink-muted">
+                  {label}
+                </figcaption>
+              </figure>
+            ))}
+          </>
+        )}
       </Example>
     </Section>
 

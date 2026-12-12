@@ -22,17 +22,27 @@ const ToggleGroupDocs = () => {
           </Tx>
         </p>
         <Example
+          playground="ToggleGroup"
           code={`<ToggleGroup aria-label="Text alignment" defaultValue="left" required>
   <ToggleGroupItem value="left">Left</ToggleGroupItem>
   <ToggleGroupItem value="center">Center</ToggleGroupItem>
   <ToggleGroupItem value="right">Right</ToggleGroupItem>
 </ToggleGroup>`}
         >
-          <ToggleGroup aria-label="Text alignment" defaultValue="left" required>
-            <ToggleGroupItem value="left">Left</ToggleGroupItem>
-            <ToggleGroupItem value="center">Center</ToggleGroupItem>
-            <ToggleGroupItem value="right">Right</ToggleGroupItem>
-          </ToggleGroup>
+          {(previewProps) => (
+            <>
+              <ToggleGroup
+                aria-label="Text alignment"
+                defaultValue="left"
+                required
+                {...previewProps}
+              >
+                <ToggleGroupItem value="left">Left</ToggleGroupItem>
+                <ToggleGroupItem value="center">Center</ToggleGroupItem>
+                <ToggleGroupItem value="right">Right</ToggleGroupItem>
+              </ToggleGroup>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="Multiple">

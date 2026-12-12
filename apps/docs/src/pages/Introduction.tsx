@@ -204,6 +204,35 @@ async function invite() {
         </Example>
       </Section>
 
+      <p className="flex flex-wrap gap-4 text-accent-ink underline underline-offset-4">
+        <a href="/sabled-api.json">API JSON</a>
+        <a href="/llms.txt">{tx("AI quick reference", "AI товч лавлах")}</a>
+        <a href="/llms-full.txt">
+          {tx("Component props and examples", "Компонентын props болон жишээ")}
+        </a>
+      </p>
+      <Section title="Keyboard navigation">
+        <ul className="list-disc space-y-2 pl-5 text-ink-muted">
+          <li>
+            {tx(
+              "Use Tab and Shift+Tab to move between controls. Keep the focus outline visible.",
+              "Tab болон Shift+Tab товчоор удирдлагуудын хооронд шилжинэ. Фокусын хүрээг харагдахаар үлдээнэ.",
+            )}
+          </li>
+          <li>
+            {tx(
+              "Use arrow keys within tabs and menus. Press Escape to close a dialog and return to the trigger.",
+              "Цэс болон таб дотор сумтай товч ашиглана. Escape дарж цонхыг хаагаад нээсэн товч руу буцна.",
+            )}
+          </li>
+          <li>
+            {tx(
+              "Give icon-only buttons an aria-label and tables a caption or accessible name.",
+              "Зөвхөн дүрстэй товчид aria-label, хүснэгтэд гарчиг эсвэл хүртээмжтэй нэр өгнө.",
+            )}
+          </li>
+        </ul>
+      </Section>
       <Section title="Principles">
         <dl className="divide-y divide-line border-y border-line">
           {principles.map((p) => (

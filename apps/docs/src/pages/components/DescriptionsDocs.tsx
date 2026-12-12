@@ -32,19 +32,25 @@ const DescriptionsDocs = () => (
         </Tx>
       </p>
       <Example
+        playground="Descriptions"
         className="w-full"
         code={`<Descriptions title="Order details" extra={<Button size="sm">Edit</Button>} items={items} />`}
       >
-        <Descriptions
-          className="w-full"
-          title="Order details"
-          extra={
-            <Button size="sm" variant="flat">
-              Edit
-            </Button>
-          }
-          items={items}
-        />
+        {(previewProps) => (
+          <>
+            <Descriptions
+              className="w-full"
+              title="Order details"
+              extra={
+                <Button size="sm" variant="flat">
+                  Edit
+                </Button>
+              }
+              items={items}
+              {...previewProps}
+            />
+          </>
+        )}
       </Example>
     </Section>
     <Section title="Bordered, horizontal">

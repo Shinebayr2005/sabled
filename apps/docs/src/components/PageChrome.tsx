@@ -1,3 +1,4 @@
+import { Button } from "sabled";
 import { useState } from "react";
 import { groupOf, neighbours, REPO, type DocPage } from "../nav";
 import { Link } from "./Link";
@@ -12,9 +13,11 @@ import {
 } from "./icons";
 
 const docsFile = (page: DocPage) =>
-  page.component
-    ? `apps/docs/src/pages/components/${page.title}Docs.tsx`
-    : `apps/docs/src/pages/${page.title}.tsx`;
+  page.id === "migration"
+    ? "apps/docs/src/pages/Migration.tsx"
+    : page.component
+      ? `apps/docs/src/pages/components/${page.title}Docs.tsx`
+      : `apps/docs/src/pages/${page.title}.tsx`;
 
 /** `import { Button } from "sabled"` with a copy button. */
 const ImportLine = ({ name }: { name: string }) => {
@@ -22,7 +25,9 @@ const ImportLine = ({ name }: { name: string }) => {
   const [copied, setCopied] = useState(false);
   const code = `import { ${name} } from "sabled";`;
   return (
-    <button
+    <Button
+      variant="ghost"
+      size="sm"
       type="button"
       onClick={async () => {
         try {
@@ -46,7 +51,7 @@ const ImportLine = ({ name }: { name: string }) => {
       ) : (
         <CopyIcon size={14} className="opacity-50 group-hover:opacity-100" />
       )}
-    </button>
+    </Button>
   );
 };
 
@@ -84,10 +89,29 @@ export const PageHeader = ({ page }: { page: DocPage }) => {
 
 export const PageFooter = ({ page }: { page: DocPage }) => {
   const { prev, next } = neighbours(page);
+  const related = groupOf(page)
+    .pages.filter((p) => p.component && p.id !== page.id && p !== prev && p !== next)
+    .slice(0, 3);
   const lang = useLang();
   const t = useT();
   return (
     <footer className="mt-16 border-t border-line pt-8">
+      {page.component && related.length > 0 && (
+        <div className="mb-8 flex flex-wrap items-center gap-3 text-sm">
+          <span className="text-ink-muted">
+            {lang === "mn" ? "Төстэй компонентууд" : "Related components"}
+          </span>
+          {related.map((p) => (
+            <Link
+              key={p.id}
+              href={p.path}
+              className="rounded-full border border-line px-3 py-1 motion-safe:transition-colors hover:bg-sunken"
+            >
+              {p.title}
+            </Link>
+          ))}
+        </div>
+      )}
       <nav aria-label={t("page.pagination")} className="grid gap-3 sm:grid-cols-2">
         {prev ? (
           <Link

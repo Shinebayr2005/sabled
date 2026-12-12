@@ -17,14 +17,19 @@ const CloseButtonDocs = () => (
         </Tx>
       </p>
       <Example
+        playground="CloseButton"
         className="flex items-center gap-3"
         code={`<CloseButton size="sm" />
 <CloseButton />
 <CloseButton size="lg" aria-label="Dismiss banner" />`}
       >
-        <CloseButton size="sm" />
-        <CloseButton />
-        <CloseButton size="lg" aria-label="Dismiss banner" />
+        {(previewProps) => (
+          <>
+            <CloseButton size="sm" {...previewProps} />
+            <CloseButton />
+            <CloseButton size="lg" aria-label="Dismiss banner" />
+          </>
+        )}
       </Example>
     </Section>
     <Section title="API Reference">

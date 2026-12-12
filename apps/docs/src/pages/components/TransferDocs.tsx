@@ -24,19 +24,25 @@ const TransferDocs = () => {
           </Tx>
         </p>
         <Example
+          playground="Transfer"
           className="w-full"
           code={`const [value, setValue] = useState(["read"]);
 
 <Transfer options={perms} value={value} onValueChange={setValue} titles={["Available", "Granted"]} searchable />`}
         >
-          <Transfer
-            options={perms}
-            value={v}
-            onValueChange={setV}
-            titles={["Available", "Granted"]}
-            searchable
-            height={220}
-          />
+          {(previewProps) => (
+            <>
+              <Transfer
+                options={perms}
+                value={v}
+                onValueChange={setV}
+                titles={["Available", "Granted"]}
+                searchable
+                height={220}
+                {...previewProps}
+              />
+            </>
+          )}
         </Example>
       </Section>
       <Section title="API Reference">

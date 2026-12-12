@@ -22,30 +22,36 @@ const BannerDocs = () => {
           </Tx>
         </p>
         <Example
+          playground="Banner"
           className="w-full p-0"
           code={`<Banner title="v2 is here" action={<a href="/blog">Read more →</a>} onClose={hide}>\n  Faster builds and a new theme editor.\n</Banner>`}
         >
-          <div className="flex w-full flex-col gap-3 p-4">
-            {shown ? (
-              <Banner
-                title="v2 is here"
-                action={<a href="#banner">Read more →</a>}
-                onClose={() => setShown(false)}
-                className="rounded-lg"
-              >
-                Faster builds and a new theme editor.
-              </Banner>
-            ) : (
-              <Button
-                size="sm"
-                variant="flat"
-                onClick={() => setShown(true)}
-                className="self-start"
-              >
-                Show again
-              </Button>
-            )}
-          </div>
+          {(previewProps) => (
+            <>
+              <div className="flex w-full flex-col gap-3 p-4">
+                {shown ? (
+                  <Banner
+                    title="v2 is here"
+                    action={<a href="#banner">Read more →</a>}
+                    onClose={() => setShown(false)}
+                    className="rounded-lg"
+                    {...previewProps}
+                  >
+                    Faster builds and a new theme editor.
+                  </Banner>
+                ) : (
+                  <Button
+                    size="sm"
+                    variant="flat"
+                    onClick={() => setShown(true)}
+                    className="self-start"
+                  >
+                    Show again
+                  </Button>
+                )}
+              </div>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="Colours">

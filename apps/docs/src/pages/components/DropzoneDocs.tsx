@@ -60,6 +60,7 @@ const DropzoneDocs = () => (
         </Tx>
       </p>
       <Example
+        playground="Dropzone"
         className="w-full"
         code={`<Dropzone accept="image/*,.pdf" maxSize={5 * 1048576} maxFiles={5} fullScreen onDrop={add} onReject={showErrors} />`}
       >

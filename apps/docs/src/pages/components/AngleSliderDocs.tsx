@@ -18,17 +18,27 @@ const AngleSliderDocs = () => {
           </Tx>
         </p>
         <Example
+          playground="AngleSlider"
           code={`const [angle, setAngle] = useState(135);
 
 <AngleSlider aria-label="Gradient angle" value={angle} onValueChange={setAngle} />`}
         >
-          <div className="flex items-center gap-6">
-            <AngleSlider aria-label="Gradient angle" value={a} onValueChange={setA} />
-            <div
-              className="h-20 w-36 rounded-xl"
-              style={{ background: `linear-gradient(${a}deg, #6366f1, #ec4899)` }}
-            />
-          </div>
+          {(previewProps) => (
+            <>
+              <div className="flex items-center gap-6">
+                <AngleSlider
+                  aria-label="Gradient angle"
+                  value={a}
+                  onValueChange={setA}
+                  {...previewProps}
+                />
+                <div
+                  className="h-20 w-36 rounded-xl"
+                  style={{ background: `linear-gradient(${a}deg, #6366f1, #ec4899)` }}
+                />
+              </div>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="Steps, marks and colours">

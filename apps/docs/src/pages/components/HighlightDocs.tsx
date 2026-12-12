@@ -27,19 +27,28 @@ const HighlightDocs = () => {
             Marks every match of one or more terms, ignoring case and accents.
           </Tx>
         </p>
-        <Example code={`<Highlight highlight={query}>{row.name}</Highlight>`}>
-          <div className="flex w-full max-w-sm flex-col gap-3">
-            <Input label="Search" value={q} onValueChange={setQ} />
-            <ul className="m-0 list-none space-y-1 p-0 text-sm">
-              {rows
-                .filter((r) => r.toLowerCase().includes(q.toLowerCase()))
-                .map((r) => (
-                  <li key={r} className="rounded-lg px-2 py-1.5 hover:bg-default-100">
-                    <Highlight highlight={q}>{r}</Highlight>
-                  </li>
-                ))}
-            </ul>
-          </div>
+        <Example
+          playground="Highlight"
+          code={`<Highlight highlight={query}>{row.name}</Highlight>`}
+        >
+          {(previewProps) => (
+            <>
+              <div className="flex w-full max-w-sm flex-col gap-3">
+                <Input label="Search" value={q} onValueChange={setQ} />
+                <ul className="m-0 list-none space-y-1 p-0 text-sm">
+                  {rows
+                    .filter((r) => r.toLowerCase().includes(q.toLowerCase()))
+                    .map((r) => (
+                      <li key={r} className="rounded-lg px-2 py-1.5 hover:bg-default-100">
+                        <Highlight highlight={q} {...previewProps}>
+                          {r}
+                        </Highlight>
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="Several terms and colours">

@@ -53,6 +53,7 @@ const SheetDocs = () => (
         </Tx>
       </p>
       <Example
+        playground="Sheet"
         code={`<Sheet open={open} onOpenChange={setOpen} title="Filters" footer={...}>…</Sheet>`}
       >
         <Demo />

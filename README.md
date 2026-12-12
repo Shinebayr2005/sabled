@@ -6,6 +6,10 @@
   </picture>
 </p>
 
+> **1.0 preview** — Run `npm run build` and `npm pack -w sabled` in the repository, then install the archive in your app with `npm i ./sabled-1.0.0.tgz`. Registry commands install stable.
+
+Charts include LineChart, AreaChart, BarChart, CompositeChart, Sparkline, BarList and DonutChart. No external chart package is required.
+
 Modern React UI components — zero setup, no CSS imports, imperative `confirm()` and `message()`.
 
 ```sh
@@ -20,7 +24,17 @@ import { Button, message } from "sabled";
 </Button>;
 ```
 
-See the [package README](packages/sabled/README.md) for the full component list.
+See the [package README](packages/sabled/README.md) for theming, SSR and async examples.
+
+Explore the [DataTable dashboard](apps/docs/src/blocks/Dashboard.tsx), sign-in and settings examples at `/blocks`. Export theme presets from `/theming`. Check `/migration` before switching from 0.x.
+
+The docs serve a generated AI index at `/llms.txt` and a longer reference at
+`/llms-full.txt`. Both are regenerated from the workspace during docs development
+and builds. Check the installed package declarations for exact types.
+
+Try [order approval](apps/docs/src/components/OrderQueue.tsx) at
+`/components/table#order-approval`. Supply orders, an accent color and an async
+`onApprove(id)` callback to connect the example to your application.
 
 ## Repository layout
 
@@ -34,10 +48,11 @@ See the [package README](packages/sabled/README.md) for the full component list.
 
 ```sh
 npm install        # installs every workspace
-npm run dev        # docs site with live library source
+npm run build      # build the workspace package before starting docs
+npm run dev        # docs site using the built package
 npm test           # library tests (Vitest + axe)
 npm run lint
-npm run build      # build the library
+npm run build -w sabled-docs # typecheck and build docs
 npm run size       # bundle-size budget
 npm run changeset  # describe a change for the next release
 ```

@@ -51,6 +51,7 @@ const FileButtonDocs = () => (
         </Tx>
       </p>
       <Example
+        playground="FileButton"
         code={`<FileButton accept="image/*" onChange={([file]) => setSrc(URL.createObjectURL(file))}>
   <Button variant="flat">Change photo</Button>
 </FileButton>`}

@@ -129,6 +129,7 @@ const FormDocs = () => (
   <div>
     <Section title="Basic Usage">
       <Example
+        playground="Form"
         code={`<Form
   onSubmit={async (values) => {
     await api.signUp(values); // the submit button shows loading meanwhile

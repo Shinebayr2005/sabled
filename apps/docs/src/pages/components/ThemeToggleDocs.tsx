@@ -18,12 +18,16 @@ const ThemeToggleDocs = () => (
           the button where the browser has View Transitions. Reduced motion switches instantly.
         </Tx>
       </p>
-      <Example code={`<ThemeToggle />`}>
-        <div className="flex items-center gap-3">
-          <ThemeToggle size="sm" storageKey="sabled-docs-theme" />
-          <ThemeToggle storageKey="sabled-docs-theme" />
-          <ThemeToggle size="lg" storageKey="sabled-docs-theme" />
-        </div>
+      <Example playground="ThemeToggle" code={`<ThemeToggle />`}>
+        {(previewProps) => (
+          <>
+            <div className="flex items-center gap-3">
+              <ThemeToggle size="sm" storageKey="sabled-docs-theme" {...previewProps} />
+              <ThemeToggle storageKey="sabled-docs-theme" />
+              <ThemeToggle size="lg" storageKey="sabled-docs-theme" />
+            </div>
+          </>
+        )}
       </Example>
     </Section>
     <Section title="API Reference">

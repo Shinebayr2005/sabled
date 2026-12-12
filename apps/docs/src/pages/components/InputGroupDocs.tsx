@@ -5,6 +5,7 @@ const InputGroupDocs = () => (
   <div>
     <Section title="Addons">
       <Example
+        playground="InputGroup"
         className="flex w-full max-w-md flex-col gap-3"
         code={`<InputGroup>
   <InputAddon>https://</InputAddon>
@@ -12,15 +13,19 @@ const InputGroupDocs = () => (
   <InputAddon>.mn</InputAddon>
 </InputGroup>`}
       >
-        <InputGroup aria-label="Website">
-          <InputAddon>https://</InputAddon>
-          <Input aria-label="Domain" variant="outlined" placeholder="example" />
-          <InputAddon>.mn</InputAddon>
-        </InputGroup>
-        <InputGroup aria-label="Weight">
-          <Input aria-label="Weight" variant="outlined" type="number" defaultValue="72" />
-          <InputAddon>kg</InputAddon>
-        </InputGroup>
+        {(previewProps) => (
+          <>
+            <InputGroup aria-label="Website" {...previewProps}>
+              <InputAddon>https://</InputAddon>
+              <Input aria-label="Domain" variant="outlined" placeholder="example" />
+              <InputAddon>.mn</InputAddon>
+            </InputGroup>
+            <InputGroup aria-label="Weight">
+              <Input aria-label="Weight" variant="outlined" type="number" defaultValue="72" />
+              <InputAddon>kg</InputAddon>
+            </InputGroup>
+          </>
+        )}
       </Example>
     </Section>
     <Section title="With a button or select">

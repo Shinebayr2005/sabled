@@ -22,18 +22,24 @@ const TagsInputDocs = () => {
           </Tx>
         </p>
         <Example
+          playground="TagsInput"
           className="w-full max-w-md"
           code={`const [tags, setTags] = useState(["design", "react"]);
 
 <TagsInput label="Topics" value={tags} onValueChange={setTags} placeholder="Add a topic" clearable />`}
         >
-          <TagsInput
-            label="Topics"
-            value={tags}
-            onValueChange={setTags}
-            placeholder="Add a topic"
-            clearable
-          />
+          {(previewProps) => (
+            <>
+              <TagsInput
+                label="Topics"
+                value={tags}
+                onValueChange={setTags}
+                placeholder="Add a topic"
+                clearable
+                {...previewProps}
+              />
+            </>
+          )}
         </Example>
       </Section>
       <Section title="Limits and validation">

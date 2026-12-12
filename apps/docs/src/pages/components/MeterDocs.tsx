@@ -21,32 +21,38 @@ const MeterDocs = () => (
         </Tx>
       </p>
       <Example
+        playground="Meter"
         className="w-full"
         code={`<Meter label="Storage" value={8.6} maxValue={10} high={8} optimum="low" valueLabel="8.6 of 10 GB" />`}
       >
-        <div className="flex w-full max-w-md flex-col gap-5">
-          <Meter
-            label="Storage"
-            value={8.6}
-            maxValue={10}
-            low={5}
-            high={8}
-            optimum="low"
-            valueLabel="8.6 of 10 GB"
-          />
-          <Meter label="Battery" value={64} low={20} high={80} optimum="high" />
-          <Meter
-            label="Password strength"
-            value={2}
-            maxValue={4}
-            low={2}
-            high={3}
-            optimum="high"
-            valueLabel="Fair"
-            size="sm"
-          />
-          <Meter label="CPU" value={35} color="primary" size="lg" />
-        </div>
+        {(previewProps) => (
+          <>
+            <div className="flex w-full max-w-md flex-col gap-5">
+              <Meter
+                label="Storage"
+                value={8.6}
+                maxValue={10}
+                low={5}
+                high={8}
+                optimum="low"
+                valueLabel="8.6 of 10 GB"
+                {...previewProps}
+              />
+              <Meter label="Battery" value={64} low={20} high={80} optimum="high" />
+              <Meter
+                label="Password strength"
+                value={2}
+                maxValue={4}
+                low={2}
+                high={3}
+                optimum="high"
+                valueLabel="Fair"
+                size="sm"
+              />
+              <Meter label="CPU" value={35} color="primary" size="lg" />
+            </div>
+          </>
+        )}
       </Example>
     </Section>
     <Section title="API Reference">

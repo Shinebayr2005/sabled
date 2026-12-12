@@ -61,6 +61,7 @@ const TourDocs = () => (
         </Tx>
       </p>
       <Example
+        playground="Tour"
         className="w-full"
         code={`<Tour open={open} onOpenChange={setOpen} steps={[
   { title: "Welcome", description: "A quick look around." },

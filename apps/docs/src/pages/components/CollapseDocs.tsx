@@ -24,28 +24,33 @@ const CollapseDocs = () => {
           </Tx>
         </p>
         <Example
+          playground="Collapse"
           code={`<Button aria-expanded={open} aria-controls="more" onClick={() => setOpen(!open)}>Details</Button>\n<Collapse id="more" open={open}>…</Collapse>`}
         >
-          <div className="flex w-full max-w-md flex-col gap-3">
-            <Button
-              variant="flat"
-              aria-expanded={open}
-              aria-controls="collapse-demo"
-              onClick={() => setOpen(!open)}
-              className="self-start"
-            >
-              {open ? "Hide details" : "Show details"}
-            </Button>
-            <Collapse id="collapse-demo" open={open}>
-              <div className="rounded-xl border border-line p-4 text-sm text-ink-muted">
-                Shipping takes 2–4 days inside Mongolia. Orders over ₮150,000 ship free. You can
-                return anything within 30 days.{" "}
-                <a href="#collapse" className="text-primary-600 underline">
-                  Return policy
-                </a>
+          {(previewProps) => (
+            <>
+              <div className="flex w-full max-w-md flex-col gap-3">
+                <Button
+                  variant="flat"
+                  aria-expanded={open}
+                  aria-controls="collapse-demo"
+                  onClick={() => setOpen(!open)}
+                  className="self-start"
+                >
+                  {open ? "Hide details" : "Show details"}
+                </Button>
+                <Collapse id="collapse-demo" open={open} {...previewProps}>
+                  <div className="rounded-xl border border-line p-4 text-sm text-ink-muted">
+                    Shipping takes 2–4 days inside Mongolia. Orders over ₮150,000 ship free. You can
+                    return anything within 30 days.{" "}
+                    <a href="#collapse" className="text-primary-600 underline">
+                      Return policy
+                    </a>
+                  </div>
+                </Collapse>
               </div>
-            </Collapse>
-          </div>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="Transition">

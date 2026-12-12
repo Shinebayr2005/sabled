@@ -14,13 +14,18 @@ const BurgerDocs = () => {
           </Tx>
         </p>
         <Example
+          playground="Burger"
           code={`const [open, setOpen] = useState(false);\n\n<Burger open={open} onOpenChange={setOpen} />`}
         >
-          <div className="flex items-center gap-4">
-            <Burger open={open} onOpenChange={setOpen} size="sm" />
-            <Burger open={open} onOpenChange={setOpen} />
-            <Burger open={open} onOpenChange={setOpen} size="lg" />
-          </div>
+          {(previewProps) => (
+            <>
+              <div className="flex items-center gap-4">
+                <Burger open={open} onOpenChange={setOpen} size="sm" {...previewProps} />
+                <Burger open={open} onOpenChange={setOpen} />
+                <Burger open={open} onOpenChange={setOpen} size="lg" />
+              </div>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="API Reference">

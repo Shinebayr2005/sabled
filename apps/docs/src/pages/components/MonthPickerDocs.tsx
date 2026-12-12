@@ -10,8 +10,16 @@ const MonthPickerDocs = () => (
           Arrow keys move in the grid, Page Up / Page Down change the year.
         </Tx>
       </p>
-      <Example className="w-full max-w-xs" code={`<MonthPicker label="Billing month" />`}>
-        <MonthPicker label="Billing month" />
+      <Example
+        playground="MonthPicker"
+        className="w-full max-w-xs"
+        code={`<MonthPicker label="Billing month" />`}
+      >
+        {(previewProps) => (
+          <>
+            <MonthPicker label="Billing month" {...previewProps} />
+          </>
+        )}
       </Example>
     </Section>
     <Section title="YearPicker">

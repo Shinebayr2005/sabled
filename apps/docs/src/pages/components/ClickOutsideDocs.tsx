@@ -24,27 +24,33 @@ const ClickOutsideDocs = () => {
           </Tx>
         </p>
         <Example
+          playground="ClickOutside"
           code={`<ClickOutside active={open} ignore={[buttonRef]} onDismiss={() => setOpen(false)}>…</ClickOutside>`}
         >
-          <div className="relative flex flex-col items-start gap-2">
-            <Button ref={btn} size="sm" aria-expanded={open} onClick={() => setOpen(!open)}>
-              Panel
-            </Button>
-            {open && (
-              <ClickOutside
-                active={open}
-                ignore={[btn]}
-                onDismiss={(r) => {
-                  setOpen(false);
-                  setWhy(r);
-                }}
-                className="w-60 rounded-xl border border-line bg-background p-4 text-sm shadow-lg"
-              >
-                Click anywhere else, or press Escape.
-              </ClickOutside>
-            )}
-            <span className="text-sm text-ink-muted">Closed by: {why}</span>
-          </div>
+          {(previewProps) => (
+            <>
+              <div className="relative flex flex-col items-start gap-2">
+                <Button ref={btn} size="sm" aria-expanded={open} onClick={() => setOpen(!open)}>
+                  Panel
+                </Button>
+                {open && (
+                  <ClickOutside
+                    active={open}
+                    ignore={[btn]}
+                    onDismiss={(r) => {
+                      setOpen(false);
+                      setWhy(r);
+                    }}
+                    className="w-60 rounded-xl border border-line bg-background p-4 text-sm shadow-lg"
+                    {...previewProps}
+                  >
+                    Click anywhere else, or press Escape.
+                  </ClickOutside>
+                )}
+                <span className="text-sm text-ink-muted">Closed by: {why}</span>
+              </div>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="API Reference">

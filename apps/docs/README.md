@@ -14,6 +14,14 @@ npm run dev     # docs at http://localhost:5173
 
 `npm run dev` regenerates the prop tables and the search index from the library's TypeScript types (`scripts/gen-props.mjs`, `scripts/gen-search.mjs`).
 
+## Production output
+
+Build with Node 24. The build renders the existing landing header and Hero to HTML and hydrates them in React. Each guide and component route includes static metadata and a no-script reference. Serve the generated directory index for a route before falling back to the SPA.
+
+Set `DOCS_ORIGIN` to the public HTTPS origin for absolute canonical URLs, social images and sitemap generation. Vercel's production URL is used automatically when available.
+
+The generated `/llms.txt`, `/llms-full.txt` and `/sabled-api.json` files document the workspace version. Examples under `src/blocks` are typechecked with the docs. Documentation snippets can refer to state defined in the surrounding example.
+
 ## Deploy
 
 The site is a static single-page app with real paths (`/components/button`). Every host must serve `index.html` for paths that are not files. The library must be built before the docs.

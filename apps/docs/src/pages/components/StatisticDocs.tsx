@@ -9,36 +9,47 @@ const StatisticDocs = () => {
     <div>
       <Section title="Basic Usage">
         <Example
+          playground="Statistic"
           className="w-full"
           code={`<Statistic label="Revenue" value={48250} prefix="$" trend={12.5} trendLabel="vs last month" animate />
 <Statistic label="Active users" value={2310} trend={-4} trendLabel="vs last week" />
 <Statistic label="Error rate" value={0.42} suffix="%" precision={2} trend={-18} invertTrend />`}
         >
-          <div className="grid w-full gap-4 sm:grid-cols-3">
-            <Card className="p-5">
-              <Statistic
-                label="Revenue"
-                value={48250}
-                prefix="$"
-                trend={12.5}
-                trendLabel="vs last month"
-                animate
-              />
-            </Card>
-            <Card className="p-5">
-              <Statistic label="Active users" value={2310} trend={-4} trendLabel="vs last week" />
-            </Card>
-            <Card className="p-5">
-              <Statistic
-                label="Error rate"
-                value={0.42}
-                suffix="%"
-                precision={2}
-                trend={-18}
-                invertTrend
-              />
-            </Card>
-          </div>
+          {(previewProps) => (
+            <>
+              <div className="grid w-full gap-4 sm:grid-cols-3">
+                <Card className="p-5">
+                  <Statistic
+                    label="Revenue"
+                    value={48250}
+                    prefix="$"
+                    trend={12.5}
+                    trendLabel="vs last month"
+                    animate
+                    {...previewProps}
+                  />
+                </Card>
+                <Card className="p-5">
+                  <Statistic
+                    label="Active users"
+                    value={2310}
+                    trend={-4}
+                    trendLabel="vs last week"
+                  />
+                </Card>
+                <Card className="p-5">
+                  <Statistic
+                    label="Error rate"
+                    value={0.42}
+                    suffix="%"
+                    precision={2}
+                    trend={-18}
+                    invertTrend
+                  />
+                </Card>
+              </div>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="Formatting">

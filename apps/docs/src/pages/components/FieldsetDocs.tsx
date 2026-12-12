@@ -6,16 +6,25 @@ const FieldsetDocs = () => (
   <div>
     <Section title="Basic Usage">
       <Example
+        playground="Fieldset"
         className="w-full max-w-md"
         code={`<Fieldset legend="Shipping address" description="Where should we send the order?">
   <Input label="Street" />
   <Input label="City" />
 </Fieldset>`}
       >
-        <Fieldset legend="Shipping address" description="Where should we send the order?">
-          <Input label="Street" />
-          <Input label="City" />
-        </Fieldset>
+        {(previewProps) => (
+          <>
+            <Fieldset
+              legend="Shipping address"
+              description="Where should we send the order?"
+              {...previewProps}
+            >
+              <Input label="Street" />
+              <Input label="City" />
+            </Fieldset>
+          </>
+        )}
       </Example>
     </Section>
     <Section title="Variants">

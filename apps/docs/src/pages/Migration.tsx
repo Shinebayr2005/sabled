@@ -147,6 +147,20 @@ const Migration = () => {
   const tx = useTx();
   return (
     <div>
+      <Section title="Changelog">
+        <p>
+          {tx(
+            "1.0.0 adds DataTable, customizable press timing and a new focus outline. Retired props are listed below.",
+            "1.0.0-д DataTable, дарах хөдөлгөөний хугацааны тохиргоо, фокусын хүрээ нэмэгдсэн. Хассан нэршлүүдийг доор харуулав.",
+          )}
+        </p>
+        <a
+          className="text-accent-ink underline"
+          href="https://github.com/Shinebayr2005/sabled/blob/main/packages/sabled/CHANGELOG.md"
+        >
+          {tx("Version history", "Хувилбарын түүх")}
+        </a>
+      </Section>
       <Section title="What changes in 1.0">
         <p className="mb-4 text-ink-muted">
           {tx(
@@ -241,21 +255,21 @@ const Migration = () => {
         <p className="mb-4 text-ink-muted">
           {tx(
             <>
-              {code("NativeSelect")} is now a mode of {code("Select")}: the same props, plus{" "}
-              {code("native")}.
+              {code("NativeSelect")} is now a mode of {code("Select")}: convert strings and grouped
+              options to Select options and enable {code("native")}.
             </>,
             <>
-              {code("NativeSelect")} одоо {code("Select")}-ийн нэг горим: ижил prop-ууд дээр{" "}
-              {code("native")} нэмэгдэнэ.
+              {code("NativeSelect")} одоо {code("Select")}-ийн нэг горим: сонголтуудыг Select-ийн
+              хэлбэрт оруулж {code("native")} нэмэгдэнэ.
             </>,
           )}
         </p>
         <CodeBlock
           code={`// 0.x
-<NativeSelect label="Country" options={countries} />
+<NativeSelect label="Country" options={["Mongolia"]} />
 
 // 1.0
-<Select native label="Country" options={countries} />`}
+<Select native label="Country" options={[{ label: "Mongolia", value: "Mongolia" }]} />`}
         />
       </Section>
 

@@ -22,34 +22,40 @@ const AffixDocs = () => {
           </Tx>
         </p>
         <Example
+          playground="Affix"
           className="w-full"
           code={`<Affix offsetTop={0} onChange={setStuck} className="data-[stuck]:shadow-medium">
   <Toolbar />
 </Affix>`}
         >
-          <ScrollArea
-            maxHeight={240}
-            aria-label="Affix demo"
-            className="w-full rounded-lg border border-line"
-          >
-            <div className="p-4 text-sm text-ink-muted">Scroll down ↓</div>
-            <Affix
-              onChange={setStuck}
-              className="mx-4 flex items-center justify-between rounded-lg border border-line bg-canvas px-3 py-2 data-[stuck]:shadow-lg"
-            >
-              <span className="text-sm font-medium text-ink">
-                {stuck ? "Stuck" : "Not stuck yet"}
-              </span>
-              <Button size="sm" color="primary">
-                Save
-              </Button>
-            </Affix>
-            {Array.from({ length: 12 }, (_, i) => (
-              <p key={i} className="px-4 py-2 text-sm text-ink-muted">
-                Paragraph {i + 1}
-              </p>
-            ))}
-          </ScrollArea>
+          {(previewProps) => (
+            <>
+              <ScrollArea
+                maxHeight={240}
+                aria-label="Affix demo"
+                className="w-full rounded-lg border border-line"
+              >
+                <div className="p-4 text-sm text-ink-muted">Scroll down ↓</div>
+                <Affix
+                  onChange={setStuck}
+                  className="mx-4 flex items-center justify-between rounded-lg border border-line bg-canvas px-3 py-2 data-[stuck]:shadow-lg"
+                  {...previewProps}
+                >
+                  <span className="text-sm font-medium text-ink">
+                    {stuck ? "Stuck" : "Not stuck yet"}
+                  </span>
+                  <Button size="sm" color="primary">
+                    Save
+                  </Button>
+                </Affix>
+                {Array.from({ length: 12 }, (_, i) => (
+                  <p key={i} className="px-4 py-2 text-sm text-ink-muted">
+                    Paragraph {i + 1}
+                  </p>
+                ))}
+              </ScrollArea>
+            </>
+          )}
         </Example>
       </Section>
 

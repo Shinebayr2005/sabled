@@ -26,15 +26,23 @@ const ImageDocs = () => (
           viewer: arrows, + / − to zoom, R to rotate, Esc to close.
         </Tx>
       </p>
-      <Example code={`<Image src="…" alt="Mountain valley" width={320} height={200} preview />`}>
-        <Image
-          src={url("1018", 640, 400)}
-          previewSrc={url("1018", 1600, 1000)}
-          alt="Mountain valley"
-          width={320}
-          height={200}
-          preview
-        />
+      <Example
+        playground="Image"
+        code={`<Image src="…" alt="Mountain valley" width={320} height={200} preview />`}
+      >
+        {(previewProps) => (
+          <>
+            <Image
+              src={url("1018", 640, 400)}
+              previewSrc={url("1018", 1600, 1000)}
+              alt="Mountain valley"
+              width={320}
+              height={200}
+              preview
+              {...previewProps}
+            />
+          </>
+        )}
       </Example>
     </Section>
     <Section title="Group">

@@ -22,43 +22,49 @@ const PopconfirmDocs = () => {
           </Tx>
         </p>
         <Example
+          playground="Popconfirm"
           className="w-full"
           code={`<Popconfirm title="Delete this invoice?" description="This can't be undone." confirmColor="danger" onConfirm={remove}>\n  <Button>Delete</Button>\n</Popconfirm>`}
         >
-          <ul className="m-0 flex w-full max-w-md list-none flex-col gap-2 p-0">
-            {rows.map((r) => (
-              <li
-                key={r}
-                className="flex items-center justify-between rounded-lg border border-line px-3 py-2 text-sm"
-              >
-                {r}
-                <Popconfirm
-                  title="Delete this invoice?"
-                  description="This can't be undone."
-                  confirmText="Delete"
-                  confirmColor="danger"
-                  onConfirm={() =>
-                    new Promise<void>((ok) =>
-                      setTimeout(() => (setRows((x) => x.filter((y) => y !== r)), ok()), 600),
-                    )
-                  }
-                >
-                  <Button size="sm" variant="ghost" color="danger">
-                    Delete
+          {(previewProps) => (
+            <>
+              <ul className="m-0 flex w-full max-w-md list-none flex-col gap-2 p-0">
+                {rows.map((r) => (
+                  <li
+                    key={r}
+                    className="flex items-center justify-between rounded-lg border border-line px-3 py-2 text-sm"
+                  >
+                    {r}
+                    <Popconfirm
+                      title="Delete this invoice?"
+                      description="This can't be undone."
+                      confirmText="Delete"
+                      confirmColor="danger"
+                      onConfirm={() =>
+                        new Promise<void>((ok) =>
+                          setTimeout(() => (setRows((x) => x.filter((y) => y !== r)), ok()), 600),
+                        )
+                      }
+                      {...previewProps}
+                    >
+                      <Button size="sm" variant="ghost" color="danger">
+                        Delete
+                      </Button>
+                    </Popconfirm>
+                  </li>
+                ))}
+                {!rows.length && (
+                  <Button
+                    size="sm"
+                    variant="flat"
+                    onClick={() => setRows(["Invoice #1024", "Invoice #1025", "Invoice #1026"])}
+                  >
+                    Reset
                   </Button>
-                </Popconfirm>
-              </li>
-            ))}
-            {!rows.length && (
-              <Button
-                size="sm"
-                variant="flat"
-                onClick={() => setRows(["Invoice #1024", "Invoice #1025", "Invoice #1026"])}
-              >
-                Reset
-              </Button>
-            )}
-          </ul>
+                )}
+              </ul>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="API Reference">

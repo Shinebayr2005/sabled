@@ -9,6 +9,7 @@ import {
   Chip,
   Input,
   Progress,
+  SegmentedControl,
   Select,
   Slider,
   Switch,
@@ -19,15 +20,12 @@ import {
   setTheme,
 } from "sabled";
 import pkg from "sabled/package.json";
-import HeroField from "../components/HeroField";
+import { InstallPill } from "../components/Hero";
+import { primaryCta, componentPages } from "../landing";
 import { SabledMark } from "../brand/SabledMark";
 import { Link } from "../components/Link";
-import { CheckIcon, CopyIcon } from "../components/icons";
-import { pages, REPO } from "../nav";
+import { REPO } from "../nav";
 import { useTx } from "../i18n";
-
-const INSTALL = "npm i sabled";
-const componentPages = pages.filter((p) => p.path.startsWith("/components/"));
 
 /* ------------------------------------------------------------------ */
 /* Small pieces                                                        */
@@ -36,39 +34,6 @@ const componentPages = pages.filter((p) => p.path.startsWith("/components/"));
 const Eyebrow = ({ children }: { children: ReactNode }) => (
   <p className="font-mono text-[0.72rem] uppercase tracking-[0.18em] text-ink-faint">{children}</p>
 );
-
-/** `npm i sabled` with a copy button. */
-const InstallPill = ({ className = "" }: { className?: string }) => {
-  const tx = useTx();
-  const [copied, setCopied] = useState(false);
-  useEffect(() => {
-    if (!copied) return;
-    const t = setTimeout(() => setCopied(false), 1600);
-    return () => clearTimeout(t);
-  }, [copied]);
-  return (
-    <button
-      type="button"
-      onClick={async () => {
-        await navigator.clipboard?.writeText(INSTALL).catch(() => {});
-        setCopied(true);
-      }}
-      aria-label={copied ? tx("Copied", "Хуулсан") : tx(`Copy “${INSTALL}”`, `“${INSTALL}” хуулах`)}
-      className={`group inline-flex h-12 items-center gap-3 rounded-full border border-line bg-panel/80 pl-5 pr-2 font-mono text-sm text-ink backdrop-blur transition-colors hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${className}`}
-    >
-      <span className="text-ink-faint">$</span>
-      {INSTALL}
-      <span className="inline-flex size-8 items-center justify-center rounded-full bg-sunken text-ink-muted transition-colors group-hover:text-ink">
-        {copied ? <CheckIcon size={15} /> : <CopyIcon size={15} />}
-      </span>
-    </button>
-  );
-};
-
-const primaryCta =
-  "inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-sm font-semibold text-canvas transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0";
-const ghostCta =
-  "inline-flex h-12 items-center gap-2 rounded-full px-5 text-sm font-semibold text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 /** Fades a block in when it scrolls into view (instant with reduced motion). */
 const Reveal = ({ children, className = "" }: { children: ReactNode; className?: string }) => {
@@ -97,82 +62,6 @@ const Reveal = ({ children, className = "" }: { children: ReactNode; className?:
 };
 
 /* ------------------------------------------------------------------ */
-/* Hero                                                                */
-/* ------------------------------------------------------------------ */
-
-/**
- * The last word arrives as unstyled HTML (serif, blue, underlined) and then
- * styles itself, which is the whole pitch in one animation.
- */
-const SelfStyling = ({ children }: { children: string }) => (
-  <span className="self-style relative inline-block">
-    {/* drawn by CSS (::before), so the word is in the text only once */}
-    <span aria-hidden="true" className="self-style-raw" data-text={children} />
-    <span className="self-style-done">{children}</span>
-  </span>
-);
-
-const Hero = () => {
-  const tx = useTx();
-  const area = useRef<HTMLElement>(null);
-  return (
-    <section ref={area} className="relative overflow-hidden">
-      <HeroField area={area} />
-      <div
-        aria-hidden="true"
-        className="landing-glow pointer-events-none absolute inset-x-0 top-0 h-[40rem]"
-      />
-      <div className="relative mx-auto max-w-[80rem] px-5 pb-16 pt-16 sm:px-8 sm:pt-24 lg:pb-24 lg:pt-32">
-        <Link
-          href="/installation"
-          className="inline-flex items-center gap-2 rounded-full border border-line bg-panel/70 py-1 pl-1 pr-3 text-xs text-ink-muted backdrop-blur transition-colors hover:border-line-strong hover:text-ink"
-        >
-          <span className="rounded-full bg-accent px-2 py-0.5 font-mono text-[0.68rem] font-semibold text-canvas">
-            v{pkg.version}
-          </span>
-          {tx(
-            `${componentPages.length} components, no provider`,
-            `${componentPages.length} компонент, provider-гүй`,
-          )}
-          <span aria-hidden="true">→</span>
-        </Link>
-
-        <h1 className="mt-8 max-w-[14ch] text-[clamp(2.9rem,9vw,7.6rem)] font-semibold leading-[0.92] tracking-[-0.055em] text-ink">
-          {tx("React components that style ", "Өөрсдийгөө ")}
-          <SelfStyling>{tx("themselves.", "загварчилдаг")}</SelfStyling>
-          {tx("", " React компонентууд.")}
-        </h1>
-
-        <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,34rem)_1fr] lg:items-end">
-          <p className="text-lg leading-relaxed text-ink-muted sm:text-xl">
-            {tx(
-              "No provider. No CSS import. No setup. Import a component and it brings its own styles, keyboard support and dark mode.",
-              "Provider, CSS import, тохиргоо хэрэггүй. Компонентоо импортлоход л загвар, гарын удирдлага, бараан горимоо өөрөө авчирна.",
-            )}
-          </p>
-          <div className="flex flex-wrap items-center gap-3 lg:justify-end">
-            <InstallPill />
-            <Link href="/installation" className={primaryCta}>
-              {tx("Get started", "Эхлэх")}
-              <span aria-hidden="true">→</span>
-            </Link>
-            <Link href="/components/button" className={ghostCta}>
-              {tx("Browse components", "Компонентууд")}
-            </Link>
-          </div>
-        </div>
-        <p
-          aria-hidden="true"
-          className="hero-hint mt-14 hidden font-mono text-[0.7rem] uppercase tracking-[0.18em] text-ink-faint sm:block"
-        >
-          {tx("Move the cursor · click to send a wave", "Курсороо хөдөлгө · товшоод долгион илгээ")}
-        </p>
-      </div>
-    </section>
-  );
-};
-
-/* ------------------------------------------------------------------ */
 /* Live showcase                                                       */
 /* ------------------------------------------------------------------ */
 
@@ -195,7 +84,7 @@ const Card = ({
   children: ReactNode;
 }) => (
   <div
-    className={`relative flex flex-col gap-4 rounded-2xl border border-line bg-panel p-5 sm:p-6 ${className}`}
+    className={`relative flex flex-col gap-4 rounded-2xl border border-line bg-panel p-5 max-[365px]:px-2 sm:p-6 ${className}`}
   >
     <span className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-ink-faint">
       {label}
@@ -253,42 +142,34 @@ const Showcase = () => {
           </h2>
         </div>
         <div className="flex flex-wrap items-center gap-5">
-          <div
-            role="radiogroup"
+          <SegmentedControl
             aria-label={tx("Accent colour", "Үндсэн өнгө")}
-            className="flex gap-2"
-          >
-            {ACCENTS.map((a) => (
-              <button
-                key={a.value}
-                type="button"
-                role="radio"
-                aria-checked={accent === a.value}
-                aria-label={a.name}
-                onClick={() => setAccent(a.value)}
-                className="size-7 rounded-full ring-offset-2 ring-offset-canvas transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent aria-checked:ring-2 aria-checked:ring-ink motion-reduce:transition-none"
-                style={{ background: a.value }}
-              />
-            ))}
-          </div>
-          <div
-            role="radiogroup"
+            size="sm"
+            radius="full"
+            value={accent}
+            onValueChange={setAccent}
+            options={ACCENTS.map((a) => ({
+              value: a.value,
+              label: (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className="size-4 rounded-full"
+                    style={{ background: a.value }}
+                  />
+                  <span className="sr-only">{a.name}</span>
+                </>
+              ),
+            }))}
+          />
+          <SegmentedControl
             aria-label={tx("Corner radius", "Булангийн радиус")}
-            className="flex rounded-full border border-line p-1"
-          >
-            {RADII.map((r) => (
-              <button
-                key={r}
-                type="button"
-                role="radio"
-                aria-checked={radius === r}
-                onClick={() => setRadius(r)}
-                className="rounded-full px-3 py-1 font-mono text-xs text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-accent aria-checked:bg-ink aria-checked:text-canvas"
-              >
-                {r}
-              </button>
-            ))}
-          </div>
+            size="sm"
+            radius="full"
+            value={radius}
+            options={[...RADII]}
+            onValueChange={(value) => setRadius(value as (typeof RADII)[number])}
+          />
         </div>
       </div>
 
@@ -297,7 +178,7 @@ const Showcase = () => {
         <span className="text-ink">"{radius}"</span> {"}"})
       </p>
 
-      <div ref={ref} className="mt-8 grid gap-4 md:grid-cols-6">
+      <div ref={ref} className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-6">
         <Card label="Input · Select · Switch" className="md:col-span-3 lg:col-span-2">
           <Input label={tx("Work email", "Ажлын имэйл")} defaultValue="ada@sabled.dev" clearable />
           <Select label={tx("Role", "Эрх")} options={roles} defaultValue="editor" />
@@ -324,7 +205,7 @@ const Showcase = () => {
         </Card>
 
         <Card label="Calendar" className="md:col-span-6 lg:col-span-2 lg:row-span-2">
-          <div className="flex flex-1 items-center justify-center">
+          <div className="flex flex-1 items-center justify-center overflow-x-auto">
             <Calendar aria-label={tx("Release date", "Гаргах өдөр")} />
           </div>
         </Card>
@@ -436,7 +317,7 @@ const ZeroSetup = () => {
   const tx = useTx();
   return (
     <section className="mx-auto max-w-[80rem] px-5 py-24 sm:px-8 lg:py-32">
-      <Reveal className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+      <Reveal className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-20">
         <div>
           <Eyebrow>{tx("The whole setup", "Бүх тохиргоо")}</Eyebrow>
           <h2 className="mt-3 text-4xl font-semibold tracking-[-0.04em] text-ink sm:text-5xl">
@@ -455,7 +336,10 @@ const ZeroSetup = () => {
           </div>
         </div>
         <div className="relative">
-          <div aria-hidden="true" className="landing-glow-sm absolute -inset-6 rounded-[2rem]" />
+          <div
+            aria-hidden="true"
+            className="landing-glow-sm absolute -inset-4 sm:-inset-6 rounded-[2rem]"
+          />
           <div className="relative overflow-hidden rounded-2xl border border-line bg-panel">
             <div className="flex items-center gap-2 border-b border-line px-4 py-3">
               <span className="size-2.5 rounded-full bg-line-strong" />
@@ -534,6 +418,12 @@ const BundleSize = () => {
           </p>
         </Reveal>
         <Reveal>
+          <p className="mb-5 text-sm text-ink-muted">
+            {tx(
+              "Button with styles · 5.37 kB measured (Brotli). Limits below.",
+              "Button загвартайгаа 5.37 kB (Brotli). Доор дээд хязгаарыг харуулав.",
+            )}
+          </p>
           <ul
             className="space-y-2.5"
             aria-label={tx("Size budget per component", "Компонент бүрийн хэмжээ")}
@@ -699,7 +589,10 @@ const Footer = () => {
           <SabledMark className="size-6" />
           sabled v{pkg.version} · {tx("MIT licensed", "MIT лиценз")}
         </p>
-        <nav aria-label={tx("Footer", "Хөл")} className="flex gap-5">
+        <nav aria-label={tx("Footer", "Хөл")} className="flex flex-wrap gap-5">
+          <a href="/llms.txt" className="hover:text-ink">
+            {tx("AI reference", "AI лавлах")}
+          </a>
           <Link href="/docs" className="hover:text-ink">
             {tx("Docs", "Баримт")}
           </Link>
@@ -721,12 +614,48 @@ const Footer = () => {
 };
 
 export default function Landing() {
+  const tx = useTx();
   return (
     <>
-      <Hero />
       <Showcase />
       <Marquee />
       <ZeroSetup />
+      <section className="mx-auto max-w-[80rem] px-5 pb-20 sm:px-8">
+        <Reveal>
+          <Link
+            href="/components/table#order-approval"
+            className="group flex flex-wrap items-center justify-between gap-6 rounded-3xl border border-line bg-sunken/60 p-6 hover:border-accent focus-visible:outline-accent motion-safe:transition-colors motion-safe:duration-300 sm:p-10"
+          >
+            <div>
+              <Eyebrow>{tx("Business example", "Бизнесийн жишээ")}</Eyebrow>
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight">
+                {tx("Order approval", "Захиалга батлах")}
+              </h2>
+              <p className="mt-2 text-ink-muted">
+                {tx(
+                  "Filter orders, confirm a decision and show the result.",
+                  "Захиалга шүүж, батлаад үр дүнг харуулна.",
+                )}
+              </p>
+            </div>
+            <span className="font-medium text-accent-ink motion-safe:transition-transform motion-safe:group-hover:translate-x-1">
+              {tx("Try it and copy the code", "Туршиж үзээд кодыг хуулах")} →
+            </span>
+          </Link>
+        </Reveal>
+      </section>
+      <div className="mx-auto -mt-12 flex max-w-[80rem] flex-wrap gap-x-8 gap-y-3 px-5 pb-16 text-sm font-medium text-accent-ink sm:px-8">
+        <Link className="hover:underline" href="/blocks">
+          {tx(
+            "Explore dashboard, sign-in and settings blocks",
+            "Хяналтын самбар, нэвтрэх, тохиргооны загварууд",
+          )}{" "}
+          →
+        </Link>
+        <Link className="hover:underline" href="/theming">
+          {tx("Build and export a theme", "Загвар үүсгэж татах")} →
+        </Link>
+      </div>
       <BundleSize />
       <Principles />
       <Closing />

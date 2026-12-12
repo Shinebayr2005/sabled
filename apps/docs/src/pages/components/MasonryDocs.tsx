@@ -23,20 +23,30 @@ const MasonryDocs = () => (
         </Tx>
       </p>
       <Example
+        playground="Masonry"
         className="w-full"
         code={`<Masonry columns={{ 0: 1, 480: 2, 768: 3 }} gap={12}>\n  {cards}\n</Masonry>`}
       >
-        <Masonry className="w-full" columns={{ 0: 1, 400: 2, 640: 3 }} gap={12}>
-          {heights.map((h, i) => (
-            <div
-              key={i}
-              className="flex items-end rounded-xl p-3 text-sm font-semibold text-[#fff]"
-              style={{ height: h, background: hues[i % hues.length] }}
+        {(previewProps) => (
+          <>
+            <Masonry
+              className="w-full"
+              columns={{ 0: 1, 400: 2, 640: 3 }}
+              gap={12}
+              {...previewProps}
             >
-              {i + 1}
-            </div>
-          ))}
-        </Masonry>
+              {heights.map((h, i) => (
+                <div
+                  key={i}
+                  className="flex items-end rounded-xl p-3 text-sm font-semibold text-[#fff]"
+                  style={{ height: h, background: hues[i % hues.length] }}
+                >
+                  {i + 1}
+                </div>
+              ))}
+            </Masonry>
+          </>
+        )}
       </Example>
     </Section>
     <Section title="API Reference">

@@ -15,6 +15,7 @@ const RadioCardDocs = () => (
         </Tx>
       </p>
       <Example
+        playground="RadioCard"
         className="w-full max-w-md"
         code={`<RadioGroup label="Plan" defaultValue="pro" name="plan">
   <RadioCard value="hobby" title="Hobby" description="For side projects" addon="Free" />
@@ -22,16 +23,26 @@ const RadioCardDocs = () => (
   <RadioCard value="team" title="Enterprise" description="SSO and audit logs" addon="Custom" />
 </RadioGroup>`}
       >
-        <RadioGroup label="Plan" defaultValue="pro" name="plan">
-          <RadioCard value="hobby" title="Hobby" description="For side projects" addon="Free" />
-          <RadioCard value="pro" title="Pro" description="For growing teams" addon="$20/mo" />
-          <RadioCard
-            value="team"
-            title="Enterprise"
-            description="SSO and audit logs"
-            addon="Custom"
-          />
-        </RadioGroup>
+        {(previewProps) => (
+          <>
+            <RadioGroup label="Plan" defaultValue="pro" name="plan">
+              <RadioCard
+                value="hobby"
+                title="Hobby"
+                description="For side projects"
+                addon="Free"
+                {...previewProps}
+              />
+              <RadioCard value="pro" title="Pro" description="For growing teams" addon="$20/mo" />
+              <RadioCard
+                value="team"
+                title="Enterprise"
+                description="SSO and audit logs"
+                addon="Custom"
+              />
+            </RadioGroup>
+          </>
+        )}
       </Example>
     </Section>
     <Section title="Side by side">

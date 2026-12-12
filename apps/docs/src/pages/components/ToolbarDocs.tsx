@@ -22,32 +22,41 @@ const ToolbarDocs = () => {
           </Tx>
         </p>
         <Example
+          playground="Toolbar"
           code={`<Toolbar aria-label="Text formatting">\n  <Button …>Bold</Button>\n  <ToolbarSeparator />\n  …\n</Toolbar>`}
         >
-          <Toolbar aria-label="Text formatting" className="rounded-xl border border-line p-1">
-            {["Bold", "Italic", "Underline"].map((k) => (
-              <Button
-                key={k}
-                size="sm"
-                variant={on[k] ? "flat" : "ghost"}
-                aria-pressed={!!on[k]}
-                onClick={() => setOn((s) => ({ ...s, [k]: !s[k] }))}
+          {(previewProps) => (
+            <>
+              <Toolbar
+                aria-label="Text formatting"
+                className="rounded-xl border border-line p-1"
+                {...previewProps}
               >
-                {k}
-              </Button>
-            ))}
-            <ToolbarSeparator />
-            <Button size="sm" variant="ghost">
-              Link
-            </Button>
-            <Button size="sm" variant="ghost">
-              Image
-            </Button>
-            <ToolbarSeparator />
-            <Button size="sm" variant="ghost" disabled>
-              Undo
-            </Button>
-          </Toolbar>
+                {["Bold", "Italic", "Underline"].map((k) => (
+                  <Button
+                    key={k}
+                    size="sm"
+                    variant={on[k] ? "flat" : "ghost"}
+                    aria-pressed={!!on[k]}
+                    onClick={() => setOn((s) => ({ ...s, [k]: !s[k] }))}
+                  >
+                    {k}
+                  </Button>
+                ))}
+                <ToolbarSeparator />
+                <Button size="sm" variant="ghost">
+                  Link
+                </Button>
+                <Button size="sm" variant="ghost">
+                  Image
+                </Button>
+                <ToolbarSeparator />
+                <Button size="sm" variant="ghost" disabled>
+                  Undo
+                </Button>
+              </Toolbar>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="API Reference">

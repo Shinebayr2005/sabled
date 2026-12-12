@@ -23,25 +23,35 @@ const FocusTrapDocs = () => {
             same trap.
           </Tx>
         </p>
-        <Example code={`<FocusTrap active={editing}>…</FocusTrap>`}>
-          <div className="flex flex-col gap-3">
-            <Button size="sm" variant="flat" onClick={() => setActive(true)} className="self-start">
-              Start trap
-            </Button>
-            <FocusTrap
-              active={active}
-              className={
-                "flex max-w-sm flex-col gap-3 rounded-xl border p-4 " +
-                (active ? "border-primary" : "border-line")
-              }
-            >
-              <Input label="Title" data-autofocus />
-              <Input label="Tags" />
-              <Button size="sm" onClick={() => setActive(false)}>
-                Done (release)
-              </Button>
-            </FocusTrap>
-          </div>
+        <Example playground="FocusTrap" code={`<FocusTrap active={editing}>…</FocusTrap>`}>
+          {(previewProps) => (
+            <>
+              <div className="flex flex-col gap-3">
+                <Button
+                  size="sm"
+                  variant="flat"
+                  onClick={() => setActive(true)}
+                  className="self-start"
+                >
+                  Start trap
+                </Button>
+                <FocusTrap
+                  active={active}
+                  className={
+                    "flex max-w-sm flex-col gap-3 rounded-xl border p-4 " +
+                    (active ? "border-primary" : "border-line")
+                  }
+                  {...previewProps}
+                >
+                  <Input label="Title" data-autofocus />
+                  <Input label="Tags" />
+                  <Button size="sm" onClick={() => setActive(false)}>
+                    Done (release)
+                  </Button>
+                </FocusTrap>
+              </div>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="API Reference">

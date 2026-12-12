@@ -20,13 +20,18 @@ const CodeDocs = () => (
   <div>
     <Section title="Inline code">
       <Example
+        playground="Code"
         className="max-w-md"
         code={`<p>Run <Code>npm install sabled</Code>, then import a component.</p>`}
       >
-        <p className="text-sm text-ink">
-          Run <Code>npm install sabled</Code>, then import a component. Set{" "}
-          <Code color="primary">color</Code> for a tint.
-        </p>
+        {(previewProps) => (
+          <>
+            <p className="text-sm text-ink">
+              Run <Code {...previewProps}>npm install sabled</Code>, then import a component. Set{" "}
+              <Code color="primary">color</Code> for a tint.
+            </p>
+          </>
+        )}
       </Example>
     </Section>
 

@@ -18,15 +18,26 @@ const DateTimePickerDocs = () => {
           </Tx>
         </p>
         <Example
+          playground="DateTimePicker"
           className="w-full max-w-xs"
           code={`const [when, setWhen] = useState<Date | null>(null);
 
 <DateTimePicker label="Meeting" value={when} onValueChange={setWhen} minuteStep={15} />`}
         >
-          <div className="flex w-full flex-col gap-2">
-            <DateTimePicker label="Meeting" value={d} onValueChange={setD} minuteStep={15} />
-            <span className="text-sm text-ink-muted">Value: {d ? d.toString() : "null"}</span>
-          </div>
+          {(previewProps) => (
+            <>
+              <div className="flex w-full flex-col gap-2">
+                <DateTimePicker
+                  label="Meeting"
+                  value={d}
+                  onValueChange={setD}
+                  minuteStep={15}
+                  {...previewProps}
+                />
+                <span className="text-sm text-ink-muted">Value: {d ? d.toString() : "null"}</span>
+              </div>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="12-hour clock">

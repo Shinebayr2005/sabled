@@ -11,24 +11,30 @@ const BarListDocs = () => (
         </Tx>
       </p>
       <Example
+        playground="BarList"
         className="w-full"
         code={`<BarList data={[{ name: "/", value: 4210, href: "/" }, …]} />`}
       >
-        <div className="w-full max-w-md">
-          <div className="mb-2 flex justify-between text-xs font-medium text-ink-muted">
-            <span>Page</span>
-            <span>Visitors</span>
-          </div>
-          <BarList
-            data={[
-              { name: "/", value: 4210, href: "#bar-list" },
-              { name: "/docs/installation", value: 2890, href: "#bar-list" },
-              { name: "/components/button", value: 1830, href: "#bar-list" },
-              { name: "/blog/v1", value: 1204, href: "#bar-list" },
-              { name: "/pricing", value: 612, href: "#bar-list" },
-            ]}
-          />
-        </div>
+        {(previewProps) => (
+          <>
+            <div className="w-full max-w-md">
+              <div className="mb-2 flex justify-between text-xs font-medium text-ink-muted">
+                <span>Page</span>
+                <span>Visitors</span>
+              </div>
+              <BarList
+                data={[
+                  { name: "/", value: 4210, href: "#bar-list" },
+                  { name: "/docs/installation", value: 2890, href: "#bar-list" },
+                  { name: "/components/button", value: 1830, href: "#bar-list" },
+                  { name: "/blog/v1", value: 1204, href: "#bar-list" },
+                  { name: "/pricing", value: 612, href: "#bar-list" },
+                ]}
+                {...previewProps}
+              />
+            </div>
+          </>
+        )}
       </Example>
     </Section>
     <Section title="Variants and colours">

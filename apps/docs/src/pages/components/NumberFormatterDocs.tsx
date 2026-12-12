@@ -26,32 +26,42 @@ const NumberFormatterDocs = () => (
         </Tx>
       </p>
       <Example
+        playground="NumberFormatter"
         className="w-full"
         code={`<NumberFormatter value={1234567.891} currency="MNT" locale="mn-MN" />`}
       >
-        <div className="w-full max-w-md">
-          <Row label="value={1234567.891}">
-            <NumberFormatter value={1234567.891} locale="en-US" />
-          </Row>
-          <Row label='currency="USD"'>
-            <NumberFormatter value={1299.5} currency="USD" locale="en-US" />
-          </Row>
-          <Row label='currency="MNT" locale="mn-MN"'>
-            <NumberFormatter value={1250000} currency="MNT" locale="mn-MN" />
-          </Row>
-          <Row label='notation="compact"'>
-            <NumberFormatter value={2450000} notation="compact" locale="en-US" />
-          </Row>
-          <Row label="percent decimals={1}">
-            <NumberFormatter value={0.1234} percent decimals={1} locale="en-US" />
-          </Row>
-          <Row label='signDisplay="exceptZero"'>
-            <NumberFormatter value={4.2} signDisplay="exceptZero" suffix=" pts" locale="en-US" />
-          </Row>
-          <Row label="value={null}">
-            <NumberFormatter value={null} />
-          </Row>
-        </div>
+        {(previewProps) => (
+          <>
+            <div className="w-full max-w-md">
+              <Row label="value={1234567.891}">
+                <NumberFormatter value={1234567.891} locale="en-US" {...previewProps} />
+              </Row>
+              <Row label='currency="USD"'>
+                <NumberFormatter value={1299.5} currency="USD" locale="en-US" />
+              </Row>
+              <Row label='currency="MNT" locale="mn-MN"'>
+                <NumberFormatter value={1250000} currency="MNT" locale="mn-MN" />
+              </Row>
+              <Row label='notation="compact"'>
+                <NumberFormatter value={2450000} notation="compact" locale="en-US" />
+              </Row>
+              <Row label="percent decimals={1}">
+                <NumberFormatter value={0.1234} percent decimals={1} locale="en-US" />
+              </Row>
+              <Row label='signDisplay="exceptZero"'>
+                <NumberFormatter
+                  value={4.2}
+                  signDisplay="exceptZero"
+                  suffix=" pts"
+                  locale="en-US"
+                />
+              </Row>
+              <Row label="value={null}">
+                <NumberFormatter value={null} />
+              </Row>
+            </div>
+          </>
+        )}
       </Example>
     </Section>
     <Section title="API Reference">

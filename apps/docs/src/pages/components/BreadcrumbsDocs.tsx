@@ -12,15 +12,21 @@ const BreadcrumbsDocs = () => (
         </Tx>
       </p>
       <Example
+        playground="Breadcrumbs"
         code={`<Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Projects", href: "/projects" }, { label: "sabled" }]} />`}
       >
-        <Breadcrumbs
-          items={[
-            { label: "Home", href: "#", icon: <span className="flex size-4">{I.home}</span> },
-            { label: "Projects", href: "#" },
-            { label: "sabled" },
-          ]}
-        />
+        {(previewProps) => (
+          <>
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "#", icon: <span className="flex size-4">{I.home}</span> },
+                { label: "Projects", href: "#" },
+                { label: "sabled" },
+              ]}
+              {...previewProps}
+            />
+          </>
+        )}
       </Example>
     </Section>
     <Section title="Collapse and separator">

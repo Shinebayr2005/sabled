@@ -1,4 +1,7 @@
 node_modules/
+apps/docs/public/llms.txt
+apps/docs/public/sabled-api.json
+apps/docs/public/llms-full.txt
 dist/
 dist-ssr/
 coverage/

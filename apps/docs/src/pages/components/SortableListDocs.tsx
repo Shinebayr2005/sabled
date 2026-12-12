@@ -28,27 +28,33 @@ const SortableListDocs = () => {
           </Tx>
         </p>
         <Example
+          playground="SortableList"
           className="w-full"
           code={`<SortableList items={tasks} getKey={(t) => t} onReorder={setTasks}>\n  {(task, { handleProps }) => (\n    <div><DragHandle {...handleProps} /> {task}</div>\n  )}\n</SortableList>`}
         >
-          <SortableList
-            className="w-full max-w-md"
-            items={tasks}
-            getKey={(t) => t}
-            onReorder={setTasks}
-          >
-            {(t, { handleProps, dragging }) => (
-              <div
-                className={
-                  "flex items-center gap-2 rounded-xl border bg-content1 px-2 py-2 text-sm " +
-                  (dragging ? "border-primary shadow-lg" : "border-line")
-                }
+          {(previewProps) => (
+            <>
+              <SortableList
+                className="w-full max-w-md"
+                items={tasks}
+                getKey={(t) => t}
+                onReorder={setTasks}
+                {...previewProps}
               >
-                <DragHandle {...handleProps} />
-                {t}
-              </div>
-            )}
-          </SortableList>
+                {(t, { handleProps, dragging }) => (
+                  <div
+                    className={
+                      "flex items-center gap-2 rounded-xl border bg-content1 px-2 py-2 text-sm " +
+                      (dragging ? "border-primary shadow-lg" : "border-line")
+                    }
+                  >
+                    <DragHandle {...handleProps} />
+                    {t}
+                  </div>
+                )}
+              </SortableList>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="API Reference">

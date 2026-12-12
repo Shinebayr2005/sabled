@@ -27,17 +27,23 @@ const EventCalendarDocs = () => {
           </Tx>
         </p>
         <Example
+          playground="EventCalendar"
           className="w-full"
           code={`<EventCalendar events={events} onEventClick={(e) => …} onValueChange={(day) => …} />`}
         >
-          <div className="flex w-full flex-col gap-2">
-            <EventCalendar
-              events={events}
-              onEventClick={(e) => setPicked(`event: ${e.title}`)}
-              onValueChange={(day) => setPicked(day.toDateString())}
-            />
-            <span className="text-sm text-ink-muted">Last action: {picked}</span>
-          </div>
+          {(previewProps) => (
+            <>
+              <div className="flex w-full flex-col gap-2">
+                <EventCalendar
+                  events={events}
+                  onEventClick={(e) => setPicked(`event: ${e.title}`)}
+                  onValueChange={(day) => setPicked(day.toDateString())}
+                  {...previewProps}
+                />
+                <span className="text-sm text-ink-muted">Last action: {picked}</span>
+              </div>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="API Reference">

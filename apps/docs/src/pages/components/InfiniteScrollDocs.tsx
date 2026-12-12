@@ -23,31 +23,37 @@ const InfiniteScrollDocs = () => {
           </Tx>
         </p>
         <Example
+          playground="InfiniteScroll"
           className="w-full"
           code={`<InfiniteScroll hasMore={hasMore} onLoadMore={fetchNext} endMessage="You're all caught up">\n  {posts.map(…)}\n</InfiniteScroll>`}
         >
-          <div
-            id="infinite-demo"
-            className="h-80 w-full max-w-md overflow-auto rounded-xl border border-line"
-          >
-            <InfiniteScroll
-              root={() => document.getElementById("infinite-demo")}
-              hasMore={rows < 48}
-              onLoadMore={() =>
-                new Promise<void>((ok) => setTimeout(() => (setRows((r) => r + 12), ok()), 700))
-              }
-              endMessage="You're all caught up"
-            >
-              <ul className="m-0 list-none p-0">
-                {Array.from({ length: rows }, (_, i) => (
-                  <li key={i} className="border-b border-line px-4 py-3 text-sm">
-                    <div className="font-medium">Post {i + 1}</div>
-                    <div className="text-ink-muted">A short summary of the post goes here.</div>
-                  </li>
-                ))}
-              </ul>
-            </InfiniteScroll>
-          </div>
+          {(previewProps) => (
+            <>
+              <div
+                id="infinite-demo"
+                className="h-80 w-full max-w-md overflow-auto rounded-xl border border-line"
+              >
+                <InfiniteScroll
+                  root={() => document.getElementById("infinite-demo")}
+                  hasMore={rows < 48}
+                  onLoadMore={() =>
+                    new Promise<void>((ok) => setTimeout(() => (setRows((r) => r + 12), ok()), 700))
+                  }
+                  endMessage="You're all caught up"
+                  {...previewProps}
+                >
+                  <ul className="m-0 list-none p-0">
+                    {Array.from({ length: rows }, (_, i) => (
+                      <li key={i} className="border-b border-line px-4 py-3 text-sm">
+                        <div className="font-medium">Post {i + 1}</div>
+                        <div className="text-ink-muted">A short summary of the post goes here.</div>
+                      </li>
+                    ))}
+                  </ul>
+                </InfiniteScroll>
+              </div>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="API Reference">

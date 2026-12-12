@@ -18,21 +18,27 @@ const ResultDocs = () => (
         </Tx>
       </p>
       <Example
+        playground="Result"
         className="w-full"
         code={`<Result status="success" title="Payment received" description="…" extra={<Button>View order</Button>} />`}
       >
-        <Result
-          className="w-full"
-          status="success"
-          title="Payment received"
-          description="We emailed the receipt. Your order ships tomorrow."
-          extra={
-            <>
-              <Button color="primary">View order</Button>
-              <Button variant="flat">Keep shopping</Button>
-            </>
-          }
-        />
+        {(previewProps) => (
+          <>
+            <Result
+              className="w-full"
+              status="success"
+              title="Payment received"
+              description="We emailed the receipt. Your order ships tomorrow."
+              extra={
+                <>
+                  <Button color="primary">View order</Button>
+                  <Button variant="flat">Keep shopping</Button>
+                </>
+              }
+              {...previewProps}
+            />
+          </>
+        )}
       </Example>
     </Section>
     <Section title="Statuses">

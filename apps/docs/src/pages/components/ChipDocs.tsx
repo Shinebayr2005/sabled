@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Avatar, Chip } from "sabled";
+import { Avatar, Button, Chip } from "sabled";
 import { Playground } from "../../components/Playground";
 import { Example, PropTable, Section } from "../../components/DocComponents";
 import { Tx } from "../../Tx";
@@ -20,13 +20,16 @@ const Filters = () => {
         </Chip>
       ))}
       {tags.length === 0 && (
-        <button
+        <Button
+          size="sm"
+          variant="ghost"
+          color="primary"
           type="button"
           className="text-sm font-medium text-accent-ink underline-offset-4 hover:underline"
           onClick={() => setTags(["React", "TypeScript", "Design systems", "Accessibility"])}
         >
           Reset filters
-        </button>
+        </Button>
       )}
     </div>
   );

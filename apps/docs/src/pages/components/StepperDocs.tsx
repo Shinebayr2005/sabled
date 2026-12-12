@@ -65,6 +65,7 @@ const StepperDocs = () => (
         </Tx>
       </p>
       <Example
+        playground="Stepper"
         className="w-full"
         code={`<Stepper
   steps={[{ title: "Account", content: <EmailField /> }, ...]}

@@ -20,11 +20,16 @@ const SearchInputDocs = () => {
           </Tx>
         </p>
         <Example
+          playground="SearchInput"
           className="flex w-full max-w-sm flex-col gap-2"
           code={`<SearchInput aria-label="Search docs" onSearch={setQuery} />`}
         >
-          <SearchInput aria-label="Search docs" onSearch={setQ} />
-          <span className="text-sm text-ink-muted">Last search: {q || "–"}</span>
+          {(previewProps) => (
+            <>
+              <SearchInput aria-label="Search docs" onSearch={setQ} {...previewProps} />
+              <span className="text-sm text-ink-muted">Last search: {q || "–"}</span>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="Button, shortcut and loading">

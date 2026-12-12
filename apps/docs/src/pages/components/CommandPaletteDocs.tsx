@@ -67,21 +67,27 @@ const CommandPaletteDocs = () => {
           </Tx>
         </p>
         <Example
+          playground="CommandPalette"
           code={`<CommandPalette open={open} onOpenChange={setOpen} commands={commands} onSelect={(c) => …} hotkey="mod+j" />`}
         >
-          <div className="flex items-center gap-4">
-            <Button onClick={() => setOpen(true)}>Open palette</Button>
-            <span className="text-sm text-ink-muted">
-              or <Kbd>Ctrl</Kbd> <Kbd>J</Kbd> · Last: {last}
-            </span>
-            <CommandPalette
-              open={open}
-              onOpenChange={setOpen}
-              commands={commands}
-              hotkey="mod+j"
-              onSelect={(c) => setLast(c.label)}
-            />
-          </div>
+          {(previewProps) => (
+            <>
+              <div className="flex items-center gap-4">
+                <Button onClick={() => setOpen(true)}>Open palette</Button>
+                <span className="text-sm text-ink-muted">
+                  or <Kbd>Ctrl</Kbd> <Kbd>J</Kbd> · Last: {last}
+                </span>
+                <CommandPalette
+                  open={open}
+                  onOpenChange={setOpen}
+                  commands={commands}
+                  hotkey="mod+j"
+                  onSelect={(c) => setLast(c.label)}
+                  {...previewProps}
+                />
+              </div>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="Shortcuts in one area">

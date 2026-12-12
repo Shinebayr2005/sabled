@@ -43,7 +43,11 @@ const SignaturePadDocs = () => (
           a handwriting font. Export with <code>ref.current.toDataURL()</code>.
         </Tx>
       </p>
-      <Example className="w-full" code={`<SignaturePad ref={pad} onChange={setImage} />`}>
+      <Example
+        playground="SignaturePad"
+        className="w-full"
+        code={`<SignaturePad ref={pad} onChange={setImage} />`}
+      >
         <Demo />
       </Example>
     </Section>

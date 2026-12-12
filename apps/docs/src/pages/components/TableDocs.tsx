@@ -1,9 +1,12 @@
 import { useState } from "react";
-import { Avatar, Chip, Pagination, Table } from "sabled";
+import { Avatar, Checkbox, Chip, Pagination, Table } from "sabled";
 import type { SortDescriptor, TableColumn } from "sabled";
 import { Callout, Example, PropTable, Section } from "../../components/DocComponents";
 import { Playground } from "../../components/Playground";
 import { Tx } from "../../Tx";
+import OrderQueue from "../../components/OrderQueue";
+import orderSource from "../../components/OrderQueue.tsx?raw";
+import { useLang } from "../../i18n";
 
 interface Member {
   id: string;
@@ -153,10 +156,9 @@ const Loading = () => {
   const [loading, setLoading] = useState(true);
   return (
     <div className="flex w-full flex-col gap-3">
-      <label className="flex items-center gap-2 text-sm text-ink-muted">
-        <input type="checkbox" checked={loading} onChange={(e) => setLoading(e.target.checked)} />
+      <Checkbox checked={loading} onValueChange={setLoading}>
         Loading
-      </label>
+      </Checkbox>
       <Table
         aria-label="Invoices"
         columns={[
@@ -227,6 +229,7 @@ const TableDocs = () => (
       </p>
     </Section>
 
+    <OrderExample />
     <Section title="Sorting">
       <p className="leading-relaxed text-ink-muted">
         <Tx
@@ -338,5 +341,21 @@ const TableDocs = () => (
     </Section>
   </div>
 );
+
+function OrderExample() {
+  const mn = useLang() === "mn";
+  return (
+    <Section title="Order approval">
+      <p>
+        {mn
+          ? "Туршилтын өгөгдөл ашиглана. Сервертэй холбохдоо onApprove-д захиалгын дугаараар ажиллах async функц өгнө."
+          : "Uses sample data. Pass an async onApprove(id) to save changes on your server."}
+      </p>
+      <Example code={orderSource}>
+        <OrderQueue mn={mn} />
+      </Example>
+    </Section>
+  );
+}
 
 export default TableDocs;

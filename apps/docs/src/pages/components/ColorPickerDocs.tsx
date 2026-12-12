@@ -35,17 +35,22 @@ const ColorPickerDocs = () => {
           </Tx>
         </p>
         <Example
+          playground="ColorPicker"
           code={`const [color, setColor] = useState("#6366f1");
 
 <ColorPicker value={color} onValueChange={setColor} swatches={swatches} />`}
         >
-          <div className="flex flex-wrap items-start gap-6">
-            <ColorPicker value={c} onValueChange={setC} swatches={swatches} />
-            <div className="flex flex-col items-center gap-2">
-              <div className="size-24 rounded-2xl shadow-sm" style={{ background: c }} />
-              <code className="text-sm">{c}</code>
-            </div>
-          </div>
+          {(previewProps) => (
+            <>
+              <div className="flex flex-wrap items-start gap-6">
+                <ColorPicker value={c} onValueChange={setC} swatches={swatches} {...previewProps} />
+                <div className="flex flex-col items-center gap-2">
+                  <div className="size-24 rounded-2xl shadow-sm" style={{ background: c }} />
+                  <code className="text-sm">{c}</code>
+                </div>
+              </div>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="With opacity">

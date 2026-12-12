@@ -3,6 +3,7 @@
 // ⌘K search can jump straight to a section without loading every page.
 //   node scripts/gen-search.mjs   (runs before dev/build)
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { pages } from "../src/nav.ts";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -35,7 +36,9 @@ for (const file of files) {
     if (kind === "Section") parent = title;
     sections.push({ title, id: slug(title), parent: kind === "SubSection" ? parent : undefined });
   }
-  out[idOf(file)] = sections;
+  const id = idOf(file);
+  const page = pages.find((p) => p.id.replaceAll("-", "") === id);
+  if (page) out[page.id] = sections;
 }
 
 mkdirSync(join(docs, "src", "generated"), { recursive: true });

@@ -12,13 +12,26 @@ const CircularProgressDocs = () => {
   return (
     <div>
       <Section title="Basic Usage">
-        <Example code={`<CircularProgress value={progress} showValue label="Uploading" />`}>
-          <div className="flex flex-wrap items-end gap-8">
-            <CircularProgress value={v} showValue label="Uploading" />
-            <CircularProgress value={72} size={80} color="success" showValue aria-label="Score" />
-            <CircularProgress value={92} size={40} color="danger" aria-label="Quota" />
-            <CircularProgress indeterminate aria-label="Loading" />
-          </div>
+        <Example
+          playground="CircularProgress"
+          code={`<CircularProgress value={progress} showValue label="Uploading" />`}
+        >
+          {(previewProps) => (
+            <>
+              <div className="flex flex-wrap items-end gap-8">
+                <CircularProgress value={v} showValue label="Uploading" {...previewProps} />
+                <CircularProgress
+                  value={72}
+                  size={80}
+                  color="success"
+                  showValue
+                  aria-label="Score"
+                />
+                <CircularProgress value={92} size={40} color="danger" aria-label="Quota" />
+                <CircularProgress indeterminate aria-label="Loading" />
+              </div>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="RingProgress">

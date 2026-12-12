@@ -22,15 +22,20 @@ const TimePickerDocs = () => {
           </Tx>
         </p>
         <Example
+          playground="TimePicker"
           className="w-full max-w-xs"
           code={`const [time, setTime] = useState("09:30");
 
 <TimePicker label="Start" value={time} onValueChange={setTime} />`}
         >
-          <div className="flex w-full flex-col gap-2">
-            <TimePicker label="Start" value={t} onValueChange={setT} />
-            <span className="text-sm text-ink-muted">Value: {String(t)}</span>
-          </div>
+          {(previewProps) => (
+            <>
+              <div className="flex w-full flex-col gap-2">
+                <TimePicker label="Start" value={t} onValueChange={setT} {...previewProps} />
+                <span className="text-sm text-ink-muted">Value: {String(t)}</span>
+              </div>
+            </>
+          )}
         </Example>
       </Section>
       <Section title="12-hour clock, steps and limits">

@@ -1,3 +1,4 @@
+import { Button } from "sabled";
 import { useEffect, useState, type RefObject } from "react";
 import { useLang, useT } from "../i18n";
 import { Link } from "./Link";
@@ -99,13 +100,22 @@ const Toc = ({ root, pageKey }: { root: RefObject<HTMLElement | null>; pageKey: 
           );
         })}
       </ul>
-      <button
+      <Button
+        variant="ghost"
+        size="sm"
         type="button"
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        onClick={() =>
+          window.scrollTo({
+            top: 0,
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+              ? "instant"
+              : "smooth",
+          })
+        }
         className="mt-5 inline-flex items-center gap-1.5 text-ink-faint transition-colors hover:text-ink"
       >
         <ArrowUpIcon size={14} /> {t("toc.top")}
-      </button>
+      </Button>
     </nav>
   );
 };
