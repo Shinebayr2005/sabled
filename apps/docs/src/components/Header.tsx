@@ -6,7 +6,8 @@ import { version } from "sabled/package.json";
 import { Link } from "./Link";
 import { SabledMark } from "../brand/SabledMark";
 import { REPO } from "../nav";
-import { setLang, useLang, useT } from "../i18n";
+import { usePath, localize } from "../router";
+import { useLang, useT } from "../i18n";
 import { CloseIcon, GitHubIcon, MenuIcon, MoonIcon, NpmIcon, SunIcon } from "./icons";
 
 const THEME_KEY = "sabled-docs-theme";
@@ -91,6 +92,8 @@ const Header = ({ menuOpen = false, onMenuClick, landing = false, children }: He
   const dark = useClient() && activeDark;
   const t = useT();
   const lang = useLang();
+  const path = usePath();
+  const other = lang === "mn" ? "en" : "mn";
   return (
     <header className="sticky top-0 z-40 h-(--header-h) border-b border-line bg-canvas/85 backdrop-blur-md supports-[backdrop-filter]:bg-canvas/70">
       <div
@@ -150,8 +153,13 @@ const Header = ({ menuOpen = false, onMenuClick, landing = false, children }: He
             <Button
               variant="ghost"
               size="sm"
-              type="button"
-              onClick={() => setLang(lang === "mn" ? "en" : "mn")}
+              href={localize(path, other)}
+              onClick={(event) => {
+                event.currentTarget.setAttribute(
+                  "href",
+                  localize(path, other) + location.search + location.hash,
+                );
+              }}
               aria-label={`${lang === "mn" ? "EN" : "МН"}: ${t("lang.switch")}`}
               className={`${iconButton} w-auto px-2 font-mono text-xs font-semibold`}
             >

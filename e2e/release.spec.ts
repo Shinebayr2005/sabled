@@ -19,9 +19,8 @@ test("blocks use local data, filter, and save changes", async ({ page }) => {
 });
 test("landing fits small screens in both languages", async ({ page }) => {
   for (const lang of ["en", "mn"]) {
-    await page.goto("/");
-    await page.evaluate((value) => localStorage.setItem("sabled-docs-lang", value), lang);
-    await page.goto("/");
+    await page.goto(lang === "mn" ? "/mn" : "/");
+    await expect(page.locator("html")).toHaveAttribute("lang", lang);
     await page.locator("footer").waitFor();
     for (const width of [320, 390, 768]) {
       await page.setViewportSize({ width, height: 820 });
@@ -143,4 +142,16 @@ test("layout switches preserve the public prop types", async ({ page }) => {
     await controls.getByRole("button", { name: "Reset", exact: true }).click();
     await expect(toggle).toBeChecked({ checked: vertical });
   }
+});
+
+test("language links preserve section and localized navigation", async ({ page }) => {
+  await page.goto("/components/button?demo=1#variants");
+  await page.getByRole("link", { name: /Монгол хэл рүү/ }).click();
+  await expect(page).toHaveURL(/\/mn\/components\/button\?demo=1#variants$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "mn");
+  await page.locator('a[href="/mn/components/input"]:visible').first().click();
+  await expect(page).toHaveURL(/\/mn\/components\/input$/);
+  await page.getByRole("link", { name: /Switch to English/ }).click();
+  await expect(page).toHaveURL(/\/components\/input$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });

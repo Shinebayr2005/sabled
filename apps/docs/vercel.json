@@ -3,12 +3,6 @@
   "installCommand": "cd ../.. && npm ci",
   "buildCommand": "cd ../.. && npm run build && npm run build -w sabled-docs",
   "outputDirectory": "dist",
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ],
   "headers": [
     {
       "source": "/assets/(.*)",
@@ -19,5 +13,6 @@
         }
       ]
     }
-  ]
+  ],
+  "trailingSlash": false
 }

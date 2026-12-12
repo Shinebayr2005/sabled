@@ -1,3 +1,5 @@
+import { usePath } from "../router";
+import { useClient } from "../useClient";
 import { controlFor } from "./playgroundOptions";
 import { PlaygroundControl, PlaygroundToggle } from "./PlaygroundControl";
 import { Button } from "sabled";
@@ -170,6 +172,12 @@ export function PreviewPanel({
   setFlipped: (value: boolean) => void;
 }) {
   const t = useT();
+  const client = useClient();
+  // Locale, clock and browser color support can differ from the build machine.
+  const dynamic =
+    /^\/components\/(color-picker|number-formatter|statistic|relative-time|date-picker|event-calendar|scheduler|date-range-picker|month-picker|date-time-picker)$/.test(
+      usePath(),
+    );
   const pageDark = usePageDark();
   const dark = flipped ? !pageDark : pageDark;
   return (
@@ -198,7 +206,7 @@ export function PreviewPanel({
               {dark ? <SunIcon size={14} /> : <MoonIcon size={14} />}
             </Button>
 
-            {children}
+            {client || !dynamic ? children : <div className="min-h-36" aria-hidden="true" />}
           </div>
         </div>
         {controls && (

@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Hero from "./components/Hero";
-import { useClient } from "./useClient";
+import { applyMetadata } from "./seo";
 import Header from "./components/Header";
 import Search from "./components/Search";
 import Sidebar from "./components/Sidebar";
@@ -10,7 +10,7 @@ import { findPage, legacyPath } from "./nav";
 import { scrollToHash, useLegacyHashRedirect, usePath } from "./router";
 import { Link } from "./components/Link";
 import { SabledMark } from "./brand/SabledMark";
-import { useT } from "./i18n";
+import { useLang, useT } from "./i18n";
 
 const NotFound = () => {
   const t = useT();
@@ -41,7 +41,7 @@ const PageSkeleton = () => (
 );
 
 function App() {
-  const client = useClient();
+  const lang = useLang();
   const path = usePath();
   const page = findPage(path);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -59,24 +59,8 @@ function App() {
   // ...update the title, and honour a #section on first load.
   const landing = path === "/";
   useEffect(() => {
-    document.title = landing
-      ? "sabled · React components that style themselves"
-      : page
-        ? `${page.title} · sabled`
-        : "Not found · sabled";
-    const description =
-      page?.description ??
-      (landing
-        ? "React components with automatic styles, accessible controls and no provider."
-        : "Page not found.");
-    for (const selector of ['meta[name="description"]', 'meta[property="og:description"]']) {
-      document.querySelector(selector)?.setAttribute("content", description);
-    }
-    document.querySelector('meta[property="og:title"]')?.setAttribute("content", document.title);
-    document
-      .querySelector('link[rel="canonical"]')
-      ?.setAttribute("href", new URL(path, location.origin).href);
-  }, [page, landing, path]);
+    applyMetadata(path, lang);
+  }, [path, lang]);
   useEffect(() => {
     if (window.location.hash) scrollToHash(window.location.hash);
   }, []);
@@ -95,11 +79,10 @@ function App() {
         </Header>
         <main id="content" tabIndex={-1} className="outline-none">
           <Hero />
-          {client && (
-            <Suspense fallback={<div className="min-h-dvh" />}>
-              <Landing />
-            </Suspense>
-          )}
+
+          <Suspense fallback={<div className="min-h-dvh" />}>
+            <Landing />
+          </Suspense>
         </main>
       </div>
     );

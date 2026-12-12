@@ -8,6 +8,7 @@ const HeadingDocs = () => (
     <Section title="Playground">
       <Playground
         of="Heading"
+        initial={{ level: 2 }}
         component={Heading as never}
         include={["level", "size", "weight", "color", "align", "truncate"]}
         children="Ship the interface"
@@ -18,11 +19,10 @@ const HeadingDocs = () => (
     <Section title="Levels">
       <Example
         className="flex flex-col gap-2"
-        code={`<Heading level={1}>Heading 1</Heading>
-<Heading level={2}>Heading 2</Heading>
+        code={`<Heading level={2}>Heading 2</Heading>
 …`}
       >
-        {([1, 2, 3, 4, 5, 6] as const).map((l) => (
+        {([2, 3, 4, 5, 6] as const).map((l) => (
           <Heading key={l} level={l}>
             Heading {l}
           </Heading>

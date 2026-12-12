@@ -1,98 +1,149 @@
-import { createElement } from "react";
-import { renderToString } from "react-dom/server";
 import { build } from "vite";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { pages } from "../src/nav.ts";
+import { execFileSync } from "node:child_process";
+process.env.NODE_ENV = "production";
+const { createElement } = await import("react");
+const { prerenderToNodeStream } = await import("react-dom/static");
+const { pages } = await import("../src/nav.ts");
 
-const base =
-  process.env.DOCS_ORIGIN ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL
-    : "");
-const origin = base ? new URL(base).origin : "";
+const origin = new URL(process.env.DOCS_ORIGIN || "https://sabled.vercel.app").origin;
 const template = readFileSync("dist/index.html", "utf8");
-// Build the same React tree that the client hydrates, without a runtime server.
 await build({
-  build: { ssr: "src/App.tsx", outDir: "dist-ssr", copyPublicDir: false },
+  build: { ssr: "src/ssr.ts", outDir: "dist-ssr", copyPublicDir: false },
   ssr: { noExternal: ["sabled"] },
   logLevel: "error",
 });
-const { default: App } = await import("../dist-ssr/App.js");
-const landing = renderToString(createElement(App));
-writeFileSync(
-  "dist/robots.txt",
-  "User-agent: *\nAllow: /\n" + (origin ? "Sitemap: " + origin + "/sitemap.xml\n" : ""),
-);
-const props = JSON.parse(readFileSync("src/generated/props.json", "utf8"));
+const { default: App, metadata } = await import("../dist-ssr/ssr.js");
 const escape = (s) =>
   s
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
-const routes = [
-  {
-    path: "/",
-    title: "React components that style themselves",
-    description:
-      "No provider. No CSS import. Accessible React components, examples and TypeScript APIs.",
-  },
-  ...pages,
-];
-for (const page of routes) {
-  const title = escape(page.title) + " · sabled";
-  const description = escape(page.description);
-  const rows = props[page.component] ?? [];
-  const content =
-    "<main><h1>" +
-    escape(page.title) +
-    "</h1><p>" +
-    description +
-    "</p>" +
-    (rows.length
-      ? "<h2>API</h2><dl>" +
-        rows
-          .map(
-            (p) =>
-              "<dt>" +
-              escape(p.name) +
-              "</dt><dd>" +
-              escape(p.type + " " + p.description) +
-              "</dd>",
-          )
-          .join("") +
-        "</dl>"
-      : "") +
-    "<nav>" +
-    pages
-      .filter((p) => !page.component || !p.component)
-      .map((p) => '<a href="' + p.path + '">' + escape(p.title) + "</a>")
-      .join(" ") +
-    "</nav></main>";
-  const dir = "dist" + page.path;
-  mkdirSync(dir, { recursive: true });
-  const html = template
-    .replace(
-      /<title>.*?<\/title>/,
-      () => "<title>" + title + '</title><link rel="canonical" href="' + origin + page.path + '">',
-    )
-    .replace(
-      /(<meta\s+(?:name="description"|property="og:description")\s+content=")[^"]*/g,
-      (_, prefix) => prefix + description,
-    )
-    .replace(/(<meta property="og:title" content=")[^"]*/, (_, prefix) => prefix + title)
-    .replace('content="/og.png"', 'content="' + origin + '/og.png"')
-    .replace('<div id="root"></div>', () =>
-      page.path === "/"
-        ? '<div id="root" data-prerendered>' + landing + "</div>"
-        : '<div id="root"><noscript>' + content + "</noscript></div>",
-    );
-  writeFileSync(dir + "/index.html", html);
-}
-if (origin)
-  writeFileSync(
-    "dist/sitemap.xml",
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-      routes.map((p) => "<url><loc>" + origin + p.path + "</loc></url>").join("") +
-      "</urlset>",
+const dates = new Map();
+try {
+  const log = execFileSync(
+    "git",
+    [
+      "log",
+      "--no-renames",
+      "--name-only",
+      "--format=%cI",
+      "--",
+      "src/pages",
+      "src/components/Hero.tsx",
+      "../../packages/sabled/src/components",
+    ],
+    { encoding: "utf8", maxBuffer: 32 * 1024 * 1024 },
   );
+  let date;
+  for (const line of log.split(/\r?\n/)) {
+    if (/^\d{4}-\d\d-\d\dT/.test(line)) date = line.slice(0, 10);
+    else if (line && date && !dates.has(line)) dates.set(line, date);
+  }
+} catch {
+  console.warn("Git history unavailable, omitting lastmod");
+}
+function modified(page) {
+  const files = page.component
+    ? ["apps/docs/src/pages/components/" + page.title + "Docs.tsx"]
+    : page.path === "/"
+      ? ["apps/docs/src/pages/Landing.tsx", "apps/docs/src/components/Hero.tsx"]
+      : ["apps/docs/src/pages/" + page.id[0].toUpperCase() + page.id.slice(1) + ".tsx"];
+  return files
+    .map((f) => dates.get(f))
+    .filter(Boolean)
+    .sort()
+    .pop();
+}
+const titles = new Set(),
+  descriptions = new Set(),
+  locations = new Set();
+const urls = [];
+for (const page of [{ path: "/", id: "home" }, ...pages]) {
+  for (const lang of ["en", "mn"]) {
+    const { title, url, alternates, meta, schema } = metadata(origin, page.path, lang);
+    const path = new URL(url).pathname;
+    const errors = [];
+    const { prelude } = await prerenderToNodeStream(createElement(App, { path }), {
+      onError(error) {
+        errors.push(error);
+      },
+    });
+    let content = "";
+    prelude.setEncoding("utf8");
+    for await (const part of prelude) content += part;
+    if (errors.length) throw new Error("SSR failed for " + path, { cause: errors[0] });
+    const head = [
+      "<title>" + escape(title) + "</title>",
+      '<link rel="canonical" href="' + escape(url) + '">',
+      ...Object.entries(alternates).map(
+        ([key, href]) =>
+          '<link rel="alternate" hreflang="' + key + '" href="' + escape(href) + '">',
+      ),
+      ...Object.entries(meta).map(
+        ([key, value]) =>
+          "<meta " +
+          (key.startsWith("og:") ? "property" : "name") +
+          '="' +
+          key +
+          '" content="' +
+          escape(value) +
+          '">',
+      ),
+      '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
+      '<script type="application/ld+json" id="page-schema">' +
+        JSON.stringify(schema).replaceAll("<", "\\u003c") +
+        "</script>",
+    ].join("\n");
+    const html = template
+      .replace('<html lang="en">', '<html lang="' + lang + '">')
+      .replace("<title>sabled</title>", () => head)
+      .replace(
+        '<div id="root"></div>',
+        () => '<div id="root" data-prerendered>' + content + "</div>",
+      );
+    if (
+      !html.includes('<html lang="' + lang + '">') ||
+      !html.includes('rel="canonical" href="' + escape(url) + '"') ||
+      !html.includes("application/ld+json") ||
+      !html.includes("<pre") ||
+      (html.match(/<h1\b/g) || []).length !== 1 ||
+      (html.match(/hreflang="/g) || []).length !== 3 ||
+      !title ||
+      !meta.description ||
+      titles.has(title) ||
+      locations.has(url) ||
+      descriptions.has(meta.description)
+    )
+      throw new Error("Invalid or duplicate SEO output for " + path);
+    titles.add(title);
+    locations.add(url);
+    descriptions.add(meta.description);
+    mkdirSync("dist" + path, { recursive: true });
+    writeFileSync("dist" + path + "/index.html", html);
+    const date = modified(page);
+    urls.push(
+      "<url><loc>" +
+        escape(url) +
+        "</loc>" +
+        (date ? "<lastmod>" + date + "</lastmod>" : "") +
+        "</url>",
+    );
+  }
+}
+writeFileSync(
+  "dist/sitemap.xml",
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    urls.join("\n") +
+    "\n</urlset>",
+);
+writeFileSync("dist/robots.txt", "User-agent: *\nAllow: /\nSitemap: " + origin + "/sitemap.xml\n");
+writeFileSync(
+  "dist/404.html",
+  template.replace(
+    "<title>sabled</title>",
+    '<title>Page not found | Sabled UI</title><meta name="robots" content="noindex">',
+  ),
+);
+console.log("Pre-rendered", urls.length, "localized pages");

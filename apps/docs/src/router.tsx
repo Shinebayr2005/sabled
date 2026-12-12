@@ -1,6 +1,6 @@
 // A tiny History API router: real paths (/components/button#variants) so
 // pages and sections can be linked, without a router dependency.
-import { useEffect, useSyncExternalStore } from "react";
+import { createContext, useContext, useEffect, useSyncExternalStore } from "react";
 
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
@@ -14,14 +14,31 @@ const subscribe = (cb: () => void) => {
   };
 };
 
-/** Current pathname, normalised without a trailing slash ("/" stays "/"). */
-const getPath = () => window.location.pathname.replace(/(.)\/+$/, "$1");
-
-export const usePath = () => useSyncExternalStore(subscribe, getPath, () => "/");
+export const InitialPath = createContext("/");
+export const languageOf = (path: string) => (/^\/mn(?:\/|$)/.test(path) ? "mn" : "en");
+export const stripLang = (path: string) =>
+  path.replace(/^\/mn(?=\/|$)/, "").replace(/\/+$/, "") || "/";
+export function localize(href: string, lang: "en" | "mn") {
+  if (
+    lang === "en" ||
+    !href.startsWith("/") ||
+    href.startsWith("//") ||
+    /^\/mn(?:[/?#]|$)/.test(href) ||
+    /\.[a-z0-9]+(?:[?#]|$)/i.test(href)
+  )
+    return href;
+  return "/mn" + href.replace(/^\/(?=[?#]|$)/, "");
+}
+const getPath = () => window.location.pathname;
+export function useLocationPath() {
+  const initial = useContext(InitialPath);
+  return useSyncExternalStore(subscribe, getPath, () => initial);
+}
+export const usePath = () => stripLang(useLocationPath());
 
 /** Go to `to` ("/components/button" or "/components/button#variants"). */
 export function navigate(to: string, { replace = false } = {}) {
-  const url = new URL(to, window.location.href);
+  const url = new URL(localize(to, languageOf(getPath())), window.location.href);
   const samePage = url.pathname === window.location.pathname;
   if (url.href !== window.location.href) {
     window.history[replace ? "replaceState" : "pushState"](null, "", url);
@@ -82,7 +99,7 @@ function keepAligned(el: HTMLElement) {
  */
 export function useLegacyHashRedirect(resolve: (id: string) => string | undefined) {
   useEffect(() => {
-    if (window.location.pathname !== "/") return;
+    if (stripLang(getPath()) !== "/") return;
     const id = window.location.hash.slice(1).toLowerCase();
     const to = id && resolve(id);
     if (to) navigate(to, { replace: true });
