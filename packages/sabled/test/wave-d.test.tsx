@@ -204,6 +204,28 @@ describe("ThemeToggle", () => {
     fireEvent.click(b);
     expect(document.documentElement).not.toHaveClass("dark");
   });
+
+  it("turns off the cross-fade only for its own switch, not the app's view transitions", async () => {
+    const root = document.documentElement;
+    let finish!: () => void;
+    const finished = new Promise<void>((r) => (finish = r));
+    const doc = document as unknown as { startViewTransition?: unknown };
+    doc.startViewTransition = (cb: () => void) => {
+      cb();
+      return { ready: Promise.resolve(), finished };
+    };
+    root.animate = vi.fn() as unknown as typeof root.animate;
+    try {
+      render(<ThemeToggle storageKey={false} />);
+      fireEvent.click(screen.getByRole("button"));
+      expect(root.dataset.sbThemeSwitch).toBe("");
+      await act(async () => finish());
+      expect(root.dataset.sbThemeSwitch).toBeUndefined();
+    } finally {
+      delete doc.startViewTransition;
+      root.classList.remove("dark");
+    }
+  });
 });
 
 describe("Highlight and Truncate", () => {

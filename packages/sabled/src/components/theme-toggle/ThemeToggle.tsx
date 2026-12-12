@@ -74,7 +74,10 @@ const ThemeToggle = forwardRef<HTMLButtonElement, ThemeToggleProps>(
           onClick?.(e);
           if (e.defaultPrevented) return;
           const doc = document as Document & {
-            startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+            startViewTransition?: (cb: () => void) => {
+              ready: Promise<void>;
+              finished: Promise<void>;
+            };
           };
           const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
           if (!viewTransition || reduce || !doc.startViewTransition) return apply(next);
@@ -82,7 +85,12 @@ const ThemeToggle = forwardRef<HTMLButtonElement, ThemeToggleProps>(
           const x = r.left + r.width / 2;
           const y = r.top + r.height / 2;
           const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+          // only this switch skips the default cross-fade (see styles.css),
+          // so the app's own view transitions keep theirs
+          const root = document.documentElement;
+          root.dataset.sbThemeSwitch = "";
           const t = doc.startViewTransition(() => apply(next));
+          t.finished.finally(() => delete root.dataset.sbThemeSwitch).catch(() => {});
           t.ready
             .then(() =>
               document.documentElement.animate(

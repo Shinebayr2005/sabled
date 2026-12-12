@@ -11,6 +11,8 @@
   - NumberInput submits the plain number (`1000`, not `1,000`), and an empty single TreeSelect submits `""` instead of leaving its name out.
   - A disabled field is left out of the submitted values, like a disabled native input.
 
+- ThemeToggle turns off the default view-transition cross-fade only while it switches the theme. Before, importing it turned the fade off for every view transition in the app, such as route changes.
+
 - README on npm: no emojis, current component count and sizes, the SSR stylesheet marked optional, and a logo that follows npm's light and dark mode.
 
 ## 0.7.0

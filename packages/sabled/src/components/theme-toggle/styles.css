@@ -6,8 +6,9 @@
 @source "../../theme/setTheme.ts";
 
 @layer components {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
+  /* only while ThemeToggle switches: the circle replaces the cross-fade */
+  [data-sb-theme-switch]::view-transition-old(root),
+  [data-sb-theme-switch]::view-transition-new(root) {
     animation: none;
     mix-blend-mode: normal;
   }
