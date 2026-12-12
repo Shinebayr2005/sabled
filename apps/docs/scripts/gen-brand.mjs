@@ -38,13 +38,30 @@ write(
 write(join(assets, "mark.svg"), markSvg(LIGHT) + "\n");
 write(join(assets, "mark-dark.svg"), markSvg(DARK) + "\n");
 
-// logo lockups (mark + wordmark) for the READMEs; text as live SVG text
-const lockup = (c) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120" width="420" height="120">` +
-  `<g>${markShapes(c)}</g>` +
-  `<text x="132" y="82" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="64" font-weight="600" letter-spacing="-3" fill="${c.ink}">sabled</text></svg>\n`;
-write(join(assets, "logo.svg"), lockup(LIGHT));
-write(join(assets, "logo-dark.svg"), lockup(DARK));
+// README logo: the mark and wordmark on their own dark card, so it reads the
+// same on light and dark pages. npm drops <picture> and its dark mode is a
+// site setting, not the OS one, so a single self-contained image is the only
+// thing that works everywhere. logo-dark.svg stays for READMEs already
+// published with a <picture> pointing at it.
+const banner = () => {
+  const c = DARK;
+  return (
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 240" width="840" height="240">` +
+    `<defs>` +
+    `<radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="700" cy="-40" r="440"><stop offset="0" stop-color="#6366f1" stop-opacity="0.45"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></radialGradient>` +
+    `<radialGradient id="glow2" gradientUnits="userSpaceOnUse" cx="80" cy="300" r="320"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0.22"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>` +
+    `<clipPath id="card"><rect width="840" height="240" rx="28"/></clipPath>` +
+    `</defs>` +
+    `<g clip-path="url(#card)"><rect width="840" height="240" fill="${c.paper}"/><rect width="840" height="240" fill="url(#glow)"/><rect width="840" height="240" fill="url(#glow2)"/></g>` +
+    `<rect x="0.5" y="0.5" width="839" height="239" rx="27.5" fill="none" stroke="#ffffff" stroke-opacity="0.1"/>` +
+    `<g transform="translate(136 52) scale(1.2)">${markShapes(c)}</g>` +
+    `<text x="304" y="128" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="76" font-weight="600" letter-spacing="-3" fill="${c.ink}">sabled</text>` +
+    `<text x="308" y="170" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#a1a1aa">React components that style themselves.</text>` +
+    `</svg>\n`
+  );
+};
+write(join(assets, "logo.svg"), banner());
+write(join(assets, "logo-dark.svg"), banner());
 
 // --- PNGs, rendered by Chromium ---------------------------------------
 
