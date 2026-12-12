@@ -1,6 +1,6 @@
 {
   "name": "sabled",
-  "version": "0.7.3",
+  "version": "0.8.4",
   "description": "A modern, comprehensive React UI component library with beautiful designs and enhanced components. Features advanced Tooltip with smart positioning, Select/Input improvements, Message animations, and more. Built with TailwindCSS and TypeScript for maximum customization and developer experience.",
   "main": "dist/index.cjs.js",
   "module": "dist/esm/index.js",
@@ -94,13 +94,55 @@
       "name": "whole library (esm)",
       "path": "dist/esm/index.js",
       "import": "*",
-      "limit": "139 kB"
+      "limit": "146 kB"
     },
     {
       "name": "LineChart only",
       "path": "dist/esm/index.js",
       "import": "{ LineChart }",
-      "limit": "6 kB"
+      "limit": "7.7 kB"
+    },
+    {
+      "name": "StackedBarChart only",
+      "path": "dist/esm/index.js",
+      "import": "{ StackedBarChart }",
+      "limit": "7.7 kB"
+    },
+    {
+      "name": "ScatterChart only",
+      "path": "dist/esm/index.js",
+      "import": "{ ScatterChart }",
+      "limit": "7 kB"
+    },
+    {
+      "name": "RadarChart only",
+      "path": "dist/esm/index.js",
+      "import": "{ RadarChart }",
+      "limit": "7 kB"
+    },
+    {
+      "name": "Heatmap only",
+      "path": "dist/esm/index.js",
+      "import": "{ Heatmap }",
+      "limit": "7 kB"
+    },
+    {
+      "name": "FunnelChart only",
+      "path": "dist/esm/index.js",
+      "import": "{ FunnelChart }",
+      "limit": "7 kB"
+    },
+    {
+      "name": "GaugeChart only",
+      "path": "dist/esm/index.js",
+      "import": "{ GaugeChart }",
+      "limit": "7 kB"
+    },
+    {
+      "name": "exportChart only",
+      "path": "dist/esm/index.js",
+      "import": "{ exportChart }",
+      "limit": "1.5 kB"
     },
     {
       "name": "Button only",
@@ -232,7 +274,7 @@
       "name": "Steps only",
       "path": "dist/esm/index.js",
       "import": "{ Steps }",
-      "limit": "4.4 kB"
+      "limit": "4.6 kB"
     },
     {
       "name": "Tree only",
@@ -291,7 +333,7 @@
     {
       "name": "cjs bundle",
       "path": "dist/index.cjs.js",
-      "limit": "139 kB"
+      "limit": "146 kB"
     },
     {
       "name": "sabled/hooks (all)",

@@ -1,5 +1,37 @@
 # sabled
 
+## 0.8.4 — Chart interactions and playground consistency
+
+- Improve narrow layouts for Transfer and EventCalendar, respect explicit Steps orientation and align Toolbar separators. Restore Sidebar and AppShell transitions and match LoadingOverlay to rounded cards.
+- AppShell supports optional mobileNav with four primary destinations and a More disclosure. Fixed narrow navigation previews, Menubar touch switching and desktop table layouts.
+- Keep tooltips visible for 300 ms between heatmap cells, funnel stages and scatter points. Radar axes now respond across the nearest sector.
+- Smooth chart transitions, highlight series from the legend and use chart-shaped loading placeholders with reduced motion support.
+- Standardize docs playgrounds with switches for toggles and vertical layouts, compact chips for choices and synchronized code previews.
+
+## 0.8.3 — Charts
+
+The 0.8.0–0.8.2 entries below describe development milestones included in this archive.
+
+- Reuse accessible tables and scatter marks while inspecting points. Import individual charts or exportChart without a charting dependency.
+- Brotli sizes in kB for isolated imports including styles — Button 5.31, LineChart 5.97, StackedBarChart 5.97, ScatterChart 4.72, RadarChart 4.49, Heatmap 4.26, FunnelChart 4.07, GaugeChart 4.16. The export helper alone is 609 B.
+- Total ESM grew from 137.78 to 141.19 kB and CommonJS from 137.67 to 141.21 kB. The combined budgets increased from 139 to 143 kB. Button and LineChart budgets remain unchanged.
+- For large data, set a visible range. Each visible data row is available to assistive technology, so an unbounded 10,000-point plot can still be expensive to mount. SVG and PNG exports contain the plot, not the surrounding HTML controls.
+
+## 0.8.2 — Interaction and accessibility
+
+- Support keyboard navigation, touch, resettable start and end sliders, toggleable series, reduced motion and screen-reader tables. Test all 13 chart pages across Chromium, Firefox and WebKit.
+- Include bilingual docs, interactive playgrounds, standalone TSX examples and export actions.
+
+## 0.8.1 — Data handling
+
+- Keep separate positive and negative stack totals, support missing heatmap cells and avoid division by zero for empty funnels and equal gauge bounds.
+- Ignore non-finite scatter coordinates, preserve duplicate points and avoid overflowing signed axis spans.
+
+## 0.8.0 — Chart expansion
+
+- Add StackedBarChart, ScatterChart, Heatmap, RadarChart, GaugeChart and FunnelChart.
+- Add custom tooltips, loading and error states, visible ranges and an optional browser-side exportChart helper.
+
 ## 0.7.3
 
 - Reset DataTable to page one when page size changes. Preserve selections on other pages.
