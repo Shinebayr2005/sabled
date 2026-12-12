@@ -15,6 +15,15 @@ for (const theme of ["light", "dark"] as const) {
   });
 }
 
+test("desktop docs show both navigation columns", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await openDocs(page, "button", "dark");
+  await expect(
+    page.locator('aside nav a[href="/components/button"][aria-current="page"]'),
+  ).toBeVisible();
+  await expect(page.locator('aside[aria-label="On this page"] a').first()).toBeVisible();
+});
+
 test("skip link moves focus into the page", async ({ page }) => {
   await openDocs(page, "input");
   await page.keyboard.press("Tab");

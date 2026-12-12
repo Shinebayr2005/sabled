@@ -20,7 +20,11 @@ try {
       })
     )[0].output[0];
   const button = await bundle("Button.tsx");
-  if (button.code.includes("sb-plot-body") || button.code.includes("sb-data-table"))
+  if (
+    button.code.includes("sb-plot-body") ||
+    button.code.includes("sb-data-table") ||
+    button.code.includes("No chart SVG found")
+  )
     throw Error("unused styles");
   console.log("Button excluded chart and DataTable CSS");
   fs.writeFileSync(

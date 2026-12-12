@@ -65,8 +65,8 @@ test("theme export tracks edits and reset", async ({ page }) => {
 test("responsive sandbox updates code and resets", async ({ page }) => {
   await page.goto("/components/checkbox-card");
   const preview = page.locator("main .preview-canvas").first();
-  await page.getByLabel("320 px").check();
-  await page.getByLabel("RTL").check();
+  await page.getByRole("switch", { name: "320 px" }).press("Space");
+  await page.getByRole("switch", { name: "RTL" }).press("Space");
   await expect(preview.locator('[dir="rtl"]').first()).toBeVisible();
   await expect(page.locator("main pre").first()).toContainText("maxWidth: 320");
   await page.getByRole("button", { name: "Reset", exact: true }).first().click();
@@ -94,7 +94,7 @@ for (const theme of ["light", "dark"]) {
   });
 }
 
-test("playground inputs, switch and select update the snippet and reset", async ({ page }) => {
+test("playground inputs, switch and chips update the snippet and reset", async ({ page }) => {
   await page.goto("/components/button");
   const panel = page.locator("main form").first();
   const code = page.locator("main pre").first();
@@ -102,10 +102,45 @@ test("playground inputs, switch and select update the snippet and reset", async 
   await expect(code).toContainText("Publish");
   await panel.getByRole("switch", { name: "loading" }).press("Space");
   await expect(code).toContainText("loading");
-  await panel.getByRole("combobox", { name: "color" }).click();
-  await page.getByRole("option", { name: "danger", exact: true }).click();
+  await panel.getByRole("group", { name: "color" }).getByRole("button", { name: "danger" }).click();
   await expect(code).toContainText('color="danger"');
   await panel.getByRole("button", { name: "Reset" }).click();
   await expect(code).not.toContainText("Publish");
   await expect(panel.getByRole("switch", { name: "loading" })).not.toBeChecked();
+});
+
+test("playground controls sit beside the preview and stack on mobile", async ({ page }) => {
+  for (const id of ["bar-list", "donut-chart", "checkbox-card", "button"]) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/components/" + id);
+    const controls = page.getByRole("form", { name: "Playground controls" }).first();
+    await expect(controls).toBeVisible();
+    const preview = page.locator("main .preview-canvas").first();
+    const box = await preview.boundingBox();
+    expect((await controls.boundingBox())!.x).toBeGreaterThanOrEqual(box!.x + box!.width - 1);
+    await page.setViewportSize({ width: 390, height: 844 });
+    const mobile = await preview.boundingBox();
+    expect((await controls.boundingBox())!.y).toBeGreaterThanOrEqual(
+      mobile!.y + mobile!.height - 1,
+    );
+  }
+});
+
+test("layout switches preserve the public prop types", async ({ page }) => {
+  for (const [id, vertical, expected] of [
+    ["flex", false, "vertical"],
+    ["stack", true, 'direction="horizontal"'],
+    ["space", false, 'direction="vertical"'],
+    ["divider", false, 'orientation="vertical"'],
+  ] as const) {
+    await page.goto("/components/" + id);
+    const controls = page.getByRole("form", { name: "Playground controls" }).first();
+    await expect(controls.getByRole("combobox")).toHaveCount(0);
+    const toggle = controls.getByRole("switch", { name: "vertical", exact: true });
+    await expect(toggle).toBeChecked({ checked: vertical });
+    await toggle.press("Space");
+    await expect(page.locator("main pre").first()).toContainText(expected);
+    await controls.getByRole("button", { name: "Reset", exact: true }).click();
+    await expect(toggle).toBeChecked({ checked: vertical });
+  }
 });

@@ -76,3 +76,84 @@ test.describe("touch", () => {
     await expect(plot.locator(".sb-plot-tip")).toHaveCount(0);
   });
 });
+
+test("tooltip follows the pointer within a single stage and stays inside the plot", async ({
+  page,
+}) => {
+  await page.goto("/components/funnel-chart");
+  const plot = page.locator(".sb-plot-body").first();
+  const stage = plot.locator("[data-point]").first();
+  await stage.scrollIntoViewIfNeeded();
+  const tip = plot.locator(".sb-plot-tip");
+  const box = (await stage.boundingBox())!;
+  await page.mouse.move(box.x + 8, box.y + box.height / 2);
+  await expect(tip).toBeVisible();
+  const left = (await tip.boundingBox())!.x;
+  await page.mouse.move(box.x + box.width - 8, box.y + box.height / 2);
+  await expect.poll(async () => (await tip.boundingBox())!.x - left).toBeGreaterThan(40);
+  const bounds = (await plot.boundingBox())!;
+  const end = (await tip.boundingBox())!;
+  expect(end.x + end.width).toBeLessThanOrEqual(bounds.x + bounds.width + 1);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(tip).toHaveCSS("transition-duration", "0s");
+});
+test("legend previews a series without hiding it", async ({ page }) => {
+  await page.goto("/components/stacked-bar-chart");
+  const plot = page.locator(".sb-plot").first();
+  const key = plot.getByRole("button", { name: "Store" });
+  await key.hover();
+  await expect(plot.locator('[data-dim="true"]').first()).toBeVisible();
+  await expect(key).toHaveAttribute("aria-pressed", "true");
+  await page.mouse.move(0, 0);
+  await expect(plot.locator('[data-dim="true"]')).toHaveCount(0);
+  await key.focus();
+  await expect(plot.locator('[data-dim="true"]').first()).toBeVisible();
+});
+
+test("gauge tooltip tracks the open center of the dial", async ({ page }) => {
+  await page.goto("/components/gauge-chart");
+  const plot = page.locator(".sb-plot-body").first();
+  await plot.hover();
+  await expect(plot.locator(".sb-plot-tip")).toContainText("Target");
+});
+
+for (const chart of ["heatmap", "funnel-chart", "scatter-chart"]) {
+  test(chart + " keeps the tooltip mounted between marks", async ({ page }) => {
+    await page.goto("/components/" + chart);
+    const plot = page.locator(".sb-plot-body").first();
+    await plot.scrollIntoViewIfNeeded();
+    const marks = plot.locator("[data-point]");
+    const tip = plot.locator(".sb-plot-tip");
+    await marks.first().hover();
+    await expect(tip).toBeVisible();
+    const first = await tip.textContent();
+    const original = await tip.elementHandle();
+    await plot.hover({ position: { x: 2, y: 2 } });
+    await page.waitForTimeout(80);
+    await marks.nth(1).hover();
+    await expect(tip).not.toHaveText(first!);
+    await expect.poll(() => original!.evaluate((el) => el.isConnected)).toBe(true);
+    await page.waitForTimeout(320);
+    await expect(tip).toBeVisible();
+    await page.mouse.move(0, 0);
+    await expect(tip).toHaveCount(0);
+  });
+}
+test("radar selects each nearby axis away from its line and dots", async ({ page }) => {
+  await page.goto("/components/radar-chart");
+  const plot = page.locator(".sb-plot-body").first();
+  await plot.scrollIntoViewIfNeeded();
+  const axes = ["Speed", "Quality", "Support", "Delivery", "Stability"];
+  for (const [i, name] of axes.entries()) {
+    const position = await plot.locator("svg").evaluate((svg, i) => {
+      const angle = (2 * Math.PI * i) / 5 + 0.27;
+      const point = new DOMPoint(
+        250 + 90 * Math.sin(angle),
+        160 - 90 * Math.cos(angle),
+      ).matrixTransform(svg.getScreenCTM()!);
+      return { x: point.x, y: point.y };
+    }, i);
+    await page.mouse.move(position.x, position.y);
+    await expect(plot.locator(".sb-plot-tip")).toContainText(name);
+  }
+});
