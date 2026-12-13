@@ -1,5 +1,6 @@
 import { mountInHost, type HostHandle } from "../../utils/host";
-import Message from "./Message";
+import { MessageView } from "./Message";
+import { EXIT_MS } from "../../hooks/usePresence";
 import { isStacked, layoutStack, setStack } from "./stack";
 
 let messageId = 0;
@@ -137,7 +138,9 @@ const enforceMaxCount = (position: string, maxCount: number) => {
   const container = getContainer(position);
   if (!container || maxCount <= 0) return;
 
-  const messages = Array.from(container.children) as HTMLElement[];
+  const messages = (Array.from(container.children) as HTMLElement[]).filter(
+    (el) => !el.dataset.leaving,
+  );
   if (messages.length >= maxCount) {
     // Remove oldest messages (from the bottom of the visual stack)
     const removeCount = messages.length - maxCount + 1;
@@ -145,29 +148,7 @@ const enforceMaxCount = (position: string, maxCount: number) => {
       ? messages.slice(-removeCount) // Remove from end for bottom positions
       : messages.slice(0, removeCount); // Remove from start for top positions
 
-    messagesToRemove.forEach((messageElement, index) => {
-      try {
-        const messageIdStr = messageElement.id.replace("message-", "");
-        const messageId = parseInt(messageIdStr, 10);
-
-        if (!isNaN(messageId)) {
-          // Add a slight delay between removals for smoother animation
-          setTimeout(() => {
-            // Use the new dismissMessage approach
-            const closeButton = messageElement.querySelector(
-              'button[aria-label="Close message"]',
-            ) as HTMLButtonElement;
-            if (closeButton) {
-              closeButton.click();
-            } else {
-              dismissMessage(messageId); // Fallback
-            }
-          }, index * 50);
-        }
-      } catch (error) {
-        console.warn("Error parsing message ID for removal:", error);
-      }
-    });
+    for (const item of messagesToRemove) dismissMessage(Number(item.id.slice("message-".length)));
   }
 };
 
@@ -247,32 +228,11 @@ const message = (config: MessageConfig) => {
       const wrapper = document.createElement("div");
       wrapper.id = `message-${id}`;
 
-      // Position-specific initial transform based on natural edge
-      let initialTransform = "";
-      switch (mergedConfig.position) {
-        case "top-left":
-        case "bottom-left":
-          initialTransform = "translateX(-100%)"; // Start from left
-          break;
-        case "top-right":
-        case "bottom-right":
-          initialTransform = "translateX(100%)"; // Start from right
-          break;
-        case "top":
-          initialTransform = "translateY(-100%)"; // Start from top
-          break;
-        case "bottom":
-          initialTransform = "translateY(100%)"; // Start from bottom
-          break;
-        default:
-          initialTransform = "translateX(100%)"; // Default to right
-      }
-
+      const reduced = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      wrapper.className = "sb-message-wrapper";
       wrapper.style.cssText = `
         pointer-events: auto;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        transform: ${initialTransform};
-        opacity: 0;
+        max-width: calc(100vw - 2rem);
         margin-bottom: 8px;
         position: relative;
         z-index: ${1000 + id};
@@ -298,144 +258,51 @@ const message = (config: MessageConfig) => {
 
       const root = mountInHost(wrapper);
 
-      // Clean dismissMessage function with proper cleanup
       let dismissed = false;
       const dismissMessage = () => {
         if (dismissed) return;
         dismissed = true;
-        const stacked = isStacked(container);
-        if (stacked) {
-          wrapper.dataset.leaving = "true";
-          layoutStack(container);
-        }
-        // Get the container and position to determine animation direction
-        const position = container.id.replace("message-container-", "");
-
-        // Simplified and ultra-smooth exit animation
-        const messageElement = wrapper.querySelector("[data-message-element]") as HTMLElement;
-        if (messageElement) {
-          // Position-specific exit animations with consistent timing
-          let exitTransform = "";
-          switch (position) {
-            case "top-left":
-            case "bottom-left":
-              exitTransform = "translateX(-100%) scale(0.95)";
-              break;
-            case "top-right":
-            case "bottom-right":
-              exitTransform = "translateX(100%) scale(0.95)";
-              break;
-            case "top":
-              exitTransform = "translateY(-100%) scale(0.95)";
-              break;
-            case "bottom":
-              exitTransform = "translateY(100%) scale(0.95)";
-              break;
-            default:
-              exitTransform = "translateX(100%) scale(0.95)";
-          }
-
-          // Apply smooth exit animation
-          messageElement.style.transition =
-            "transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1)";
-          messageElement.style.transform = exitTransform;
-          messageElement.style.opacity = "0";
-        }
-
-        // Capture positions for reflow before DOM changes
-        const siblings = Array.from(container?.children || []) as HTMLElement[];
-        const messagePositions = new Map();
-
-        siblings.forEach((sibling) => {
-          if (sibling !== wrapper) {
-            const rect = sibling.getBoundingClientRect();
-            messagePositions.set(sibling, { top: rect.top, left: rect.left });
-          }
-        });
-
-        // Stacked messages share one grid cell: the rest just glide to
-        // their new places while this one slides out
-        if (stacked) return finish();
-
-        // Smooth wrapper collapse
-        wrapper.style.height = wrapper.offsetHeight + "px";
-        wrapper.style.overflow = "hidden";
-        wrapper.style.transition =
-          "height 0.3s cubic-bezier(0.4, 0, 0.2, 1), margin 0.3s cubic-bezier(0.4, 0, 0.2, 1)";
-
-        // Start collapse animation
-        requestAnimationFrame(() => {
-          wrapper.style.height = "0px";
-          wrapper.style.marginBottom = "0px";
-
-          // Animate remaining messages to new positions
-          setTimeout(() => {
-            siblings.forEach((sibling) => {
-              if (sibling !== wrapper && messagePositions.has(sibling)) {
-                const siblingMessage = sibling.querySelector(
-                  "[data-message-element]",
-                ) as HTMLElement;
-                if (siblingMessage) {
-                  const oldPosition = messagePositions.get(sibling);
-                  const newRect = sibling.getBoundingClientRect();
-
-                  const deltaY = oldPosition.top - newRect.top;
-                  const deltaX = oldPosition.left - newRect.left;
-
-                  // Only animate if there's movement
-                  if (Math.abs(deltaY) > 1 || Math.abs(deltaX) > 1) {
-                    siblingMessage.style.transform = `translateX(${deltaX}px) translateY(${deltaY}px)`;
-                    siblingMessage.style.transition = "none";
-
-                    // Force reflow then animate
-                    void siblingMessage.offsetHeight;
-
-                    siblingMessage.style.transition = "transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)";
-                    siblingMessage.style.transform = "translateX(0) translateY(0)";
-
-                    // Clean up
-                    setTimeout(() => {
-                      siblingMessage.style.transition = "";
-                      siblingMessage.style.transform = "";
-                    }, 400);
-                  }
-                }
-              }
-            });
-          }, 50);
-        });
-
-        finish();
-      };
-
-      // Clean up after the exit animation completes
-      const finish = () =>
-        setTimeout(() => {
-          try {
-            // Clean unmount of React component
+        // A new message with the same key may arrive during the exit.
+        messageConfigs.delete(id);
+        wrapper.inert = true;
+        wrapper.dataset.leaving = "true";
+        wrapper.style.pointerEvents = "none";
+        if (isStacked(container)) layoutStack(container);
+        render();
+        setTimeout(
+          () => {
+            // Animate the remaining wrappers from their previous positions.
+            const siblings =
+              reduced() || isStacked(container)
+                ? []
+                : Array.from(container.children).filter((el) => el !== wrapper);
+            const tops = siblings.map((el) => el.getBoundingClientRect().top);
             root.unmount();
-            // Clean DOM removal
-            if (wrapper.parentNode) {
-              wrapper.parentNode.removeChild(wrapper);
-            }
-            if (isStacked(container)) layoutStack(container);
-            // Remove from tracking
+            wrapper.remove();
             activeMessages.delete(id);
-            messageConfigs.delete(id);
-            // Call user's onClose callback
+            if (isStacked(container)) layoutStack(container);
+            siblings.forEach((el, i) => {
+              const dy = tops[i] - el.getBoundingClientRect().top;
+              if (dy)
+                el.animate?.([{ transform: "translateY(" + dy + "px)" }, { transform: "none" }], {
+                  duration: 160,
+                  easing: "ease-out",
+                });
+            });
             mergedConfig.onClose?.();
-          } catch (error) {
-            console.warn("Error cleaning up message:", error);
-          }
-        }, 400);
+          },
+          reduced() ? 0 : EXIT_MS,
+        );
+      };
 
       const render = () =>
         root.render(
-          <Message
+          <MessageView
             {...mergedConfig}
+            leaving={dismissed}
             type={mergedConfig.type ?? "info"}
             id={id}
-            onClose={dismissMessage} // Direct dismissMessage call for immediate cleanup
+            onClose={dismissMessage}
           />,
         );
 
@@ -443,61 +310,7 @@ const message = (config: MessageConfig) => {
       activeMessages.set(id, { root, wrapper, close: dismissMessage, render });
       render();
 
-      // Simplified smooth entry animation
-      requestAnimationFrame(() => {
-        // Capture positions before adding new message
-        const existingMessages = Array.from(container.children).filter(
-          (child) => child !== wrapper,
-        ) as HTMLElement[];
-        const messagePositions = new Map();
-
-        existingMessages.forEach((msg) => {
-          const rect = msg.getBoundingClientRect();
-          messagePositions.set(msg, { top: rect.top, left: rect.left });
-        });
-
-        // Show the new message
-        wrapper.style.opacity = "1";
-        wrapper.style.transform = "translateX(0) translateY(0)";
-        if (isStacked(container)) {
-          layoutStack(container);
-          return;
-        }
-
-        // Animate existing messages to new positions
-        requestAnimationFrame(() => {
-          existingMessages.forEach((msg) => {
-            if (messagePositions.has(msg)) {
-              const messageElement = msg.querySelector("[data-message-element]") as HTMLElement;
-              if (messageElement) {
-                const oldPosition = messagePositions.get(msg);
-                const newRect = msg.getBoundingClientRect();
-
-                const deltaY = oldPosition.top - newRect.top;
-                const deltaX = oldPosition.left - newRect.left;
-
-                // Only animate if there's actual movement
-                if (Math.abs(deltaY) > 1 || Math.abs(deltaX) > 1) {
-                  messageElement.style.transform = `translateX(${deltaX}px) translateY(${deltaY}px)`;
-                  messageElement.style.transition = "none";
-
-                  // Force reflow
-                  void messageElement.offsetHeight;
-
-                  messageElement.style.transition = "transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)";
-                  messageElement.style.transform = "translateX(0) translateY(0)";
-
-                  // Clean up
-                  setTimeout(() => {
-                    messageElement.style.transition = "";
-                    messageElement.style.transform = "";
-                  }, 400);
-                }
-              }
-            }
-          });
-        });
-      });
+      if (isStacked(container)) requestAnimationFrame(() => layoutStack(container));
 
       return id;
     } catch (error) {

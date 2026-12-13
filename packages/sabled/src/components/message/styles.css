@@ -18,3 +18,11 @@
     transform: scaleX(0);
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sb-message-wrapper {
+    transition:
+      translate 160ms ease-out,
+      scale 160ms ease-out;
+  }
+}

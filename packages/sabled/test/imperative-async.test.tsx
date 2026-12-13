@@ -126,6 +126,22 @@ describe("message.update / loading / promise", () => {
     expect(live).toHaveAttribute("role", "alert");
   });
 
+  it("allows a new message with the same key during exit", async () => {
+    let first = 0;
+    act(() => {
+      first = message.info({ key: "job", text: "Starting", persistent: true });
+    });
+    const old = (await screen.findByText("Starting")).closest("[data-message-element]")!;
+    act(() => {
+      message.dismiss(first);
+      message.success({ key: "job", text: "Finished", persistent: true });
+    });
+    expect(old).toHaveAttribute("data-state", "closed");
+    expect(old).toHaveAttribute("inert");
+    await waitFor(() => expect(old).not.toBeInTheDocument());
+    expect(screen.getByText("Finished")).toBeVisible();
+  });
+
   it("dismiss() closes without firing onDismiss-style user close handlers twice", async () => {
     const onClose = vi.fn();
     let id = 0;

@@ -1,6 +1,8 @@
 import "../../styles/base.css";
+import "../../styles/float.css";
 import "./styles.css";
-import React, { useEffect, useState, useRef, useMemo } from "react";
+import { usePresence } from "../../hooks/usePresence";
+import React, { useEffect, useState, useRef } from "react";
 import { toLegacySize } from "../../utils/props";
 
 /** Inner parts of Message that `classNames` can style. */
@@ -36,7 +38,9 @@ export interface MessageProps {
   priority?: "low" | "normal" | "high";
 }
 
-const Message: React.FC<MessageProps> = ({
+/** @internal The imperative host controls the exit of a mounted message. */
+export const MessageView: React.FC<MessageProps & { leaving?: boolean }> = ({
+  leaving = false,
   id,
   text,
   description,
@@ -62,66 +66,24 @@ const Message: React.FC<MessageProps> = ({
   // "loading" looks like info, shows a spinner and stays until updated/closed.
   const type = kind === "loading" ? "info" : kind;
   const persistent = persistentProp || kind === "loading";
-  const [visible, setVisible] = useState(false);
-  const [isExiting, setIsExiting] = useState(false);
+  const [closed, setClosed] = useState(false);
+  const isExiting = closed || leaving;
+  const presence = usePresence(!isExiting);
   const [isPaused, setIsPaused] = useState(false);
   const timerRef = useRef<number | undefined>(undefined);
   const startTimeRef = useRef<number | undefined>(undefined);
   const remainingTimeRef = useRef<number>(duration);
-  const messageElementRef = useRef<HTMLDivElement>(null);
-
-  // Memoize smooth animation configurations
-  const animationDirections = useMemo(() => {
-    let entryDirection = "";
-    let exitTransform = "";
-
-    switch (position) {
-      case "top-left":
-      case "bottom-left":
-        entryDirection = "-translate-x-full";
-        exitTransform = "translateX(-100%) scale(0.95)";
-        break;
-      case "top-right":
-      case "bottom-right":
-        entryDirection = "translate-x-full";
-        exitTransform = "translateX(100%) scale(0.95)";
-        break;
-      case "top":
-        entryDirection = "-translate-y-full";
-        exitTransform = "translateY(-100%) scale(0.95)";
-        break;
-      case "bottom":
-        entryDirection = "translate-y-full";
-        exitTransform = "translateY(100%) scale(0.95)";
-        break;
-      default:
-        entryDirection = "translate-x-full";
-        exitTransform = "translateX(100%) scale(0.95)";
-    }
-
-    return { entryDirection, exitTransform };
-  }, [position]);
-
-  // Simple smooth initialization
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setVisible(true);
-    }, 50);
-
-    return () => clearTimeout(timer);
-  }, []);
 
   const handleClose = () => {
     if (isExiting) return; // Prevent multiple close calls
 
-    setIsExiting(true);
+    setClosed(true);
 
     // Clear any running timers immediately
     if (timerRef.current) {
       clearTimeout(timerRef.current);
       timerRef.current = undefined;
     }
-    // Let utility handle the animation smoothly
     onClose();
   };
 
@@ -176,29 +138,12 @@ const Message: React.FC<MessageProps> = ({
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
     if (event.key === "Escape" && closable) {
+      if (!isExiting) onDismiss?.();
       handleClose();
     }
   };
 
-  const getExitDirection = () => {
-    // For exit, we want the opposite direction of entry
-    switch (position) {
-      case "top-left":
-      case "bottom-left":
-        return "-translate-x-full"; // Exit to the left
-      case "top-right":
-      case "bottom-right":
-        return "translate-x-full"; // Exit to the right
-      case "top":
-        return "-translate-y-full"; // Exit upward
-      case "bottom":
-        return "translate-y-full"; // Exit downward
-      default:
-        return "translate-x-full"; // Default exit to the right
-    }
-  };
-
-  const getEntryDirection = () => animationDirections.entryDirection;
+  if (!presence.mounted) return null;
 
   const getTypeStyle = () => {
     const shadowStyles = "shadow-lg backdrop-blur-sm";
@@ -436,28 +381,20 @@ const Message: React.FC<MessageProps> = ({
 
   return (
     <div
-      ref={messageElementRef}
+      data-side={position.startsWith("top") ? "top" : "bottom"}
+      data-state={presence.state}
+      inert={isExiting || undefined}
       data-message-element
       data-message-id={id}
-      className={`sb 
+      className={`sb sb-float wrap-anywhere
         ${className}
         ${classNames?.base ?? ""}
-        transform transition-all duration-300 ease-out
-        ${
-          visible
-            ? "opacity-100 translate-x-0 translate-y-0 scale-100"
-            : `opacity-0 ${isExiting ? getExitDirection() : getEntryDirection()} scale-95`
-        }
         ${getTypeStyle()}
         ${getSizeStyle()}
         ${getRoundedStyle()}
         relative overflow-hidden
-        will-change-transform
       `}
-      style={{
-        ...style,
-        // Let the utility handle all animations
-      }}
+      style={style}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onKeyDown={handleKeyDown}
@@ -554,4 +491,5 @@ const Message: React.FC<MessageProps> = ({
   );
 };
 
+const Message: React.FC<MessageProps> = MessageView;
 export default Message;

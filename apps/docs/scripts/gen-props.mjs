@@ -54,6 +54,7 @@ const defaultOf = (p) => {
 
 const out = {};
 for (const doc of parser.parse(files)) {
+  if (doc.tags?.internal !== undefined || doc.description?.startsWith("@internal")) continue;
   if (doc.displayName === "NativeSelect" || !/^[A-Z]/.test(doc.displayName)) continue; // skip hooks such as useRadioGroup
   out[doc.displayName] = Object.values(doc.props)
     .filter((p) => !p.tags?.deprecated && !p.description?.startsWith("@deprecated"))
