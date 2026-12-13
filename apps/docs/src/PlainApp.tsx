@@ -5,6 +5,8 @@ import {
   Button,
   Card,
   Checkbox,
+  Combobox,
+  DatePicker,
   Input,
   Modal,
   Progress,
@@ -141,6 +143,22 @@ function Controls() {
           disabled: i % 3 === 0,
         }))}
       />
+      <section aria-label="Touch fields">
+        <Combobox
+          label="City"
+          clearable
+          defaultValue="Ulaanbaatar"
+          options={["Ulaanbaatar", "Erdenet"]}
+        />
+        <DatePicker label="Date" defaultValue={new Date(2026, 2, 12)} />
+        <Select
+          label="Wide choices"
+          dropdownWidth={560}
+          options={[
+            { value: "a", label: "Long".repeat(32), description: "Description".repeat(14) },
+          ]}
+        />
+      </section>
       <TagsInput label="Tags" defaultValue={["Sabled", "Components"]} clearable />
     </>
   );

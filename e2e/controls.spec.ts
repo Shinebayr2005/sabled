@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 for (const theme of ["light", "dark"]) {
@@ -49,12 +50,49 @@ test("search button responds to hover and press, then returns to rest", async ({
 
 test.describe("small touch screens", () => {
   test.use({ viewport: { width: 320, height: 640 }, hasTouch: true, reducedMotion: "reduce" });
+  for (const theme of ["light", "dark"]) {
+    test("touch controls and wide lists fit in " + theme, async ({ page }) => {
+      await page.goto("/plain.html?controls&" + theme);
+      const fields = page.getByRole("region", { name: "Touch fields" });
+      const clear = fields.getByRole("button", { name: "Clear", exact: true });
+      const calendar = fields.getByRole("button", { name: "Clear date" });
+      const toggle = fields.getByRole("button", { name: "Show options" });
+      for (const target of [clear, calendar, toggle]) {
+        const rect = (await target.boundingBox())!;
+        expect(Math.min(rect.width, rect.height)).toBeGreaterThanOrEqual(32);
+      }
+      await clear.tap();
+      const city = fields.getByRole("combobox", { name: "City" });
+      await expect(city).toBeFocused();
+      await expect(city).toHaveValue("");
+      await page.keyboard.press("Escape");
+      await calendar.tap();
+      await expect(fields.getByRole("button", { name: /Date/ })).toBeFocused();
+      await fields.getByRole("combobox", { name: "Wide choices" }).tap();
+      const list = page.getByRole("listbox");
+      await expect(list).toBeVisible();
+      await expect(list).toHaveCSS("left", "8px");
+      const bounds = (await list.boundingBox())!;
+      expect(bounds.x).toBeGreaterThanOrEqual(8);
+      expect(bounds.x + bounds.width).toBeLessThanOrEqual(312);
+      expect(
+        await list.getByRole("option").evaluate((el) => el.scrollWidth - el.clientWidth),
+      ).toBeLessThanOrEqual(1);
+      const audit = await new AxeBuilder({ page })
+        .include('[aria-label="Touch fields"]')
+        .include('[role="listbox"]')
+        .analyze();
+      expect(audit.violations.map((v) => [v.id, v.nodes.map((n) => n.target)])).toEqual([]);
+    });
+  }
   test("field actions fit and stay usable with reduced motion", async ({ page }) => {
     await page.goto("/plain.html?controls&dark");
     const input = page.getByRole("searchbox", { name: "Find" });
     await input.tap();
     await input.fill("search term ".repeat(12));
-    const clear = page.getByRole("button", { name: "Clear", exact: true });
+    const clear = page
+      .getByRole("region", { name: "Controls" })
+      .getByRole("button", { name: "Clear", exact: true });
     const remove = page.getByRole("button", { name: "Remove Sabled" });
     for (const action of [
       clear,

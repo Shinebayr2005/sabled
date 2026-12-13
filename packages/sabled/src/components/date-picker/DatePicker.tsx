@@ -186,7 +186,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
               setOpen(true);
             }
           }}
-          className="flex h-full min-w-0 flex-1 items-center gap-2 rounded-[inherit] px-3 text-start outline-none focus-visible:ring-2 focus-visible:ring-focus"
+          className="sb flex h-full min-w-0 flex-1 items-center gap-2 rounded-[inherit] px-3 text-start outline-none focus-visible:ring-2 focus-visible:ring-focus"
         >
           <svg
             viewBox="0 0 16 16"
@@ -227,7 +227,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
               setDate(null);
               triggerRef.current?.focus();
             }}
-            className="me-1.5 inline-flex size-6 shrink-0 items-center justify-center rounded-md text-default-500 transition-colors hover:bg-default-200 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"
+            className="sb sb-press sb-press-sm me-1.5 inline-flex size-6 pointer-coarse:size-8! shrink-0 items-center justify-center rounded-md text-default-600 hover:bg-default-200 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"
           >
             <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden>
               <path

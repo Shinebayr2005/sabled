@@ -69,7 +69,7 @@ export function fieldBox({
 }) {
   const tone = invalid ? "danger" : color;
   return cx(
-    "flex w-full items-center transition-[background-color,border-color,box-shadow] duration-200",
+    "flex w-full items-center transition-[background-color] duration-150",
     fieldHeights[size],
     padded && fieldPadX[size],
     fieldClasses(tone, variant, focused),

@@ -413,11 +413,15 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
 
   // Width of the list; its position comes from useFloating.
   const getDropdownStyles = () => {
-    const styles: React.CSSProperties = { ...floatStyle, maxHeight };
+    const styles: React.CSSProperties = {
+      ...floatStyle,
+      maxHeight,
+      maxWidth: "calc(100vw - 16px)",
+    };
     const w = comboboxRef.current?.offsetWidth;
     const triggerWidth = w ? `${w}px` : undefined;
     if (dropdownWidth === "auto") {
-      styles.minWidth = triggerWidth;
+      styles.minWidth = triggerWidth && `min(${triggerWidth}, calc(100vw - 16px))`;
       styles.width = "max-content";
       styles.maxWidth = "min(400px, calc(100vw - 16px))";
     } else if (typeof dropdownWidth === "number") {
@@ -718,11 +722,11 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
                       <div className="flex-1 min-w-0">
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex-1 min-w-0">
-                            <div className="font-medium text-sm leading-5 break-words">
+                            <div className="font-medium text-sm leading-5 wrap-anywhere">
                               {option.label}
                             </div>
                             {option.description && (
-                              <div className="text-xs text-default-500 mt-1 leading-4 break-words">
+                              <div className="text-xs text-default-600 mt-1 leading-4 wrap-anywhere">
                                 {option.description}
                               </div>
                             )}

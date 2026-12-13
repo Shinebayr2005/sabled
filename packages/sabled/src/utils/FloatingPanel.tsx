@@ -66,7 +66,11 @@ export const FloatingPanel = forwardRef<HTMLDivElement, FloatingPanelProps>(
           )}
           style={{
             ...floatStyle,
-            minWidth: matchWidth ? anchor.current?.offsetWidth : undefined,
+            maxWidth: "calc(100vw - 16px)",
+            minWidth:
+              matchWidth && anchor.current
+                ? `min(${anchor.current.offsetWidth}px, calc(100vw - 16px))`
+                : undefined,
             ...style,
           }}
           {...props}
