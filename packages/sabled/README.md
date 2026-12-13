@@ -152,3 +152,15 @@ message.success({ text: "Connected", variant: "ghost" });
 ```
 
 **Made by SHINEE** - Trying to make great UIs easily.
+
+## Field callbacks
+
+Use `onValueChange` to receive the selected value from `DatePicker`, `Select` and `Combobox`. With `value`, update the parent state in the callback. With `defaultValue`, the field manages subsequent edits.
+
+| Field                | Cleared value |
+| -------------------- | ------------- |
+| DatePicker, Combobox | `null`        |
+| Select               | `""`          |
+| Select with multiple | `[]`          |
+
+`DatePicker` also supports `onChange`. Passing the same handler to both names calls it once. For an editable `Combobox`, use `onInputChange` for the search text.

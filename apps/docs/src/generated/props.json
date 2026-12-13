@@ -4702,7 +4702,7 @@
     {
       "name": "formatOptions",
       "type": "DateTimeFormatOptions",
-      "default": "{ year: \"numeric\", month: \"short\", day: \"numeric\" }",
+      "default": "{\n  year: \"numeric\",\n  month: \"short\",\n  day: \"numeric\",\n}",
       "required": false,
       "description": "How the date is written in the field."
     },
@@ -4760,6 +4760,12 @@
       "type": "(open: boolean) => void",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(date: Date | null) => void",
+      "required": false,
+      "description": "Same as `onChange`; matches the other form components."
     },
     {
       "name": "open",

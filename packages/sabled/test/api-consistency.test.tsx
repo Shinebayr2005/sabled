@@ -1,7 +1,7 @@
 import React from "react";
-import { describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
-import { Button, Checkbox, Modal, Radio, RadioGroup, Select, Spinner } from "../src";
+import { describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { Button, Checkbox, DatePicker, Modal, Radio, RadioGroup, Select, Spinner } from "../src";
 
 const options = [{ value: "a", label: "Apple" }];
 
@@ -82,5 +82,39 @@ describe("disabled / invalid work on every form component", () => {
     );
     expect(screen.getByRole("checkbox")).toHaveAttribute("aria-invalid", "true");
     expect(screen.getByRole("combobox")).toHaveAttribute("aria-invalid", "true");
+  });
+});
+
+describe("field values", () => {
+  it("DatePicker reports a clear once when both callback names reference the same handler", () => {
+    const changed = vi.fn();
+    render(
+      <DatePicker
+        label="Date"
+        defaultValue={new Date(2026, 0, 1)}
+        onChange={changed}
+        onValueChange={changed}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Clear date" }));
+    expect(changed).toHaveBeenCalledTimes(1);
+    expect(changed).toHaveBeenCalledWith(null);
+  });
+  it("DatePicker supports onValueChange in controlled mode", () => {
+    const changed = vi.fn();
+    render(<DatePicker label="Date" value={new Date(2026, 0, 1)} onValueChange={changed} />);
+    const clear = screen.getByRole("button", { name: "Clear date" });
+    fireEvent.click(clear);
+    expect(changed).toHaveBeenCalledWith(null);
+    expect(clear).toBeInTheDocument();
+  });
+  it("multi-select preserves label order and distinguishes number and string values", () => {
+    const items = [
+      { value: 0, label: "Numeric" },
+      { value: "0", label: "String" },
+      { value: 2, label: "Last" },
+    ];
+    render(<Select aria-label="Numbers" multiple value={[2, 0]} options={items} />);
+    expect(screen.getByRole("combobox")).toHaveTextContent("Numeric, Last");
   });
 });

@@ -10,7 +10,7 @@ import { useFormField } from "../form/context";
 import { PickerField } from "../../utils/picker";
 import type { FieldBaseProps } from "../../utils/field";
 import Tree, { type TreeNode } from "../tree/Tree";
-import { fold } from "../../utils/listbox";
+import { fold } from "../../utils/options";
 
 interface Common extends FieldBaseProps {
   data: TreeNode[];

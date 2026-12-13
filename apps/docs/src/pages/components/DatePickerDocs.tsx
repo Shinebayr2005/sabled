@@ -11,7 +11,7 @@ const Controlled = () => {
   const [date, setDate] = useState<Date | null>(inDays(3));
   return (
     <div className="flex w-full max-w-xs flex-col gap-2">
-      <DatePicker label="Delivery date" value={date} onChange={setDate} />
+      <DatePicker label="Delivery date" value={date} onValueChange={setDate} />
       <p className="text-sm text-ink-muted">
         Value: <code>{date ? date.toDateString() : "null"}</code>
       </p>
@@ -57,7 +57,7 @@ const DatePickerDocs = () => (
       <Example
         code={`const [date, setDate] = useState<Date | null>(null);
 
-<DatePicker label="Delivery date" value={date} onChange={setDate} />`}
+<DatePicker label="Delivery date" value={date} onValueChange={setDate} />`}
       >
         <Controlled />
       </Example>

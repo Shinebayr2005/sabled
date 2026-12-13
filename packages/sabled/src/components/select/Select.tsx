@@ -197,19 +197,22 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
   // Memoized filtered options
   const filteredOptions = useMemo(() => {
     if (!searchable || !searchTerm) return options;
-    return options.filter((option) =>
-      option.label.toLowerCase().includes(searchTerm.toLowerCase()),
-    );
+    const term = searchTerm.toLowerCase();
+    return options.filter((option) => option.label.toLowerCase().includes(term));
   }, [options, searchable, searchTerm]);
 
-  // Get selected option(s)
-  const selectedOption = useMemo(() => {
-    if (multiple) {
-      const values = Array.isArray(currentValue) ? currentValue : [];
-      return options.filter((option) => values.indexOf(option.value) !== -1);
-    }
-    return options.find((option) => option.value === currentValue);
-  }, [options, currentValue, multiple]);
+  // One lookup per row, while labels keep the order of the options.
+  const selectedValues = useMemo(
+    () => (multiple ? new Set(Array.isArray(currentValue) ? currentValue : []) : null),
+    [currentValue, multiple],
+  );
+  const selectedOption = useMemo(
+    () =>
+      selectedValues
+        ? options.filter((option) => selectedValues.has(option.value))
+        : options.find((option) => option.value === currentValue),
+    [options, currentValue, selectedValues],
+  );
 
   // Display value for the select with better truncation
   const displayValue = useMemo(() => {
@@ -398,18 +401,6 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
     if (searchable) inputRef.current?.focus();
     setIsOpen(!isOpen);
   }, [disabled, loading, isOpen, searchable]);
-
-  // Check if option is selected
-  const isOptionSelected = useCallback(
-    (optionValue: string | number) => {
-      if (multiple) {
-        const values = Array.isArray(currentValue) ? currentValue : [];
-        return values.indexOf(optionValue) !== -1;
-      }
-      return currentValue === optionValue;
-    },
-    [currentValue, multiple],
-  );
 
   // Width of the list; its position comes from useFloating.
   const getDropdownStyles = () => {
@@ -677,7 +668,9 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
                 </div>
               ) : (
                 filteredOptions.map((option, index) => {
-                  const isSelected = isOptionSelected(option.value);
+                  const isSelected = selectedValues
+                    ? selectedValues.has(option.value)
+                    : currentValue === option.value;
                   const isHighlighted = index === highlightedIndex;
 
                   return (

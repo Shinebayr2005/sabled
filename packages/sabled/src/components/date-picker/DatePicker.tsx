@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "../../styles/float.css";
 import "./styles.css";
-import React, { forwardRef, useId, useRef } from "react";
+import React, { forwardRef, useId, useMemo, useRef } from "react";
 import { useFormField } from "../form/context";
 import Portal from "../../utils/Portal";
 import { FormValue } from "../../utils/FormValue";
@@ -26,6 +26,8 @@ export interface DatePickerProps extends Pick<
   value?: Date | null;
   defaultValue?: Date | null;
   onChange?: (date: Date | null) => void;
+  /** Same as `onChange`; matches the other form components. */
+  onValueChange?: (date: Date | null) => void;
   label?: React.ReactNode;
   description?: React.ReactNode;
   errorMessage?: React.ReactNode;
@@ -80,6 +82,12 @@ const variantClass = (variant: DatePickerVariant, invalid: boolean, open: boolea
   }[variant];
 };
 
+const defaultFormat: Intl.DateTimeFormatOptions = {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+};
+
 const iso = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
@@ -89,11 +97,12 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
     value,
     defaultValue = null,
     onChange,
+    onValueChange,
     label,
     description,
     errorMessage: errorMessageProp,
     placeholder = "Select a date",
-    formatOptions = { year: "numeric", month: "short", day: "numeric" },
+    formatOptions = defaultFormat,
     invalid: isInvalidProp = false,
     disabled: isDisabled = false,
     required: isRequired = false,
@@ -117,7 +126,10 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
   const field = useFormField(name);
   const isInvalid = isInvalidProp || !!field.error;
   const errorMessage = field.error ?? errorMessageProp;
-  const [date, setDateState] = useControllable<Date | null>(value, defaultValue, onChange);
+  const [date, setDateState] = useControllable<Date | null>(value, defaultValue, (next) => {
+    onChange?.(next);
+    if (onChange !== onValueChange) onValueChange?.(next);
+  });
   const setDate = (d: Date | null) => {
     field.clear();
     setDateState(d);
@@ -141,7 +153,10 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
 
   const helper = isInvalid && errorMessage ? errorMessage : description;
   const s = sizeClass[size];
-  const text = date ? new Intl.DateTimeFormat(locale, formatOptions).format(date) : null;
+  const text = useMemo(
+    () => (date ? new Intl.DateTimeFormat(locale, formatOptions).format(date) : null),
+    [date, locale, formatOptions],
+  );
 
   return (
     <div ref={ref} className={cx("sb flex flex-col", className, classNames?.base)}>

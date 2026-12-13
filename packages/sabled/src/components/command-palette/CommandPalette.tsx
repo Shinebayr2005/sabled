@@ -1,4 +1,5 @@
 import "../../styles/base.css";
+import "../listbox-base/styles.css";
 import "./styles.css";
 import React, {
   forwardRef,
