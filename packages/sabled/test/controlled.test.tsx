@@ -123,6 +123,46 @@ describe("uncontrolled (defaultValue) and controlled (value) modes", () => {
     await userEvent.keyboard("{Delete}");
     expect(change).toHaveBeenCalledWith("");
   });
+  it("Select skips disabled rows, wraps and clears the highlight after Escape", async () => {
+    const options = ["a", "b", "c", "d", "e"].map((label, i) => ({
+      label,
+      value: i,
+      disabled: i % 2 === 0,
+    }));
+    const change = vi.fn();
+    render(<Select aria-label="Letters" options={options} onChange={change} />);
+    const combo = screen.getByRole("combobox");
+    await userEvent.click(combo);
+    const active = () => document.getElementById(combo.getAttribute("aria-activedescendant") ?? "");
+    await userEvent.keyboard("{ArrowDown}");
+    expect(active()).toHaveTextContent("b");
+    await userEvent.keyboard("{ArrowUp}");
+    expect(active()).toHaveTextContent("d");
+    await userEvent.keyboard("{ArrowDown}");
+    expect(active()).toHaveTextContent("b");
+    await userEvent.keyboard("{End}");
+    expect(active()).toHaveTextContent("d");
+    await userEvent.keyboard("{Home}");
+    expect(active()).toHaveTextContent("b");
+    await userEvent.keyboard("{Escape}{ArrowDown}");
+    expect(active()).toBeNull();
+    await userEvent.keyboard("{ArrowUp}{Enter}");
+    expect(change).toHaveBeenCalledWith(3);
+  });
+  it("Select never points at missing or disabled options", async () => {
+    const options = [{ value: 1, label: "Only", disabled: true }];
+    const change = vi.fn();
+    render(<Select aria-label="Letters" options={options} searchable onChange={change} />);
+    const combo = screen.getByRole("combobox");
+    await userEvent.click(combo);
+    await userEvent.keyboard("{ArrowUp}{ArrowDown}");
+    expect(combo).not.toHaveAttribute("aria-activedescendant");
+    await userEvent.type(combo, "absent", { skipClick: true });
+    await userEvent.keyboard("{ArrowDown}{Enter}");
+    expect(combo).not.toHaveAttribute("aria-activedescendant");
+    expect(change).not.toHaveBeenCalled();
+  });
+
   it("Select: defaultValue and controlled value", async () => {
     const options = [
       { value: "a", label: "Apple" },

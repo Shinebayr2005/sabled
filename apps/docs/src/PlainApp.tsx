@@ -132,6 +132,15 @@ function Controls() {
           </Toggle>
         </div>
       </section>
+      <Select
+        label="Long list"
+        maxHeight={120}
+        options={Array.from({ length: 30 }, (_, i) => ({
+          label: "Option " + i,
+          value: i,
+          disabled: i % 3 === 0,
+        }))}
+      />
       <TagsInput label="Tags" defaultValue={["Sabled", "Components"]} clearable />
     </>
   );

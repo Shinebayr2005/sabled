@@ -31,6 +31,15 @@ export interface SelectOption {
   icon?: React.ReactNode;
 }
 
+function nextEnabled(options: SelectOption[], from: number, step: 1 | -1) {
+  let index = from < 0 && step < 0 ? 0 : from;
+  for (let i = 0; i < options.length; i++) {
+    index = (index + step + options.length) % options.length;
+    if (!options[index].disabled) return index;
+  }
+  return -1;
+}
+
 /** Inner parts of Select that `classNames` can style. */
 export type SelectSlot = "base" | "label" | "trigger" | "value" | "listbox" | "option" | "helper";
 
@@ -175,7 +184,8 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
   const listRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   // Busy: nothing can be picked until the options have arrived.
-  if (loading && isOpen) setIsOpen(false);
+  if ((loading || disabled) && isOpen) setIsOpen(false);
+  if (!isOpen && highlightedIndex !== -1) setHighlightedIndex(-1);
   // A search only lasts while the list is open.
   if (!isOpen && searchTerm) setSearchTerm("");
   // Stays mounted while the leave animation plays. Positioned under the
@@ -289,6 +299,18 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
     [searchable, multiple, isControlled, onChange, onValueChange, clearField],
   );
 
+  // Only scroll the list, keeping the page and the combobox stationary.
+  useEffect(() => {
+    const list = listRef.current;
+    const row = list?.children[highlightedIndex] as HTMLElement | undefined;
+    if (!isOpen || !list || !row) return;
+    const top = row.offsetTop;
+    const bottom = top + row.offsetHeight;
+    if (top < list.scrollTop) list.scrollTop = top;
+    else if (bottom > list.scrollTop + list.clientHeight)
+      list.scrollTop = bottom - list.clientHeight;
+  }, [highlightedIndex, isOpen]);
+
   // Keyboard navigation
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
@@ -303,21 +325,13 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
           }
           break;
         case "ArrowDown":
+        case "ArrowUp": {
           e.preventDefault();
-          if (!isOpen) {
-            setIsOpen(true);
-          } else {
-            setHighlightedIndex((prev) => (prev < filteredOptions.length - 1 ? prev + 1 : 0));
-          }
+          const step = e.key === "ArrowDown" ? 1 : -1;
+          if (!isOpen) setIsOpen(true);
+          else setHighlightedIndex((prev) => nextEnabled(filteredOptions, prev, step));
           break;
-        case "ArrowUp":
-          e.preventDefault();
-          if (!isOpen) {
-            setIsOpen(true);
-          } else {
-            setHighlightedIndex((prev) => (prev > 0 ? prev - 1 : filteredOptions.length - 1));
-          }
-          break;
+        }
         case "Enter":
           e.preventDefault();
           if (isOpen && highlightedIndex >= 0) {
@@ -334,7 +348,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
           // in the search box these move the caret
           if (isOpen && !searchable && filteredOptions.length > 0) {
             e.preventDefault();
-            setHighlightedIndex(e.key === "Home" ? 0 : filteredOptions.length - 1);
+            setHighlightedIndex(nextEnabled(filteredOptions, -1, e.key === "Home" ? 1 : -1));
           }
           break;
         case "Escape":
@@ -638,6 +652,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
           <div
             ref={dropdownRef}
             data-state={presence.state}
+            inert={!isOpen || undefined}
             data-side={side}
             className={`sb sb-float z-[1050] flex flex-col bg-content1 border border-default-200 rounded-lg shadow-xl overflow-hidden ${dropdownClassName} ${classNames?.listbox ?? ""}`}
             style={getDropdownStyles()}
@@ -646,7 +661,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
             aria-multiselectable={multiple}
             aria-labelledby={label ? labelId : undefined}
           >
-            <div className="min-h-0 flex-1 overflow-auto" ref={listRef}>
+            <div className="relative min-h-0 flex-1 overflow-auto" ref={listRef}>
               {filteredOptions.length === 0 ? (
                 <div className="px-4 py-8 text-center">
                   <svg

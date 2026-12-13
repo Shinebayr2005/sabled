@@ -75,3 +75,24 @@ test.describe("keyboard", () => {
     await expect(trigger).toHaveAttribute("aria-describedby", (await tooltip.getAttribute("id"))!);
   });
 });
+
+test("Select keeps the active row visible and skips disabled options", async ({ page }) => {
+  await page.goto("/plain.html?controls");
+  const combo = page.getByRole("combobox", { name: "Long list" });
+  await combo.click();
+  const list = page.getByRole("listbox");
+  for (const [key, index] of [
+    ["End", 29],
+    ["ArrowDown", 1],
+    ["ArrowUp", 29],
+    ["Home", 1],
+  ] as const) {
+    await combo.press(key);
+    const row = page.getByRole("option", { name: "Option " + index, exact: true });
+    await expect(combo).toHaveAttribute("aria-activedescendant", (await row.getAttribute("id"))!);
+    await expect(row).toBeInViewport({ ratio: 0.95 });
+  }
+  await combo.press("Escape");
+  await expect(list).toBeHidden();
+  await expect(combo).toBeFocused();
+});
