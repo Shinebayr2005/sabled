@@ -225,9 +225,9 @@ const SearchDialog = ({
         className="search-panel relative flex max-h-[min(36rem,76vh)] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-line bg-panel shadow-2xl"
       >
         <div className="flex items-center gap-3 border-b border-line px-4">
-          <SearchIcon size={18} className="shrink-0 text-ink-faint" />
           <Input
             variant="borderless"
+            startContent={<SearchIcon size={18} className="text-ink-faint" />}
             ref={inputRef}
             role="combobox"
             aria-expanded="true"
@@ -245,7 +245,7 @@ const SearchDialog = ({
             spellCheck={false}
             autoComplete="off"
             className="min-w-0 flex-1 py-2"
-            classNames={{ input: "px-0! text-[0.95rem] text-ink placeholder:text-ink-faint" }}
+            classNames={{ input: "text-[0.95rem] text-ink placeholder:text-ink-faint" }}
           />
           <kbd className="rounded-md border border-line px-1.5 py-0.5 text-[0.7rem] text-ink-faint">
             Esc

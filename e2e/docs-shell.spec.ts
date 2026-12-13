@@ -42,6 +42,28 @@ test("search opens with / and goes to a section", async ({ page }) => {
   await expect(page).toHaveURL(/\/components\/input#clearable$/);
 });
 
+test.describe("mobile search", () => {
+  test.use({ viewport: { width: 390, height: 800 }, hasTouch: true, reducedMotion: "reduce" });
+
+  test("keeps the icon inside the field after rapid reopening", async ({ page }) => {
+    await openDocs(page, "button");
+    const box = page.getByRole("combobox", { name: "Search" });
+    await page.keyboard.press("Control+k");
+    await expect(box).toBeFocused();
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Control+k");
+    await expect(box).toBeFocused();
+    const field = (await box.boundingBox())!;
+    const icon = (await page.locator(".search-panel svg").first().boundingBox())!;
+    const padding = await box.evaluate((el) => parseFloat(getComputedStyle(el).paddingLeft));
+    expect(icon.x).toBeGreaterThan(field.x);
+    expect(icon.x + icon.width).toBeLessThan(field.x + padding);
+    expect(Math.abs(icon.y + icon.height / 2 - field.y - field.height / 2)).toBeLessThan(1);
+    await page.keyboard.press("Escape");
+    await expect(box).toBeHidden();
+  });
+});
+
 test("orders can be filtered, cancelled and approved on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
