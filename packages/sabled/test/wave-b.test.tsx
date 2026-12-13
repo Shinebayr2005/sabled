@@ -74,6 +74,43 @@ describe("Toggle", () => {
 });
 
 describe("ToggleGroup", () => {
+  it("keeps a disabled group inert even with an enabled item prop", () => {
+    render(
+      <ToggleGroup aria-label="Align" disabled>
+        <ToggleGroupItem value="l" disabled={false}>
+          Left
+        </ToggleGroupItem>
+      </ToggleGroup>,
+    );
+    expect(screen.getByRole("button")).toBeDisabled();
+  });
+  it("moves left to the next available item in RTL", () => {
+    render(
+      <ToggleGroup aria-label="Align" style={{ direction: "rtl" }}>
+        <ToggleGroupItem value="a">A</ToggleGroupItem>
+        <ToggleGroupItem value="b">B</ToggleGroupItem>
+        <ToggleGroupItem value="c">C</ToggleGroupItem>
+      </ToggleGroup>,
+    );
+    const [a, b] = screen.getAllByRole("button");
+    a.focus();
+    fireEvent.keyDown(a, { key: "ArrowLeft" });
+    expect(b).toHaveFocus();
+    fireEvent.keyDown(b, { key: "ArrowRight" });
+    expect(a).toHaveFocus();
+  });
+  it("keeps focus on the current item when navigation is cancelled", () => {
+    render(
+      <ToggleGroup aria-label="Align" onKeyDown={(e) => e.preventDefault()}>
+        <ToggleGroupItem value="l">Left</ToggleGroupItem>
+        <ToggleGroupItem value="r">Right</ToggleGroupItem>
+      </ToggleGroup>,
+    );
+    const left = screen.getByRole("button", { name: "Left" });
+    left.focus();
+    fireEvent.keyDown(left, { key: "ArrowRight" });
+    expect(left).toHaveFocus();
+  });
   it("single: one pressed, clicking again unpresses unless required", () => {
     const { rerender } = render(
       <ToggleGroup aria-label="a" defaultValue="l">
@@ -236,6 +273,20 @@ describe("Fieldset", () => {
 });
 
 describe("SearchInput", () => {
+  it("disables the search button with the field", () => {
+    const fn = vi.fn();
+    render(<SearchInput disabled searchButton onSearch={fn} />);
+    const button = screen.getByRole("button", { name: "Search" });
+    expect(button).toBeDisabled();
+    fireEvent.click(button);
+    expect(fn).not.toHaveBeenCalled();
+  });
+  it("skips cancelled searches", () => {
+    const fn = vi.fn();
+    render(<SearchInput onKeyDown={(e) => e.preventDefault()} onSearch={fn} />);
+    fireEvent.keyDown(screen.getByRole("searchbox"), { key: "Enter" });
+    expect(fn).not.toHaveBeenCalled();
+  });
   it("searches on Enter and with the button, and on clear", () => {
     const fn = vi.fn();
     render(<SearchInput aria-label="s" onSearch={fn} searchButton defaultValue="abc" />);
@@ -244,6 +295,8 @@ describe("SearchInput", () => {
     expect(fn).toHaveBeenLastCalledWith("abc");
     fireEvent.click(screen.getByRole("button", { name: "Search" }));
     expect(fn).toHaveBeenCalledTimes(2);
+    fireEvent.click(screen.getByRole("button", { name: "Clear" }));
+    expect(fn).toHaveBeenLastCalledWith("");
   });
 });
 
@@ -267,6 +320,12 @@ describe("PinInput", () => {
 });
 
 describe("Rating", () => {
+  it("ignores cancelled arrow keys", () => {
+    const fn = vi.fn();
+    render(<Rating onKeyDown={(e) => e.preventDefault()} onValueChange={fn} />);
+    fireEvent.keyDown(screen.getByRole("slider"), { key: "ArrowRight" });
+    expect(fn).not.toHaveBeenCalled();
+  });
   it("is a slider: arrows, Home/End, click and clear", () => {
     const fn = vi.fn();
     render(
@@ -350,6 +409,17 @@ describe("NativeSelect", () => {
 });
 
 describe("TagsInput", () => {
+  it("preserves tags during composition and when Backspace is cancelled", () => {
+    const fn = vi.fn();
+    const props = { label: "Tags", defaultValue: ["a"], onValueChange: fn };
+    const { rerender } = render(<TagsInput {...props} />);
+    const input = screen.getByLabelText("Tags");
+    fireEvent.keyDown(input, { key: "Backspace", isComposing: true });
+    expect(fn).not.toHaveBeenCalled();
+    rerender(<TagsInput {...props} onKeyDown={(e) => e.preventDefault()} />);
+    fireEvent.keyDown(input, { key: "Backspace" });
+    expect(fn).not.toHaveBeenCalled();
+  });
   it("adds on Enter and comma, refuses duplicates, removes with Backspace", () => {
     const fn = vi.fn();
     render(<TagsInput label="Tags" onValueChange={fn} max={3} />);

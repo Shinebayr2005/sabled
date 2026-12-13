@@ -4,6 +4,5 @@
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "./";
 @source "../../utils/field.tsx";
-@source "../../utils/fieldStyles.ts";
 @source "../../utils/listbox.tsx";
 @source "../../utils/FloatingPanel.tsx";

@@ -1,0 +1,5 @@
+/* Shared by standalone fields and pickers. */
+@layer theme, base, components, utilities;
+@reference "../../styles/theme.css";
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../../utils/fieldStyles.ts";

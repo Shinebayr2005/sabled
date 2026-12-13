@@ -79,13 +79,14 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(
     const [hover, setHover] = useState<number | null>(null);
     const id = useId();
     const step = allowHalf ? 0.5 : 1;
-    const shown = hover ?? val;
     const interactive = !readOnly && !disabled;
+    const shown = interactive ? (hover ?? val) : val;
     const s = px[size];
     const label = (v: number) => labels?.[Math.ceil(v) - 1] ?? `${v} of ${count}`;
 
     const pick = (v: number) => {
       if (!interactive) return;
+      setHover(null);
       setVal(allowClear && v === val ? 0 : v);
     };
     const at = (e: React.MouseEvent<HTMLElement>, i: number) => {
@@ -110,7 +111,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(
         aria-readonly={readOnly || undefined}
         onKeyDown={(e) => {
           onKeyDown?.(e);
-          if (!interactive) return;
+          if (e.defaultPrevented || !interactive) return;
           const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
           const up = ["ArrowUp", rtl ? "ArrowLeft" : "ArrowRight"];
           const down = ["ArrowDown", rtl ? "ArrowRight" : "ArrowLeft"];
@@ -121,6 +122,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(
           else if (e.key === "End") next = count;
           if (next === null) return;
           e.preventDefault();
+          setHover(null);
           setVal(next);
         }}
         onMouseLeave={() => setHover(null)}
@@ -139,11 +141,12 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(
               key={i}
               aria-hidden
               title={interactive && labels ? labels[i] : undefined}
-              onMouseMove={interactive ? (e) => setHover(at(e, i)) : undefined}
+              onMouseEnter={interactive ? (e) => setHover(at(e, i)) : undefined}
+              onMouseMove={interactive && allowHalf ? (e) => setHover(at(e, i)) : undefined}
               onClick={interactive ? (e) => pick(at(e, i)) : undefined}
               className={cx(
                 "relative inline-flex text-default-200 transition-transform duration-150 dark:text-default-300",
-                interactive && "hover:scale-110",
+                interactive && "sb-press sb-press-sm hover:scale-110",
               )}
               style={{ width: s, height: s }}
             >

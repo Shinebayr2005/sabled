@@ -81,8 +81,8 @@
 @layer utilities {
   .sb-press.sb-press {
     transition-property:
-      color, background-color, border-color, outline-color, text-decoration-color, fill, stroke,
-      opacity, box-shadow, scale, translate, rotate;
+      color, background-color, border-color, text-decoration-color, fill, stroke, opacity,
+      box-shadow, scale, translate, rotate;
     transition-timing-function: var(--sb-motion-easing, cubic-bezier(0.2, 0, 0, 1));
     transition-duration: var(--sb-motion-duration, 180ms);
     -webkit-tap-highlight-color: transparent;
@@ -90,6 +90,9 @@
   .sb-press.sb-press:active:not(:disabled, [aria-disabled="true"], [data-disabled]) {
     scale: var(--sb-press, 0.97);
     transition-duration: var(--sb-press-duration, 80ms);
+  }
+  .sb-press.sb-press:focus-visible {
+    transition-property: color, background-color, opacity, scale, translate, rotate;
   }
   .sb-press-sm {
     --sb-press: 0.93;

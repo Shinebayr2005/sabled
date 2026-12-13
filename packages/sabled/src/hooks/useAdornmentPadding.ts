@@ -29,6 +29,7 @@ export function useAdornmentPadding(
     if (!el) return;
     const update = () => pad(el, start.current, end.current);
     update();
+    if (!start.current && !end.current) return;
     if (typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver(update);
     for (const node of [start.current, end.current, el]) if (node) ro.observe(node);

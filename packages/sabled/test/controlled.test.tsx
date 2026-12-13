@@ -81,6 +81,48 @@ describe("uncontrolled (defaultValue) and controlled (value) modes", () => {
     expect(box).toBeChecked();
   });
 
+  it("Select keeps zero, disables clearing and never submits the surrounding form on clear", async () => {
+    const submit = vi.fn();
+    const field = (disabled: boolean) => (
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          submit();
+        }}
+      >
+        <Select
+          aria-label="Level"
+          defaultValue={0}
+          options={[{ label: "Zero", value: 0 }]}
+          clearable
+          disabled={disabled}
+        />
+      </form>
+    );
+    const { rerender } = render(field(true));
+    expect(screen.getByText("Zero")).toBeVisible();
+    expect(screen.queryByLabelText("Clear selection")).toBeNull();
+    rerender(field(false));
+    await userEvent.click(screen.getByLabelText("Clear selection"));
+    expect(submit).not.toHaveBeenCalled();
+    expect(screen.getByRole("combobox")).toHaveFocus();
+    expect(screen.queryByText("Zero")).toBeNull();
+  });
+  it("Select supports keyboard clearing when closed", async () => {
+    const change = vi.fn();
+    render(
+      <Select
+        aria-label="Level"
+        options={[{ label: "Zero", value: 0 }]}
+        value={0}
+        clearable
+        onChange={change}
+      />,
+    );
+    screen.getByRole("combobox").focus();
+    await userEvent.keyboard("{Delete}");
+    expect(change).toHaveBeenCalledWith("");
+  });
   it("Select: defaultValue and controlled value", async () => {
     const options = [
       { value: "a", label: "Apple" },

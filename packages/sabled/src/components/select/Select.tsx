@@ -1,4 +1,5 @@
 import "../../styles/base.css";
+import "../field-base/styles.css";
 import "../../styles/float.css";
 import "./styles.css";
 import React, {
@@ -154,7 +155,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
     if (multiple) {
       return (defaultValue as (string | number)[]) || [];
     }
-    return defaultValue || "";
+    return defaultValue ?? "";
   });
   const [searchTerm, setSearchTerm] = useState("");
   const [focused, setFocused] = useState(false);
@@ -266,13 +267,41 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
     [currentValue, multiple, isControlled, onChange, onValueChange, clearField, loading],
   );
 
+  const hasValue = multiple
+    ? Array.isArray(currentValue) && currentValue.length > 0
+    : currentValue != null && currentValue !== "";
+  const canClear = clearable && hasValue && !disabled && !loading;
+
+  const handleClear = useCallback(
+    (e: React.SyntheticEvent) => {
+      e.stopPropagation();
+      (searchable ? inputRef : comboboxRef).current?.focus();
+      const newValue = multiple ? [] : "";
+
+      if (!isControlled) {
+        setInternalValue(newValue);
+      }
+
+      clearField.current();
+      onChange?.(newValue);
+      onValueChange?.(newValue);
+    },
+    [searchable, multiple, isControlled, onChange, onValueChange, clearField],
+  );
+
   // Keyboard navigation
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
-      if (disabled) return;
+      if (disabled || e.defaultPrevented || e.nativeEvent.isComposing) return;
       if (loading && e.key !== "Tab") return;
 
       switch (e.key) {
+        case "Delete":
+          if (!isOpen && !searchable && canClear) {
+            e.preventDefault();
+            handleClear(e);
+          }
+          break;
         case "ArrowDown":
           e.preventDefault();
           if (!isOpen) {
@@ -317,7 +346,17 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
           break;
       }
     },
-    [disabled, loading, searchable, isOpen, highlightedIndex, filteredOptions, handleSelect],
+    [
+      disabled,
+      loading,
+      searchable,
+      isOpen,
+      highlightedIndex,
+      filteredOptions,
+      handleSelect,
+      canClear,
+      handleClear,
+    ],
   );
 
   // Handle click outside
@@ -347,22 +386,6 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
     setHighlightedIndex(-1);
   }
 
-  const handleClear = useCallback(
-    (e: React.MouseEvent) => {
-      e.stopPropagation();
-      const newValue = multiple ? [] : "";
-
-      if (!isControlled) {
-        setInternalValue(newValue);
-      }
-
-      clearField.current();
-      onChange?.(newValue);
-      onValueChange?.(newValue);
-    },
-    [multiple, isControlled, onChange, onValueChange, clearField],
-  );
-
   const handleToggle = useCallback(() => {
     if (disabled || loading) return;
     // searchable: the search box is the field itself, so keep focus in it
@@ -381,10 +404,6 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
     },
     [currentValue, multiple],
   );
-
-  const hasValue = multiple
-    ? Array.isArray(currentValue) && currentValue.length > 0
-    : Boolean(currentValue);
 
   // Width of the list; its position comes from useFloating.
   const getDropdownStyles = () => {
@@ -463,7 +482,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
         // named through aria-labelledby instead.
         <span
           id={labelId}
-          className={`block ${labelSize[size]} font-medium mb-1.5 ${labelColor} transition-colors duration-200 ${classNames?.label ?? ""}`}
+          className={`block ${labelSize[size]} font-medium mb-1.5 ${labelColor} ${classNames?.label ?? ""}`}
         >
           {label}
           {isRequired && (
@@ -483,7 +502,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
           ${searchable ? "cursor-text" : ""}
           ${fieldClasses(error ? "danger" : color, variant, focused || isOpen)}
           ${variant === "underlined" ? "rounded-none" : `rounded-md ${fieldRing[error ? "danger" : color]}`}
-          transition-all duration-200
+          transition-[opacity,transform] duration-150 hover:transition-[background-color,opacity,transform]
           ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}
           ${fullWidth ? "w-full" : "min-w-48"}
           flex items-center justify-between
@@ -549,10 +568,11 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
         </span>
 
         <div className="-my-1 flex items-center gap-1 flex-shrink-0">
-          {clearable && hasValue && !loading && (
+          {canClear && (
             <button
+              type="button"
               onClick={handleClear}
-              className="sb text-default-400 hover:text-default-600 transition-colors p-1 rounded hover:bg-default-100"
+              className="sb sb-press sb-press-sm text-default-600 hover:text-foreground p-1 pointer-coarse:p-2! rounded hover:bg-default-100"
               tabIndex={-1}
               aria-label="Clear selection"
             >
@@ -567,7 +587,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
             </button>
           )}
 
-          {clearable && hasValue && !loading && <div className="w-px h-4 bg-default-300"></div>}
+          {canClear && <div className="w-px h-4 bg-default-300"></div>}
 
           {loading ? (
             <div className="flex items-center justify-center p-1">
@@ -654,7 +674,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
                       key={option.value}
                       id={optionId(index)}
                       className={`
-                      relative px-4 py-3 cursor-pointer transition-all duration-150 flex items-start gap-3 group
+                      relative px-4 py-3 cursor-pointer transition-colors duration-150 flex items-start gap-3 group
                       ${
                         option.disabled
                           ? "opacity-50 cursor-not-allowed"
@@ -742,7 +762,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
         disabled={disabled}
         onReset={() =>
           setInternalValue(
-            multiple ? (defaultValue as (string | number)[]) || [] : defaultValue || "",
+            multiple ? (defaultValue as (string | number)[]) || [] : (defaultValue ?? ""),
           )
         }
       />

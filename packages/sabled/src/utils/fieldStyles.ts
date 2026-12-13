@@ -7,8 +7,7 @@
  * shade mixes towards black and turned a field on a grey panel into a
  * black hole.
  *
- * The components' styles.css files @source this file, so these classes
- * are generated in each of their stylesheets.
+ * The field-base stylesheet generates these utilities once for all fields.
  */
 
 export type FieldVariant = "filled" | "faded" | "outlined" | "underlined" | "borderless";

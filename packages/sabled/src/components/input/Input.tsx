@@ -1,4 +1,5 @@
 import "../../styles/base.css";
+import "../field-base/styles.css";
 import "./styles.css";
 import { fullWidthClass } from "../../utils/cx";
 import React, { forwardRef, useId, useImperativeHandle, useRef, useState } from "react";
@@ -180,11 +181,14 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
       onClear?.();
     };
 
+    const action =
+      "sb sb-press sb-press-sm text-default-600 hover:text-foreground min-h-6 min-w-6 p-0.5 rounded flex items-center justify-center focus-visible:outline-2 focus-visible:outline-focus pointer-coarse:min-h-8! pointer-coarse:min-w-8!";
+
     const inputClasses = `
     w-full
     font-medium
     placeholder-default-500
-    transition-all duration-200
+    transition-[background-color,color] duration-150
     focus:outline-none
     ${variant === "underlined" ? "" : fieldRing[currentColor]}
     disabled:opacity-50 disabled:cursor-not-allowed
@@ -271,7 +275,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
                   type="button"
                   aria-label="Clear"
                   onClick={handleClear}
-                  className={`sb ${sizeClasses[size].content} text-default-400 hover:text-default-600 transition-colors min-h-6 min-w-6 p-0.5 rounded flex items-center justify-center ${classNames?.clearButton ?? ""}`}
+                  className={`${action} ${sizeClasses[size].content} ${classNames?.clearButton ?? ""}`}
                 >
                   <svg
                     width="16"
@@ -293,7 +297,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
                   aria-pressed={revealed}
                   aria-controls={inputId}
                   onClick={() => setRevealed((r) => !r)}
-                  className={`sb ${sizeClasses[size].content} text-default-400 hover:text-default-600 transition-colors min-h-6 min-w-6 p-0.5 rounded flex items-center justify-center ${classNames?.passwordToggle ?? ""}`}
+                  className={`${action} ${sizeClasses[size].content} ${classNames?.passwordToggle ?? ""}`}
                 >
                   <svg
                     width="16"

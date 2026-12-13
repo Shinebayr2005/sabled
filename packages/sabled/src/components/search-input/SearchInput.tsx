@@ -55,7 +55,7 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
         startContent={icon}
         onKeyDown={(e) => {
           onKeyDown?.(e);
-          if (e.key === "Enter" && !e.nativeEvent.isComposing) run();
+          if (!e.defaultPrevented && e.key === "Enter" && !e.nativeEvent.isComposing) run();
         }}
         onClear={() => {
           onClear?.();
@@ -66,10 +66,11 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
           (searchButton ? (
             <button
               type="button"
+              disabled={props.disabled}
               onClick={run}
               aria-label={typeof searchButton === "string" ? undefined : "Search"}
               className={cx(
-                "sb-press sb -me-1.5 inline-flex h-7 items-center justify-center rounded-md bg-primary px-2.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus",
+                "sb-press sb -me-1.5 inline-flex h-7 pointer-coarse:h-8! items-center justify-center rounded-md bg-primary px-2.5 text-xs font-medium text-primary-foreground enabled:hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus",
               )}
             >
               {typeof searchButton === "string" ? searchButton : <Icon name="search" size={14} />}

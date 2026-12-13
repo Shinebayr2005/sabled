@@ -1,4 +1,5 @@
 import "../../styles/base.css";
+import "../field-base/styles.css";
 import "./styles.css";
 import React, { forwardRef, useId, useImperativeHandle, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
@@ -79,6 +80,8 @@ const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
     const id = idProp ?? auto;
     const field = useFormField(name);
     const invalid = invalidProp || !!field.error || !!reason;
+    const tagAction =
+      "sb sb-press sb-press-sm inline-flex shrink-0 size-6 pointer-coarse:size-8! items-center justify-center rounded text-default-600 hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus";
     const full = max !== undefined && tags.length >= max;
 
     const add = (raw: string[]) => {
@@ -145,9 +148,9 @@ const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
         >
           {tags.map((t, i) => (
             <span
-              key={`${t}-${i}`}
+              key={allowDuplicates ? `${t}-${i}` : t}
               className={cx(
-                "sb-pop-in inline-flex h-6 max-w-full items-center gap-1 rounded-md border border-default-200 bg-content1 ps-2 pe-0.5 text-xs font-medium text-default-800 shadow-xs",
+                "sb-pop-in inline-flex h-6 pointer-coarse:h-8! max-w-full items-center gap-1 rounded-md border border-default-200 bg-content1 ps-2 pe-0.5 text-xs font-medium text-default-800 shadow-xs",
                 classNames?.tag,
               )}
             >
@@ -160,7 +163,7 @@ const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
                     e.stopPropagation();
                     remove(i);
                   }}
-                  className="sb inline-flex size-5 items-center justify-center rounded text-default-500 transition-colors hover:bg-default-100 hover:text-foreground"
+                  className={tagAction}
                 >
                   <Icon name="close" size={12} />
                 </button>
@@ -195,7 +198,8 @@ const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
             }}
             onKeyDown={(e) => {
               onKeyDown?.(e);
-              if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+              if (e.defaultPrevented || e.nativeEvent.isComposing) return;
+              if (e.key === "Enter") {
                 if (text.trim()) {
                   e.preventDefault();
                   add([text]);
@@ -229,7 +233,7 @@ const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
                 setTags([]);
                 input.current?.focus();
               }}
-              className="sb ms-auto inline-flex size-6 items-center justify-center rounded text-default-400 hover:text-default-700"
+              className={cx(tagAction, "ms-auto")}
             >
               <Icon name="close" size={14} />
             </button>

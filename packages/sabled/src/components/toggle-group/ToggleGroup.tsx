@@ -101,8 +101,12 @@ const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>((props, ref) =>
 
   const onKey = (e: React.KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(e);
-    const next = orientation === "horizontal" ? ["ArrowRight"] : ["ArrowDown"];
-    const prev = orientation === "horizontal" ? ["ArrowLeft"] : ["ArrowUp"];
+    if (e.defaultPrevented) return;
+    const horizontal = orientation === "horizontal";
+    const rtl = horizontal && getComputedStyle(e.currentTarget).direction === "rtl";
+    const next = horizontal ? (rtl ? "ArrowLeft" : "ArrowRight") : "ArrowDown";
+    const prev = horizontal ? (rtl ? "ArrowRight" : "ArrowLeft") : "ArrowUp";
+    if (![next, prev, "Home", "End"].includes(e.key)) return;
     const items = [
       ...(root.current?.querySelectorAll<HTMLButtonElement>("[data-toggle-item]:not(:disabled)") ??
         []),
@@ -110,8 +114,8 @@ const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>((props, ref) =>
     const i = items.indexOf(document.activeElement as HTMLButtonElement);
     if (i < 0) return;
     let to = -1;
-    if (next.includes(e.key)) to = (i + 1) % items.length;
-    else if (prev.includes(e.key)) to = (i - 1 + items.length) % items.length;
+    if (next === e.key) to = (i + 1) % items.length;
+    else if (prev === e.key) to = (i - 1 + items.length) % items.length;
     else if (e.key === "Home") to = 0;
     else if (e.key === "End") to = items.length - 1;
     if (to < 0) return;
@@ -165,7 +169,7 @@ export const ToggleGroupItem = forwardRef<HTMLButtonElement, ToggleGroupItemProp
         data-toggle-item=""
         aria-pressed={on}
         data-pressed={on || undefined}
-        disabled={disabled ?? g.disabled}
+        disabled={g.disabled || disabled}
         onClick={(e) => {
           onClick?.(e);
           if (!e.defaultPrevented) g.toggle(value);
