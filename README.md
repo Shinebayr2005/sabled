@@ -46,13 +46,34 @@ Try [order approval](apps/docs/src/components/OrderQueue.tsx) at
 
 ```sh
 npm install        # installs every workspace
+npm run hooks:install # once per clone, enable format and lint checks before push
 npm run build      # build the workspace package before starting docs
 npm run dev        # docs site using the built package
 npm test           # library tests (Vitest + axe)
+npm run format:check # check Prettier before pushing, as CI does
 npm run lint
+npm run typecheck
 npm run build -w sabled-docs # typecheck and build docs
 npm run size       # bundle-size budget
 npm run changeset  # describe a change for the next release
 ```
 
-Releases: `npm run version-packages` then `npm run release` (publishes `packages/sabled` only).
+If CI fails at **Format**, run `npx prettier --write path/to/file.tsx` for each file
+listed in the log, then rerun `npm run format:check`.
+
+The hook checks the working tree and stops the push if Prettier or ESLint fails.
+If you already use a custom Git hooks directory, add the two commands from
+`.githooks/pre-push` to your existing hook instead of running `hooks:install`.
+
+### Browser checks
+
+After `npm run build`, run `npm run check:browser-examples` to check desktop
+and 320px touch layouts, disabled controls, and press transitions. Run
+`npm run e2e -- e2e/controls.spec.ts` to compare the light and dark control
+screenshots and check keyboard and touch interactions. For an intentional
+visual change, inspect the diff, then use `npm run e2e -- e2e/controls.spec.ts --update-snapshots`
+and review both PNGs in `e2e/snapshots` before committing.
+
+### Releases
+
+Run `npm run version-packages` then `npm run release` (publishes `packages/sabled` only).
