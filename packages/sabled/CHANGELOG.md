@@ -1,5 +1,11 @@
 # sabled
 
+## 0.9.7
+
+### Patch Changes
+
+- d4e11a6: Keep closing menus, popovers, calendars and shared floating panels inert. Align press feedback on options and menu items, with immediate keyboard highlights and reduced motion support.
+
 ## 0.9.6
 
 ### Patch Changes
