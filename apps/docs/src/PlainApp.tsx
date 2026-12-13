@@ -12,6 +12,10 @@ import {
   RadioGroup,
   Select,
   Spinner,
+  SearchInput,
+  Rating,
+  TagsInput,
+  Toggle,
   Textarea,
   Tooltip,
   confirm,
@@ -22,6 +26,9 @@ const colors = ["default", "primary", "secondary", "success", "warning", "danger
 
 export default function PlainApp() {
   const [open, setOpen] = useState(false);
+  if (new URLSearchParams(location.search).has("controls")) {
+    return <Controls />;
+  }
   return (
     <div style={{ display: "grid", gap: 24, maxWidth: 760 }}>
       <section style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -98,5 +105,34 @@ export default function PlainApp() {
         <p>Modal body.</p>
       </Modal>
     </div>
+  );
+}
+
+function Controls() {
+  return (
+    <>
+      <section
+        aria-label="Controls"
+        style={{
+          display: "grid",
+          gap: 12,
+          maxWidth: 280,
+          padding: 8,
+          gridTemplateColumns: "minmax(0,1fr)",
+        }}
+      >
+        <SearchInput aria-label="Find" placeholder="" searchButton />
+        <SearchInput aria-label="Unavailable" placeholder="" searchButton disabled />
+        <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+          <Rating defaultValue={3} />
+          <Toggle iconOnly aria-label="Favorite" color="primary" defaultPressed>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 8h12M8 2v12" stroke="currentColor" strokeWidth="2" />
+            </svg>
+          </Toggle>
+        </div>
+      </section>
+      <TagsInput label="Tags" defaultValue={["Sabled", "Components"]} clearable />
+    </>
   );
 }

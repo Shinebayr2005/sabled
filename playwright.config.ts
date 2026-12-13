@@ -8,6 +8,11 @@ const PORT = 5199;
 
 export default defineConfig({
   testDir: "e2e",
+  expect: {
+    toHaveScreenshot: {
+      pathTemplate: "{testDir}/snapshots/{testFilePath}/{arg}-{projectName}{ext}",
+    },
+  },
   timeout: 30_000,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
