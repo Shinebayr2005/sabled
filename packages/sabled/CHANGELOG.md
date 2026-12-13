@@ -1,5 +1,11 @@
 # sabled
 
+## 0.9.9
+
+### Patch Changes
+
+- 2a013a2: Share listbox styles, avoid loading row styles for data-only option helpers, and use a single lookup set for multi-select. DatePicker memoizes formatted labels and accepts onValueChange alongside onChange.
+
 ## 0.9.8
 
 ### Patch Changes
