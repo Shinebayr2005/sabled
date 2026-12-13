@@ -167,6 +167,7 @@ const Popover: React.FC<PopoverProps> = ({
             ref={panelRef}
             id={id}
             data-state={presence.state}
+            inert={presence.state === "closed" || undefined}
             role="dialog"
             aria-labelledby={title ? titleId : undefined}
             aria-label={title ? undefined : ariaLabel}

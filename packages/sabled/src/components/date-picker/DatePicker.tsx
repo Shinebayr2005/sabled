@@ -264,6 +264,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
           <div
             ref={panelRef}
             data-state={presence.state}
+            inert={presence.state === "closed" || undefined}
             data-side={side}
             role="dialog"
             aria-label={typeof label === "string" ? `Choose ${label.toLowerCase()}` : "Choose date"}

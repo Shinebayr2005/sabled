@@ -680,8 +680,9 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
                     <div
                       key={option.value}
                       id={optionId(index)}
+                      data-active={isHighlighted || undefined}
                       className={`
-                      relative px-4 py-3 cursor-pointer transition-colors duration-150 flex items-start gap-3 group
+                      sb-press relative px-4 py-3 cursor-pointer flex items-start gap-3 group
                       ${
                         option.disabled
                           ? "opacity-50 cursor-not-allowed"

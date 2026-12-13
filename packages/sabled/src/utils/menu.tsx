@@ -121,7 +121,7 @@ export const MenuList = React.forwardRef<
             e.currentTarget.focus({ preventScroll: true });
         }}
         className={cx(
-          "group flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 outline-none select-none",
+          "sb-press group flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 outline-none select-none",
           danger
             ? "text-danger-600 focus:bg-danger-50 focus:text-danger-700"
             : "text-foreground focus:bg-default-100",
@@ -152,6 +152,7 @@ export const MenuList = React.forwardRef<
   return (
     <div
       ref={box}
+      inert={rest["data-state"] === "closed" || undefined}
       role="menu"
       tabIndex={-1}
       onKeyDown={onKeyDown}

@@ -27,6 +27,13 @@
   --sb-float-x: -4px;
   transform-origin: left center;
 }
+/* The menu's focus background is its keyboard focus indicator. */
+.sb-float .sb-press:is([role^="menuitem"], [role="option"]) {
+  --sb-press: 0.985;
+}
+.sb-float .sb-press:is([role^="menuitem"]:focus-visible, [role="option"][data-active]) {
+  transition-property: scale;
+}
 .sb-float[data-state="closed"] {
   pointer-events: none;
 }

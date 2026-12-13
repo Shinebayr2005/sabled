@@ -290,7 +290,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
                 setVal(null);
                 input.current?.focus();
               }}
-              className="sb inline-flex size-5 shrink-0 items-center justify-center rounded text-default-400 hover:text-default-700"
+              className="sb sb-press sb-press-sm inline-flex size-5 shrink-0 items-center justify-center rounded text-default-400 hover:text-default-700"
             >
               <Icon name="close" size={14} />
             </button>
@@ -306,7 +306,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
                 input.current?.focus();
                 setOpen(!open);
               }}
-              className="sb inline-flex size-5 shrink-0 items-center justify-center text-default-500"
+              className="sb sb-press sb-press-sm inline-flex size-5 shrink-0 items-center justify-center text-default-500 enabled:hover:text-foreground"
             >
               <Icon
                 name="chevronDown"

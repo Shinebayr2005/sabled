@@ -135,7 +135,7 @@ export function OptionList({
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => !o.disabled && onPick(o)}
               className={cx(
-                "flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 select-none",
+                "sb-press flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 select-none",
                 on && "bg-default-100",
                 o.disabled && "cursor-not-allowed opacity-50",
               )}

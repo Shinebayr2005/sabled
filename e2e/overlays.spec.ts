@@ -105,3 +105,36 @@ for (const theme of ["light", "dark"] as const) {
     });
   });
 }
+
+for (const reducedMotion of ["reduce", "no-preference"] as const) {
+  test(
+    "dropdown restores focus and reverses a closing menu with " + reducedMotion,
+    async ({ page }) => {
+      await page.emulateMedia({ reducedMotion });
+      await openDocs(page, "dropdown");
+      const trigger = page.getByRole("button", { name: "Actions" });
+      await trigger.press("ArrowDown");
+      const menu = page.getByRole("menu", { name: "Actions" });
+      await expect(menu).toBeVisible();
+      const first = page.getByRole("menuitem", { name: /New file/ });
+      await expect(first).toBeFocused();
+      const result = await first.evaluate(async (el) => {
+        const popup = el.closest('[role="menu"]');
+        el.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+        await Promise.resolve();
+        const state = { connected: popup?.isConnected, inert: popup?.hasAttribute("inert") };
+        document.activeElement?.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }),
+        );
+        return state;
+      });
+      if (reducedMotion === "reduce") expect(result.connected).toBe(false);
+      else expect(result).toEqual({ connected: true, inert: true });
+      await expect(first).toBeFocused();
+      await expect(menu).toHaveAttribute("data-state", "open");
+      await page.keyboard.press("Escape");
+      await expect(trigger).toBeFocused();
+      await expect(page.locator('[role="menu"][data-state="closed"]')).toHaveCount(0);
+    },
+  );
+}
