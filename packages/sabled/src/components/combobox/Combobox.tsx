@@ -1,7 +1,15 @@
 import "../../styles/base.css";
 import "../field-base/styles.css";
 import "./styles.css";
-import React, { forwardRef, useId, useImperativeHandle, useMemo, useRef, useState } from "react";
+import React, {
+  forwardRef,
+  useEffect,
+  useId,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { cx } from "../../utils/cx";
 import { FormValue } from "../../utils/FormValue";
 import { Icon } from "../../utils/icons";
@@ -109,7 +117,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
     const [text, setTextState] = useControllable(inputValue, labelOf(val), onInputChange);
     const [open, setOpenState] = useState(false);
     const [query, setQuery] = useState("");
-    const [active, setActive] = useState(-1);
+    const [cursor, setActive] = useState(-1);
     const [focused, setFocused] = useState(false);
     const input = useRef<HTMLInputElement>(null);
     const box = useRef<HTMLDivElement>(null);
@@ -132,6 +140,21 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
       [options, filter, query],
     );
 
+    const expanded =
+      open && !disabled && !readOnly && (shown.length > 0 || loading || !allowCustomValue);
+    const active = !expanded
+      ? -1
+      : shown[cursor] && !shown[cursor].disabled
+        ? cursor
+        : step(shown, -1, 1);
+    useEffect(() => {
+      if (open && (disabled || readOnly)) {
+        setOpenState(false);
+        setFocused(false);
+        setQuery("");
+        onOpenChange?.(false);
+      }
+    }, [open, disabled, readOnly, onOpenChange]);
     const setOpen = (o: boolean) => {
       if (o === open) return;
       setOpenState(o);
@@ -152,7 +175,8 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
       // Leaving the field: free text stays (custom), otherwise snap back to the option.
       if (allowCustomValue) {
         const exact = options.find((o) => o.label.toLowerCase() === text.trim().toLowerCase());
-        const next = exact ? exact.value : text.trim() || null;
+        const next = exact?.disabled ? val : exact ? exact.value : text.trim() || null;
+        if (exact?.disabled) setTextState(labelOf(val));
         if (next !== val) setVal(next);
       } else if (!text) {
         if (val !== null) setVal(null);
@@ -161,7 +185,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
       setOpen(false);
     };
 
-    const activeOption = open && active >= 0 ? shown[active] : undefined;
+    const activeOption = shown[active];
     return (
       <FieldFrame
         label={label}
@@ -189,12 +213,10 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
             ref={input}
             id={id}
             role="combobox"
-            aria-expanded={open}
-            aria-controls={open ? listId : undefined}
+            aria-expanded={expanded}
+            aria-controls={expanded ? listId : undefined}
             aria-autocomplete="list"
-            aria-activedescendant={
-              activeOption ? optionId(listId, shown.indexOf(activeOption)) : undefined
-            }
+            aria-activedescendant={activeOption ? optionId(listId, active) : undefined}
             aria-invalid={invalid || undefined}
             aria-required={required || undefined}
             aria-describedby={description || invalid ? `${id}-h` : undefined}
@@ -206,7 +228,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
             onChange={(e) => {
               setTextState(e.target.value);
               setQuery(e.target.value);
-              setActive(0);
+              setActive(-1);
               if (!open) {
                 setOpenState(true);
                 onOpenChange?.(true);
@@ -225,7 +247,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
             onClick={() => !readOnly && setOpen(true)}
             onKeyDown={(e) => {
               onKeyDown?.(e);
-              if (e.defaultPrevented || readOnly) return;
+              if (e.defaultPrevented || readOnly || disabled || e.nativeEvent.isComposing) return;
               if (e.key === "ArrowDown") {
                 e.preventDefault();
                 if (!open) setOpen(true);
@@ -234,7 +256,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
                 e.preventDefault();
                 if (!open) setOpen(true);
                 else setActive(step(shown, active, -1));
-              } else if (e.key === "Enter" && open && !e.nativeEvent.isComposing) {
+              } else if (e.key === "Enter" && open) {
                 if (activeOption && !activeOption.disabled) {
                   e.preventDefault();
                   pick(activeOption);
@@ -301,12 +323,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
             onReset={() => setVal(defaultValue)}
           />
         </div>
-        <FloatingPanel
-          open={open && (shown.length > 0 || loading || !allowCustomValue)}
-          anchor={box}
-          matchWidth
-          onDismiss={() => settle()}
-        >
+        <FloatingPanel open={expanded} anchor={box} matchWidth onDismiss={() => settle()}>
           <OptionList
             id={listId}
             options={shown}

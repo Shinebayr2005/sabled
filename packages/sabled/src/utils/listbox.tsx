@@ -41,16 +41,7 @@ export function Highlight({ text, query }: { text: string; query: string }) {
   );
 }
 
-/** Next enabled index in a direction, wrapping. */
-export function step(options: ListOption[], from: number, dir: 1 | -1) {
-  const n = options.length;
-  if (!n) return -1;
-  for (let k = 1; k <= n; k++) {
-    const i = (((from + dir * k) % n) + n) % n;
-    if (!options[i].disabled) return i;
-  }
-  return -1;
-}
+export { nextEnabled as step } from "./nextEnabled";
 
 export interface OptionListProps {
   id: string;

@@ -16,6 +16,7 @@ import { useFormField } from "../form/context";
 import { FormValue } from "../../utils/FormValue";
 import { useLatest } from "../../hooks/useLatest";
 import { toLegacySize, type SbLegacySize, type SbSize } from "../../utils/props";
+import { nextEnabled } from "../../utils/nextEnabled";
 import Portal from "../../utils/Portal";
 import { useFloating } from "../../hooks/useFloating";
 import { usePresence } from "../../hooks/usePresence";
@@ -29,15 +30,6 @@ export interface SelectOption {
   group?: string;
   description?: string;
   icon?: React.ReactNode;
-}
-
-function nextEnabled(options: SelectOption[], from: number, step: 1 | -1) {
-  let index = from < 0 && step < 0 ? 0 : from;
-  for (let i = 0; i < options.length; i++) {
-    index = (index + step + options.length) % options.length;
-    if (!options[index].disabled) return index;
-  }
-  return -1;
 }
 
 /** Inner parts of Select that `classNames` can style. */

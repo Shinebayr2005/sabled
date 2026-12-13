@@ -473,6 +473,26 @@ describe("FloatButton", () => {
 });
 
 describe("Combobox", () => {
+  it("skips disabled filter matches and closes when disabled", () => {
+    const options = [{ value: "first", label: "Amber", disabled: true }, "Amy", "Amos"];
+    const { rerender } = render(<Combobox label="Name" options={options} />);
+    const input = screen.getByRole("combobox");
+    fireEvent.change(input, { target: { value: "Am" } });
+    const amy = screen.getAllByRole("option")[1];
+    expect(input).toHaveAttribute("aria-activedescendant", amy.id);
+    fireEvent.keyDown(input, { key: "ArrowDown", isComposing: true });
+    expect(input).toHaveAttribute("aria-activedescendant", amy.id);
+    rerender(<Combobox disabled label="Name" options={options} />);
+    expect(input).toHaveAttribute("aria-expanded", "false");
+    expect(input).not.toHaveAttribute("aria-activedescendant");
+  });
+  it("does not announce a hidden popup when custom text has no matches", () => {
+    render(<Combobox label="Name" allowCustomValue options={["Amy"]} />);
+    const input = screen.getByRole("combobox");
+    fireEvent.change(input, { target: { value: "Other" } });
+    expect(input).toHaveAttribute("aria-expanded", "false");
+    expect(input).not.toHaveAttribute("aria-controls");
+  });
   const fruits = ["Apple", "Banana", { value: "cherry", label: "Cherry", disabled: true }, "Date"];
   it("filters, moves with arrows (skipping disabled) and picks with Enter", () => {
     const fn = vi.fn();
