@@ -33,6 +33,7 @@ export function metadata(origin: string, path: string, lang: Lang) {
         "@id": origin + "/#site",
         url: origin + "/",
         name: "Sabled UI",
+        alternateName: ["Sabled", "sabled"],
         inLanguage: ["en", "mn"],
       },
       {
