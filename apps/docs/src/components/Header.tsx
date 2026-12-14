@@ -133,7 +133,7 @@ const Header = ({ menuOpen = false, onMenuClick, landing = false, children }: He
               {t("landing.docs")}
             </Link>
             <Link
-              href="/components/button"
+              href="/docs#components"
               className="rounded-md px-3 py-1.5 text-sm text-ink-muted transition-colors hover:text-ink"
             >
               {t("landing.components")}

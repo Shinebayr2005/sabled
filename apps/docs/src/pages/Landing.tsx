@@ -278,7 +278,8 @@ const Showcase = () => {
 /* ------------------------------------------------------------------ */
 
 const Marquee = () => {
-  const names = componentPages.map((p) => p.title);
+  // Two short loops keep the decorative strip small. The full directory lives in /docs.
+  const names = componentPages.filter((_, i) => i % 8 === 0).map((p) => p.title);
   const row = (hidden: boolean) => (
     <ul
       aria-hidden={hidden || undefined}
@@ -295,7 +296,10 @@ const Marquee = () => {
     </ul>
   );
   return (
-    <div className="marquee relative mt-24 flex overflow-hidden border-y border-line py-6">
+    <div
+      data-nosnippet=""
+      className="marquee relative mt-24 flex overflow-hidden border-y border-line py-6"
+    >
       {row(false)}
       {row(true)}
     </div>
@@ -420,8 +424,8 @@ const BundleSize = () => {
         <Reveal>
           <p className="mb-5 text-sm text-ink-muted">
             {tx(
-              "Button with styles · 5.37 kB measured (Brotli). Limits below.",
-              "Button загвартайгаа 5.37 kB (Brotli). Доор дээд хязгаарыг харуулав.",
+              "Component size limits including styles, after Brotli compression.",
+              "Загварыг нь багтааж Brotli аргаар шахсан компонент бүрийн хэмжээний дээд хязгаар.",
             )}
           </p>
           <ul
@@ -497,7 +501,7 @@ const Principles = () => {
       <Reveal>
         <Eyebrow>{tx("Principles", "Зарчим")}</Eyebrow>
         <h2 className="mt-3 max-w-2xl text-4xl font-semibold tracking-[-0.04em] text-ink sm:text-5xl">
-          {tx("The boring parts, done properly.", "Өдөр тутам хэрэг болох боломжууд")}
+          {tx("Keyboard support, feedback and themes", "Гарын удирдлага, мэдэгдэл, загвар")}
         </h2>
       </Reveal>
       <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
@@ -620,6 +624,53 @@ export default function Landing() {
       <Showcase />
       <Marquee />
       <ZeroSetup />
+      <section className="mx-auto max-w-[80rem] px-5 pb-16 sm:px-8">
+        <h2 className="text-3xl font-semibold tracking-tight">
+          {tx(
+            "Which React component fits your project?",
+            "Төсөлдөө ямар React компонент сонгох вэ?",
+          )}
+        </h2>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {[
+            [
+              "/components/data-table",
+              tx("Server-side data tables", "Серверээс унших хүснэгт"),
+              tx(
+                "Use DataTable when sorting or searching should request a new page from your API. For rows already in memory, start with Table.",
+                "Хайх, эрэмбэлэх бүрд API-аас шинэ хуудас авах бол DataTable сонгоорой. Өгөгдөл бэлэн бол Table тохиромжтой.",
+              ),
+            ],
+            [
+              "/components/combobox",
+              tx("Searchable form fields", "Хайлттай сонголт"),
+              tx(
+                "Choose Combobox to filter a long list as someone types. Use Select for a short list or a native mobile picker.",
+                "Бичихэд урт жагсаалтыг шүүх бол Combobox ашиглаарай. Цөөн сонголттой эсвэл утасны өөрийн цэсийг ашиглах бол Select тохирно.",
+              ),
+            ],
+            [
+              "/components/line-chart",
+              tx("Dashboard charts", "Хяналтын самбарын график"),
+              tx(
+                "Use LineChart to track a measure over time. For comparisons between categories, try BarChart.",
+                "Хугацааны явцад үзүүлэлт хэрхэн өөрчлөгдөхийг LineChart-аар харуулаарай. Ангилал хооронд харьцуулах бол BarChart сонгоно.",
+              ),
+            ],
+          ].map(([href, title, body]) => (
+            <Link
+              key={href}
+              href={href}
+              className="sb sb-press rounded-2xl border border-line p-6 hover:bg-sunken hover:border-accent focus-visible:outline-2 focus-visible:outline-accent"
+            >
+              <h3 className="text-lg font-semibold text-accent-ink">
+                {title} <span aria-hidden>→</span>
+              </h3>
+              <p className="mt-3 leading-relaxed text-ink-muted">{body}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
       <section className="mx-auto max-w-[80rem] px-5 pb-20 sm:px-8">
         <Reveal>
           <Link

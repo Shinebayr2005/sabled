@@ -75,23 +75,23 @@ export default function Hero() {
             v{pkg.version}
           </span>
           {tx(
-            `${componentPages.length} components, no provider`,
-            `${componentPages.length} бэлэн компонент`,
+            `${componentPages.length} component guides`,
+            `${componentPages.length} компонентын заавар`,
           )}
           <span aria-hidden="true">→</span>
         </Link>
 
         <h1 className="mt-8 max-w-[14ch] text-[clamp(2.9rem,9vw,7.6rem)] font-semibold leading-[0.92] tracking-[-0.055em] text-ink">
-          {tx("React components that style ", "Загвар нь ")}
-          <SelfStyling>{tx("themselves.", "бэлэн")}</SelfStyling>
-          {tx("", " React компонентууд.")}
+          {tx("A React UI library with built-in ", "Загвар нь ")}
+          <SelfStyling>{tx("styles.", "бэлэн")}</SelfStyling>
+          {tx("", " React UI сан.")}
         </h1>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,34rem)_1fr] lg:items-end">
           <p className="text-lg leading-relaxed text-ink-muted sm:text-xl">
             {tx(
-              "No provider. No CSS import. No setup. Import a component and it brings its own styles, keyboard support and dark mode.",
-              "Компонентоо импортлоод л ашиглаарай. CSS файл тусад нь оруулах, Provider тохируулах шаардлагагүй. Бараан горим, гарын товчлуурын удирдлага ч бэлэн.",
+              "Build forms, data tables and dashboards with Sabled UI. Import the TypeScript components you need with keyboard support and dark mode built in. No provider or CSS import required.",
+              "Sabled UI ашиглан маягт, өгөгдлийн хүснэгт, хяналтын самбар бүтээгээрэй. TypeScript компонентууд гарын удирдлага, бараан горимтой. CSS файл, Provider тусад нь тохируулах шаардлагагүй.",
             )}
           </p>
           <div className="flex flex-wrap items-center gap-3 lg:justify-end">
@@ -100,7 +100,7 @@ export default function Hero() {
               {tx("Get started", "Эхлэх")}
               <span aria-hidden="true">→</span>
             </Link>
-            <Link href="/components/button" className={ghostCta}>
+            <Link href="/docs#components" className={ghostCta}>
               {tx("Browse components", "Компонентууд")}
             </Link>
           </div>

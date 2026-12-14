@@ -340,6 +340,7 @@ export default function HeroField({ area }: { area: RefObject<HTMLElement | null
     <div
       ref={root}
       aria-hidden="true"
+      data-nosnippet=""
       inert
       className="hero-field pointer-events-none absolute inset-0"
     >

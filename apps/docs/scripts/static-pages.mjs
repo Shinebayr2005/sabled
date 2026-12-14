@@ -147,9 +147,21 @@ for (const page of [{ path: "/", id: "home" }, ...pages]) {
       descriptions.has(meta.description)
     )
       throw new Error("Invalid or duplicate SEO output for " + path);
+    const destinations = new Set();
     for (const [, href] of content.matchAll(/<a\b[^>]*?\bhref="([^"]+)"/gi)) {
       const link = new URL(href.replaceAll("&amp;", "&"), url);
-      if (link.origin === origin) links.set(link.pathname, path);
+      if (link.origin === origin) {
+        links.set(link.pathname, path);
+        destinations.add(link.pathname + link.hash);
+      }
+    }
+    const prefix = lang === "mn" ? "/mn" : "";
+    if (page.path === "/" && !destinations.has(prefix + "/docs#components"))
+      throw Error("Missing catalog link from " + path);
+    if (page.path === "/docs") {
+      for (const entry of pages.filter((entry) => entry.component))
+        if (!destinations.has(prefix + entry.path))
+          throw Error("Unlinked component " + entry.path + " on " + path);
     }
     for (const href of Object.values(alternates)) links.set(new URL(href).pathname, path);
     titles.add(title);
@@ -188,7 +200,7 @@ writeFileSync(
   "dist/404.html",
   template.replace(
     "<title>sabled</title>",
-    '<title>Page not found | Sabled UI</title><meta name="robots" content="noindex">',
+    '<title>Page not found | Sabled UI</title><meta name="robots" content="noindex" data-missing="true">',
   ),
 );
 console.log("Pre-rendered", urls.length, "localized pages");

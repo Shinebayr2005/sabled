@@ -2,20 +2,52 @@ import { findPage } from "./nav";
 import { pageDescription, pageTitle, type Lang } from "./i18n";
 import { localize } from "./router";
 
+const searchTitles: Record<string, [string, string]> = {
+  introduction: [
+    "React components and TypeScript examples",
+    "React компонентууд ба TypeScript жишээ",
+  ],
+  installation: [
+    "Install Sabled UI in Vite or Next.js",
+    "Vite болон Next.js төсөлд Sabled UI суулгах",
+  ],
+  blocks: [
+    "React dashboard, sign-in and settings templates",
+    "React хяналтын самбар, нэвтрэх болон тохиргооны загвар",
+  ],
+  theming: ["React themes, colors and dark mode", "React загвар, өнгө ба бараан горим"],
+  "data-table": [
+    "React Data Table with server-side pagination",
+    "Серверээс хуудаслаж унших React хүснэгт",
+  ],
+  "date-picker": [
+    "React Date Picker with keyboard navigation",
+    "Гараар удирдах React огноо сонгогч",
+  ],
+  "form-builder": ["React Form Builder for multi-step forms", "Олон алхамтай React маягт үүсгэх"],
+  "line-chart": ["React Line Chart with multiple series", "Олон цуваатай React шугаман график"],
+};
+
 export function metadata(origin: string, path: string, lang: Lang) {
   const page = findPage(path);
   const mn = lang === "mn";
   const name = page ? pageTitle(lang, page.id, page.title) : mn ? "Нүүр" : "Home";
-  const title = page
-    ? name + (page.component ? (mn ? " React компонент" : " React component") : "") + " | Sabled UI"
+  const topic =
+    page &&
+    (searchTitles[page.id]?.[mn ? 1 : 0] ??
+      (page.component ? (mn ? name + " React компонент" : "React " + name + " component") : name));
+  const title = topic
+    ? topic.includes("Sabled UI")
+      ? topic
+      : topic + " | Sabled UI"
     : mn
-      ? "Sabled UI React компонентын сан"
-      : "Sabled UI | React component library for TypeScript";
+      ? "Sabled UI | React болон TypeScript компонентын сан"
+      : "Sabled UI | Open-source React UI library for TypeScript";
   const description = page
     ? pageDescription(lang, page.id, page.description)
     : mn
-      ? "React, TypeScript төсөлдөө шууд ашиглах бэлэн компонентууд. Загварыг нь туршиж, кодыг нь хуулж аваарай. CSS тусад нь оруулах шаардлагагүй."
-      : "Build React interfaces with accessible TypeScript components, interactive examples and API guides. No provider or manual CSS import required.";
+      ? "React төсөлдөө маягт, хүснэгт, график нэмээрэй. Sabled UI сангийн 150 гаруй компонентын жишээг туршиж, TypeScript кодыг нь хуулж ашиглаарай."
+      : "Explore 150+ React components for forms, tables, charts and dashboards. Try live examples and copy TypeScript code for Vite or Next.js. No CSS import required.";
   const en = origin + path,
     mongolian = origin + localize(path, "mn");
   const url = mn ? mongolian : en;
@@ -42,7 +74,11 @@ export function metadata(origin: string, path: string, lang: Lang) {
         about: { "@id": origin + "/#library" },
         url,
         name: title,
-        headline: title,
+        headline: page
+          ? name
+          : mn
+            ? "Загвар нь бэлэн React UI сан."
+            : "A React UI library with built-in styles.",
         description,
         inLanguage: lang,
         image,
@@ -54,6 +90,7 @@ export function metadata(origin: string, path: string, lang: Lang) {
         name: "Sabled UI",
         programmingLanguage: "TypeScript",
         runtimePlatform: "React",
+        license: "https://opensource.org/license/mit",
         codeRepository: "https://github.com/Shinebayr2005/sabled",
         sameAs: "https://www.npmjs.com/package/sabled",
         url: origin + "/",
@@ -97,6 +134,18 @@ export function metadata(origin: string, path: string, lang: Lang) {
 }
 export function applyMetadata(path: string, lang: Lang) {
   document.documentElement.lang = lang;
+  if (path !== "/" && !findPage(path)) {
+    document.title = lang === "mn" ? "Хуудас олдсонгүй | Sabled UI" : "Page not found | Sabled UI";
+    if (!document.querySelector('meta[name="robots"]')) {
+      const robots = document.createElement("meta");
+      robots.name = "robots";
+      robots.content = "noindex";
+      robots.dataset.missing = "true";
+      document.head.append(robots);
+    }
+    return;
+  }
+  document.querySelector('meta[data-missing="true"]')?.remove();
   const origin = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href;
   const info = metadata(origin ? new URL(origin).origin : location.origin, path, lang);
   document.title = info.title;

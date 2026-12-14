@@ -161,6 +161,28 @@ const principlesMn = [
 const Introduction = () => {
   const lang = useLang();
   const tx = useTx();
+  const [query, setQuery] = useState("");
+  const words = query.trim().toLowerCase().split(/\s+/);
+  const results = groups
+    .slice(1)
+    .map((group) => ({
+      ...group,
+      pages: group.pages.filter((page) => {
+        const text = [
+          group.title,
+          groupTitle(lang, group.title),
+          page.title,
+          page.id,
+          page.description,
+          pageDescription(lang, page.id, page.description),
+        ]
+          .join(" ")
+          .toLowerCase();
+        return words.every((word) => text.includes(word));
+      }),
+    }))
+    .filter((group) => group.pages.length);
+  const count = results.reduce((n, group) => n + group.pages.length, 0);
   const principles = lang === "mn" ? principlesMn : principlesEn;
   return (
     <div>
@@ -245,8 +267,29 @@ async function invite() {
       </Section>
 
       <Section title="Components">
+        <div className="mb-6">
+          <Input
+            type="search"
+            label={tx("Find a React component", "React компонент хайх")}
+            placeholder={tx(
+              "Try date picker, table or chart",
+              "Огноо, хүснэгт, график гэж хайгаарай",
+            )}
+            value={query}
+            onValueChange={setQuery}
+            clearable
+          />
+          <p className="mt-2 text-sm text-ink-muted" role="status">
+            {count
+              ? tx(`${count} component guides`, `${count} компонентын заавар`)
+              : tx(
+                  "No matches. Try another word or clear the search.",
+                  "Олдсонгүй. Өөр үгээр хайх эсвэл хайлтаа цэвэрлээрэй.",
+                )}
+          </p>
+        </div>
         <div className="flex flex-col gap-8">
-          {groups.slice(1).map((group) => (
+          {results.map((group) => (
             <div key={group.title}>
               <h3 className="mb-3 text-sm font-medium text-ink-faint">
                 {groupTitle(lang, group.title)}
@@ -256,7 +299,7 @@ async function invite() {
                   <li key={page.id}>
                     <Link
                       href={page.path}
-                      className="block h-full rounded-xl border border-line px-4 py-3 transition-colors hover:border-line-strong hover:bg-sunken focus-visible:outline-2 focus-visible:outline-accent"
+                      className="sb sb-press block h-full rounded-xl border border-line px-4 py-3 hover:border-line-strong hover:bg-sunken focus-visible:outline-2 focus-visible:outline-accent"
                     >
                       <span className="font-medium text-ink">{page.title}</span>
                       <span className="mt-1 block text-sm leading-relaxed text-ink-muted">
