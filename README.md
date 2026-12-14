@@ -47,7 +47,9 @@ const Action = createComponent(Button, {
   variants: { checkout: { color: "primary", variant: "shadow" } },
 });
 
-<Action customVariant="checkout" size="lg">Pay</Action>;
+<Action customVariant="checkout" size="lg">
+  Pay
+</Action>;
 <Input label="Email" classNames={{ label: "caption" }} styles={{ input: { fontSize: 16 } }} />;
 ```
 
