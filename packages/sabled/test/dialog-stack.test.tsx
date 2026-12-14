@@ -116,3 +116,25 @@ describe("NumberInput press and hold", () => {
     expect(screen.getByRole("spinbutton")).toHaveAttribute("aria-valuenow", "0");
   });
 });
+
+describe("Tour inside the dialog stack", () => {
+  it("Escape skips the tour but leaves a confirm() above it to answer first", async () => {
+    const { Tour } = await import("../src");
+    const onOpenChange = vi.fn();
+    const onCancel = vi.fn();
+    render(<Tour open onOpenChange={onOpenChange} steps={[{ title: "Welcome" }]} />);
+    await screen.findByRole("dialog", { name: "Welcome" });
+    act(() => {
+      confirm({ title: "Really skip?", onCancel });
+    });
+    await screen.findByRole("dialog", { name: "Really skip?" });
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(onCancel).toHaveBeenCalledTimes(1));
+    expect(onOpenChange).not.toHaveBeenCalled();
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog", { name: "Really skip?" })).not.toBeInTheDocument(),
+    );
+    await userEvent.keyboard("{Escape}");
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+});

@@ -4,7 +4,7 @@ import React, { forwardRef, useEffect, useId, useImperativeHandle, useRef, useSt
 import Portal from "../../utils/Portal";
 import { cx } from "../../utils/cx";
 import { lockScroll, unlockScroll } from "../../utils/scrollLock";
-import { useFocusTrap } from "../../hooks/useFocusTrap";
+import { topTrap, useFocusTrap } from "../../hooks/useFocusTrap";
 import { useLatest } from "../../hooks/useLatest";
 import { usePresence } from "../../hooks/usePresence";
 
@@ -68,8 +68,12 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(
     useEffect(() => {
       if (!open) return;
       lockScroll();
-      const key = (e: KeyboardEvent) =>
-        e.key === "Escape" && !e.defaultPrevented && close.current();
+      const key = (e: KeyboardEvent) => {
+        if (e.key !== "Escape" || e.defaultPrevented || e.isComposing) return;
+        if (!topTrap(panel.current)) return;
+        e.preventDefault();
+        close.current();
+      };
       document.addEventListener("keydown", key);
       return () => {
         unlockScroll();

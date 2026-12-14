@@ -4,7 +4,7 @@ import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import Portal from "../../utils/Portal";
 import { cx } from "../../utils/cx";
 import { useFloating, type FloatingPlacement } from "../../hooks/useFloating";
-import { useFocusTrap } from "../../hooks/useFocusTrap";
+import { topTrap, useFocusTrap } from "../../hooks/useFocusTrap";
 import { useLatest } from "../../hooks/useLatest";
 import Button from "../button/Button";
 
@@ -113,7 +113,11 @@ function Tour({
 
   useEffect(() => {
     if (!open) return;
-    const key = (e: KeyboardEvent) => e.key === "Escape" && close.current();
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || e.defaultPrevented || !topTrap(card.current)) return;
+      e.preventDefault();
+      close.current();
+    };
     document.addEventListener("keydown", key);
     return () => {
       document.removeEventListener("keydown", key);
