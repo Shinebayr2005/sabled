@@ -26,6 +26,8 @@ export default defineConfig({
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
     ...(["firefox", "webkit"] as const).map((browserName) => ({
       name: browserName,
+      // Concurrent cold Firefox launches consumed 28.5s of the 30s test budget.
+      workers: browserName === "firefox" ? 2 : undefined,
       use: { browserName },
       testMatch: /(charts|patch|keyboard)\.spec\.ts$/,
     })),

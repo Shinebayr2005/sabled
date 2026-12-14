@@ -7,6 +7,8 @@
     "apps/*"
   ],
   "scripts": {
+    "build:skill": "npm run gen:props -w sabled-docs && node scripts/build-skill.mjs",
+    "audit:components": "npm run check:browser-examples -- --audit && node scripts/audit-gallery.mjs",
     "check:api": "node scripts/check-api.mjs",
     "check:compat": "node scripts/check-compat.mjs",
     "hooks:install": "node -e \"require('node:fs').chmodSync('.githooks/pre-push', 0o755)\" && git config --local core.hooksPath .githooks",

@@ -5,7 +5,11 @@ import { resolve } from "node:path";
 fs.mkdirSync("dist", { recursive: true });
 const root = fs.mkdtempSync(resolve("dist/browser-examples-"));
 try {
-  const { standalone } = JSON.parse(fs.readFileSync("apps/docs/public/sabled-api.json"));
+  const { standalone, props } = JSON.parse(fs.readFileSync("apps/docs/public/sabled-api.json"));
+  const audit = process.argv.includes("--audit");
+  const report = [];
+  const output = "dist/component-audit";
+  if (audit) fs.mkdirSync(output, { recursive: true });
   for (const [name, code] of Object.entries(standalone))
     fs.writeFileSync(root + "/" + name + ".tsx", code);
   const bundle = async (file) =>
@@ -59,12 +63,20 @@ try {
           document.documentElement.dataset.theme = mode;
           document.documentElement.classList.toggle("dark", mode === "dark");
         }, theme);
+        if (audit)
+          await page.addStyleTag({
+            content:
+              "body { background:var(--color-background, Canvas);color:var(--color-foreground, CanvasText);color-scheme:" +
+              theme +
+              " }",
+          });
         await page.addScriptTag({ content: js.code });
         for (const name of Object.keys(standalone)) {
           current = name;
           const result = await page.evaluate(
-            async ({ name, touch }) => {
+            async ({ name, touch, audit }) => {
               const clean = window.run(name);
+              if (audit) window.clean = clean;
               try {
                 await new Promise(requestAnimationFrame);
                 const issues = [];
@@ -96,13 +108,50 @@ try {
                   )
                     issues.push("missing press transition");
                 }
-                return { issues, count: targets.length };
+                const review = [];
+                if (audit) {
+                  for (const el of targets) {
+                    const css = getComputedStyle(el);
+                    if (el.matches(":disabled,[aria-disabled=true],input[type=hidden]")) continue;
+                    const rect = el.getBoundingClientRect();
+                    const id =
+                      el.tagName.toLowerCase() +
+                      "." +
+                      (el.getAttribute("role") || el.getAttribute("type") || "");
+                    if (touch && Math.min(rect.width, rect.height) < 24 && css.opacity !== "0")
+                      review.push(id + " <24px");
+                    if (
+                      !touch &&
+                      css.transitionDuration === "0s" &&
+                      el.matches("button,a[href]") &&
+                      !el.closest(".sb-press")
+                    )
+                      review.push(id + " no transition");
+                    if (
+                      !touch &&
+                      css.transitionDuration !== "0s" &&
+                      css.transitionProperty === "all"
+                    )
+                      review.push(id + " transition-all");
+                  }
+                }
+                return { issues, count: targets.length, review: [...new Set(review)] };
               } finally {
-                clean();
+                if (!audit) clean();
               }
             },
-            { name, touch },
+            { name, touch, audit },
           );
+          if (audit) {
+            const file = name + "-" + theme + "-" + (touch ? "touch" : "desktop") + ".png";
+            await page.screenshot({
+              path: output + "/" + file,
+              animations: "disabled",
+              fullPage: true,
+            });
+            await page.evaluate(() => window.clean());
+            report.push({ name, theme, touch, file, ...result });
+          }
           controls += result.count;
           for (const issue of new Set(result.issues)) errors.push(name + " " + issue);
         }
@@ -119,6 +168,39 @@ try {
         if (errors.length) throw Error(errors.join("\n"));
       }
   } finally {
+    if (audit) {
+      fs.writeFileSync(output + "/results.json", JSON.stringify(report, null, 2));
+      const rows = Object.keys(standalone).map((name) => {
+        const runs = report.filter((r) => r.name === name);
+        const fields = props[name];
+        const events = fields.filter((p) => /^on[A-Z]/.test(p.name)).map((p) => p.name);
+        return (
+          "| " +
+          name +
+          " | " +
+          fields.length +
+          " | " +
+          (events.join(", ") || "-") +
+          " | " +
+          fields.filter((p) => p.default != null).length +
+          " | " +
+          runs
+            .map((r) => "[" + r.theme + (r.touch ? " mobile" : " desktop") + "](" + r.file + ")")
+            .join(" ") +
+          " | " +
+          ([...new Set(runs.flatMap((r) => r.review))].join(", ") || "-") +
+          " |"
+        );
+      });
+      fs.writeFileSync(
+        output + "/index.md",
+        [
+          "| Component | Props | Events | Defaults | Screenshots | Review candidates |",
+          "|---|---|---|---|---|---|",
+          ...rows,
+        ].join("\n"),
+      );
+    }
     await browser.close();
   }
 } finally {
