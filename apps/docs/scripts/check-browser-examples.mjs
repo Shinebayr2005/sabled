@@ -1,3 +1,5 @@
+import { solutions, scenarios } from "./skill-cases.mjs";
+import { expect } from "@playwright/test";
 import { build } from "vite";
 import { chromium } from "@playwright/test";
 import fs from "node:fs";
@@ -6,11 +8,12 @@ fs.mkdirSync("dist", { recursive: true });
 const root = fs.mkdtempSync(resolve("dist/browser-examples-"));
 try {
   const { standalone, props } = JSON.parse(fs.readFileSync("apps/docs/public/sabled-api.json"));
+  const demos = { ...standalone, ...solutions };
   const audit = process.argv.includes("--audit");
   const report = [];
   const output = "dist/component-audit";
   if (audit) fs.mkdirSync(output, { recursive: true });
-  for (const [name, code] of Object.entries(standalone))
+  for (const [name, code] of Object.entries(demos))
     fs.writeFileSync(root + "/" + name + ".tsx", code);
   const bundle = async (file) =>
     (
@@ -35,11 +38,11 @@ try {
   fs.writeFileSync(
     root + "/main.tsx",
     'import {createRoot} from "react-dom/client";import {flushSync} from "react-dom";' +
-      Object.keys(standalone)
+      Object.keys(demos)
         .map((name) => "import " + name + ' from "./' + name + '.tsx";')
         .join("") +
       "const list={" +
-      Object.keys(standalone).join(",") +
+      Object.keys(demos).join(",") +
       '};window.run=(name)=>{const Component=list[name];const root=createRoot(document.getElementById("root"));flushSync(()=>root.render(<Component/>));return ()=>root.unmount()};',
   );
   const js = await bundle("main.tsx");
@@ -164,6 +167,81 @@ try {
             " " +
             theme,
         );
+        if (theme === "light" && !touch) {
+          page.setDefaultTimeout(4000);
+          for (const { kind, name, label } of scenarios) {
+            current = name;
+            await page.evaluate((n) => {
+              window.dispose = window.run(n);
+            }, name);
+            const result = page.locator("[data-result]");
+            const trigger = page.getByRole("button", { name: label });
+            try {
+              switch (kind) {
+                case "Select":
+                  await page.getByRole("combobox").click();
+                  await page.getByText("Paris", { exact: true }).first().click();
+                  await expect(result).toHaveText("a");
+                  break;
+                case "Switch":
+                  await page.locator("input").focus();
+                  await page.keyboard.press("Space");
+                  await expect(result).toHaveText("true");
+                  break;
+                case "Confirm":
+                  await trigger.click();
+                  await page.getByText(label, { exact: true }).last().waitFor();
+                  await page.keyboard.press("Escape");
+                  await expect(result).toHaveText("false");
+                  break;
+                case "Input":
+                  await page.getByRole("textbox").fill("bad");
+                  await expect(page.getByText("Invalid")).toBeVisible();
+                  await page.getByRole("textbox").fill("a@b.com");
+                  await expect(page.getByText("Invalid")).toHaveCount(0);
+                  break;
+                case "DataTable":
+                  await page.getByRole("textbox", { name: label }).fill("Ada");
+                  await expect(result).toHaveText("Ada");
+                  break;
+                case "Dropdown":
+                  await trigger.focus();
+                  await page.keyboard.press("Enter");
+                  await page.getByText("Edit", { exact: true }).click();
+                  await expect(result).toHaveText("edit");
+                  break;
+                case "LineChart":
+                  await page.locator(".sb-plot-body").press("End");
+                  await expect(page.locator(".sb-plot-body")).toHaveAttribute(
+                    "aria-valuetext",
+                    /Feb/,
+                  );
+                  break;
+                case "CheckboxGroup":
+                  await page.getByText("A", { exact: true }).click();
+                  await expect(result).toHaveText("A");
+                  break;
+                case "Modal":
+                  await trigger.click();
+                  await expect(page.getByRole("dialog")).toBeVisible();
+                  await page.keyboard.press("Escape");
+                  await expect(result).toHaveText("");
+                  break;
+                case "RadioGroup":
+                  await page.getByText("B", { exact: true }).click();
+                  await expect(result).toHaveText("b");
+                  break;
+                default:
+                  throw Error(kind);
+              }
+            } catch (error) {
+              throw Error(name, { cause: error });
+            } finally {
+              await page.evaluate(() => window.dispose());
+            }
+          }
+          console.log(scenarios.length, "bilingual reference interactions passed");
+        }
         await page.close();
         if (errors.length) throw Error(errors.join("\n"));
       }

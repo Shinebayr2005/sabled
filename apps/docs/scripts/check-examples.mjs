@@ -5,6 +5,7 @@ import ts from "typescript";
 import { createRequire } from "node:module";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
+import { solutions } from "./skill-cases.mjs";
 mkdirSync("dist", { recursive: true });
 const dir = mkdtempSync(resolve("dist/examples-"));
 try {
@@ -26,7 +27,7 @@ try {
   mkdirSync(target, { recursive: true });
   execFileSync("tar", ["-xf", join(dir, archive), "-C", target, "--strip-components=1"]);
   const { standalone } = JSON.parse(readFileSync("apps/docs/public/sabled-api.json", "utf8"));
-  const files = Object.entries(standalone).map(([name, code]) => {
+  const files = Object.entries({ ...standalone, ...solutions }).map(([name, code]) => {
     const file = join(dir, name + ".tsx");
     writeFileSync(file, code);
     return file;
