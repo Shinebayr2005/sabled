@@ -233,7 +233,7 @@ const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
                   else return;
                   e.preventDefault();
                 }}
-                className="h-14 min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-default-500"
+                className="sb h-14 min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-default-500"
               />
               <kbd className="hidden rounded-md border border-default-200 px-1.5 py-0.5 font-sans text-xs text-default-600 sm:block">
                 Esc

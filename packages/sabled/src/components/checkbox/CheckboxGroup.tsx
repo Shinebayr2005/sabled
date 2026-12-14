@@ -74,7 +74,7 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function Ch
   const errorMessage = field.error ?? errorMessageProp;
   const [current, setCurrent] = useControllable(value, defaultValue, (next: string[]) => {
     onChange?.(next);
-    onValueChange?.(next);
+    if (onChange !== onValueChange) onValueChange?.(next);
   });
   const id = useId();
   const labelId = `${id}-label`;

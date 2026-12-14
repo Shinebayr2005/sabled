@@ -122,7 +122,7 @@ const ThemeToggle = forwardRef<HTMLButtonElement, ThemeToggleProps>(
           strokeLinejoin="round"
           aria-hidden
           className={cx(
-            "absolute transition-all duration-300 motion-reduce:transition-none",
+            "absolute transition-[opacity,scale,rotate] duration-300 motion-reduce:transition-none",
             mode === "dark" ? "scale-50 -rotate-90 opacity-0" : "scale-100 rotate-0 opacity-100",
           )}
         >
@@ -140,7 +140,7 @@ const ThemeToggle = forwardRef<HTMLButtonElement, ThemeToggleProps>(
           strokeLinejoin="round"
           aria-hidden
           className={cx(
-            "absolute transition-all duration-300 motion-reduce:transition-none",
+            "absolute transition-[opacity,scale,rotate] duration-300 motion-reduce:transition-none",
             mode === "dark" ? "scale-100 rotate-0 opacity-100" : "scale-50 rotate-90 opacity-0",
           )}
         >

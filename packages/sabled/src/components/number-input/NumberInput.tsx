@@ -228,7 +228,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
         onPointerLeave={stopHold}
         onPointerCancel={stopHold}
         className={cx(
-          "flex flex-1 items-center justify-center px-1.5 text-default-500 transition-colors hover:bg-default-200 hover:text-foreground disabled:pointer-events-none disabled:opacity-40",
+          "sb flex flex-1 items-center justify-center px-1.5 text-default-500 transition-colors hover:bg-default-200 hover:text-foreground disabled:pointer-events-none disabled:opacity-40",
           classNames?.stepper,
         )}
       >
@@ -324,7 +324,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
               e.preventDefault();
             }}
             className={cx(
-              "min-w-0 flex-1 bg-transparent px-3 font-medium tabular-nums text-foreground outline-none placeholder:text-default-500",
+              "sb min-w-0 flex-1 bg-transparent px-3 font-medium tabular-nums text-foreground outline-none placeholder:text-default-500",
               classNames?.input,
             )}
             {...props}

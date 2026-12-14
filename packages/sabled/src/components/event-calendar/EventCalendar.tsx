@@ -179,7 +179,7 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
           <button
             type="button"
             onClick={() => moveTo(today, false)}
-            className="rounded-lg border border-default-200 px-3 py-1 text-sm font-medium text-foreground hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-focus"
+            className="sb rounded-lg border border-default-200 px-3 py-1 text-sm font-medium text-foreground hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-focus"
           >
             Today
           </button>

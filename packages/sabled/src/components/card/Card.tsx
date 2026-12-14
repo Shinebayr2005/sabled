@@ -100,7 +100,7 @@ const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
 
   const hoverClasses =
     isHoverable && !disableAnimation
-      ? "hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+      ? "hover:shadow-lg hover:-translate-y-1 transition-[box-shadow,translate] duration-300"
       : "";
 
   const pressableClasses = pressable ? "cursor-pointer sb-press" : "";

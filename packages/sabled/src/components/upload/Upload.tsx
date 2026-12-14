@@ -339,7 +339,7 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
             disabled={isDisabled}
             aria-describedby={description ? hintId : undefined}
             className={cx(
-              "flex w-full flex-col items-center gap-2 rounded-xl border-2 border-dashed px-6 py-8 text-center transition-colors",
+              "sb flex w-full flex-col items-center gap-2 rounded-xl border-2 border-dashed px-6 py-8 text-center transition-colors",
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
               dragging
                 ? "border-primary bg-primary-50"
@@ -377,7 +377,7 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
             disabled={isDisabled}
             aria-describedby={description ? hintId : undefined}
             className={cx(
-              "inline-flex h-9 items-center gap-2 rounded-lg border-2 border-default-200 px-3 text-small font-medium text-foreground transition-colors hover:bg-default-100",
+              "sb inline-flex h-9 items-center gap-2 rounded-lg border-2 border-default-200 px-3 text-small font-medium text-foreground transition-colors hover:bg-default-100",
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
               dragging && "border-primary bg-primary-50",
               isDisabled && "cursor-not-allowed opacity-50",
@@ -477,7 +477,7 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
                     type="button"
                     aria-label={`Retry ${f.name}`}
                     onClick={() => retry(f)}
-                    className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-danger-700 transition-colors hover:bg-danger-100 focus-visible:outline-2 focus-visible:outline-focus"
+                    className="sb inline-flex size-7 shrink-0 items-center justify-center rounded-md text-danger-700 transition-colors hover:bg-danger-100 focus-visible:outline-2 focus-visible:outline-focus"
                   >
                     <Svg d={icon.retry} />
                   </button>
@@ -487,7 +487,7 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
                   aria-label={`Remove ${f.name}`}
                   disabled={isDisabled}
                   onClick={() => remove(f.id)}
-                  className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-default-500 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus disabled:opacity-50"
+                  className="sb inline-flex size-7 shrink-0 items-center justify-center rounded-md text-default-500 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus disabled:opacity-50"
                 >
                   <Svg d={icon.remove} />
                 </button>

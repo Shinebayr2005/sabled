@@ -45,7 +45,7 @@ const Burger = forwardRef<HTMLButtonElement, BurgerProps>(
           key={i}
           aria-hidden
           className={cx(
-            "absolute h-0.5 rounded-full bg-current transition-all duration-200 motion-reduce:transition-none",
+            "absolute h-0.5 rounded-full bg-current transition-[opacity,translate,rotate,scale] duration-200 motion-reduce:transition-none",
             bar[size],
             i === 0 && (open ? "translate-y-0 rotate-45" : "-translate-y-1.5"),
             i === 1 && (open ? "scale-x-0 opacity-0" : "opacity-100"),

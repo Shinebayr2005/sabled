@@ -36,7 +36,7 @@ export function ErrorFallback({ error, reset }: ErrorFallbackProps) {
       <button
         type="button"
         onClick={reset}
-        className="mt-1 rounded-lg bg-danger px-3 py-1.5 text-xs font-semibold text-danger-foreground hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        className="sb mt-1 rounded-lg bg-danger px-3 py-1.5 text-xs font-semibold text-danger-foreground hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
       >
         Try again
       </button>

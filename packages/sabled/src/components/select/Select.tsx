@@ -267,7 +267,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
       setHighlightedIndex(-1);
       clearField.current();
       onChange?.(newValue);
-      onValueChange?.(newValue);
+      if (onChange !== onValueChange) onValueChange?.(newValue);
     },
     [currentValue, multiple, isControlled, onChange, onValueChange, clearField, loading],
   );
@@ -289,7 +289,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
 
       clearField.current();
       onChange?.(newValue);
-      onValueChange?.(newValue);
+      if (onChange !== onValueChange) onValueChange?.(newValue);
     },
     [searchable, multiple, isControlled, onChange, onValueChange, clearField],
   );
@@ -559,7 +559,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
                 setSearchTerm(e.target.value);
                 if (!isOpen) setIsOpen(true);
               }}
-              className="w-full min-w-0 truncate bg-transparent p-0 text-inherit outline-none placeholder:text-default-500"
+              className="sb w-full min-w-0 truncate bg-transparent p-0 text-inherit outline-none placeholder:text-default-500"
             />
           ) : (
             <span className="truncate" title={displayValue}>
@@ -836,7 +836,7 @@ const Select = forwardRef<HTMLElement, SelectProps>(function Select(props, ref) 
       }
       onValueChange={(v) => {
         onChange?.(toValue(v));
-        onValueChange?.(toValue(v));
+        if (onChange !== onValueChange) onValueChange?.(toValue(v));
       }}
       placeholder={placeholder}
       label={label}

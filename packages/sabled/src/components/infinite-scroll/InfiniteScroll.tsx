@@ -88,7 +88,7 @@ const InfiniteScroll = forwardRef<HTMLDivElement, InfiniteScrollProps>(
               type="button"
               onClick={() => load.current()}
               className={cx(
-                "rounded-lg px-3 py-1.5 font-medium text-primary-600 hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-focus",
+                "sb-press rounded-lg px-3 py-1.5 font-medium text-primary-600 hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-focus",
                 !failed && "sr-only focus:not-sr-only",
               )}
             >

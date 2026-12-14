@@ -352,7 +352,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
                 ? `w-full ${variant !== "outlined" && getRadiusClasses()}`
                 : `${heightClasses} ${variant !== "outlined" && getRadiusClasses()}`
             }
-            ${!disableAnimation ? "transition-all duration-500 ease-out" : ""}
+            ${!disableAnimation ? "transition-[width,height,background-color] duration-500 ease-out" : ""}
             ${isIndeterminate ? "animate-pulse" : ""}
             ${isStriped ? "bg-striped" : ""}
             relative overflow-hidden

@@ -283,7 +283,7 @@ const Card = ({ item }: { item: Item }) => {
           aria-label="Close notification"
           onClick={() => startExit(item.key)}
           className={cx(
-            "sb-press sb-press-sm -mr-1 -mt-1 inline-flex size-7 shrink-0 items-center justify-center rounded-md text-default-500 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus",
+            "sb sb-press sb-press-sm -mr-1 -mt-1 inline-flex size-7 shrink-0 items-center justify-center rounded-md text-default-500 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus",
             item.classNames?.closeButton,
           )}
         >

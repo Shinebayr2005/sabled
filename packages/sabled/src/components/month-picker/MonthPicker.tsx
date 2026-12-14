@@ -153,7 +153,7 @@ function PeriodGrid({ mode, value, onPick, minValue, maxValue, locale }: GridPro
                       }
                     }}
                     className={cx(
-                      "h-10 w-full rounded-lg text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-focus",
+                      "sb h-10 w-full rounded-lg text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-focus",
                       on
                         ? "bg-primary font-semibold text-primary-foreground"
                         : disabled

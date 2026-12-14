@@ -176,7 +176,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
                 onClick={() => toggle(it.id)}
                 onKeyDown={(e) => onKeyDown(e, i)}
                 className={cx(
-                  "flex w-full items-center gap-3 text-left outline-none",
+                  "sb sb-press flex w-full items-center gap-3 text-left outline-none enabled:hover:bg-default-100",
                   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus rounded-md",
                   isCompact ? "py-2" : "py-4",
                   disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",

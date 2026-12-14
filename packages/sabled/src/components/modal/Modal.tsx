@@ -164,7 +164,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
 
   return (
     <div
-      className={`sb fixed inset-0 z-50 overflow-y-auto transition-all duration-200 ease-[cubic-bezier(.16,1,.3,1)] ${
+      className={`sb fixed inset-0 z-50 overflow-y-auto transition-[background-color,backdrop-filter] duration-200 ease-[cubic-bezier(.16,1,.3,1)] ${
         !isAnimating ? backdropClasses[backdrop] : "bg-overlay/0 backdrop-blur-none"
       } ${classNames?.backdrop ?? ""}`}
     >
@@ -187,7 +187,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
           aria-labelledby={title ? titleId : undefined}
           className={`
           relative w-full ${sizeClasses[size]} ${outside ? "" : "max-h-[90vh]"} bg-content1 rounded-xl shadow-2xl
-          border border-default-200/50 transition-all duration-200 ease-[cubic-bezier(.16,1,.3,1)]
+          border border-default-200/50 transition-[opacity,scale,translate] duration-200 ease-[cubic-bezier(.16,1,.3,1)]
           ${
             !isAnimating
               ? "scale-100 opacity-100 translate-y-0"

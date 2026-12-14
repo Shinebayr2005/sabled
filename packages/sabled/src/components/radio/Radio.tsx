@@ -134,7 +134,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
               rounded-full
               flex items-center justify-center
               relative overflow-hidden
-              transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]
+              transition-[scale,opacity,border-color,background-color] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]
               transform-gpu
               ${isChecked ? "scale-105" : "scale-100"}
               ${!finalDisabled ? "sb-press sb-press-sm" : ""}
@@ -151,7 +151,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
                 ${sizeClasses.dot}
                 sb-radio-dot
                 rounded-full
-                transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]
+                transition-[scale,opacity,background-color] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]
                 transform-gpu
                 ${isChecked ? "scale-100 opacity-100" : "scale-0 opacity-0"}
                 ${classNames?.dot ?? ""}

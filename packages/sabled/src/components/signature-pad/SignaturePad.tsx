@@ -238,7 +238,7 @@ const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
                 redraw();
                 changed();
               }}
-              className="h-9 rounded-lg border border-default-300 bg-transparent px-3 text-foreground outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30"
+              className="sb h-9 rounded-lg border border-default-300 bg-transparent px-3 text-foreground outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30"
             />
           </label>
         )}

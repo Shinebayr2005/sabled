@@ -256,7 +256,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
             aria-hidden
             className={cx(
               "pointer-events-none absolute",
-              animate && "transition-all duration-250 ease-out motion-reduce:transition-none",
+              animate && "transition-[left,top,width,height,background-color] duration-250 ease-out motion-reduce:transition-none",
               underlined
                 ? lineColor[color]
                 : cx(
@@ -289,7 +289,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
               onClick={() => setSelected(t.id)}
               onKeyDown={(e) => onKeyDown(e, i)}
               className={cx(
-                "sb-press relative z-10 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-medium outline-none transition-colors",
+                "sb sb-press relative z-10 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-medium outline-none transition-colors",
                 "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
                 sizeClass[size],
                 underlined && vertical ? `pl-4 ${padEnd[size]}` : padClass[size],

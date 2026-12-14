@@ -175,7 +175,7 @@ export const NavbarLink = forwardRef<HTMLAnchorElement, NavbarLinkProps>(
       ref={ref}
       aria-current={active ? "page" : undefined}
       className={cx(
-        "sb rounded-md px-3 py-1.5 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-focus",
+        "sb sb-press rounded-md px-3 py-1.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-focus",
         active ? "font-medium text-foreground" : "text-default-600 hover:text-foreground",
         className,
       )}

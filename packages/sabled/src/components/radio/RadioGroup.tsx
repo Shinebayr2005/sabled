@@ -91,7 +91,7 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGro
       setInternalValue(newValue);
     }
     onChange?.(newValue);
-    onValueChange?.(newValue);
+    if (onChange !== onValueChange) onValueChange?.(newValue);
   };
 
   const contextValue: RadioGroupContextType = {

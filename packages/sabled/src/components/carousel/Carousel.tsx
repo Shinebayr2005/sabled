@@ -1001,7 +1001,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                 type="button"
                 aria-label={paused ? "Play slides" : "Pause slides"}
                 onClick={() => setPaused(!paused)}
-                className="sb-press sb-press-sm relative inline-flex size-8 shrink-0 items-center justify-center rounded-full text-default-600 hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"
+                className="sb sb-press sb-press-sm relative inline-flex size-8 shrink-0 items-center justify-center rounded-full text-default-600 hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"
               >
                 {autoplayProgress && (
                   <svg aria-hidden viewBox="0 0 32 32" className="absolute inset-0 -rotate-90">
@@ -1065,7 +1065,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                     aria-current={i === cur || undefined}
                     onClick={() => go(i)}
                     className={cx(
-                      "sb-press h-2 rounded-full transition-[width,background-color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+                      "sb sb-press h-2 rounded-full transition-[width,background-color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
                       i === cur ? "w-6 bg-primary" : "w-2 bg-default-300 hover:bg-default-400",
                     )}
                   />
@@ -1105,7 +1105,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                         tabIndex={d > 2 ? -1 : undefined}
                         onClick={() => go(i)}
                         className={cx(
-                          "size-2 shrink-0 rounded-full transition-[scale,background-color,opacity] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+                          "sb size-2 shrink-0 rounded-full transition-[scale,background-color,opacity] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
                           i === cur ? "bg-primary" : "bg-default-300 hover:bg-default-400",
                         )}
                         style={
@@ -1176,7 +1176,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                 aria-current={i === cur || undefined}
                 onClick={() => go(Math.min(i, last))}
                 className={cx(
-                  "sb-press relative h-14 w-20 shrink-0 overflow-hidden rounded-lg opacity-55 ring-2 ring-transparent ring-offset-2 ring-offset-background hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+                  "sb sb-press relative h-14 w-20 shrink-0 overflow-hidden rounded-lg opacity-55 ring-2 ring-transparent ring-offset-2 ring-offset-background hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
                   i === cur && "opacity-100 ring-primary",
                   classNames?.thumbnail,
                 )}
