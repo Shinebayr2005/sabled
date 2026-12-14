@@ -21,11 +21,12 @@ Sabled 1.x preserves documented imports, types, props, callbacks, defaults, slot
     "require": "./dist/hooks.cjs.js"
   },
   "./package.json": "./package.json",
-  "./styles.css": "./dist/styles.css"
+  "./styles.css": "./dist/styles.css",
+  "./scales.css": "./src/styles/scales.css"
 }
 ```
 
-## sabled runtime (217)
+## sabled runtime (219)
 
 ```text
 Accordion
@@ -212,6 +213,7 @@ Watermark
 YearPicker
 computePosition
 confirm
+createComponent
 exportCSV
 exportChart
 formatRelative
@@ -224,6 +226,7 @@ rangePresets
 resetTheme
 setTheme
 sortFiles
+themeVariables
 useClickOutside
 useClipboard
 useControllable
@@ -247,7 +250,7 @@ useResizeObserver
 useThrottledCallback
 ```
 
-## sabled TypeScript types (397)
+## sabled TypeScript types (398)
 
 ```text
 AccordionItemProps
@@ -602,6 +605,7 @@ TextareaSize
 TextareaSlot
 TextareaVariant
 ThemeColor
+ThemeDensity
 ThemeMode
 ThemeOptions
 ThemeRadius
@@ -685,11 +689,14 @@ Hotkey
 PageItem
 ```
 
-## Public CSS variables (13)
+## Public CSS variables (18)
 
 ```text
+--sb-border-width
+--sb-density
 --sb-focus-color
 --sb-font-family
+--sb-font-size
 --sb-motion-duration
 --sb-motion-easing
 --sb-press-duration
@@ -701,6 +708,8 @@ PageItem
 --sb-series-6
 --sb-series-7
 --sb-series-8
+--sb-shadow
+--sb-spacing
 ```
 
 ## Internal CSS variables outside the compatibility promise (46)

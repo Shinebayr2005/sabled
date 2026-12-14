@@ -152,8 +152,14 @@ export * from "./components/notification";
 export * from "./hooks";
 
 // Theming
-export { setTheme, resetTheme } from "./theme/setTheme";
-export type { ThemeOptions, ThemeColor, ThemeRadius, ThemeMode } from "./theme/setTheme";
+export { setTheme, resetTheme, themeVariables } from "./theme/setTheme";
+export type {
+  ThemeDensity,
+  ThemeOptions,
+  ThemeColor,
+  ThemeRadius,
+  ThemeMode,
+} from "./theme/setTheme";
 
 // Shared prop types
 export type { SbColor, SbSize } from "./utils/props";
@@ -165,3 +171,5 @@ export * from "./components/saved-views";
 export * from "./components/kanban";
 export * from "./components/scheduler";
 export * from "./components/form-builder";
+
+export { createComponent } from "./theme/createComponent";

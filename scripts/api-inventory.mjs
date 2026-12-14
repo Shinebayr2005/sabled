@@ -55,6 +55,11 @@ for (const filename of readdirSync(root + "src", { recursive: true })) {
 }
 const stable = [
   "--sb-font-family",
+  "--sb-font-size",
+  "--sb-density",
+  "--sb-spacing",
+  "--sb-shadow",
+  "--sb-border-width",
   "--sb-focus-color",
   "--sb-motion-duration",
   "--sb-motion-easing",

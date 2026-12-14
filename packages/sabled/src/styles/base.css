@@ -116,3 +116,14 @@
     scroll-behavior: auto !important;
   }
 }
+
+@layer utilities {
+  .sb.border,
+  .sb .border {
+    border-width: var(--sb-border-width, 1px);
+  }
+  .sb.border-2,
+  .sb .border-2 {
+    border-width: var(--sb-border-width, 2px);
+  }
+}

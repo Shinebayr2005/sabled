@@ -17,7 +17,8 @@
       "require": "./dist/hooks.cjs.js"
     },
     "./package.json": "./package.json",
-    "./styles.css": "./dist/styles.css"
+    "./styles.css": "./dist/styles.css",
+    "./scales.css": "./src/styles/scales.css"
   },
   "sideEffects": [
     "**/*.css",
@@ -28,6 +29,7 @@
     "sabled": "bin/sabled.mjs"
   },
   "files": [
+    "src/styles/scales.css",
     "dist",
     "bin",
     "skill",

@@ -1,0 +1,21 @@
+/* Inline the expressions so scoped overrides resolve at the component. */
+@theme inline {
+  --spacing: calc(var(--sb-spacing, 0.25rem) * var(--sb-density, 1));
+  --text-xs: calc(var(--sb-font-size, 1rem) * 0.75);
+  --text-sm: calc(var(--sb-font-size, 1rem) * 0.875);
+  --text-base: var(--sb-font-size, 1rem);
+  --text-lg: calc(var(--sb-font-size, 1rem) * 1.125);
+  --text-xl: calc(var(--sb-font-size, 1rem) * 1.25);
+  --text-tiny: calc(var(--sb-font-size, 1rem) * 0.75);
+  --text-small: calc(var(--sb-font-size, 1rem) * 0.875);
+  --text-medium: var(--sb-font-size, 1rem);
+  --shadow-sm: var(--sb-shadow, 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1));
+  --shadow-md: var(--sb-shadow, 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1));
+  --shadow-lg: var(--sb-shadow, 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1));
+  --shadow-xl: var(
+    --sb-shadow,
+    0 20px 25px -5px rgb(0 0 0 / 0.1),
+    0 8px 10px -6px rgb(0 0 0 / 0.1)
+  );
+  --shadow-2xl: var(--sb-shadow, 0 25px 50px -12px rgb(0 0 0 / 0.25));
+}
