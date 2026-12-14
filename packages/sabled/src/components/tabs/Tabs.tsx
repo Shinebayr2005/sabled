@@ -256,7 +256,8 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
             aria-hidden
             className={cx(
               "pointer-events-none absolute",
-              animate && "transition-[left,top,width,height,background-color] duration-250 ease-out motion-reduce:transition-none",
+              animate &&
+                "transition-[left,top,width,height,background-color] duration-250 ease-out motion-reduce:transition-none",
               underlined
                 ? lineColor[color]
                 : cx(
