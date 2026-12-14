@@ -119,6 +119,12 @@
       "description": "`single`: opening one closes the others. `multiple`: any number open."
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<AccordionSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "variant",
       "type": "\"light\" | \"outlined\" | \"splitted\" | \"shadow\"",
       "default": "\"light\"",
@@ -127,6 +133,12 @@
     }
   ],
   "Affix": [
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"placeholder\", string>>",
+      "required": false,
+      "description": ""
+    },
     {
       "name": "offsetBottom",
       "type": "number",
@@ -144,6 +156,12 @@
       "type": "(stuck: boolean) => void",
       "required": false,
       "description": "Called when it starts or stops sticking."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"placeholder\", CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "Alert": [
@@ -209,6 +227,12 @@
       "name": "radius",
       "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
       "default": "\"lg\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<AlertSlot, CSSProperties>>",
       "required": false,
       "description": ""
     },
@@ -348,6 +372,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<ConfirmSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "title",
       "type": "ReactNode",
       "required": false,
@@ -387,6 +417,12 @@
       "description": "Name of the nav landmark. Default \"On this page\"."
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"link\" | \"list\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "color",
       "type": "\"default\" | \"primary\"",
       "default": "\"primary\"",
@@ -411,6 +447,12 @@
       "type": "(href: string) => void",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"link\" | \"list\", CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "AngleSlider": [
@@ -420,6 +462,12 @@
       "default": "Angle",
       "required": false,
       "description": "Defines a string value that labels the current element."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"value\" | \"dial\" | \"tick\" | \"hand\" | \"thumb\" | \"label\", string>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "color",
@@ -486,6 +534,12 @@
       "default": "1",
       "required": false,
       "description": "Snap step in degrees. Default 1."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"value\" | \"dial\" | \"tick\" | \"hand\" | \"thumb\" | \"label\", CSSProperties>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "value",
@@ -599,6 +653,12 @@
       "default": "16rem",
       "required": false,
       "description": "Sidebar width. Default 16rem."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<AppShellSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "AspectRatio": [
@@ -715,6 +775,12 @@
       "type": "string",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<AvatarSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "AvatarGroup": [
@@ -733,6 +799,12 @@
     {
       "name": "className",
       "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"count\", string>>",
       "required": false,
       "description": ""
     },
@@ -768,6 +840,12 @@
       "type": "\"sm\" | \"md\" | \"lg\"",
       "required": false,
       "description": "Size for every avatar in the group. Default: the first avatar's size, else \"md\"."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"count\", CSSProperties>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "total",
@@ -873,6 +951,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<BadgeSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "variant",
       "type": "\"flat\" | \"outlined\" | \"shadow\" | \"solid\" | \"faded\"",
       "default": "\"solid\"",
@@ -920,6 +1004,12 @@
       "description": "Stick to the top of the page."
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<BannerSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "title",
       "type": "ReactNode",
       "required": false,
@@ -946,6 +1036,12 @@
       "default": "true",
       "required": false,
       "description": "Grow the bars in on mount. Default true."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"fill\" | \"base\" | \"item\" | \"content\" | \"icon\" | \"action\" | \"value\" | \"name\" | \"label\" | \"track\" | \"rank\" | \"bar\" | \"linkIcon\", string>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "color",
@@ -987,6 +1083,12 @@
       "description": "Sort by value. Default \"desc\"."
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<\"fill\" | \"base\" | \"item\" | \"content\" | \"icon\" | \"action\" | \"value\" | \"name\" | \"label\" | \"track\" | \"rank\" | \"bar\" | \"linkIcon\", CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "variant",
       "type": "\"line\" | \"tinted\"",
       "default": "\"tinted\"",
@@ -1000,6 +1102,12 @@
       "type": "ReactNode",
       "required": false,
       "description": "Who said it, shown under the quote."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"icon\" | \"caption\" | \"quote\", string>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "color",
@@ -1020,6 +1128,12 @@
       "type": "string",
       "required": false,
       "description": "URL of the source (the `cite` attribute)."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"icon\" | \"caption\" | \"quote\", CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "Breadcrumbs": [
@@ -1080,6 +1194,12 @@
       "default": "\"md\"",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<BreadcrumbsSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "Burger": [
@@ -1096,6 +1216,12 @@
       "description": "Default \"Open menu\" / \"Close menu\" by state."
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"line\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "onOpenChange",
       "type": "(open: boolean) => void",
       "required": false,
@@ -1105,6 +1231,12 @@
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
       "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"line\", CSSProperties>>",
       "required": false,
       "description": ""
     }
@@ -1209,6 +1341,12 @@
     {
       "name": "style",
       "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<ButtonSlot, CSSProperties>>",
       "required": false,
       "description": ""
     },
@@ -1412,6 +1550,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<CardSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "title",
       "type": "ReactNode",
       "required": false,
@@ -1559,6 +1703,12 @@
       "description": "Slides visible at once; fractions show a peek of the next one. `\"auto\"` keeps each slide's own width. Default 1."
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<CarouselSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "thumbnails",
       "type": "ReactNode[]",
       "required": false,
@@ -1582,6 +1732,12 @@
     {
       "name": "className",
       "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"trigger\" | \"content\" | \"option\" | \"label\" | \"wrapper\" | \"column\" | \"helper\" | \"panel\", string>>",
       "required": false,
       "description": ""
     },
@@ -1710,6 +1866,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"trigger\" | \"content\" | \"option\" | \"label\" | \"wrapper\" | \"column\" | \"helper\" | \"panel\", CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "value",
       "type": "string[]",
       "required": false,
@@ -1763,6 +1925,12 @@
       "description": ""
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"row\" | \"tooltip\" | \"plot\" | \"series\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "curve",
       "type": "\"linear\" | \"smooth\"",
       "required": false,
@@ -1845,6 +2013,12 @@
       "type": "(index: number, summary: string) => ReactNode",
       "required": false,
       "description": "Render a custom tooltip from the data index and accessible summary."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"row\" | \"tooltip\" | \"plot\" | \"series\", CSSProperties>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "zoomable",
@@ -1879,6 +2053,12 @@
       "description": ""
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"row\" | \"tooltip\" | \"plot\" | \"series\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "curve",
       "type": "\"linear\" | \"smooth\"",
       "required": false,
@@ -1961,6 +2141,12 @@
       "type": "(index: number, summary: string) => ReactNode",
       "required": false,
       "description": "Render a custom tooltip from the data index and accessible summary."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"row\" | \"tooltip\" | \"plot\" | \"series\", CSSProperties>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "zoomable",
@@ -1995,6 +2181,12 @@
       "description": ""
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"row\" | \"tooltip\" | \"plot\" | \"series\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "curve",
       "type": "\"linear\" | \"smooth\"",
       "required": false,
@@ -2077,6 +2269,12 @@
       "type": "(index: number, summary: string) => ReactNode",
       "required": false,
       "description": "Render a custom tooltip from the data index and accessible summary."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"row\" | \"tooltip\" | \"plot\" | \"series\", CSSProperties>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "zoomable",
@@ -2111,6 +2309,12 @@
       "description": ""
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"row\" | \"tooltip\" | \"plot\" | \"series\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "curve",
       "type": "\"linear\" | \"smooth\"",
       "required": false,
@@ -2193,6 +2397,12 @@
       "type": "(index: number, summary: string) => ReactNode",
       "required": false,
       "description": "Render a custom tooltip from the data index and accessible summary."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"row\" | \"tooltip\" | \"plot\" | \"series\", CSSProperties>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "zoomable",
@@ -2227,6 +2437,12 @@
       "description": ""
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"row\" | \"tooltip\" | \"plot\" | \"series\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "curve",
       "type": "\"linear\" | \"smooth\"",
       "required": false,
@@ -2311,6 +2527,12 @@
       "description": "Render a custom tooltip from the data index and accessible summary."
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"row\" | \"tooltip\" | \"plot\" | \"series\", CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "zoomable",
       "type": "boolean",
       "required": false,
@@ -2332,7 +2554,7 @@
     },
     {
       "name": "shape",
-      "type": "\"mixed\" | \"area\" | \"line\" | \"radar\" | \"gauge\" | \"scatter\" | \"heatmap\" | \"funnel\" | \"bar\" | \"stack\"",
+      "type": "\"mixed\" | \"area\" | \"line\" | \"bar\" | \"radar\" | \"gauge\" | \"scatter\" | \"heatmap\" | \"funnel\" | \"stack\"",
       "required": true,
       "description": ""
     },
@@ -2369,6 +2591,12 @@
       "description": ""
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"row\" | \"tooltip\" | \"svg\" | \"plot\" | \"series\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "emptyContent",
       "type": "ReactNode",
       "required": false,
@@ -2415,6 +2643,12 @@
       "type": "(index: number, summary: string) => ReactNode",
       "required": false,
       "description": "Render a custom tooltip from the data index and accessible summary."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"row\" | \"tooltip\" | \"svg\" | \"plot\" | \"series\", CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "Heatmap": [
@@ -2445,6 +2679,12 @@
     {
       "name": "className",
       "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"row\" | \"tooltip\" | \"svg\" | \"plot\" | \"series\", string>>",
       "required": false,
       "description": ""
     },
@@ -2501,6 +2741,12 @@
       "type": "(index: number, summary: string) => ReactNode",
       "required": false,
       "description": "Render a custom tooltip from the data index and accessible summary."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"row\" | \"tooltip\" | \"svg\" | \"plot\" | \"series\", CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "RadarChart": [
@@ -2531,6 +2777,12 @@
     {
       "name": "className",
       "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"row\" | \"tooltip\" | \"svg\" | \"plot\" | \"series\", string>>",
       "required": false,
       "description": ""
     },
@@ -2593,6 +2845,12 @@
       "type": "(index: number, summary: string) => ReactNode",
       "required": false,
       "description": "Render a custom tooltip from the data index and accessible summary."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"row\" | \"tooltip\" | \"svg\" | \"plot\" | \"series\", CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "GaugeChart": [
@@ -2617,6 +2875,12 @@
     {
       "name": "className",
       "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"row\" | \"tooltip\" | \"svg\" | \"plot\" | \"series\", string>>",
       "required": false,
       "description": ""
     },
@@ -2687,6 +2951,12 @@
       "description": "Render a custom tooltip from the data index and accessible summary."
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"row\" | \"tooltip\" | \"svg\" | \"plot\" | \"series\", CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "target",
       "type": "number",
       "required": false,
@@ -2715,6 +2985,12 @@
     {
       "name": "className",
       "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"row\" | \"tooltip\" | \"svg\" | \"plot\" | \"series\", string>>",
       "required": false,
       "description": ""
     },
@@ -2783,6 +3059,12 @@
       "type": "(index: number, summary: string) => ReactNode",
       "required": false,
       "description": "Render a custom tooltip from the data index and accessible summary."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"row\" | \"tooltip\" | \"svg\" | \"plot\" | \"series\", CSSProperties>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "zoomable",
@@ -2858,6 +3140,12 @@
     {
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<CheckboxSlot, CSSProperties>>",
       "required": false,
       "description": ""
     }
@@ -2971,6 +3259,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<CheckboxGroupSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "value",
       "type": "string[]",
       "required": false,
@@ -3024,6 +3318,12 @@
     {
       "name": "onCheckedChange",
       "type": "(checked: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"title\" | \"indicator\" | \"description\", CSSProperties>>",
       "required": false,
       "description": ""
     }
@@ -3095,6 +3395,12 @@
       "description": "Shown before the text, e.g. an icon."
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<ChipSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "variant",
       "type": "\"flat\" | \"outlined\" | \"solid\" | \"dot\"",
       "default": "\"flat\"",
@@ -3114,6 +3420,12 @@
       "type": "boolean",
       "required": false,
       "description": "Show a check mark in selected chips. Default true."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"item\", string>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "color",
@@ -3152,6 +3464,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"item\", CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "value",
       "type": "null | string | string[]",
       "required": false,
@@ -3176,6 +3494,12 @@
       "type": "ReactNode",
       "required": false,
       "description": "Custom centre content (replaces the percentage)."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"fill\" | \"base\" | \"value\" | \"label\" | \"track\" | \"svg\" | \"wrapper\", string>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "color",
@@ -3233,6 +3557,12 @@
       "description": "Diameter in px. Default 56."
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<\"fill\" | \"base\" | \"value\" | \"label\" | \"track\" | \"svg\" | \"wrapper\", CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "thickness",
       "type": "number",
       "required": false,
@@ -3260,6 +3590,12 @@
       "description": "Defines a string value that labels the current element."
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"label\" | \"track\" | \"svg\" | \"segment\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "label",
       "type": "ReactNode",
       "required": false,
@@ -3269,6 +3605,12 @@
       "name": "size",
       "type": "number",
       "default": "120",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"label\" | \"track\" | \"svg\" | \"segment\", CSSProperties>>",
       "required": false,
       "description": ""
     },
@@ -3369,6 +3711,12 @@
       "description": "Scroll after this height."
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<CodeBlockSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "title",
       "type": "string",
       "required": false,
@@ -3434,6 +3782,12 @@
       "description": "Shown (expanded) or hidden."
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"content\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "duration",
       "type": "number",
       "default": "200",
@@ -3459,6 +3813,12 @@
       "type": "() => void",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"content\", CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "ColorInput": [
@@ -3472,6 +3832,12 @@
     {
       "name": "className",
       "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"trigger\" | \"value\" | \"label\" | \"wrapper\" | \"helper\" | \"panel\" | \"swatch\", string>>",
       "required": false,
       "description": ""
     },
@@ -3587,6 +3953,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"trigger\" | \"value\" | \"label\" | \"wrapper\" | \"helper\" | \"panel\" | \"swatch\", CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "swatches",
       "type": "string[]",
       "required": false,
@@ -3612,6 +3984,12 @@
       "default": "false",
       "required": false,
       "description": "Show an opacity slider."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"option\" | \"thumb\" | \"label\" | \"input\" | \"controls\" | \"field\" | \"alpha\" | \"swatches\" | \"swatch\" | \"plane\" | \"eyedropper\" | \"sliders\" | \"hue\" | \"preview\", string>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "defaultValue",
@@ -3654,6 +4032,12 @@
       "description": "Show the hex text field. Default true."
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"option\" | \"thumb\" | \"label\" | \"input\" | \"controls\" | \"field\" | \"alpha\" | \"swatches\" | \"swatch\" | \"plane\" | \"eyedropper\" | \"sliders\" | \"hue\" | \"preview\", CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "swatches",
       "type": "string[]",
       "required": false,
@@ -3675,7 +4059,7 @@
     },
     {
       "name": "classNames",
-      "type": "Partial<Record<\"base\" | \"listbox\" | \"input\" | \"label\" | \"field\" | \"helper\", string>>",
+      "type": "Partial<Record<\"base\" | \"listbox\" | \"label\" | \"input\" | \"helper\" | \"field\", string>>",
       "required": false,
       "description": ""
     },
@@ -3805,6 +4189,12 @@
     {
       "name": "startContent",
       "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"listbox\" | \"label\" | \"input\" | \"helper\" | \"field\", CSSProperties>>",
       "required": false,
       "description": ""
     },
@@ -3838,7 +4228,7 @@
     },
     {
       "name": "classNames",
-      "type": "Partial<Record<\"base\" | \"listbox\" | \"input\" | \"label\" | \"field\" | \"helper\", string>>",
+      "type": "Partial<Record<\"base\" | \"listbox\" | \"label\" | \"input\" | \"helper\" | \"field\", string>>",
       "required": false,
       "description": ""
     },
@@ -3972,6 +4362,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"listbox\" | \"label\" | \"input\" | \"helper\" | \"field\", CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "value",
       "type": "null | string",
       "required": false,
@@ -3995,6 +4391,12 @@
     {
       "name": "className",
       "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"content\" | \"description\" | \"icon\" | \"backdrop\" | \"label\" | \"header\" | \"footer\" | \"input\" | \"panel\" | \"shortcut\", string>>",
       "required": false,
       "description": ""
     },
@@ -4069,6 +4471,12 @@
       "type": "RefObject<HTMLElement | null>",
       "required": false,
       "description": "Where the shortcuts listen: the whole page (default) or only while focus is\ninside this element, e.g. an editor area. Plain keys (\"n\", \"?\") never fire\nwhile typing in a text field; combos with Ctrl, ⌘ or Alt always do."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"content\" | \"description\" | \"icon\" | \"backdrop\" | \"label\" | \"header\" | \"footer\" | \"input\" | \"panel\" | \"shortcut\", CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "Confirm": [
@@ -4193,6 +4601,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<ConfirmSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "title",
       "type": "ReactNode",
       "required": false,
@@ -4250,6 +4664,12 @@
       "description": ""
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"anchor\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "disabled",
       "type": "boolean",
       "default": "false",
@@ -4280,6 +4700,12 @@
       "type": "(open: boolean) => void",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"anchor\", CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "CopyButton": [
@@ -4294,6 +4720,12 @@
       "type": "(state: { copied: boolean; }) => ReactNode",
       "required": false,
       "description": "Custom content; receives whether the copy just happened."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\", string>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "copiedLabel",
@@ -4326,6 +4758,12 @@
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
       "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\", CSSProperties>>",
       "required": false,
       "description": ""
     },
@@ -4544,6 +4982,12 @@
       "type": "boolean",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<TableSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "Calendar": [
@@ -4563,6 +5007,12 @@
     {
       "name": "className",
       "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"title\" | \"indicator\" | \"cell\" | \"navigation\" | \"table\" | \"toggle\" | \"icon\" | \"header\" | \"month\" | \"months\" | \"weekday\" | \"day\", string>>",
       "required": false,
       "description": ""
     },
@@ -4633,6 +5083,12 @@
       "type": "{ start: Date | null; end: Date | null; }",
       "required": false,
       "description": "Range mode (used by DateRangePicker): days from start to end show as selected."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"title\" | \"indicator\" | \"cell\" | \"navigation\" | \"table\" | \"toggle\" | \"icon\" | \"header\" | \"month\" | \"months\" | \"weekday\" | \"day\", CSSProperties>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "value",
@@ -4795,6 +5251,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<DatePickerSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "value",
       "type": "null | Date",
       "required": false,
@@ -4812,6 +5274,12 @@
     {
       "name": "className",
       "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"trigger\" | \"content\" | \"hint\" | \"label\" | \"wrapper\" | \"helper\" | \"panel\" | \"presets\" | \"preset\" | \"calendar\", string>>",
       "required": false,
       "description": ""
     },
@@ -4970,6 +5438,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"trigger\" | \"content\" | \"hint\" | \"label\" | \"wrapper\" | \"helper\" | \"panel\" | \"presets\" | \"preset\" | \"calendar\", CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "value",
       "type": "null | DateRange",
       "required": false,
@@ -4986,6 +5460,12 @@
     {
       "name": "className",
       "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"trigger\" | \"content\" | \"time\" | \"actions\" | \"label\" | \"wrapper\" | \"helper\" | \"panel\" | \"calendar\" | \"confirm\", string>>",
       "required": false,
       "description": ""
     },
@@ -5145,6 +5625,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"trigger\" | \"content\" | \"time\" | \"actions\" | \"label\" | \"wrapper\" | \"helper\" | \"panel\" | \"calendar\" | \"confirm\", CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "value",
       "type": "null | Date",
       "required": false,
@@ -5212,6 +5698,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<DescriptionsSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "title",
       "type": "ReactNode",
       "required": false,
@@ -5246,6 +5738,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<DividerSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "variant",
       "type": "\"solid\" | \"dashed\" | \"dotted\"",
       "default": "\"solid\"",
@@ -5272,6 +5770,12 @@
       "default": "true",
       "required": false,
       "description": "Draw the ring in on mount. Default true."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"item\" | \"tooltip\" | \"value\" | \"name\" | \"label\" | \"center\" | \"legend\" | \"track\" | \"percent\" | \"segment\" | \"swatch\" | \"chart\" | \"amount\" | \"detail\", string>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "format",
@@ -5306,6 +5810,12 @@
       "default": "160",
       "required": false,
       "description": "Diameter in px. Default 160."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"item\" | \"tooltip\" | \"value\" | \"name\" | \"label\" | \"center\" | \"legend\" | \"track\" | \"percent\" | \"segment\" | \"swatch\" | \"chart\" | \"amount\" | \"detail\", CSSProperties>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "sublabel",
@@ -5409,6 +5919,12 @@
       "description": "Width (left/right) or height (top/bottom)."
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<DrawerSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "title",
       "type": "ReactNode",
       "required": false,
@@ -5435,6 +5951,12 @@
       "description": ""
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"actions\" | \"fields\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "labels",
       "type": "Partial<Record<\"save\" | \"cancel\" | \"discard\" | \"error\", string>>",
       "required": false,
@@ -5457,6 +5979,12 @@
       "type": "\"sm\" | \"md\" | \"lg\" | \"full\" | \"xl\"",
       "required": false,
       "description": "Width (left/right) or height (top/bottom)."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"actions\" | \"fields\", CSSProperties>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "title",
@@ -5574,6 +6102,12 @@
       "default": "\"none\"",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<DropdownSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "Dropzone": [
@@ -5594,6 +6128,12 @@
       "type": "ReactNode",
       "required": false,
       "description": "Content. Default a short prompt."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"title\" | \"description\" | \"icon\" | \"backdrop\" | \"panel\" | \"overlay\", string>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "disabled",
@@ -5646,6 +6186,12 @@
       "type": "(rejections: FileRejection[]) => void",
       "required": false,
       "description": "Files that failed accept, maxSize or maxFiles."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"title\" | \"description\" | \"icon\" | \"backdrop\" | \"panel\" | \"overlay\", CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "Editable": [
@@ -5655,6 +6201,12 @@
       "default": "Edit text",
       "required": false,
       "description": "Accessible name of the field (and of the edit button)."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"actions\" | \"input\" | \"preview\" | \"save\" | \"cancel\" | \"message\", string>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "controls",
@@ -5737,6 +6289,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"actions\" | \"input\" | \"preview\" | \"save\" | \"cancel\" | \"message\", CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "submitOnBlur",
       "type": "boolean",
       "default": "true",
@@ -5791,6 +6349,12 @@
       "description": "`sm` fits inside tables, selects and cards."
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<EmptySlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "title",
       "type": "ReactNode",
       "required": false,
@@ -5809,9 +6373,27 @@
       "type": "() => void",
       "required": true,
       "description": "Clear the error and render the children again."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"title\" | \"message\" | \"retry\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"title\" | \"message\" | \"retry\", CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "ErrorBoundary": [
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"title\" | \"message\" | \"retry\", string>>",
+      "required": false,
+      "description": ""
+    },
     {
       "name": "fallback",
       "type": "ReactNode",
@@ -5835,6 +6417,12 @@
       "type": "unknown[]",
       "required": false,
       "description": "Reset automatically when any of these change (e.g. the route)."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"title\" | \"message\" | \"retry\", CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "EventCalendar": [
@@ -5915,6 +6503,12 @@
       "description": "Extra content inside each day cell."
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<EventCalendarSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "value",
       "type": "null | Date",
       "required": false,
@@ -5944,6 +6538,12 @@
     {
       "name": "legend",
       "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"content\" | \"description\" | \"legend\", CSSProperties>>",
       "required": false,
       "description": ""
     },
@@ -6025,8 +6625,20 @@
       "description": ""
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"actions\" | \"field\" | \"filters\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "labels",
       "type": "Partial<Record<\"cancel\" | \"filters\" | \"apply\" | \"clear\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"actions\" | \"field\" | \"filters\", CSSProperties>>",
       "required": false,
       "description": ""
     }
@@ -6100,6 +6712,12 @@
   ],
   "FloatButtonGroup": [
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"icon\" | \"items\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "color",
       "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
       "default": "\"primary\"",
@@ -6140,6 +6758,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"icon\" | \"items\", CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "trigger",
       "type": "boolean",
       "default": "false",
@@ -6166,6 +6790,12 @@
       "type": "ReactNode",
       "required": false,
       "description": "Small dot or number in the corner. Decorative: put the count in `aria-label` too, e.g. \"Chat, 3 unread\"."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"badge\", string>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "color",
@@ -6227,6 +6857,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"badge\", CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "target",
       "type": "() => HTMLElement | Window | null",
       "required": false,
@@ -6246,6 +6882,12 @@
       "type": "ReactNode",
       "required": false,
       "description": "Small dot or number in the corner. Decorative: put the count in `aria-label` too, e.g. \"Chat, 3 unread\"."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"badge\", string>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "color",
@@ -6297,6 +6939,12 @@
       "name": "shape",
       "type": "\"circle\" | \"square\"",
       "default": "\"circle\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"badge\", CSSProperties>>",
       "required": false,
       "description": ""
     }
@@ -6356,6 +7004,12 @@
       "description": ""
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"actions\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "defaultValues",
       "type": "Record<string, string>",
       "default": "{}",
@@ -6365,6 +7019,12 @@
     {
       "name": "labels",
       "type": "Partial<Record<\"next\" | \"submit\" | \"error\" | \"back\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"actions\", CSSProperties>>",
       "required": false,
       "description": ""
     }
@@ -6499,6 +7159,12 @@
       "description": "One or more terms to mark (every match, case- and accent-insensitive)."
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"mark\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "color",
       "type": "\"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
       "default": "\"warning\"",
@@ -6510,6 +7176,12 @@
       "type": "string",
       "required": false,
       "description": "Class for each <mark>."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"mark\", CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "HoverCard": [
@@ -6534,6 +7206,12 @@
     {
       "name": "className",
       "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"trigger\" | \"content\", string>>",
       "required": false,
       "description": ""
     },
@@ -6569,6 +7247,12 @@
       "default": "false",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"trigger\" | \"content\", CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "ImageGroup": [
@@ -6598,6 +7282,12 @@
       "type": "ReactNode",
       "required": false,
       "description": "Caption in the viewer."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"trigger\" | \"image\" | \"fallback\" | \"overlay\", string>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "fallback",
@@ -6640,6 +7330,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"trigger\" | \"image\" | \"fallback\" | \"overlay\", CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "wrapperClassName",
       "type": "string",
       "required": false,
@@ -6672,6 +7368,12 @@
       "description": ""
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"next\" | \"previous\" | \"header\" | \"caption\" | \"image\" | \"counter\" | \"tools\" | \"tool\" | \"stage\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "defaultIndex",
       "type": "number",
       "default": "0",
@@ -6696,6 +7398,12 @@
       "type": "(index: number) => void",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"next\" | \"previous\" | \"header\" | \"caption\" | \"image\" | \"counter\" | \"tools\" | \"tool\" | \"stage\", CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "InfiniteScroll": [
@@ -6710,6 +7418,12 @@
       "type": "() => unknown",
       "required": true,
       "description": "Load the next page. Return a promise; no new call starts until it settles."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"status\" | \"retry\" | \"sentinel\", string>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "endMessage",
@@ -6742,6 +7456,12 @@
       "type": "() => Element | null",
       "required": false,
       "description": "The scroll container, if not the page."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"status\" | \"retry\" | \"sentinel\", CSSProperties>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "threshold",
@@ -6878,6 +7598,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<InputSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "variant",
       "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\" | \"borderless\"",
       "default": "\"filled\"",
@@ -6929,6 +7655,12 @@
       "description": ""
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"column\" | \"card\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "moveLabel",
       "type": "string",
       "default": "Move",
@@ -6940,9 +7672,21 @@
       "type": "(card: KanbanCard) => ReactNode",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"column\" | \"card\", CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "Kbd": [
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"key\", string>>",
+      "required": false,
+      "description": ""
+    },
     {
       "name": "keys",
       "type": "string[]",
@@ -6955,6 +7699,12 @@
       "default": "\"md\"",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"key\", CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "Link": [
@@ -6964,6 +7714,12 @@
       "default": "\"a\"",
       "required": false,
       "description": "Render your router's link instead of `<a>`, e.g. `as={NextLink}`."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\", string>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "color",
@@ -7000,6 +7756,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<\"base\", CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "underline",
       "type": "\"none\" | \"hover\" | \"always\"",
       "default": "\"hover\"",
@@ -7016,10 +7778,22 @@
   ],
   "ListItem": [
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"content\" | \"icon\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "icon",
       "type": "ReactNode",
       "required": false,
       "description": "Icon for this item, in place of the list's icon or marker."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"content\" | \"icon\", CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "List": [
@@ -7071,6 +7845,12 @@
       "description": "Blur what's behind. Default true."
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"label\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "fixed",
       "type": "boolean",
       "default": "false",
@@ -7098,6 +7878,12 @@
       "description": "Show the label visibly."
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"label\", CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "zIndex",
       "type": "number",
       "default": "20",
@@ -7115,6 +7901,12 @@
     }
   ],
   "Marquee": [
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"track\", string>>",
+      "required": false,
+      "description": ""
+    },
     {
       "name": "duration",
       "type": "number",
@@ -7158,6 +7950,12 @@
       "description": "Scroll the other way."
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"track\", CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "vertical",
       "type": "boolean",
       "default": "false",
@@ -7183,7 +7981,7 @@
   "Mentions": [
     {
       "name": "classNames",
-      "type": "Partial<Record<\"base\" | \"listbox\" | \"label\" | \"textarea\" | \"field\" | \"helper\", string>>",
+      "type": "Partial<Record<\"base\" | \"listbox\" | \"label\" | \"textarea\" | \"helper\" | \"field\", string>>",
       "required": false,
       "description": ""
     },
@@ -7299,6 +8097,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"listbox\" | \"label\" | \"textarea\" | \"helper\" | \"field\", CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "triggers",
       "type": "string[]",
       "default": "[\"@\"]",
@@ -7332,6 +8136,12 @@
       "default": "Main",
       "required": false,
       "description": "Name of the nav landmark."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"item\" | \"title\" | \"group\" | \"list\" | \"divider\", string>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "collapsed",
@@ -7390,6 +8200,12 @@
       "description": "The current page's key."
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"item\" | \"title\" | \"group\" | \"list\" | \"divider\", CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "variant",
       "type": "\"light\" | \"filled\" | \"subtle\"",
       "default": "\"light\"",
@@ -7412,10 +8228,22 @@
       "description": "Name of the menubar. Default \"Menu\"."
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"item\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "onAction",
       "type": "(menuKey: string, itemKey: string) => void",
       "required": false,
       "description": "Called with the menu's key and the item's key."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"item\", CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "Message": [
@@ -7550,6 +8378,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<MessageSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "text",
       "type": "string",
       "required": false,
@@ -7568,6 +8402,12 @@
       "name": "value",
       "type": "number",
       "required": true,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"fill\" | \"base\" | \"value\" | \"label\" | \"header\" | \"track\", string>>",
+      "required": false,
       "description": ""
     },
     {
@@ -7633,6 +8473,12 @@
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
       "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"fill\" | \"base\" | \"value\" | \"label\" | \"header\" | \"track\", CSSProperties>>",
       "required": false,
       "description": ""
     },
@@ -7726,6 +8572,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<ModalSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "title",
       "type": "ReactNode",
       "required": false,
@@ -7736,6 +8588,12 @@
     {
       "name": "className",
       "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"trigger\" | \"label\" | \"helper\" | \"panel\", string>>",
       "required": false,
       "description": ""
     },
@@ -7862,6 +8720,12 @@
     {
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"trigger\" | \"label\" | \"helper\" | \"panel\", CSSProperties>>",
       "required": false,
       "description": ""
     },
@@ -7886,6 +8750,12 @@
       "description": ""
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"trigger\" | \"label\" | \"helper\" | \"panel\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "clearable",
       "type": "boolean",
       "required": false,
@@ -8008,6 +8878,12 @@
     {
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"trigger\" | \"label\" | \"helper\" | \"panel\", CSSProperties>>",
       "required": false,
       "description": ""
     },
@@ -8043,6 +8919,12 @@
       "type": "ReactNode",
       "required": false,
       "description": "Nested links: the row becomes a toggle."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"children\" | \"content\" | \"toggle\" | \"description\" | \"icon\" | \"label\", string>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "color",
@@ -8113,6 +8995,12 @@
       "type": "(props: AnchorHTMLAttributes<HTMLAnchorElement>) => ReactNode",
       "required": false,
       "description": "Render with your router. Receives the anchor props."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"children\" | \"content\" | \"toggle\" | \"description\" | \"icon\" | \"label\", CSSProperties>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "variant",
@@ -8208,6 +9096,12 @@
       "default": "true",
       "required": false,
       "description": "Stick to the top. Default true."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<NavbarSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "NumberFormatter": [
@@ -8416,6 +9310,12 @@
       "description": "Amount added by the arrows and the stepper buttons. Shift or Page Up/Down moves 10 steps."
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<NumberInputSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "value",
       "type": "null | number",
       "required": false,
@@ -8444,6 +9344,12 @@
       "description": "Centre the children on top."
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"content\" | \"backdrop\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "color",
       "type": "string",
       "required": false,
@@ -8468,6 +9374,12 @@
       "default": "0.6",
       "required": false,
       "description": "0-1. Default 0.6."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"content\" | \"backdrop\", CSSProperties>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "zIndex",
@@ -8579,6 +9491,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<PaginationSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "variant",
       "type": "\"flat\" | \"light\" | \"outlined\"",
       "default": "\"flat\"",
@@ -8596,6 +9514,12 @@
     }
   ],
   "Pill": [
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"closeButton\" | \"label\", string>>",
+      "required": false,
+      "description": ""
+    },
     {
       "name": "color",
       "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
@@ -8627,6 +9551,12 @@
       "default": "\"md\"",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"closeButton\" | \"label\", CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "PinInput": [
@@ -8634,6 +9564,12 @@
       "name": "autoFocus",
       "type": "boolean",
       "default": "false",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"group\" | \"separator\" | \"label\" | \"input\" | \"helper\", string>>",
       "required": false,
       "description": ""
     },
@@ -8750,6 +9686,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"group\" | \"separator\" | \"label\" | \"input\" | \"helper\", CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "type",
       "type": "\"numeric\" | \"alphanumeric\"",
       "default": "\"numeric\"",
@@ -8787,6 +9729,12 @@
       "name": "cancelText",
       "type": "string",
       "default": "Cancel",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"trigger\" | \"title\" | \"content\" | \"description\" | \"actions\", string>>",
       "required": false,
       "description": ""
     },
@@ -8853,6 +9801,12 @@
       "default": "true",
       "required": false,
       "description": "Warning icon before the title. Default true."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"trigger\" | \"title\" | \"content\" | \"description\" | \"actions\", CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "Popover": [
@@ -8946,6 +9900,12 @@
       "default": "false",
       "required": false,
       "description": "Draw an arrow pointing at the trigger."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<PopoverSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "title",
@@ -9070,6 +10030,12 @@
     {
       "name": "strokeWidth",
       "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<ProgressSlot, CSSProperties>>",
       "required": false,
       "description": ""
     },
@@ -9210,6 +10176,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<RadioSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "variant",
       "type": "\"flat\" | \"light\" | \"outlined\" | \"solid\" | \"ghost\"",
       "required": false,
@@ -9321,6 +10293,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<RadioGroupSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "value",
       "type": "string",
       "required": false,
@@ -9383,6 +10361,12 @@
       "default": "\"end\"",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"title\" | \"indicator\" | \"description\", CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "Rating": [
@@ -9406,6 +10390,12 @@
       "default": "Rating",
       "required": false,
       "description": "Defines a string value that labels the current element."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"symbol\" | \"fill\" | \"base\", string>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "color",
@@ -9470,6 +10460,12 @@
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
       "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"symbol\" | \"fill\" | \"base\", CSSProperties>>",
       "required": false,
       "description": ""
     },
@@ -9567,6 +10563,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<ResultSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "title",
       "type": "ReactNode",
       "required": false,
@@ -9605,6 +10607,12 @@
       "description": ""
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"actions\" | \"items\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "label",
       "type": "string",
       "default": "View name",
@@ -9615,6 +10623,12 @@
       "name": "saveLabel",
       "type": "string",
       "default": "Save view",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"actions\" | \"items\", CSSProperties>>",
       "required": false,
       "description": ""
     }
@@ -9645,6 +10659,12 @@
       "description": ""
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"grid\" | \"header\" | \"event\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "emptyContent",
       "type": "ReactNode",
       "default": "No events",
@@ -9667,6 +10687,12 @@
     {
       "name": "onEventClick",
       "type": "(event: ScheduleEvent) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"grid\" | \"header\" | \"event\", CSSProperties>>",
       "required": false,
       "description": ""
     }
@@ -9716,6 +10742,12 @@
       "default": "\"hover\"",
       "required": false,
       "description": "`hover` (default) shows the thin scrollbar on hover only; `always` keeps it."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<ScrollAreaSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "SearchInput": [
@@ -9855,6 +10887,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<InputSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "variant",
       "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\" | \"borderless\"",
       "required": false,
@@ -9867,6 +10905,12 @@
       "type": "(string | SegmentedOption)[]",
       "required": true,
       "description": "Strings, or objects with a label, icon or disabled flag."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"item\" | \"cursor\", string>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "color",
@@ -9918,6 +10962,12 @@
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
       "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"item\" | \"cursor\", CSSProperties>>",
       "required": false,
       "description": ""
     },
@@ -10159,6 +11209,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<SelectSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "value",
       "type": "string | number | (string | number)[]",
       "required": false,
@@ -10192,6 +11248,12 @@
       "description": "Name when there is no title."
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"title\" | \"description\" | \"backdrop\" | \"header\" | \"footer\" | \"body\" | \"panel\" | \"overlay\" | \"handle\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "closeThreshold",
       "type": "number",
       "default": "0.25",
@@ -10223,6 +11285,12 @@
       "default": "85dvh",
       "required": false,
       "description": "Max height (CSS). Default \"85dvh\"."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"title\" | \"description\" | \"backdrop\" | \"header\" | \"footer\" | \"body\" | \"panel\" | \"overlay\" | \"handle\", CSSProperties>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "title",
@@ -10310,6 +11378,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<SidebarSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "width",
       "type": "string",
       "default": "16rem",
@@ -10330,6 +11404,12 @@
       "type": "string",
       "required": false,
       "description": "Fill colour baked into the exported image. Default transparent."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"placeholder\" | \"text\" | \"action\" | \"actions\" | \"label\" | \"canvas\" | \"caption\" | \"input\" | \"frame\", string>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "disabled",
@@ -10384,6 +11464,12 @@
       "default": "true",
       "required": false,
       "description": "Show Clear / Undo / Type buttons. Default true."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"placeholder\" | \"text\" | \"action\" | \"actions\" | \"label\" | \"canvas\" | \"caption\" | \"input\" | \"frame\", CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "Skeleton": [
@@ -10423,6 +11509,12 @@
     {
       "name": "radius",
       "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<SkeletonSlot, CSSProperties>>",
       "required": false,
       "description": ""
     }
@@ -10552,6 +11644,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<SliderSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "thumbLabels",
       "type": "[string, string]",
       "default": "[\"Minimum\", \"Maximum\"]",
@@ -10647,6 +11745,12 @@
       "description": "Called with the new order."
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"item\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "disabled",
       "type": "boolean",
       "required": false,
@@ -10663,12 +11767,24 @@
       "type": "(item: T) => string",
       "required": false,
       "description": "Short name used in announcements and the handle label. Default String(item)."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"item\", CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "Space": [
     {
       "name": "align",
       "type": "\"center\" | \"start\" | \"end\" | \"stretch\" | \"baseline\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"separator\", string>>",
       "required": false,
       "description": ""
     },
@@ -10691,6 +11807,12 @@
       "type": "ReactNode",
       "required": false,
       "description": "Shown between items, e.g. a vertical `<Divider />` or `\"·\"`."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"separator\", CSSProperties>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "wrap",
@@ -10719,6 +11841,12 @@
       "default": "true",
       "required": false,
       "description": "Draw the line in on mount. Default true."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"label\" | \"guide\" | \"point\", string>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "color",
@@ -10760,6 +11888,12 @@
       "default": "true",
       "required": false,
       "description": "Dot on the last value. Default true."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"label\" | \"guide\" | \"point\", CSSProperties>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "variant",
@@ -10837,6 +11971,12 @@
       "description": "With children: show the overlay (default true)."
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<SpinnerSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "variant",
       "type": "\"spinner\" | \"dots\" | \"pulse\" | \"bars\"",
       "default": "\"spinner\"",
@@ -10902,9 +12042,21 @@
       "type": "number[]",
       "required": false,
       "description": "Sizes in percent, controlled."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<SplitterSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "Spoiler": [
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"content\" | \"toggle\" | \"fade\", string>>",
+      "required": false,
+      "description": ""
+    },
     {
       "name": "defaultExpanded",
       "type": "boolean",
@@ -10949,6 +12101,12 @@
       "name": "showLabel",
       "type": "ReactNode",
       "default": "Show more",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"content\" | \"toggle\" | \"fade\", CSSProperties>>",
       "required": false,
       "description": ""
     }
@@ -11015,6 +12173,12 @@
       "description": "The headline number, already formatted (use NumberFormatter for money and percent)."
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"title\" | \"description\" | \"icon\" | \"value\" | \"header\" | \"footer\" | \"body\" | \"arrow\" | \"detail\" | \"trend\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "delta",
       "type": "number",
       "required": false,
@@ -11044,6 +12208,12 @@
       "default": "false",
       "required": false,
       "description": "A fall is good (costs, errors, churn)."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"title\" | \"description\" | \"icon\" | \"value\" | \"header\" | \"footer\" | \"body\" | \"arrow\" | \"detail\" | \"trend\", CSSProperties>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "trend",
@@ -11120,6 +12290,12 @@
       "name": "size",
       "type": "\"sm\" | \"md\" | \"lg\"",
       "default": "\"md\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<StatisticSlot, CSSProperties>>",
       "required": false,
       "description": ""
     },
@@ -11208,6 +12384,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<StatisticSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "suffix",
       "type": "ReactNode",
       "required": false,
@@ -11254,6 +12436,12 @@
       "description": ""
     },
     {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"content\" | \"actions\" | \"panel\" | \"steps\", string>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "completed",
       "type": "ReactNode",
       "required": false,
@@ -11296,6 +12484,12 @@
       "name": "orientation",
       "type": "\"horizontal\" | \"vertical\"",
       "default": "\"horizontal\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"content\" | \"actions\" | \"panel\" | \"steps\", CSSProperties>>",
       "required": false,
       "description": ""
     },
@@ -11370,6 +12564,12 @@
       "default": "\"process\"",
       "required": false,
       "description": "State of the current step: `error` marks it red, `finish` marks it done."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<StepsSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "Switch": [
@@ -11448,6 +12648,12 @@
       "type": "ReactNode",
       "required": false,
       "description": "Shown in the track when on (icon or short text)."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<SwitchSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "thumbIcon",
@@ -11605,6 +12811,12 @@
       "default": "false",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<TableSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "Tab": [
@@ -11740,6 +12952,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<TabsSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "variant",
       "type": "\"light\" | \"outlined\" | \"solid\" | \"underlined\"",
       "default": "\"solid\"",
@@ -11764,7 +12982,7 @@
     },
     {
       "name": "classNames",
-      "type": "Partial<Record<\"base\" | \"input\" | \"label\" | \"field\" | \"helper\" | \"tag\", string>>",
+      "type": "Partial<Record<\"base\" | \"label\" | \"input\" | \"helper\" | \"field\" | \"tag\", string>>",
       "required": false,
       "description": ""
     },
@@ -11855,6 +13073,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"label\" | \"input\" | \"helper\" | \"field\" | \"tag\", CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "validate",
       "type": "(tag: string, tags: string[]) => string | boolean",
       "required": false,
@@ -11900,6 +13124,12 @@
       "default": "\"sm\"",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
     }
   ],
   "Text": [
@@ -11915,6 +13145,12 @@
       "default": "\"p\"",
       "required": false,
       "description": "Element to render: `p` (default), `span`, `div`, `label`..."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"content\", string>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "color",
@@ -11955,6 +13191,12 @@
       "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"xs\"",
       "required": false,
       "description": "Inherits the surrounding size when not set."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"content\", CSSProperties>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "truncate",
@@ -12104,6 +13346,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<TextareaSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "variant",
       "type": "\"outlined\" | \"faded\" | \"filled\" | \"underlined\" | \"borderless\"",
       "default": "\"filled\"",
@@ -12112,6 +13360,12 @@
     }
   ],
   "ThemeToggle": [
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"sun\" | \"moon\", string>>",
+      "required": false,
+      "description": ""
+    },
     {
       "name": "mode",
       "type": "\"light\" | \"dark\"",
@@ -12137,6 +13391,12 @@
       "default": "sabled-theme",
       "required": false,
       "description": "Remember the choice in localStorage under this key. Default \"sabled-theme\"; `false` to skip."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"sun\" | \"moon\", CSSProperties>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "viewTransition",
@@ -12197,6 +13457,12 @@
     {
       "name": "className",
       "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"trigger\" | \"content\" | \"action\" | \"label\" | \"wrapper\" | \"helper\" | \"panel\", string>>",
       "required": false,
       "description": ""
     },
@@ -12345,6 +13611,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"trigger\" | \"content\" | \"action\" | \"label\" | \"wrapper\" | \"helper\" | \"panel\", CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "value",
       "type": "null | string",
       "required": false,
@@ -12397,6 +13669,12 @@
       "default": "false",
       "required": false,
       "description": "Newest first."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<TimelineSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "Toggle": [
@@ -12683,6 +13961,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<TooltipSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "trigger",
       "type": "\"hover\" | \"click\" | \"focus\"",
       "default": "\"hover\"",
@@ -12726,6 +14010,12 @@
     {
       "name": "className",
       "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"title\" | \"indicator\" | \"content\" | \"header\" | \"footer\" | \"mask\" | \"panel\" | \"overlay\" | \"counter\" | \"cutout\" | \"indicators\" | \"skip\", string>>",
       "required": false,
       "description": ""
     },
@@ -12788,6 +14078,12 @@
       "default": "Skip tour",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"title\" | \"indicator\" | \"content\" | \"header\" | \"footer\" | \"mask\" | \"panel\" | \"overlay\" | \"counter\" | \"cutout\" | \"indicators\" | \"skip\", CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "Transfer": [
@@ -12796,6 +14092,12 @@
       "type": "ListOptionInput[]",
       "required": true,
       "description": "Every item, on either side."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"action\" | \"actions\", string>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "defaultValue",
@@ -12848,6 +14150,12 @@
       "default": "false",
       "required": false,
       "description": "Search fields above each list."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"action\" | \"actions\", CSSProperties>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "titles",
@@ -12984,6 +14292,12 @@
       "default": "\"single\"",
       "required": false,
       "description": "How many nodes can be selected."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<TreeSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "TreeSelect": [
@@ -12996,6 +14310,12 @@
     {
       "name": "className",
       "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"trigger\" | \"search\" | \"tree\" | \"label\" | \"input\" | \"wrapper\" | \"helper\" | \"panel\" | \"empty\", string>>",
       "required": false,
       "description": ""
     },
@@ -13144,6 +14464,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"trigger\" | \"search\" | \"tree\" | \"label\" | \"input\" | \"wrapper\" | \"helper\" | \"panel\" | \"empty\", CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "value",
       "type": "null | string | string[]",
       "required": false,
@@ -13157,6 +14483,12 @@
     }
   ],
   "Truncate": [
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"tooltip\" | \"text\" | \"suffix\", string>>",
+      "required": false,
+      "description": ""
+    },
     {
       "name": "endChars",
       "type": "number",
@@ -13184,6 +14516,12 @@
       "default": "true",
       "required": false,
       "description": "Show the full text in a native tooltip. Default true."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"tooltip\" | \"text\" | \"suffix\", CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "Upload": [
@@ -13283,6 +14621,12 @@
       "description": ""
     },
     {
+      "name": "styles",
+      "type": "Partial<Record<UploadSlot, CSSProperties>>",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "upload",
       "type": "(file: File, ctx: UploadContext) => Promise<string | void>",
       "required": false,
@@ -13314,6 +14658,12 @@
       "type": "number",
       "required": true,
       "description": "Number of items."
+    },
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"item\" | \"content\", string>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "gap",
@@ -13354,6 +14704,12 @@
       "default": "6",
       "required": false,
       "description": "Extra items rendered above and below the visible ones. Default 6."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"item\" | \"content\", CSSProperties>>",
+      "required": false,
+      "description": ""
     }
   ],
   "VisuallyHidden": [
@@ -13373,6 +14729,12 @@
     }
   ],
   "Watermark": [
+    {
+      "name": "classNames",
+      "type": "Partial<Record<\"base\" | \"overlay\", string>>",
+      "required": false,
+      "description": ""
+    },
     {
       "name": "color",
       "type": "string",
@@ -13426,6 +14788,12 @@
       "type": "[number, number]",
       "required": false,
       "description": "Size of one mark [w, h]. Default fits the text, or 120×64 for images."
+    },
+    {
+      "name": "styles",
+      "type": "Partial<Record<\"base\" | \"overlay\", CSSProperties>>",
+      "required": false,
+      "description": ""
     },
     {
       "name": "zIndex",

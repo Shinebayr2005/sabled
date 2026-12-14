@@ -30,11 +30,11 @@ test("landing fits small screens in both languages", async ({ page }) => {
     }
   }
 });
-test("theme picker updates the preview and both downloads on mobile", async ({ page }) => {
+test("theme picker updates the preview and downloads on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/theming");
   await expect(page.locator('input[type="color"]')).toHaveCount(0);
-  for (const name of ["Primary", "Secondary", "Success", "Warning", "Danger"]) {
+  for (const name of ["Primary", "Secondary", "Success", "Warning", "Danger", "Info"]) {
     const trigger = page.getByRole("combobox", { name });
     await trigger.click();
     const picker = page.getByRole("dialog", { name: "Choose colour" });
@@ -47,10 +47,82 @@ test("theme picker updates the preview and both downloads on mobile", async ({ p
     await page.keyboard.press("Escape");
     await expect(picker).toBeHidden();
   }
-  for (const format of ["json", "ts"]) {
+  for (const format of ["json", "ts", "css"]) {
     const url = await page.locator(`a[download="sabled-theme.${format}"]`).getAttribute("href");
-    expect(decodeURIComponent(url!).match(/#2672c9/g)).toHaveLength(5);
+    expect(decodeURIComponent(url!).match(/#2672c9/g)).toHaveLength(6);
   }
+});
+test("theme typography and contrast survive import and reset", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/theming");
+  const preview = page.getByTestId("theme-preview");
+  const serif = page.getByRole("button", { name: "Serif", exact: true });
+  await serif.press("Enter");
+  await page.getByRole("button", { name: "System", exact: true }).press("Enter");
+  await serif.press("Enter");
+  await page.getByText("Auto contrast for solid fills").click();
+  await page.getByRole("button", { name: "Sunset" }).click();
+  const download = async (ext: string) =>
+    decodeURIComponent(
+      (await page.locator(`a[download="sabled-theme.${ext}"]`).getAttribute("href"))!.split(",")[1],
+    );
+  const json = await download("json");
+  expect(await download("ts")).toContain("Georgia, serif");
+  expect(await download("ts")).toContain('"foreground":');
+  const reset = page.getByRole("button", { name: "Reset theme" });
+  await reset.click();
+  await expect(serif).toHaveAttribute("aria-pressed", "false");
+  const upload = (data: string) =>
+    page
+      .locator("input[type=file]")
+      .first()
+      .setInputFiles({
+        name: "theme.json",
+        mimeType: "application/json",
+        buffer: Buffer.from(data),
+      });
+  await upload(json);
+  await expect(preview).toHaveCSS("--sb-font-family", "Georgia, serif");
+  await expect(preview).toHaveCSS("--color-primary-foreground", "#000000");
+  await expect(preview).toHaveCSS("--color-secondary-foreground", "#ffffff");
+  const legacy = JSON.parse(json);
+  delete legacy.info;
+  delete legacy.fontFamily;
+  delete legacy.autoContrast;
+  await upload(JSON.stringify(legacy));
+  await expect(serif).toHaveAttribute("aria-pressed", "false");
+  await expect(preview).toHaveCSS("--color-info", "#06b7db");
+});
+test.describe("touch theme controls", () => {
+  test.use({ hasTouch: true, viewport: { width: 375, height: 812 } });
+  test("theme scales affect rendered components and CSS export", async ({ page }) => {
+    await page.goto("/theming");
+    const preview = page.getByTestId("theme-preview");
+    const button = preview.getByRole("button", { name: "Primary" });
+    const select = (name: string) => page.getByRole("button", { name, exact: true }).tap();
+    await select("5px");
+    await select("Compact");
+    await select("Regular");
+    await select("Compact");
+    await select("18px");
+    await select("2px");
+    await select("Deep");
+    await expect(button).toHaveCSS("padding-left", "17.5px");
+    await expect(button).toHaveCSS("font-size", "15.75px");
+    const card = preview.locator(".shadow-md").first();
+    await expect(card).toHaveCSS("border-top-width", "2px");
+    await expect(card).toHaveCSS("box-shadow", /24px/);
+    const css = decodeURIComponent(
+      (await page.locator('a[download="sabled-theme.css"]').getAttribute("href"))!,
+    );
+    expect(css).toContain("--sb-density: 0.875;");
+    expect(css).toContain("--sb-spacing: 0.3125rem;");
+    await select("Reset theme");
+    await expect(button).toHaveCSS("padding-left", "16px");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      375,
+    );
+  });
 });
 test("theme export tracks edits and reset", async ({ page }) => {
   await page.goto("/theming");
@@ -73,6 +145,12 @@ test("responsive sandbox updates code and resets", async ({ page }) => {
 });
 test("API metadata covers public components, hooks and imperative calls", async ({ request }) => {
   const api = await (await request.get("/sabled-api.json")).json();
+  for (const [name, props] of Object.entries(api.props) as [string, { name: string }[]][]) {
+    expect(
+      props.some((p) => p.name === "styles"),
+      name,
+    ).toBe(props.some((p) => p.name === "classNames"));
+  }
   for (const name of api.exports.filter((key: string) => /^[A-Z]/.test(key)))
     expect(api.props[name]).toBeDefined();
   for (const name of ["confirm(", "message.success(", "useDisclosure("])

@@ -91,8 +91,16 @@
       "id": "with-css-only"
     },
     {
-      "title": "Styling inner parts (classNames)",
-      "id": "styling-inner-parts-classnames"
+      "title": "Theme scales and CSS export",
+      "id": "theme-scales-and-css-export"
+    },
+    {
+      "title": "Component defaults and custom variants",
+      "id": "component-defaults-and-custom-variants"
+    },
+    {
+      "title": "Styling inner parts (classNames and styles)",
+      "id": "styling-inner-parts-classnames-and-styles"
     },
     {
       "title": "Dark mode",

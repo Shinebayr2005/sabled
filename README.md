@@ -26,6 +26,35 @@ See the [package README](packages/sabled/README.md) for theming, SSR and async e
 
 Explore the [DataTable dashboard](apps/docs/src/blocks/Dashboard.tsx), sign-in and settings examples at `/blocks`. Export theme presets from `/theming`.
 
+## Customization
+
+Use the [theme builder](https://sabled.vercel.app/theming) to preview settings, save editable JSON or download CSS and TypeScript. For CSS, apply the file's `data-theme` value to `<html>`. In a Tailwind v4 stylesheet, import `"sabled/scales.css"` immediately after `"tailwindcss"` so shared utilities use the same scale.
+
+```tsx
+import { Button, Input, createComponent, setTheme } from "sabled";
+
+setTheme({
+  primary: "#155e75",
+  spacing: "0.25rem",
+  density: "compact",
+  fontSize: "1rem",
+  borderWidth: "1px",
+  shadow: "0 4px 16px rgb(0 0 0 / 12%)",
+});
+
+const Action = createComponent(Button, {
+  defaults: { size: "sm", radius: "lg" },
+  variants: { checkout: { color: "primary", variant: "shadow" } },
+});
+
+<Action customVariant="checkout" size="lg">Pay</Action>;
+<Input label="Email" classNames={{ label: "caption" }} styles={{ input: { fontSize: 16 } }} />;
+```
+
+Instance props take precedence over a custom variant and defaults. Classes accumulate and inline styles merge by slot. Use the component API table for supported slot names. Single elements accept their normal `className` and `style` props.
+
+Pass a DOM element as `target` to scope `setTheme`, then call `resetTheme(target)` to clear the overrides. For server rendering, `themeVariables(options)` returns the CSS variables without touching the DOM. Set the mode separately with `data-theme="dark"` or `data-theme="light"`.
+
 Try [order approval](apps/docs/src/components/OrderQueue.tsx) at
 `/components/table#order-approval`. Supply orders, an accent color and an async
 `onApprove(id)` callback to connect the example to your application.
