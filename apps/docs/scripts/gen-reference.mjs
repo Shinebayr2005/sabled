@@ -118,6 +118,7 @@ export function generateReference(docs, lib, props) {
   for (const name of names.filter((name) => /^[A-Z]/.test(name))) {
     if (!props[name]) throw new Error("Missing API documentation for " + name);
   }
+  const origin = new URL(process.env.DOCS_ORIGIN || "https://sabled.vercel.app").origin;
   const summary = [
     "# Sabled UI " + version,
     "> React + TypeScript. For a local build install npm i ./sabled-" +
@@ -126,13 +127,17 @@ export function generateReference(docs, lib, props) {
     "Use named imports from sabled. In Next.js put interactive code in a client component.",
     "Call confirm and message in event handlers. Await confirm and stop on cancellation.",
     "Use visible labels or aria-label for icon buttons. Keep keyboard focus visible.",
-    "[Detailed props and example](/llms-full.txt)",
-    "[Machine-readable API](/sabled-api.json)",
+    "[Detailed props and example](" + origin + "/llms-full.txt)",
+    "[Machine-readable API](" + origin + "/sabled-api.json)",
     "Use Select with native. NativeSelect and the deprecated 0.7.1 aliases were removed in 0.7.2.",
     "## Public runtime exports",
     names.join(", "),
+    "## Component references with props and runnable TSX",
+    Object.keys(standalone)
+      .map((name) => "- [" + name + "](" + origin + "/api/" + name + ".json)")
+      .join("\n"),
     "## Guides and components",
-    pages.map((p) => "- [" + p.title + "](" + p.path + ") — " + p.description).join("\n"),
+    pages.map((p) => "- [" + p.title + "](" + origin + p.path + ") | " + p.description).join("\n"),
   ].join("\n\n");
   const details = names
     .filter((name) => props[name]?.length)
@@ -149,7 +154,7 @@ export function generateReference(docs, lib, props) {
               (p.required ? ": " : "?: ") +
               p.type +
               (p.default != null ? " (default " + p.default + ")" : "") +
-              (p.description ? " — " + p.description : ""),
+              (p.description ? " | " + p.description : ""),
           )
           .join("\n"),
     );

@@ -1,5 +1,5 @@
 import { build } from "vite";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 process.env.NODE_ENV = "production";
 const { createElement } = await import("react");
@@ -20,6 +20,32 @@ const escape = (s) =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
+const api = JSON.parse(readFileSync("dist/sabled-api.json", "utf8"));
+const index = readFileSync("dist/llms.txt", "utf8");
+mkdirSync("dist/api", { recursive: true });
+for (const [name, example] of Object.entries(api.standalone)) {
+  const path = "/api/" + name + ".json";
+  const props = api.props[name];
+  if (!index.includes("(" + origin + path + ")") || !props)
+    throw Error("Missing reference for " + name);
+  writeFileSync(
+    "dist" + path,
+    JSON.stringify(
+      {
+        package: "sabled",
+        version: api.version,
+        name,
+        import: "import { " + name + " } from 'sabled'",
+        reference: origin + "/sabled-api.json",
+        events: props.filter((p) => /^on[A-Z]/.test(p.name)).map((p) => p.name),
+        props,
+        example,
+      },
+      null,
+      2,
+    ),
+  );
+}
 const dates = new Map();
 try {
   const log = execFileSync(
@@ -60,6 +86,7 @@ const titles = new Set(),
   descriptions = new Set(),
   locations = new Set();
 const urls = [];
+const links = new Map();
 for (const page of [{ path: "/", id: "home" }, ...pages]) {
   for (const lang of ["en", "mn"]) {
     const { title, url, alternates, meta, schema } = metadata(origin, page.path, lang);
@@ -104,6 +131,9 @@ for (const page of [{ path: "/", id: "home" }, ...pages]) {
         () => '<div id="root" data-prerendered>' + content + "</div>",
       );
     if (
+      /\u2014|&(?:mdash|#8212|#x2014);/i.test(
+        head + content.replace(/<(style|script)\b[^>]*>[\s\S]*?<\/\1>/gi, ""),
+      ) ||
       !html.includes('<html lang="' + lang + '">') ||
       !html.includes('rel="canonical" href="' + escape(url) + '"') ||
       !html.includes("application/ld+json") ||
@@ -117,6 +147,11 @@ for (const page of [{ path: "/", id: "home" }, ...pages]) {
       descriptions.has(meta.description)
     )
       throw new Error("Invalid or duplicate SEO output for " + path);
+    for (const [, href] of content.matchAll(/<a\b[^>]*?\bhref="([^"]+)"/gi)) {
+      const link = new URL(href.replaceAll("&amp;", "&"), url);
+      if (link.origin === origin) links.set(link.pathname, path);
+    }
+    for (const href of Object.values(alternates)) links.set(new URL(href).pathname, path);
     titles.add(title);
     locations.add(url);
     descriptions.add(meta.description);
@@ -127,14 +162,24 @@ for (const page of [{ path: "/", id: "home" }, ...pages]) {
       "<url><loc>" +
         escape(url) +
         "</loc>" +
+        Object.entries(alternates)
+          .map(
+            ([key, href]) =>
+              '<xhtml:link rel="alternate" hreflang="' + key + '" href="' + escape(href) + '"/>',
+          )
+          .join("") +
         (date ? "<lastmod>" + date + "</lastmod>" : "") +
         "</url>",
     );
   }
 }
+for (const [target, source] of links) {
+  if (!locations.has(origin + target) && !existsSync("dist" + target))
+    throw Error("Broken internal link from " + source + " to " + target);
+}
 writeFileSync(
   "dist/sitemap.xml",
-  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     urls.join("\n") +
     "\n</urlset>",
 );

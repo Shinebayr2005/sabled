@@ -21,7 +21,7 @@ export function Heatmap(props: HeatmapProps) {
       min = Math.min(min, v);
       max = Math.max(max, v);
     }
-  const show = (v: number | null) => (v != null && Number.isFinite(v) ? format(v) : "—");
+  const show = (v: number | null) => (v != null && Number.isFinite(v) ? format(v) : "-");
   return (
     <Frame
       shape="heatmap"

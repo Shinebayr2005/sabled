@@ -6,7 +6,7 @@ import { Tx } from "../../Tx";
 
 const CommandPaletteDocs = () => {
   const [open, setOpen] = useState(false);
-  const [last, setLast] = useState("—");
+  const [last, setLast] = useState("-");
   const commands: Command[] = [
     {
       key: "new",
@@ -44,7 +44,7 @@ const CommandPaletteDocs = () => {
     },
   ];
   const area = useRef<HTMLDivElement>(null);
-  const [areaLast, setAreaLast] = useState("—");
+  const [areaLast, setAreaLast] = useState("-");
   return (
     <div>
       <Section title="Basic Usage">

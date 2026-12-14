@@ -4,7 +4,7 @@ import { Example, PropTable, Section } from "../../components/DocComponents";
 import { Tx } from "../../Tx";
 
 const ContextMenuDocs = () => {
-  const [last, setLast] = useState("—");
+  const [last, setLast] = useState("-");
   return (
     <div>
       <Section title="Basic Usage">

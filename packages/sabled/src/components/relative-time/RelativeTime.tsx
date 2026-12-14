@@ -89,7 +89,7 @@ const RelativeTime = forwardRef<HTMLTimeElement, RelativeTimeProps>(
       >
         {/* the server renders the absolute date; the client switches to relative */}
         {!valid
-          ? "—"
+          ? "-"
           : now === null
             ? full
             : formatRelative(d, now, { locale, style: format, numeric })}

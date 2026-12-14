@@ -91,7 +91,7 @@ function Plot({
       <ChartTable
         caption={label}
         head={["Category", ...visible.map((s) => s.name)]}
-        rows={labels.map((t, i) => [t, ...visible.map((s) => value(s, first + i) ?? "—")])}
+        rows={labels.map((t, i) => [t, ...visible.map((s) => value(s, first + i) ?? "-")])}
       />
     ),
     [first, labels, visible, label],
@@ -166,7 +166,7 @@ function Plot({
       labels[i],
       ...items.map((s) => {
         const v = value(s, first + i);
-        return s.name + " " + (v === null ? "—" : format(v));
+        return s.name + " " + (v === null ? "-" : format(v));
       }),
     ].join(" · ");
   const stride = Math.max(1, Math.ceil(62 / step));
@@ -438,7 +438,7 @@ function Plot({
                   return (
                     <div key={s.index} className="sb-tip-row">
                       <i style={{ background: s.color }} />
-                      {s.name} <b>{v === null ? "—" : format(v)}</b>
+                      {s.name} <b>{v === null ? "-" : format(v)}</b>
                     </div>
                   );
                 })}

@@ -10,6 +10,14 @@
 
 A modern React component library designed for practical, accessible, and beautiful user interfaces. Built with TailwindCSS and TypeScript, Sabled offers zero-setup APIs for Confirm dialogs and Message notifications, making it easy to create production-ready UIs with minimal configuration.
 
+## Using Sabled with an AI assistant
+
+Start with the [component index](https://sabled.vercel.app/llms.txt).
+Each component has a JSON file, such as [Select](https://sabled.vercel.app/api/Select.json),
+with a version, import, props, callbacks and a standalone TSX example.
+Use the [complete API](https://sabled.vercel.app/sabled-api.json) for named types and hooks.
+Compare the version with your installed package and check its declarations for inherited HTML props.
+
 ## Features
 
 - **160+ Production-Ready Components** - Featuring powerful Confirm dialogs and Message notifications
@@ -61,7 +69,7 @@ export default function PublishButton({ publish }: { publish: () => Promise<void
 
 ## Theming and dark mode
 
-Colors are CSS variables. Override them from your own CSS — no provider needed:
+Colors are CSS variables. Override them from your own CSS without a provider.
 
 ```css
 :root {

@@ -734,7 +734,7 @@
   "Shown before the title, e.g. an icon or avatar.": "Гарчгийн өмнө харагдана, ж.нь дүрс эсвэл avatar.",
   "Shown between items, e.g. a vertical `<Divider />` or `\"·\"`.": "Зүйлс хооронд харагдана, ж.нь босоо `<Divider />` эсвэл `\"·\"`.",
   "Shown but can't be chosen.": "Харагдах боловч сонгох боломжгүй.",
-  "Shown for null, undefined or NaN. Default \"—\".": "null, undefined эсвэл NaN үед харагдана. Анхдагч \"—\".",
+  "Shown for null, undefined or NaN. Default \"-\".": "null, undefined эсвэл NaN үед харагдана. Анхдагч \"-\".",
   "Shown if the image fails to load: a URL or any node.": "Зураг ачаалагдахгүй бол харагдана: URL эсвэл дурын node.",
   "Shown image.": "Харагдах зураг.",
   "Shown in the header, e.g. `\"tsx\"` or a file name.": "Header-т харагдана, ж.нь `\"tsx\"` эсвэл файлын нэр.",

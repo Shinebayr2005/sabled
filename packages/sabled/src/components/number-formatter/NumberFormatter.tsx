@@ -22,7 +22,7 @@ export interface NumberFormatterProps extends Omit<
   /** Text before / after. */
   prefix?: React.ReactNode;
   suffix?: React.ReactNode;
-  /** Shown for null, undefined or NaN. Default "—". */
+  /** Shown for null, undefined or NaN. Default "-". */
   fallback?: React.ReactNode;
   /** Any other Intl.NumberFormat option. */
   formatOptions?: Intl.NumberFormatOptions;
@@ -41,7 +41,7 @@ const NumberFormatter = forwardRef<HTMLSpanElement, NumberFormatterProps>(
       signDisplay,
       prefix,
       suffix,
-      fallback = "—",
+      fallback = "-",
       formatOptions,
       className,
       ...props

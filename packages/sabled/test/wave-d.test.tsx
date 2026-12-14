@@ -331,7 +331,7 @@ describe("Pill, NumberFormatter, RelativeTime", () => {
     );
     expect(screen.getByText("1.2M")).toBeInTheDocument();
     expect(screen.getByText("25.6%")).toBeInTheDocument();
-    expect(screen.getByText("—")).toBeInTheDocument();
+    expect(screen.getByText("-")).toBeInTheDocument();
   });
   it("formats relative times", () => {
     const now = Date.UTC(2026, 0, 10);

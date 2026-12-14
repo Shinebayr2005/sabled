@@ -63,7 +63,7 @@ export const groups: DocGroup[] = [
         title: "Theming",
         path: "/theming",
         description:
-          "Change colors, corner radius and light/dark mode at runtime — no provider, no rebuild.",
+          "Change colors, corner radius and light/dark mode at runtime without a provider or rebuild.",
         Page: lazy(() => import("./pages/Theming")),
       },
       {
@@ -77,7 +77,8 @@ export const groups: DocGroup[] = [
         id: "migration",
         title: "API compatibility",
         path: "/migration",
-        description: "Replace deprecated 0.7.1 names before upgrading to 0.7.2.",
+        description:
+          "Check controlled props, event payloads and migration steps before upgrading Sabled UI.",
         Page: lazy(() => import("./pages/Migration")),
       },
     ],
@@ -937,7 +938,7 @@ export const groups: DocGroup[] = [
       c(
         "confirm",
         "Confirm",
-        "Ask before a destructive action with await confirm() — no state, no JSX.",
+        "Ask before a destructive action with await confirm() without managing state or writing JSX.",
         () => import("./pages/components/ConfirmDocs"),
       ),
       c(

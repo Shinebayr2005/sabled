@@ -8,7 +8,7 @@
 
 [Documentation](https://sabled.vercel.app/docs) · [Components](https://sabled.vercel.app/components/button) · [Монгол заавар](https://sabled.vercel.app/mn/docs)
 
-Modern React UI components — zero setup, no CSS imports, imperative `confirm()` and `message()`.
+Modern React UI components with zero setup, no CSS imports, imperative `confirm()` and `message()`.
 
 ```sh
 npm install sabled
@@ -26,13 +26,17 @@ See the [package README](packages/sabled/README.md) for theming, SSR and async e
 
 Explore the [DataTable dashboard](apps/docs/src/blocks/Dashboard.tsx), sign-in and settings examples at `/blocks`. Export theme presets from `/theming`.
 
-The docs serve a generated AI index at `/llms.txt` and a longer reference at
-`/llms-full.txt`. Both are regenerated from the workspace during docs development
-and builds. Check the installed package declarations for exact types.
-
 Try [order approval](apps/docs/src/components/OrderQueue.tsx) at
 `/components/table#order-approval`. Supply orders, an accent color and an async
 `onApprove(id)` callback to connect the example to your application.
+
+## Using Sabled with an AI assistant
+
+Start with the [component index](https://sabled.vercel.app/llms.txt).
+Each component has a JSON file, such as [Select](https://sabled.vercel.app/api/Select.json),
+with a version, import, props, callbacks and a standalone TSX example.
+Use the [complete API](https://sabled.vercel.app/sabled-api.json) for named types and hooks.
+Compare the version with your installed package and check its declarations for inherited HTML props.
 
 ## Repository layout
 

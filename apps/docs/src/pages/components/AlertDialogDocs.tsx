@@ -5,7 +5,7 @@ import { Tx } from "../../Tx";
 
 const AlertDialogDocs = () => {
   const [open, setOpen] = useState(false);
-  const [last, setLast] = useState("—");
+  const [last, setLast] = useState("-");
   return (
     <div>
       <Section title="Basic Usage">

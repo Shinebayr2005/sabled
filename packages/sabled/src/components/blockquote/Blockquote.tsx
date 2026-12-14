@@ -55,7 +55,7 @@ const Blockquote = forwardRef<HTMLElement, BlockquoteProps>(
         )}
         {children}
       </blockquote>
-      {cite && <figcaption className="mt-2 ps-5 text-small text-default-500">— {cite}</figcaption>}
+      {cite && <figcaption className="mt-2 ps-5 text-small text-default-500">{cite}</figcaption>}
     </figure>
   ),
 );

@@ -7,12 +7,10 @@ export function metadata(origin: string, path: string, lang: Lang) {
   const mn = lang === "mn";
   const name = page ? pageTitle(lang, page.id, page.title) : mn ? "Нүүр" : "Home";
   const title = page
-    ? name +
-      (page.component ? (mn ? " — React компонент" : " — React component") : "") +
-      " | Sabled UI"
+    ? name + (page.component ? (mn ? " React компонент" : " React component") : "") + " | Sabled UI"
     : mn
-      ? "Sabled UI — React компонентын сан"
-      : "Sabled UI — React component library for TypeScript";
+      ? "Sabled UI React компонентын сан"
+      : "Sabled UI | React component library for TypeScript";
   const description = page
     ? pageDescription(lang, page.id, page.description)
     : mn
@@ -39,6 +37,8 @@ export function metadata(origin: string, path: string, lang: Lang) {
       },
       {
         "@type": page ? "TechArticle" : "WebPage",
+        "@id": url + "#page",
+        about: { "@id": origin + "/#library" },
         url,
         name: title,
         headline: title,
@@ -46,6 +46,16 @@ export function metadata(origin: string, path: string, lang: Lang) {
         inLanguage: lang,
         image,
         isPartOf: { "@id": origin + "/#site" },
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": origin + "/#library",
+        name: "Sabled UI",
+        programmingLanguage: "TypeScript",
+        runtimePlatform: "React",
+        codeRepository: "https://github.com/Shinebayr2005/sabled",
+        sameAs: "https://www.npmjs.com/package/sabled",
+        url: origin + "/",
       },
       ...(page
         ? [
@@ -68,6 +78,8 @@ export function metadata(origin: string, path: string, lang: Lang) {
     alternates: { en, mn: mongolian, "x-default": en },
     meta: {
       description,
+      "og:site_name": "Sabled UI",
+      "og:locale:alternate": mn ? "en_US" : "mn_MN",
       "og:title": title,
       "og:description": description,
       "og:url": url,

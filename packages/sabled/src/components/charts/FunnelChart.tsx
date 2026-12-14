@@ -10,7 +10,7 @@ export function FunnelChart(props: FunnelChartProps) {
   const largest = stages.reduce((m, s) => Math.max(m, s.value), 0) || 1;
   const width = (i: number) => 148 * (stages[i].value / largest);
   const rate = (i: number) =>
-    stages[0].value ? (100 * (stages[i].value / stages[0].value)).toFixed(1) + "%" : "—";
+    stages[0].value ? (100 * (stages[i].value / stages[0].value)).toFixed(1) + "%" : "-";
   return (
     <Frame
       shape="funnel"

@@ -5,7 +5,7 @@ import { Tx } from "../../Tx";
 
 const ClickOutsideDocs = () => {
   const [open, setOpen] = useState(false);
-  const [why, setWhy] = useState("—");
+  const [why, setWhy] = useState("-");
   const btn = useRef<HTMLButtonElement>(null);
   return (
     <div>

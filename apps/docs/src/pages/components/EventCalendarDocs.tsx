@@ -17,7 +17,7 @@ const events: CalendarEvent[] = [
 ];
 
 const EventCalendarDocs = () => {
-  const [picked, setPicked] = useState<string>("—");
+  const [picked, setPicked] = useState<string>("-");
   return (
     <div>
       <Section title="Basic Usage">

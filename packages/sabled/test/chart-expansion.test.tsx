@@ -86,7 +86,7 @@ it("handles undefined funnel ratios and empty gauges", () => {
     />,
   );
   expect(html).not.toMatch(/NaN|Infinity/);
-  expect(html).toContain("—");
+  expect(html).toContain("-");
   render(<GaugeChart {...name} min={5} max={5} value={6} />);
   expect(screen.getByRole("status")).toHaveTextContent("No data");
 });
@@ -103,7 +103,7 @@ it("keeps missing heatmap cells distinct from zero and supports vertical navigat
   );
   expect(
     [...container.querySelectorAll("tbody tr")].map((tr) => tr.lastChild?.textContent),
-  ).toEqual(["0", "—", "5", "—"]);
+  ).toEqual(["0", "-", "5", "-"]);
   const slider = screen.getByRole("slider");
   fireEvent.keyDown(slider, { key: "ArrowDown" });
   expect(slider).toHaveAttribute("aria-valuenow", "3");

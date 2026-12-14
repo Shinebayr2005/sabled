@@ -8232,9 +8232,9 @@
     {
       "name": "fallback",
       "type": "ReactNode",
-      "default": "—",
+      "default": "-",
       "required": false,
-      "description": "Shown for null, undefined or NaN. Default \"—\"."
+      "description": "Shown for null, undefined or NaN. Default \"-\"."
     },
     {
       "name": "formatOptions",

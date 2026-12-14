@@ -7,7 +7,7 @@ import Confirm, { ConfirmProps } from "./Confirm";
 export type ConfirmOptions = Omit<ConfirmProps, "afterClose">;
 
 /**
- * Open a confirm dialog from anywhere — no provider needed.
+ * Open a confirm dialog from anywhere. No provider needed.
  *
  *   if (await confirm({ title: "Delete?", type: "danger" })) remove();
  *

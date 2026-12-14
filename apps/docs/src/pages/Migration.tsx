@@ -147,6 +147,26 @@ const Migration = () => {
   const tx = useTx();
   return (
     <div>
+      <Section title={tx("Preparing for 1.0", "1.0 хувилбарт бэлтгэх нь")}>
+        <p>
+          {tx(
+            "For a controlled Input, pass value and onValueChange. For a Switch, use checked and onValueChange. Toggle uses pressed and onPressedChange. Use defaultValue, defaultChecked or defaultPressed only for the initial state of an uncontrolled component.",
+            "Input-ийн утгыг гаднаас удирдахдаа value, onValueChange хоёрыг ашиглана. Switch-д checked, onValueChange, Toggle-д pressed, onPressedChange өгнө. Компонент төлвөө өөрөө удирдах үед л defaultValue, defaultChecked эсвэл defaultPressed-ээр анхны утгыг тохируулна.",
+          )}
+        </p>
+        <p>
+          {tx(
+            "Select keeps onChange for compatibility. Both callbacks receive the selected value or an array in multiple mode. Use just one callback to avoid duplicate updates. Prefer onValueChange for new code.",
+            "Select нь өмнөх кодтой нийцэхийн тулд onChange-ийг дэмжинэ. Хоёр callback хоёулаа сонгосон утгыг, multiple горимд массив авна. Давхар шинэчлэлтээс сэргийлж нэгийг нь сонгоорой. Шинэ кодод onValueChange ашиглахыг зөвлөж байна.",
+          )}
+        </p>
+        <p>
+          {tx(
+            "Missing numbers and dates now display a hyphen. Set NumberFormatter fallback to customize this text. Blockquote renders the citation without a prefix.",
+            "Тоон утга эсвэл огноо байхгүй үед богино зураас харуулна. NumberFormatter-ийн fallback-аар өөр текст өгч болно. Blockquote нь эх сурвалжийн өмнө зураас нэмэхгүй.",
+          )}
+        </p>
+      </Section>
       <Section title="Changelog">
         <p>
           {tx(

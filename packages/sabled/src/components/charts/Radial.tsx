@@ -127,7 +127,7 @@ export function GaugeChart(props: GaugeChartProps) {
                 format(value),
                 format(min),
                 format(max),
-                marker ? format(target) : "—",
+                marker ? format(target) : "-",
               ],
             ]
           : []
