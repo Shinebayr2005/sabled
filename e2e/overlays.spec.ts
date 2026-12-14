@@ -138,3 +138,26 @@ for (const reducedMotion of ["reduce", "no-preference"] as const) {
     },
   );
 }
+
+for (const reducedMotion of ["reduce", "no-preference"] as const) {
+  test("drawer reopens while closing and keeps focus with " + reducedMotion, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await openDocs(page, "drawer");
+    const trigger = page.getByRole("button", { name: "Filters", exact: true });
+    await trigger.click();
+    const dialog = page.getByRole("dialog", { name: "Filters" });
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press("Escape");
+    if (reducedMotion === "no-preference") {
+      // the exit stays visible but cannot be clicked or focused
+      await expect(page.locator('[data-state="closed"][inert]')).toHaveCount(1);
+    }
+    await trigger.click();
+    await expect(dialog).toBeVisible();
+    await expect(page.locator('[data-state="open"]')).toHaveCount(1);
+    await expect.poll(() => dialog.evaluate((d) => d.contains(document.activeElement))).toBe(true);
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+  });
+}

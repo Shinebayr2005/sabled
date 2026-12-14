@@ -226,7 +226,7 @@
       "name": "Drawer only",
       "path": "dist/esm/index.js",
       "import": "{ Drawer }",
-      "limit": "5.35 kB"
+      "limit": "5.55 kB"
     },
     {
       "name": "notification() only",

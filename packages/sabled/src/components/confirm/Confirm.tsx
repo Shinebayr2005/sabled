@@ -2,7 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { useState, useEffect, useId, useRef } from "react";
 import Button, { ButtonColor, ButtonVariant } from "../button/Button";
-import { useFocusTrap } from "../../hooks/useFocusTrap";
+import { topTrap, useFocusTrap } from "../../hooks/useFocusTrap";
 
 /** Inner parts of the confirm dialog that `classNames` can style. */
 export type ConfirmSlot =
@@ -69,8 +69,9 @@ const Confirm: React.FC<ConfirmProps> = ({
   const dialogRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const contentId = useId();
-
-  useFocusTrap(dialogRef, visible);
+  // Trap from mount (not after the fade-in frame) so Escape and Tab work at once.
+  const [closed, setClosed] = useState(false);
+  useFocusTrap(dialogRef, !closed);
 
   useEffect(() => {
     // Fade in on the next frame, after the initial (hidden) pose has painted
@@ -82,6 +83,7 @@ const Confirm: React.FC<ConfirmProps> = ({
   const close = (confirmed: boolean) => {
     if (closingRef.current) return;
     closingRef.current = true;
+    setClosed(true);
     setVisible(false); // fade out, then report
     setTimeout(() => afterClose?.(confirmed), 300);
   };
@@ -112,7 +114,14 @@ const Confirm: React.FC<ConfirmProps> = ({
   // Handle escape key press
   useEffect(() => {
     const handleEscapeKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && closable) {
+      if (
+        event.key === "Escape" &&
+        closable &&
+        !event.defaultPrevented &&
+        !event.isComposing &&
+        topTrap(dialogRef.current)
+      ) {
+        event.preventDefault();
         cancel();
       }
     };

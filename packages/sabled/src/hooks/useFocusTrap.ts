@@ -12,10 +12,15 @@ const FOCUSABLE = [
   "[tabindex]:not([tabindex='-1'])",
 ].join(",");
 
+const traps: HTMLElement[] = [];
+export const topTrap = (el: HTMLElement | null) => traps[traps.length - 1] === el;
+const eligible = (el: HTMLElement) =>
+  el.tabIndex >= 0 &&
+  !el.matches(":disabled") &&
+  !el.closest('[hidden],[inert],[aria-hidden="true"]');
+
 const getFocusable = (container: HTMLElement) =>
-  Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
-    (el) => !el.hasAttribute("inert") && el.getAttribute("aria-hidden") !== "true",
-  );
+  Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(eligible);
 
 /**
  * Dialog focus management (WAI-ARIA dialog pattern):
@@ -30,6 +35,7 @@ export function useFocusTrap(ref: RefObject<HTMLElement | null>, active: boolean
     const container = ref.current;
     if (!container) return;
 
+    traps.push(container);
     const previouslyFocused = document.activeElement as HTMLElement | null;
 
     const initial =
@@ -42,7 +48,7 @@ export function useFocusTrap(ref: RefObject<HTMLElement | null>, active: boolean
     }
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Tab") return;
+      if (event.key !== "Tab" || !topTrap(container)) return;
       const focusable = getFocusable(container);
       if (focusable.length === 0) {
         event.preventDefault();
@@ -65,7 +71,9 @@ export function useFocusTrap(ref: RefObject<HTMLElement | null>, active: boolean
     document.addEventListener("keydown", onKeyDown, true);
     return () => {
       document.removeEventListener("keydown", onKeyDown, true);
-      if (previouslyFocused && document.contains(previouslyFocused)) {
+      const restore = topTrap(container);
+      traps.splice(traps.indexOf(container), 1);
+      if (restore && previouslyFocused && document.contains(previouslyFocused)) {
         previouslyFocused.focus({ preventScroll: true });
       }
     };

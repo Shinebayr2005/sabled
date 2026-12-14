@@ -1,10 +1,9 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React, { forwardRef, useImperativeHandle, useEffect, useId, useRef, useState } from "react";
+import React, { forwardRef, useImperativeHandle, useId, useRef } from "react";
 import Portal from "../../utils/Portal";
 import { cx } from "../../utils/cx";
-import { lockScroll, unlockScroll } from "../../utils/scrollLock";
-import { useFocusTrap } from "../../hooks/useFocusTrap";
+import { useDialog } from "../../hooks/useDialog";
 import { useLatest } from "../../hooks/useLatest";
 
 export type DrawerPlacement = "left" | "right" | "top" | "bottom";
@@ -91,59 +90,23 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
   },
   ref,
 ) {
-  // mounted: in the DOM; shown: in its open pose (drives the transition)
-  const [mounted, setMounted] = useState(isOpen);
-  const [shown, setShown] = useState(false);
-  const [prevOpen, setPrevOpen] = useState(isOpen);
-  if (isOpen !== prevOpen) {
-    setPrevOpen(isOpen);
-    if (isOpen) setMounted(true);
-    else setShown(false);
-  }
-
   const panelRef = useRef<HTMLDivElement>(null);
   useImperativeHandle(ref, () => panelRef.current as HTMLDivElement);
   const titleId = useId();
   const onCloseRef = useLatest(onClose);
-  useFocusTrap(panelRef, mounted && isOpen);
-
-  // open: lock scroll and slide in on the next frame
-  useEffect(() => {
-    if (!isOpen) return;
-    lockScroll();
-    let inner = 0;
-    const outer = requestAnimationFrame(() => {
-      inner = requestAnimationFrame(() => setShown(true));
-    });
-    return () => {
-      cancelAnimationFrame(outer);
-      cancelAnimationFrame(inner);
-      unlockScroll();
-    };
-  }, [isOpen]);
-
-  // closed: unmount after sliding out
-  useEffect(() => {
-    if (isOpen || !mounted) return;
-    const t = setTimeout(() => setMounted(false), DURATION);
-    return () => clearTimeout(t);
-  }, [isOpen, mounted]);
-
-  useEffect(() => {
-    if (!isOpen || !closeOnEscape) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !e.defaultPrevented) onCloseRef.current();
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [isOpen, closeOnEscape, onCloseRef]);
-
+  const { mounted, shown } = useDialog(panelRef, isOpen, DURATION, closeOnEscape, onClose);
   if (!mounted) return null;
   const horizontal = placement === "left" || placement === "right";
 
   return (
     <Portal>
-      <div className="sb fixed inset-0 z-50">
+      <div
+        ref={(el) => {
+          el?.toggleAttribute("inert", !isOpen);
+        }}
+        data-state={isOpen ? "open" : "closed"}
+        className="sb fixed inset-0 z-50"
+      >
         {/* the backdrop is a mouse convenience; keyboard users have Escape and the close button */}
         {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
         <div

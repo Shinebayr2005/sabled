@@ -199,7 +199,13 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
       window.clearTimeout(hold.current.t);
       window.clearInterval(hold.current.i);
     };
-    useEffect(() => stopHold, []);
+    useEffect(() => {
+      window.addEventListener("blur", stopHold);
+      return () => {
+        stopHold();
+        window.removeEventListener("blur", stopHold);
+      };
+    }, [isDisabled, isReadOnly]);
     const startHold = (dir: 1 | -1) => {
       stepBy(dir);
       stopHold();
@@ -221,9 +227,11 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
         aria-controls={inputId}
         disabled={isDisabled || isReadOnly || (dir > 0 ? atMax : atMin)}
         onPointerDown={(e) => {
+          if (e.button !== 0) return; // primary button or touch only
           e.preventDefault(); // keep focus in the field
           startHold(dir);
         }}
+        onLostPointerCapture={stopHold}
         onPointerUp={stopHold}
         onPointerLeave={stopHold}
         onPointerCancel={stopHold}

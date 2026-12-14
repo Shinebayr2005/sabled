@@ -1,17 +1,9 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React, {
-  forwardRef,
-  useImperativeHandle,
-  useCallback,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from "react";
+import React, { forwardRef, useImperativeHandle, useEffect, useId, useRef, useState } from "react";
 import { toLegacySize } from "../../utils/props";
-import { lockScroll, unlockScroll } from "../../utils/scrollLock";
-import { useFocusTrap } from "../../hooks/useFocusTrap";
+import { useDialog } from "../../hooks/useDialog";
+import { useLatest } from "../../hooks/useLatest";
 
 /** Inner parts of Modal that `classNames` can style. */
 export type ModalSlot =
@@ -61,21 +53,18 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
   const size = toLegacySize<"small" | "medium" | "large" | "xlarge">(sizeProp);
   const modalRef = useRef<HTMLDivElement>(null);
   useImperativeHandle(ref, () => modalRef.current as HTMLDivElement);
-  const [isVisible, setIsVisible] = useState(isOpen);
-  // true = "out" pose (scaled down, transparent); the enter animation flips it
-  const [isAnimating, setIsAnimating] = useState(true);
-  const [prevOpen, setPrevOpen] = useState(isOpen);
-  const closingRef = useRef(false);
-  const scrollLockedRef = useRef(false);
-  const onCloseRef = useRef(onClose);
   const titleId = useId();
-
+  const [requested, setRequested] = useState(false);
+  if (!isOpen && requested) setRequested(false);
+  const active = isOpen && !requested;
+  const requestClose = () => setRequested(true);
+  const { mounted, shown } = useDialog(modalRef, active, 200, closeOnEscape, requestClose);
+  const isAnimating = !shown;
+  const latest = useLatest(onClose);
+  // Preserve the existing callback timing and cancel stale requests on a parent close.
   useEffect(() => {
-    onCloseRef.current = onClose;
-  });
-
-  useFocusTrap(modalRef, isVisible);
-
+    if (requested && isOpen && !mounted) latest.current();
+  }, [requested, isOpen, mounted, latest]);
   const sizeClasses = {
     small: "max-w-md",
     medium: "max-w-lg",
@@ -83,78 +72,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
     xlarge: "max-w-4xl",
   };
 
-  // React to isOpen changes during render (instead of setState in an effect).
-  if (isOpen !== prevOpen) {
-    setPrevOpen(isOpen);
-    if (isOpen) {
-      setIsVisible(true);
-      setIsAnimating(true);
-    } else if (isVisible) {
-      setIsAnimating(true); // parent closed it: animate out
-    }
-  }
-
-  const restoreBodyScroll = useCallback(() => {
-    if (scrollLockedRef.current) {
-      scrollLockedRef.current = false;
-      unlockScroll();
-    }
-  }, []);
-
-  // Open: lock page scroll, then play the enter transition on the next frames.
-  useEffect(() => {
-    if (!isOpen) return;
-    closingRef.current = false;
-    if (!scrollLockedRef.current) {
-      scrollLockedRef.current = true;
-      lockScroll();
-    }
-    let inner = 0;
-    const outer = requestAnimationFrame(() => {
-      inner = requestAnimationFrame(() => setIsAnimating(false));
-    });
-    return () => {
-      cancelAnimationFrame(outer);
-      cancelAnimationFrame(inner);
-    };
-  }, [isOpen]);
-
-  // Closed by the parent: unmount after the exit transition.
-  useEffect(() => {
-    if (isOpen || !isVisible) return;
-    const t = setTimeout(() => {
-      setIsVisible(false);
-      restoreBodyScroll();
-    }, 200);
-    return () => clearTimeout(t);
-  }, [isOpen, isVisible, restoreBodyScroll]);
-
-  // Never leave the page scroll-locked if we unmount while open
-  useEffect(() => restoreBodyScroll, [restoreBodyScroll]);
-
-  // Closed by the user (Escape, backdrop, close button): animate out, then tell the parent.
-  const requestClose = useCallback(() => {
-    if (closingRef.current) return;
-    closingRef.current = true;
-    setIsAnimating(true);
-    setTimeout(() => {
-      setIsVisible(false);
-      restoreBodyScroll();
-      onCloseRef.current();
-    }, 200); // match the 200ms exit transition
-  }, [restoreBodyScroll]);
-
-  useEffect(() => {
-    if (!isVisible || !closeOnEscape) return;
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") requestClose();
-    };
-    document.addEventListener("keydown", handleEscape);
-    return () => document.removeEventListener("keydown", handleEscape);
-  }, [isVisible, closeOnEscape, requestClose]);
-
-  if (!isVisible) return null;
-
+  if (!mounted) return null;
   const outside = scrollBehavior === "outside";
   const backdropClasses = {
     blur: "bg-overlay/60 backdrop-blur-md",
@@ -164,6 +82,10 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
 
   return (
     <div
+      ref={(el) => {
+        el?.toggleAttribute("inert", !active);
+      }}
+      data-state={active ? "open" : "closed"}
       className={`sb fixed inset-0 z-50 overflow-y-auto transition-[background-color,backdrop-filter] duration-200 ease-[cubic-bezier(.16,1,.3,1)] ${
         !isAnimating ? backdropClasses[backdrop] : "bg-overlay/0 backdrop-blur-none"
       } ${classNames?.backdrop ?? ""}`}
