@@ -1,5 +1,12 @@
 # sabled
 
+## 0.9.10
+
+### Patch Changes
+
+- 26c2074: Stack Modal, Drawer and confirm() dialogs correctly: Escape and Tab only act on the top dialog, focus returns inside the dialog below, closing layers are inert while they animate out, Sheet and Tour follow the same stack, Drawer respects reduced motion, and NumberInput stops press-and-hold on window blur or secondary buttons.
+- d6024a2: Add `npx sabled skill`, which installs the Sabled agent skill for Claude Code (`.claude/skills`), Codex and OpenCode (`.agents/skills`). The package now carries the skill and a gzipped API reference that always matches its own version.
+
 ## 0.9.9
 
 ### Patch Changes
