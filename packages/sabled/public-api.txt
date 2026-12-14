@@ -1,0 +1,2717 @@
+Accordion.children: ReactNode
+Accordion.className?: string
+Accordion.classNames?: Partial<Record<AccordionSlot, string>>
+Accordion.compact?: boolean = false
+Accordion.defaultExpandedKeys?: string[] = []
+Accordion.disabled?: boolean = false
+Accordion.expandedKeys?: string[]
+Accordion.headingLevel?: 2 | 3 | 4 | 5 | 6 = 3
+Accordion.hideIndicator?: boolean = false
+Accordion.keepContentMounted?: boolean = false
+Accordion.onExpandedChange?: (keys: string[]) => void
+Accordion.selectionMode?: "single" | "multiple" = "single"
+Accordion.variant?: "light" | "outlined" | "splitted" | "shadow" = "light"
+AccordionItem.children?: ReactNode
+AccordionItem.disabled?: boolean = false
+AccordionItem.id: string
+AccordionItem.startContent?: ReactNode
+AccordionItem.subtitle?: ReactNode
+AccordionItem.title: ReactNode
+Affix.offsetBottom?: number
+Affix.offsetTop?: number
+Affix.onChange?: (stuck: boolean) => void
+Alert.action?: ReactNode
+Alert.classNames?: Partial<Record<AlertSlot, string>>
+Alert.closable?: boolean = false
+Alert.closeLabel?: string = Close
+Alert.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
+Alert.description?: ReactNode
+Alert.hideIcon?: boolean = false
+Alert.icon?: ReactNode
+Alert.onClose?: () => void
+Alert.radius?: "none" | "sm" | "md" | "lg" = "lg"
+Alert.title?: ReactNode
+Alert.variant?: "flat" | "outlined" | "solid" = "flat"
+Alert.visible?: boolean
+AlertDialog.cancelColor?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
+AlertDialog.cancelText?: string
+AlertDialog.cancelVariant?: "flat" | "outlined" | "shadow" | "solid" | "faded" | "ghost"
+AlertDialog.className?: string
+AlertDialog.classNames?: Partial<Record<ConfirmSlot, string>>
+AlertDialog.closable?: boolean
+AlertDialog.confirmColor?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
+AlertDialog.confirmText?: string
+AlertDialog.confirmVariant?: "flat" | "outlined" | "shadow" | "solid" | "faded" | "ghost"
+AlertDialog.content?: ReactNode
+AlertDialog.icon?: ReactNode
+AlertDialog.maskClosable?: boolean
+AlertDialog.onCancel?: () => void
+AlertDialog.onConfirm?: () => unknown
+AlertDialog.onOpenChange: (open: boolean) => void
+AlertDialog.open: boolean
+AlertDialog.overlayClassName?: string
+AlertDialog.showCancel?: boolean
+AlertDialog.showIcon?: boolean
+AlertDialog.title?: ReactNode
+AlertDialog.type?: "default" | "warning" | "danger" | "info"
+AlertDialog.width?: string | number
+Anchor.active?: string
+Anchor.aria-label?: string = On this page
+Anchor.color?: "default" | "primary" = "primary"
+Anchor.container?: () => HTMLElement | null
+Anchor.items: AnchorItem[]
+Anchor.offset?: number = 80
+Anchor.onActiveChange?: (href: string) => void
+AngleSlider.aria-label?: string = Angle
+AngleSlider.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "primary"
+AngleSlider.defaultValue?: number = 0
+AngleSlider.disabled?: boolean = false
+AngleSlider.marks?: number
+AngleSlider.name?: string
+AngleSlider.onValueChange?: (deg: number) => void
+AngleSlider.onValueCommit?: (deg: number) => void
+AngleSlider.showValue?: boolean = true
+AngleSlider.size?: number = 80
+AngleSlider.step?: number = 1
+AngleSlider.value?: number
+AppShell.aside?: ReactNode
+AppShell.asideWidth?: string = 18rem
+AppShell.classNames?: Partial<Record<AppShellSlot, string>>
+AppShell.collapsedWidth?: string = 4rem
+AppShell.footer?: ReactNode
+AppShell.header?: ReactNode
+AppShell.headerHeight?: string = 3.5rem
+AppShell.height?: string = 100dvh
+AppShell.mainAs?: ElementType = "main"
+AppShell.mobileNav?: AppShellMobileNav
+AppShell.onSidebarOpenChange?: (open: boolean) => void
+AppShell.sidebar?: ReactNode
+AppShell.sidebarCollapsed?: boolean = false
+AppShell.sidebarLabel?: string = Sidebar
+AppShell.sidebarOpen?: boolean = false
+AppShell.sidebarWidth?: string = 16rem
+AreaChart.animate?: boolean
+AreaChart.aria-label: string
+AreaChart.curve?: "linear" | "smooth"
+AreaChart.dots?: boolean
+AreaChart.emptyContent?: ReactNode
+AreaChart.error?: ReactNode
+AreaChart.format?: (value: number) => string
+AreaChart.grid?: boolean
+AreaChart.height?: number
+AreaChart.interactive?: boolean
+AreaChart.labels: readonly string[]
+AreaChart.legend?: boolean
+AreaChart.loading?: boolean
+AreaChart.onRangeChange?: (range: [number, number]) => void
+AreaChart.onSelect?: (index: number) => void
+AreaChart.range?: readonly [number, number]
+AreaChart.renderTooltip?: (index: number, summary: string) => ReactNode
+AreaChart.series: readonly ChartSeries[]
+AreaChart.zoomable?: boolean
+AspectRatio.ratio?: number = 16 / 9
+Autocomplete.classNames?: Partial<Record<"base" | "listbox" | "input" | "label" | "field" | "helper", string>>
+Autocomplete.clearable?: boolean = true
+Autocomplete.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
+Autocomplete.defaultValue?: null | string = null
+Autocomplete.description?: ReactNode
+Autocomplete.emptyText?: ReactNode
+Autocomplete.errorMessage?: ReactNode
+Autocomplete.filter?: false | (option: ListOption, query: string) => boolean
+Autocomplete.fullWidth?: boolean = true
+Autocomplete.inputValue?: string
+Autocomplete.invalid?: boolean = false
+Autocomplete.label?: ReactNode
+Autocomplete.loading?: boolean = false
+Autocomplete.onInputChange?: (text: string) => void
+Autocomplete.onOpenChange?: (open: boolean) => void
+Autocomplete.onValueChange?: (value: string | null) => void
+Autocomplete.openOnFocus?: boolean = true
+Autocomplete.options: ListOptionInput[]
+Autocomplete.radius?: "none" | "sm" | "md" | "lg" | "full" = "md"
+Autocomplete.renderOption?: (option: ListOption, state: { active: boolean; selected: boolean; }) => ReactNode
+Autocomplete.size?: "sm" | "md" | "lg" = "md"
+Autocomplete.startContent?: ReactNode
+Autocomplete.value?: null | string
+Autocomplete.variant?: "outlined" | "faded" | "filled" | "underlined" | "borderless" = "filled"
+Avatar.alt?: string = 
+Avatar.bordered?: boolean = false
+Avatar.className?: string = 
+Avatar.classNames?: Partial<Record<AvatarSlot, string>>
+Avatar.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
+Avatar.disabled?: boolean = false
+Avatar.fallback?: ReactNode
+Avatar.getInitials?: (name: string) => string = (name: string) =>
+  name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => Array.from(word)[0] ?? "")
+    .join("")
+    .toUpperCase()
+Avatar.icon?: ReactNode
+Avatar.imgProps?: ImgHTMLAttributes<HTMLImageElement>
+Avatar.name?: string
+Avatar.onClick?: () => void
+Avatar.radius?: "none" | "sm" | "md" | "lg" | "full" = "full"
+Avatar.showFallback?: boolean = true
+Avatar.size?: "sm" | "md" | "lg" = "md"
+Avatar.src?: string
+AvatarGroup.aria-label?: string
+AvatarGroup.children: ReactNode
+AvatarGroup.className?: string
+AvatarGroup.grid?: boolean = false
+AvatarGroup.max?: number = 5
+AvatarGroup.radius?: "none" | "sm" | "md" | "lg" | "full" = "full"
+AvatarGroup.renderCount?: (count: number) => ReactNode
+AvatarGroup.size?: "sm" | "md" | "lg"
+AvatarGroup.total?: number
+BackTop.badge?: ReactNode
+BackTop.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "primary"
+BackTop.description?: ReactNode
+BackTop.extended?: boolean = false
+BackTop.href?: string
+BackTop.icon?: ReactNode
+BackTop.offset?: [number, number] = [24, 24]
+BackTop.onClick?: () => void
+BackTop.position?: "bottom-start" | "top-start" | "bottom-end" | "top-end" = "bottom-end"
+BackTop.shape?: "circle" | "square" = "circle"
+BackTop.target?: () => HTMLElement | Window | null
+BackTop.visibilityHeight?: number = 400
+Badge.className?: string = 
+Badge.classNames?: Partial<Record<BadgeSlot, string>>
+Badge.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
+Badge.content?: ReactNode
+Badge.disableAnimation?: boolean = false
+Badge.dot?: boolean = false
+Badge.invisible?: boolean = false
+Badge.max?: number
+Badge.oneChar?: boolean = false
+Badge.placement?: "top-right" | "top-left" | "bottom-right" | "bottom-left" = "top-right"
+Badge.radius?: "none" | "sm" | "md" | "lg" | "full" = "md"
+Badge.showOutline?: boolean = false
+Badge.showZero?: boolean = true
+Badge.size?: "sm" | "md" | "lg" = "md"
+Badge.variant?: "flat" | "outlined" | "shadow" | "solid" | "faded" = "solid"
+Banner.action?: ReactNode
+Banner.classNames?: Partial<Record<BannerSlot, string>>
+Banner.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "primary"
+Banner.icon?: ReactNode
+Banner.onClose?: () => void
+Banner.sticky?: boolean = false
+Banner.title?: ReactNode
+Banner.variant?: "flat" | "solid" = "solid"
+BarChart.animate?: boolean
+BarChart.aria-label: string
+BarChart.curve?: "linear" | "smooth"
+BarChart.dots?: boolean
+BarChart.emptyContent?: ReactNode
+BarChart.error?: ReactNode
+BarChart.format?: (value: number) => string
+BarChart.grid?: boolean
+BarChart.height?: number
+BarChart.interactive?: boolean
+BarChart.labels: readonly string[]
+BarChart.legend?: boolean
+BarChart.loading?: boolean
+BarChart.onRangeChange?: (range: [number, number]) => void
+BarChart.onSelect?: (index: number) => void
+BarChart.range?: readonly [number, number]
+BarChart.renderTooltip?: (index: number, summary: string) => ReactNode
+BarChart.series: readonly ChartSeries[]
+BarChart.zoomable?: boolean
+BarList.animate?: boolean = true
+BarList.color?: string | number
+BarList.data: BarListItem[]
+BarList.format?: (v: number) => string = (v) => v.toLocaleString()
+BarList.onItemClick?: (item: BarListItem) => void
+BarList.palette?: string[] | "default" | "primary" | "secondary" | "success" | "warning" | "danger" | "categorical"
+BarList.showPercent?: boolean = false
+BarList.sort?: "none" | "desc" | "asc" = "desc"
+BarList.variant?: "line" | "tinted" = "tinted"
+Blockquote.cite?: ReactNode
+Blockquote.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "primary"
+Blockquote.icon?: ReactNode = false
+Blockquote.source?: string
+Breadcrumbs.aria-label?: string = Breadcrumb
+Breadcrumbs.classNames?: Partial<Record<BreadcrumbsSlot, string>>
+Breadcrumbs.items: BreadcrumbItem[]
+Breadcrumbs.itemsAfterCollapse?: number = 1
+Breadcrumbs.itemsBeforeCollapse?: number = 1
+Breadcrumbs.maxItems?: number
+Breadcrumbs.renderLink?: (props: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; }) => ReactNode
+Breadcrumbs.separator?: ReactNode
+Breadcrumbs.size?: "sm" | "md" | "lg" = "md"
+Burger.aria-label?: string
+Burger.onOpenChange?: (open: boolean) => void
+Burger.open: boolean
+Burger.size?: "sm" | "md" | "lg" = "md"
+Button.className?: string = 
+Button.classNames?: Partial<Record<ButtonSlot, string>>
+Button.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
+Button.disableAnimation?: boolean = false
+Button.disabled?: boolean = false
+Button.endContent?: ReactNode
+Button.fullWidth?: boolean = false
+Button.href?: string
+Button.iconOnly?: boolean = false
+Button.loading?: boolean = false
+Button.onClick?: (event: MouseEvent<Element, MouseEvent>) => void
+Button.radius?: "none" | "sm" | "md" | "lg" | "full"
+Button.rel?: string
+Button.size?: "sm" | "md" | "lg"
+Button.startContent?: ReactNode
+Button.style?: CSSProperties
+Button.target?: string
+Button.type?: "button" | "submit" | "reset" = "button"
+Button.variant?: "flat" | "outlined" | "shadow" | "solid" | "faded" | "ghost"
+ButtonGroup.aria-label?: string
+ButtonGroup.attached?: boolean = true
+ButtonGroup.className?: string
+ButtonGroup.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
+ButtonGroup.disabled?: boolean
+ButtonGroup.orientation?: "horizontal" | "vertical" = "horizontal"
+ButtonGroup.radius?: "none" | "sm" | "md" | "lg" | "full"
+ButtonGroup.size?: "sm" | "md" | "lg"
+ButtonGroup.variant?: "flat" | "outlined" | "shadow" | "solid" | "faded" | "ghost"
+Calendar.aria-label?: string
+Calendar.autoFocus?: boolean = false
+Calendar.className?: string
+Calendar.defaultMonth?: Date
+Calendar.defaultValue?: null | Date = null
+Calendar.disabled?: boolean = false
+Calendar.firstDayOfWeek?: number
+Calendar.isDateUnavailable?: (date: Date) => boolean
+Calendar.locale?: string
+Calendar.maxValue?: Date
+Calendar.minValue?: Date
+Calendar.onChange?: (date: Date) => void
+Calendar.onDayHover?: (date: Date | null) => void
+Calendar.range?: { start: Date | null; end: Date | null; }
+Calendar.value?: null | Date
+Card.blurred?: boolean = false
+Card.className?: string = 
+Card.classNames?: Partial<Record<CardSlot, string>>
+Card.cover?: ReactNode
+Card.disableAnimation?: boolean = false
+Card.disabled?: boolean = false
+Card.extra?: ReactNode
+Card.footer?: ReactNode
+Card.footerBlurred?: boolean = false
+Card.fullWidth?: boolean = false
+Card.header?: ReactNode
+Card.hoverable?: boolean = false
+Card.loading?: boolean = false
+Card.onClick?: (event: KeyboardEvent<HTMLDivElement> | MouseEvent<HTMLDivElement, MouseEvent>) => void
+Card.pressable?: boolean = false
+Card.radius?: "none" | "sm" | "md" | "lg" | "xl" = "lg"
+Card.shadow?: "none" | "sm" | "md" | "lg" | "xl" = "sm"
+Card.size?: "sm" | "md" | "lg" = "md"
+Card.title?: ReactNode
+Card.variant?: "flat" | "outlined" | "shadow" | "faded" = "flat"
+Carousel.aria-label: string
+Carousel.arrows?: false | true | "hover" = "true"
+Carousel.autoplay?: number
+Carousel.autoplayProgress?: boolean = true
+Carousel.breakpoints?: Record<number, CarouselBreakpoint>
+Carousel.centered?: boolean = false
+Carousel.children: ReactNode
+Carousel.classNames?: Partial<Record<CarouselSlot, string>>
+Carousel.defaultIndex?: number = 0
+Carousel.dots?: boolean = true
+Carousel.effect?: "slide" | "fade" | "cards" | "coverflow" = "slide"
+Carousel.freeMode?: boolean = false
+Carousel.gap?: number = 16
+Carousel.index?: number
+Carousel.loop?: boolean = false
+Carousel.mousewheel?: boolean = false
+Carousel.onIndexChange?: (index: number) => void
+Carousel.orientation?: "horizontal" | "vertical" = "horizontal"
+Carousel.pagination?: "none" | "progress" | "dots" | "dynamic" | "fraction"
+Carousel.slidesPerView?: number | "auto" = "1"
+Carousel.thumbnails?: ReactNode[]
+Cascader.changeOnSelect?: boolean = false
+Cascader.className?: string
+Cascader.clearable?: boolean = true
+Cascader.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
+Cascader.defaultValue?: string[] = []
+Cascader.description?: ReactNode
+Cascader.disabled?: boolean
+Cascader.errorMessage?: ReactNode
+Cascader.expandTrigger?: "hover" | "click" = "click"
+Cascader.fullWidth?: boolean
+Cascader.id?: string
+Cascader.invalid?: boolean
+Cascader.label?: ReactNode
+Cascader.name?: string
+Cascader.onOpenChange?: (open: boolean) => void
+Cascader.onValueChange?: (value: string[], options: CascaderOption[]) => void
+Cascader.open?: boolean
+Cascader.options: CascaderOption[]
+Cascader.placeholder?: string
+Cascader.radius?: "none" | "sm" | "md" | "lg" | "full"
+Cascader.required?: boolean
+Cascader.separator?: string = /
+Cascader.size?: "sm" | "md" | "lg"
+Cascader.value?: string[]
+Cascader.variant?: "outlined" | "faded" | "filled" | "underlined" | "borderless"
+Center.as?: ElementType
+Center.inline?: boolean = false
+Checkbox.children?: ReactNode
+Checkbox.classNames?: Partial<Record<CheckboxSlot, string>>
+Checkbox.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
+Checkbox.description?: ReactNode
+Checkbox.disabled?: boolean = false
+Checkbox.errorMessage?: ReactNode
+Checkbox.indeterminate?: boolean = false
+Checkbox.invalid?: boolean = false
+Checkbox.label?: ReactNode
+Checkbox.onValueChange?: (checked: boolean) => void
+Checkbox.size?: "sm" | "md" | "lg"
+CheckboxCard.addon?: ReactNode
+CheckboxCard.classNames?: Partial<Record<"base" | "title" | "indicator" | "description", string>>
+CheckboxCard.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
+CheckboxCard.description?: ReactNode
+CheckboxCard.icon?: ReactNode
+CheckboxCard.indicator?: "none" | "start" | "end" = "end"
+CheckboxCard.onCheckedChange?: (checked: boolean) => void
+CheckboxCard.title: ReactNode
+CheckboxGroup.children?: ReactNode
+CheckboxGroup.className?: string
+CheckboxGroup.classNames?: Partial<Record<CheckboxGroupSlot, string>>
+CheckboxGroup.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
+CheckboxGroup.defaultValue?: string[] = []
+CheckboxGroup.description?: ReactNode
+CheckboxGroup.disabled?: boolean = false
+CheckboxGroup.errorMessage?: ReactNode
+CheckboxGroup.invalid?: boolean = false
+CheckboxGroup.label?: ReactNode
+CheckboxGroup.name?: string
+CheckboxGroup.onChange?: (value: string[]) => void
+CheckboxGroup.onValueChange?: (value: string[]) => void
+CheckboxGroup.options?: (string | CheckboxGroupOption)[]
+CheckboxGroup.orientation?: "horizontal" | "vertical" = "vertical"
+CheckboxGroup.required?: boolean = false
+CheckboxGroup.size?: "sm" | "md" | "lg"
+CheckboxGroup.value?: string[]
+Chip.avatar?: ReactNode
+Chip.classNames?: Partial<Record<ChipSlot, string>>
+Chip.closeLabel?: string = Remove
+Chip.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
+Chip.disabled?: boolean = false
+Chip.endContent?: ReactNode
+Chip.onClose?: (e: MouseEvent<HTMLButtonElement, MouseEvent>) => void
+Chip.radius?: "none" | "sm" | "md" | "lg" | "full" = "full"
+Chip.size?: "sm" | "md" | "lg" = "md"
+Chip.startContent?: ReactNode
+Chip.variant?: "flat" | "outlined" | "solid" | "dot" = "flat"
+ChipGroup.checkmark?: boolean
+ChipGroup.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
+ChipGroup.defaultValue?: null | string | string[]
+ChipGroup.disabled?: boolean
+ChipGroup.multiple?: boolean
+ChipGroup.onValueChange?: (value: string | null) => void | (value: string[]) => void
+ChipGroup.options: (string | ChipOption)[]
+ChipGroup.size?: "sm" | "md" | "lg"
+ChipGroup.value?: null | string | string[]
+ChipGroup.variant?: "flat" | "outlined"
+CircularProgress.aria-label?: string
+CircularProgress.children?: ReactNode
+CircularProgress.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "primary"
+CircularProgress.formatOptions?: NumberFormatOptions = { style: "percent" }
+CircularProgress.indeterminate?: boolean = false
+CircularProgress.label?: ReactNode
+CircularProgress.maxValue?: number = 100
+CircularProgress.minValue?: number = 0
+CircularProgress.showValue?: boolean = false
+CircularProgress.size?: number = 56
+CircularProgress.thickness?: number
+CircularProgress.value?: number = 0
+ClickOutside.active?: boolean = true
+ClickOutside.ignore?: RefObject<HTMLElement | null>[] = []
+ClickOutside.onDismiss: (reason: "outside" | "escape") => void
+CloseButton.aria-label?: string
+CloseButton.size?: "sm" | "md" | "lg" = "md"
+Code.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
+CodeBlock.children?: string
+CodeBlock.classNames?: Partial<Record<CodeBlockSlot, string>>
+CodeBlock.code?: string
+CodeBlock.copyable?: boolean = true
+CodeBlock.highlightLines?: number[]
+CodeBlock.language?: string
+CodeBlock.lineNumbers?: boolean = false
+CodeBlock.maxHeight?: string | number
+CodeBlock.title?: string
+CodeBlock.wrap?: boolean = false
+Collapse.duration?: number = 200
+Collapse.fade?: boolean = true
+Collapse.keepMounted?: boolean = true
+Collapse.onTransitionEnd?: () => void
+Collapse.open: boolean
+ColorInput.alpha?: boolean = false
+ColorInput.className?: string
+ColorInput.clearable?: boolean = false
+ColorInput.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
+ColorInput.defaultValue?: null | string = null
+ColorInput.description?: ReactNode
+ColorInput.disabled?: boolean
+ColorInput.errorMessage?: ReactNode
+ColorInput.fullWidth?: boolean
+ColorInput.id?: string
+ColorInput.invalid?: boolean
+ColorInput.label?: ReactNode
+ColorInput.name?: string
+ColorInput.onOpenChange?: (open: boolean) => void
+ColorInput.onValueChange?: (hex: string | null) => void
+ColorInput.open?: boolean
+ColorInput.placeholder?: string = Pick a colour
+ColorInput.radius?: "none" | "sm" | "md" | "lg" | "full"
+ColorInput.required?: boolean
+ColorInput.size?: "sm" | "md" | "lg"
+ColorInput.swatches?: string[]
+ColorInput.value?: null | string
+ColorInput.variant?: "outlined" | "faded" | "filled" | "underlined" | "borderless"
+ColorPicker.alpha?: boolean = false
+ColorPicker.defaultValue?: string = #6366f1
+ColorPicker.disabled?: boolean = false
+ColorPicker.eyeDropper?: boolean = true
+ColorPicker.onValueChange?: (hex: string) => void
+ColorPicker.onValueCommit?: (hex: string) => void
+ColorPicker.showInput?: boolean = true
+ColorPicker.swatches?: string[]
+ColorPicker.value?: string
+Combobox.allowCustomValue?: boolean = false
+Combobox.classNames?: Partial<Record<"base" | "listbox" | "input" | "label" | "field" | "helper", string>>
+Combobox.clearable?: boolean = true
+Combobox.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
+Combobox.defaultValue?: null | string = null
+Combobox.description?: ReactNode
+Combobox.emptyText?: ReactNode
+Combobox.errorMessage?: ReactNode
+Combobox.filter?: false | (option: ListOption, query: string) => boolean
+Combobox.fullWidth?: boolean = true
+Combobox.inputValue?: string
+Combobox.invalid?: boolean = false
+Combobox.label?: ReactNode
+Combobox.loading?: boolean = false
+Combobox.onInputChange?: (text: string) => void
+Combobox.onOpenChange?: (open: boolean) => void
+Combobox.onValueChange?: (value: string | null) => void
+Combobox.openOnFocus?: boolean = true
+Combobox.options: ListOptionInput[]
+Combobox.radius?: "none" | "sm" | "md" | "lg" | "full" = "md"
+Combobox.renderOption?: (option: ListOption, state: { active: boolean; selected: boolean; }) => ReactNode
+Combobox.size?: "sm" | "md" | "lg" = "md"
+Combobox.startContent?: ReactNode
+Combobox.value?: null | string
+Combobox.variant?: "outlined" | "faded" | "filled" | "underlined" | "borderless" = "filled"
+CommandPalette.className?: string
+CommandPalette.commandShortcuts?: boolean = true
+CommandPalette.commands: Command[]
+CommandPalette.defaultOpen?: boolean = false
+CommandPalette.emptyText?: ReactNode = No results
+CommandPalette.footer?: ReactNode
+CommandPalette.hotkey?: string | false = mod+k
+CommandPalette.keepQuery?: boolean = false
+CommandPalette.onOpenChange?: (open: boolean) => void
+CommandPalette.onSelect?: (command: Command) => void
+CommandPalette.open?: boolean
+CommandPalette.placeholder?: string = Type a command or search…
+CommandPalette.shortcutScope?: RefObject<HTMLElement | null>
+CompositeChart.animate?: boolean
+CompositeChart.aria-label: string
+CompositeChart.curve?: "linear" | "smooth"
+CompositeChart.dots?: boolean
+CompositeChart.emptyContent?: ReactNode
+CompositeChart.error?: ReactNode
+CompositeChart.format?: (value: number) => string
+CompositeChart.grid?: boolean
+CompositeChart.height?: number
+CompositeChart.interactive?: boolean
+CompositeChart.labels: readonly string[]
+CompositeChart.legend?: boolean
+CompositeChart.loading?: boolean
+CompositeChart.onRangeChange?: (range: [number, number]) => void
+CompositeChart.onSelect?: (index: number) => void
+CompositeChart.range?: readonly [number, number]
+CompositeChart.renderTooltip?: (index: number, summary: string) => ReactNode
+CompositeChart.series: readonly ChartSeries[]
+CompositeChart.zoomable?: boolean
+Confirm.afterClose?: (confirmed: boolean) => void
+Confirm.cancelColor?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
+Confirm.cancelText?: string = Cancel
+Confirm.cancelVariant?: "flat" | "outlined" | "shadow" | "solid" | "faded" | "ghost" = "flat"
+Confirm.className?: string = 
+Confirm.classNames?: Partial<Record<ConfirmSlot, string>>
+Confirm.closable?: boolean = true
+Confirm.confirmColor?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "primary"
+Confirm.confirmText?: string = Confirm
+Confirm.confirmVariant?: "flat" | "outlined" | "shadow" | "solid" | "faded" | "ghost" = "solid"
+Confirm.content?: ReactNode
+Confirm.icon?: ReactNode
+Confirm.maskClosable?: boolean = true
+Confirm.onCancel?: () => void
+Confirm.onConfirm?: () => unknown
+Confirm.overlayClassName?: string = 
+Confirm.showCancel?: boolean = true
+Confirm.showIcon?: boolean = true
+Confirm.title?: ReactNode
+Confirm.type?: "default" | "warning" | "danger" | "info" = "default"
+Confirm.width?: string | number = 400
+Container.as?: ElementType = "div"
+Container.padded?: boolean = true
+Container.size?: "sm" | "md" | "lg" | "full" | "xl" = "xl"
+ContextMenu.children: ReactNode
+ContextMenu.disabled?: boolean = false
+ContextMenu.items: DropdownItem[]
+ContextMenu.menuClassName?: string
+ContextMenu.menuLabel?: string = Context menu
+ContextMenu.onAction?: (key: string) => void
+ContextMenu.onOpenChange?: (open: boolean) => void
+CopyButton.children?: (state: { copied: boolean; }) => ReactNode
+CopyButton.copiedLabel?: string = Copied
+CopyButton.label?: string = Copy
+CopyButton.onCopy?: (value: string) => void
+CopyButton.showLabel?: boolean = false
+CopyButton.size?: "sm" | "md" | "lg" = "md"
+CopyButton.timeout?: number = 1500
+CopyButton.value: string | () => string
+CopyButton.variant?: "flat" | "outlined" | "ghost" = "ghost"
+Countdown.classNames?: Partial<Record<StatisticSlot, string>>
+Countdown.format?: string = HH:mm:ss
+Countdown.formatOptions?: NumberFormatOptions
+Countdown.invertTrend?: boolean = false
+Countdown.label?: ReactNode
+Countdown.loading?: boolean = false
+Countdown.locale?: string
+Countdown.onFinish?: () => void
+Countdown.prefix?: ReactNode
+Countdown.size?: "sm" | "md" | "lg" = "md"
+Countdown.suffix?: ReactNode
+Countdown.target: number | Date
+Countdown.trendLabel?: ReactNode
+DataTable.aria-label?: string
+DataTable.caption?: ReactNode
+DataTable.className?: string
+DataTable.classNames?: Partial<Record<TableSlot, string>>
+DataTable.columnLayout?: ColumnLayout
+DataTable.columns: TableColumn<T>[]
+DataTable.compact?: boolean
+DataTable.debounceMs?: number = 250
+DataTable.defaultColumnLayout?: ColumnLayout = {}
+DataTable.defaultSelectedKeys?: string[] = []
+DataTable.defaultSortDescriptor?: null | SortDescriptor = null
+DataTable.disabledKeys?: string[]
+DataTable.emptyContent?: ReactNode
+DataTable.errorLabel?: string = Could not load data
+DataTable.filters?: DataFilters
+DataTable.loadPage: (query: DataQuery, signal: AbortSignal) => Promise<DataPage<T>>
+DataTable.onColumnLayoutChange?: (layout: ColumnLayout) => void
+DataTable.onRowAction?: (key: string, row: T) => void
+DataTable.onSelectionChange?: (keys: string[]) => void
+DataTable.pageSize?: number = 10
+DataTable.paginationProps?: Omit<PaginationProps, "onChange" | "page" | "total" | "defaultPage">
+DataTable.removeWrapper?: boolean
+DataTable.renderBulkActions?: (keys: string[], clear: () => void) => ReactNode
+DataTable.renderColumnControls?: (layout: ColumnLayout, update: (layout: ColumnLayout) => void) => ReactNode
+DataTable.renderPageActions?: (rows: readonly T[], visibleKeys: string[]) => ReactNode
+DataTable.retryLabel?: string = Retry
+DataTable.rowKey?: string | number | symbol | (row: T) => string
+DataTable.searchLabel?: string = Search
+DataTable.selectedKeys?: string[]
+DataTable.selectionMode?: "single" | "multiple" | "none"
+DataTable.stickyHeader?: boolean
+DataTable.striped?: boolean
+DatePicker.className?: string
+DatePicker.classNames?: Partial<Record<DatePickerSlot, string>>
+DatePicker.clearable?: boolean = true
+DatePicker.defaultMonth?: Date
+DatePicker.defaultValue?: null | Date = null
+DatePicker.description?: ReactNode
+DatePicker.disabled?: boolean = false
+DatePicker.errorMessage?: ReactNode
+DatePicker.firstDayOfWeek?: number
+DatePicker.formatOptions?: DateTimeFormatOptions = {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+}
+DatePicker.invalid?: boolean = false
+DatePicker.isDateUnavailable?: (date: Date) => boolean
+DatePicker.label?: ReactNode
+DatePicker.locale?: string
+DatePicker.maxValue?: Date
+DatePicker.minValue?: Date
+DatePicker.name?: string
+DatePicker.onChange?: (date: Date | null) => void
+DatePicker.onOpenChange?: (open: boolean) => void
+DatePicker.onValueChange?: (date: Date | null) => void
+DatePicker.open?: boolean
+DatePicker.placeholder?: string = Select a date
+DatePicker.required?: boolean = false
+DatePicker.size?: "sm" | "md" | "lg" = "md"
+DatePicker.value?: null | Date
+DatePicker.variant?: "outlined" | "faded" | "filled" | "underlined" | "borderless" = "filled"
+DateRangePicker.className?: string
+DateRangePicker.clearable?: boolean = true
+DateRangePicker.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
+DateRangePicker.defaultValue?: null | DateRange = null
+DateRangePicker.description?: ReactNode
+DateRangePicker.disabled?: boolean
+DateRangePicker.errorMessage?: ReactNode
+DateRangePicker.formatOptions?: DateTimeFormatOptions = { year: "numeric", month: "short", day: "numeric" }
+DateRangePicker.fullWidth?: boolean
+DateRangePicker.id?: string
+DateRangePicker.invalid?: boolean
+DateRangePicker.isDateUnavailable?: (date: Date) => boolean
+DateRangePicker.label?: ReactNode
+DateRangePicker.locale?: string
+DateRangePicker.maxDays?: number
+DateRangePicker.maxValue?: Date
+DateRangePicker.minValue?: Date
+DateRangePicker.name?: string
+DateRangePicker.onOpenChange?: (open: boolean) => void
+DateRangePicker.onValueChange?: (value: DateRange | null) => void
+DateRangePicker.open?: boolean
+DateRangePicker.placeholder?: string = Start date – End date
+DateRangePicker.presets?: DateRangePreset[]
+DateRangePicker.radius?: "none" | "sm" | "md" | "lg" | "full"
+DateRangePicker.required?: boolean
+DateRangePicker.size?: "sm" | "md" | "lg"
+DateRangePicker.value?: null | DateRange
+DateRangePicker.variant?: "outlined" | "faded" | "filled" | "underlined" | "borderless"
+DateTimePicker.className?: string
+DateTimePicker.clearable?: boolean = true
+DateTimePicker.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
+DateTimePicker.defaultValue?: null | Date = null
+DateTimePicker.description?: ReactNode
+DateTimePicker.disabled?: boolean
+DateTimePicker.errorMessage?: ReactNode
+DateTimePicker.formatOptions?: DateTimeFormatOptions
+DateTimePicker.fullWidth?: boolean
+DateTimePicker.hour12?: boolean = false
+DateTimePicker.id?: string
+DateTimePicker.invalid?: boolean
+DateTimePicker.isDateUnavailable?: (date: Date) => boolean
+DateTimePicker.label?: ReactNode
+DateTimePicker.locale?: string
+DateTimePicker.maxValue?: Date
+DateTimePicker.minValue?: Date
+DateTimePicker.minuteStep?: number = 1
+DateTimePicker.name?: string
+DateTimePicker.onOpenChange?: (open: boolean) => void
+DateTimePicker.onValueChange?: (value: Date | null) => void
+DateTimePicker.open?: boolean
+DateTimePicker.placeholder?: string = Pick date and time
+DateTimePicker.radius?: "none" | "sm" | "md" | "lg" | "full"
+DateTimePicker.required?: boolean
+DateTimePicker.size?: "sm" | "md" | "lg"
+DateTimePicker.value?: null | Date
+DateTimePicker.variant?: "outlined" | "faded" | "filled" | "underlined" | "borderless"
+DateTimePicker.withSeconds?: boolean = false
+Descriptions.bordered?: boolean = false
+Descriptions.classNames?: Partial<Record<DescriptionsSlot, string>>
+Descriptions.columns?: 2 | 3 | 4 | 1 = 3
+Descriptions.extra?: ReactNode
+Descriptions.items: DescriptionsItem[]
+Descriptions.layout?: "horizontal" | "vertical" = "vertical"
+Descriptions.size?: "sm" | "md" | "lg" = "md"
+Descriptions.title?: ReactNode
+Divider.children?: ReactNode
+Divider.classNames?: Partial<Record<DividerSlot, string>>
+Divider.labelPlacement?: "center" | "start" | "end" = "center"
+Divider.orientation?: "horizontal" | "vertical" = "horizontal"
+Divider.variant?: "solid" | "dashed" | "dotted" = "solid"
+DonutChart.animate?: boolean = true
+DonutChart.aria-label: string
+DonutChart.data: DonutSlice[]
+DonutChart.format?: (v: number) => string = (v) => v.toLocaleString()
+DonutChart.label?: ReactNode
+DonutChart.legend?: "none" | "right" | "bottom" = "right"
+DonutChart.palette?: string[] | "default" | "primary" | "secondary" | "success" | "warning" | "danger" | "categorical" = "categorical"
+DonutChart.size?: number = 160
+DonutChart.sublabel?: ReactNode = Total
+DonutChart.thickness?: number
+DonutChart.variant?: "donut" | "pie" | "semi" = "donut"
+DragHandle.aria-describedby?: string
+DragHandle.aria-label?: string
+DragHandle.aria-pressed?: boolean
+DragHandle.className?: string
+DragHandle.data-sortable-handle?: number
+DragHandle.onKeyDown?: (e: KeyboardEvent<Element>) => void
+DragHandle.onPointerDown?: (e: PointerEvent<Element>) => void
+DragHandle.role?: "button"
+DragHandle.style?: CSSProperties
+DragHandle.tabIndex?: 0
+Drawer.aria-label?: string
+Drawer.backdrop?: "opaque" | "blur" | "transparent" = "opaque"
+Drawer.className?: string
+Drawer.classNames?: Partial<Record<DrawerSlot, string>>
+Drawer.closeOnEscape?: boolean = true
+Drawer.closeOnOverlayClick?: boolean = true
+Drawer.footer?: ReactNode
+Drawer.onClose: () => void
+Drawer.open?: boolean = false
+Drawer.placement?: "right" | "bottom" | "left" | "top" = "right"
+Drawer.showCloseButton?: boolean = true
+Drawer.size?: "sm" | "md" | "lg" | "full" | "xl" = "md"
+Drawer.title?: ReactNode
+DrawerForm.className?: string
+DrawerForm.labels?: Partial<Record<"save" | "cancel" | "discard" | "error", string>>
+DrawerForm.onOpenChange: (open: boolean) => void
+DrawerForm.onSave: (values: FormValues) => void | FormErrors | Promise<void | FormErrors>
+DrawerForm.open?: boolean
+DrawerForm.placement?: "right" | "bottom" | "left" | "top"
+DrawerForm.size?: "sm" | "md" | "lg" | "full" | "xl"
+DrawerForm.title?: ReactNode
+Dropdown.aria-label?: string
+Dropdown.children: ReactElement<unknown, string | JSXElementConstructor<any>>
+Dropdown.className?: string
+Dropdown.classNames?: Partial<Record<DropdownSlot, string>>
+Dropdown.closeOnSelect?: boolean = selectionMode !== "multiple"
+Dropdown.defaultOpen?: boolean = false
+Dropdown.defaultSelectedKeys?: string[] = []
+Dropdown.disabled?: boolean = false
+Dropdown.items: DropdownItem[]
+Dropdown.offset?: number = 6
+Dropdown.onAction?: (key: string) => void
+Dropdown.onOpenChange?: (open: boolean) => void
+Dropdown.onSelectionChange?: (keys: string[]) => void
+Dropdown.open?: boolean
+Dropdown.placement?: "right" | "bottom" | "left" | "top" | "right-start" | "bottom-start" | "left-start" | "top-start" | "right-end" | "bottom-end" | "left-end" | "top-end" = "bottom-start"
+Dropdown.selectedKeys?: string[]
+Dropdown.selectionMode?: "single" | "multiple" | "none" = "none"
+Dropzone.accept?: string
+Dropzone.children?: ReactNode
+Dropzone.disabled?: boolean
+Dropzone.fullScreen?: boolean = false
+Dropzone.fullScreenText?: ReactNode = Drop files to upload
+Dropzone.loading?: boolean = false
+Dropzone.maxFiles?: number
+Dropzone.maxSize?: number
+Dropzone.multiple?: boolean = true
+Dropzone.onDrop: (files: File[]) => void
+Dropzone.onReject?: (rejections: FileRejection[]) => void
+Editable.aria-label?: string = Edit text
+Editable.controls?: boolean = false
+Editable.defaultEditing?: boolean = false
+Editable.defaultValue?: string = 
+Editable.disabled?: boolean = false
+Editable.multiline?: boolean = false
+Editable.onCancel?: (previous: string) => void
+Editable.onEditingChange?: (editing: boolean) => void
+Editable.onSave?: (value: string) => Promise<void>
+Editable.onValueChange?: (value: string) => void
+Editable.placeholder?: string = Click to edit
+Editable.saveErrorLabel?: string = Could not save. Try again.
+Editable.size?: "sm" | "md" | "lg" = "md"
+Editable.submitOnBlur?: boolean = true
+Editable.value?: string
+Empty.children?: ReactNode
+Empty.classNames?: Partial<Record<EmptySlot, string>>
+Empty.description?: ReactNode = No data
+Empty.image?: ReactNode
+Empty.preset?: "done" | "search" | "default" | "error" | "inbox" | "folder" | "offline" | "no-access" | "cart" = "default"
+Empty.size?: "sm" | "md" = "md"
+Empty.title?: ReactNode
+ErrorBoundary.fallback?: ReactNode
+ErrorBoundary.onError?: (error: Error, info: ErrorInfo) => void
+ErrorBoundary.onReset?: () => void
+ErrorBoundary.resetKeys?: unknown[]
+ErrorFallback.error: Error
+ErrorFallback.reset: () => void
+EventCalendar.classNames?: Partial<Record<EventCalendarSlot, string>>
+EventCalendar.defaultMonth?: Date
+EventCalendar.defaultValue?: null | Date = null
+EventCalendar.events?: CalendarEvent[] = []
+EventCalendar.firstDayOfWeek?: number = 1
+EventCalendar.locale?: string
+EventCalendar.maxEvents?: number = 3
+EventCalendar.month?: Date
+EventCalendar.onEventClick?: (event: CalendarEvent) => void
+EventCalendar.onMonthChange?: (month: Date) => void
+EventCalendar.onValueChange?: (date: Date) => void
+EventCalendar.renderCell?: (date: Date) => ReactNode
+EventCalendar.value?: null | Date
+Fieldset.classNames?: Partial<Record<"base" | "content" | "description" | "legend", string>>
+Fieldset.description?: ReactNode
+Fieldset.gap?: "sm" | "md" | "lg" = "md"
+Fieldset.legend?: ReactNode
+Fieldset.variant?: "bordered" | "filled" | "plain" = "bordered"
+FileButton.accept?: string
+FileButton.capture?: "user" | "environment"
+FileButton.children: (p: { open: () => void; }) => ReactNode | ReactElement<{ onClick?: MouseEventHandler<Element> | undefined; }, string | JSXElementConstructor<any>>
+FileButton.disabled?: boolean
+FileButton.multiple?: boolean
+FileButton.name?: string
+FileButton.onChange: (files: File[]) => void
+FilterBar.className?: string
+FilterBar.fields: readonly FilterField[]
+FilterBar.labels?: Partial<Record<"cancel" | "filters" | "apply" | "clear", string>>
+FilterBar.onChange: (next: DataFilters) => void
+FilterBar.value: DataFilters
+Flex.align?: "center" | "start" | "end" | "stretch" | "baseline"
+Flex.as?: ElementType = "div"
+Flex.columnGap?: string | number
+Flex.gap?: string | number
+Flex.inline?: boolean = false
+Flex.justify?: "center" | "start" | "end" | "between" | "around" | "evenly"
+Flex.reverse?: boolean = false
+Flex.rowGap?: string | number
+Flex.vertical?: boolean = false
+Flex.wrap?: false | true | "reverse" = "false"
+FloatButton.badge?: ReactNode
+FloatButton.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "primary"
+FloatButton.description?: ReactNode
+FloatButton.extended?: boolean = false
+FloatButton.href?: string
+FloatButton.icon?: ReactNode
+FloatButton.offset?: [number, number] = [24, 24]
+FloatButton.position?: "bottom-start" | "top-start" | "bottom-end" | "top-end" = "bottom-end"
+FloatButton.shape?: "circle" | "square" = "circle"
+FloatButtonGroup.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "primary"
+FloatButtonGroup.defaultOpen?: boolean = false
+FloatButtonGroup.offset?: [number, number] = [24, 24]
+FloatButtonGroup.onOpenChange?: (open: boolean) => void
+FloatButtonGroup.open?: boolean
+FloatButtonGroup.position?: "bottom-start" | "top-start" | "bottom-end" | "top-end" = "bottom-end"
+FloatButtonGroup.trigger?: boolean = false
+FloatButtonGroup.triggerIcon?: ReactNode
+FloatButtonGroup.triggerLabel?: string = Actions
+FocusTrap.active?: boolean = true
+Form.onReset?: (event: FormEvent<HTMLFormElement>) => void
+Form.onSubmit?: (values: FormValues, event: FormEvent<HTMLFormElement>) => unknown
+Form.validate?: (values: FormValues) => void | FormErrors | Promise<void | FormErrors>
+Form.validationErrors?: FormErrors
+FormBuilder.className?: string
+FormBuilder.defaultValues?: Record<string, string> = {}
+FormBuilder.labels?: Partial<Record<"next" | "submit" | "error" | "back", string>>
+FormBuilder.onSave: (data: Record<string, string>) => void | FormErrors | Promise<void | FormErrors>
+FormBuilder.steps: readonly BuilderStep[]
+FunnelChart.animate?: boolean
+FunnelChart.aria-label: string
+FunnelChart.className?: string
+FunnelChart.emptyContent?: ReactNode
+FunnelChart.error?: ReactNode
+FunnelChart.format?: (value: number) => string
+FunnelChart.height?: number
+FunnelChart.interactive?: boolean
+FunnelChart.loading?: boolean
+FunnelChart.onSelect?: (index: number) => void
+FunnelChart.renderTooltip?: (index: number, summary: string) => ReactNode
+FunnelChart.stages: readonly { name: string; value: number; color?: ChartColor | undefined; }[]
+GaugeChart.animate?: boolean
+GaugeChart.aria-label: string
+GaugeChart.className?: string
+GaugeChart.color?: string | number
+GaugeChart.emptyContent?: ReactNode
+GaugeChart.error?: ReactNode
+GaugeChart.format?: (value: number) => string
+GaugeChart.height?: number
+GaugeChart.interactive?: boolean
+GaugeChart.loading?: boolean
+GaugeChart.max?: number
+GaugeChart.min?: number
+GaugeChart.onSelect?: (index: number) => void
+GaugeChart.renderTooltip?: (index: number, summary: string) => ReactNode
+GaugeChart.target?: number
+GaugeChart.value: number
+Grid.align?: "center" | "start" | "end" | "stretch" | "baseline"
+Grid.as?: ElementType = "div"
+Grid.cols?: number | Partial<Record<"base" | "sm" | "md" | "lg" | "xl", number>> = 12
+Grid.columnGap?: string | number
+Grid.gap?: string | number = md
+Grid.minChildWidth?: string | number
+Grid.rowGap?: string | number
+GridItem.as?: ElementType = "div"
+GridItem.offset?: number | Partial<Record<"base" | "sm" | "md" | "lg" | "xl", number>>
+GridItem.span?: number | "full" | Partial<Record<"base" | "sm" | "md" | "lg" | "xl", number | "full">>
+Heading.align?: "center" | "start" | "end" | "justify"
+Heading.color?: "inherit" | "default" | "primary" | "secondary" | "success" | "warning" | "danger" | "foreground" | "muted" = "foreground"
+Heading.level?: 2 | 3 | 4 | 5 | 6 | 1 = 2
+Heading.lineClamp?: number
+Heading.size?: 2 | 3 | 4 | 5 | 6 | 1
+Heading.truncate?: boolean = false
+Heading.weight?: "medium" | "normal" | "semibold" | "bold" = "semibold"
+Heatmap.animate?: boolean
+Heatmap.aria-label: string
+Heatmap.className?: string
+Heatmap.color?: string | number
+Heatmap.columns: readonly string[]
+Heatmap.emptyContent?: ReactNode
+Heatmap.error?: ReactNode
+Heatmap.format?: (value: number) => string
+Heatmap.height?: number
+Heatmap.interactive?: boolean
+Heatmap.loading?: boolean
+Heatmap.onSelect?: (index: number) => void
+Heatmap.renderTooltip?: (index: number, summary: string) => ReactNode
+Heatmap.rows: readonly { name: string; values: readonly (number | null)[]; }[]
+Highlight.children: string
+Highlight.color?: "primary" | "secondary" | "success" | "warning" | "danger" = "warning"
+Highlight.highlight: string | string[]
+Highlight.markClassName?: string
+HoverCard.aria-label?: string
+HoverCard.children: ReactElement<unknown, string | JSXElementConstructor<any>>
+HoverCard.className?: string
+HoverCard.closeDelay?: number = 200
+HoverCard.content: ReactNode
+HoverCard.onOpenChange?: (open: boolean) => void
+HoverCard.open?: boolean
+HoverCard.placement?: "right" | "bottom" | "left" | "top" | "right-start" | "bottom-start" | "left-start" | "top-start" | "right-end" | "bottom-end" | "left-end" | "top-end" = "bottom"
+HoverCard.showArrow?: boolean = false
+Image.alt: string
+Image.caption?: ReactNode
+Image.fallback?: ReactNode
+Image.fit?: "fill" | "none" | "cover" | "contain" | "scale-down" = "cover"
+Image.placeholder?: boolean = true
+Image.preview?: boolean = false
+Image.previewSrc?: string
+Image.radius?: "none" | "sm" | "md" | "lg" | "full" | "xl" = "lg"
+Image.src: string
+Image.wrapperClassName?: string
+ImageGroup.loop?: boolean = true
+InfiniteScroll.endMessage?: ReactNode
+InfiniteScroll.errorMessage?: ReactNode = Couldn't load more.
+InfiniteScroll.hasMore: boolean
+InfiniteScroll.loadMoreText?: string = Load more
+InfiniteScroll.loader?: ReactNode
+InfiniteScroll.onLoadMore: () => unknown
+InfiniteScroll.root?: () => Element | null
+InfiniteScroll.threshold?: number = 200
+Input.classNames?: Partial<Record<InputSlot, string>>
+Input.clearable?: boolean = false
+Input.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
+Input.description?: string
+Input.disabled?: boolean = false
+Input.endContent?: ReactNode
+Input.errorMessage?: string
+Input.fullWidth?: boolean = false
+Input.invalid?: boolean = false
+Input.label?: string
+Input.onClear?: () => void
+Input.onValueChange?: (value: string) => void
+Input.radius?: "none" | "sm" | "md" | "lg" | "full" = "md"
+Input.readOnly?: boolean = false
+Input.required?: boolean = false
+Input.showCharCount?: boolean = false
+Input.showPasswordToggle?: boolean = true
+Input.size?: "sm" | "md" | "lg" = "md"
+Input.startContent?: ReactNode
+Input.variant?: "outlined" | "faded" | "filled" | "underlined" | "borderless" = "filled"
+InputAddon.size?: "sm" | "md" | "lg" = "md"
+InputGroup.size?: "sm" | "md" | "lg" = "md"
+Kanban.cards: readonly KanbanCard[]
+Kanban.className?: string
+Kanban.columns: readonly { key: string; title: string; }[]
+Kanban.moveLabel?: string = Move
+Kanban.onMove: (id: string, column: string) => void
+Kanban.renderCard?: (card: KanbanCard) => ReactNode
+Kbd.keys?: string[]
+Kbd.size?: "sm" | "md" | "lg" = "md"
+Lightbox.className?: string
+Lightbox.defaultIndex?: number = 0
+Lightbox.images: LightboxImage[]
+Lightbox.index?: number
+Lightbox.loop?: boolean = true
+Lightbox.onIndexChange?: (index: number) => void
+Lightbox.onOpenChange: (open: boolean) => void
+Lightbox.open: boolean
+LineChart.animate?: boolean
+LineChart.aria-label: string
+LineChart.curve?: "linear" | "smooth"
+LineChart.dots?: boolean
+LineChart.emptyContent?: ReactNode
+LineChart.error?: ReactNode
+LineChart.format?: (value: number) => string
+LineChart.grid?: boolean
+LineChart.height?: number
+LineChart.interactive?: boolean
+LineChart.labels: readonly string[]
+LineChart.legend?: boolean
+LineChart.loading?: boolean
+LineChart.onRangeChange?: (range: [number, number]) => void
+LineChart.onSelect?: (index: number) => void
+LineChart.range?: readonly [number, number]
+LineChart.renderTooltip?: (index: number, summary: string) => ReactNode
+LineChart.series: readonly ChartSeries[]
+LineChart.zoomable?: boolean
+Link.as?: ElementType = "a"
+Link.color?: "inherit" | "default" | "primary" | "secondary" | "success" | "warning" | "danger" | "foreground" = "primary"
+Link.disabled?: boolean = false
+Link.external?: boolean = false
+Link.hideExternalIcon?: boolean = false
+Link.size?: "sm" | "md" | "lg" | "xl" | "xs"
+Link.underline?: "none" | "hover" | "always" = "hover"
+Link.weight?: "medium" | "normal" | "semibold" | "bold" = "medium"
+List.icon?: ReactNode
+List.marker?: "none" | "decimal" | "circle" | "alpha" | "square" | "disc" | "roman"
+List.ordered?: boolean = false
+List.spacing?: string | number = xs
+List.start?: number
+ListItem.icon?: ReactNode
+LoadingOverlay.blur?: boolean = true
+LoadingOverlay.fixed?: boolean = false
+LoadingOverlay.label?: string = Loading
+LoadingOverlay.loader?: ReactNode
+LoadingOverlay.showLabel?: boolean = false
+LoadingOverlay.visible: boolean
+LoadingOverlay.zIndex?: number = 20
+Mark.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "warning"
+Marquee.duration?: number = 30
+Marquee.fade?: boolean = true
+Marquee.gap?: string = 2rem
+Marquee.pauseOnHover?: boolean = true
+Marquee.repeat?: number = 2
+Marquee.reverse?: boolean = false
+Marquee.vertical?: boolean = false
+Masonry.columns?: number | Record<number, number>
+Masonry.gap?: number = 16
+Mentions.classNames?: Partial<Record<"base" | "listbox" | "label" | "textarea" | "field" | "helper", string>>
+Mentions.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
+Mentions.defaultValue?: string = 
+Mentions.description?: ReactNode
+Mentions.emptyText?: ReactNode
+Mentions.errorMessage?: ReactNode
+Mentions.fullWidth?: boolean = true
+Mentions.invalid?: boolean = false
+Mentions.label?: ReactNode
+Mentions.loading?: boolean = false
+Mentions.onInsert?: (option: ListOption, trigger: string) => void
+Mentions.onSearch?: (query: string, trigger: string) => void
+Mentions.onValueChange?: (value: string) => void
+Mentions.options?: ListOptionInput[] = []
+Mentions.optionsFor?: (trigger: string, query: string) => ListOptionInput[]
+Mentions.radius?: "none" | "sm" | "md" | "lg" | "full" = "md"
+Mentions.rows?: number = 3
+Mentions.size?: "sm" | "md" | "lg" = "md"
+Mentions.triggers?: string[] = ["@"]
+Mentions.value?: string
+Mentions.variant?: "outlined" | "faded" | "filled" | "underlined" | "borderless" = "filled"
+Menu.aria-label?: string = Main
+Menu.collapsed?: boolean = false
+Menu.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "primary"
+Menu.defaultOpenKeys?: string[]
+Menu.defaultSelectedKey?: string
+Menu.items: MenuEntry[]
+Menu.onOpenKeysChange?: (keys: string[]) => void
+Menu.onSelectedKeyChange?: (key: string) => void
+Menu.openKeys?: string[]
+Menu.renderLink?: (props: AnchorHTMLAttributes<HTMLAnchorElement>) => ReactNode
+Menu.selectedKey?: string
+Menu.variant?: "light" | "filled" | "subtle" = "light"
+Menubar.aria-label?: string = Menu
+Menubar.menus: MenubarMenu[]
+Menubar.onAction?: (menuKey: string, itemKey: string) => void
+Message.action?: { label: string; onClick: () => void; }
+Message.className?: string = 
+Message.classNames?: Partial<Record<MessageSlot, string>>
+Message.closable?: boolean = true
+Message.description?: string
+Message.duration?: number = 4000
+Message.id: number
+Message.maxCount?: number
+Message.onClose: () => void
+Message.onDismiss?: () => void
+Message.pauseOnHover?: boolean = true
+Message.persistent?: boolean = false
+Message.position?: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "bottom" | "top" = "top-right"
+Message.priority?: "normal" | "high" | "low"
+Message.radius?: "none" | "sm" | "md" | "lg" | "full" | "xl" = "lg"
+Message.showIcon?: boolean = true
+Message.showProgress?: boolean = false
+Message.size?: "sm" | "md" | "lg" = "md"
+Message.style?: CSSProperties
+Message.text?: string
+Message.type: "success" | "warning" | "info" | "loading" | "error"
+Message.variant?: "outlined" | "default" | "solid" | "ghost" | "minimal" = "default"
+Meter.color?: "default" | "primary" | "success" | "warning" | "danger"
+Meter.formatOptions?: NumberFormatOptions = { style: "percent" }
+Meter.high?: number
+Meter.label?: ReactNode
+Meter.low?: number
+Meter.maxValue?: number = 100
+Meter.minValue?: number = 0
+Meter.optimum?: "high" | "low" | "middle" = "high"
+Meter.showValue?: boolean = true
+Meter.size?: "sm" | "md" | "lg" = "md"
+Meter.value: number
+Meter.valueLabel?: ReactNode
+Modal.backdrop?: "opaque" | "blur" | "transparent" = "blur"
+Modal.className?: string = 
+Modal.classNames?: Partial<Record<ModalSlot, string>>
+Modal.closeOnEscape?: boolean = true
+Modal.closeOnOverlayClick?: boolean = true
+Modal.footer?: ReactNode
+Modal.onClose: () => void
+Modal.open?: boolean = false
+Modal.placement?: "center" | "top" = "center"
+Modal.scrollBehavior?: "outside" | "inside" = "inside"
+Modal.showCloseButton?: boolean = true
+Modal.size?: "sm" | "md" | "lg" | "xl" = "md"
+Modal.title?: ReactNode
+MonthPicker.className?: string
+MonthPicker.clearable?: boolean
+MonthPicker.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
+MonthPicker.defaultValue?: null | Date
+MonthPicker.description?: ReactNode
+MonthPicker.disabled?: boolean
+MonthPicker.errorMessage?: ReactNode
+MonthPicker.fullWidth?: boolean
+MonthPicker.id?: string
+MonthPicker.invalid?: boolean
+MonthPicker.label?: ReactNode
+MonthPicker.locale?: string
+MonthPicker.maxValue?: Date
+MonthPicker.minValue?: Date
+MonthPicker.name?: string
+MonthPicker.onOpenChange?: (open: boolean) => void
+MonthPicker.onValueChange?: (value: Date | null) => void
+MonthPicker.open?: boolean
+MonthPicker.placeholder?: string
+MonthPicker.radius?: "none" | "sm" | "md" | "lg" | "full"
+MonthPicker.required?: boolean
+MonthPicker.size?: "sm" | "md" | "lg"
+MonthPicker.value?: null | Date
+MonthPicker.variant?: "outlined" | "faded" | "filled" | "underlined" | "borderless"
+NavLink.active?: boolean = false
+NavLink.children?: ReactNode
+NavLink.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "primary"
+NavLink.compact?: boolean = false
+NavLink.defaultOpen?: boolean = false
+NavLink.description?: ReactNode
+NavLink.disabled?: boolean = false
+NavLink.end?: ReactNode
+NavLink.href?: string
+NavLink.icon?: ReactNode
+NavLink.label: ReactNode
+NavLink.onOpenChange?: (open: boolean) => void
+NavLink.open?: boolean
+NavLink.renderLink?: (props: AnchorHTMLAttributes<HTMLAnchorElement>) => ReactNode
+NavLink.variant?: "light" | "filled" | "subtle" = "light"
+Navbar.blurred?: boolean = true
+Navbar.bordered?: boolean = true
+Navbar.brand?: ReactNode
+Navbar.children?: ReactNode
+Navbar.classNames?: Partial<Record<NavbarSlot, string>>
+Navbar.end?: ReactNode
+Navbar.hideOnScroll?: boolean = false
+Navbar.maxWidth?: "sm" | "md" | "lg" | "full" | "xl" | "2xl" = "lg"
+Navbar.menu?: ReactNode
+Navbar.menuOpen?: boolean
+Navbar.onMenuOpenChange?: (open: boolean) => void
+Navbar.sticky?: boolean = true
+NavbarLink.active?: boolean = false
+NumberFormatter.currency?: string
+NumberFormatter.decimals?: number
+NumberFormatter.fallback?: ReactNode = -
+NumberFormatter.formatOptions?: NumberFormatOptions
+NumberFormatter.locale?: string
+NumberFormatter.notation?: "compact" | "standard" | "scientific" | "engineering"
+NumberFormatter.percent?: boolean
+NumberFormatter.prefix?: ReactNode
+NumberFormatter.signDisplay?: "auto" | "never" | "always" | "exceptZero"
+NumberFormatter.suffix?: ReactNode
+NumberFormatter.value: undefined | null | number | bigint
+NumberInput.classNames?: Partial<Record<NumberInputSlot, string>>
+NumberInput.defaultValue?: null | number = null
+NumberInput.description?: ReactNode
+NumberInput.disabled?: boolean = false
+NumberInput.endContent?: ReactNode
+NumberInput.errorMessage?: ReactNode
+NumberInput.formatOptions?: NumberFormatOptions
+NumberInput.hideStepper?: boolean = false
+NumberInput.invalid?: boolean = false
+NumberInput.label?: ReactNode
+NumberInput.locale?: string
+NumberInput.max?: number
+NumberInput.min?: number
+NumberInput.onValueChange?: (value: number | null) => void
+NumberInput.precision?: number
+NumberInput.radius?: "none" | "sm" | "md" | "lg" | "full" = "md"
+NumberInput.readOnly?: boolean = false
+NumberInput.required?: boolean = false
+NumberInput.size?: "sm" | "md" | "lg" = "md"
+NumberInput.startContent?: ReactNode
+NumberInput.step?: number = 1
+NumberInput.value?: null | number
+NumberInput.variant?: "outlined" | "faded" | "filled" | "underlined" | "borderless" = "filled"
+Overlay.blur?: number
+Overlay.center?: boolean = false
+Overlay.color?: string
+Overlay.fixed?: boolean = false
+Overlay.gradient?: string
+Overlay.opacity?: number = 0.6
+Overlay.zIndex?: number = 10
+Pagination.aria-label?: string = Pagination
+Pagination.boundaries?: number = 1
+Pagination.className?: string
+Pagination.classNames?: Partial<Record<PaginationSlot, string>>
+Pagination.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "primary"
+Pagination.compact?: boolean = false
+Pagination.defaultPage?: number = 1
+Pagination.disabled?: boolean = false
+Pagination.onChange?: (page: number) => void
+Pagination.page?: number
+Pagination.radius?: "none" | "sm" | "md" | "lg" | "full" = "md"
+Pagination.showControls?: boolean = true
+Pagination.siblings?: number = 1
+Pagination.size?: "sm" | "md" | "lg" = "md"
+Pagination.total: number
+Pagination.variant?: "flat" | "light" | "outlined" = "flat"
+Pill.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
+Pill.disabled?: boolean
+Pill.onRemove?: () => void
+Pill.removeLabel?: string
+Pill.size?: "sm" | "md" | "lg" = "md"
+PillGroup.gap?: "sm" | "md" | "xs" = "sm"
+PinInput.autoFocus?: boolean = false
+PinInput.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
+PinInput.defaultValue?: string = 
+PinInput.description?: ReactNode
+PinInput.disabled?: boolean = false
+PinInput.errorMessage?: ReactNode
+PinInput.groupSize?: number
+PinInput.invalid?: boolean = false
+PinInput.label?: ReactNode
+PinInput.length?: number = 6
+PinInput.mask?: boolean = false
+PinInput.name?: string
+PinInput.onComplete?: (value: string) => void
+PinInput.onValueChange?: (value: string) => void
+PinInput.placeholder?: string = ○
+PinInput.radius?: "none" | "sm" | "md" | "lg" | "full" = "md"
+PinInput.required?: boolean = false
+PinInput.size?: "sm" | "md" | "lg" = "md"
+PinInput.type?: "numeric" | "alphanumeric" = "numeric"
+PinInput.value?: string
+PinInput.variant?: "outlined" | "faded" | "filled" | "underlined" | "borderless" = "outlined"
+Popconfirm.cancelText?: string = Cancel
+Popconfirm.children: ReactElement<unknown, string | JSXElementConstructor<any>>
+Popconfirm.confirmColor?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "primary"
+Popconfirm.confirmText?: string = OK
+Popconfirm.description?: ReactNode
+Popconfirm.disabled?: boolean
+Popconfirm.onCancel?: () => void
+Popconfirm.onConfirm?: () => unknown
+Popconfirm.onOpenChange?: (open: boolean) => void
+Popconfirm.open?: boolean
+Popconfirm.placement?: "right" | "bottom" | "left" | "top" | "right-start" | "bottom-start" | "left-start" | "top-start" | "right-end" | "bottom-end" | "left-end" | "top-end" = "top"
+Popconfirm.showIcon?: boolean = true
+Popconfirm.title: ReactNode
+Popover.aria-label?: string
+Popover.children: ReactElement<unknown, string | JSXElementConstructor<any>>
+Popover.className?: string
+Popover.classNames?: Partial<Record<PopoverSlot, string>>
+Popover.closeDelay?: number = 150
+Popover.content: ReactNode
+Popover.defaultOpen?: boolean = false
+Popover.disabled?: boolean = false
+Popover.offset?: number = 8
+Popover.onOpenChange?: (open: boolean) => void
+Popover.open?: boolean
+Popover.placement?: "right" | "bottom" | "left" | "top" | "right-start" | "bottom-start" | "left-start" | "top-start" | "right-end" | "bottom-end" | "left-end" | "top-end" = "bottom"
+Popover.radius?: "none" | "sm" | "md" | "lg" = "md"
+Popover.showArrow?: boolean = false
+Popover.title?: ReactNode
+Popover.trigger?: "hover" | "click" = "click"
+Portal.disabled?: boolean = false
+Portal.target?: null | string | HTMLElement
+Progress.className?: string
+Progress.classNames?: Partial<Record<ProgressSlot, string>>
+Progress.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
+Progress.disableAnimation?: boolean
+Progress.disabled?: boolean
+Progress.formatOptions?: NumberFormatOptions
+Progress.indeterminate?: boolean
+Progress.label?: string
+Progress.maxValue?: number
+Progress.minValue?: number
+Progress.orientation?: "horizontal" | "vertical"
+Progress.radius?: "none" | "sm" | "md" | "lg" | "full"
+Progress.showValueLabel?: boolean
+Progress.size?: "sm" | "md" | "lg"
+Progress.striped?: boolean
+Progress.strokeWidth?: number
+Progress.trackStroke?: string
+Progress.type?: "linear" | "circular"
+Progress.value?: number
+Progress.valueLabel?: string
+Progress.variant?: "flat" | "light" | "outlined" | "solid"
+QRCode.aria-label?: string
+QRCode.bgColor?: string = #fff
+QRCode.color?: string = #000
+QRCode.icon?: string
+QRCode.iconSize?: number = 0.22
+QRCode.level?: "L" | "M" | "Q" | "H"
+QRCode.margin?: number = 2
+QRCode.size?: number = 160
+QRCode.value: string
+RadarChart.animate?: boolean
+RadarChart.aria-label: string
+RadarChart.className?: string
+RadarChart.emptyContent?: ReactNode
+RadarChart.error?: ReactNode
+RadarChart.format?: (value: number) => string
+RadarChart.height?: number
+RadarChart.interactive?: boolean
+RadarChart.labels: readonly string[]
+RadarChart.legend?: boolean
+RadarChart.loading?: boolean
+RadarChart.max?: number
+RadarChart.onSelect?: (index: number) => void
+RadarChart.renderTooltip?: (index: number, summary: string) => ReactNode
+RadarChart.series: readonly { name: string; color?: ChartColor | undefined; values: readonly number[]; }[]
+Radio.className?: string = 
+Radio.classNames?: Partial<Record<RadioSlot, string>>
+Radio.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
+Radio.description?: string
+Radio.disabled?: boolean
+Radio.size?: "sm" | "md" | "lg"
+Radio.value: string
+Radio.variant?: "flat" | "light" | "outlined" | "solid" | "ghost"
+RadioCard.addon?: ReactNode
+RadioCard.classNames?: Partial<Record<"base" | "title" | "indicator" | "description", string>>
+RadioCard.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
+RadioCard.description?: ReactNode
+RadioCard.icon?: ReactNode
+RadioCard.indicator?: "none" | "start" | "end" = "end"
+RadioCard.title: ReactNode
+RadioCard.value: string
+RadioGroup.className?: string = 
+RadioGroup.classNames?: Partial<Record<RadioGroupSlot, string>>
+RadioGroup.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "primary"
+RadioGroup.defaultValue?: string
+RadioGroup.description?: ReactNode
+RadioGroup.disabled?: boolean = false
+RadioGroup.errorMessage?: ReactNode
+RadioGroup.invalid?: boolean = false
+RadioGroup.label?: ReactNode
+RadioGroup.name?: string
+RadioGroup.onChange?: (value: string) => void
+RadioGroup.onValueChange?: (value: string) => void
+RadioGroup.options?: (string | RadioGroupOption)[]
+RadioGroup.orientation?: "horizontal" | "vertical" = "vertical"
+RadioGroup.required?: boolean = false
+RadioGroup.size?: "sm" | "md" | "lg" = "md"
+RadioGroup.value?: string
+RadioGroup.variant?: "flat" | "light" | "outlined" | "solid" | "ghost" = "solid"
+Rating.allowClear?: boolean = true
+Rating.allowHalf?: boolean = false
+Rating.aria-label?: string = Rating
+Rating.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "warning"
+Rating.count?: number = 5
+Rating.defaultValue?: number = 0
+Rating.disabled?: boolean = false
+Rating.icon?: ReactNode
+Rating.labels?: string[]
+Rating.name?: string
+Rating.onValueChange?: (value: number) => void
+Rating.readOnly?: boolean = false
+Rating.size?: "sm" | "md" | "lg" = "md"
+Rating.value?: number
+RelativeTime.date: string | number | Date
+RelativeTime.format?: "short" | "long" | "narrow" = "long"
+RelativeTime.live?: boolean = true
+RelativeTime.locale?: string
+RelativeTime.numeric?: "auto" | "always" = "auto"
+RelativeTime.showTitle?: boolean = true
+RelativeTime.style?: CSSProperties
+Result.children?: ReactNode
+Result.classNames?: Partial<Record<ResultSlot, string>>
+Result.description?: ReactNode
+Result.extra?: ReactNode
+Result.icon?: ReactNode
+Result.status?: "success" | "warning" | "info" | "error" | "404" | "403" | "500" = "info"
+Result.title?: ReactNode
+RingProgress.aria-label?: string
+RingProgress.label?: ReactNode
+RingProgress.sections: RingSection[]
+RingProgress.size?: number = 120
+RingProgress.thickness?: number = 12
+SavedViews.className?: string
+SavedViews.current: TableView
+SavedViews.label?: string = View name
+SavedViews.onApply: (view: TableView) => void
+SavedViews.onChange: (views: Record<string, TableView>) => void
+SavedViews.saveLabel?: string = Save view
+SavedViews.views: Record<string, TableView>
+ScatterChart.animate?: boolean
+ScatterChart.aria-label: string
+ScatterChart.className?: string
+ScatterChart.emptyContent?: ReactNode
+ScatterChart.error?: ReactNode
+ScatterChart.format?: (value: number) => string
+ScatterChart.height?: number
+ScatterChart.interactive?: boolean
+ScatterChart.legend?: boolean
+ScatterChart.loading?: boolean
+ScatterChart.onRangeChange?: (range: [number, number]) => void
+ScatterChart.onSelect?: (index: number) => void
+ScatterChart.range?: readonly [number, number]
+ScatterChart.renderTooltip?: (index: number, summary: string) => ReactNode
+ScatterChart.series: readonly { name: string; color?: ChartColor | undefined; points: readonly ScatterPoint[]; }[]
+ScatterChart.zoomable?: boolean
+Scheduler.className?: string
+Scheduler.date: Date
+Scheduler.emptyContent?: ReactNode = No events
+Scheduler.events: readonly ScheduleEvent[]
+Scheduler.labels?: Partial<Record<"next" | "previous" | "today", string>>
+Scheduler.locale?: string = en
+Scheduler.onDateChange: (date: Date) => void
+Scheduler.onEventClick?: (event: ScheduleEvent) => void
+ScrollArea.aria-label?: string
+ScrollArea.classNames?: Partial<Record<ScrollAreaSlot, string>>
+ScrollArea.fade?: boolean = true
+ScrollArea.maxHeight?: string | number
+ScrollArea.onReachEdge?: (edge: "start" | "end" | "bottom" | "top") => void
+ScrollArea.orientation?: "both" | "horizontal" | "vertical" = "vertical"
+ScrollArea.scrollbar?: "hidden" | "hover" | "always" = "hover"
+SearchInput.classNames?: Partial<Record<InputSlot, string>>
+SearchInput.clearable?: boolean = true
+SearchInput.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
+SearchInput.description?: string
+SearchInput.disabled?: boolean
+SearchInput.endContent?: ReactNode
+SearchInput.errorMessage?: string
+SearchInput.fullWidth?: boolean
+SearchInput.invalid?: boolean
+SearchInput.label?: string
+SearchInput.loading?: boolean = false
+SearchInput.onClear?: () => void
+SearchInput.onSearch?: (value: string) => void
+SearchInput.onValueChange?: (value: string) => void
+SearchInput.radius?: "none" | "sm" | "md" | "lg" | "full"
+SearchInput.readOnly?: boolean
+SearchInput.required?: boolean
+SearchInput.searchButton?: string | false | true = false
+SearchInput.shortcut?: string
+SearchInput.showCharCount?: boolean
+SearchInput.showPasswordToggle?: boolean
+SearchInput.size?: "sm" | "md" | "lg"
+SearchInput.variant?: "outlined" | "faded" | "filled" | "underlined" | "borderless"
+SegmentedControl.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
+SegmentedControl.defaultValue?: string
+SegmentedControl.disabled?: boolean = false
+SegmentedControl.fullWidth?: boolean = false
+SegmentedControl.name?: string
+SegmentedControl.onValueChange?: (value: string) => void
+SegmentedControl.options: (string | SegmentedOption)[]
+SegmentedControl.radius?: "md" | "full" = "md"
+SegmentedControl.size?: "sm" | "md" | "lg" = "md"
+SegmentedControl.value?: string
+Select.aria-describedby?: string
+Select.aria-label?: string
+Select.className?: string = 
+Select.classNames?: Partial<Record<SelectSlot, string>>
+Select.clearable?: boolean = false
+Select.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
+Select.defaultValue?: string | number | (string | number)[]
+Select.description?: string
+Select.disabled?: boolean = false
+Select.dropdownClassName?: string = 
+Select.dropdownWidth?: string | number = auto
+Select.errorMessage?: string
+Select.fullWidth?: boolean = false
+Select.id?: string
+Select.invalid?: boolean = false
+Select.label?: string
+Select.loading?: boolean = false
+Select.maxHeight?: number = 240
+Select.maxTagCount?: number
+Select.maxWidth?: string | number = 100%
+Select.minWidth?: string | number = 100
+Select.multiple?: boolean = false
+Select.name?: string
+Select.native?: boolean
+Select.noOptionsText?: string = No options found
+Select.onChange?: (value: string | number | (string | number)[]) => void
+Select.onOpenChange?: (isOpen: boolean) => void
+Select.onValueChange?: (value: string | number | (string | number)[]) => void
+Select.options: SelectOption[]
+Select.placeholder?: string = Select an option...
+Select.placement?: "auto" | "bottom" | "top" = "auto"
+Select.renderOption?: (option: SelectOption, isSelected: boolean) => ReactNode
+Select.required?: boolean = false
+Select.searchable?: boolean = false
+Select.size?: "sm" | "md" | "lg" = "md"
+Select.value?: string | number | (string | number)[]
+Select.variant?: "outlined" | "faded" | "filled" | "underlined" | "borderless" = "filled"
+Sheet.aria-label?: string
+Sheet.closeThreshold?: number = 0.25
+Sheet.description?: ReactNode
+Sheet.dismissible?: boolean = true
+Sheet.footer?: ReactNode
+Sheet.maxHeight?: string = 85dvh
+Sheet.onOpenChange: (open: boolean) => void
+Sheet.open: boolean
+Sheet.title?: ReactNode
+Sidebar.aria-label?: string = Sidebar
+Sidebar.children?: ReactNode
+Sidebar.classNames?: Partial<Record<SidebarSlot, string>>
+Sidebar.collapsed?: boolean
+Sidebar.collapsedWidth?: string = 4.5rem
+Sidebar.collapsible?: boolean = true
+Sidebar.defaultCollapsed?: boolean = false
+Sidebar.footer?: ReactNode
+Sidebar.header?: ReactNode
+Sidebar.mobileOpen?: boolean = false
+Sidebar.onCollapsedChange?: (collapsed: boolean) => void
+Sidebar.onMobileOpenChange?: (open: boolean) => void
+Sidebar.width?: string = 16rem
+SignaturePad.allowTyping?: boolean = true
+SignaturePad.background?: string
+SignaturePad.disabled?: boolean = false
+SignaturePad.height?: number = 180
+SignaturePad.label?: string = Signature
+SignaturePad.lineWidth?: number = 2.5
+SignaturePad.onChange?: (dataUrl: string | null) => void
+SignaturePad.penColor?: string
+SignaturePad.placeholder?: string = Sign here
+SignaturePad.showControls?: boolean = true
+Skeleton.animation?: "none" | "pulse" | "wave" = "pulse"
+Skeleton.classNames?: Partial<Record<SkeletonSlot, string>>
+Skeleton.label?: string = Loading
+Skeleton.lines?: number
+Skeleton.loaded?: boolean = false
+Skeleton.radius?: "none" | "sm" | "md" | "lg" | "full"
+Slider.aria-label?: string
+Slider.className?: string
+Slider.classNames?: Partial<Record<SliderSlot, string>>
+Slider.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "primary"
+Slider.defaultValue?: number | [number, number]
+Slider.disabled?: boolean = false
+Slider.formatOptions?: NumberFormatOptions
+Slider.label?: ReactNode
+Slider.marks?: SliderMark[]
+Slider.max?: number = 100
+Slider.min?: number = 0
+Slider.name?: string
+Slider.onChange?: (value: SliderValue) => void
+Slider.onChangeEnd?: (value: SliderValue) => void
+Slider.showSteps?: boolean = false
+Slider.showTooltip?: boolean = false
+Slider.showValue?: boolean = true
+Slider.size?: "sm" | "md" | "lg" = "md"
+Slider.step?: number = 1
+Slider.thumbLabels?: [string, string] = ["Minimum", "Maximum"]
+Slider.value?: number | [number, number]
+SortableList.disabled?: boolean
+SortableList.gap?: number
+SortableList.getKey: (item: T) => Key
+SortableList.getLabel?: (item: T) => string
+SortableList.items: T[]
+SortableList.onReorder: (items: T[]) => void
+Space.align?: "center" | "start" | "end" | "stretch" | "baseline"
+Space.direction?: "horizontal" | "vertical" = "horizontal"
+Space.size?: string | number = sm
+Space.split?: ReactNode
+Space.wrap?: boolean = true
+Sparkline.animate?: boolean = true
+Sparkline.aria-label: string
+Sparkline.color?: string | number
+Sparkline.curve?: "linear" | "smooth" = "linear"
+Sparkline.data: number[]
+Sparkline.format?: (v: number) => string = (v) => v.toLocaleString()
+Sparkline.height?: number = 32
+Sparkline.interactive?: boolean = true
+Sparkline.showLast?: boolean = true
+Sparkline.variant?: "area" | "line" | "bar"
+Sparkline.width?: number = 120
+Spinner.aria-label?: string = Loading
+Spinner.children?: ReactNode
+Spinner.className?: string = 
+Spinner.classNames?: Partial<Record<SpinnerSlot, string>>
+Spinner.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "primary"
+Spinner.delay?: number = 0
+Spinner.label?: string
+Spinner.size?: "sm" | "md" | "lg" | "xl" | "xs" = "md"
+Spinner.spinning?: boolean = true
+Spinner.variant?: "spinner" | "dots" | "pulse" | "bars" = "spinner"
+Splitter.classNames?: Partial<Record<SplitterSlot, string>>
+Splitter.disabled?: boolean = false
+Splitter.onResizeEnd?: (sizes: number[]) => void
+Splitter.onSizesChange?: (sizes: number[]) => void
+Splitter.orientation?: "horizontal" | "vertical" = "horizontal"
+Splitter.sizes?: number[]
+SplitterPanel.defaultSize?: number
+SplitterPanel.max?: number
+SplitterPanel.min?: number
+Spoiler.defaultExpanded?: boolean = false
+Spoiler.duration?: number = 200
+Spoiler.expanded?: boolean
+Spoiler.hideLabel?: ReactNode = Show less
+Spoiler.maxHeight?: number = 120
+Spoiler.onExpandedChange?: (expanded: boolean) => void
+Spoiler.showLabel?: ReactNode = Show more
+Stack.align?: "center" | "start" | "end" | "stretch" | "baseline"
+Stack.as?: ElementType = "div"
+Stack.direction?: "horizontal" | "vertical" = "vertical"
+Stack.divider?: ReactNode
+Stack.gap?: string | number = md
+Stack.justify?: "center" | "start" | "end" | "between" | "around" | "evenly"
+Stack.wrap?: boolean = false
+StackedBarChart.animate?: boolean
+StackedBarChart.aria-label: string
+StackedBarChart.curve?: "linear" | "smooth"
+StackedBarChart.dots?: boolean
+StackedBarChart.emptyContent?: ReactNode
+StackedBarChart.error?: ReactNode
+StackedBarChart.format?: (value: number) => string
+StackedBarChart.grid?: boolean
+StackedBarChart.height?: number
+StackedBarChart.interactive?: boolean
+StackedBarChart.labels: readonly string[]
+StackedBarChart.legend?: boolean
+StackedBarChart.loading?: boolean
+StackedBarChart.onRangeChange?: (range: [number, number]) => void
+StackedBarChart.onSelect?: (index: number) => void
+StackedBarChart.range?: readonly [number, number]
+StackedBarChart.renderTooltip?: (index: number, summary: string) => ReactNode
+StackedBarChart.series: readonly ChartSeries[]
+StackedBarChart.zoomable?: boolean
+StatCard.delta?: number
+StatCard.deltaLabel?: ReactNode
+StatCard.footer?: ReactNode
+StatCard.icon?: ReactNode
+StatCard.invertDelta?: boolean = false
+StatCard.label: ReactNode
+StatCard.trend?: number[]
+StatCard.value: ReactNode
+Statistic.animate?: boolean = false
+Statistic.classNames?: Partial<Record<StatisticSlot, string>>
+Statistic.formatOptions?: NumberFormatOptions
+Statistic.invertTrend?: boolean = false
+Statistic.label?: ReactNode
+Statistic.loading?: boolean = false
+Statistic.locale?: string
+Statistic.precision?: number
+Statistic.prefix?: ReactNode
+Statistic.size?: "sm" | "md" | "lg" = "md"
+Statistic.suffix?: ReactNode
+Statistic.trend?: number
+Statistic.trendLabel?: ReactNode
+Statistic.value: string | number
+Stepper.active?: number
+Stepper.allowStepSelect?: boolean = true
+Stepper.backText?: string = Back
+Stepper.completed?: ReactNode
+Stepper.defaultActive?: number = 0
+Stepper.finishText?: string = Finish
+Stepper.nextText?: string = Next
+Stepper.onActiveChange?: (index: number) => void
+Stepper.onFinish?: () => unknown
+Stepper.orientation?: "horizontal" | "vertical" = "horizontal"
+Stepper.steps: StepperStep[]
+Stepper.validate?: (index: number) => boolean | Promise<boolean>
+Steps.aria-label?: string = Progress
+Steps.className?: string
+Steps.classNames?: Partial<Record<StepsSlot, string>>
+Steps.current?: number
+Steps.defaultCurrent?: number = 0
+Steps.items: StepItem[]
+Steps.onChange?: (index: number) => void
+Steps.orientation?: "horizontal" | "vertical"
+Steps.size?: "sm" | "md" = "md"
+Steps.status?: "error" | "process" | "finish" = "process"
+Switch.checked?: boolean
+Switch.children?: ReactNode
+Switch.classNames?: Partial<Record<SwitchSlot, string>>
+Switch.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "primary"
+Switch.defaultChecked?: boolean
+Switch.description?: ReactNode
+Switch.disabled?: boolean = false
+Switch.endContent?: ReactNode
+Switch.loading?: boolean = false
+Switch.onValueChange?: (selected: boolean) => void
+Switch.size?: "sm" | "md" | "lg" = "md"
+Switch.startContent?: ReactNode
+Switch.thumbIcon?: ReactNode
+Tab.aria-label?: string
+Tab.children?: ReactNode
+Tab.disabled?: boolean = false
+Tab.id: string
+Tab.title: ReactNode
+Table.aria-label?: string
+Table.caption?: ReactNode
+Table.className?: string
+Table.classNames?: Partial<Record<TableSlot, string>>
+Table.columns: TableColumn<T>[]
+Table.compact?: boolean = false
+Table.data: T[]
+Table.defaultSelectedKeys?: string[] = []
+Table.defaultSortDescriptor?: null | SortDescriptor = null
+Table.disabledKeys?: string[] = []
+Table.emptyContent?: ReactNode = No data
+Table.loading?: boolean = false
+Table.manualSort?: boolean = false
+Table.onRowAction?: (key: string, row: T) => void
+Table.onSelectionChange?: (keys: string[]) => void
+Table.onSortChange?: (sort: SortDescriptor) => void
+Table.removeWrapper?: boolean = false
+Table.rowKey?: string | number | symbol | (row: T) => string
+Table.selectedKeys?: string[]
+Table.selectionMode?: "single" | "multiple" | "none" = "none"
+Table.sortDescriptor?: null | SortDescriptor
+Table.stickyHeader?: boolean = false
+Table.striped?: boolean = false
+Tabs.aria-label?: string
+Tabs.children: ReactNode
+Tabs.className?: string
+Tabs.classNames?: Partial<Record<TabsSlot, string>>
+Tabs.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
+Tabs.defaultSelectedKey?: string
+Tabs.disabled?: boolean = false
+Tabs.fullWidth?: boolean = false
+Tabs.keepMounted?: boolean = false
+Tabs.keyboardActivation?: "manual" | "automatic" = "automatic"
+Tabs.onSelectionChange?: (key: string) => void
+Tabs.placement?: "start" | "top" = "top"
+Tabs.radius?: "none" | "sm" | "md" | "lg" | "full" = "md"
+Tabs.selectedKey?: string
+Tabs.size?: "sm" | "md" | "lg" = "md"
+Tabs.variant?: "light" | "outlined" | "solid" | "underlined" = "solid"
+TagsInput.addOnBlur?: boolean = true
+TagsInput.allowDuplicates?: boolean = false
+TagsInput.classNames?: Partial<Record<"base" | "input" | "label" | "field" | "helper" | "tag", string>>
+TagsInput.clearable?: boolean = false
+TagsInput.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
+TagsInput.defaultValue?: string[] = []
+TagsInput.description?: ReactNode
+TagsInput.errorMessage?: ReactNode
+TagsInput.fullWidth?: boolean = true
+TagsInput.invalid?: boolean = false
+TagsInput.label?: ReactNode
+TagsInput.max?: number
+TagsInput.onValueChange?: (value: string[]) => void
+TagsInput.radius?: "none" | "sm" | "md" | "lg" | "full" = "md"
+TagsInput.separators?: string[] = [","]
+TagsInput.size?: "sm" | "md" | "lg" = "md"
+TagsInput.validate?: (tag: string, tags: string[]) => string | boolean
+TagsInput.value?: string[]
+TagsInput.variant?: "outlined" | "faded" | "filled" | "underlined" | "borderless" = "filled"
+Text.align?: "center" | "start" | "end" | "justify"
+Text.as?: ElementType = "p"
+Text.color?: "inherit" | "default" | "primary" | "secondary" | "success" | "warning" | "danger" | "foreground" | "muted" = "foreground"
+Text.copyable?: string | false | true = false
+Text.italic?: boolean = false
+Text.lineClamp?: number
+Text.mono?: boolean = false
+Text.size?: "sm" | "md" | "lg" | "xl" | "xs"
+Text.truncate?: boolean = false
+Text.weight?: "medium" | "normal" | "semibold" | "bold"
+Textarea.classNames?: Partial<Record<TextareaSlot, string>>
+Textarea.clearable?: boolean = false
+Textarea.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
+Textarea.description?: ReactNode
+Textarea.disabled?: boolean = false
+Textarea.errorMessage?: ReactNode
+Textarea.fullWidth?: boolean = false
+Textarea.invalid?: boolean = false
+Textarea.label?: ReactNode
+Textarea.maxLength?: number
+Textarea.maxRows?: number
+Textarea.minRows?: number = 3
+Textarea.onClear?: () => void
+Textarea.onValueChange?: (value: string) => void
+Textarea.radius?: "none" | "sm" | "md" | "lg" | "full" = "md"
+Textarea.readOnly?: boolean = false
+Textarea.required?: boolean = false
+Textarea.resize?: "none" | "both" | "horizontal" | "vertical" = "vertical"
+Textarea.showCharCount?: boolean = false
+Textarea.size?: "sm" | "md" | "lg" = "md"
+Textarea.variant?: "outlined" | "faded" | "filled" | "underlined" | "borderless" = "filled"
+ThemeToggle.mode?: "light" | "dark"
+ThemeToggle.onModeChange?: (mode: ThemeToggleMode) => void
+ThemeToggle.size?: "sm" | "md" | "lg" = "md"
+ThemeToggle.storageKey?: string | false = sabled-theme
+ThemeToggle.viewTransition?: boolean = true
+TimePicker.className?: string
+TimePicker.clearable?: boolean = true
+TimePicker.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
+TimePicker.defaultValue?: null | string = null
+TimePicker.description?: ReactNode
+TimePicker.disabled?: boolean
+TimePicker.errorMessage?: ReactNode
+TimePicker.fullWidth?: boolean
+TimePicker.hour12?: boolean = false
+TimePicker.id?: string
+TimePicker.invalid?: boolean
+TimePicker.label?: ReactNode
+TimePicker.maxTime?: string
+TimePicker.minTime?: string
+TimePicker.minuteStep?: number = 1
+TimePicker.name?: string
+TimePicker.onOpenChange?: (open: boolean) => void
+TimePicker.onValueChange?: (value: string | null) => void
+TimePicker.open?: boolean
+TimePicker.placeholder?: string = withSeconds ? "--:--:--" : "--:--"
+TimePicker.radius?: "none" | "sm" | "md" | "lg" | "full"
+TimePicker.required?: boolean
+TimePicker.showNow?: boolean = true
+TimePicker.size?: "sm" | "md" | "lg"
+TimePicker.value?: null | string
+TimePicker.variant?: "outlined" | "faded" | "filled" | "underlined" | "borderless"
+TimePicker.withSeconds?: boolean = false
+Timeline.classNames?: Partial<Record<TimelineSlot, string>>
+Timeline.dashed?: boolean = false
+Timeline.items: TimelineItem[]
+Timeline.mode?: "right" | "left" | "alternate" = "left"
+Timeline.reverse?: boolean = false
+Toggle.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
+Toggle.defaultPressed?: boolean = false
+Toggle.iconOnly?: boolean = false
+Toggle.onPressedChange?: (pressed: boolean) => void
+Toggle.pressed?: boolean
+Toggle.size?: "sm" | "md" | "lg" = "md"
+Toggle.variant?: "flat" | "outlined" | "ghost" = "flat"
+ToggleGroup.attached?: boolean
+ToggleGroup.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
+ToggleGroup.defaultValue?: null | string | string[]
+ToggleGroup.disabled?: boolean
+ToggleGroup.onValueChange?: (value: string | null) => void | (value: string[]) => void
+ToggleGroup.orientation?: "horizontal" | "vertical"
+ToggleGroup.required?: boolean
+ToggleGroup.size?: "sm" | "md" | "lg"
+ToggleGroup.type?: "single" | "multiple"
+ToggleGroup.value?: null | string | string[]
+ToggleGroup.variant?: "flat" | "outlined" | "ghost"
+ToggleGroupItem.iconOnly?: boolean = false
+ToggleGroupItem.value: string
+Toolbar.aria-label: string
+Toolbar.loop?: boolean = true
+Toolbar.orientation?: "horizontal" | "vertical" = "horizontal"
+ToolbarSeparator.className?: string
+Tooltip.animation?: "slide" | "fade" | "scale" | "bounce" = "scale"
+Tooltip.animationDuration?: number
+Tooltip.className?: string = 
+Tooltip.classNames?: Partial<Record<TooltipSlot, string>>
+Tooltip.closeDelay?: number = 100
+Tooltip.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" | "info" = "default"
+Tooltip.content: ReactNode
+Tooltip.defaultOpen?: boolean = false
+Tooltip.delay?: number = 500
+Tooltip.disabled?: boolean = false
+Tooltip.exitDuration?: number
+Tooltip.maxWidth?: string = 210px
+Tooltip.offset?: number = 8
+Tooltip.onOpenChange?: (open: boolean) => void
+Tooltip.open?: boolean
+Tooltip.placement?: "right" | "bottom" | "left" | "top" = "top"
+Tooltip.showArrow?: boolean = true
+Tooltip.size?: "sm" | "md" | "lg" = "md"
+Tooltip.trigger?: "hover" | "click" | "focus" = "hover"
+Tooltip.variant?: "flat" | "light" | "outlined" | "shadow" | "solid" = "solid"
+Tour.backText?: string = Back
+Tour.className?: string
+Tour.current?: number
+Tour.defaultCurrent?: number = 0
+Tour.finishText?: string = Done
+Tour.interactive?: boolean = false
+Tour.nextText?: string = Next
+Tour.onCurrentChange?: (index: number) => void
+Tour.onFinish?: () => void
+Tour.onOpenChange: (open: boolean) => void
+Tour.open: boolean
+Tour.padding?: number = 6
+Tour.skipText?: string = Skip tour
+Tour.steps: TourStep[]
+Transfer.defaultValue?: string[] = []
+Transfer.disabled?: boolean = false
+Transfer.filter?: (option: ListOption, query: string) => boolean
+Transfer.height?: number = 240
+Transfer.name?: string
+Transfer.onValueChange?: (value: string[]) => void
+Transfer.options: ListOptionInput[]
+Transfer.renderItem?: (option: ListOption) => ReactNode
+Transfer.searchable?: boolean = false
+Transfer.titles?: [ReactNode, ReactNode] = ["Available", "Selected"]
+Transfer.value?: string[]
+Transition.children: ReactElement<{ style?: CSSProperties | undefined; hidden?: boolean | undefined; }, string | JSXElementConstructor<any>>
+Transition.duration?: number = 200
+Transition.keepMounted?: boolean = true
+Transition.show: boolean
+Transition.transition?: "pop" | "fade" | "scale" | "slide-up" | "slide-down" | "slide-left" | "slide-right" = "fade"
+Tree.aria-label?: string
+Tree.aria-labelledby?: string
+Tree.checkable?: boolean = false
+Tree.checkedKeys?: string[]
+Tree.className?: string
+Tree.classNames?: Partial<Record<TreeSlot, string>>
+Tree.data: TreeNode[]
+Tree.defaultCheckedKeys?: string[] = []
+Tree.defaultExpandedKeys?: string[] = []
+Tree.defaultSelectedKeys?: string[] = []
+Tree.expandAction?: false | "click" | "doubleClick" = "click"
+Tree.expandedKeys?: string[]
+Tree.onAction?: (key: string) => void
+Tree.onCheckedChange?: (keys: string[]) => void
+Tree.onExpandedChange?: (keys: string[]) => void
+Tree.onSelectionChange?: (keys: string[]) => void
+Tree.selectBranches?: boolean = true
+Tree.selectedKeys?: string[]
+Tree.selectionMode?: "single" | "multiple" | "none" = "single"
+TreeSelect.className?: string
+TreeSelect.clearable?: boolean
+TreeSelect.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
+TreeSelect.data: TreeNode[]
+TreeSelect.defaultExpandedKeys?: string[]
+TreeSelect.defaultValue?: null | string | string[]
+TreeSelect.description?: ReactNode
+TreeSelect.disabled?: boolean
+TreeSelect.emptyText?: ReactNode
+TreeSelect.errorMessage?: ReactNode
+TreeSelect.expandAll?: boolean
+TreeSelect.fullWidth?: boolean
+TreeSelect.id?: string
+TreeSelect.invalid?: boolean
+TreeSelect.label?: ReactNode
+TreeSelect.multiple?: boolean
+TreeSelect.name?: string
+TreeSelect.onOpenChange?: (open: boolean) => void
+TreeSelect.onValueChange?: (value: string | null) => void | (value: string[]) => void
+TreeSelect.open?: boolean
+TreeSelect.placeholder?: string
+TreeSelect.radius?: "none" | "sm" | "md" | "lg" | "full"
+TreeSelect.required?: boolean
+TreeSelect.searchable?: boolean
+TreeSelect.selectableParents?: boolean
+TreeSelect.size?: "sm" | "md" | "lg"
+TreeSelect.value?: null | string | string[]
+TreeSelect.variant?: "outlined" | "faded" | "filled" | "underlined" | "borderless"
+Truncate.endChars?: number = 8
+Truncate.lines?: number = 1
+Truncate.position?: "start" | "end" | "middle" = "end"
+Truncate.showTitle?: boolean = true
+Upload.accept?: string
+Upload.className?: string
+Upload.classNames?: Partial<Record<UploadSlot, string>>
+Upload.defaultFileList?: UploadFile[] = []
+Upload.description?: ReactNode
+Upload.disabled?: boolean = false
+Upload.fileList?: UploadFile[]
+Upload.hideList?: boolean = false
+Upload.label?: ReactNode
+Upload.listType?: "text" | "picture" = "text"
+Upload.maxCount?: number
+Upload.maxSize?: number
+Upload.multiple?: boolean = false
+Upload.name?: string
+Upload.onChange?: (files: UploadFile[]) => void
+Upload.upload?: (file: File, ctx: UploadContext) => Promise<string | void>
+Upload.validate?: (file: File) => string | null | undefined
+Upload.variant?: "button" | "dropzone" = "dropzone"
+VirtualList.children: (index: number) => ReactNode
+VirtualList.count: number
+VirtualList.gap?: number = 0
+VirtualList.getKey?: (index: number) => Key
+VirtualList.height?: string | number = 400
+VirtualList.itemHeight?: number | (index: number) => number = 40
+VirtualList.onEndReached?: () => void
+VirtualList.overscan?: number = 6
+VisuallyHidden.as?: ElementType = "span"
+VisuallyHidden.focusable?: boolean = false
+Watermark.color?: string = rgba(128,128,128,.18)
+Watermark.content?: string | string[] = 
+Watermark.fontSize?: number = 14
+Watermark.gap?: [number, number] = [100, 100]
+Watermark.image?: string
+Watermark.opacity?: number = 1
+Watermark.rotate?: number = -22
+Watermark.size?: [number, number]
+Watermark.zIndex?: number = 9
+YearPicker.className?: string
+YearPicker.clearable?: boolean
+YearPicker.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
+YearPicker.defaultValue?: null | Date
+YearPicker.description?: ReactNode
+YearPicker.disabled?: boolean
+YearPicker.errorMessage?: ReactNode
+YearPicker.fullWidth?: boolean
+YearPicker.id?: string
+YearPicker.invalid?: boolean
+YearPicker.label?: ReactNode
+YearPicker.locale?: string
+YearPicker.maxValue?: Date
+YearPicker.minValue?: Date
+YearPicker.name?: string
+YearPicker.onOpenChange?: (open: boolean) => void
+YearPicker.onValueChange?: (value: Date | null) => void
+YearPicker.open?: boolean
+YearPicker.placeholder?: string
+YearPicker.radius?: "none" | "sm" | "md" | "lg" | "full"
+YearPicker.required?: boolean
+YearPicker.size?: "sm" | "md" | "lg"
+YearPicker.value?: null | Date
+YearPicker.variant?: "outlined" | "faded" | "filled" | "underlined" | "borderless"
+call computePosition(rect: DOMRect, size: { w: number; h: number; }, placement: FloatingPlacement, offset: number): { top: number; left: number; side: FloatingSide; }
+call confirm(options?: ConfirmOptions): Promise<boolean>
+call exportCSV<T>(rows: readonly T[], columns: readonly CSVColumn<T>[]): Blob
+call exportChart(container: Element, format?: "svg" | "png"): Promise<Blob>
+call formatRelative(date: Date, now?: number, opts?: Intl.RelativeTimeFormatOptions & { locale?: string; }): string
+call highlightParts(text: string, terms: string | string[]): { text: string; match: boolean; }[]
+call matchHotkey(e: KeyboardEvent, combo: string): boolean
+call message(config: MessageConfig): number
+call message.canAddMessage(position?: ValidPosition, maxCount?: number): boolean
+call message.clear(): void
+call message.config(newDefaults: Partial<typeof defaultConfig>): void
+call message.dismiss(id: number): void
+call message.dismissAll(position?: string): void
+call message.error(config: string | Omit<MessageConfig, "type">): number
+call message.getCount(position?: string): number
+call message.info(config: string | Omit<MessageConfig, "type">): number
+call message.loading(config: string | Omit<MessageConfig, "type">): number
+call message.promise<T>(promise: Promise<T> | (() => Promise<T>), messages: PromiseMessages<T>, options?: Omit<MessageConfig, "type" | "text">): Promise<T>
+call message.success(config: string | Omit<MessageConfig, "type">): number
+call message.update(id: number, patch: string | MessageConfig): void
+call message.warning(config: string | Omit<MessageConfig, "type">): number
+call notification(options: NotificationOptions): string
+call notification.close(key: string): void
+call notification.closeAll(): void
+call notification.config(config: NotificationConfig): Required<NotificationConfig> & NotificationConfig
+call notification.error(titleOrOptions: React.ReactNode | Omit<NotificationOptions, "type">, description?: React.ReactNode): string
+call notification.info(titleOrOptions: React.ReactNode | Omit<NotificationOptions, "type">, description?: React.ReactNode): string
+call notification.open(options: NotificationOptions): string
+call notification.success(titleOrOptions: React.ReactNode | Omit<NotificationOptions, "type">, description?: React.ReactNode): string
+call notification.warning(titleOrOptions: React.ReactNode | Omit<NotificationOptions, "type">, description?: React.ReactNode): string
+call paginationRange(page: number, total: number, siblings?: number, boundaries?: number): PageItem[]
+call rangePresets.lastDays(n: number, label?: string): DateRangePreset
+call rangePresets.lastMonth(label?: string): DateRangePreset
+call rangePresets.thisMonth(label?: string): DateRangePreset
+call resetTheme(target?: HTMLElement): void
+call setTheme(options: ThemeOptions): void
+call sortFiles(files: File[], o: Pick<DropzoneProps, "accept" | "maxSize" | "maxFiles" | "multiple">): { ok: File[]; bad: FileRejection[]; }
+call useClickOutside<T extends HTMLElement = HTMLElement>(handler: (e: PointerEvent) => void, also?: RefObject<HTMLElement | null>[]): RefObject<T | null>
+call useClipboard({ timeout }?: { timeout?: number; }): { copy: (text: string) => Promise<boolean>; copied: boolean; error: Error | null; reset: () => void; }
+call useControllable<T>(value: T | undefined, defaultValue: T, onChange?: (next: T) => void): [T, (next: T) => void]
+call useDebouncedCallback<A extends unknown[]>(fn: (...args: A) => void, delay?: number): readonly [(...args: A) => void, { readonly cancel: () => void; readonly flush: () => void; }]
+call useDebouncedValue<T>(value: T, delay?: number): T
+call useDisclosure(initial?: boolean, handlers?: { onOpen?: () => void; onClose?: () => void; }): readonly [boolean, { readonly open: () => void; readonly close: () => void; readonly toggle: () => void; readonly set: (next: boolean) => void; }]
+call useDismiss(open: boolean, refs: RefObject<HTMLElement | null>[], onDismiss: (reason: "escape" | "outside") => void): void
+call useFloating(anchor: RefObject<HTMLElement | null>, floating: RefObject<HTMLElement | null>, open: boolean, placement?: FloatingPlacement, offset?: number): { style: React.CSSProperties; side: FloatingSide; }
+call useFocusTrap(ref: RefObject<HTMLElement | null>, active: boolean): void
+call useFormField(name: string | undefined): { error: string | undefined; clear: () => void; }
+call useFormSubmitting(): boolean
+call useHotkeys(keys: Hotkey[], { allowIn, enabled }?: { allowIn?: string[] | undefined; enabled?: boolean | undefined; }): void
+call useIntersection<T extends Element = Element>(options?: IntersectionObserverInit): { ref: (el: T | null) => (() => void) | undefined; entry: IntersectionObserverEntry | null; inView: boolean; }
+call useLatest<T>(value: T): RefObject<T>
+call useLocalStorage<T>(key: string, initial: T): readonly [T, (next: T | ((prev: T) => T)) => void, () => void]
+call useMediaQuery(query: string, serverValue?: boolean): boolean
+call usePagination({ total, page, defaultPage, onChange, siblings, boundaries, }: { total: number; page?: number; defaultPage?: number; onChange?: (page: number) => void; siblings?: number; boundaries?: number; }): { active: number; range: PageItem[]; setPage: (p: number) => void; next: () => void; previous: () => void; first: () => void; last: () => void; isFirst: boolean; isLast: boolean; }
+call usePresence(open: boolean, exitMs?: number): { mounted: boolean; state: "open" | "closed"; }
+call useReducedMotion(): boolean
+call useResizeObserver<T extends Element = Element>(): { width: number; height: number; ref: (el: T | null) => void; }
+call useThrottledCallback<A extends unknown[]>(fn: (...args: A) => void, interval?: number): (...args: A) => void
+export Accordion
+export AccordionItem
+export Affix
+export Alert
+export AlertDialog
+export Anchor
+export AngleSlider
+export AppShell
+export AreaChart
+export AspectRatio
+export Autocomplete
+export Avatar
+export AvatarGroup
+export BackTop
+export Badge
+export Banner
+export BarChart
+export BarList
+export Blockquote
+export Breadcrumbs
+export Burger
+export Button
+export ButtonGroup
+export Calendar
+export Card
+export Carousel
+export Cascader
+export Center
+export Checkbox
+export CheckboxCard
+export CheckboxGroup
+export Chip
+export ChipGroup
+export CircularProgress
+export ClickOutside
+export CloseButton
+export Code
+export CodeBlock
+export Collapse
+export ColorInput
+export ColorPicker
+export Combobox
+export CommandPalette
+export CompositeChart
+export Confirm
+export Container
+export ContextMenu
+export CopyButton
+export Countdown
+export DataTable
+export DatePicker
+export DateRangePicker
+export DateTimePicker
+export Descriptions
+export Divider
+export DonutChart
+export DragHandle
+export Drawer
+export DrawerForm
+export Dropdown
+export Dropzone
+export Editable
+export Empty
+export ErrorBoundary
+export ErrorFallback
+export EventCalendar
+export Fieldset
+export FileButton
+export FilterBar
+export Flex
+export FloatButton
+export FloatButtonGroup
+export FocusTrap
+export Form
+export FormBuilder
+export FunnelChart
+export GaugeChart
+export Grid
+export GridItem
+export Heading
+export Heatmap
+export Highlight
+export HoverCard
+export Image
+export ImageGroup
+export InfiniteScroll
+export Input
+export InputAddon
+export InputGroup
+export Kanban
+export Kbd
+export Lightbox
+export LineChart
+export Link
+export List
+export ListItem
+export LoadingOverlay
+export Mark
+export Marquee
+export Masonry
+export Mentions
+export Menu
+export Menubar
+export Message
+export Meter
+export Modal
+export MonthPicker
+export NavLink
+export Navbar
+export NavbarLink
+export NumberFormatter
+export NumberInput
+export Overlay
+export Pagination
+export Pill
+export PillGroup
+export PinInput
+export Popconfirm
+export Popover
+export Portal
+export Progress
+export QRCode
+export RadarChart
+export Radio
+export RadioCard
+export RadioGroup
+export Rating
+export RelativeTime
+export Result
+export RingProgress
+export SavedViews
+export ScatterChart
+export Scheduler
+export ScrollArea
+export SearchInput
+export SegmentedControl
+export Select
+export Sheet
+export Sidebar
+export SignaturePad
+export Skeleton
+export Slider
+export SortableList
+export Space
+export Sparkline
+export Spinner
+export Splitter
+export SplitterPanel
+export Spoiler
+export Stack
+export StackedBarChart
+export StatCard
+export Statistic
+export Stepper
+export Steps
+export Switch
+export Tab
+export Table
+export Tabs
+export TagsInput
+export Text
+export Textarea
+export ThemeToggle
+export TimePicker
+export Timeline
+export Toggle
+export ToggleGroup
+export ToggleGroupItem
+export Toolbar
+export ToolbarSeparator
+export Tooltip
+export Tour
+export Transfer
+export Transition
+export Tree
+export TreeSelect
+export Truncate
+export Upload
+export VirtualList
+export VisuallyHidden
+export Watermark
+export YearPicker
+export computePosition
+export confirm
+export exportCSV
+export exportChart
+export formatRelative
+export highlightParts
+export interface AccordionItemProps { id: string; title: React.ReactNode; subtitle?: React.ReactNode; startContent?: React.ReactNode; children?: React.ReactNode; disabled?: boolean; }
+export interface AccordionProps { children: React.ReactNode; selectionMode?: AccordionSelectionMode; expandedKeys?: string[]; defaultExpandedKeys?: string[]; onExpandedChange?: (keys: string[]) => void; variant?: AccordionVariant; compact?: boolean; disabled?: boolean; keepContentMounted?: boolean; headingLevel?: 2 | 3 | 4 | 5 | 6; hideIndicator?: boolean; className?: string; classNames?: Partial<Record<AccordionSlot, string>>; }
+export interface AffixProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> { offsetTop?: number; offsetBottom?: number; onChange?: (stuck: boolean) => void; }
+export interface AlertDialogProps extends Omit<ConfirmProps, "afterClose"> { open: boolean; onOpenChange: (open: boolean) => void; }
+export interface AlertProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title" | "color"> { title?: React.ReactNode; description?: React.ReactNode; children?: React.ReactNode; color?: AlertColor; variant?: AlertVariant; radius?: AlertRadius; icon?: React.ReactNode; hideIcon?: boolean; action?: React.ReactNode; closable?: boolean; onClose?: () => void; visible?: boolean; closeLabel?: string; classNames?: Partial<Record<AlertSlot, string>>; }
+export interface AnchorItem { href: string; title: React.ReactNode; children?: AnchorItem[]; }
+export interface AnchorProps extends Omit<React.HTMLAttributes<HTMLElement>, "onChange"> { items: AnchorItem[]; offset?: number; container?: () => HTMLElement | null; active?: string; onActiveChange?: (href: string) => void; color?: "primary" | "default"; "aria-label"?: string; }
+export interface AngleSliderProps extends Omit< React.HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue" > { value?: number; defaultValue?: number; onValueChange?: (deg: number) => void; onValueCommit?: (deg: number) => void; step?: number; size?: number; color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"; showValue?: boolean; marks?: number; disabled?: boolean; name?: string; "aria-label"?: string; }
+export interface AppShellMobileNav { items: readonly Pick<MenuItem, "key" | "label" | "icon" | "disabled" | "href">[]; selectedKey?: string; onSelectedKeyChange?: (key: string) => void; moreLabel?: string; }
+export interface AppShellProps extends React.HTMLAttributes<HTMLDivElement> { header?: React.ReactNode; sidebar?: React.ReactNode; mobileNav?: AppShellMobileNav; aside?: React.ReactNode; footer?: React.ReactNode; headerHeight?: string; sidebarWidth?: string; sidebarCollapsed?: boolean; collapsedWidth?: string; asideWidth?: string; height?: string; sidebarOpen?: boolean; onSidebarOpenChange?: (open: boolean) => void; sidebarLabel?: string; mainAs?: React.ElementType; classNames?: Partial<Record<AppShellSlot, string>>; }
+export interface AspectRatioProps extends React.HTMLAttributes<HTMLDivElement> { ratio?: number; }
+export interface AvatarGroupProps { children: React.ReactNode; max?: number; total?: number; size?: AvatarSize; radius?: AvatarRadius; grid?: boolean; renderCount?: (count: number) => React.ReactNode; "aria-label"?: string; className?: string; }
+export interface AvatarProps { classNames?: Partial<Record<AvatarSlot, string>>; src?: string; alt?: string; size?: AvatarSize; radius?: AvatarRadius; color?: AvatarColor; name?: string; className?: string; onClick?: () => void; bordered?: boolean; disabled?: boolean; showFallback?: boolean; fallback?: React.ReactNode; imgProps?: React.ImgHTMLAttributes<HTMLImageElement>; icon?: React.ReactNode; getInitials?: (name: string) => string; }
+export interface BackTopProps extends Omit<FloatButtonProps, "onClick"> { visibilityHeight?: number; target?: () => HTMLElement | Window | null; onClick?: () => void; }
+export interface BadgeProps { classNames?: Partial<Record<BadgeSlot, string>>; children?: React.ReactNode; variant?: BadgeVariant; color?: BadgeColor; size?: BadgeSize; radius?: BadgeRadius; className?: string; content?: React.ReactNode; showOutline?: boolean; oneChar?: boolean; dot?: boolean; placement?: BadgePlacement; invisible?: boolean; disableAnimation?: boolean; max?: number; showZero?: boolean; }
+export interface BannerProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> { title?: React.ReactNode; children?: React.ReactNode; icon?: React.ReactNode; action?: React.ReactNode; color?: Color; variant?: "solid" | "flat"; onClose?: () => void; sticky?: boolean; classNames?: Partial<Record<BannerSlot, string>>; }
+export interface BarListItem { name: string; value: number; href?: string; icon?: React.ReactNode; color?: ChartColor; }
+export interface BarListProps extends Omit<React.HTMLAttributes<HTMLUListElement>, "color"> { data: BarListItem[]; variant?: BarListVariant; color?: ChartColor; palette?: ChartPalette; sort?: "desc" | "asc" | "none"; format?: (v: number) => string; showPercent?: boolean; animate?: boolean; onItemClick?: (item: BarListItem) => void; }
+export interface BlockquoteProps extends Omit< React.BlockquoteHTMLAttributes<HTMLElement>, "color" | "cite" > { cite?: React.ReactNode; source?: string; color?: SbColor; icon?: React.ReactNode | boolean; }
+export interface BreadcrumbItem { key?: string; label: React.ReactNode; href?: string; icon?: React.ReactNode; onClick?: (e: React.MouseEvent) => void; }
+export interface BreadcrumbsProps extends React.HTMLAttributes<HTMLElement> { items: BreadcrumbItem[]; separator?: React.ReactNode; maxItems?: number; itemsBeforeCollapse?: number; itemsAfterCollapse?: number; size?: "sm" | "md" | "lg"; renderLink?: ( props: React.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }, ) => React.ReactNode; "aria-label"?: string; classNames?: Partial<Record<BreadcrumbsSlot, string>>; }
+export interface BuilderField { name: string; label: string; type?: "text" | "email" | "tel" | "password"; required?: boolean; when?: { field: string; equals: string }; }
+export interface BuilderStep { title: string; fields: readonly BuilderField[]; }
+export interface BurgerProps extends Omit< React.ButtonHTMLAttributes<HTMLButtonElement>, "onToggle" > { open: boolean; onOpenChange?: (open: boolean) => void; size?: "sm" | "md" | "lg"; "aria-label"?: string; }
+export interface ButtonGroupProps { children: React.ReactNode; variant?: ButtonVariant; color?: ButtonColor; size?: ButtonSize; radius?: ButtonRadius; disabled?: boolean; attached?: boolean; orientation?: "horizontal" | "vertical"; "aria-label"?: string; className?: string; }
+export interface ButtonProps extends Omit< React.ButtonHTMLAttributes<HTMLButtonElement>, "color" | "type" | "onClick" > { children?: React.ReactNode; variant?: ButtonVariant; color?: ButtonColor; size?: ButtonSize; radius?: ButtonRadius; disabled?: boolean; loading?: boolean; iconOnly?: boolean; href?: string; target?: string; rel?: string; onClick?: (event: React.MouseEvent) => void; className?: string; startContent?: React.ReactNode; endContent?: React.ReactNode; classNames?: Partial<Record<ButtonSlot, string>>; type?: "button" | "submit" | "reset"; style?: React.CSSProperties; fullWidth?: boolean; disableAnimation?: boolean; }
+export interface CSVColumn<T> { title: string; value: (row: T) => string | number | boolean | null | undefined; }
+export interface CalendarEvent { key?: string; date: Date; title: React.ReactNode; color?: Color; }
+export interface CalendarProps { value?: Date | null; defaultValue?: Date | null; onChange?: (date: Date) => void; minValue?: Date; maxValue?: Date; isDateUnavailable?: (date: Date) => boolean; locale?: string; firstDayOfWeek?: number; defaultMonth?: Date; autoFocus?: boolean; disabled?: boolean; "aria-label"?: string; className?: string; range?: { start: Date | null; end: Date | null }; onDayHover?: (date: Date | null) => void; }
+export interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onClick" | "title"> { children?: React.ReactNode; variant?: CardVariant; size?: CardSize; radius?: CardRadius; className?: string; hoverable?: boolean; pressable?: boolean; blurred?: boolean; footerBlurred?: boolean; onClick?: (event: React.MouseEvent<HTMLDivElement> | React.KeyboardEvent<HTMLDivElement>) => void; header?: React.ReactNode; title?: React.ReactNode; extra?: React.ReactNode; cover?: React.ReactNode; loading?: boolean; disabled?: boolean; classNames?: Partial<Record<CardSlot, string>>; footer?: React.ReactNode; shadow?: "none" | "sm" | "md" | "lg" | "xl"; fullWidth?: boolean; disableAnimation?: boolean; }
+export interface CarouselBreakpoint { slidesPerView?: number | "auto"; gap?: number; }
+export interface CarouselProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> { children: React.ReactNode; index?: number; defaultIndex?: number; onIndexChange?: (index: number) => void; effect?: CarouselEffect; slidesPerView?: number | "auto"; gap?: number; breakpoints?: Record<number, CarouselBreakpoint>; centered?: boolean; freeMode?: boolean; loop?: boolean; autoplay?: number; autoplayProgress?: boolean; arrows?: boolean | "hover"; pagination?: CarouselPagination; dots?: boolean; mousewheel?: boolean; thumbnails?: React.ReactNode[]; orientation?: "horizontal" | "vertical"; "aria-label": string; classNames?: Partial<Record<CarouselSlot, string>>; }
+export interface CartesianChartProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onSelect" | "onRangeChange">, RangeOptions, PlotOptions { "aria-label": string; labels: readonly string[]; series: readonly ChartSeries[]; height?: number; curve?: "linear" | "smooth"; grid?: boolean; legend?: boolean; dots?: boolean; animate?: boolean; interactive?: boolean; format?: (value: number) => string; emptyContent?: React.ReactNode; onSelect?: (index: number) => void; }
+export interface CascaderOption { value: string; label: string; children?: CascaderOption[]; disabled?: boolean; }
+export interface CascaderProps extends FieldBaseProps { options: CascaderOption[]; value?: string[]; defaultValue?: string[]; onValueChange?: (value: string[], options: CascaderOption[]) => void; expandTrigger?: "click" | "hover"; changeOnSelect?: boolean; separator?: string; placeholder?: string; clearable?: boolean; open?: boolean; onOpenChange?: (open: boolean) => void; name?: string; id?: string; className?: string; }
+export interface CenterProps extends React.HTMLAttributes<HTMLElement> { inline?: boolean; as?: React.ElementType; }
+export interface ChartSeries { name: string; values: readonly (number | null)[]; color?: ChartColor; type?: "line" | "area" | "bar"; }
+export interface CheckboxCardProps extends Omit< React.InputHTMLAttributes<HTMLInputElement>, "type" | "size" | "color" | "title" > { title: React.ReactNode; description?: React.ReactNode; icon?: React.ReactNode; addon?: React.ReactNode; color?: SbColor; indicator?: "start" | "end" | "none"; onCheckedChange?: (checked: boolean) => void; classNames?: Partial<Record<"base" | "title" | "description" | "indicator", string>>; }
+export interface CheckboxGroupOption { value: string; label: React.ReactNode; disabled?: boolean; }
+export interface CheckboxGroupProps { children?: React.ReactNode; options?: Array<string | CheckboxGroupOption>; onValueChange?: (value: string[]) => void; value?: string[]; defaultValue?: string[]; onChange?: (value: string[]) => void; name?: string; label?: React.ReactNode; description?: React.ReactNode; errorMessage?: React.ReactNode; invalid?: boolean; disabled?: boolean; required?: boolean; orientation?: "horizontal" | "vertical"; color?: SbColor; size?: SbSize; className?: string; classNames?: Partial<Record<CheckboxGroupSlot, string>>; }
+export interface CheckboxProps extends Omit< React.InputHTMLAttributes<HTMLInputElement>, "size" | "type" > { size?: CheckboxSize; color?: CheckboxColor; label?: React.ReactNode; children?: React.ReactNode; indeterminate?: boolean; invalid?: boolean; disabled?: boolean; onValueChange?: (checked: boolean) => void; classNames?: Partial<Record<CheckboxSlot, string>>; description?: React.ReactNode; errorMessage?: React.ReactNode; }
+export interface ChipGroupMultipleProps extends Common { multiple: true; value?: string[]; defaultValue?: string[]; onValueChange?: (value: string[]) => void; }
+export interface ChipGroupSingleProps extends Common { multiple?: false; value?: string | null; defaultValue?: string | null; onValueChange?: (value: string | null) => void; }
+export interface ChipOption { value: string; label: React.ReactNode; icon?: React.ReactNode; disabled?: boolean; }
+export interface ChipProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, "color"> { children?: React.ReactNode; variant?: ChipVariant; color?: ChipColor; size?: ChipSize; radius?: ChipRadius; startContent?: React.ReactNode; endContent?: React.ReactNode; avatar?: React.ReactNode; onClose?: (e: React.MouseEvent<HTMLButtonElement>) => void; closeLabel?: string; disabled?: boolean; classNames?: Partial<Record<ChipSlot, string>>; }
+export interface CircularProgressProps extends Omit< React.HTMLAttributes<HTMLDivElement>, "children" > { value?: number; minValue?: number; maxValue?: number; indeterminate?: boolean; size?: number; thickness?: number; color?: Color; showValue?: boolean; children?: React.ReactNode; label?: React.ReactNode; "aria-label"?: string; formatOptions?: Intl.NumberFormatOptions; }
+export interface ClickOutsideProps extends React.HTMLAttributes<HTMLDivElement> { onDismiss: (reason: "outside" | "escape") => void; active?: boolean; ignore?: React.RefObject<HTMLElement | null>[]; children: React.ReactNode; }
+export interface CloseButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> { size?: SbSize; "aria-label"?: string; }
+export interface CodeBlockProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> { code?: string; children?: string; language?: string; title?: string; copyable?: boolean; lineNumbers?: boolean; highlightLines?: number[]; maxHeight?: number | string; wrap?: boolean; classNames?: Partial<Record<CodeBlockSlot, string>>; }
+export interface CodeProps extends Omit<React.HTMLAttributes<HTMLElement>, "color"> { color?: SbColor; }
+export interface CollapseProps extends React.HTMLAttributes<HTMLDivElement> { open: boolean; duration?: number; keepMounted?: boolean; fade?: boolean; onTransitionEnd?: () => void; children?: React.ReactNode; }
+export interface ColorInputProps extends FieldBaseProps { value?: string | null; defaultValue?: string | null; onValueChange?: (hex: string | null) => void; alpha?: boolean; swatches?: string[]; placeholder?: string; clearable?: boolean; open?: boolean; onOpenChange?: (open: boolean) => void; name?: string; id?: string; className?: string; }
+export interface ColorPickerProps extends Omit< React.HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue" > { value?: string; defaultValue?: string; onValueChange?: (hex: string) => void; onValueCommit?: (hex: string) => void; alpha?: boolean; swatches?: string[]; showInput?: boolean; eyeDropper?: boolean; disabled?: boolean; }
+export interface ColumnLayout { hidden?: readonly string[]; widths?: Record<string, number>; pinned?: string; }
+export interface ComboboxProps extends Omit< React.InputHTMLAttributes<HTMLInputElement>, "size" | "color" | "value" | "defaultValue" | "onChange" >, FieldBaseProps { options: ListOptionInput[]; value?: string | null; defaultValue?: string | null; onValueChange?: (value: string | null) => void; inputValue?: string; onInputChange?: (text: string) => void; allowCustomValue?: boolean; filter?: ((option: ListOption, query: string) => boolean) | false; openOnFocus?: boolean; loading?: boolean; emptyText?: React.ReactNode; clearable?: boolean; startContent?: React.ReactNode; renderOption?: ( option: ListOption, state: { active: boolean; selected: boolean }, ) => React.ReactNode; onOpenChange?: (open: boolean) => void; classNames?: Partial<Record<"base" | "label" | "field" | "input" | "listbox" | "helper", string>>; }
+export interface Command { key: string; label: string; description?: string; icon?: React.ReactNode; group?: string; shortcut?: string; keywords?: string[]; disabled?: boolean; onSelect?: () => void; }
+export interface CommandPaletteProps { commands: Command[]; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; onSelect?: (command: Command) => void; hotkey?: string | false; commandShortcuts?: boolean; shortcutScope?: React.RefObject<HTMLElement | null>; placeholder?: string; emptyText?: React.ReactNode; keepQuery?: boolean; footer?: React.ReactNode; className?: string; }
+export interface ConfirmProps { classNames?: Partial<Record<ConfirmSlot, string>>; title?: React.ReactNode; content?: React.ReactNode; onConfirm?: () => unknown; onCancel?: () => void; afterClose?: (confirmed: boolean) => void; confirmText?: string; cancelText?: string; confirmColor?: ButtonColor; confirmVariant?: ButtonVariant; cancelColor?: ButtonColor; cancelVariant?: ButtonVariant; width?: string | number; className?: string; overlayClassName?: string; showIcon?: boolean; icon?: React.ReactNode; type?: "default" | "danger" | "warning" | "info"; closable?: boolean; maskClosable?: boolean; showCancel?: boolean; }
+export interface ContainerProps extends React.HTMLAttributes<HTMLElement> { size?: ContainerSize; padded?: boolean; as?: React.ElementType; }
+export interface ContextMenuProps extends Omit< React.HTMLAttributes<HTMLDivElement>, "onContextMenu" > { children: React.ReactNode; items: DropdownItem[]; onAction?: (key: string) => void; onOpenChange?: (open: boolean) => void; disabled?: boolean; menuLabel?: string; menuClassName?: string; }
+export interface CopyButtonProps extends Omit< React.ButtonHTMLAttributes<HTMLButtonElement>, "value" | "children" | "onCopy" > { value: string | (() => string); size?: SbSize; variant?: "ghost" | "flat" | "outlined"; showLabel?: boolean; label?: string; copiedLabel?: string; timeout?: number; onCopy?: (value: string) => void; children?: (state: { copied: boolean }) => React.ReactNode; }
+export interface CountdownProps extends Omit< StatisticProps, "value" | "precision" | "animate" | "trend" > { target: Date | number; format?: string; onFinish?: () => void; }
+export interface DataPage<T> { rows: T[]; total: number; }
+export interface DataQuery { filters?: DataFilters; page: number; pageSize: number; search: string; sort: SortDescriptor | null; }
+export interface DataTableProps<T extends object> extends Omit< TableProps<T>, "data" | "loading" | "manualSort" | "sortDescriptor" | "onSortChange" > { loadPage: (query: DataQuery, signal: AbortSignal) => Promise<DataPage<T>>; pageSize?: number; filters?: DataFilters; columnLayout?: ColumnLayout; defaultColumnLayout?: ColumnLayout; onColumnLayoutChange?: (layout: ColumnLayout) => void; renderColumnControls?: ( layout: ColumnLayout, update: (layout: ColumnLayout) => void, ) => React.ReactNode; renderPageActions?: (rows: readonly T[], visibleKeys: string[]) => React.ReactNode; renderBulkActions?: (keys: string[], clear: () => void) => React.ReactNode; debounceMs?: number; searchLabel?: string; errorLabel?: string; retryLabel?: string; paginationProps?: Omit<PaginationProps, "page" | "defaultPage" | "total" | "onChange">; }
+export interface DatePickerProps extends Pick< CalendarProps, "minValue" | "maxValue" | "isDateUnavailable" | "locale" | "firstDayOfWeek" | "defaultMonth" > { value?: Date | null; defaultValue?: Date | null; onChange?: (date: Date | null) => void; onValueChange?: (date: Date | null) => void; label?: React.ReactNode; description?: React.ReactNode; errorMessage?: React.ReactNode; placeholder?: string; formatOptions?: Intl.DateTimeFormatOptions; invalid?: boolean; disabled?: boolean; required?: boolean; clearable?: boolean; name?: string; variant?: DatePickerVariant; size?: SbSize; open?: boolean; onOpenChange?: (open: boolean) => void; className?: string; classNames?: Partial<Record<DatePickerSlot, string>>; }
+export interface DateRangePickerProps extends FieldBaseProps { value?: DateRange | null; defaultValue?: DateRange | null; onValueChange?: (value: DateRange | null) => void; presets?: DateRangePreset[]; minValue?: Date; maxValue?: Date; isDateUnavailable?: (date: Date) => boolean; maxDays?: number; locale?: string; formatOptions?: Intl.DateTimeFormatOptions; placeholder?: string; clearable?: boolean; open?: boolean; onOpenChange?: (open: boolean) => void; name?: string; id?: string; className?: string; }
+export interface DateRangePreset { label: string; value: DateRange | (() => DateRange); }
+export interface DateTimePickerProps extends FieldBaseProps { value?: Date | null; defaultValue?: Date | null; onValueChange?: (value: Date | null) => void; withSeconds?: boolean; hour12?: boolean; minuteStep?: number; minValue?: Date; maxValue?: Date; isDateUnavailable?: (date: Date) => boolean; locale?: string; formatOptions?: Intl.DateTimeFormatOptions; placeholder?: string; clearable?: boolean; open?: boolean; onOpenChange?: (open: boolean) => void; name?: string; id?: string; className?: string; }
+export interface DescriptionsItem { key?: string; label: React.ReactNode; children: React.ReactNode; span?: number; }
+export interface DescriptionsProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> { items: DescriptionsItem[]; title?: React.ReactNode; extra?: React.ReactNode; columns?: 1 | 2 | 3 | 4; layout?: "horizontal" | "vertical"; bordered?: boolean; size?: "sm" | "md" | "lg"; classNames?: Partial<Record<DescriptionsSlot, string>>; }
+export interface DividerProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> { children?: React.ReactNode; orientation?: DividerOrientation; variant?: DividerVariant; labelPlacement?: DividerLabelPlacement; classNames?: Partial<Record<DividerSlot, string>>; }
+export interface DonutChartProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "color"> { data: DonutSlice[]; size?: number; thickness?: number; label?: React.ReactNode; sublabel?: React.ReactNode; legend?: "right" | "bottom" | "none"; format?: (v: number) => string; "aria-label": string; variant?: "donut" | "pie" | "semi"; palette?: ChartPalette; animate?: boolean; }
+export interface DonutSlice { name: string; value: number; color?: ChartColor; }
+export interface DrawerFormProps extends Pick< DrawerProps, "open" | "title" | "size" | "placement" | "className" > { children: React.ReactNode; onOpenChange: (open: boolean) => void; onSave: (values: FormValues) => Promise<FormErrors | void> | FormErrors | void; labels?: Partial<Record<"save" | "cancel" | "discard" | "error", string>>; }
+export interface DrawerProps { open?: boolean; onClose: () => void; title?: React.ReactNode; children?: React.ReactNode; footer?: React.ReactNode; placement?: DrawerPlacement; size?: DrawerSize; backdrop?: DrawerBackdrop; closeOnOverlayClick?: boolean; closeOnEscape?: boolean; showCloseButton?: boolean; "aria-label"?: string; className?: string; classNames?: Partial<Record<DrawerSlot, string>>; }
+export interface DropdownAction { key: string; label: React.ReactNode; description?: React.ReactNode; icon?: React.ReactNode; shortcut?: string; color?: "default" | "danger"; disabled?: boolean; textValue?: string; }
+export interface DropdownDivider { type: "divider"; key?: string; }
+export interface DropdownProps { children: React.ReactElement; items: DropdownItem[]; onAction?: (key: string) => void; selectionMode?: DropdownSelectionMode; selectedKeys?: string[]; defaultSelectedKeys?: string[]; onSelectionChange?: (keys: string[]) => void; closeOnSelect?: boolean; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; placement?: DropdownPlacement; offset?: number; disabled?: boolean; "aria-label"?: string; className?: string; classNames?: Partial<Record<DropdownSlot, string>>; }
+export interface DropdownSection { type: "section"; key: string; title: React.ReactNode; items: Array<DropdownAction | DropdownDivider>; }
+export interface DropzoneProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onDrop"> { onDrop: (files: File[]) => void; onReject?: (rejections: FileRejection[]) => void; accept?: string; multiple?: boolean; maxSize?: number; maxFiles?: number; disabled?: boolean; fullScreen?: boolean; fullScreenText?: React.ReactNode; children?: React.ReactNode; loading?: boolean; }
+export interface EditableProps extends Omit< React.HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue" | "onSubmit" > { value?: string; defaultValue?: string; onSave?: (value: string) => Promise<void>; saveErrorLabel?: string; onValueChange?: (value: string) => void; onCancel?: (previous: string) => void; onEditingChange?: (editing: boolean) => void; placeholder?: string; multiline?: boolean; submitOnBlur?: boolean; controls?: boolean; defaultEditing?: boolean; disabled?: boolean; size?: SbSize; "aria-label"?: string; }
+export interface EmptyProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> { image?: React.ReactNode; preset?: EmptyPreset; title?: React.ReactNode; description?: React.ReactNode; children?: React.ReactNode; size?: EmptySize; classNames?: Partial<Record<EmptySlot, string>>; }
+export interface ErrorBoundaryProps { children: React.ReactNode; fallback?: React.ReactNode | ((p: ErrorFallbackProps) => React.ReactNode); onError?: (error: Error, info: React.ErrorInfo) => void; onReset?: () => void; resetKeys?: unknown[]; }
+export interface ErrorFallbackProps { error: Error; reset: () => void; }
+export interface EventCalendarProps extends Omit< React.HTMLAttributes<HTMLDivElement>, "onSelect" | "defaultValue" | "onChange" > { events?: CalendarEvent[]; month?: Date; defaultMonth?: Date; onMonthChange?: (month: Date) => void; value?: Date | null; defaultValue?: Date | null; onValueChange?: (date: Date) => void; onEventClick?: (event: CalendarEvent) => void; maxEvents?: number; renderCell?: (date: Date) => React.ReactNode; locale?: string; firstDayOfWeek?: number; classNames?: Partial<Record<EventCalendarSlot, string>>; }
+export interface FieldsetProps extends Omit< React.FieldsetHTMLAttributes<HTMLFieldSetElement>, "title" > { legend?: React.ReactNode; description?: React.ReactNode; variant?: "bordered" | "plain" | "filled"; gap?: "sm" | "md" | "lg"; classNames?: Partial<Record<"base" | "legend" | "description" | "content", string>>; }
+export interface FileButtonProps { children: | ((p: { open: () => void }) => React.ReactNode) | React.ReactElement<{ onClick?: React.MouseEventHandler }>; onChange: (files: File[]) => void; accept?: string; multiple?: boolean; capture?: "user" | "environment"; disabled?: boolean; name?: string; }
+export interface FileRejection { file: File; reason: "type" | "size" | "count"; }
+export interface FilterBarProps { fields: readonly FilterField[]; value: DataFilters; onChange: (next: DataFilters) => void; labels?: Partial<Record<"filters" | "apply" | "cancel" | "clear", string>>; className?: string; }
+export interface FlexProps extends React.HTMLAttributes<HTMLElement> { vertical?: boolean; gap?: Space; rowGap?: Space; columnGap?: Space; align?: FlexAlign; justify?: FlexJustify; wrap?: boolean | "reverse"; reverse?: boolean; inline?: boolean; as?: React.ElementType; }
+export interface FloatButtonGroupProps extends React.HTMLAttributes<HTMLDivElement> { position?: FloatPosition; offset?: [number, number]; trigger?: boolean; triggerIcon?: React.ReactNode; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; color?: SbColor; triggerLabel?: string; }
+export interface FloatButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> { icon?: React.ReactNode; description?: React.ReactNode; color?: SbColor; shape?: "circle" | "square"; extended?: boolean; position?: FloatPosition; offset?: [number, number]; badge?: React.ReactNode; href?: string; }
+export interface FocusTrapProps extends React.HTMLAttributes<HTMLDivElement> { active?: boolean; children: React.ReactNode; }
+export interface FormBuilderProps { steps: readonly BuilderStep[]; defaultValues?: Record<string, string>; onSave: (data: Record<string, string>) => Promise<void | FormErrors> | void | FormErrors; className?: string; labels?: Partial<Record<"next" | "back" | "submit" | "error", string>>; }
+export interface FormProps extends Omit< React.FormHTMLAttributes<HTMLFormElement>, "onSubmit" | "onReset" > { children: React.ReactNode; onSubmit?: (values: FormValues, event: React.FormEvent<HTMLFormElement>) => unknown; validate?: (values: FormValues) => FormErrors | void | Promise<FormErrors | void>; validationErrors?: FormErrors; onReset?: (event: React.FormEvent<HTMLFormElement>) => void; }
+export interface FunnelChartProps extends ChartOptions { stages: readonly { name: string; value: number; color?: ChartColor }[]; }
+export interface GaugeChartProps extends ChartOptions { value: number; min?: number; max?: number; target?: number; color?: ChartColor; }
+export interface GridItemProps extends React.HTMLAttributes<HTMLElement> { span?: Responsive<number | "full">; offset?: Responsive<number>; as?: React.ElementType; }
+export interface GridProps extends React.HTMLAttributes<HTMLElement> { cols?: Responsive<number>; minChildWidth?: string | number; gap?: Space; rowGap?: Space; columnGap?: Space; align?: FlexAlign; as?: React.ElementType; }
+export interface HeadingProps extends Omit<React.HTMLAttributes<HTMLHeadingElement>, "color"> { level?: HeadingLevel; size?: HeadingLevel; weight?: TextWeight; color?: TextColor; align?: TextAlign; truncate?: boolean; lineClamp?: number; }
+export interface HeatmapProps extends ChartOptions { columns: readonly string[]; rows: readonly { name: string; values: readonly (number | null)[] }[]; color?: ChartColor; }
+export interface HighlightProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, "children"> { children: string; highlight: string | string[]; color?: Color; markClassName?: string; }
+export interface HoverCardProps { children: React.ReactElement; content: React.ReactNode; placement?: PopoverPlacement; closeDelay?: number; showArrow?: boolean; open?: boolean; onOpenChange?: (open: boolean) => void; className?: string; "aria-label"?: string; }
+export interface ImageGroupProps extends React.HTMLAttributes<HTMLDivElement> { children: React.ReactNode; loop?: boolean; }
+export interface ImageProps extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, "placeholder"> { src: string; alt: string; fallback?: string | React.ReactNode; preview?: boolean; previewSrc?: string; caption?: React.ReactNode; placeholder?: boolean; radius?: "none" | "sm" | "md" | "lg" | "xl" | "full"; fit?: "cover" | "contain" | "fill" | "none" | "scale-down"; wrapperClassName?: string; }
+export interface InfiniteScrollProps extends React.HTMLAttributes<HTMLDivElement> { children: React.ReactNode; onLoadMore: () => unknown; hasMore: boolean; threshold?: number; root?: () => Element | null; loader?: React.ReactNode; endMessage?: React.ReactNode; loadMoreText?: string; errorMessage?: React.ReactNode; }
+export interface InputAddonProps extends React.HTMLAttributes<HTMLSpanElement> { size?: SbSize; }
+export interface InputGroupProps extends React.HTMLAttributes<HTMLDivElement> { size?: SbSize; }
+export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> { variant?: InputVariant; size?: InputSize; color?: InputColor; radius?: InputRadius; label?: string; description?: string; errorMessage?: string; invalid?: boolean; required?: boolean; disabled?: boolean; readOnly?: boolean; startContent?: React.ReactNode; endContent?: React.ReactNode; fullWidth?: boolean; clearable?: boolean; showPasswordToggle?: boolean; showCharCount?: boolean; onValueChange?: (value: string) => void; onClear?: () => void; classNames?: Partial<Record<InputSlot, string>>; }
+export interface KanbanCard { id: string; column: string; title: string; description?: React.ReactNode; disabled?: boolean; }
+export interface KanbanProps { columns: readonly { key: string; title: string }[]; cards: readonly KanbanCard[]; onMove: (id: string, column: string) => void; className?: string; moveLabel?: string; renderCard?: (card: KanbanCard) => React.ReactNode; }
+export interface KbdProps extends React.HTMLAttributes<HTMLElement> { keys?: string[]; size?: SbSize; }
+export interface LightboxImage { src: string; alt?: string; caption?: React.ReactNode; }
+export interface LightboxProps { images: LightboxImage[]; open: boolean; onOpenChange: (open: boolean) => void; index?: number; defaultIndex?: number; onIndexChange?: (index: number) => void; loop?: boolean; className?: string; }
+export interface LinkProps extends Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "color"> { color?: SbColor | "foreground" | "inherit"; underline?: "hover" | "always" | "none"; size?: TextSize; weight?: TextWeight; external?: boolean; hideExternalIcon?: boolean; disabled?: boolean; as?: React.ElementType; }
+export interface ListItemProps extends React.LiHTMLAttributes<HTMLLIElement> { icon?: React.ReactNode; }
+export interface ListOption { value: string; label: string; description?: string; icon?: React.ReactNode; disabled?: boolean; group?: string; }
+export interface ListProps extends React.HTMLAttributes<HTMLUListElement | HTMLOListElement> { ordered?: boolean; marker?: "disc" | "circle" | "square" | "decimal" | "alpha" | "roman" | "none"; icon?: React.ReactNode; spacing?: Space; start?: number; }
+export interface LoadingOverlayProps extends React.HTMLAttributes<HTMLDivElement> { visible: boolean; label?: string; showLabel?: boolean; blur?: boolean; fixed?: boolean; loader?: React.ReactNode; zIndex?: number; }
+export interface MarkProps extends Omit<React.HTMLAttributes<HTMLElement>, "color"> { color?: SbColor; }
+export interface MarqueeProps extends React.HTMLAttributes<HTMLDivElement> { children: React.ReactNode; duration?: number; reverse?: boolean; vertical?: boolean; pauseOnHover?: boolean; fade?: boolean; gap?: string; repeat?: number; }
+export interface MasonryProps extends React.HTMLAttributes<HTMLDivElement> { children: React.ReactNode; columns?: number | Record<number, number>; gap?: number; }
+export interface MentionsProps extends Omit< React.TextareaHTMLAttributes<HTMLTextAreaElement>, "size" | "color" | "value" | "defaultValue" | "onChange" >, FieldBaseProps { options?: ListOptionInput[]; optionsFor?: (trigger: string, query: string) => ListOptionInput[]; value?: string; defaultValue?: string; onValueChange?: (value: string) => void; triggers?: string[]; onSearch?: (query: string, trigger: string) => void; onInsert?: (option: ListOption, trigger: string) => void; loading?: boolean; emptyText?: React.ReactNode; rows?: number; classNames?: Partial< Record<"base" | "label" | "field" | "textarea" | "listbox" | "helper", string> >; }
+export interface MenuGroup { type: "group"; key: string; title: React.ReactNode; items: MenuItem[]; }
+export interface MenuItem { key: string; label: React.ReactNode; icon?: React.ReactNode; href?: string; end?: React.ReactNode; disabled?: boolean; children?: MenuItem[]; }
+export interface MenuProps extends Omit<React.HTMLAttributes<HTMLElement>, "onSelect"> { items: MenuEntry[]; selectedKey?: string; defaultSelectedKey?: string; onSelectedKeyChange?: (key: string) => void; openKeys?: string[]; defaultOpenKeys?: string[]; onOpenKeysChange?: (keys: string[]) => void; collapsed?: boolean; color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"; variant?: "light" | "filled" | "subtle"; renderLink?: (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => React.ReactNode; "aria-label"?: string; }
+export interface MenubarMenu { key: string; label: React.ReactNode; items: DropdownItem[]; disabled?: boolean; }
+export interface MenubarProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onSelect"> { menus: MenubarMenu[]; onAction?: (menuKey: string, itemKey: string) => void; "aria-label"?: string; }
+export interface MessageConfig { key?: string | number; text?: string; description?: string; type?: "success" | "error" | "info" | "warning" | "loading"; variant?: "default" | "solid" | "minimal" | "outlined" | "ghost"; duration?: number; position?: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top" | "bottom"; closable?: boolean; size?: "sm" | "md" | "lg"; showIcon?: boolean; radius?: "none" | "sm" | "md" | "lg" | "xl" | "full"; maxCount?: number; pauseOnHover?: boolean; showProgress?: boolean; action?: { label: string; onClick: () => void; }; onClose?: () => void; persistent?: boolean; classNames?: import("./Message").MessageProps["classNames"]; className?: string; priority?: "low" | "normal" | "high"; stack?: boolean; }
+export interface MessageProps { classNames?: Partial<Record<MessageSlot, string>>; id: number; text?: string; description?: string; type: "success" | "error" | "info" | "warning" | "loading"; variant?: "default" | "solid" | "minimal" | "outlined" | "ghost"; duration?: number; onClose: () => void; onDismiss?: () => void; closable?: boolean; size?: "sm" | "md" | "lg"; className?: string; style?: React.CSSProperties; position?: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top" | "bottom"; showIcon?: boolean; radius?: "none" | "sm" | "md" | "lg" | "xl" | "full"; pauseOnHover?: boolean; showProgress?: boolean; action?: { label: string; onClick: () => void; }; persistent?: boolean; maxCount?: number; priority?: "low" | "normal" | "high"; }
+export interface MeterProps extends React.HTMLAttributes<HTMLDivElement> { value: number; minValue?: number; maxValue?: number; label?: React.ReactNode; showValue?: boolean; low?: number; high?: number; optimum?: "low" | "middle" | "high"; color?: "default" | "primary" | "success" | "warning" | "danger"; size?: "sm" | "md" | "lg"; formatOptions?: Intl.NumberFormatOptions; valueLabel?: React.ReactNode; }
+export interface ModalProps { className?: string; classNames?: Partial<Record<ModalSlot, string>>; open?: boolean; onClose: () => void; title?: React.ReactNode; children: React.ReactNode; footer?: React.ReactNode; size?: "sm" | "md" | "lg" | "xl"; closeOnOverlayClick?: boolean; closeOnEscape?: boolean; showCloseButton?: boolean; placement?: "center" | "top"; scrollBehavior?: "inside" | "outside"; backdrop?: "blur" | "opaque" | "transparent"; }
+export interface NavLinkProps extends Omit< React.AnchorHTMLAttributes<HTMLAnchorElement>, "children" > { label: React.ReactNode; description?: React.ReactNode; href?: string; active?: boolean; icon?: React.ReactNode; end?: React.ReactNode; color?: Color; variant?: "light" | "filled" | "subtle"; disabled?: boolean; children?: React.ReactNode; defaultOpen?: boolean; open?: boolean; onOpenChange?: (open: boolean) => void; compact?: boolean; renderLink?: (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => React.ReactNode; }
+export interface NavbarLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> { active?: boolean; }
+export interface NavbarProps extends React.HTMLAttributes<HTMLElement> { brand?: React.ReactNode; children?: React.ReactNode; end?: React.ReactNode; menu?: React.ReactNode; menuOpen?: boolean; onMenuOpenChange?: (open: boolean) => void; sticky?: boolean; blurred?: boolean; hideOnScroll?: boolean; bordered?: boolean; maxWidth?: "sm" | "md" | "lg" | "xl" | "2xl" | "full"; classNames?: Partial<Record<NavbarSlot, string>>; }
+export interface NotificationConfig { placement?: NotificationPlacement; duration?: number; maxCount?: number; }
+export interface NotificationOptions { key?: string; title: React.ReactNode; description?: React.ReactNode; type?: NotificationType; icon?: React.ReactNode; action?: React.ReactNode; duration?: number; placement?: NotificationPlacement; closable?: boolean; onClose?: () => void; className?: string; classNames?: Partial<Record<NotificationSlot, string>>; }
+export interface NumberFormatterProps extends Omit< React.HTMLAttributes<HTMLSpanElement>, "prefix" > { value: number | bigint | null | undefined; locale?: string; currency?: string; notation?: "standard" | "compact" | "scientific" | "engineering"; percent?: boolean; decimals?: number; signDisplay?: "auto" | "always" | "exceptZero" | "never"; prefix?: React.ReactNode; suffix?: React.ReactNode; fallback?: React.ReactNode; formatOptions?: Intl.NumberFormatOptions; }
+export interface NumberInputProps extends Omit< React.InputHTMLAttributes<HTMLInputElement>, "size" | "value" | "defaultValue" | "onChange" | "type" | "min" | "max" | "step" > { value?: number | null; defaultValue?: number | null; onValueChange?: (value: number | null) => void; min?: number; max?: number; step?: number; precision?: number; formatOptions?: Intl.NumberFormatOptions; locale?: string; label?: React.ReactNode; description?: React.ReactNode; errorMessage?: React.ReactNode; invalid?: boolean; disabled?: boolean; readOnly?: boolean; required?: boolean; hideStepper?: boolean; startContent?: React.ReactNode; endContent?: React.ReactNode; variant?: NumberInputVariant; size?: NumberInputSize; radius?: NumberInputRadius; classNames?: Partial<Record<NumberInputSlot, string>>; }
+export interface OverlayProps extends React.HTMLAttributes<HTMLDivElement> { fixed?: boolean; opacity?: number; blur?: number; color?: string; gradient?: string; zIndex?: number; center?: boolean; children?: React.ReactNode; }
+export interface PaginationProps { total: number; page?: number; defaultPage?: number; onChange?: (page: number) => void; siblings?: number; boundaries?: number; showControls?: boolean; compact?: boolean; variant?: PaginationVariant; color?: PaginationColor; size?: PaginationSize; radius?: PaginationRadius; disabled?: boolean; "aria-label"?: string; className?: string; classNames?: Partial<Record<PaginationSlot, string>>; }
+export interface PillGroupProps extends React.HTMLAttributes<HTMLDivElement> { children: React.ReactNode; gap?: "xs" | "sm" | "md"; }
+export interface PillProps extends React.HTMLAttributes<HTMLSpanElement> { children: React.ReactNode; color?: Color; size?: "sm" | "md" | "lg"; onRemove?: () => void; removeLabel?: string; disabled?: boolean; }
+export interface PinInputProps extends Omit< React.HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue" | "color" > { length?: number; value?: string; defaultValue?: string; onValueChange?: (value: string) => void; onComplete?: (value: string) => void; type?: "numeric" | "alphanumeric"; mask?: boolean; groupSize?: number; label?: React.ReactNode; description?: React.ReactNode; errorMessage?: React.ReactNode; invalid?: boolean; disabled?: boolean; required?: boolean; autoFocus?: boolean; size?: SbSize; variant?: FieldVariant; color?: FieldColor; radius?: FieldRadius; name?: string; placeholder?: string; }
+export interface PopconfirmProps { children: React.ReactElement; title: React.ReactNode; description?: React.ReactNode; onConfirm?: () => unknown; onCancel?: () => void; confirmText?: string; cancelText?: string; confirmColor?: ButtonColor; showIcon?: boolean; placement?: PopoverPlacement; disabled?: boolean; open?: boolean; onOpenChange?: (open: boolean) => void; }
+export interface PopoverProps { children: React.ReactElement; content: React.ReactNode; title?: React.ReactNode; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; placement?: PopoverPlacement; offset?: number; trigger?: PopoverTrigger; closeDelay?: number; radius?: PopoverRadius; showArrow?: boolean; disabled?: boolean; "aria-label"?: string; className?: string; classNames?: Partial<Record<PopoverSlot, string>>; }
+export interface PortalProps { children: React.ReactNode; target?: HTMLElement | string | null; disabled?: boolean; }
+export interface QRCodeProps extends Omit<React.SVGAttributes<SVGSVGElement>, "children"> { value: string; size?: number; level?: QrLevel; margin?: number; color?: string; bgColor?: string; icon?: string; iconSize?: number; "aria-label"?: string; }
+export interface RadarChartProps extends ChartOptions { labels: readonly string[]; series: readonly { name: string; color?: ChartColor; values: readonly number[] }[]; max?: number; legend?: boolean; }
+export interface RadioCardProps extends Omit< React.InputHTMLAttributes<HTMLInputElement>, "type" | "size" | "color" | "title" > { value: string; title: React.ReactNode; description?: React.ReactNode; icon?: React.ReactNode; addon?: React.ReactNode; color?: SbColor; indicator?: "start" | "end" | "none"; classNames?: Partial<Record<"base" | "title" | "description" | "indicator", string>>; }
+export interface RadioGroupOption { value: string; label: React.ReactNode; description?: string; disabled?: boolean; }
+export interface RatingProps extends Omit< React.HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue" | "color" > { value?: number; defaultValue?: number; onValueChange?: (value: number) => void; count?: number; allowHalf?: boolean; allowClear?: boolean; readOnly?: boolean; disabled?: boolean; size?: SbSize; color?: SbColor | "warning"; icon?: React.ReactNode; labels?: string[]; name?: string; "aria-label"?: string; }
+export interface RelativeTimeProps extends Omit< React.TimeHTMLAttributes<HTMLTimeElement>, "dateTime" | "style" > { date: Date | number | string; locale?: string; format?: "long" | "short" | "narrow"; style?: React.CSSProperties; numeric?: "auto" | "always"; live?: boolean; showTitle?: boolean; }
+export interface ResultProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> { status?: ResultStatus; title?: React.ReactNode; description?: React.ReactNode; icon?: React.ReactNode; extra?: React.ReactNode; children?: React.ReactNode; classNames?: Partial<Record<ResultSlot, string>>; }
+export interface RingProgressProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> { sections: RingSection[]; size?: number; thickness?: number; label?: React.ReactNode; "aria-label"?: string; }
+export interface RingSection { value: number; color: Color | string; label?: string; }
+export interface SavedViewsProps { views: Record<string, TableView>; current: TableView; onChange: (views: Record<string, TableView>) => void; onApply: (view: TableView) => void; label?: string; saveLabel?: string; className?: string; }
+export interface ScatterChartProps extends ChartOptions, RangeOptions { series: readonly { name: string; color?: ChartColor; points: readonly ScatterPoint[] }[]; legend?: boolean; }
+export interface ScatterPoint { x: number; y: number; label?: string; }
+export interface ScheduleEvent { id: string; title: string; start: Date; end: Date; description?: React.ReactNode; }
+export interface SchedulerProps { date: Date; onDateChange: (date: Date) => void; events: readonly ScheduleEvent[]; onEventClick?: (event: ScheduleEvent) => void; locale?: string; emptyContent?: React.ReactNode; className?: string; labels?: Partial<Record<"today" | "previous" | "next", string>>; }
+export interface ScrollAreaProps extends React.HTMLAttributes<HTMLDivElement> { maxHeight?: number | string; orientation?: "vertical" | "horizontal" | "both"; scrollbar?: "hover" | "always" | "hidden"; fade?: boolean; "aria-label"?: string; onReachEdge?: (edge: "top" | "bottom" | "start" | "end") => void; classNames?: Partial<Record<ScrollAreaSlot, string>>; }
+export interface SearchInputProps extends Omit<InputProps, "type" | "startContent"> { onSearch?: (value: string) => void; searchButton?: boolean | string; loading?: boolean; shortcut?: string; }
+export interface SegmentedControlProps extends Omit< React.HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue" | "color" > { options: (string | SegmentedOption)[]; value?: string; defaultValue?: string; onValueChange?: (value: string) => void; size?: SbSize; color?: SbColor; radius?: "md" | "full"; fullWidth?: boolean; disabled?: boolean; name?: string; }
+export interface SegmentedOption { value: string; label: React.ReactNode; icon?: React.ReactNode; disabled?: boolean; }
+export interface SelectOption { value: string | number; label: string; disabled?: boolean; group?: string; description?: string; icon?: React.ReactNode; }
+export interface SelectProps { classNames?: Partial<Record<SelectSlot, string>>; options: SelectOption[]; value?: string | number | (string | number)[]; defaultValue?: string | number | (string | number)[]; onChange?: (value: string | number | (string | number)[]) => void; placeholder?: string; disabled?: boolean; invalid?: boolean; size?: SbSize; variant?: SelectVariant; color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"; label?: string; description?: string; errorMessage?: string; name?: string; required?: boolean; fullWidth?: boolean; searchable?: boolean; clearable?: boolean; multiple?: boolean; loading?: boolean; maxHeight?: number; dropdownWidth?: "auto" | "full" | number | string; placement?: "bottom" | "top" | "auto"; renderOption?: (option: SelectOption, isSelected: boolean) => React.ReactNode; noOptionsText?: string; className?: string; dropdownClassName?: string; minWidth?: number | string; maxWidth?: number | string; id?: string; "aria-label"?: string; "aria-describedby"?: string; onValueChange?: (value: string | number | (string | number)[]) => void; onOpenChange?: (isOpen: boolean) => void; maxTagCount?: number; native?: boolean; }
+export interface SheetProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> { open: boolean; onOpenChange: (open: boolean) => void; title?: React.ReactNode; description?: React.ReactNode; children?: React.ReactNode; footer?: React.ReactNode; maxHeight?: string; closeThreshold?: number; dismissible?: boolean; "aria-label"?: string; }
+export interface SidebarProps extends React.HTMLAttributes<HTMLElement> { header?: React.ReactNode; footer?: React.ReactNode; children?: React.ReactNode; collapsed?: boolean; defaultCollapsed?: boolean; onCollapsedChange?: (collapsed: boolean) => void; collapsible?: boolean; width?: string; collapsedWidth?: string; mobileOpen?: boolean; onMobileOpenChange?: (open: boolean) => void; "aria-label"?: string; classNames?: Partial<Record<SidebarSlot, string>>; }
+export interface SignaturePadHandle { clear: () => void; undo: () => void; isEmpty: () => boolean; toDataURL: (type?: string, quality?: number) => string; }
+export interface SignaturePadProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> { onChange?: (dataUrl: string | null) => void; height?: number; lineWidth?: number; penColor?: string; background?: string; placeholder?: string; showControls?: boolean; allowTyping?: boolean; disabled?: boolean; label?: string; }
+export interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> { loaded?: boolean; lines?: number; animation?: SkeletonAnimation; radius?: SkeletonRadius; label?: string; classNames?: Partial<Record<SkeletonSlot, string>>; }
+export interface SliderMark { value: number; label?: React.ReactNode; }
+export interface SliderProps { value?: SliderValue; defaultValue?: SliderValue; onChange?: (value: SliderValue) => void; onChangeEnd?: (value: SliderValue) => void; min?: number; max?: number; step?: number; label?: React.ReactNode; showValue?: boolean; formatOptions?: Intl.NumberFormatOptions; marks?: SliderMark[]; showSteps?: boolean; showTooltip?: boolean; color?: SliderColor; size?: SliderSize; disabled?: boolean; thumbLabels?: [string, string]; "aria-label"?: string; name?: string; className?: string; classNames?: Partial<Record<SliderSlot, string>>; }
+export interface SortDescriptor { column: string; direction: SortDirection; }
+export interface SortableHandleProps { onPointerDown: (e: React.PointerEvent) => void; onKeyDown: (e: React.KeyboardEvent) => void; "aria-describedby": string; "aria-pressed": boolean; "aria-label": string; role: "button"; tabIndex: 0; style: React.CSSProperties; "data-sortable-handle": number; }
+export interface SortableItemState { index: number; dragging: boolean; handleProps: SortableHandleProps; }
+export interface SortableListProps<T> extends Omit< React.HTMLAttributes<HTMLUListElement>, "children" | "onChange" > { items: T[]; getKey: (item: T) => React.Key; getLabel?: (item: T) => string; onReorder: (items: T[]) => void; children: (item: T, state: SortableItemState) => React.ReactNode; gap?: number; disabled?: boolean; }
+export interface SpaceProps extends React.HTMLAttributes<HTMLDivElement> { size?: SpaceValue; direction?: "horizontal" | "vertical"; align?: FlexAlign; wrap?: boolean; split?: React.ReactNode; }
+export interface SparklineProps extends Omit< React.SVGAttributes<SVGSVGElement>, "color" | "values" | "format" > { data: number[]; width?: number; height?: number; color?: ChartColor; variant?: "area" | "line" | "bar"; curve?: "linear" | "smooth"; animate?: boolean; showLast?: boolean; interactive?: boolean; "aria-label": string; format?: (v: number) => string; }
+export interface SplitterPanelProps extends React.HTMLAttributes<HTMLDivElement> { defaultSize?: number; min?: number; max?: number; }
+export interface SplitterProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> { orientation?: "horizontal" | "vertical"; sizes?: number[]; onSizesChange?: (sizes: number[]) => void; onResizeEnd?: (sizes: number[]) => void; disabled?: boolean; classNames?: Partial<Record<SplitterSlot, string>>; children: React.ReactNode; }
+export interface SpoilerProps extends React.HTMLAttributes<HTMLDivElement> { children: React.ReactNode; maxHeight?: number; showLabel?: React.ReactNode; hideLabel?: React.ReactNode; expanded?: boolean; defaultExpanded?: boolean; onExpandedChange?: (expanded: boolean) => void; duration?: number; }
+export interface StackProps extends React.HTMLAttributes<HTMLElement> { direction?: "vertical" | "horizontal"; gap?: Space; align?: FlexAlign; justify?: FlexJustify; wrap?: boolean; divider?: React.ReactNode; as?: React.ElementType; }
+export interface StatCardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> { label: React.ReactNode; value: React.ReactNode; delta?: number; deltaLabel?: React.ReactNode; invertDelta?: boolean; icon?: React.ReactNode; trend?: number[]; footer?: React.ReactNode; }
+export interface StatisticProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "prefix"> { label?: React.ReactNode; value: number | string; prefix?: React.ReactNode; suffix?: React.ReactNode; precision?: number; locale?: string; formatOptions?: Intl.NumberFormatOptions; trend?: number; trendLabel?: React.ReactNode; invertTrend?: boolean; animate?: boolean; loading?: boolean; size?: "sm" | "md" | "lg"; classNames?: Partial<Record<StatisticSlot, string>>; }
+export interface StepItem { title: React.ReactNode; description?: React.ReactNode; icon?: React.ReactNode; disabled?: boolean; }
+export interface StepperProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> { steps: StepperStep[]; active?: number; defaultActive?: number; onActiveChange?: (index: number) => void; validate?: (index: number) => boolean | Promise<boolean>; onFinish?: () => unknown; completed?: React.ReactNode; orientation?: "horizontal" | "vertical"; allowStepSelect?: boolean; backText?: string; nextText?: string; finishText?: string; }
+export interface StepperStep { title: React.ReactNode; description?: React.ReactNode; content: React.ReactNode; }
+export interface StepsProps { items: StepItem[]; current?: number; defaultCurrent?: number; onChange?: (index: number) => void; status?: "process" | "error" | "finish"; orientation?: "horizontal" | "vertical"; size?: "sm" | "md"; "aria-label"?: string; className?: string; classNames?: Partial<Record<StepsSlot, string>>; }
+export interface SwitchProps extends Omit< React.InputHTMLAttributes<HTMLInputElement>, "size" | "type" | "color" | "children" > { children?: React.ReactNode; description?: React.ReactNode; checked?: boolean; defaultChecked?: boolean; onValueChange?: (selected: boolean) => void; color?: SwitchColor; size?: SwitchSize; disabled?: boolean; loading?: boolean; thumbIcon?: React.ReactNode | ((selected: boolean) => React.ReactNode); startContent?: React.ReactNode; endContent?: React.ReactNode; classNames?: Partial<Record<SwitchSlot, string>>; }
+export interface TabProps { id: string; title: React.ReactNode; children?: React.ReactNode; disabled?: boolean; "aria-label"?: string; }
+export interface TableColumn<T> { key: string; title: React.ReactNode; dataIndex?: keyof T; render?: (row: T, index: number) => React.ReactNode; sortable?: boolean; sorter?: (a: T, b: T) => number; align?: "start" | "center" | "end"; width?: number | string; pinned?: boolean; }
+export interface TableProps<T> { columns: TableColumn<T>[]; data: T[]; rowKey?: keyof T | ((row: T) => string); "aria-label"?: string; caption?: React.ReactNode; sortDescriptor?: SortDescriptor | null; defaultSortDescriptor?: SortDescriptor | null; onSortChange?: (sort: SortDescriptor) => void; manualSort?: boolean; selectionMode?: "none" | "single" | "multiple"; selectedKeys?: string[]; defaultSelectedKeys?: string[]; onSelectionChange?: (keys: string[]) => void; disabledKeys?: string[]; onRowAction?: (key: string, row: T) => void; loading?: boolean; emptyContent?: React.ReactNode; striped?: boolean; compact?: boolean; stickyHeader?: boolean; removeWrapper?: boolean; className?: string; classNames?: Partial<Record<TableSlot, string>>; }
+export interface TableView { filters: DataFilters; layout?: ColumnLayout; }
+export interface TabsProps { children: React.ReactNode; selectedKey?: string; defaultSelectedKey?: string; onSelectionChange?: (key: string) => void; variant?: TabsVariant; color?: TabsColor; size?: TabsSize; radius?: TabsRadius; placement?: TabsPlacement; fullWidth?: boolean; disabled?: boolean; keyboardActivation?: "automatic" | "manual"; keepMounted?: boolean; "aria-label"?: string; className?: string; classNames?: Partial<Record<TabsSlot, string>>; }
+export interface TagsInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "color" | "value" | "defaultValue">, FieldBaseProps { value?: string[]; defaultValue?: string[]; onValueChange?: (value: string[]) => void; max?: number; separators?: string[]; allowDuplicates?: boolean; validate?: (tag: string, tags: string[]) => boolean | string; addOnBlur?: boolean; clearable?: boolean; classNames?: Partial<Record<"base" | "label" | "field" | "tag" | "input" | "helper", string>>; }
+export interface TextProps extends Omit<React.HTMLAttributes<HTMLElement>, "color"> { as?: React.ElementType; size?: TextSize; weight?: TextWeight; color?: TextColor; align?: TextAlign; truncate?: boolean; lineClamp?: number; copyable?: boolean | string; italic?: boolean; mono?: boolean; }
+export interface TextareaProps extends Omit< React.TextareaHTMLAttributes<HTMLTextAreaElement>, "size" > { variant?: TextareaVariant; size?: TextareaSize; color?: TextareaColor; radius?: TextareaRadius; label?: React.ReactNode; description?: React.ReactNode; errorMessage?: React.ReactNode; clearable?: boolean; onClear?: () => void; invalid?: boolean; required?: boolean; disabled?: boolean; readOnly?: boolean; fullWidth?: boolean; resize?: "none" | "vertical" | "horizontal" | "both"; maxLength?: number; showCharCount?: boolean; minRows?: number; maxRows?: number; onValueChange?: (value: string) => void; classNames?: Partial<Record<TextareaSlot, string>>; }
+export interface ThemeOptions extends Partial<Record<ThemeColor, string>> { foreground?: Partial<Record<ThemeColor, string>>; radius?: ThemeRadius; fontFamily?: string; mode?: ThemeMode; target?: HTMLElement; }
+export interface ThemeToggleProps extends Omit< React.ButtonHTMLAttributes<HTMLButtonElement>, "onChange" > { mode?: ThemeToggleMode; onModeChange?: (mode: ThemeToggleMode) => void; storageKey?: string | false; viewTransition?: boolean; size?: "sm" | "md" | "lg"; }
+export interface TimePickerProps extends FieldBaseProps { value?: string | null; defaultValue?: string | null; onValueChange?: (value: string | null) => void; withSeconds?: boolean; hour12?: boolean; minuteStep?: number; minTime?: string; maxTime?: string; placeholder?: string; clearable?: boolean; showNow?: boolean; open?: boolean; onOpenChange?: (open: boolean) => void; name?: string; id?: string; className?: string; }
+export interface TimelineItem { key?: string; title?: React.ReactNode; children?: React.ReactNode; time?: React.ReactNode; color?: Color; icon?: React.ReactNode; pending?: boolean; }
+export interface TimelineProps extends React.HTMLAttributes<HTMLOListElement> { items: TimelineItem[]; mode?: "left" | "right" | "alternate"; reverse?: boolean; dashed?: boolean; classNames?: Partial<Record<TimelineSlot, string>>; }
+export interface ToggleGroupItemProps extends Omit< React.ButtonHTMLAttributes<HTMLButtonElement>, "value" > { value: string; iconOnly?: boolean; }
+export interface ToggleGroupMultipleProps extends Common { type: "multiple"; value?: string[]; defaultValue?: string[]; onValueChange?: (value: string[]) => void; }
+export interface ToggleGroupSingleProps extends Common { type?: "single"; value?: string | null; defaultValue?: string | null; onValueChange?: (value: string | null) => void; required?: boolean; }
+export interface ToggleProps extends Omit< React.ButtonHTMLAttributes<HTMLButtonElement>, "onChange" | "color" > { pressed?: boolean; defaultPressed?: boolean; onPressedChange?: (pressed: boolean) => void; variant?: ToggleVariant; color?: SbColor; size?: SbSize; iconOnly?: boolean; }
+export interface ToolbarProps extends React.HTMLAttributes<HTMLDivElement> { "aria-label": string; orientation?: "horizontal" | "vertical"; loop?: boolean; children: React.ReactNode; }
+export interface TourProps { steps: TourStep[]; open: boolean; onOpenChange: (open: boolean) => void; current?: number; defaultCurrent?: number; onCurrentChange?: (index: number) => void; onFinish?: () => void; padding?: number; interactive?: boolean; nextText?: string; backText?: string; finishText?: string; skipText?: string; className?: string; }
+export interface TourStep { target?: string | React.RefObject<HTMLElement | null> | (() => Element | null); title: React.ReactNode; description?: React.ReactNode; placement?: FloatingPlacement; }
+export interface TransferProps extends Omit< React.HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue" > { options: ListOptionInput[]; value?: string[]; defaultValue?: string[]; onValueChange?: (value: string[]) => void; titles?: [React.ReactNode, React.ReactNode]; searchable?: boolean; filter?: (option: ListOption, query: string) => boolean; height?: number; disabled?: boolean; renderItem?: (option: ListOption) => React.ReactNode; name?: string; }
+export interface TransitionProps { show: boolean; transition?: "fade" | "scale" | "slide-up" | "slide-down" | "slide-left" | "slide-right" | "pop"; duration?: number; keepMounted?: boolean; children: React.ReactElement<{ style?: React.CSSProperties; hidden?: boolean }>; }
+export interface TreeNode { key: string; label: React.ReactNode; children?: TreeNode[]; icon?: React.ReactNode; disabled?: boolean; textValue?: string; }
+export interface TreeProps { data: TreeNode[]; expandedKeys?: string[]; defaultExpandedKeys?: string[]; onExpandedChange?: (keys: string[]) => void; selectionMode?: "none" | "single" | "multiple"; selectedKeys?: string[]; defaultSelectedKeys?: string[]; onSelectionChange?: (keys: string[]) => void; checkable?: boolean; selectBranches?: boolean; expandAction?: "click" | "doubleClick" | false; checkedKeys?: string[]; defaultCheckedKeys?: string[]; onCheckedChange?: (keys: string[]) => void; onAction?: (key: string) => void; "aria-label"?: string; "aria-labelledby"?: string; className?: string; classNames?: Partial<Record<TreeSlot, string>>; }
+export interface TreeSelectMultipleProps extends Common { multiple: true; value?: string[]; defaultValue?: string[]; onValueChange?: (value: string[]) => void; }
+export interface TreeSelectSingleProps extends Common { multiple?: false; value?: string | null; defaultValue?: string | null; onValueChange?: (value: string | null) => void; }
+export interface TruncateProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, "children"> { children: string; position?: "end" | "middle" | "start"; lines?: number; endChars?: number; showTitle?: boolean; }
+export interface UploadContext { onProgress: (percent: number) => void; signal: AbortSignal; }
+export interface UploadFile { id: string; name: string; size: number; type: string; status: UploadStatus; progress?: number; error?: string; url?: string; file?: File; }
+export interface UploadProps { fileList?: UploadFile[]; defaultFileList?: UploadFile[]; onChange?: (files: UploadFile[]) => void; upload?: (file: File, ctx: UploadContext) => Promise<string | void>; accept?: string; multiple?: boolean; maxSize?: number; maxCount?: number; validate?: (file: File) => string | null | undefined; variant?: "dropzone" | "button"; label?: React.ReactNode; description?: React.ReactNode; listType?: "text" | "picture"; hideList?: boolean; disabled?: boolean; name?: string; className?: string; classNames?: Partial<Record<UploadSlot, string>>; }
+export interface VirtualListHandle { scrollToIndex: (index: number, align?: "start" | "center" | "end") => void; element: HTMLDivElement | null; }
+export interface VirtualListProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> { count: number; children: (index: number) => React.ReactNode; itemHeight?: number | ((index: number) => number); height?: number | string; overscan?: number; getKey?: (index: number) => React.Key; gap?: number; onEndReached?: () => void; }
+export interface VisuallyHiddenProps extends React.AnchorHTMLAttributes<HTMLElement> { focusable?: boolean; as?: React.ElementType; }
+export interface WatermarkProps extends Omit< React.HTMLAttributes<HTMLDivElement>, "content" | "color" > { content?: string | string[]; image?: string; rotate?: number; gap?: [number, number]; size?: [number, number]; fontSize?: number; color?: string; opacity?: number; zIndex?: number; children?: React.ReactNode; }
+export matchHotkey
+export message
+export notification
+export paginationRange
+export rangePresets
+export resetTheme
+export setTheme
+export sortFiles
+export type AccordionSelectionMode = "single" | "multiple";
+export type AccordionSlot = "base" | "item" | "heading" | "trigger" | "title" | "subtitle" | "indicator" | "content";
+export type AccordionVariant = "light" | "outlined" | "splitted" | "shadow";
+export type AlertColor = SbColor;
+export type AlertRadius = "none" | "sm" | "md" | "lg";
+export type AlertSlot = "base" | "icon" | "title" | "description" | "action" | "closeButton";
+export type AlertVariant = "flat" | "solid" | "outlined";
+export type AppShellSlot = "base" | "header" | "sidebar" | "main" | "aside" | "footer" | "backdrop";
+export type AutocompleteProps = Omit<ComboboxProps, "allowCustomValue">;
+export type AvatarColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
+export type AvatarRadius = "none" | "sm" | "md" | "lg" | "full";
+export type AvatarSize = "sm" | "md" | "lg";
+export type AvatarSlot = "base" | "img" | "fallback";
+export type BadgeColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
+export type BadgePlacement = "top-right" | "top-left" | "bottom-right" | "bottom-left";
+export type BadgeRadius = "none" | "sm" | "md" | "lg" | "full";
+export type BadgeSize = "sm" | "md" | "lg";
+export type BadgeSlot = "base" | "badge";
+export type BadgeVariant = "solid" | "flat" | "faded" | "shadow" | "outlined";
+export type BannerSlot = "base" | "icon" | "content" | "action";
+export type BarListVariant = "tinted" | "line";
+export type BreadcrumbsSlot = "base" | "list" | "item" | "link" | "separator" | "current";
+export type ButtonColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
+export type ButtonRadius = "none" | "sm" | "md" | "lg" | "full";
+export type ButtonSize = "sm" | "md" | "lg";
+export type ButtonSlot = "spinner" | "startContent" | "endContent";
+export type ButtonVariant = "solid" | "flat" | "faded" | "shadow" | "outlined" | "ghost";
+export type CardRadius = "none" | "sm" | "md" | "lg" | "xl";
+export type CardSize = "sm" | "md" | "lg";
+export type CardSlot = "base" | "cover" | "header" | "title" | "extra" | "body" | "footer";
+export type CardVariant = "flat" | "faded" | "outlined" | "shadow";
+export type CarouselEffect = "slide" | "fade" | "cards" | "coverflow";
+export type CarouselPagination = "dots" | "dynamic" | "fraction" | "progress" | "none";
+export type CarouselSlot = "base" | "viewport" | "slide" | "arrow" | "controls" | "dots" | "thumbnails" | "thumbnail";
+export type CheckboxColor = SbColor;
+export type CheckboxGroupSlot = "base" | "label" | "wrapper" | "description" | "errorMessage";
+export type CheckboxSize = SbSize;
+export type CheckboxSlot = "base" | "input" | "label" | "helper";
+export type ChipColor = SbColor;
+export type ChipGroupProps = ChipGroupSingleProps | ChipGroupMultipleProps;
+export type ChipRadius = "none" | "sm" | "md" | "lg" | "full";
+export type ChipSize = SbSize;
+export type ChipSlot = "base" | "content" | "dot" | "closeButton";
+export type ChipVariant = "solid" | "flat" | "outlined" | "dot";
+export type CodeBlockSlot = "base" | "header" | "pre" | "line" | "copy";
+export type ConfirmOptions = Omit<ConfirmProps, "afterClose">;
+export type ConfirmSlot = "backdrop" | "base" | "icon" | "title" | "content" | "actions" | "closeButton";
+export type ContainerSize = "sm" | "md" | "lg" | "xl" | "full";
+export type DataFilters = Record<string, string | number | boolean>;
+export type DatePickerSlot = "base" | "label" | "inputWrapper" | "popover" | "helper";
+export type DatePickerVariant = "filled" | "faded" | "outlined" | "underlined" | "borderless";
+export type DateRange = { start: Date; end: Date };
+export type DescriptionsSlot = "base" | "title" | "label" | "value";
+export type DividerLabelPlacement = "start" | "center" | "end";
+export type DividerOrientation = "horizontal" | "vertical";
+export type DividerSlot = "base" | "line" | "label";
+export type DividerVariant = "solid" | "dashed" | "dotted";
+export type DrawerBackdrop = "opaque" | "blur" | "transparent";
+export type DrawerPlacement = "left" | "right" | "top" | "bottom";
+export type DrawerSize = "sm" | "md" | "lg" | "xl" | "full";
+export type DrawerSlot = "backdrop" | "base" | "header" | "title" | "closeButton" | "body" | "footer";
+export type DropdownItem = DropdownAction | DropdownDivider | DropdownSection;
+export type DropdownPlacement = FloatingPlacement;
+export type DropdownSelectionMode = "none" | "single" | "multiple";
+export type DropdownSlot = "trigger" | "menu" | "item" | "section" | "divider";
+export type EmptyPreset = "default" | "search" | "inbox" | "folder" | "error" | "offline" | "no-access" | "cart" | "done";
+export type EmptySize = "sm" | "md";
+export type EmptySlot = "base" | "image" | "title" | "description" | "footer";
+export type EventCalendarSlot = "base" | "header" | "grid" | "cell" | "event";
+export type FilterField = { key: string; label: string } & ( | { type: "select"; options: { label: string; value: string }[] } | { type: "number" } | { type: "dates"; endKey: string } );
+export type FloatPosition = "bottom-end" | "bottom-start" | "top-end" | "top-start";
+export type FloatingPlacement = FloatingSide | `${FloatingSide}-start` | `${FloatingSide}-end`;
+export type FloatingSide = "top" | "bottom" | "left" | "right";
+export type FormErrors = Record<string, string | undefined>;
+export type FormValues = Record<string, FormDataEntryValue | FormDataEntryValue[]>;
+export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
+export type Hotkey = [combo: string, handler: (e: KeyboardEvent) => void];
+export type InputColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
+export type InputRadius = "none" | "sm" | "md" | "lg" | "full";
+export type InputSize = "sm" | "md" | "lg";
+export type InputSlot = | "base" | "label" | "inputWrapper" | "input" | "startContent" | "endContent" | "clearButton" | "passwordToggle" | "helper" | "counter";
+export type InputVariant = "filled" | "faded" | "outlined" | "underlined" | "borderless";
+export type MenuEntry = MenuItem | MenuGroup | { type: "divider"; key?: string };
+export type MessageSlot = "base" | "icon" | "title" | "description" | "action" | "closeButton";
+export type ModalSlot = "backdrop" | "base" | "header" | "title" | "closeButton" | "body" | "footer";
+export type MonthPickerProps = Common;
+export type NavbarSlot = "base" | "inner" | "brand" | "content" | "end" | "menu";
+export type NotificationPlacement = "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top" | "bottom";
+export type NotificationSlot = "base" | "icon" | "content" | "title" | "description" | "actions" | "closeButton";
+export type NotificationType = "info" | "success" | "warning" | "error";
+export type NumberInputRadius = "none" | "sm" | "md" | "lg" | "full";
+export type NumberInputSize = SbSize;
+export type NumberInputSlot = "base" | "label" | "inputWrapper" | "input" | "stepper" | "helper";
+export type NumberInputVariant = "filled" | "faded" | "outlined" | "underlined" | "borderless";
+export type PageItem = number | "start-ellipsis" | "end-ellipsis";
+export type PaginationColor = SbColor;
+export type PaginationRadius = "none" | "sm" | "md" | "lg" | "full";
+export type PaginationSize = SbSize;
+export type PaginationSlot = "base" | "item" | "cursor" | "prev" | "next" | "dots";
+export type PaginationVariant = "flat" | "outlined" | "light";
+export type PopoverPlacement = FloatingPlacement;
+export type PopoverRadius = "none" | "sm" | "md" | "lg";
+export type PopoverSlot = "base" | "trigger" | "title" | "content";
+export type PopoverTrigger = "click" | "hover";
+export type ProgressSlot = "base" | "label" | "value" | "track" | "indicator";
+export type RadioColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
+export type RadioGroupSlot = "base" | "label" | "wrapper" | "description" | "errorMessage";
+export type RadioSize = "sm" | "md" | "lg";
+export type RadioSlot = "base" | "control" | "dot" | "label" | "description";
+export type RadioVariant = "solid" | "outlined" | "light" | "ghost" | "flat";
+export type ResultSlot = "base" | "icon" | "title" | "description" | "extra";
+export type ResultStatus = "success" | "error" | "info" | "warning" | "404" | "403" | "500";
+export type SbColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
+export type SbSize = "sm" | "md" | "lg";
+export type ScrollAreaSlot = "base" | "viewport";
+export type SelectSlot = "base" | "label" | "trigger" | "value" | "listbox" | "option" | "helper";
+export type SelectVariant = "filled" | "faded" | "outlined" | "underlined" | "borderless";
+export type SidebarSlot = "base" | "header" | "content" | "footer" | "toggle";
+export type SkeletonAnimation = "pulse" | "wave" | "none";
+export type SkeletonRadius = "none" | "sm" | "md" | "lg" | "full";
+export type SkeletonSlot = "base" | "line";
+export type SliderColor = SbColor;
+export type SliderSize = SbSize;
+export type SliderSlot = "base" | "labelWrapper" | "label" | "value" | "track" | "filler" | "thumb" | "mark";
+export type SliderValue = number | [number, number];
+export type SortDirection = "ascending" | "descending";
+export type SpinnerSlot = "base" | "label" | "wrapper" | "content" | "overlay";
+export type SplitterSlot = "base" | "panel" | "handle";
+export type StatisticSlot = "base" | "label" | "value" | "trend";
+export type StepStatus = "wait" | "process" | "finish" | "error";
+export type StepsSlot = "base" | "item" | "indicator" | "title" | "description" | "connector";
+export type SwitchColor = SbColor;
+export type SwitchSize = SbSize;
+export type SwitchSlot = "base" | "track" | "thumb" | "label" | "description";
+export type TableSlot = "wrapper" | "table" | "thead" | "th" | "tbody" | "tr" | "td" | "empty";
+export type TabsColor = SbColor;
+export type TabsPlacement = "top" | "start";
+export type TabsRadius = "none" | "sm" | "md" | "lg" | "full";
+export type TabsSize = SbSize;
+export type TabsSlot = "base" | "tabList" | "tab" | "cursor" | "panel";
+export type TabsVariant = "solid" | "underlined" | "outlined" | "light";
+export type TextAlign = keyof typeof textAlign;
+export type TextColor = SbColor | "foreground" | "muted" | "inherit";
+export type TextSize = "xs" | "sm" | "md" | "lg" | "xl";
+export type TextWeight = "normal" | "medium" | "semibold" | "bold";
+export type TextareaColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
+export type TextareaRadius = "none" | "sm" | "md" | "lg" | "full";
+export type TextareaSize = "sm" | "md" | "lg";
+export type TextareaSlot = "base" | "label" | "textarea" | "clearButton" | "helper" | "counter";
+export type TextareaVariant = "filled" | "faded" | "outlined" | "underlined" | "borderless";
+export type ThemeColor = "primary" | "secondary" | "success" | "warning" | "danger" | "info";
+export type ThemeMode = "light" | "dark";
+export type ThemeRadius = "none" | "sm" | "md" | "lg";
+export type ThemeToggleMode = "light" | "dark";
+export type TimelineSlot = "base" | "item" | "dot" | "line" | "time" | "title" | "content";
+export type ToggleGroupProps = ToggleGroupSingleProps | ToggleGroupMultipleProps;
+export type ToggleVariant = "flat" | "outlined" | "ghost";
+export type TooltipSlot = "base" | "content" | "arrow";
+export type TreeSelectProps = TreeSelectSingleProps | TreeSelectMultipleProps;
+export type TreeSlot = "base" | "item" | "label" | "checkbox";
+export type UploadSlot = "base" | "trigger" | "list" | "item";
+export type UploadStatus = "uploading" | "done" | "error";
+export type YearPickerProps = Common;
+export useClickOutside
+export useClipboard
+export useControllable
+export useDebouncedCallback
+export useDebouncedValue
+export useDisclosure
+export useDismiss
+export useFloating
+export useFocusTrap
+export useFormField
+export useFormSubmitting
+export useHotkeys
+export useIntersection
+export useLatest
+export useLocalStorage
+export useMediaQuery
+export usePagination
+export usePresence
+export useReducedMotion
+export useResizeObserver
+export useThrottledCallback
+interface TooltipProps { classNames?: Partial<Record<TooltipSlot, string>>; content: React.ReactNode; children: React.ReactNode; placement?: TooltipPlacement; showArrow?: boolean; delay?: number; closeDelay?: number; animation?: TooltipAnimation; color?: TooltipColor; variant?: TooltipVariant; size?: TooltipSize; className?: string; disabled?: boolean; maxWidth?: string; animationDuration?: number; exitDuration?: number; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; trigger?: TooltipTrigger; offset?: number; }
+type TooltipAnimation = "scale" | "fade" | "slide" | "bounce";
+type TooltipColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger" | "info";
+type TooltipPlacement = "top" | "bottom" | "left" | "right";
+type TooltipSize = "sm" | "md" | "lg";
+type TooltipTrigger = "hover" | "focus" | "click";
+type TooltipVariant = "solid" | "outlined" | "light" | "flat" | "shadow";

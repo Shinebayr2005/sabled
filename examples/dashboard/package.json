@@ -11,7 +11,7 @@
   "dependencies": {
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "sabled": "^0.7.0"
+    "sabled": "^0.9.9"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.0",

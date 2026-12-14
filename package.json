@@ -7,6 +7,8 @@
     "apps/*"
   ],
   "scripts": {
+    "check:api": "node scripts/check-api.mjs",
+    "check:compat": "node scripts/check-compat.mjs",
     "hooks:install": "node -e \"require('node:fs').chmodSync('.githooks/pre-push', 0o755)\" && git config --local core.hooksPath .githooks",
     "check:browser-examples": "node apps/docs/scripts/check-browser-examples.mjs",
     "bench:charts": "node apps/docs/scripts/bench-charts.mjs",
