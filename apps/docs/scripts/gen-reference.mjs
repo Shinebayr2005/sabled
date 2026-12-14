@@ -129,7 +129,6 @@ export function generateReference(docs, lib, props) {
     "Use visible labels or aria-label for icon buttons. Keep keyboard focus visible.",
     "[Detailed props and example](" + origin + "/llms-full.txt)",
     "[Machine-readable API](" + origin + "/sabled-api.json)",
-    "Use Select with native. NativeSelect and the deprecated 0.7.1 aliases were removed in 0.7.2.",
     "## Public runtime exports",
     names.join(", "),
     "## Component references with props and runnable TSX",

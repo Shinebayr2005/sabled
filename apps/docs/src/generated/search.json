@@ -81,36 +81,6 @@
       "id": "components"
     }
   ],
-  "migration": [
-    {
-      "title": "Changelog",
-      "id": "changelog"
-    },
-    {
-      "title": "Upgrading from 0.7.1",
-      "id": "upgrading-from-0-7-1"
-    },
-    {
-      "title": "Boolean props",
-      "id": "boolean-props"
-    },
-    {
-      "title": "Other props",
-      "id": "other-props"
-    },
-    {
-      "title": "Prop values",
-      "id": "prop-values"
-    },
-    {
-      "title": "Components",
-      "id": "components"
-    },
-    {
-      "title": "Find old names",
-      "id": "find-old-names"
-    }
-  ],
   "theming": [
     {
       "title": "Theme builder",
@@ -129,6 +99,7 @@
       "id": "dark-mode"
     }
   ],
+  "versioning": [],
   "accordion": [
     {
       "title": "Playground",

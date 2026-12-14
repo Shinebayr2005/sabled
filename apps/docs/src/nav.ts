@@ -74,12 +74,12 @@ export const groups: DocGroup[] = [
         Page: lazy(() => import("./pages/Blocks")),
       },
       {
-        id: "migration",
-        title: "API compatibility",
-        path: "/migration",
+        id: "versioning",
+        title: "Versioning",
+        path: "/versioning",
         description:
-          "Check controlled props, event payloads and migration steps before upgrading Sabled UI.",
-        Page: lazy(() => import("./pages/Migration")),
+          "How Sabled UI versions releases and which exports, props and CSS variables stay stable.",
+        Page: lazy(() => import("./pages/Versioning")),
       },
     ],
   },

@@ -13,11 +13,9 @@ import {
 } from "./icons";
 
 const docsFile = (page: DocPage) =>
-  page.id === "migration"
-    ? "apps/docs/src/pages/Migration.tsx"
-    : page.component
-      ? `apps/docs/src/pages/components/${page.title}Docs.tsx`
-      : `apps/docs/src/pages/${page.title}.tsx`;
+  page.component
+    ? `apps/docs/src/pages/components/${page.title}Docs.tsx`
+    : `apps/docs/src/pages/${page.title}.tsx`;
 
 /** `import { Button } from "sabled"` with a copy button. */
 const ImportLine = ({ name }: { name: string }) => {
