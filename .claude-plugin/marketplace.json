@@ -1,17 +1,17 @@
 {
   "name": "sabled",
   "owner": {
-    "name": "Shinebayr2005",
-    "url": "https://github.com/Shinebayr2005/sabled"
+    "name": "Sabled",
+    "url": "https://sabled.vercel.app"
   },
   "metadata": {
-    "description": "Agent skills for the Sabled React UI library"
+    "description": "Agent skill for the Sabled React UI library"
   },
   "plugins": [
     {
-      "name": "sabled-ui",
+      "name": "sabled",
       "description": "Build and verify typed React interfaces with Sabled, using an offline API reference",
-      "source": "./skills/sabled-ui",
+      "source": "./skills/sabled",
       "strict": false,
       "skills": ["./"],
       "license": "MIT",

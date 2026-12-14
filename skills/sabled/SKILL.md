@@ -1,10 +1,10 @@
 ---
-name: sabled-ui
+name: sabled
 description: Build, review or migrate React and TypeScript UIs with the sabled npm package (forms, inputs, selects, date pickers, data tables, charts, modals, drawers, toasts, themes, hooks). Use when the project depends on sabled, the user mentions Sabled or Sabled UI, or asks which Sabled component, prop or callback to use.
 license: MIT
 ---
 
-# Sabled UI
+# Sabled
 
 Sabled is a React 18/19 component library: 180+ components and 25+ hooks, typed, tree-shakeable, with styles that load themselves. This skill ships an offline API reference and a lookup script. Trust the reference over memory: prop names differ from other libraries.
 

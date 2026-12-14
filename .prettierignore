@@ -1,7 +1,7 @@
 dist
 dist-ssr
 apps/docs/public/sabled-api.json
-skills/sabled-ui/references/sabled-api.json
+skills/sabled/references/sabled-api.json
 coverage
 node_modules
 package-lock.json

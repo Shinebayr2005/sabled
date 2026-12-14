@@ -1,4 +1,0 @@
-interface:
-  display_name: "Sabled UI"
-  short_description: "Build and verify typed React interfaces with Sabled"
-  default_prompt: "Use $sabled-ui to create a responsive form with validation and keyboard support."

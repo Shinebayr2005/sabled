@@ -26,3 +26,4 @@ examples/*/dist/
 *.tgz
 
 apps/docs/public/downloads/
+apps/docs/public/.well-known/agent-skills/

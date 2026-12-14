@@ -34,18 +34,20 @@ const Installation = () => {
             "Төсөл дотроо ажиллуулна. Аль агентуудыг ашигладгийг асуугаад skill-ийг тус бүрийн хавтас руу хуулна. Бүх төсөлд суулгах бол -g нэмнэ.",
           )}
         </p>
-        <CodeBlock code="npx skills add Shinebayr2005/sabled --skill sabled-ui" language="bash" />
+        <CodeBlock code="npx skills add sabled.vercel.app" language="bash" />
         <h3 className="mt-6 mb-2 font-semibold">
           {tx("Claude Code plugin", "Claude Code plugin")}
         </h3>
         <p>
           {tx(
-            "Inside Claude Code, add the marketplace once and install the plugin. Updates arrive with /plugin marketplace update.",
-            "Claude Code дотор marketplace-ийг нэг удаа нэмээд plugin-ийг суулгана. Шинэчлэлийг /plugin marketplace update-аар авна.",
+            "Inside Claude Code, add the marketplace once and install the plugin. Updates arrive with /plugin marketplace update sabled.",
+            "Claude Code дотор marketplace-ийг нэг удаа нэмээд plugin-ийг суулгана. Шинэчлэлийг /plugin marketplace update sabled-аар авна.",
           )}
         </p>
         <CodeBlock
-          code={"/plugin marketplace add Shinebayr2005/sabled\n/plugin install sabled-ui@sabled"}
+          code={
+            "/plugin marketplace add https://sabled.vercel.app/marketplace.json\n/plugin install sabled@sabled"
+          }
           language="bash"
         />
         <h3 className="mt-6 mb-2 font-semibold">
@@ -53,21 +55,21 @@ const Installation = () => {
         </h3>
         <p>
           {tx(
-            "Download the ZIP and extract the sabled-ui folder into your project: .claude/skills/ for Claude Code, .agents/skills/ for Codex and OpenCode. OpenCode also reads .claude/skills/.",
-            "ZIP-ийг татаад sabled-ui хавтсыг төсөлдөө задална: Claude Code-д .claude/skills/, Codex болон OpenCode-д .agents/skills/. OpenCode .claude/skills/-ийг ч уншина.",
+            "Download the ZIP and extract the sabled folder into your project: .claude/skills/ for Claude Code, .agents/skills/ for Codex and OpenCode. OpenCode also reads .claude/skills/.",
+            "ZIP-ийг татаад sabled хавтсыг төсөлдөө задална: Claude Code-д .claude/skills/, Codex болон OpenCode-д .agents/skills/. OpenCode .claude/skills/-ийг ч уншина.",
           )}
         </p>
         <div className="flex flex-wrap items-center gap-4 my-4">
           <a
             className="sb sb-press inline-flex items-center rounded-lg bg-ink px-4 py-2 text-canvas hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2"
-            href="/downloads/sabled-ui.zip"
+            href="/downloads/sabled.zip"
             download
           >
             {tx("Download skill (.zip)", "Skill татах (.zip)")}
           </a>
           <a
             className="text-accent-ink underline hover:opacity-80 transition-opacity motion-reduce:transition-none"
-            href="/downloads/sabled-ui.zip.sha256"
+            href="/downloads/sabled.zip.sha256"
             download
           >
             SHA-256
@@ -75,14 +77,14 @@ const Installation = () => {
         </div>
         <p>
           {tx(
-            "Start a new agent session and try a prompt. Codex can call it with $sabled-ui, Claude Code with /sabled-ui (/sabled-ui:sabled-ui from the plugin); every agent also picks it up when you mention Sabled.",
-            "Агентын шинэ сесс нээгээд хүсэлт туршаарай. Codex-д $sabled-ui, Claude Code-д /sabled-ui (plugin-оор суулгасан бол /sabled-ui:sabled-ui) гэж дуудна; Sabled гэж дурдахад бүх агент автоматаар ашиглана.",
+            "Start a new agent session and try a prompt. Codex can call it with $sabled, Claude Code with /sabled (/sabled:sabled from the plugin); every agent also picks it up when you mention Sabled.",
+            "Агентын шинэ сесс нээгээд хүсэлт туршаарай. Codex-д $sabled, Claude Code-д /sabled (plugin-оор суулгасан бол /sabled:sabled) гэж дуудна; Sabled гэж дурдахад бүх агент автоматаар ашиглана.",
           )}
         </p>
         <CodeBlock
           code={tx(
-            "Use the sabled-ui skill to build a searchable city selector with keyboard support.",
-            "sabled-ui skill ашиглан гараар удирдах боломжтой, хайлттай хот сонгох талбар хий.",
+            "Use the sabled skill to build a searchable city selector with keyboard support.",
+            "sabled skill ашиглан гараар удирдах боломжтой, хайлттай хот сонгох талбар хий.",
           )}
         />
       </Section>

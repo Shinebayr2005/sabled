@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sabled"
+  short_description: "Build and verify typed React interfaces with Sabled"
+  default_prompt: "Use $sabled to create a responsive form with validation and keyboard support."
