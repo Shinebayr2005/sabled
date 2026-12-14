@@ -134,9 +134,9 @@ Autocomplete.size?: "sm" | "md" | "lg" = "md"
 Autocomplete.startContent?: ReactNode
 Autocomplete.value?: null | string
 Autocomplete.variant?: "outlined" | "faded" | "filled" | "underlined" | "borderless" = "filled"
-Avatar.alt?: string = 
+Avatar.alt?: string = ""
 Avatar.bordered?: boolean = false
-Avatar.className?: string = 
+Avatar.className?: string = ""
 Avatar.classNames?: Partial<Record<AvatarSlot, string>>
 Avatar.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
 Avatar.disabled?: boolean = false
@@ -178,7 +178,7 @@ BackTop.position?: "bottom-start" | "top-start" | "bottom-end" | "top-end" = "bo
 BackTop.shape?: "circle" | "square" = "circle"
 BackTop.target?: () => HTMLElement | Window | null
 BackTop.visibilityHeight?: number = 400
-Badge.className?: string = 
+Badge.className?: string = ""
 Badge.classNames?: Partial<Record<BadgeSlot, string>>
 Badge.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
 Badge.content?: ReactNode
@@ -246,7 +246,7 @@ Burger.aria-label?: string
 Burger.onOpenChange?: (open: boolean) => void
 Burger.open: boolean
 Burger.size?: "sm" | "md" | "lg" = "md"
-Button.className?: string = 
+Button.className?: string = ""
 Button.classNames?: Partial<Record<ButtonSlot, string>>
 Button.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
 Button.disableAnimation?: boolean = false
@@ -290,7 +290,7 @@ Calendar.onDayHover?: (date: Date | null) => void
 Calendar.range?: { start: Date | null; end: Date | null; }
 Calendar.value?: null | Date
 Card.blurred?: boolean = false
-Card.className?: string = 
+Card.className?: string = ""
 Card.classNames?: Partial<Record<CardSlot, string>>
 Card.cover?: ReactNode
 Card.disableAnimation?: boolean = false
@@ -541,7 +541,7 @@ Confirm.afterClose?: (confirmed: boolean) => void
 Confirm.cancelColor?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
 Confirm.cancelText?: string = Cancel
 Confirm.cancelVariant?: "flat" | "outlined" | "shadow" | "solid" | "faded" | "ghost" = "flat"
-Confirm.className?: string = 
+Confirm.className?: string = ""
 Confirm.classNames?: Partial<Record<ConfirmSlot, string>>
 Confirm.closable?: boolean = true
 Confirm.confirmColor?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "primary"
@@ -552,7 +552,7 @@ Confirm.icon?: ReactNode
 Confirm.maskClosable?: boolean = true
 Confirm.onCancel?: () => void
 Confirm.onConfirm?: () => unknown
-Confirm.overlayClassName?: string = 
+Confirm.overlayClassName?: string = ""
 Confirm.showCancel?: boolean = true
 Confirm.showIcon?: boolean = true
 Confirm.title?: ReactNode
@@ -795,7 +795,7 @@ Dropzone.onReject?: (rejections: FileRejection[]) => void
 Editable.aria-label?: string = Edit text
 Editable.controls?: boolean = false
 Editable.defaultEditing?: boolean = false
-Editable.defaultValue?: string = 
+Editable.defaultValue?: string = ""
 Editable.disabled?: boolean = false
 Editable.multiline?: boolean = false
 Editable.onCancel?: (previous: string) => void
@@ -1069,7 +1069,7 @@ Masonry.columns?: number | Record<number, number>
 Masonry.gap?: number = 16
 Mentions.classNames?: Partial<Record<"base" | "listbox" | "label" | "textarea" | "field" | "helper", string>>
 Mentions.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
-Mentions.defaultValue?: string = 
+Mentions.defaultValue?: string = ""
 Mentions.description?: ReactNode
 Mentions.emptyText?: ReactNode
 Mentions.errorMessage?: ReactNode
@@ -1104,7 +1104,7 @@ Menubar.aria-label?: string = Menu
 Menubar.menus: MenubarMenu[]
 Menubar.onAction?: (menuKey: string, itemKey: string) => void
 Message.action?: { label: string; onClick: () => void; }
-Message.className?: string = 
+Message.className?: string = ""
 Message.classNames?: Partial<Record<MessageSlot, string>>
 Message.closable?: boolean = true
 Message.description?: string
@@ -1138,7 +1138,7 @@ Meter.size?: "sm" | "md" | "lg" = "md"
 Meter.value: number
 Meter.valueLabel?: ReactNode
 Modal.backdrop?: "opaque" | "blur" | "transparent" = "blur"
-Modal.className?: string = 
+Modal.className?: string = ""
 Modal.classNames?: Partial<Record<ModalSlot, string>>
 Modal.closeOnEscape?: boolean = true
 Modal.closeOnOverlayClick?: boolean = true
@@ -1267,7 +1267,7 @@ Pill.size?: "sm" | "md" | "lg" = "md"
 PillGroup.gap?: "sm" | "md" | "xs" = "sm"
 PinInput.autoFocus?: boolean = false
 PinInput.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
-PinInput.defaultValue?: string = 
+PinInput.defaultValue?: string = ""
 PinInput.description?: ReactNode
 PinInput.disabled?: boolean = false
 PinInput.errorMessage?: ReactNode
@@ -1362,7 +1362,7 @@ RadarChart.max?: number
 RadarChart.onSelect?: (index: number) => void
 RadarChart.renderTooltip?: (index: number, summary: string) => ReactNode
 RadarChart.series: readonly { name: string; color?: ChartColor | undefined; values: readonly number[]; }[]
-Radio.className?: string = 
+Radio.className?: string = ""
 Radio.classNames?: Partial<Record<RadioSlot, string>>
 Radio.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
 Radio.description?: string
@@ -1378,7 +1378,7 @@ RadioCard.icon?: ReactNode
 RadioCard.indicator?: "none" | "start" | "end" = "end"
 RadioCard.title: ReactNode
 RadioCard.value: string
-RadioGroup.className?: string = 
+RadioGroup.className?: string = ""
 RadioGroup.classNames?: Partial<Record<RadioGroupSlot, string>>
 RadioGroup.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "primary"
 RadioGroup.defaultValue?: string
@@ -1502,14 +1502,14 @@ SegmentedControl.size?: "sm" | "md" | "lg" = "md"
 SegmentedControl.value?: string
 Select.aria-describedby?: string
 Select.aria-label?: string
-Select.className?: string = 
+Select.className?: string = ""
 Select.classNames?: Partial<Record<SelectSlot, string>>
 Select.clearable?: boolean = false
 Select.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
 Select.defaultValue?: string | number | (string | number)[]
 Select.description?: string
 Select.disabled?: boolean = false
-Select.dropdownClassName?: string = 
+Select.dropdownClassName?: string = ""
 Select.dropdownWidth?: string | number = auto
 Select.errorMessage?: string
 Select.fullWidth?: boolean = false
@@ -1620,7 +1620,7 @@ Sparkline.variant?: "area" | "line" | "bar"
 Sparkline.width?: number = 120
 Spinner.aria-label?: string = Loading
 Spinner.children?: ReactNode
-Spinner.className?: string = 
+Spinner.className?: string = ""
 Spinner.classNames?: Partial<Record<SpinnerSlot, string>>
 Spinner.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "primary"
 Spinner.delay?: number = 0
@@ -1884,7 +1884,7 @@ Toolbar.orientation?: "horizontal" | "vertical" = "horizontal"
 ToolbarSeparator.className?: string
 Tooltip.animation?: "slide" | "fade" | "scale" | "bounce" = "scale"
 Tooltip.animationDuration?: number
-Tooltip.className?: string = 
+Tooltip.className?: string = ""
 Tooltip.classNames?: Partial<Record<TooltipSlot, string>>
 Tooltip.closeDelay?: number = 100
 Tooltip.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" | "info" = "default"
@@ -2012,7 +2012,7 @@ VirtualList.overscan?: number = 6
 VisuallyHidden.as?: ElementType = "span"
 VisuallyHidden.focusable?: boolean = false
 Watermark.color?: string = rgba(128,128,128,.18)
-Watermark.content?: string | string[] = 
+Watermark.content?: string | string[] = ""
 Watermark.fontSize?: number = 14
 Watermark.gap?: [number, number] = [100, 100]
 Watermark.image?: string

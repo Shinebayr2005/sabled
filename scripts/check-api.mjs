@@ -19,7 +19,9 @@ const lines = [
         (p.required ? "" : "?") +
         ": " +
         p.type +
-        (p.default == null ? "" : " = " + String(p.default).replaceAll("\r\n", "\n")),
+        (p.default == null
+          ? ""
+          : " = " + (p.default === "" ? '""' : String(p.default)).replaceAll("\r\n", "\n")),
     ),
   ),
 ]
