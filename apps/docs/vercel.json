@@ -14,9 +14,5 @@
       ]
     }
   ],
-  "redirects": [
-    { "source": "/migration", "destination": "/versioning", "permanent": true },
-    { "source": "/mn/migration", "destination": "/mn/versioning", "permanent": true }
-  ],
   "trailingSlash": false
 }

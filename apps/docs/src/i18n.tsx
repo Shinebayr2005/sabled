@@ -89,7 +89,6 @@ const pageTitles: Record<string, string> = {
   installation: "Суулгах",
   theming: "Theme тохируулах",
   blocks: "Бэлэн загварууд",
-  versioning: "Хувилбарын бодлого",
 };
 
 /** Page descriptions by page id. */
@@ -241,8 +240,6 @@ const pageDescriptions: Record<string, string> = {
     "Sabled UI гэж юу болох, React төсөлдөө анхны компонентоо хэрхэн ашиглахтай танилцаарай.",
   installation:
     "Sabled UI санг суулгаад React төсөлдөө товч нэмж туршаарай. CSS файл тусад нь оруулах шаардлагагүй.",
-  versioning:
-    "Sabled UI хувилбараа хэрхэн дугаарладаг, ямар экспорт, prop, CSS хувьсагч тогтвортой байхыг харна.",
   theming:
     "Өнгө, булангийн дугуйралт, цайвар болон бараан горимыг шууд туршиж, тохиргоогоо хуулж аваарай.",
   button:

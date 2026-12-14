@@ -10,7 +10,7 @@
 
 Zero-setup React UI library with 100+ TypeScript components, accessible controls, charts and dark mode. No provider or manual CSS import required.
 
-[Versioning and migration](https://sabled.vercel.app/versioning) | [Public API inventory](https://github.com/Shinebayr2005/sabled/blob/main/packages/sabled/API.md)
+[Public API inventory](https://github.com/Shinebayr2005/sabled/blob/main/packages/sabled/API.md)
 
 ## Using Sabled with an AI assistant
 

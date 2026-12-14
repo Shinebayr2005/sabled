@@ -48,14 +48,15 @@ export const groups: DocGroup[] = [
         title: "Introduction",
         path: "/docs",
         description:
-          "Accessible React components that style themselves: no provider, no CSS import, no setup.",
+          "Browse React components by task, try an interactive form and copy TypeScript examples for your project.",
         Page: lazy(() => import("./pages/Introduction")),
       },
       {
         id: "installation",
         title: "Installation",
         path: "/installation",
-        description: "Add sabled to a React, Vite or Next.js project in one command.",
+        description:
+          "Install Sabled UI with npm, pnpm or Yarn, then render your first React component in Vite or Next.js.",
         Page: lazy(() => import("./pages/Installation")),
       },
       {
@@ -72,14 +73,6 @@ export const groups: DocGroup[] = [
         path: "/blocks",
         description: "Copy a working dashboard, sign-in form or settings panel into your app.",
         Page: lazy(() => import("./pages/Blocks")),
-      },
-      {
-        id: "versioning",
-        title: "Versioning",
-        path: "/versioning",
-        description:
-          "How Sabled UI versions releases and which exports, props and CSS variables stay stable.",
-        Page: lazy(() => import("./pages/Versioning")),
       },
     ],
   },
@@ -727,7 +720,7 @@ export const groups: DocGroup[] = [
       c(
         "data-table",
         "DataTable",
-        "Server-side search, sorting, selection and pagination with cancellable requests.",
+        "Build a React data table with server-side search, sorting, row selection and pagination. Cancel stale requests as filters change.",
         () => import("./pages/components/DataTableDocs"),
       ),
       c(
