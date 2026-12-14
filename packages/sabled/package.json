@@ -24,13 +24,18 @@
     "**/*.css.js",
     "./dist/index.cjs.js"
   ],
+  "bin": {
+    "sabled": "bin/sabled.mjs"
+  },
   "files": [
     "dist",
+    "bin",
+    "skill",
     "CHANGELOG.md"
   ],
   "scripts": {
     "clean": "node scripts/clean-dist.mjs",
-    "build": "rollup -c --bundleConfigAsCjs && node scripts/strip-dts-css.mjs && node scripts/build-css.mjs",
+    "build": "rollup -c --bundleConfigAsCjs && node scripts/strip-dts-css.mjs && node scripts/build-css.mjs && node scripts/copy-skill.mjs",
     "dev": "rollup -c --bundleConfigAsCjs -w",
     "prepare": "npm run build",
     "typecheck": "tsc --noEmit -p tsconfig.json",

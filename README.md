@@ -34,19 +34,24 @@ Try [order approval](apps/docs/src/components/OrderQueue.tsx) at
 
 The `sabled` skill teaches your coding agent the real Sabled API (offline prop reference, TSX examples, interaction recipes and a lookup script). It uses the open Agent Skills format, so it works in Claude Code, Codex, OpenCode, Cursor and others.
 
+Pick one way to install it:
+
 ```sh
-# any agent: pick your agents, add -g for every project
-npx skills add sabled.vercel.app
+# Claude Code, Codex and OpenCode, matching your installed sabled version
+npx sabled skill
+
+# any of 40+ agents through the open skills CLI
+npx skills add Shinebayr2005/sabled
 ```
 
-In Claude Code you can also install it as a plugin:
+As a Claude Code plugin:
 
 ```text
-/plugin marketplace add https://sabled.vercel.app/marketplace.json
-/plugin install sabled@sabled
+/plugin marketplace add Shinebayr2005/sabled
+/plugin install sabled@skill
 ```
 
-Offline: download the [ZIP](https://sabled.vercel.app/downloads/sabled.zip) ([SHA-256](https://sabled.vercel.app/downloads/sabled.zip.sha256)) and extract `sabled` into `.claude/skills/` (Claude Code) or `.agents/skills/` (Codex, OpenCode). The source lives in [skills/sabled](skills/sabled). From GitHub directly: `npx skills add Shinebayr2005/sabled` or `/plugin marketplace add Shinebayr2005/sabled`. See the [installation guide](https://sabled.vercel.app/installation).
+Then type `/sabled` in Claude Code (`/sabled:sabled` from the plugin) or `$sabled` in Codex. Offline: download the [ZIP](https://sabled.vercel.app/downloads/sabled.zip) ([SHA-256](https://sabled.vercel.app/downloads/sabled.zip.sha256)) and extract `sabled` into `.claude/skills/` or `.agents/skills/`. The source lives in [skills/sabled](skills/sabled). See the [installation guide](https://sabled.vercel.app/installation).
 
 Start with the [component index](https://sabled.vercel.app/llms.txt).
 Each component has a JSON file, such as [Select](https://sabled.vercel.app/api/Select.json),

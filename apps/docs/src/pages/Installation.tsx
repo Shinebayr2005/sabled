@@ -21,33 +21,39 @@ const Installation = () => {
       <Section title="Sabled AI skill">
         <p>
           {tx(
-            "A free skill that teaches your coding agent the real Sabled API: an offline reference of every prop, TSX examples, interaction recipes and a lookup script. It uses the open Agent Skills format (a folder with SKILL.md), so the same skill works in Claude Code, Codex, OpenCode, Cursor and other agents.",
-            "Таны AI агентад Sabled-ийн бодит API-г заадаг үнэгүй skill: бүх props-ийн offline лавлах, TSX жишээ, хэрэглэгчийн үйлдлийн заавар, хайлтын script. Нээлттэй Agent Skills хэлбэртэй (SKILL.md бүхий хавтас) тул Claude Code, Codex, OpenCode, Cursor болон бусад агент дээр адилхан ажиллана.",
+            "A free skill that teaches your coding agent the real Sabled API: an offline reference of every prop, TSX examples, interaction recipes and a lookup script. It uses the open Agent Skills format (a folder with SKILL.md), so the same skill works in Claude Code, Codex, OpenCode, Cursor and other agents. Pick one way to install it.",
+            "Таны AI агентад Sabled-ийн бодит API-г заадаг үнэгүй skill: бүх props-ийн offline лавлах, TSX жишээ, хэрэглэгчийн үйлдлийн заавар, хайлтын script. Нээлттэй Agent Skills хэлбэртэй (SKILL.md бүхий хавтас) тул Claude Code, Codex, OpenCode, Cursor болон бусад агент дээр адилхан ажиллана. Доорх аргуудаас нэгийг сонгоно уу.",
           )}
         </p>
         <h3 className="mt-6 mb-2 font-semibold">
-          {tx("Any agent (recommended)", "Ямар ч агент (санал болгох)")}
+          {tx("With npm (recommended)", "npm-ээр (санал болгох)")}
         </h3>
         <p>
           {tx(
-            "Run this in your project. It asks which agents you use and copies the skill to each one's folder. Add -g to install it for all your projects.",
-            "Төсөл дотроо ажиллуулна. Аль агентуудыг ашигладгийг асуугаад skill-ийг тус бүрийн хавтас руу хуулна. Бүх төсөлд суулгах бол -g нэмнэ.",
+            "Run this in your project root. It installs the skill for Claude Code (.claude/skills) and for Codex and OpenCode (.agents/skills), matching the sabled version you use. Add --global for every project, or --agent claude to pick agents.",
+            "Төслийнхөө үндсэн хавтсанд ажиллуулна. Skill-ийг Claude Code-д (.claude/skills), Codex болон OpenCode-д (.agents/skills) суулгах бөгөөд таны ашиглаж буй sabled-ийн хувилбартай таарна. Бүх төсөлд суулгах бол --global, агентаа сонгох бол --agent claude гэж нэмнэ.",
           )}
         </p>
-        <CodeBlock code="npx skills add sabled.vercel.app" language="bash" />
+        <CodeBlock code="npx sabled skill" language="bash" />
+        <h3 className="mt-6 mb-2 font-semibold">{tx("With the skills CLI", "skills CLI-аар")}</h3>
+        <p>
+          {tx(
+            "The open skills CLI asks which agents you use (Cursor, Gemini CLI and 40+ more) and copies the skill to each one's folder.",
+            "Нээлттэй skills CLI аль агентуудыг (Cursor, Gemini CLI болон бусад 40 гаруй) ашигладгийг асуугаад skill-ийг тус бүрийн хавтас руу хуулна.",
+          )}
+        </p>
+        <CodeBlock code="npx skills add Shinebayr2005/sabled" language="bash" />
         <h3 className="mt-6 mb-2 font-semibold">
           {tx("Claude Code plugin", "Claude Code plugin")}
         </h3>
         <p>
           {tx(
-            "Inside Claude Code, add the marketplace once and install the plugin. Updates arrive with /plugin marketplace update sabled.",
-            "Claude Code дотор marketplace-ийг нэг удаа нэмээд plugin-ийг суулгана. Шинэчлэлийг /plugin marketplace update sabled-аар авна.",
+            "Inside Claude Code, add the marketplace once and install the plugin. Updates arrive with /plugin marketplace update skill.",
+            "Claude Code дотор marketplace-ийг нэг удаа нэмээд plugin-ийг суулгана. Шинэчлэлийг /plugin marketplace update skill-ээр авна.",
           )}
         </p>
         <CodeBlock
-          code={
-            "/plugin marketplace add https://sabled.vercel.app/marketplace.json\n/plugin install sabled@sabled"
-          }
+          code={"/plugin marketplace add Shinebayr2005/sabled\n/plugin install sabled@skill"}
           language="bash"
         />
         <h3 className="mt-6 mb-2 font-semibold">
@@ -77,7 +83,7 @@ const Installation = () => {
         </div>
         <p>
           {tx(
-            "Start a new agent session and try a prompt. Codex can call it with $sabled, Claude Code with /sabled (/sabled:sabled from the plugin); every agent also picks it up when you mention Sabled.",
+            "Start a new agent session and try a prompt. Codex can call it with $sabled, Claude Code with /sabled (/sabled:sabled when installed as a plugin); every agent also picks it up when you mention Sabled.",
             "Агентын шинэ сесс нээгээд хүсэлт туршаарай. Codex-д $sabled, Claude Code-д /sabled (plugin-оор суулгасан бол /sabled:sabled) гэж дуудна; Sabled гэж дурдахад бүх агент автоматаар ашиглана.",
           )}
         </p>

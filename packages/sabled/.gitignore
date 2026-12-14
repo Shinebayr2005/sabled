@@ -2,3 +2,4 @@
 # What gets published to npm is controlled by "files" in package.json.
 dist/
 coverage/
+skill/

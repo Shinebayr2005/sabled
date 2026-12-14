@@ -1,4 +1,6 @@
-import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync, readFileSync, existsSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { unzipSync } from "fflate";
 import { createHash } from "node:crypto";
 import { spawnSync, execFileSync } from "node:child_process";
@@ -80,4 +82,22 @@ const run = (...args) =>
 assert.match(JSON.parse(run("ThemeOptions").stdout).declaration, /interface ThemeOptions/);
 assert.ok(JSON.parse(run("--search", "date").stdout).exports.includes("DatePicker"));
 assert.match(run("Select", "--api", "missing.json").stderr, /Reference not found/);
+// npx sabled skill: the installer bundled in the npm package (needs npm run build first).
+const app = mkdtempSync(join(tmpdir(), "sabled-skill-"));
+try {
+  writeFileSync(join(app, "package.json"), "{}");
+  execFileSync(process.execPath, [join(process.cwd(), "packages/sabled/bin/sabled.mjs"), "skill"], {
+    cwd: app,
+  });
+  for (const dir of [".claude/skills/sabled", ".agents/skills/sabled"]) {
+    assert.ok(existsSync(join(app, dir, "SKILL.md")), dir);
+    const out = execFileSync(process.execPath, [join(app, dir, "scripts/lookup.mjs"), "Select"], {
+      cwd: app,
+      encoding: "utf8",
+    });
+    assert.deepEqual(JSON.parse(out).props, api.props.Select, dir);
+  }
+} finally {
+  rmSync(app, { recursive: true, force: true });
+}
 console.log("Verified offline skill for", Object.keys(api.standalone).length, "components");

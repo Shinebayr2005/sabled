@@ -7,7 +7,8 @@
 // Options: --version <v> (stop if the reference differs), --api <file> (use another reference).
 import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { gunzipSync } from "node:zlib";
 
 const args = process.argv.slice(2);
 const take = (flag) => {
@@ -30,27 +31,37 @@ const [name, legacyPath] = args;
 const apiPath = flagPath ?? legacyPath;
 
 if (apiPath && !existsSync(apiPath)) fail("Reference not found: " + apiPath);
+
+// Installed version of the consuming app, found from the current directory.
+// sabled 0.9.10+ ships its own reference, which always matches that version.
+let installed;
+let installedDir;
+try {
+  const require = createRequire(join(process.cwd(), "noop.js"));
+  const manifest = require.resolve("sabled/package.json");
+  installed = JSON.parse(readFileSync(manifest, "utf8")).version;
+  installedDir = dirname(manifest);
+} catch {
+  installed = undefined;
+}
+
 const candidates = [
   apiPath,
+  installedDir && join(installedDir, "skill/references/sabled-api.json.gz"),
   new URL("../references/sabled-api.json", import.meta.url),
+  new URL("../references/sabled-api.json.gz", import.meta.url),
   new URL("../../../apps/docs/public/sabled-api.json", import.meta.url),
 ].filter(Boolean);
 const source = candidates.find((c) => existsSync(c));
 if (!source)
   fail(
-    "No Sabled reference found. Reinstall the skill or pass --api <file>. " +
+    "No Sabled reference found. Reinstall the skill (npx sabled skill) or pass --api <file>. " +
       "Download: https://sabled.vercel.app/sabled-api.json",
   );
-const api = JSON.parse(readFileSync(source, "utf8"));
-
-// Installed version of the consuming app, found from the current directory.
-let installed;
-try {
-  const require = createRequire(join(process.cwd(), "noop.js"));
-  installed = JSON.parse(readFileSync(require.resolve("sabled/package.json"), "utf8")).version;
-} catch {
-  installed = undefined;
-}
+const raw = readFileSync(source);
+const api = JSON.parse(
+  String(source).endsWith(".gz") ? gunzipSync(raw).toString() : raw.toString(),
+);
 
 if (wanted && wanted !== api.version)
   fail(
