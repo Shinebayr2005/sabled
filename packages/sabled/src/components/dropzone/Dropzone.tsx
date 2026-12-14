@@ -11,6 +11,16 @@ export interface FileRejection {
 }
 
 export interface DropzoneProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onDrop"> {
+  classNames?: Partial<
+    Record<"base" | "icon" | "title" | "description" | "overlay" | "backdrop" | "panel", string>
+  >;
+  styles?: Partial<
+    Record<
+      "base" | "icon" | "title" | "description" | "overlay" | "backdrop" | "panel",
+      React.CSSProperties
+    >
+  >;
+
   /** Accepted files. */
   onDrop: (files: File[]) => void;
   /** Files that failed accept, maxSize or maxFiles. */
@@ -73,6 +83,8 @@ const hasFiles = (e: DragEvent | React.DragEvent) =>
 const Dropzone = forwardRef<HTMLDivElement, DropzoneProps>(
   (
     {
+      classNames,
+      styles,
       onDrop,
       onReject,
       accept,
@@ -175,8 +187,10 @@ const Dropzone = forwardRef<HTMLDivElement, DropzoneProps>(
               : "border-default-300 hover:border-default-400 hover:bg-default-50",
             off && "pointer-events-none opacity-60",
             className,
+            classNames?.base,
           )}
           {...props}
+          style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
         >
           {children ?? (
             <>
@@ -190,15 +204,22 @@ const Dropzone = forwardRef<HTMLDivElement, DropzoneProps>(
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden
-                className="text-default-500"
+                className={cx("text-default-500", classNames?.icon)}
+                style={styles?.icon}
               >
                 <path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
               </svg>
-              <span className="font-medium text-foreground">
+              <span
+                className={cx("font-medium text-foreground", classNames?.title)}
+                style={styles?.title}
+              >
                 Drop files here or click to choose
               </span>
               {(accept || maxSize) && (
-                <span className="text-default-600">
+                <span
+                  className={cx("text-default-600", classNames?.description)}
+                  style={styles?.description}
+                >
                   {[accept, maxSize && `up to ${Math.round(maxSize / 1048576) || "<1"} MB`]
                     .filter(Boolean)
                     .join(" · ")}
@@ -209,7 +230,11 @@ const Dropzone = forwardRef<HTMLDivElement, DropzoneProps>(
           {loading && (
             <span
               aria-hidden
-              className="absolute inset-0 rounded-xl ring-2 ring-primary/40 motion-safe:animate-pulse"
+              className={cx(
+                "absolute inset-0 rounded-xl ring-2 ring-primary/40 motion-safe:animate-pulse",
+                classNames?.overlay,
+              )}
+              style={styles?.overlay}
             />
           )}
           <span id={`${id}-status`} role="status" className="sr-only">
@@ -231,9 +256,19 @@ const Dropzone = forwardRef<HTMLDivElement, DropzoneProps>(
           <Portal>
             <div
               aria-hidden
-              className="sb fixed inset-0 z-[60] flex items-center justify-center bg-background/80 p-6 backdrop-blur-sm"
+              className={cx(
+                "sb fixed inset-0 z-[60] flex items-center justify-center bg-background/80 p-6 backdrop-blur-sm",
+                classNames?.backdrop,
+              )}
+              style={styles?.backdrop}
             >
-              <div className="flex h-full w-full items-center justify-center rounded-2xl border-2 border-dashed border-primary bg-primary/10 text-lg font-semibold text-foreground">
+              <div
+                className={cx(
+                  "flex h-full w-full items-center justify-center rounded-2xl border-2 border-dashed border-primary bg-primary/10 text-lg font-semibold text-foreground",
+                  classNames?.panel,
+                )}
+                style={styles?.panel}
+              >
                 {fullScreenText}
               </div>
             </div>

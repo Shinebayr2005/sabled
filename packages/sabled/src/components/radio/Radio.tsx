@@ -13,6 +13,7 @@ export type RadioSlot = "base" | "control" | "dot" | "label" | "description";
 interface RadioProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "type"> {
   /** Extra classes for inner parts. */
   classNames?: Partial<Record<RadioSlot, string>>;
+  styles?: Partial<Record<RadioSlot, React.CSSProperties>>;
   value: string;
   children?: React.ReactNode;
   size?: RadioSize;
@@ -35,6 +36,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
       disabled: isDisabled,
       className = "",
       classNames,
+      styles,
       onChange,
       id,
       ...props
@@ -107,6 +109,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
     return (
       <div
         className={`sb inline-flex items-start ${sizeClasses.container} ${className} ${classNames?.base ?? ""}`}
+        style={styles?.base}
       >
         <div className="relative flex items-center flex-shrink-0">
           {/* Hidden native radio */}
@@ -141,7 +144,10 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
               ${classNames?.control ?? ""}
             `}
             data-variant={finalVariant}
-            style={{ "--sb-radio-accent": accent } as React.CSSProperties}
+            style={{
+              ...({ "--sb-radio-accent": accent } as React.CSSProperties),
+              ...styles?.control,
+            }}
             onClick={handleClick}
             aria-hidden="true"
           >
@@ -156,6 +162,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
                 ${isChecked ? "scale-100 opacity-100" : "scale-0 opacity-0"}
                 ${classNames?.dot ?? ""}
               `}
+              style={styles?.dot}
             />
           </div>
         </div>
@@ -177,6 +184,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
                 leading-tight
                 ${classNames?.label ?? ""}
               `}
+              style={styles?.label}
             >
               {children}
             </label>
@@ -191,6 +199,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
                   ${finalDisabled ? "opacity-50" : ""}
                   ${classNames?.description ?? ""}
                 `}
+                style={styles?.description}
               >
                 {description}
               </p>

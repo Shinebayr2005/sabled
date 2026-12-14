@@ -18,6 +18,13 @@ export interface CircularProgressProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "children"
 > {
+  classNames?: Partial<
+    Record<"base" | "wrapper" | "svg" | "track" | "fill" | "value" | "label", string>
+  >;
+  styles?: Partial<
+    Record<"base" | "wrapper" | "svg" | "track" | "fill" | "value" | "label", React.CSSProperties>
+  >;
+
   value?: number;
   minValue?: number;
   maxValue?: number;
@@ -42,6 +49,8 @@ export interface CircularProgressProps extends Omit<
 const CircularProgress = forwardRef<HTMLDivElement, CircularProgressProps>(
   (
     {
+      classNames,
+      styles,
       value = 0,
       minValue = 0,
       maxValue = 100,
@@ -73,10 +82,14 @@ const CircularProgress = forwardRef<HTMLDivElement, CircularProgressProps>(
         aria-valuemax={indeterminate ? undefined : maxValue}
         aria-valuenow={indeterminate ? undefined : value}
         aria-valuetext={indeterminate ? undefined : text}
-        className={cx("sb inline-flex flex-col items-center gap-1.5", className)}
+        className={cx("sb inline-flex flex-col items-center gap-1.5", className, classNames?.base)}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
-        <span className="relative inline-flex" style={{ width: size, height: size }}>
+        <span
+          className={cx("relative inline-flex", classNames?.wrapper)}
+          style={{ width: size, height: size, ...styles?.wrapper }}
+        >
           <svg
             width={size}
             height={size}
@@ -84,7 +97,9 @@ const CircularProgress = forwardRef<HTMLDivElement, CircularProgressProps>(
             className={cx(
               "-rotate-90",
               indeterminate && "animate-spin motion-reduce:animate-[spin_3s_linear_infinite]",
+              classNames?.svg,
             )}
+            style={styles?.svg}
             aria-hidden
           >
             <circle
@@ -93,7 +108,8 @@ const CircularProgress = forwardRef<HTMLDivElement, CircularProgressProps>(
               r={r}
               fill="none"
               strokeWidth={t}
-              className="stroke-default-200"
+              className={cx("stroke-default-200", classNames?.track)}
+              style={styles?.track}
             />
             <circle
               cx={size / 2}
@@ -108,20 +124,29 @@ const CircularProgress = forwardRef<HTMLDivElement, CircularProgressProps>(
               className={cx(
                 "transition-[stroke-dashoffset] duration-500 motion-reduce:transition-none",
                 stroke[color],
+                classNames?.fill,
               )}
+              style={styles?.fill}
             />
           </svg>
           {(children ?? (showValue && !indeterminate)) && (
             <span
               aria-hidden
-              className="absolute inset-0 flex items-center justify-center font-semibold text-foreground tabular-nums"
-              style={{ fontSize: Math.max(10, size / 4.5) }}
+              className={cx(
+                "absolute inset-0 flex items-center justify-center font-semibold text-foreground tabular-nums",
+                classNames?.value,
+              )}
+              style={{ fontSize: Math.max(10, size / 4.5), ...styles?.value }}
             >
               {children ?? text}
             </span>
           )}
         </span>
-        {label && <span className="text-sm text-default-600">{label}</span>}
+        {label && (
+          <span className={cx("text-sm text-default-600", classNames?.label)} style={styles?.label}>
+            {label}
+          </span>
+        )}
       </div>
     );
   },

@@ -19,6 +19,13 @@ export interface PinInputProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "onChange" | "defaultValue" | "color"
 > {
+  classNames?: Partial<
+    Record<"base" | "group" | "separator" | "input" | "label" | "helper", string>
+  >;
+  styles?: Partial<
+    Record<"base" | "group" | "separator" | "input" | "label" | "helper", React.CSSProperties>
+  >;
+
   /** Number of boxes. Default 6. */
   length?: number;
   value?: string;
@@ -62,6 +69,8 @@ const box: Record<SbSize, string> = {
 const PinInput = forwardRef<HTMLDivElement, PinInputProps>(
   (
     {
+      classNames,
+      styles,
       length = 6,
       value,
       defaultValue = "",
@@ -133,19 +142,26 @@ const PinInput = forwardRef<HTMLDivElement, PinInputProps>(
         helperId={`${id}-h`}
         fullWidth={false}
         className={cx("min-w-0 max-w-full", className)}
+        classNames={classNames}
+        styles={styles}
       >
         <div
           ref={root}
           role="group"
           aria-labelledby={label ? `${id}-l` : undefined}
           aria-describedby={description || (invalid && errorMessage) ? `${id}-h` : undefined}
-          className="flex items-center gap-2"
+          className={cx("flex items-center gap-2", classNames?.group)}
           {...props}
+          style={styles?.group ? { ...props.style, ...styles?.group } : props.style}
         >
           {chars.map((c, i) => (
             <React.Fragment key={i}>
               {groupSize && i > 0 && i % groupSize === 0 && (
-                <span aria-hidden className="text-default-400">
+                <span
+                  aria-hidden
+                  className={cx("text-default-400", classNames?.separator)}
+                  style={styles?.separator}
+                >
                   –
                 </span>
               )}
@@ -205,7 +221,9 @@ const PinInput = forwardRef<HTMLDivElement, PinInputProps>(
                   fieldClasses(tone, variant, !!c),
                   variant !== "underlined" && fieldRadius[radius],
                   variant !== "underlined" && fieldRing[tone],
+                  classNames?.input,
                 )}
+                style={styles?.input}
               />
             </React.Fragment>
           ))}

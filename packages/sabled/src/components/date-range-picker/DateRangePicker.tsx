@@ -20,6 +20,39 @@ export interface DateRangePreset {
 }
 
 export interface DateRangePickerProps extends FieldBaseProps {
+  classNames?: Partial<
+    Record<
+      | "wrapper"
+      | "content"
+      | "presets"
+      | "preset"
+      | "calendar"
+      | "hint"
+      | "base"
+      | "label"
+      | "helper"
+      | "trigger"
+      | "panel",
+      string
+    >
+  >;
+  styles?: Partial<
+    Record<
+      | "wrapper"
+      | "content"
+      | "presets"
+      | "preset"
+      | "calendar"
+      | "hint"
+      | "base"
+      | "label"
+      | "helper"
+      | "trigger"
+      | "panel",
+      React.CSSProperties
+    >
+  >;
+
   value?: DateRange | null;
   defaultValue?: DateRange | null;
   onValueChange?: (value: DateRange | null) => void;
@@ -84,6 +117,8 @@ export const rangePresets = {
 const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
   (
     {
+      classNames,
+      styles,
       value,
       defaultValue = null,
       onValueChange,
@@ -144,7 +179,11 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
       : { start: val?.start ?? null, end: val?.end ?? null };
 
     return (
-      <div ref={root} className={cx(field.fullWidth === false ? "inline-block" : "w-full")}>
+      <div
+        ref={root}
+        className={cx(field.fullWidth === false ? "inline-block" : "w-full", classNames?.wrapper)}
+        style={styles?.wrapper}
+      >
         <PickerField
           onFormReset={() => setVal(defaultValue)}
           {...field}
@@ -161,12 +200,18 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
           name={name}
           formValue={val ? `${iso(val.start)}/${iso(val.end)}` : undefined}
           panelLabel="Choose dates"
+          classNames={classNames}
+          styles={styles}
         >
-          <div className="flex max-sm:flex-col">
+          <div className={cx("flex max-sm:flex-col", classNames?.content)} style={styles?.content}>
             {presets && presets.length > 0 && (
               <ul
                 aria-label="Presets"
-                className="flex shrink-0 flex-wrap gap-0.5 border-default-200 p-2 max-sm:border-b sm:w-36 sm:flex-col sm:border-e"
+                className={cx(
+                  "flex shrink-0 flex-wrap gap-0.5 border-default-200 p-2 max-sm:border-b sm:w-36 sm:flex-col sm:border-e",
+                  classNames?.presets,
+                )}
+                style={styles?.presets}
               >
                 {presets.map((p) => (
                   <li key={p.label}>
@@ -176,7 +221,11 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
                         commit(typeof p.value === "function" ? p.value() : p.value);
                         setOpen(false);
                       }}
-                      className="sb w-full rounded-md px-2.5 py-1.5 text-start text-sm text-default-700 hover:bg-default-100 hover:text-foreground"
+                      className={cx(
+                        "sb w-full rounded-md px-2.5 py-1.5 text-start text-sm text-default-700 hover:bg-default-100 hover:text-foreground",
+                        classNames?.preset,
+                      )}
+                      style={styles?.preset}
                     >
                       {p.label}
                     </button>
@@ -184,7 +233,7 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
                 ))}
               </ul>
             )}
-            <div className="p-3">
+            <div className={cx("p-3", classNames?.calendar)} style={styles?.calendar}>
               <Calendar
                 range={range}
                 onChange={pick}
@@ -196,7 +245,11 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
                 }
                 locale={locale}
               />
-              <p aria-live="polite" className="mt-2 text-xs text-default-500">
+              <p
+                aria-live="polite"
+                className={cx("mt-2 text-xs text-default-500", classNames?.hint)}
+                style={styles?.hint}
+              >
                 {anchor ? "Now pick the end date" : "Pick the start date"}
               </p>
             </div>

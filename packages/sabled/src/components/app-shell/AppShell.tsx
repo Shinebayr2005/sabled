@@ -142,6 +142,7 @@ export interface AppShellProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Element for the content area. Default `main`; use `div` when the shell sits inside another page's main. */
   mainAs?: React.ElementType;
   classNames?: Partial<Record<AppShellSlot, string>>;
+  styles?: Partial<Record<AppShellSlot, React.CSSProperties>>;
 }
 
 /**
@@ -168,6 +169,7 @@ const AppShell = forwardRef<HTMLDivElement, AppShellProps>(
       mainAs: Main = "main",
       className,
       classNames,
+      styles,
       style,
       children,
       ...props
@@ -196,16 +198,17 @@ const AppShell = forwardRef<HTMLDivElement, AppShellProps>(
           className,
           classNames?.base,
         )}
-        style={
-          {
+        style={{
+          ...({
             "--sb-header-h": header ? headerHeight : "0px",
             "--sb-sidebar-w": sidebar ? (sidebarCollapsed ? collapsedWidth : sidebarWidth) : "0px",
             "--sb-sidebar-full": sidebarWidth,
             "--sb-aside-w": aside ? asideWidth : "0px",
             "--sb-shell-h": height,
             ...style,
-          } as React.CSSProperties
-        }
+          } as React.CSSProperties),
+          ...styles?.base,
+        }}
         {...props}
       >
         {header && (
@@ -214,6 +217,7 @@ const AppShell = forwardRef<HTMLDivElement, AppShellProps>(
               "sticky top-0 z-30 flex h-(--sb-header-h) items-center border-b border-divider bg-background/85 backdrop-blur-md",
               classNames?.header,
             )}
+            style={styles?.header}
           >
             {header}
           </header>
@@ -225,6 +229,7 @@ const AppShell = forwardRef<HTMLDivElement, AppShellProps>(
                 aria-hidden
                 onClick={() => onSidebarOpenChange?.(false)}
                 className={cx("sb-app-shell-backdrop bg-overlay/50", classNames?.backdrop)}
+                style={styles?.backdrop}
               />
               {/* an aside, not a nav: the sidebar usually holds a Menu, which is
                   the nav landmark itself (two nested navs read twice) */}
@@ -235,15 +240,21 @@ const AppShell = forwardRef<HTMLDivElement, AppShellProps>(
                   "sb-app-shell-sidebar overflow-x-hidden overflow-y-auto overscroll-contain border-e border-divider bg-background",
                   classNames?.sidebar,
                 )}
+                style={styles?.sidebar}
               >
                 {sidebar}
               </aside>
             </>
           )}
           <div className="sb-app-shell-body flex min-h-[calc(var(--sb-shell-h)-var(--sb-header-h))] min-w-0 flex-1 flex-col">
-            <Main className={cx("min-w-0 flex-1", classNames?.main)}>{children}</Main>
+            <Main className={cx("min-w-0 flex-1", classNames?.main)} style={styles?.main}>
+              {children}
+            </Main>
             {footer && (
-              <footer className={cx("border-t border-divider", classNames?.footer)}>
+              <footer
+                className={cx("border-t border-divider", classNames?.footer)}
+                style={styles?.footer}
+              >
                 {footer}
               </footer>
             )}
@@ -254,6 +265,7 @@ const AppShell = forwardRef<HTMLDivElement, AppShellProps>(
                 "sb-app-shell-aside overflow-y-auto border-s border-divider bg-background",
                 classNames?.aside,
               )}
+              style={styles?.aside}
             >
               {aside}
             </aside>

@@ -17,6 +17,43 @@ export interface BarListItem {
 export type BarListVariant = "tinted" | "line";
 
 export interface BarListProps extends Omit<React.HTMLAttributes<HTMLUListElement>, "color"> {
+  classNames?: Partial<
+    Record<
+      | "base"
+      | "icon"
+      | "rank"
+      | "bar"
+      | "label"
+      | "linkIcon"
+      | "value"
+      | "content"
+      | "name"
+      | "track"
+      | "fill"
+      | "item"
+      | "action",
+      string
+    >
+  >;
+  styles?: Partial<
+    Record<
+      | "base"
+      | "icon"
+      | "rank"
+      | "bar"
+      | "label"
+      | "linkIcon"
+      | "value"
+      | "content"
+      | "name"
+      | "track"
+      | "fill"
+      | "item"
+      | "action",
+      React.CSSProperties
+    >
+  >;
+
   data: BarListItem[];
   /**
    * "tinted": a soft bar behind the label (default). "line": the label above a
@@ -44,6 +81,8 @@ const slot = (c: ChartColor) => (typeof c === "number" ? paletteColor("categoric
 const BarList = forwardRef<HTMLUListElement, BarListProps>(
   (
     {
+      classNames,
+      styles,
       data,
       variant = "tinted",
       color,
@@ -76,12 +115,13 @@ const BarList = forwardRef<HTMLUListElement, BarListProps>(
         ref={ref}
         data-motion={animate}
         className={cx(
-          // one grid for every row, so the value column and the bar tracks line up
           "sb sb-chart m-0 grid list-none content-start grid-cols-[minmax(0,1fr)_auto] p-0",
           "gap-1",
           className,
+          classNames?.base,
         )}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         {rows.map((r, i) => {
           const c = colourOf(r, i);
@@ -92,24 +132,55 @@ const BarList = forwardRef<HTMLUListElement, BarListProps>(
           };
           const interactive = !!(r.href || onItemClick);
           const value = (
-            <span className="flex shrink-0 items-baseline justify-end gap-2 text-sm font-semibold text-foreground tabular-nums">
+            <span
+              className={cx(
+                "flex shrink-0 items-baseline justify-end gap-2 text-sm font-semibold text-foreground tabular-nums",
+                classNames?.icon,
+              )}
+              style={styles?.icon}
+            >
               {format(r.value)}
               {showPercent && (
-                <span className="w-9 text-end text-xs font-medium text-default-500">{share}%</span>
+                <span
+                  className={cx(
+                    "w-9 text-end text-xs font-medium text-default-500",
+                    classNames?.rank,
+                  )}
+                  style={styles?.rank}
+                >
+                  {share}%
+                </span>
               )}
             </span>
           );
           const label = (
-            <span className="relative flex min-w-0 items-center gap-2 text-sm font-medium text-foreground">
-              {r.icon && (
-                <span className="flex shrink-0 text-default-600 [&>svg]:size-4">{r.icon}</span>
+            <span
+              className={cx(
+                "relative flex min-w-0 items-center gap-2 text-sm font-medium text-foreground",
+                classNames?.bar,
               )}
-              <span className="truncate">{r.name}</span>
+              style={styles?.bar}
+            >
+              {r.icon && (
+                <span
+                  className={cx("flex shrink-0 text-default-600 [&>svg]:size-4", classNames?.icon)}
+                  style={styles?.icon}
+                >
+                  {r.icon}
+                </span>
+              )}
+              <span className={cx("truncate", classNames?.label)} style={styles?.label}>
+                {r.name}
+              </span>
               {r.href && (
                 <svg
                   aria-hidden
                   viewBox="0 0 16 16"
-                  className="size-3.5 shrink-0 -translate-x-1 text-default-500 opacity-0 transition-[opacity,translate] duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+                  className={cx(
+                    "size-3.5 shrink-0 -translate-x-1 text-default-500 opacity-0 transition-[opacity,translate] duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100",
+                    classNames?.linkIcon,
+                  )}
+                  style={styles?.linkIcon}
                 >
                   <path
                     d="M5.5 10.5l5-5M6.5 5.5h4v4"
@@ -125,33 +196,56 @@ const BarList = forwardRef<HTMLUListElement, BarListProps>(
           );
           const inner =
             variant === "line" ? (
-              <span className="col-span-2 flex w-full flex-col gap-2">
-                <span className="flex items-center gap-4">
-                  <span className="min-w-0 flex-1">{label}</span>
+              <span
+                className={cx("col-span-2 flex w-full flex-col gap-2", classNames?.value)}
+                style={styles?.value}
+              >
+                <span
+                  className={cx("flex items-center gap-4", classNames?.content)}
+                  style={styles?.content}
+                >
+                  <span className={cx("min-w-0 flex-1", classNames?.name)} style={styles?.name}>
+                    {label}
+                  </span>
                   {value}
                 </span>
                 <span
                   aria-hidden
-                  className="h-2 w-full overflow-hidden rounded-full bg-default-100"
+                  className={cx(
+                    "h-2 w-full overflow-hidden rounded-full bg-default-100",
+                    classNames?.track,
+                  )}
+                  style={styles?.track}
                 >
                   <span
-                    className="block h-full rounded-full"
+                    className={cx("block h-full rounded-full", classNames?.fill)}
                     style={{
                       ...grow,
                       background: `linear-gradient(90deg, color-mix(in oklab, ${c} 55%, transparent), ${c})`,
+                      ...styles?.fill,
                     }}
                   />
                 </span>
               </span>
             ) : (
               <>
-                <span className="relative flex h-9 min-w-0 flex-1 items-center overflow-hidden rounded-lg bg-default-100/60 px-3">
+                <span
+                  className={cx(
+                    "relative flex h-9 min-w-0 flex-1 items-center overflow-hidden rounded-lg bg-default-100/60 px-3",
+                    classNames?.bar,
+                  )}
+                  style={styles?.bar}
+                >
                   <span
                     aria-hidden
-                    className="absolute inset-y-0 start-0 rounded-lg transition-[filter] duration-200 group-hover:saturate-[1.8] group-focus-visible:saturate-[1.8]"
+                    className={cx(
+                      "absolute inset-y-0 start-0 rounded-lg transition-[filter] duration-200 group-hover:saturate-[1.8] group-focus-visible:saturate-[1.8]",
+                      classNames?.fill,
+                    )}
                     style={{
                       ...grow,
                       background: `linear-gradient(90deg, color-mix(in oklab, ${c} 14%, transparent), color-mix(in oklab, ${c} 32%, transparent))`,
+                      ...styles?.fill,
                     }}
                   />
                   {label}
@@ -167,17 +261,32 @@ const BarList = forwardRef<HTMLUListElement, BarListProps>(
             variant === "line" && "transition-colors duration-200 hover:bg-default-100/70",
           );
           return (
-            <li key={r.name} className="col-span-2 grid grid-cols-subgrid">
+            <li
+              key={r.name}
+              className={cx("col-span-2 grid grid-cols-subgrid", classNames?.item)}
+              style={styles?.item}
+            >
               {r.href ? (
-                <a href={r.href} className={cx(cls, "no-underline")}>
+                <a
+                  href={r.href}
+                  className={cx(cls, "no-underline", classNames?.action)}
+                  style={styles?.action}
+                >
                   {inner}
                 </a>
               ) : onItemClick ? (
-                <button type="button" onClick={() => onItemClick(r)} className={cls}>
+                <button
+                  type="button"
+                  onClick={() => onItemClick(r)}
+                  className={cx(cls, classNames?.action)}
+                  style={styles?.action}
+                >
                   {inner}
                 </button>
               ) : (
-                <div className={cls}>{inner}</div>
+                <div className={cx(cls, classNames?.action)} style={styles?.action}>
+                  {inner}
+                </div>
               )}
             </li>
           );

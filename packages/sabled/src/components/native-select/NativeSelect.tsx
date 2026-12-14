@@ -26,6 +26,7 @@ export interface NativeSelectProps
   placeholder?: string;
   onValueChange?: (value: string) => void;
   classNames?: Partial<Record<"base" | "label" | "select" | "helper", string>>;
+  styles?: Partial<Record<"base" | "label" | "select" | "helper", React.CSSProperties>>;
 }
 
 const opt = (o: string | NativeSelectOption) => {
@@ -63,6 +64,7 @@ const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
       onValueChange,
       className,
       classNames,
+      styles,
       id: idProp,
       name,
       children,
@@ -90,6 +92,7 @@ const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
         fullWidth={fullWidth}
         className={className}
         classNames={classNames}
+        styles={styles}
       >
         <div
           className={cx(
@@ -117,6 +120,7 @@ const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
               classNames?.select,
             )}
             {...props}
+            style={styles?.select ? { ...props.style, ...styles?.select } : props.style}
           >
             {placeholder !== undefined && (
               <option value="" disabled={required}>

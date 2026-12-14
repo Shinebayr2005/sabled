@@ -9,6 +9,13 @@ export interface AngleSliderProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "onChange" | "defaultValue"
 > {
+  classNames?: Partial<
+    Record<"base" | "dial" | "tick" | "hand" | "thumb" | "value" | "label", string>
+  >;
+  styles?: Partial<
+    Record<"base" | "dial" | "tick" | "hand" | "thumb" | "value" | "label", React.CSSProperties>
+  >;
+
   /** Angle in degrees, 0-359 (0 points up, clockwise). */
   value?: number;
   defaultValue?: number;
@@ -42,6 +49,8 @@ const thumbColor = {
 const AngleSlider = forwardRef<HTMLDivElement, AngleSliderProps>(
   (
     {
+      classNames,
+      styles,
       value,
       defaultValue = 0,
       onValueChange,
@@ -83,8 +92,9 @@ const AngleSlider = forwardRef<HTMLDivElement, AngleSliderProps>(
           "sb inline-flex select-none",
           disabled && "pointer-events-none opacity-50",
           className,
+          classNames?.base,
         )}
-        style={style}
+        style={{ ...style, ...styles?.base }}
         {...props}
       >
         <div
@@ -130,33 +140,58 @@ const AngleSlider = forwardRef<HTMLDivElement, AngleSliderProps>(
             const next = set(d);
             onValueCommit?.(next);
           }}
-          className="relative cursor-pointer touch-none rounded-full border select-none border-default-200 bg-default-100 outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          style={{ width: size, height: size }}
+          className={cx(
+            "relative cursor-pointer touch-none rounded-full border select-none border-default-200 bg-default-100 outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+            classNames?.dial,
+          )}
+          style={{ width: size, height: size, ...styles?.dial }}
         >
           {marks &&
             Array.from({ length: Math.floor(360 / marks) }, (_, i) => (
               <span
                 key={i}
                 aria-hidden
-                className="absolute inset-0"
-                style={{ transform: `rotate(${i * marks}deg)` }}
+                className={cx("absolute inset-0", classNames?.tick)}
+                style={{ transform: `rotate(${i * marks}deg)`, ...styles?.tick }}
               >
-                <span className="absolute top-1 left-1/2 h-1.5 w-px -translate-x-1/2 bg-default-400" />
+                <span
+                  className={cx(
+                    "absolute top-1 left-1/2 h-1.5 w-px -translate-x-1/2 bg-default-400",
+                    classNames?.tick,
+                  )}
+                  style={styles?.tick}
+                />
               </span>
             ))}
-          <span aria-hidden className="absolute inset-0" style={{ transform: `rotate(${deg}deg)` }}>
-            <span className="absolute top-[12%] bottom-1/2 left-1/2 w-0.5 -translate-x-1/2 rounded-full bg-default-300" />
+          <span
+            aria-hidden
+            className={cx("absolute inset-0", classNames?.hand)}
+            style={{ transform: `rotate(${deg}deg)`, ...styles?.hand }}
+          >
+            <span
+              className={cx(
+                "absolute top-[12%] bottom-1/2 left-1/2 w-0.5 -translate-x-1/2 rounded-full bg-default-300",
+                classNames?.thumb,
+              )}
+              style={styles?.thumb}
+            />
             <span
               className={cx(
                 "absolute top-[12%] left-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full shadow ring-2 ring-content1",
                 thumbColor[color],
+                classNames?.value,
               )}
+              style={styles?.value}
             />
           </span>
           {showValue && (
             <span
               aria-hidden
-              className="absolute inset-0 flex items-center justify-center text-xs font-medium text-foreground tabular-nums"
+              className={cx(
+                "absolute inset-0 flex items-center justify-center text-xs font-medium text-foreground tabular-nums",
+                classNames?.label,
+              )}
+              style={styles?.label}
             >
               {deg}°
             </span>

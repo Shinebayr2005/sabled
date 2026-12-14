@@ -15,6 +15,9 @@ export interface ChipOption {
 
 type Base = Omit<React.HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue" | "color">;
 interface Common extends Base {
+  classNames?: Partial<Record<"base" | "item", string>>;
+  styles?: Partial<Record<"base" | "item", React.CSSProperties>>;
+
   options: (string | ChipOption)[];
   color?: SbColor;
   size?: SbSize;
@@ -63,6 +66,8 @@ const idle = {
 /** Filter chips: pick one (`multiple={false}`) or several tags from a set. */
 const ChipGroup = forwardRef<HTMLDivElement, ChipGroupProps>((props, ref) => {
   const {
+    classNames,
+    styles,
     options,
     multiple = false,
     value,
@@ -88,7 +93,13 @@ const ChipGroup = forwardRef<HTMLDivElement, ChipGroupProps>((props, ref) => {
     else setCurrent(list[0] === v ? null : v);
   };
   return (
-    <div ref={ref} role="group" className={cx("sb flex flex-wrap gap-2", className)} {...rest}>
+    <div
+      ref={ref}
+      role="group"
+      className={cx("sb flex flex-wrap gap-2", className, classNames?.base)}
+      {...rest}
+      style={styles?.base ? { ...rest.style, ...styles?.base } : rest.style}
+    >
       {items.map((it) => {
         const pressed = list.includes(it.value);
         return (
@@ -103,7 +114,9 @@ const ChipGroup = forwardRef<HTMLDivElement, ChipGroupProps>((props, ref) => {
               sizes[size],
               idle[variant],
               on[color],
+              classNames?.item,
             )}
+            style={styles?.item}
           >
             {checkmark && pressed ? <Icon name="check" size={14} strokeWidth={2.5} /> : it.icon}
             {it.label}

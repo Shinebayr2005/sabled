@@ -4,6 +4,9 @@ import React, { forwardRef } from "react";
 import { cx } from "../../utils/cx";
 
 export interface OverlayProps extends React.HTMLAttributes<HTMLDivElement> {
+  classNames?: Partial<Record<"base" | "backdrop" | "content", string>>;
+  styles?: Partial<Record<"base" | "backdrop" | "content", React.CSSProperties>>;
+
   /** Cover the viewport instead of the nearest positioned parent. */
   fixed?: boolean;
   /** 0-1. Default 0.6. */
@@ -24,6 +27,8 @@ export interface OverlayProps extends React.HTMLAttributes<HTMLDivElement> {
 const Overlay = forwardRef<HTMLDivElement, OverlayProps>(
   (
     {
+      classNames,
+      styles,
       fixed = false,
       opacity = 0.6,
       blur,
@@ -45,16 +50,30 @@ const Overlay = forwardRef<HTMLDivElement, OverlayProps>(
         fixed ? "fixed" : "absolute",
         center && "flex items-center justify-center",
         className,
+        classNames?.base,
       )}
-      style={{ zIndex, backdropFilter: blur ? `blur(${blur}px)` : undefined, ...style }}
+      style={{
+        zIndex,
+        backdropFilter: blur ? `blur(${blur}px)` : undefined,
+        ...style,
+        ...styles?.base,
+      }}
       {...props}
     >
       <span
         aria-hidden
-        className={cx("absolute inset-0", !color && !gradient && "bg-overlay")}
-        style={{ opacity, background: gradient ?? color }}
+        className={cx(
+          "absolute inset-0",
+          !color && !gradient && "bg-overlay",
+          classNames?.backdrop,
+        )}
+        style={{ opacity, background: gradient ?? color, ...styles?.backdrop }}
       />
-      {children && <div className="relative">{children}</div>}
+      {children && (
+        <div className={cx("relative", classNames?.content)} style={styles?.content}>
+          {children}
+        </div>
+      )}
     </div>
   ),
 );

@@ -28,6 +28,7 @@ export interface CheckboxProps extends Omit<
   onValueChange?: (checked: boolean) => void;
   /** Extra classes for inner parts (`className` styles the input itself). */
   classNames?: Partial<Record<CheckboxSlot, string>>;
+  styles?: Partial<Record<CheckboxSlot, React.CSSProperties>>;
   /** Help text under the label. */
   description?: React.ReactNode;
   /** Shown under the label when `invalid`. */
@@ -49,6 +50,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       onValueChange,
       onChange,
       classNames,
+      styles,
       className = "",
       checked: checkedOwn,
       name,
@@ -121,7 +123,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     const helperColor = error ? "text-danger-600" : "text-default-500";
 
     return (
-      <div className={`sb flex flex-col ${classNames?.base ?? ""}`}>
+      <div className={`sb flex flex-col ${classNames?.base ?? ""}`} style={styles?.base}>
         <div className="flex items-center gap-2">
           <span className="sb-checkbox relative inline-flex shrink-0">
             <input
@@ -147,6 +149,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
                 onValueChange?.(e.target.checked);
               }}
               {...props}
+              style={styles?.input ? { ...props.style, ...styles?.input } : props.style}
             />
             {/* the tick draws itself in (styles.css); the dash shows when indeterminate */}
             <svg
@@ -183,6 +186,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
                 ${error ? "text-danger-600" : "text-default-700"}
                 ${classNames?.label ?? ""}
               `}
+              style={styles?.label}
             >
               {label}
             </label>
@@ -193,6 +197,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           <p
             id={helperId}
             className={`sb mt-1 text-sm ${helperColor} ${label ? indent : ""} ${classNames?.helper ?? ""}`}
+            style={styles?.helper}
           >
             {helper}
           </p>

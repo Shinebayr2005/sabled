@@ -19,6 +19,7 @@ export interface ScrollAreaProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Called when scrolling reaches an edge. */
   onReachEdge?: (edge: "top" | "bottom" | "start" | "end") => void;
   classNames?: Partial<Record<ScrollAreaSlot, string>>;
+  styles?: Partial<Record<ScrollAreaSlot, React.CSSProperties>>;
 }
 
 const overflow = {
@@ -41,6 +42,7 @@ const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(
       onReachEdge,
       className,
       classNames,
+      styles,
       style,
       children,
       onScroll,
@@ -94,6 +96,8 @@ const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(
         style={{
           maxHeight: typeof maxHeight === "number" ? `${maxHeight}px` : maxHeight,
           ...style,
+          ...styles?.base,
+          ...styles?.viewport,
         }}
         onScroll={(e) => {
           const before = { ...e.currentTarget.dataset };

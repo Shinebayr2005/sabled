@@ -48,6 +48,39 @@ export interface Command {
 }
 
 export interface CommandPaletteProps {
+  classNames?: Partial<
+    Record<
+      | "base"
+      | "backdrop"
+      | "panel"
+      | "header"
+      | "input"
+      | "shortcut"
+      | "icon"
+      | "content"
+      | "label"
+      | "description"
+      | "footer",
+      string
+    >
+  >;
+  styles?: Partial<
+    Record<
+      | "base"
+      | "backdrop"
+      | "panel"
+      | "header"
+      | "input"
+      | "shortcut"
+      | "icon"
+      | "content"
+      | "label"
+      | "description"
+      | "footer",
+      React.CSSProperties
+    >
+  >;
+
   commands: Command[];
   open?: boolean;
   defaultOpen?: boolean;
@@ -80,6 +113,8 @@ export interface CommandPaletteProps {
 const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
   (
     {
+      classNames,
+      styles,
       commands,
       open: openProp,
       defaultOpen = false,
@@ -190,11 +225,16 @@ const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
       <Portal>
         <div
           data-state={presence.state}
-          className="sb sb-cmdk fixed inset-0 z-[1100] flex items-start justify-center px-4 pt-[12vh] pb-4"
+          className={cx(
+            "sb sb-cmdk fixed inset-0 z-[1100] flex items-start justify-center px-4 pt-[12vh] pb-4",
+            classNames?.base,
+          )}
+          style={styles?.base}
         >
           {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
           <div
-            className="absolute inset-0 bg-overlay/50 backdrop-blur-sm"
+            className={cx("absolute inset-0 bg-overlay/50 backdrop-blur-sm", classNames?.backdrop)}
+            style={styles?.backdrop}
             onClick={() => setOpen(false)}
           />
           <div
@@ -205,9 +245,17 @@ const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
             className={cx(
               "sb-cmdk-panel relative flex max-h-[min(32rem,76vh)] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-default-200 bg-content1 text-sm shadow-2xl",
               className,
+              classNames?.panel,
             )}
+            style={styles?.panel}
           >
-            <div className="flex items-center gap-2 border-b border-default-200 px-4">
+            <div
+              className={cx(
+                "flex items-center gap-2 border-b border-default-200 px-4",
+                classNames?.header,
+              )}
+              style={styles?.header}
+            >
               <Icon name="search" size={18} className="shrink-0 text-default-500" />
               <input
                 data-autofocus
@@ -233,9 +281,19 @@ const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
                   else return;
                   e.preventDefault();
                 }}
-                className="sb h-14 min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-default-500"
+                className={cx(
+                  "sb h-14 min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-default-500",
+                  classNames?.input,
+                )}
+                style={styles?.input}
               />
-              <kbd className="hidden rounded-md border border-default-200 px-1.5 py-0.5 font-sans text-xs text-default-600 sm:block">
+              <kbd
+                className={cx(
+                  "hidden rounded-md border border-default-200 px-1.5 py-0.5 font-sans text-xs text-default-600 sm:block",
+                  classNames?.shortcut,
+                )}
+                style={styles?.shortcut}
+              >
                 Esc
               </kbd>
             </div>
@@ -255,21 +313,43 @@ const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
                   <>
                     {c.icon && (
                       <span
-                        className={cx("flex shrink-0", on ? "text-foreground" : "text-default-500")}
+                        className={cx(
+                          "flex shrink-0",
+                          on ? "text-foreground" : "text-default-500",
+                          classNames?.icon,
+                        )}
+                        style={styles?.icon}
                       >
                         {c.icon}
                       </span>
                     )}
-                    <span className="flex min-w-0 flex-1 flex-col">
-                      <span className="truncate">
+                    <span
+                      className={cx("flex min-w-0 flex-1 flex-col", classNames?.content)}
+                      style={styles?.content}
+                    >
+                      <span className={cx("truncate", classNames?.label)} style={styles?.label}>
                         <Highlight text={c.label} query={query} />
                       </span>
                       {c.description && (
-                        <span className="truncate text-xs text-default-600">{c.description}</span>
+                        <span
+                          className={cx(
+                            "truncate text-xs text-default-600",
+                            classNames?.description,
+                          )}
+                          style={styles?.description}
+                        >
+                          {c.description}
+                        </span>
                       )}
                     </span>
                     {c.shortcut && (
-                      <kbd className="shrink-0 rounded-md border border-default-200 bg-default-100 px-1.5 py-0.5 font-sans text-xs text-default-600">
+                      <kbd
+                        className={cx(
+                          "shrink-0 rounded-md border border-default-200 bg-default-100 px-1.5 py-0.5 font-sans text-xs text-default-600",
+                          classNames?.shortcut,
+                        )}
+                        style={styles?.shortcut}
+                      >
                         {formatHotkey(c.shortcut)}
                       </kbd>
                     )}
@@ -278,7 +358,13 @@ const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
               }}
             />
             {footer !== null && (
-              <div className="flex items-center gap-4 border-t border-default-200 px-4 py-2 text-xs text-default-600">
+              <div
+                className={cx(
+                  "flex items-center gap-4 border-t border-default-200 px-4 py-2 text-xs text-default-600",
+                  classNames?.footer,
+                )}
+                style={styles?.footer}
+              >
                 {footer ?? (
                   <>
                     <span>↑↓ to move</span>

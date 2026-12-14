@@ -11,6 +11,47 @@ export interface ColorPickerProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "onChange" | "defaultValue"
 > {
+  classNames?: Partial<
+    Record<
+      | "base"
+      | "plane"
+      | "thumb"
+      | "controls"
+      | "eyedropper"
+      | "sliders"
+      | "hue"
+      | "alpha"
+      | "preview"
+      | "swatch"
+      | "field"
+      | "label"
+      | "input"
+      | "swatches"
+      | "option",
+      string
+    >
+  >;
+  styles?: Partial<
+    Record<
+      | "base"
+      | "plane"
+      | "thumb"
+      | "controls"
+      | "eyedropper"
+      | "sliders"
+      | "hue"
+      | "alpha"
+      | "preview"
+      | "swatch"
+      | "field"
+      | "label"
+      | "input"
+      | "swatches"
+      | "option",
+      React.CSSProperties
+    >
+  >;
+
   /** Hex colour, "#rrggbb" (or "#rrggbbaa" with `alpha`). */
   value?: string;
   defaultValue?: string;
@@ -65,6 +106,8 @@ const keyStep = (e: React.KeyboardEvent, small: number, big: number) => (e.shift
 const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
   (
     {
+      classNames,
+      styles,
       value,
       defaultValue = "#6366f1",
       onValueChange,
@@ -121,8 +164,10 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
           "sb flex w-60 flex-col gap-3",
           disabled && "pointer-events-none opacity-50",
           className,
+          classNames?.base,
         )}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         <div
           {...area}
@@ -148,18 +193,30 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
             }
           }}
           onKeyUp={commit}
-          className="relative h-40 w-full cursor-crosshair touch-none rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-content1"
+          className={cx(
+            "relative h-40 w-full cursor-crosshair touch-none rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-content1",
+            classNames?.plane,
+          )}
           style={{
             background: `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, ${pure})`,
+            ...styles?.plane,
           }}
         >
           <span
-            className={thumb}
-            style={{ left: `${hsva.s * 100}%`, top: `${(1 - hsva.v) * 100}%`, background: solid }}
+            className={cx(thumb, classNames?.thumb)}
+            style={{
+              left: `${hsva.s * 100}%`,
+              top: `${(1 - hsva.v) * 100}%`,
+              background: solid,
+              ...styles?.thumb,
+            }}
           />
         </div>
 
-        <div className="flex items-center gap-3">
+        <div
+          className={cx("flex items-center gap-3", classNames?.controls)}
+          style={styles?.controls}
+        >
           {hasDropper && (
             <button
               type="button"
@@ -179,7 +236,11 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
                   /* cancelled */
                 }
               }}
-              className="sb inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-default-600 hover:bg-default-100 hover:text-foreground"
+              className={cx(
+                "sb inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-default-600 hover:bg-default-100 hover:text-foreground",
+                classNames?.eyedropper,
+              )}
+              style={styles?.eyedropper}
             >
               <svg
                 width="16"
@@ -196,7 +257,10 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
               </svg>
             </button>
           )}
-          <div className="flex flex-1 flex-col gap-2.5">
+          <div
+            className={cx("flex flex-1 flex-col gap-2.5", classNames?.sliders)}
+            style={styles?.sliders}
+          >
             <div
               {...hue}
               role="slider"
@@ -223,15 +287,20 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
                 update({ h: clamp(next, 0, 360) });
               }}
               onKeyUp={commit}
-              className={track}
+              className={cx(track, classNames?.hue)}
               style={{
                 background:
                   "linear-gradient(to right,#f00,#ff0 17%,#0f0 33%,#0ff 50%,#00f 67%,#f0f 83%,#f00)",
+                ...styles?.hue,
               }}
             >
               <span
-                className={cx(thumb, "top-1/2")}
-                style={{ left: `${(hsva.h / 360) * 100}%`, background: pure }}
+                className={cx(thumb, "top-1/2", classNames?.thumb)}
+                style={{
+                  left: `${(hsva.h / 360) * 100}%`,
+                  background: pure,
+                  ...styles?.thumb,
+                }}
               />
             </div>
             {alpha && (
@@ -261,16 +330,24 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
                   update({ a: clamp(next) });
                 }}
                 onKeyUp={commit}
-                className={cx(track, checker)}
+                className={cx(track, checker, classNames?.alpha)}
+                style={styles?.alpha}
               >
                 <span
                   aria-hidden
-                  className="absolute inset-0 rounded-full"
-                  style={{ background: `linear-gradient(to right, transparent, ${solid})` }}
+                  className={cx("absolute inset-0 rounded-full", classNames?.preview)}
+                  style={{
+                    background: `linear-gradient(to right, transparent, ${solid})`,
+                    ...styles?.preview,
+                  }}
                 />
                 <span
-                  className={cx(thumb, "top-1/2")}
-                  style={{ left: `${hsva.a * 100}%`, background: toHex(hsva, true) }}
+                  className={cx(thumb, "top-1/2", classNames?.thumb)}
+                  style={{
+                    left: `${hsva.a * 100}%`,
+                    background: toHex(hsva, true),
+                    ...styles?.thumb,
+                  }}
                 />
               </div>
             )}
@@ -280,15 +357,31 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
             className={cx(
               "relative size-8 shrink-0 overflow-hidden rounded-lg border border-default-200",
               checker,
+              classNames?.swatch,
             )}
+            style={styles?.swatch}
           >
-            <span className="absolute inset-0" style={{ background: toHex(hsva, alpha) }} />
+            <span
+              className={cx("absolute inset-0", classNames?.preview)}
+              style={{ background: toHex(hsva, alpha), ...styles?.preview }}
+            />
           </span>
         </div>
 
         {showInput && (
-          <label className="flex items-center gap-2 rounded-lg bg-default-100 px-2.5">
-            <span className="text-xs font-medium text-default-600">HEX</span>
+          <label
+            className={cx(
+              "flex items-center gap-2 rounded-lg bg-default-100 px-2.5",
+              classNames?.field,
+            )}
+            style={styles?.field}
+          >
+            <span
+              className={cx("text-xs font-medium text-default-600", classNames?.label)}
+              style={styles?.label}
+            >
+              HEX
+            </span>
             <input
               value={text}
               disabled={disabled}
@@ -308,13 +401,22 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
                 setText(toHex(hsva, alpha));
                 commit();
               }}
-              className="sb h-8 min-w-0 flex-1 bg-transparent font-mono text-sm text-foreground uppercase outline-none"
+              className={cx(
+                "sb h-8 min-w-0 flex-1 bg-transparent font-mono text-sm text-foreground uppercase outline-none",
+                classNames?.input,
+              )}
+              style={styles?.input}
             />
           </label>
         )}
 
         {swatches && swatches.length > 0 && (
-          <div role="group" aria-label="Swatches" className="flex flex-wrap gap-1.5">
+          <div
+            role="group"
+            aria-label="Swatches"
+            className={cx("flex flex-wrap gap-1.5", classNames?.swatches)}
+            style={styles?.swatches}
+          >
             {swatches.map((c) => {
               const on = c.toLowerCase() === hex.toLowerCase();
               return (
@@ -332,8 +434,9 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
                   className={cx(
                     "size-6 rounded-md border border-foreground/15 transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
                     on && "ring-2 ring-foreground ring-offset-2 ring-offset-content1",
+                    classNames?.option,
                   )}
-                  style={{ background: c }}
+                  style={{ background: c, ...styles?.option }}
                 />
               );
             })}

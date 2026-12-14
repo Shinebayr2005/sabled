@@ -33,6 +33,7 @@ export interface AlertProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "
   closeLabel?: string;
   /** Extra classes for inner parts (`className` styles the alert itself). */
   classNames?: Partial<Record<AlertSlot, string>>;
+  styles?: Partial<Record<AlertSlot, React.CSSProperties>>;
 }
 
 const variantClass: Record<AlertVariant, Record<AlertColor, string>> = {
@@ -132,6 +133,7 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
       closeLabel = "Close",
       className,
       classNames,
+      styles,
       role,
       ...props
     },
@@ -159,14 +161,19 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
           classNames?.base,
         )}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         {!hideIcon && (
-          <span className={cx("mt-px flex shrink-0", classNames?.icon)}>
+          <span className={cx("mt-px flex shrink-0", classNames?.icon)} style={styles?.icon}>
             {icon ?? icons[color]}
           </span>
         )}
         <div className="min-w-0 flex-1">
-          {title && <div className={cx("font-semibold leading-5", classNames?.title)}>{title}</div>}
+          {title && (
+            <div className={cx("font-semibold leading-5", classNames?.title)} style={styles?.title}>
+              {title}
+            </div>
+          )}
           {body && (
             <div
               className={cx(
@@ -175,12 +182,17 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
                 variant !== "solid" && title && "opacity-85",
                 classNames?.description,
               )}
+              style={styles?.description}
             >
               {body}
             </div>
           )}
         </div>
-        {action && <div className={cx("shrink-0 self-center", classNames?.action)}>{action}</div>}
+        {action && (
+          <div className={cx("shrink-0 self-center", classNames?.action)} style={styles?.action}>
+            {action}
+          </div>
+        )}
         {isClosable && (
           <button
             type="button"
@@ -190,6 +202,7 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
               "sb -mr-1 inline-flex size-6 shrink-0 items-center justify-center rounded-md opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-focus",
               classNames?.closeButton,
             )}
+            style={styles?.closeButton}
           >
             <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden>
               <path d="M4.5 4.5l7 7m0-7l-7 7" {...stroke} />

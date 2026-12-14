@@ -9,6 +9,35 @@ import { useLatest } from "../../hooks/useLatest";
 import { usePresence } from "../../hooks/usePresence";
 
 export interface SheetProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
+  classNames?: Partial<
+    Record<
+      | "overlay"
+      | "backdrop"
+      | "panel"
+      | "header"
+      | "handle"
+      | "title"
+      | "description"
+      | "body"
+      | "footer",
+      string
+    >
+  >;
+  styles?: Partial<
+    Record<
+      | "overlay"
+      | "backdrop"
+      | "panel"
+      | "header"
+      | "handle"
+      | "title"
+      | "description"
+      | "body"
+      | "footer",
+      React.CSSProperties
+    >
+  >;
+
   open: boolean;
   onOpenChange: (open: boolean) => void;
   title?: React.ReactNode;
@@ -34,6 +63,8 @@ export interface SheetProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "
 const Sheet = forwardRef<HTMLDivElement, SheetProps>(
   (
     {
+      classNames,
+      styles,
       open,
       onOpenChange,
       title,
@@ -114,13 +145,15 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(
     const shown = open && entered;
     return (
       <Portal>
-        <div className="sb fixed inset-0 z-50">
+        <div className={cx("sb fixed inset-0 z-50", classNames?.overlay)} style={styles?.overlay}>
           {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- Escape closes; this is the pointer path */}
           <div
             className={cx(
               "absolute inset-0 bg-overlay/50 transition-opacity duration-250",
               shown ? "opacity-100" : "opacity-0",
+              classNames?.backdrop,
             )}
+            style={styles?.backdrop}
             onClick={() => dismissible && close.current()}
           />
           <div
@@ -134,35 +167,68 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(
             className={cx(
               "sb-sheet absolute inset-x-0 motion-reduce:!transition-none bottom-0 mx-auto flex w-full max-w-xl flex-col rounded-t-2xl border-x border-t border-default-200 bg-content1 text-foreground shadow-2xl outline-none",
               className,
+              classNames?.panel,
             )}
             style={{
               maxHeight,
               transform: shown ? `translateY(${Math.max(dy, -24)}px)` : "translateY(100%)",
               transition: dragging ? "none" : "transform 250ms cubic-bezier(.32,.72,0,1)",
+              ...styles?.panel,
             }}
             {...props}
           >
             <div
-              className="shrink-0 cursor-grab touch-none px-5 pt-3 pb-2 active:cursor-grabbing"
+              className={cx(
+                "shrink-0 cursor-grab touch-none px-5 pt-3 pb-2 active:cursor-grabbing",
+                classNames?.header,
+              )}
+              style={styles?.header}
               onPointerDown={startDrag}
             >
-              <div aria-hidden className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-default-300" />
+              <div
+                aria-hidden
+                className={cx(
+                  "mx-auto mb-3 h-1.5 w-10 rounded-full bg-default-300",
+                  classNames?.handle,
+                )}
+                style={styles?.handle}
+              />
               {title && (
-                <h2 id={`${id}-t`} className="m-0 text-lg font-semibold">
+                <h2
+                  id={`${id}-t`}
+                  className={cx("m-0 text-lg font-semibold", classNames?.title)}
+                  style={styles?.title}
+                >
                   {title}
                 </h2>
               )}
               {description && (
-                <p id={`${id}-d`} className="mt-1 mb-0 text-sm text-default-600">
+                <p
+                  id={`${id}-d`}
+                  className={cx("mt-1 mb-0 text-sm text-default-600", classNames?.description)}
+                  style={styles?.description}
+                >
                   {description}
                 </p>
               )}
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5">
+            <div
+              className={cx(
+                "min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5",
+                classNames?.body,
+              )}
+              style={styles?.body}
+            >
               {children}
             </div>
             {footer && (
-              <div className="flex shrink-0 justify-end gap-2 border-t border-default-200 px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+              <div
+                className={cx(
+                  "flex shrink-0 justify-end gap-2 border-t border-default-200 px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]",
+                  classNames?.footer,
+                )}
+                style={styles?.footer}
+              >
                 {footer}
               </div>
             )}

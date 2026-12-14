@@ -18,6 +18,7 @@ export type TooltipSlot = "base" | "content" | "arrow";
 interface TooltipProps {
   /** Extra classes for inner parts (`className` styles the positioned layer). */
   classNames?: Partial<Record<TooltipSlot, string>>;
+  styles?: Partial<Record<TooltipSlot, React.CSSProperties>>;
   content: React.ReactNode;
   children: React.ReactNode;
   placement?: TooltipPlacement;
@@ -58,6 +59,7 @@ const Tooltip: React.FC<TooltipProps> = ({
   size = "md",
   className = "",
   classNames,
+  styles,
   disabled: isDisabled = false,
   maxWidth = "210px",
   animationDuration,
@@ -228,7 +230,7 @@ const Tooltip: React.FC<TooltipProps> = ({
     return (
       <div
         className={`absolute z-20 rotate-45 ${sizeMap[size]} ${bg} ${borderColor} ${edgeMap[actualPlacement]} ${placementMap[actualPlacement]} ${classNames?.arrow ?? ""}`}
-        style={{ clipPath: clipMap[actualPlacement] }}
+        style={{ clipPath: clipMap[actualPlacement], ...styles?.arrow }}
         aria-hidden="true"
       />
     );
@@ -383,6 +385,7 @@ const Tooltip: React.FC<TooltipProps> = ({
               animationDuration: `${getAnimationDuration(
                 presence.state === "open" ? "enter" : "exit",
               )}ms`,
+              ...styles?.base,
             }}
             ref={tooltipRef}
           >
@@ -395,6 +398,7 @@ const Tooltip: React.FC<TooltipProps> = ({
                 ${getSizeClasses()}
                 ${classNames?.content ?? ""}
               `}
+                style={styles?.content}
               >
                 {content}
               </div>

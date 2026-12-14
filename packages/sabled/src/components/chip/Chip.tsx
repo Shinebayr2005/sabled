@@ -31,6 +31,7 @@ export interface ChipProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, "
   disabled?: boolean;
   /** Extra classes for inner parts (`className` styles the chip itself). */
   classNames?: Partial<Record<ChipSlot, string>>;
+  styles?: Partial<Record<ChipSlot, React.CSSProperties>>;
 }
 
 const sizeClass: Record<ChipSize, string> = {
@@ -112,6 +113,7 @@ const Chip = forwardRef<HTMLSpanElement, ChipProps>(
       disabled: isDisabled = false,
       className,
       classNames,
+      styles,
       ...props
     },
     ref,
@@ -132,16 +134,20 @@ const Chip = forwardRef<HTMLSpanElement, ChipProps>(
           classNames?.base,
         )}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         {avatar && <span className={cx("flex shrink-0", avatarSize[size])}>{avatar}</span>}
         {variant === "dot" && (
           <span
             aria-hidden
             className={cx("size-2 shrink-0 rounded-full", dotClass[color], classNames?.dot)}
+            style={styles?.dot}
           />
         )}
         {startContent}
-        <span className={cx("truncate", classNames?.content)}>{children}</span>
+        <span className={cx("truncate", classNames?.content)} style={styles?.content}>
+          {children}
+        </span>
         {endContent}
         {onClose && (
           <button
@@ -153,6 +159,7 @@ const Chip = forwardRef<HTMLSpanElement, ChipProps>(
               "sb sb-press sb-press-sm -mr-1 inline-flex shrink-0 items-center justify-center rounded-full p-0.5 opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-focus",
               classNames?.closeButton,
             )}
+            style={styles?.closeButton}
           >
             <CloseIcon />
           </button>

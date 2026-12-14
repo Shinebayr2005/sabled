@@ -13,6 +13,9 @@ export interface StepperStep {
 }
 
 export interface StepperProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> {
+  classNames?: Partial<Record<"base" | "steps" | "content" | "panel" | "actions", string>>;
+  styles?: Partial<Record<"base" | "steps" | "content" | "panel" | "actions", React.CSSProperties>>;
+
   steps: StepperStep[];
   /** Index of the open step (controlled). */
   active?: number;
@@ -43,6 +46,8 @@ export interface StepperProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
 const Stepper = forwardRef<HTMLDivElement, StepperProps>(
   (
     {
+      classNames,
+      styles,
       steps,
       active: activeProp,
       defaultActive = 0,
@@ -94,10 +99,19 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(
     return (
       <div
         ref={ref}
-        className={cx("sb flex gap-6", vertical ? "max-sm:flex-col" : "flex-col", className)}
+        className={cx(
+          "sb flex gap-6",
+          vertical ? "max-sm:flex-col" : "flex-col",
+          className,
+          classNames?.base,
+        )}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
-        <div className={vertical ? "shrink-0" : undefined}>
+        <div
+          className={cx(vertical ? "shrink-0" : undefined, classNames?.steps)}
+          style={styles?.steps}
+        >
           <Steps
             aria-label="Progress"
             orientation={orientation}
@@ -111,13 +125,20 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(
             }))}
           />
         </div>
-        <div className="flex min-w-0 flex-1 flex-col gap-6">
+        <div
+          className={cx("flex min-w-0 flex-1 flex-col gap-6", classNames?.content)}
+          style={styles?.content}
+        >
           <div
             ref={panel}
             tabIndex={-1}
             role="group"
             aria-labelledby={`${id}-t`}
-            className="rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+            className={cx(
+              "rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus",
+              classNames?.panel,
+            )}
+            style={styles?.panel}
           >
             <span id={`${id}-t`} className="sr-only">
               {done ? "Completed" : `Step ${active + 1} of ${steps.length}`}
@@ -125,7 +146,10 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(
             {done ? completed : steps[active]?.content}
           </div>
           {!done && (
-            <div className="flex justify-between gap-3">
+            <div
+              className={cx("flex justify-between gap-3", classNames?.actions)}
+              style={styles?.actions}
+            >
               <Button
                 variant="flat"
                 onClick={() => go(active - 1)}

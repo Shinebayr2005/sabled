@@ -18,6 +18,7 @@ export interface RadioCardProps extends Omit<
   color?: SbColor;
   indicator?: "start" | "end" | "none";
   classNames?: Partial<Record<"base" | "title" | "description" | "indicator", string>>;
+  styles?: Partial<Record<"base" | "title" | "description" | "indicator", React.CSSProperties>>;
 }
 
 /**
@@ -40,6 +41,7 @@ const RadioCard = forwardRef<HTMLInputElement, RadioCardProps>(
       name,
       className,
       classNames,
+      styles,
       id: idProp,
       ...props
     },
@@ -59,6 +61,7 @@ const RadioCard = forwardRef<HTMLInputElement, RadioCardProps>(
           on ? indicatorOn[color] : "border-default-300 bg-content1",
           classNames?.indicator,
         )}
+        style={styles?.indicator}
       >
         <span
           className={cx(
@@ -80,6 +83,7 @@ const RadioCard = forwardRef<HTMLInputElement, RadioCardProps>(
           className,
           classNames?.base,
         )}
+        style={styles?.base}
       >
         <input
           ref={ref}
@@ -100,9 +104,17 @@ const RadioCard = forwardRef<HTMLInputElement, RadioCardProps>(
         {indicator === "start" && dot}
         {icon && <span className="flex shrink-0 items-start text-default-600">{icon}</span>}
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className={cx("font-medium text-foreground", classNames?.title)}>{title}</span>
+          <span
+            className={cx("font-medium text-foreground", classNames?.title)}
+            style={styles?.title}
+          >
+            {title}
+          </span>
           {description && (
-            <span className={cx("text-sm text-default-500", classNames?.description)}>
+            <span
+              className={cx("text-sm text-default-500", classNames?.description)}
+              style={styles?.description}
+            >
               {description}
             </span>
           )}

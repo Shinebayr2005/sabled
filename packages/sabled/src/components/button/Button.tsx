@@ -86,6 +86,7 @@ export interface ButtonProps extends Omit<
   endContent?: React.ReactNode;
   /** Extra classes for inner parts (the button itself takes `className`). */
   classNames?: Partial<Record<ButtonSlot, string>>;
+  styles?: Partial<Record<ButtonSlot, React.CSSProperties>>;
   type?: "button" | "submit" | "reset";
   style?: React.CSSProperties;
   fullWidth?: boolean;
@@ -114,6 +115,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       startContent,
       endContent,
       classNames,
+      styles,
       type = "button",
       style,
       fullWidth = false,
@@ -260,6 +262,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {loading && (
           <span
             className={`${isIconOnly ? "" : "mr-2"} ${classNames?.spinner ?? ""}`}
+            style={styles?.spinner}
             aria-hidden="true"
           >
             <span className="block size-4 border-2 border-x-current border-b-current border-t-transparent rounded-full animate-spin" />
@@ -270,6 +273,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {!(isIconOnly && loading) && startContent && (
           <span
             className={`${children ? "mr-2" : ""} flex items-center ${classNames?.startContent ?? ""}`}
+            style={styles?.startContent}
           >
             {startContent}
           </span>
@@ -282,6 +286,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {endContent && (
           <span
             className={`${children ? "ml-2" : ""} flex items-center ${classNames?.endContent ?? ""}`}
+            style={styles?.endContent}
           >
             {endContent}
           </span>

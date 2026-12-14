@@ -21,6 +21,9 @@ const sizes = {
 const ends = { sm: "pe-2", md: "pe-2.5", lg: "pe-3" };
 
 export interface PillProps extends React.HTMLAttributes<HTMLSpanElement> {
+  classNames?: Partial<Record<"base" | "label" | "closeButton", string>>;
+  styles?: Partial<Record<"base" | "label" | "closeButton", React.CSSProperties>>;
+
   children: React.ReactNode;
   color?: Color;
   size?: "sm" | "md" | "lg";
@@ -35,6 +38,8 @@ export interface PillProps extends React.HTMLAttributes<HTMLSpanElement> {
 const Pill = forwardRef<HTMLSpanElement, PillProps>(
   (
     {
+      classNames,
+      styles,
       children,
       color = "default",
       size = "md",
@@ -56,10 +61,14 @@ const Pill = forwardRef<HTMLSpanElement, PillProps>(
         onRemove ? "pe-1" : ends[size],
         disabled && "opacity-50",
         className,
+        classNames?.base,
       )}
       {...props}
+      style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
     >
-      <span className="truncate">{children}</span>
+      <span className={cx("truncate", classNames?.label)} style={styles?.label}>
+        {children}
+      </span>
       {onRemove && (
         <button
           type="button"
@@ -68,7 +77,11 @@ const Pill = forwardRef<HTMLSpanElement, PillProps>(
             removeLabel ?? `Remove ${typeof children === "string" ? children : ""}`.trim()
           }
           onClick={onRemove}
-          className="sb sb-press sb-press-sm transition-colors inline-flex size-4 shrink-0 items-center justify-center rounded-full opacity-70 hover:bg-current/15 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-focus disabled:pointer-events-none"
+          className={cx(
+            "sb sb-press sb-press-sm transition-colors inline-flex size-4 shrink-0 items-center justify-center rounded-full opacity-70 hover:bg-current/15 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-focus disabled:pointer-events-none",
+            classNames?.closeButton,
+          )}
+          style={styles?.closeButton}
         >
           <svg
             width="10"

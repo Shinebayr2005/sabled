@@ -95,6 +95,11 @@ export interface FieldFrameProps {
   group?: boolean;
   className?: string;
   classNames?: { base?: string; label?: string; helper?: string };
+  styles?: {
+    base?: React.CSSProperties;
+    label?: React.CSSProperties;
+    helper?: React.CSSProperties;
+  };
   children: React.ReactNode;
 }
 
@@ -113,6 +118,7 @@ export function FieldFrame({
   group = false,
   className,
   classNames,
+  styles,
   children,
 }: FieldFrameProps) {
   const Root = group ? "fieldset" : "div";
@@ -133,20 +139,21 @@ export function FieldFrame({
         className,
         classNames?.base,
       )}
+      style={styles?.base}
     >
       {label != null &&
         (group ? (
-          <legend id={labelId} className={cx(labelCls, "p-0")}>
+          <legend id={labelId} className={cx(labelCls, "p-0")} style={styles?.label}>
             {label}
             {required && <Star />}
           </legend>
         ) : htmlFor ? (
-          <label id={labelId} htmlFor={htmlFor} className={labelCls}>
+          <label id={labelId} htmlFor={htmlFor} className={labelCls} style={styles?.label}>
             {label}
             {required && <Star />}
           </label>
         ) : (
-          <span id={labelId} className={labelCls}>
+          <span id={labelId} className={labelCls} style={styles?.label}>
             {label}
             {required && <Star />}
           </span>
@@ -160,6 +167,7 @@ export function FieldFrame({
             showError ? "text-danger-600" : "text-default-500",
             classNames?.helper,
           )}
+          style={styles?.helper}
         >
           {helper}
         </div>

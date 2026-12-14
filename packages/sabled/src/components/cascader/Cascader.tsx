@@ -18,6 +18,35 @@ export interface CascaderOption {
 }
 
 export interface CascaderProps extends FieldBaseProps {
+  classNames?: Partial<
+    Record<
+      | "wrapper"
+      | "content"
+      | "column"
+      | "option"
+      | "label"
+      | "base"
+      | "helper"
+      | "trigger"
+      | "panel",
+      string
+    >
+  >;
+  styles?: Partial<
+    Record<
+      | "wrapper"
+      | "content"
+      | "column"
+      | "option"
+      | "label"
+      | "base"
+      | "helper"
+      | "trigger"
+      | "panel",
+      React.CSSProperties
+    >
+  >;
+
   options: CascaderOption[];
   /** Path of values from the top level, e.g. ["asia", "mn", "ub"]. */
   value?: string[];
@@ -54,6 +83,8 @@ function walk(options: CascaderOption[], path: string[]) {
 const Cascader = forwardRef<HTMLDivElement, CascaderProps>(
   (
     {
+      classNames,
+      styles,
       options,
       value,
       defaultValue = [],
@@ -116,7 +147,11 @@ const Cascader = forwardRef<HTMLDivElement, CascaderProps>(
 
     const labels = walk(options, val).map((o) => o.label);
     return (
-      <div ref={root} className={cx(field.fullWidth === false ? "inline-block" : "w-full")}>
+      <div
+        ref={root}
+        className={cx(field.fullWidth === false ? "inline-block" : "w-full", classNames?.wrapper)}
+        style={styles?.wrapper}
+      >
         <PickerField
           onFormReset={() => setValState(defaultValue)}
           {...field}
@@ -135,14 +170,24 @@ const Cascader = forwardRef<HTMLDivElement, CascaderProps>(
             cols.current?.querySelector<HTMLElement>('[aria-selected="true"]') ??
             cols.current?.querySelector<HTMLElement>("[role=option]:not([aria-disabled])")
           }
+          classNames={classNames}
+          styles={styles}
         >
-          <div ref={cols} className="flex max-w-[calc(100vw-2rem)] overflow-x-auto">
+          <div
+            ref={cols}
+            className={cx("flex max-w-[calc(100vw-2rem)] overflow-x-auto", classNames?.content)}
+            style={styles?.content}
+          >
             {columns.map((col, level) => (
               <ul
                 key={level}
                 role="listbox"
                 aria-label={`Level ${level + 1}`}
-                className="max-h-72 min-w-40 overflow-auto border-default-200 p-1 [&+&]:border-s"
+                className={cx(
+                  "max-h-72 min-w-40 overflow-auto border-default-200 p-1 [&+&]:border-s",
+                  classNames?.column,
+                )}
+                style={styles?.column}
               >
                 {col.map((o) => {
                   const on = path[level] === o.value;
@@ -189,9 +234,16 @@ const Cascader = forwardRef<HTMLDivElement, CascaderProps>(
                         "transition-colors flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 outline-none select-none hover:bg-default-100 focus-visible:bg-default-100 focus-visible:ring-2 focus-visible:ring-focus",
                         on && "bg-primary/10 font-medium text-primary-700 hover:bg-primary/15",
                         o.disabled && "cursor-not-allowed opacity-50",
+                        classNames?.option,
                       )}
+                      style={styles?.option}
                     >
-                      <span className="flex-1 truncate">{o.label}</span>
+                      <span
+                        className={cx("flex-1 truncate", classNames?.label)}
+                        style={styles?.label}
+                      >
+                        {o.label}
+                      </span>
                       {isParent && (
                         <Icon
                           name="chevronRight"

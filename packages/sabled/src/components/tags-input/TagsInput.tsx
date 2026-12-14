@@ -29,6 +29,9 @@ export interface TagsInputProps
   /** Show a button that removes every tag. */
   clearable?: boolean;
   classNames?: Partial<Record<"base" | "label" | "field" | "tag" | "input" | "helper", string>>;
+  styles?: Partial<
+    Record<"base" | "label" | "field" | "tag" | "input" | "helper", React.CSSProperties>
+  >;
 }
 
 /**
@@ -62,6 +65,7 @@ const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
       name,
       className,
       classNames,
+      styles,
       id: idProp,
       onKeyDown,
       onBlur,
@@ -135,6 +139,7 @@ const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
         fullWidth={fullWidth}
         className={className}
         classNames={classNames}
+        styles={styles}
       >
         {/* Clicking the box focuses the text field inside it. */}
         {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
@@ -145,6 +150,7 @@ const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
             "h-auto cursor-text flex-wrap gap-1.5 py-1.5",
             classNames?.field,
           )}
+          style={styles?.field}
         >
           {tags.map((t, i) => (
             <span
@@ -153,6 +159,7 @@ const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
                 "sb-pop-in inline-flex h-6 pointer-coarse:h-8! max-w-full items-center gap-1 rounded-md border border-default-200 bg-content1 ps-2 pe-0.5 text-xs font-medium text-default-800 shadow-xs",
                 classNames?.tag,
               )}
+              style={styles?.tag}
             >
               <span className="truncate">{t}</span>
               {!disabled && (
@@ -223,6 +230,7 @@ const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
               classNames?.input,
             )}
             {...props}
+            style={styles?.input ? { ...props.style, ...styles?.input } : props.style}
           />
           {clearable && tags.length > 0 && !disabled && (
             <button

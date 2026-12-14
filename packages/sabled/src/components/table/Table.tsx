@@ -71,6 +71,7 @@ export interface TableProps<T> {
   className?: string;
   /** Extra classes for inner parts (`className` styles the outer element). */
   classNames?: Partial<Record<TableSlot, string>>;
+  styles?: Partial<Record<TableSlot, React.CSSProperties>>;
 }
 
 const alignClass = { start: "text-start", center: "text-center", end: "text-end" };
@@ -129,6 +130,7 @@ function Table<T extends object>({
   removeWrapper = false,
   className,
   classNames,
+  styles,
 }: TableProps<T>) {
   const [sort, setSort] = useControllable<SortDescriptor | null>(
     sortDescriptor,
@@ -227,6 +229,7 @@ function Table<T extends object>({
         className,
         classNames?.wrapper,
       )}
+      style={styles?.wrapper}
     >
       <div
         ref={scrollRef}
@@ -242,6 +245,7 @@ function Table<T extends object>({
           aria-label={caption ? undefined : ariaLabel}
           aria-busy={isLoading || undefined}
           className={cx("sb-table w-full border-collapse text-small", classNames?.table)}
+          style={styles?.table}
         >
           {caption && (
             <caption className="px-4 pb-1 pt-3 text-start font-semibold text-foreground">
@@ -254,6 +258,7 @@ function Table<T extends object>({
               "[&_th]:bg-default-100",
               classNames?.thead,
             )}
+            style={styles?.thead}
           >
             <tr>
               {selectable && (
@@ -280,7 +285,7 @@ function Table<T extends object>({
                     key={col.key}
                     scope="col"
                     aria-sort={canSort ? (active ?? "none") : undefined}
-                    style={columnStyle(col)}
+                    style={{ ...columnStyle(col), ...styles?.th }}
                     className={cx(
                       "whitespace-nowrap text-tiny font-semibold uppercase tracking-wide text-default-600",
                       cellPad,
@@ -315,10 +320,15 @@ function Table<T extends object>({
               isLoading && rows.length > 0 && "opacity-50",
               classNames?.tbody,
             )}
+            style={styles?.tbody}
           >
             {rows.length === 0 ? (
               <tr>
-                <td colSpan={colCount} className={cx("px-4 py-10 text-center", classNames?.empty)}>
+                <td
+                  colSpan={colCount}
+                  className={cx("px-4 py-10 text-center", classNames?.empty)}
+                  style={styles?.empty}
+                >
                   {isLoading ? (
                     <span className="inline-flex items-center gap-2 text-default-500">
                       <svg
@@ -384,6 +394,7 @@ function Table<T extends object>({
                       isDisabled && "opacity-50",
                       classNames?.tr,
                     )}
+                    style={styles?.tr}
                   >
                     {selectable && (
                       <td className={cx("w-10", cellPad)}>
@@ -419,7 +430,7 @@ function Table<T extends object>({
                       <td
                         key={col.key}
                         data-column-label={typeof col.title === "string" ? col.title : undefined}
-                        style={columnStyle(col)}
+                        style={{ ...columnStyle(col), ...styles?.td }}
                         className={cx(
                           "text-foreground",
                           cellPad,

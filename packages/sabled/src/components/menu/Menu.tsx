@@ -25,6 +25,11 @@ export interface MenuGroup {
 export type MenuEntry = MenuItem | MenuGroup | { type: "divider"; key?: string };
 
 export interface MenuProps extends Omit<React.HTMLAttributes<HTMLElement>, "onSelect"> {
+  classNames?: Partial<Record<"list" | "base" | "divider" | "item" | "title" | "group", string>>;
+  styles?: Partial<
+    Record<"list" | "base" | "divider" | "item" | "title" | "group", React.CSSProperties>
+  >;
+
   items: MenuEntry[];
   /** The current page's key. */
   selectedKey?: string;
@@ -58,6 +63,8 @@ const contains = (it: MenuItem, key?: string): boolean =>
 const Menu = forwardRef<HTMLElement, MenuProps>(
   (
     {
+      classNames,
+      styles,
       items,
       selectedKey,
       defaultSelectedKey,
@@ -112,7 +119,10 @@ const Menu = forwardRef<HTMLElement, MenuProps>(
             onOpenChange={(o) => setOpen(o ? [...open, it.key] : open.filter((k) => k !== it.key))}
           >
             {nested && !collapsed ? (
-              <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
+              <ul
+                className={cx("m-0 flex list-none flex-col gap-0.5 p-0", classNames?.list)}
+                style={styles?.list}
+              >
                 {it.children!.map((c) => item(c, depth + 1))}
               </ul>
             ) : undefined}
@@ -124,35 +134,53 @@ const Menu = forwardRef<HTMLElement, MenuProps>(
       <nav
         ref={ref}
         aria-label={ariaLabel}
-        className={cx("sb text-sm", collapsed ? "w-14" : "w-full", className)}
+        className={cx("sb text-sm", collapsed ? "w-14" : "w-full", className, classNames?.base)}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
-        <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
+        <ul
+          className={cx("m-0 flex list-none flex-col gap-0.5 p-0", classNames?.list)}
+          style={styles?.list}
+        >
           {items.map((e, i) => {
             if (isDivider(e))
               return (
                 <li
                   key={e.key ?? `d${i}`}
                   aria-hidden
-                  className="my-2 border-t border-default-200"
+                  className={cx("my-2 border-t border-default-200", classNames?.divider)}
+                  style={styles?.divider}
                 />
               );
             if (isGroup(e))
               return (
-                <li key={e.key} className={cx(i > 0 && "mt-3")}>
+                <li
+                  key={e.key}
+                  className={cx(i > 0 && "mt-3", classNames?.item)}
+                  style={styles?.item}
+                >
                   {collapsed ? (
-                    <div role="presentation" className="mx-3 my-2 border-t border-default-200" />
+                    <div
+                      role="presentation"
+                      className={cx("mx-3 my-2 border-t border-default-200", classNames?.title)}
+                      style={styles?.title}
+                    />
                   ) : (
                     <div
                       id={`menu-g-${e.key}`}
-                      className="px-3 pb-1 text-xs font-semibold tracking-wide text-default-600 uppercase"
+                      className={cx(
+                        "px-3 pb-1 text-xs font-semibold tracking-wide text-default-600 uppercase",
+                        classNames?.group,
+                      )}
+                      style={styles?.group}
                     >
                       {e.title}
                     </div>
                   )}
                   <ul
                     aria-labelledby={collapsed ? undefined : `menu-g-${e.key}`}
-                    className="m-0 flex list-none flex-col gap-0.5 p-0"
+                    className={cx("m-0 flex list-none flex-col gap-0.5 p-0", classNames?.list)}
+                    style={styles?.list}
                   >
                     {e.items.map((it) => item(it, 0))}
                   </ul>

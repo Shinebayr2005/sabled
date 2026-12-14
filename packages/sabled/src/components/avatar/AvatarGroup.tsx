@@ -5,6 +5,9 @@ import { cx } from "../../utils/cx";
 import type { AvatarProps, AvatarRadius, AvatarSize } from "./Avatar";
 
 export interface AvatarGroupProps {
+  classNames?: Partial<Record<"base" | "count", string>>;
+  styles?: Partial<Record<"base" | "count", React.CSSProperties>>;
+
   /** `<Avatar>` elements. */
   children: React.ReactNode;
   /** Most avatars shown; the rest become a "+N" count. */
@@ -41,6 +44,8 @@ const radiusClass: Record<AvatarRadius, string> = {
 /** A row of avatars that overlap, with a count for the people that don't fit. */
 const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(function AvatarGroup(
   {
+    classNames,
+    styles,
     children,
     max = 5,
     total,
@@ -69,7 +74,13 @@ const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(function Avatar
       ref={ref}
       role="group"
       aria-label={ariaLabel}
-      className={cx("sb flex items-center", isGrid ? "flex-wrap gap-2" : "", className)}
+      className={cx(
+        "sb flex items-center",
+        isGrid ? "flex-wrap gap-2" : "",
+        className,
+        classNames?.base,
+      )}
+      style={styles?.base}
     >
       {shown.map((child, i) =>
         React.cloneElement(child, {
@@ -95,7 +106,9 @@ const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(function Avatar
               radiusClass[radius],
               gapRing,
               !isGrid && overlap[size],
+              classNames?.count,
             )}
+            style={styles?.count}
           >
             +{extra}
           </span>

@@ -5,6 +5,9 @@ import { cx } from "../../utils/cx";
 import type { SbSize } from "../../utils/props";
 
 export interface KbdProps extends React.HTMLAttributes<HTMLElement> {
+  classNames?: Partial<Record<"key" | "base", string>>;
+  styles?: Partial<Record<"key" | "base", React.CSSProperties>>;
+
   /**
    * A shortcut as a list of keys: `["mod", "K"]`. `mod` is ⌘ on Apple devices and
    * Ctrl elsewhere; `shift`, `alt`, `enter`, `esc` and the arrows get symbols.
@@ -42,7 +45,7 @@ const keyClass =
 
 /** A keyboard key or shortcut. */
 const Kbd = forwardRef<HTMLElement, KbdProps>(
-  ({ keys, size = "md", className, children, ...props }, ref) => {
+  ({ classNames, styles, keys, size = "md", className, children, ...props }, ref) => {
     // decided after mount, so server and client render the same first
     const [apple, setApple] = useState(false);
     useEffect(() => {
@@ -51,17 +54,32 @@ const Kbd = forwardRef<HTMLElement, KbdProps>(
 
     if (!keys)
       return (
-        <kbd ref={ref} className={cx(keyClass, sizes[size], className)} {...props}>
+        <kbd
+          ref={ref}
+          className={cx(keyClass, sizes[size], className, classNames?.key)}
+          {...props}
+          style={styles?.key ? { ...props.style, ...styles?.key } : props.style}
+        >
           {children}
         </kbd>
       );
     const map = symbols(apple);
     return (
-      <kbd ref={ref} className={cx("sb inline-flex items-center gap-1", className)} {...props}>
+      <kbd
+        ref={ref}
+        className={cx("sb inline-flex items-center gap-1", className, classNames?.base)}
+        {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
+      >
         {keys.map((k, i) => {
           const known = map[k.toLowerCase()];
           return (
-            <kbd key={i} className={cx(keyClass, sizes[size])} title={known?.[1]}>
+            <kbd
+              key={i}
+              className={cx(keyClass, sizes[size], classNames?.key)}
+              style={styles?.key}
+              title={known?.[1]}
+            >
               {known ? (
                 <>
                   <span aria-hidden>{known[0]}</span>

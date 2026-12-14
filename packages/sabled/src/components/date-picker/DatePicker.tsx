@@ -49,6 +49,7 @@ export interface DatePickerProps extends Pick<
   className?: string;
   /** Extra classes for inner parts (`className` styles the outer element). */
   classNames?: Partial<Record<DatePickerSlot, string>>;
+  styles?: Partial<Record<DatePickerSlot, React.CSSProperties>>;
 }
 
 const sizeClass: Record<SbSize, { box: string; label: string }> = {
@@ -120,6 +121,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
     defaultMonth,
     className,
     classNames,
+    styles,
   },
   ref,
 ) {
@@ -159,7 +161,11 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
   );
 
   return (
-    <div ref={ref} className={cx("sb flex flex-col", className, classNames?.base)}>
+    <div
+      ref={ref}
+      className={cx("sb flex flex-col", className, classNames?.base)}
+      style={styles?.base}
+    >
       {label && (
         <span
           id={labelId}
@@ -170,6 +176,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
             isRequired && "after:ml-1 after:text-danger-500 after:content-['*']",
             classNames?.label,
           )}
+          style={styles?.label}
         >
           {label}
         </span>
@@ -184,6 +191,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
           isDisabled && "pointer-events-none opacity-50",
           classNames?.inputWrapper,
         )}
+        style={styles?.inputWrapper}
       >
         <button
           ref={triggerRef}
@@ -270,6 +278,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
             isInvalid && errorMessage ? "text-danger-600" : "text-default-500",
             classNames?.helper,
           )}
+          style={styles?.helper}
         >
           {helper}
         </p>
@@ -283,7 +292,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
             data-side={side}
             role="dialog"
             aria-label={typeof label === "string" ? `Choose ${label.toLowerCase()}` : "Choose date"}
-            style={style}
+            style={{ ...style, ...styles?.popover }}
             // Tab past the last button: focus left the calendar, so close it
             onBlur={(e) => {
               const to = e.relatedTarget as Node | null;

@@ -78,6 +78,7 @@ export interface CarouselProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   "aria-label": string;
   /** Extra classes for inner parts (`className` styles the outer element). */
   classNames?: Partial<Record<CarouselSlot, string>>;
+  styles?: Partial<Record<CarouselSlot, React.CSSProperties>>;
 }
 
 const arrowBase =
@@ -173,6 +174,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
       orientation = "horizontal",
       className,
       classNames,
+      styles,
       "aria-label": ariaLabel,
       ...props
     },
@@ -801,7 +803,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
           !freeMode && (centered ? "snap-center" : "snap-start"),
           classNames?.slide,
         )}
-        style={slideSize}
+        style={{ ...slideSize, ...styles?.slide }}
       >
         {slides[i]}
       </div>
@@ -826,6 +828,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
         onFocus={() => setHovered(true)}
         onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setHovered(false)}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         <div className={cx("relative", vertical && "min-h-0 flex-1")}>
           {/* the track is focusable: arrow keys move between slides */}
@@ -862,7 +865,10 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
               classNames?.viewport,
             )}
             // inline, so an app-wide scrollbar style cannot bring the bar back
-            style={stacked ? undefined : { gap: space, scrollbarWidth: "none" }}
+            style={{
+              ...(stacked ? undefined : { gap: space, scrollbarWidth: "none" }),
+              ...styles?.viewport,
+            }}
           >
             {!stacked && centered && !cloned && (
               <div
@@ -896,8 +902,8 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                       : cx("shrink-0", !freeMode && (centered ? "snap-center" : "snap-start")),
                     classNames?.slide,
                   )}
-                  style={
-                    stacked
+                  style={{
+                    ...(stacked
                       ? {
                           ...stackedStyle(effect, o, vertical),
                           width: effect === "coverflow" && !vertical ? coverSize : undefined,
@@ -907,8 +913,9 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                         ? vertical
                           ? { height: basis }
                           : { width: basis }
-                        : undefined
-                  }
+                        : undefined),
+                    ...styles?.slide,
+                  }}
                   onClick={
                     effect === "coverflow" && i !== cur
                       ? (e) => {
@@ -961,6 +968,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                     : "start-3 top-1/2 -translate-y-1/2",
                   classNames?.arrow,
                 )}
+                style={styles?.arrow}
               >
                 <Icon
                   name={vertical ? "chevronUp" : "chevronLeft"}
@@ -983,6 +991,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                     : "end-3 top-1/2 -translate-y-1/2",
                   classNames?.arrow,
                 )}
+                style={styles?.arrow}
               >
                 <Icon
                   name={vertical ? "chevronDown" : "chevronRight"}
@@ -995,7 +1004,10 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
         </div>
 
         {(pagination !== "none" || autoplay) && total > 1 && (
-          <div className={cx("mt-3 flex items-center justify-center gap-3", classNames?.controls)}>
+          <div
+            className={cx("mt-3 flex items-center justify-center gap-3", classNames?.controls)}
+            style={styles?.controls}
+          >
             {autoplay && (
               <button
                 type="button"
@@ -1056,6 +1068,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                   "flex items-center gap-1.5 data-[live]:[&_*]:!transition-none",
                   classNames?.dots,
                 )}
+                style={styles?.dots}
               >
                 {Array.from({ length: total }, (_, i) => (
                   <button
@@ -1083,6 +1096,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                   "relative h-3 w-[4.375rem] overflow-hidden data-[live]:[&_*]:!transition-none",
                   classNames?.dots,
                 )}
+                style={styles?.dots}
               >
                 {/* the strip slides so the current dot sits in the middle; 14px per dot */}
                 <div
@@ -1129,6 +1143,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                   "min-w-12 text-center text-sm font-medium tabular-nums text-default-600",
                   classNames?.dots,
                 )}
+                style={styles?.dots}
               >
                 <span className="text-foreground">{cur + 1}</span> / {total}
               </span>
@@ -1147,6 +1162,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                   "h-1 flex-1 overflow-hidden rounded-full bg-default-200 data-[live]:[&_*]:!transition-none",
                   classNames?.dots,
                 )}
+                style={styles?.dots}
               >
                 <div
                   className="h-full origin-left rounded-full bg-primary transition-[scale] duration-500 ease-out rtl:origin-right"
@@ -1160,7 +1176,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
         {thumbnails && thumbnails.length > 0 && (
           <div
             ref={thumbsRef}
-            style={{ scrollbarWidth: "none" }}
+            style={{ scrollbarWidth: "none", ...styles?.thumbnails }}
             role="group"
             aria-label="Choose slide"
             className={cx(
@@ -1180,6 +1196,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                   i === cur && "opacity-100 ring-primary",
                   classNames?.thumbnail,
                 )}
+                style={styles?.thumbnail}
               >
                 {t}
               </button>

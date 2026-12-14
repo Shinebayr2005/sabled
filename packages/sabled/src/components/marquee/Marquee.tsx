@@ -4,6 +4,9 @@ import React, { forwardRef } from "react";
 import { cx } from "../../utils/cx";
 
 export interface MarqueeProps extends React.HTMLAttributes<HTMLDivElement> {
+  classNames?: Partial<Record<"base" | "track", string>>;
+  styles?: Partial<Record<"base" | "track", React.CSSProperties>>;
+
   children: React.ReactNode;
   /** Seconds for one full loop. Default 30. */
   duration?: number;
@@ -28,6 +31,8 @@ export interface MarqueeProps extends React.HTMLAttributes<HTMLDivElement> {
 const Marquee = forwardRef<HTMLDivElement, MarqueeProps>(
   (
     {
+      classNames,
+      styles,
       children,
       duration = 30,
       reverse = false,
@@ -50,15 +55,17 @@ const Marquee = forwardRef<HTMLDivElement, MarqueeProps>(
         pauseOnHover && "sb-marquee-pause",
         fade && (vertical ? "sb-marquee-fade-y" : "sb-marquee-fade-x"),
         className,
+        classNames?.base,
       )}
-      style={
-        {
+      style={{
+        ...({
           "--sb-marquee-gap": gap,
           "--sb-marquee-duration": `${duration}s`,
           gap,
           ...style,
-        } as React.CSSProperties
-      }
+        } as React.CSSProperties),
+        ...styles?.base,
+      }}
       {...props}
     >
       {Array.from({ length: repeat }, (_, i) => (
@@ -69,8 +76,9 @@ const Marquee = forwardRef<HTMLDivElement, MarqueeProps>(
             "sb-marquee-track flex shrink-0 justify-around",
             vertical ? "flex-col sb-marquee-y" : "flex-row sb-marquee-x",
             reverse && "sb-marquee-reverse",
+            classNames?.track,
           )}
-          style={{ gap }}
+          style={{ gap, ...styles?.track }}
         >
           {children}
         </div>

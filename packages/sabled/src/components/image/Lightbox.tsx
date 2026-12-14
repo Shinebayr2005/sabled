@@ -15,6 +15,37 @@ export interface LightboxImage {
 }
 
 export interface LightboxProps {
+  classNames?: Partial<
+    Record<
+      | "base"
+      | "header"
+      | "counter"
+      | "tools"
+      | "tool"
+      | "stage"
+      | "image"
+      | "previous"
+      | "next"
+      | "caption",
+      string
+    >
+  >;
+  styles?: Partial<
+    Record<
+      | "base"
+      | "header"
+      | "counter"
+      | "tools"
+      | "tool"
+      | "stage"
+      | "image"
+      | "previous"
+      | "next"
+      | "caption",
+      React.CSSProperties
+    >
+  >;
+
   images: LightboxImage[];
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -35,6 +66,8 @@ const tool =
  * rotate, Esc to close. A modal dialog with focus kept inside.
  */
 export function Lightbox({
+  classNames,
+  styles,
   images,
   open,
   onOpenChange,
@@ -99,19 +132,29 @@ export function Lightbox({
         className={cx(
           "sb sb-lightbox fixed inset-0 z-[1100] flex flex-col bg-overlay/90 outline-none",
           className,
+          classNames?.base,
         )}
+        style={styles?.base}
       >
-        <div className="flex items-center justify-between gap-2 p-3">
-          <span aria-live="polite" className="ps-2 text-sm opacity-80 tabular-nums">
+        <div
+          className={cx("flex items-center justify-between gap-2 p-3", classNames?.header)}
+          style={styles?.header}
+        >
+          <span
+            aria-live="polite"
+            className={cx("ps-2 text-sm opacity-80 tabular-nums", classNames?.counter)}
+            style={styles?.counter}
+          >
             {n > 1 && `${i + 1} / ${n}`}
           </span>
-          <div className="flex items-center gap-2">
+          <div className={cx("flex items-center gap-2", classNames?.tools)} style={styles?.tools}>
             <button
               type="button"
               aria-label="Zoom out"
               disabled={zoom <= 1}
               onClick={() => setZoom((z) => Math.max(1, z - 0.5))}
-              className={tool}
+              className={cx(tool, classNames?.tool)}
+              style={styles?.tool}
             >
               <Icon name="minus" size={18} />
             </button>
@@ -120,7 +163,8 @@ export function Lightbox({
               aria-label="Zoom in"
               disabled={zoom >= 4}
               onClick={() => setZoom((z) => Math.min(4, z + 0.5))}
-              className={tool}
+              className={cx(tool, classNames?.tool)}
+              style={styles?.tool}
             >
               <Icon name="plus" size={18} />
             </button>
@@ -128,7 +172,8 @@ export function Lightbox({
               type="button"
               aria-label="Rotate"
               onClick={() => setRot((r) => r + 90)}
-              className={tool}
+              className={cx(tool, classNames?.tool)}
+              style={styles?.tool}
             >
               <svg
                 width="18"
@@ -150,7 +195,8 @@ export function Lightbox({
               aria-label="Close"
               data-autofocus
               onClick={() => onOpenChange(false)}
-              className={tool}
+              className={cx(tool, classNames?.tool)}
+              style={styles?.tool}
             >
               <Icon name="close" size={18} />
             </button>
@@ -158,7 +204,11 @@ export function Lightbox({
         </div>
         {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
         <div
-          className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-14"
+          className={cx(
+            "relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-14",
+            classNames?.stage,
+          )}
+          style={styles?.stage}
           onClick={(e) => e.target === e.currentTarget && onOpenChange(false)}
         >
           <img
@@ -166,8 +216,11 @@ export function Lightbox({
             src={img.src}
             alt={img.alt ?? ""}
             draggable={false}
-            className="sb-lightbox-img max-h-full max-w-full object-contain transition-transform duration-200 select-none"
-            style={{ transform: `scale(${zoom}) rotate(${rot}deg)` }}
+            className={cx(
+              "sb-lightbox-img max-h-full max-w-full object-contain transition-transform duration-200 select-none",
+              classNames?.image,
+            )}
+            style={{ transform: `scale(${zoom}) rotate(${rot}deg)`, ...styles?.image }}
           />
           {n > 1 && (
             <>
@@ -176,7 +229,12 @@ export function Lightbox({
                 aria-label="Previous image"
                 disabled={!loop && i === 0}
                 onClick={() => go(-1)}
-                className={cx(tool, "absolute start-3 top-1/2 -translate-y-1/2")}
+                className={cx(
+                  tool,
+                  "absolute start-3 top-1/2 -translate-y-1/2",
+                  classNames?.previous,
+                )}
+                style={styles?.previous}
               >
                 <Icon name="chevronLeft" size={20} className="rtl:rotate-180" />
               </button>
@@ -185,14 +243,20 @@ export function Lightbox({
                 aria-label="Next image"
                 disabled={!loop && i === n - 1}
                 onClick={() => go(1)}
-                className={cx(tool, "absolute end-3 top-1/2 -translate-y-1/2")}
+                className={cx(tool, "absolute end-3 top-1/2 -translate-y-1/2", classNames?.next)}
+                style={styles?.next}
               >
                 <Icon name="chevronRight" size={20} className="rtl:rotate-180" />
               </button>
             </>
           )}
         </div>
-        <div className="min-h-12 p-3 text-center text-sm opacity-85">{img.caption ?? img.alt}</div>
+        <div
+          className={cx("min-h-12 p-3 text-center text-sm opacity-85", classNames?.caption)}
+          style={styles?.caption}
+        >
+          {img.caption ?? img.alt}
+        </div>
       </div>
     </Portal>
   );

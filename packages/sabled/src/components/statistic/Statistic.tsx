@@ -30,6 +30,7 @@ export interface StatisticProps extends Omit<React.HTMLAttributes<HTMLDivElement
   loading?: boolean;
   size?: "sm" | "md" | "lg";
   classNames?: Partial<Record<StatisticSlot, string>>;
+  styles?: Partial<Record<StatisticSlot, React.CSSProperties>>;
 }
 
 const valueSize = { sm: "text-xl", md: "text-3xl", lg: "text-4xl" };
@@ -56,6 +57,7 @@ const Statistic = forwardRef<HTMLDivElement, StatisticProps>(
       size = "md",
       className,
       classNames,
+      styles,
       ...props
     },
     ref,
@@ -97,14 +99,20 @@ const Statistic = forwardRef<HTMLDivElement, StatisticProps>(
         ref={ref}
         className={cx("sb flex flex-col gap-1", className, classNames?.base)}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
-        {label && <div className={cx("text-sm text-default-600", classNames?.label)}>{label}</div>}
+        {label && (
+          <div className={cx("text-sm text-default-600", classNames?.label)} style={styles?.label}>
+            {label}
+          </div>
+        )}
         <div
           className={cx(
             "flex items-baseline gap-1 font-semibold tracking-tight text-foreground tabular-nums",
             valueSize[size],
             classNames?.value,
           )}
+          style={styles?.value}
         >
           {loading ? (
             <span
@@ -122,7 +130,10 @@ const Statistic = forwardRef<HTMLDivElement, StatisticProps>(
           )}
         </div>
         {trend !== undefined && !loading && (
-          <div className={cx("flex items-center gap-1.5 text-sm", classNames?.trend)}>
+          <div
+            className={cx("flex items-center gap-1.5 text-sm", classNames?.trend)}
+            style={styles?.trend}
+          >
             <span
               className={cx(
                 "inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-xs font-semibold",

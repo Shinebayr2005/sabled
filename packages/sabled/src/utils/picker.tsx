@@ -39,6 +39,7 @@ export interface PickerFieldProps extends FieldBaseProps {
   onFormReset?: () => void;
   className?: string;
   classNames?: Partial<Record<"base" | "label" | "trigger" | "panel" | "helper", string>>;
+  styles?: Partial<Record<"base" | "label" | "trigger" | "panel" | "helper", React.CSSProperties>>;
   children: React.ReactNode;
 }
 
@@ -76,6 +77,7 @@ export function PickerField({
   onFormReset,
   className,
   classNames,
+  styles,
   children,
 }: PickerFieldProps) {
   const auto = useId();
@@ -118,6 +120,7 @@ export function PickerField({
       fullWidth={fullWidth}
       className={className}
       classNames={classNames}
+      styles={styles}
     >
       <div
         ref={box}
@@ -158,6 +161,7 @@ export function PickerField({
             "sb flex h-full min-h-[inherit] w-full min-w-0 items-center gap-2 bg-transparent ps-3 pe-16 text-start font-medium outline-none disabled:cursor-not-allowed",
             classNames?.trigger,
           )}
+          style={styles?.trigger}
         >
           {icon && <span className="shrink-0 text-default-500">{icon}</span>}
           <span className={cx("min-w-0 flex-1 truncate", !hasValue && "text-default-600")}>
@@ -208,6 +212,7 @@ export function PickerField({
         matchWidth={matchWidth}
         onDismiss={() => onOpenChange(false)}
         className={cx("outline-none", panelClassName, classNames?.panel)}
+        style={styles?.panel}
       >
         {children}
       </FloatingPanel>

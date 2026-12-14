@@ -1,3 +1,4 @@
+import { cx } from "../../utils/cx";
 import { useChartTip } from "../../utils/useChartTip";
 import { ChartSkeleton, type FrameShape } from "./ChartSkeleton";
 import "../../styles/base.css";
@@ -7,6 +8,11 @@ import React, { useState } from "react";
 import { ChartTable } from "../../utils/chart";
 import type { PlotOptions } from "./shared";
 export interface ChartOptions extends PlotOptions {
+  classNames?: Partial<Record<"base" | "plot" | "svg" | "series" | "tooltip" | "row", string>>;
+  styles?: Partial<
+    Record<"base" | "plot" | "svg" | "series" | "tooltip" | "row", React.CSSProperties>
+  >;
+
   className?: string;
   height?: number;
   animate?: boolean;
@@ -39,6 +45,7 @@ export function Frame({
   columns?: number;
   viewHeight?: number;
 }) {
+  const { classNames, styles } = options;
   const [focus, set] = useState(-1);
   const {
     loading,
@@ -95,7 +102,8 @@ export function Frame({
   if (error) return <div role="alert">{error}</div>;
   return (
     <div
-      className={"sb sb-chart sb-plot " + className}
+      className={cx("sb sb-chart sb-plot", className, classNames?.base)}
+      style={styles?.base}
       role="group"
       data-motion={animate}
       aria-label={label}
@@ -106,7 +114,8 @@ export function Frame({
       ) : (
         <>
           <div
-            className="sb-plot-body"
+            className={cx("sb-plot-body", classNames?.plot)}
+            style={styles?.plot}
             data-motion={animate}
             tabIndex={interactive ? 0 : undefined}
             role={interactive ? "slider" : "img"}
@@ -192,22 +201,35 @@ export function Frame({
               width="100%"
               height={height}
               viewBox={"0 0 500 " + viewHeight}
+              className={classNames?.svg}
               style={{
                 display: "block",
                 maxHeight: height ?? viewHeight,
                 fontSize: 18,
                 color: "inherit",
+                ...styles?.svg,
               }}
               fill="currentColor"
             >
-              <g className={animate ? "sb-plot-in" : undefined}>{children(active)}</g>
+              <g className={cx(animate && "sb-plot-in", classNames?.series)} style={styles?.series}>
+                {children(active)}
+              </g>
             </svg>
             {active >= 0 && (
-              <div className="sb-plot-tip" ref={tipRef} aria-hidden="true">
+              <div
+                className={cx("sb-plot-tip", classNames?.tooltip)}
+                style={styles?.tooltip}
+                ref={tipRef}
+                aria-hidden="true"
+              >
                 {renderTooltip
                   ? renderTooltip(index(active), details(active))
                   : rows[active].map((v, i) => (
-                      <div className="sb-tip-row" key={i}>
+                      <div
+                        className={cx("sb-tip-row", classNames?.row)}
+                        style={styles?.row}
+                        key={i}
+                      >
                         {head[i]} <b>{v}</b>
                       </div>
                     ))}

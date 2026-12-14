@@ -23,6 +23,7 @@ export interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {
   label?: string;
   /** Extra classes for inner parts (`className` styles the outer element). */
   classNames?: Partial<Record<SkeletonSlot, string>>;
+  styles?: Partial<Record<SkeletonSlot, React.CSSProperties>>;
 }
 
 const radiusClass: Record<SkeletonRadius, string> = {
@@ -53,6 +54,7 @@ const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
       label = "Loading",
       className,
       classNames,
+      styles,
       children,
       ...props
     },
@@ -74,6 +76,7 @@ const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
           {...live}
           className={cx("sb flex w-full flex-col gap-2.5", className, classNames?.base)}
           {...props}
+          style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
         >
           {Array.from({ length: Math.max(1, lines) }, (_, i) => (
             <div
@@ -86,6 +89,7 @@ const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
                 i === lines - 1 && lines > 1 ? "w-3/5" : "w-full",
                 classNames?.line,
               )}
+              style={styles?.line}
             />
           ))}
         </div>
@@ -98,6 +102,7 @@ const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
         {...live}
         className={cx(block, radiusClass[radius ?? "lg"], className, classNames?.base)}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         {/* the hidden content gives the placeholder its exact size */}
         {children != null && (

@@ -13,6 +13,7 @@ export type ProgressSlot = "base" | "label" | "value" | "track" | "indicator";
 interface BaseProgressProps {
   /** Extra classes for inner parts. */
   classNames?: Partial<Record<ProgressSlot, string>>;
+  styles?: Partial<Record<ProgressSlot, React.CSSProperties>>;
   value?: number;
   minValue?: number;
   maxValue?: number;
@@ -54,6 +55,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
     variant = "solid",
     className = "",
     classNames,
+    styles,
     indeterminate = false,
     disabled = false,
     label,
@@ -312,6 +314,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
       className={`sb ${isVertical ? "h-full w-fit" : "w-full"} ${className} ${
         isDisabled ? "opacity-50" : ""
       } ${classNames?.base ?? ""}`}
+      style={styles?.base}
     >
       {(label || showValueLabel || valueLabel) && (
         <div
@@ -320,11 +323,17 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
           } mb-2`}
         >
           {/* empty span keeps the value right-aligned when there is no label */}
-          <span className={`text-sm font-medium text-default-700 ${classNames?.label ?? ""}`}>
+          <span
+            className={`text-sm font-medium text-default-700 ${classNames?.label ?? ""}`}
+            style={styles?.label}
+          >
             {label}
           </span>
           {(showValueLabel || valueLabel) && (
-            <span className={`text-sm text-default-500 ${classNames?.value ?? ""}`}>
+            <span
+              className={`text-sm text-default-500 ${classNames?.value ?? ""}`}
+              style={styles?.value}
+            >
               {valueLabel || `${Math.round(percentage)}%`}
             </span>
           )}
@@ -343,6 +352,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
         ${variant === "flat" ? "bg-opacity-20" : ""}
         ${classNames?.track ?? ""}
       `}
+        style={styles?.track}
       >
         <div
           className={`
@@ -377,6 +387,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
                 transparent 20px
               )`,
             }),
+            ...styles?.indicator,
           }}
         >
           {!isIndeterminate && !disableAnimation && (

@@ -25,6 +25,7 @@ export interface SplitterProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   onResizeEnd?: (sizes: number[]) => void;
   disabled?: boolean;
   classNames?: Partial<Record<SplitterSlot, string>>;
+  styles?: Partial<Record<SplitterSlot, React.CSSProperties>>;
   children: React.ReactNode;
 }
 
@@ -50,6 +51,7 @@ const Splitter = forwardRef<HTMLDivElement, SplitterProps>(
       disabled = false,
       className,
       classNames,
+      styles,
       children,
       ...props
     },
@@ -153,6 +155,7 @@ const Splitter = forwardRef<HTMLDivElement, SplitterProps>(
           classNames?.base,
         )}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         {panels.map((panel, i) => {
           const {
@@ -168,7 +171,7 @@ const Splitter = forwardRef<HTMLDivElement, SplitterProps>(
               <div
                 {...rest}
                 className={cx("min-h-0 min-w-0 overflow-auto", classNames?.panel, pc)}
-                style={{ flexBasis: 0, flexGrow: sizes[i], ...style }}
+                style={{ flexBasis: 0, flexGrow: sizes[i], ...style, ...styles?.panel }}
               />
               {i < panels.length - 1 && (
                 // a focusable separator is a widget (WAI-ARIA window splitter)
@@ -195,6 +198,7 @@ const Splitter = forwardRef<HTMLDivElement, SplitterProps>(
                         : "cursor-col-resize",
                     classNames?.handle,
                   )}
+                  style={styles?.handle}
                 />
               )}
             </React.Fragment>

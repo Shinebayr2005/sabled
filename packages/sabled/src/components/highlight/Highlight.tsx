@@ -14,6 +14,9 @@ const marks: Record<Color, string> = {
 };
 
 export interface HighlightProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, "children"> {
+  classNames?: Partial<Record<"base" | "mark", string>>;
+  styles?: Partial<Record<"base" | "mark", React.CSSProperties>>;
+
   /** The text to search in. */
   children: string;
   /** One or more terms to mark (every match, case- and accent-insensitive). */
@@ -52,13 +55,36 @@ export function highlightParts(text: string, terms: string | string[]) {
 
 /** Marks search terms inside text (search results, filtered lists). */
 const Highlight = forwardRef<HTMLSpanElement, HighlightProps>(
-  ({ children, highlight, color = "warning", markClassName, className, ...props }, ref) => (
-    <span ref={ref} className={cx("sb", className)} {...props}>
+  (
+    {
+      classNames,
+      styles,
+      children,
+      highlight,
+      color = "warning",
+      markClassName,
+      className,
+      ...props
+    },
+    ref,
+  ) => (
+    <span
+      ref={ref}
+      className={cx("sb", className, classNames?.base)}
+      {...props}
+      style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
+    >
       {highlightParts(children, highlight).map((p, i) =>
         p.match ? (
           <mark
             key={i}
-            className={cx("rounded-sm px-0.5 text-inherit", marks[color], markClassName)}
+            className={cx(
+              "rounded-sm px-0.5 text-inherit",
+              marks[color],
+              markClassName,
+              classNames?.mark,
+            )}
+            style={styles?.mark}
           >
             {p.text}
           </mark>

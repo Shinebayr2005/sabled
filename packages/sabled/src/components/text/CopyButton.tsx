@@ -7,11 +7,13 @@ import { useClipboard } from "../../hooks/useClipboard";
 export const InlineCopy = ({
   value,
   className,
+  style,
   label = "Copy",
   size = "sm",
 }: {
   value: () => string;
   className?: string;
+  style?: React.CSSProperties;
   label?: string;
   size?: "sm" | "md";
 }) => {
@@ -21,6 +23,7 @@ export const InlineCopy = ({
       type="button"
       onClick={() => copy(value())}
       aria-label={copied ? "Copied" : label}
+      style={style}
       className={cx(
         "sb inline-flex shrink-0 items-center justify-center rounded-md align-middle transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus",
         size === "md" ? "size-7" : "size-6",

@@ -10,6 +10,9 @@ export interface RatingProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "onChange" | "defaultValue" | "color"
 > {
+  classNames?: Partial<Record<"base" | "symbol" | "fill", string>>;
+  styles?: Partial<Record<"base" | "symbol" | "fill", React.CSSProperties>>;
+
   value?: number;
   defaultValue?: number;
   onValueChange?: (value: number) => void;
@@ -55,6 +58,8 @@ const Star = ({ size }: { size: number }) => (
 const Rating = forwardRef<HTMLDivElement, RatingProps>(
   (
     {
+      classNames,
+      styles,
       value,
       defaultValue = 0,
       onValueChange,
@@ -131,8 +136,10 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(
           disabled && "opacity-50",
           interactive && "cursor-pointer",
           className,
+          classNames?.base,
         )}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         {Array.from({ length: count }, (_, i) => {
           const part = Math.max(0, Math.min(1, shown - i));
@@ -147,13 +154,18 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(
               className={cx(
                 "relative inline-flex text-default-200 transition-transform duration-150 dark:text-default-300",
                 interactive && "sb-press sb-press-sm hover:scale-110",
+                classNames?.symbol,
               )}
-              style={{ width: s, height: s }}
+              style={{ width: s, height: s, ...styles?.symbol }}
             >
               {icon ?? <Star size={s} />}
               <span
-                className={cx("absolute inset-y-0 start-0 overflow-hidden", fill[color])}
-                style={{ width: `${part * 100}%` }}
+                className={cx(
+                  "absolute inset-y-0 start-0 overflow-hidden",
+                  fill[color],
+                  classNames?.fill,
+                )}
+                style={{ width: `${part * 100}%`, ...styles?.fill }}
               >
                 {icon ?? <Star size={s} />}
               </span>

@@ -11,6 +11,7 @@ export type MessageSlot = "base" | "icon" | "title" | "description" | "action" |
 export interface MessageProps {
   /** Extra classes for inner parts. */
   classNames?: Partial<Record<MessageSlot, string>>;
+  styles?: Partial<Record<MessageSlot, React.CSSProperties>>;
   id: number;
   text?: string;
   description?: string;
@@ -53,6 +54,7 @@ export const MessageView: React.FC<MessageProps & { leaving?: boolean }> = ({
   size: sizeProp = "md",
   className = "",
   classNames,
+  styles,
   style,
   position = "top-right",
   showIcon = true,
@@ -350,7 +352,7 @@ export const MessageView: React.FC<MessageProps & { leaving?: boolean }> = ({
 
     return (
       <div className={iconStyles.container}>
-        <div className={`${iconStyles.icon} ${classNames?.icon ?? ""}`}>
+        <div className={`${iconStyles.icon} ${classNames?.icon ?? ""}`} style={styles?.icon}>
           {kind === "loading" ? (
             <span
               className="block h-4 w-4 animate-spin rounded-full border-2 border-x-current border-b-current border-t-transparent"
@@ -394,7 +396,7 @@ export const MessageView: React.FC<MessageProps & { leaving?: boolean }> = ({
         ${getRoundedStyle()}
         relative overflow-hidden
       `}
-      style={style}
+      style={{ ...style, ...styles?.base }}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onKeyDown={handleKeyDown}
@@ -429,6 +431,7 @@ export const MessageView: React.FC<MessageProps & { leaving?: boolean }> = ({
               <div
                 id={`message-title-${id}`}
                 className={`font-semibold leading-tight text-current ${classNames?.title ?? ""}`}
+                style={styles?.title}
               >
                 {text}
               </div>
@@ -437,6 +440,7 @@ export const MessageView: React.FC<MessageProps & { leaving?: boolean }> = ({
               <div
                 id={`message-desc-${id}`}
                 className={`text-sm opacity-90 mt-1 leading-relaxed ${classNames?.description ?? ""}`}
+                style={styles?.description}
               >
                 {description}
               </div>
@@ -453,6 +457,7 @@ export const MessageView: React.FC<MessageProps & { leaving?: boolean }> = ({
                     ? "bg-current/20 hover:bg-current/30"
                     : "bg-current/10 hover:bg-current/15"
                 } ${classNames?.action ?? ""}`}
+                style={styles?.action}
               >
                 {action.label}
               </button>
@@ -468,6 +473,7 @@ export const MessageView: React.FC<MessageProps & { leaving?: boolean }> = ({
                 ? "text-current opacity-80 hover:opacity-100 hover:bg-content1/20"
                 : "text-current opacity-60 hover:opacity-100 hover:bg-overlay/10"
             } ${classNames?.closeButton ?? ""}`}
+            style={styles?.closeButton}
             onClick={(e) => {
               e.stopPropagation();
               // onDismiss: the user closed it; onClose fires for every close.

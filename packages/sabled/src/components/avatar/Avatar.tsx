@@ -12,6 +12,7 @@ export type AvatarSlot = "base" | "img" | "fallback";
 export interface AvatarProps {
   /** Extra classes for inner parts. */
   classNames?: Partial<Record<AvatarSlot, string>>;
+  styles?: Partial<Record<AvatarSlot, React.CSSProperties>>;
   src?: string;
   alt?: string;
   size?: AvatarSize;
@@ -50,6 +51,7 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
     name,
     className = "",
     classNames,
+    styles,
     onClick,
     bordered: isBordered = false,
     disabled: isDisabled = false,
@@ -124,6 +126,7 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
       `
         .replace(/\s+/g, " ")
         .trim()}
+      style={styles?.base}
       // initials or an icon: name the avatar so it isn't read as "AL"
       role={onClick ? "button" : labelled ? "img" : undefined}
       aria-label={labelled ? alt || name : undefined}
@@ -149,6 +152,7 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
           className={`w-full h-full object-cover ${radiusClasses[radius]} ${classNames?.img ?? ""}`}
           onError={handleImageError}
           {...imgProps}
+          style={styles?.img ? { ...imgProps?.style, ...styles?.img } : imgProps?.style}
         />
       )}
 
@@ -156,7 +160,11 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
         <>
           {fallback ||
             (name && (
-              <span aria-hidden className={`font-semibold ${classNames?.fallback ?? ""}`}>
+              <span
+                aria-hidden
+                className={`font-semibold ${classNames?.fallback ?? ""}`}
+                style={styles?.fallback}
+              >
                 {getInitials(name)}
               </span>
             )) ||

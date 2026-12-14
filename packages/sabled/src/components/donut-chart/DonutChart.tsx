@@ -19,6 +19,47 @@ export interface DonutSlice {
 }
 
 export interface DonutChartProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "color"> {
+  classNames?: Partial<
+    Record<
+      | "base"
+      | "chart"
+      | "track"
+      | "segment"
+      | "tooltip"
+      | "center"
+      | "value"
+      | "label"
+      | "legend"
+      | "item"
+      | "swatch"
+      | "name"
+      | "amount"
+      | "detail"
+      | "percent",
+      string
+    >
+  >;
+  styles?: Partial<
+    Record<
+      | "base"
+      | "chart"
+      | "track"
+      | "segment"
+      | "tooltip"
+      | "center"
+      | "value"
+      | "label"
+      | "legend"
+      | "item"
+      | "swatch"
+      | "name"
+      | "amount"
+      | "detail"
+      | "percent",
+      React.CSSProperties
+    >
+  >;
+
   data: DonutSlice[];
   /** Diameter in px. Default 160. */
   size?: number;
@@ -45,6 +86,8 @@ export interface DonutChartProps extends Omit<React.HTMLAttributes<HTMLDivElemen
 const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
   (
     {
+      classNames,
+      styles,
       data,
       size = 160,
       thickness,
@@ -92,8 +135,10 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
           "sb sb-chart inline-flex max-w-full flex-wrap items-center justify-center gap-4",
           legend === "bottom" && "flex-col",
           className,
+          classNames?.base,
         )}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         <div
           data-motion={animate}
@@ -102,8 +147,8 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
             setActive(null);
             setOverSlice(false);
           }}
-          className="relative shrink-0"
-          style={{ width: size, height: h }}
+          className={cx("relative shrink-0", classNames?.chart)}
+          style={{ width: size, height: h, ...styles?.chart }}
         >
           <svg width={size} height={h} viewBox={`0 0 ${size} ${h}`} aria-hidden>
             <g
@@ -121,7 +166,11 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
                   fill="none"
                   strokeWidth={t}
                   strokeDasharray={semi ? `${span} ${c}` : undefined}
-                  className={total === 0 ? "stroke-default-200" : "stroke-default-100"}
+                  className={cx(
+                    total === 0 ? "stroke-default-200" : "stroke-default-100",
+                    classNames?.track,
+                  )}
+                  style={styles?.track}
                 />
               )}
               {data.map((d, i) => {
@@ -140,10 +189,11 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
                     strokeDasharray={`${seg} ${c - seg}`}
                     strokeDashoffset={-offset}
                     opacity={active !== null && active !== i ? 0.4 : 1}
-                    className="cursor-pointer"
+                    className={cx("cursor-pointer", classNames?.segment)}
                     style={{
                       transition:
                         "stroke-dasharray 700ms cubic-bezier(0.65,0,0.35,1), stroke-dashoffset 700ms cubic-bezier(0.65,0,0.35,1), opacity 150ms, stroke-width 150ms",
+                      ...styles?.segment,
                     }}
                     onPointerEnter={() => {
                       setOverSlice(true);
@@ -157,7 +207,12 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
             </g>
           </svg>
           {overSlice && a && (
-            <div aria-hidden ref={tip.ref} className="sb-plot-tip">
+            <div
+              aria-hidden
+              ref={tip.ref}
+              className={cx("sb-plot-tip", classNames?.tooltip)}
+              style={styles?.tooltip}
+            >
               {a.name} · {format(a.value)} ({pct(a.value)})
             </div>
           )}
@@ -167,12 +222,26 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
               className={cx(
                 "pointer-events-none absolute inset-x-0 flex flex-col items-center text-center",
                 semi ? "bottom-0" : "inset-y-0 justify-center",
+                classNames?.center,
               )}
+              style={styles?.center}
             >
-              <span className="text-2xl leading-tight font-semibold tracking-tight text-foreground tabular-nums">
+              <span
+                className={cx(
+                  "text-2xl leading-tight font-semibold tracking-tight text-foreground tabular-nums",
+                  classNames?.value,
+                )}
+                style={styles?.value}
+              >
                 {a ? format(a.value) : (label ?? format(total))}
               </span>
-              <span className="max-w-[70%] truncate text-xs font-medium text-default-500">
+              <span
+                className={cx(
+                  "max-w-[70%] truncate text-xs font-medium text-default-500",
+                  classNames?.label,
+                )}
+                style={styles?.label}
+              >
                 {a ? `${a.name} · ${pct(a.value)}` : sublabel}
               </span>
             </div>
@@ -186,7 +255,9 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
               legend === "bottom"
                 ? "flex flex-wrap justify-center gap-x-1 gap-y-1"
                 : "grid grid-cols-[auto_minmax(0,1fr)_auto_auto] gap-y-0.5",
+              classNames?.legend,
             )}
+            style={styles?.legend}
           >
             {data.map((d, i) => (
               <li
@@ -196,7 +267,9 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
                   legend === "bottom" ? "flex" : "col-span-4 grid grid-cols-subgrid",
                   active === i && "bg-default-100/70",
                   active !== null && active !== i && "opacity-45",
+                  classNames?.item,
                 )}
+                style={styles?.item}
                 onPointerEnter={() => {
                   setOverSlice(false);
                   setActive(i);
@@ -204,18 +277,40 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
                 onPointerLeave={() => setActive(null)}
               >
                 <span
-                  className="size-2.5 shrink-0 rounded-[3px]"
-                  style={{ background: colour(d, i) }}
+                  className={cx("size-2.5 shrink-0 rounded-[3px]", classNames?.swatch)}
+                  style={{ background: colour(d, i), ...styles?.swatch }}
                 />
-                <span className="truncate text-default-700">{d.name}</span>
+                <span
+                  className={cx("truncate text-default-700", classNames?.name)}
+                  style={styles?.name}
+                >
+                  {d.name}
+                </span>
                 {legend === "bottom" ? (
-                  <span className="text-default-500 tabular-nums">{pct(d.value)}</span>
+                  <span
+                    className={cx("text-default-500 tabular-nums", classNames?.amount)}
+                    style={styles?.amount}
+                  >
+                    {pct(d.value)}
+                  </span>
                 ) : (
                   <>
-                    <span className="ps-4 text-end font-semibold text-foreground tabular-nums">
+                    <span
+                      className={cx(
+                        "ps-4 text-end font-semibold text-foreground tabular-nums",
+                        classNames?.detail,
+                      )}
+                      style={styles?.detail}
+                    >
                       {format(d.value)}
                     </span>
-                    <span className="w-12 text-end text-xs text-default-500 tabular-nums">
+                    <span
+                      className={cx(
+                        "w-12 text-end text-xs text-default-500 tabular-nums",
+                        classNames?.percent,
+                      )}
+                      style={styles?.percent}
+                    >
                       {pct(d.value)}
                     </span>
                   </>

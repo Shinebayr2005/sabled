@@ -1,3 +1,4 @@
+import { cx } from "../../utils/cx";
 import "../../styles/base.css";
 import "../business/styles.css";
 import React from "react";
@@ -10,6 +11,9 @@ export interface ScheduleEvent {
   description?: React.ReactNode;
 }
 export interface SchedulerProps {
+  classNames?: Partial<Record<"base" | "header" | "grid" | "event", string>>;
+  styles?: Partial<Record<"base" | "header" | "grid" | "event", React.CSSProperties>>;
+
   date: Date;
   onDateChange: (date: Date) => void;
   events: readonly ScheduleEvent[];
@@ -20,6 +24,8 @@ export interface SchedulerProps {
   labels?: Partial<Record<"today" | "previous" | "next", string>>;
 }
 export function Scheduler({
+  classNames,
+  styles,
   date,
   onDateChange,
   events,
@@ -41,8 +47,11 @@ export function Scheduler({
     .filter((e) => e.start < end && e.end > start && e.end > e.start)
     .sort((a, b) => +a.start - +b.start);
   return (
-    <section className={"sb sb-business " + (className ?? "")}>
-      <div className="sb-business-row">
+    <section
+      className={cx("sb sb-business " + (className ?? ""), classNames?.base)}
+      style={styles?.base}
+    >
+      <div className={cx("sb-business-row", classNames?.header)} style={styles?.header}>
         <Button
           size="sm"
           aria-label={labels?.previous ?? "Previous day"}
@@ -58,11 +67,19 @@ export function Scheduler({
         </Button>
       </div>
       <strong aria-live="polite">{start.toLocaleDateString(locale, { dateStyle: "full" })}</strong>
-      <div className="sb-business sb-business-enter" key={+start}>
+      <div
+        className={cx("sb-business sb-business-enter", classNames?.grid)}
+        style={styles?.grid}
+        key={+start}
+      >
         {list.length === 0
           ? emptyContent
           : list.map((e) => (
-              <article className="sb-business-card" key={e.id}>
+              <article
+                className={cx("sb-business-card", classNames?.event)}
+                style={styles?.event}
+                key={e.id}
+              >
                 <small>
                   {e.start < start ? "…" : fmt.format(e.start)} –{" "}
                   {e.end > end ? "…" : fmt.format(e.end)}

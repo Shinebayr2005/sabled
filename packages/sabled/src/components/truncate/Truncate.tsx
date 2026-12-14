@@ -4,6 +4,9 @@ import React, { forwardRef } from "react";
 import { cx } from "../../utils/cx";
 
 export interface TruncateProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, "children"> {
+  classNames?: Partial<Record<"base" | "text" | "suffix" | "tooltip", string>>;
+  styles?: Partial<Record<"base" | "text" | "suffix" | "tooltip", React.CSSProperties>>;
+
   children: string;
   /** Where to cut: "end" (default), "middle" (file names, hashes) or "start". */
   position?: "end" | "middle" | "start";
@@ -23,6 +26,8 @@ export interface TruncateProps extends Omit<React.HTMLAttributes<HTMLSpanElement
 const Truncate = forwardRef<HTMLSpanElement, TruncateProps>(
   (
     {
+      classNames,
+      styles,
       children,
       position = "end",
       lines = 1,
@@ -40,14 +45,22 @@ const Truncate = forwardRef<HTMLSpanElement, TruncateProps>(
         <span
           ref={ref}
           title={title}
-          className={cx("sb inline-flex max-w-full min-w-0", className)}
-          style={style}
+          className={cx("sb inline-flex max-w-full min-w-0", className, classNames?.base)}
+          style={{ ...style, ...styles?.base }}
           {...props}
         >
-          <span className="overflow-hidden text-ellipsis whitespace-pre">
+          <span
+            className={cx("overflow-hidden text-ellipsis whitespace-pre", classNames?.text)}
+            style={styles?.text}
+          >
             {children.slice(0, -endChars)}
           </span>
-          <span className="shrink-0 whitespace-pre">{children.slice(-endChars)}</span>
+          <span
+            className={cx("shrink-0 whitespace-pre", classNames?.suffix)}
+            style={styles?.suffix}
+          >
+            {children.slice(-endChars)}
+          </span>
         </span>
       );
     }
@@ -56,8 +69,8 @@ const Truncate = forwardRef<HTMLSpanElement, TruncateProps>(
         <span
           ref={ref}
           title={title}
-          className={cx("sb block max-w-full truncate", className)}
-          style={{ direction: "rtl", textAlign: "left", ...style }}
+          className={cx("sb block max-w-full truncate", className, classNames?.base)}
+          style={{ direction: "rtl", textAlign: "left", ...style, ...styles?.base }}
           {...props}
         >
           {/* keep the text left-to-right inside the rtl box */}
@@ -73,17 +86,19 @@ const Truncate = forwardRef<HTMLSpanElement, TruncateProps>(
           "sb max-w-full",
           lines > 1 ? "block overflow-hidden" : "block truncate",
           className,
+          classNames?.tooltip,
         )}
-        style={
-          lines > 1
+        style={{
+          ...(lines > 1
             ? {
                 display: "-webkit-box",
                 WebkitBoxOrient: "vertical",
                 WebkitLineClamp: lines,
                 ...style,
               }
-            : style
-        }
+            : style),
+          ...styles?.tooltip,
+        }}
         {...props}
       >
         {children}

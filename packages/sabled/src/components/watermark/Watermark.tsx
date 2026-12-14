@@ -7,6 +7,9 @@ export interface WatermarkProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "content" | "color"
 > {
+  classNames?: Partial<Record<"base" | "overlay", string>>;
+  styles?: Partial<Record<"base" | "overlay", React.CSSProperties>>;
+
   /** Text, or several lines. */
   content?: string | string[];
   /** An image URL instead of text (use a 2x image for sharpness). */
@@ -34,6 +37,8 @@ export interface WatermarkProps extends Omit<
 const Watermark = forwardRef<HTMLDivElement, WatermarkProps>(
   (
     {
+      classNames,
+      styles,
       content = "",
       image,
       rotate = -22,
@@ -89,17 +94,23 @@ const Watermark = forwardRef<HTMLDivElement, WatermarkProps>(
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [key]);
     return (
-      <div ref={ref} className={cx("sb relative", className)} {...props}>
+      <div
+        ref={ref}
+        className={cx("sb relative", className, classNames?.base)}
+        {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
+      >
         {children}
         {tile && (
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 bg-repeat"
+            className={cx("pointer-events-none absolute inset-0 bg-repeat", classNames?.overlay)}
             style={{
               zIndex,
               opacity,
               backgroundImage: `url(${tile.url})`,
               backgroundSize: `${tile.w}px ${tile.h}px`,
+              ...styles?.overlay,
             }}
           />
         )}

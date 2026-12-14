@@ -40,6 +40,7 @@ export type SelectVariant = "filled" | "faded" | "outlined" | "underlined" | "bo
 export interface SelectProps {
   /** Extra classes for inner parts (`className` styles the trigger). */
   classNames?: Partial<Record<SelectSlot, string>>;
+  styles?: Partial<Record<SelectSlot, React.CSSProperties>>;
   options: SelectOption[];
   value?: string | number | (string | number)[];
   defaultValue?: string | number | (string | number)[];
@@ -122,6 +123,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
     className = "",
     dropdownClassName = "",
     classNames,
+    styles,
     minWidth = 100,
     maxWidth = "100%",
     id,
@@ -476,6 +478,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
   return (
     <div
       className={`sb relative ${fullWidth ? "w-full" : "inline-block"} ${classNames?.base ?? ""}`}
+      style={styles?.base}
       ref={selectRef}
     >
       {label && (
@@ -484,6 +487,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
         <span
           id={labelId}
           className={`block ${labelSize[size]} font-medium mb-1.5 ${labelColor} ${classNames?.label ?? ""}`}
+          style={styles?.label}
         >
           {label}
           {isRequired && (
@@ -511,7 +515,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
           ${className}
           ${classNames?.trigger ?? ""}
         `}
-        style={getSelectStyles()}
+        style={{ ...getSelectStyles(), ...styles?.trigger }}
         onClick={handleToggle}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
@@ -520,6 +524,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
       >
         <span
           className={`flex-1 truncate ${displayValue ? "text-default-900" : "text-default-600"} ${classNames?.value ?? ""}`}
+          style={styles?.value}
         >
           {loading ? (
             <div className="flex items-center gap-2">
@@ -642,7 +647,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
             inert={!isOpen || undefined}
             data-side={side}
             className={`sb sb-float z-[1050] flex flex-col bg-content1 border border-default-200 rounded-lg shadow-xl overflow-hidden ${dropdownClassName} ${classNames?.listbox ?? ""}`}
-            style={getDropdownStyles()}
+            style={{ ...getDropdownStyles(), ...styles?.listbox }}
             id={listboxId}
             role="listbox"
             aria-multiselectable={multiple}
@@ -690,6 +695,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
                       ${isSelected ? "border-l-4 border-primary-500" : "border-l-4 border-transparent"}
                       ${classNames?.option ?? ""}
                     `}
+                      style={styles?.option}
                       onClick={() => !option.disabled && handleSelect(option.value)}
                       // keep focus (and the caret) in the field
                       onMouseDown={(e) => e.preventDefault()}
@@ -772,7 +778,11 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
         }
       />
       {(helperText || errorText) && (
-        <p id={helperId} className={`sb mt-1 text-sm ${helperColor} ${classNames?.helper ?? ""}`}>
+        <p
+          id={helperId}
+          className={`sb mt-1 text-sm ${helperColor} ${classNames?.helper ?? ""}`}
+          style={styles?.helper}
+        >
           {error && errorText ? errorText : helperText}
         </p>
       )}

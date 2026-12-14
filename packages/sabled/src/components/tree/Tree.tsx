@@ -50,6 +50,7 @@ export interface TreeProps {
   className?: string;
   /** Extra classes for inner parts (`className` styles the outer element). */
   classNames?: Partial<Record<TreeSlot, string>>;
+  styles?: Partial<Record<TreeSlot, React.CSSProperties>>;
 }
 
 interface Row {
@@ -107,6 +108,7 @@ const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
     "aria-labelledby": ariaLabelledby,
     className,
     classNames,
+    styles,
   },
   ref,
 ) {
@@ -335,6 +337,7 @@ const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
       aria-multiselectable={selectionMode === "multiple" || undefined}
       data-ready={ready || undefined}
       className={cx("sb sb-tree flex flex-col text-small", className, classNames?.base)}
+      style={styles?.base}
     >
       {drawn.map((row) => {
         const { node, level } = row;
@@ -392,7 +395,10 @@ const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
               if (hasKids && expandAction === "doubleClick") setOpen(node.key, !isOpen);
               onAction?.(node.key);
             }}
-            style={{ paddingInlineStart: `${(level - 1) * 1.25 + 0.25}rem` }}
+            style={{
+              paddingInlineStart: `${(level - 1) * 1.25 + 0.25}rem`,
+              ...styles?.item,
+            }}
             className={cx(
               "sb-tree-row flex cursor-pointer select-none items-center gap-1.5 rounded-md pe-2 outline-none",
               "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus",
@@ -433,6 +439,7 @@ const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
                     : "border-primary bg-primary text-primary-foreground",
                   classNames?.checkbox,
                 )}
+                style={styles?.checkbox}
               >
                 {state === true && (
                   <svg viewBox="0 0 16 16" width="12" height="12" fill="none">
@@ -453,7 +460,9 @@ const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
                 {node.icon}
               </span>
             )}
-            <span className={cx("truncate", classNames?.label)}>{node.label}</span>
+            <span className={cx("truncate", classNames?.label)} style={styles?.label}>
+              {node.label}
+            </span>
           </div>
         );
       })}

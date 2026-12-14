@@ -68,6 +68,7 @@ export interface DropdownProps {
   className?: string;
   /** Extra classes for inner parts (`className` styles the menu). */
   classNames?: Partial<Record<DropdownSlot, string>>;
+  styles?: Partial<Record<DropdownSlot, React.CSSProperties>>;
 }
 
 const isAction = (i: DropdownItem | DropdownAction | DropdownDivider): i is DropdownAction =>
@@ -104,6 +105,7 @@ const Dropdown: React.FC<DropdownProps> = ({
   "aria-label": ariaLabel,
   className,
   classNames,
+  styles,
 }) => {
   const [open, setOpen] = useControllable(isOpen, defaultOpen, onOpenChange);
   const [selected, setSelected] = useControllable(
@@ -250,6 +252,7 @@ const Dropdown: React.FC<DropdownProps> = ({
           !!a.disabled && "pointer-events-none opacity-50",
           classNames?.item,
         )}
+        style={styles?.item}
       >
         {selectionMode !== "none" && (
           <span className={cx("flex w-4 shrink-0", !isSel && "invisible")}>
@@ -286,6 +289,7 @@ const Dropdown: React.FC<DropdownProps> = ({
       key={key}
       role="separator"
       className={cx("-mx-1 my-1 border-t border-divider", classNames?.divider)}
+      style={styles?.divider}
     />
   );
 
@@ -307,6 +311,7 @@ const Dropdown: React.FC<DropdownProps> = ({
     <span
       ref={triggerRef}
       className={cx("inline-flex max-w-max", classNames?.trigger)}
+      style={styles?.trigger}
       onClick={(e) => {
         if (isDisabled || menuRef.current?.contains(e.target as Node)) return;
         setFocusOn("first");
@@ -333,7 +338,7 @@ const Dropdown: React.FC<DropdownProps> = ({
               className,
               classNames?.menu,
             )}
-            style={style}
+            style={{ ...style, ...styles?.menu }}
           >
             {items.map((item, i) => {
               if (isAction(item)) return renderAction(item);
@@ -345,6 +350,7 @@ const Dropdown: React.FC<DropdownProps> = ({
                   role="group"
                   aria-labelledby={headingId}
                   className={cx(i > 0 && "mt-1", classNames?.section)}
+                  style={styles?.section}
                 >
                   <div
                     id={headingId}

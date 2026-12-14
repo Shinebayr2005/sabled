@@ -13,6 +13,39 @@ import Calendar from "../date-picker/Calendar";
 import { TimePanel } from "../time-picker/TimePanel";
 
 export interface DateTimePickerProps extends FieldBaseProps {
+  classNames?: Partial<
+    Record<
+      | "wrapper"
+      | "content"
+      | "calendar"
+      | "time"
+      | "actions"
+      | "confirm"
+      | "base"
+      | "label"
+      | "helper"
+      | "trigger"
+      | "panel",
+      string
+    >
+  >;
+  styles?: Partial<
+    Record<
+      | "wrapper"
+      | "content"
+      | "calendar"
+      | "time"
+      | "actions"
+      | "confirm"
+      | "base"
+      | "label"
+      | "helper"
+      | "trigger"
+      | "panel",
+      React.CSSProperties
+    >
+  >;
+
   value?: Date | null;
   defaultValue?: Date | null;
   onValueChange?: (value: Date | null) => void;
@@ -42,6 +75,8 @@ const local = (d: Date, s: boolean) =>
 const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
   (
     {
+      classNames,
+      styles,
       value,
       defaultValue = null,
       onValueChange,
@@ -90,7 +125,11 @@ const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
     );
 
     return (
-      <div ref={root} className={cx(field.fullWidth === false ? "inline-block" : "w-full")}>
+      <div
+        ref={root}
+        className={cx(field.fullWidth === false ? "inline-block" : "w-full", classNames?.wrapper)}
+        style={styles?.wrapper}
+      >
         <PickerField
           onFormReset={() => setVal(defaultValue)}
           {...field}
@@ -107,9 +146,11 @@ const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
           name={name}
           formValue={val ? local(val, withSeconds) : undefined}
           panelLabel="Choose date and time"
+          classNames={classNames}
+          styles={styles}
         >
-          <div className="flex max-sm:flex-col">
-            <div className="p-3">
+          <div className={cx("flex max-sm:flex-col", classNames?.content)} style={styles?.content}>
+            <div className={cx("p-3", classNames?.calendar)} style={styles?.calendar}>
               <Calendar
                 value={val}
                 onChange={(d) => {
@@ -131,7 +172,13 @@ const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
                 locale={locale}
               />
             </div>
-            <div className="flex flex-col border-default-200 max-sm:border-t sm:border-s">
+            <div
+              className={cx(
+                "flex flex-col border-default-200 max-sm:border-t sm:border-s",
+                classNames?.time,
+              )}
+              style={styles?.time}
+            >
               <TimePanel
                 value={
                   val
@@ -159,11 +206,21 @@ const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
                 hour12={hour12}
                 minuteStep={minuteStep}
               />
-              <div className="mt-auto flex justify-end border-t border-default-200 p-2">
+              <div
+                className={cx(
+                  "mt-auto flex justify-end border-t border-default-200 p-2",
+                  classNames?.actions,
+                )}
+                style={styles?.actions}
+              >
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="sb rounded-md bg-primary px-3 py-1 text-sm font-medium text-primary-foreground hover:opacity-90"
+                  className={cx(
+                    "sb rounded-md bg-primary px-3 py-1 text-sm font-medium text-primary-foreground hover:opacity-90",
+                    classNames?.confirm,
+                  )}
+                  style={styles?.confirm}
                 >
                   OK
                 </button>

@@ -17,6 +17,41 @@ export interface TourStep {
 }
 
 export interface TourProps {
+  classNames?: Partial<
+    Record<
+      | "overlay"
+      | "mask"
+      | "cutout"
+      | "panel"
+      | "header"
+      | "title"
+      | "counter"
+      | "content"
+      | "indicators"
+      | "indicator"
+      | "footer"
+      | "skip",
+      string
+    >
+  >;
+  styles?: Partial<
+    Record<
+      | "overlay"
+      | "mask"
+      | "cutout"
+      | "panel"
+      | "header"
+      | "title"
+      | "counter"
+      | "content"
+      | "indicators"
+      | "indicator"
+      | "footer"
+      | "skip",
+      React.CSSProperties
+    >
+  >;
+
   steps: TourStep[];
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -60,6 +95,8 @@ const holePath = (w: number, h: number, r: DOMRect | null, pad: number) => {
  * Escape skips, and the target scrolls into view.
  */
 function Tour({
+  classNames,
+  styles,
   steps,
   open,
   onOpenChange,
@@ -138,15 +175,25 @@ function Tour({
   const last = i === steps.length - 1;
   return (
     <Portal>
-      <div className="sb fixed inset-0 z-[70]" style={{ pointerEvents: "none" }}>
-        <svg width={vp.w} height={vp.h} className="absolute inset-0" aria-hidden>
+      <div
+        className={cx("sb fixed inset-0 z-[70]", classNames?.overlay)}
+        style={{ pointerEvents: "none", ...styles?.overlay }}
+      >
+        <svg
+          width={vp.w}
+          height={vp.h}
+          className={cx("absolute inset-0", classNames?.mask)}
+          style={styles?.mask}
+          aria-hidden
+        >
           <path
             d={holePath(vp.w, vp.h, el ? rect : null, padding)}
             fillRule="evenodd"
-            className="fill-overlay/55"
+            className={cx("fill-overlay/55", classNames?.cutout)}
             style={{
               pointerEvents: interactive ? "visiblePainted" : "all",
               transition: "d 250ms ease",
+              ...styles?.cutout,
             }}
           />
         </svg>
@@ -159,9 +206,10 @@ function Tour({
           className={cx(
             "sb-float w-[min(22rem,calc(100vw-2rem))] rounded-xl border border-default-200 bg-content1 p-4 text-foreground shadow-xl outline-none",
             className,
+            classNames?.panel,
           )}
-          style={
-            el
+          style={{
+            ...(el
               ? { ...style, pointerEvents: "auto" }
               : {
                   position: "fixed",
@@ -169,36 +217,67 @@ function Tour({
                   left: "50%",
                   transform: "translate(-50%,-50%)",
                   pointerEvents: "auto",
-                }
-          }
+                }),
+            ...styles?.panel,
+          }}
         >
-          <div className="mb-1 flex items-start justify-between gap-3">
-            <h2 id={`${id}-t`} className="m-0 text-base font-semibold">
+          <div
+            className={cx("mb-1 flex items-start justify-between gap-3", classNames?.header)}
+            style={styles?.header}
+          >
+            <h2
+              id={`${id}-t`}
+              className={cx("m-0 text-base font-semibold", classNames?.title)}
+              style={styles?.title}
+            >
               {step.title}
             </h2>
-            <span className="shrink-0 text-xs text-default-600 tabular-nums">
+            <span
+              className={cx("shrink-0 text-xs text-default-600 tabular-nums", classNames?.counter)}
+              style={styles?.counter}
+            >
               {i + 1} / {steps.length}
             </span>
           </div>
           {step.description && (
-            <div id={`${id}-d`} className="text-sm text-default-700">
+            <div
+              id={`${id}-d`}
+              className={cx("text-sm text-default-700", classNames?.content)}
+              style={styles?.content}
+            >
               {step.description}
             </div>
           )}
-          <div aria-hidden className="mt-3 flex gap-1">
+          <div
+            aria-hidden
+            className={cx("mt-3 flex gap-1", classNames?.indicators)}
+            style={styles?.indicators}
+          >
             {steps.map((_, k) => (
               <span
                 key={k}
-                className={cx("h-1 flex-1 rounded-full", k <= i ? "bg-primary" : "bg-default-200")}
+                className={cx(
+                  "h-1 flex-1 rounded-full",
+                  k <= i ? "bg-primary" : "bg-default-200",
+                  classNames?.indicator,
+                )}
+                style={styles?.indicator}
               />
             ))}
           </div>
-          <div className="mt-4 flex items-center gap-2">
+          <div
+            className={cx("mt-4 flex items-center gap-2", classNames?.footer)}
+            style={styles?.footer}
+          >
             {!last && (
               <button
                 type="button"
                 onClick={() => close.current()}
-                className="me-auto rounded-md px-1 text-sm text-default-600 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"
+                className={cx(
+                  "me-auto rounded-md px-1 text-sm text-default-600 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus",
+                  classNames?.skip,
+                )}
+                style={styles?.skip}
               >
                 {skipText}
               </button>

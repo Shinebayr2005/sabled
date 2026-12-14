@@ -25,6 +25,9 @@ const tone: Record<SbColor, string> = {
 };
 
 export interface FloatButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  classNames?: Partial<Record<"badge" | "base", string>>;
+  styles?: Partial<Record<"badge" | "base", React.CSSProperties>>;
+
   icon?: React.ReactNode;
   /** Short text under the icon (square shape) or beside it (when `extended`). */
   description?: React.ReactNode;
@@ -48,6 +51,8 @@ export interface FloatButtonProps extends React.ButtonHTMLAttributes<HTMLButtonE
 const FloatButton = forwardRef<HTMLButtonElement, FloatButtonProps>(
   (
     {
+      classNames,
+      styles,
       icon,
       description,
       color = "primary",
@@ -90,7 +95,11 @@ const FloatButton = forwardRef<HTMLButtonElement, FloatButtonProps>(
         {badge != null && badge !== false && (
           <span
             aria-hidden
-            className="absolute -end-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1 text-[10px] font-semibold text-danger-foreground ring-2 ring-background"
+            className={cx(
+              "absolute -end-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1 text-[10px] font-semibold text-danger-foreground ring-2 ring-background",
+              classNames?.badge,
+            )}
+            style={styles?.badge}
           >
             {badge === true ? "" : badge}
           </span>
@@ -101,15 +110,21 @@ const FloatButton = forwardRef<HTMLButtonElement, FloatButtonProps>(
       return (
         <a
           href={href}
-          className={cls}
-          style={st}
+          className={cx(cls, classNames?.base)}
+          style={{ ...st, ...styles?.base }}
           {...(props as React.AnchorHTMLAttributes<HTMLAnchorElement>)}
         >
           {body}
         </a>
       );
     return (
-      <button ref={ref} type={type} className={cls} style={st} {...props}>
+      <button
+        ref={ref}
+        type={type}
+        className={cx(cls, classNames?.base)}
+        style={{ ...st, ...styles?.base }}
+        {...props}
+      >
         {body}
       </button>
     );
@@ -118,6 +133,9 @@ const FloatButton = forwardRef<HTMLButtonElement, FloatButtonProps>(
 FloatButton.displayName = "FloatButton";
 
 export interface FloatButtonGroupProps extends React.HTMLAttributes<HTMLDivElement> {
+  classNames?: Partial<Record<"base" | "icon" | "items", string>>;
+  styles?: Partial<Record<"base" | "icon" | "items", React.CSSProperties>>;
+
   position?: FloatPosition;
   offset?: [number, number];
   /** Collapse behind one button that opens the group on click. */
@@ -137,6 +155,8 @@ export interface FloatButtonGroupProps extends React.HTMLAttributes<HTMLDivEleme
 export const FloatButtonGroup = forwardRef<HTMLDivElement, FloatButtonGroupProps>(
   (
     {
+      classNames,
+      styles,
       position = "bottom-end",
       offset = [24, 24],
       trigger = false,
@@ -175,14 +195,16 @@ export const FloatButtonGroup = forwardRef<HTMLDivElement, FloatButtonGroupProps
             top ? "flex-col" : "flex-col-reverse",
             place[position],
             className,
+            classNames?.base,
           )}
-          style={
-            {
+          style={{
+            ...({
               "--sb-fb-x": `${offset[0]}px`,
               "--sb-fb-y": `${offset[1]}px`,
               ...style,
-            } as React.CSSProperties
-          }
+            } as React.CSSProperties),
+            ...styles?.base,
+          }}
           {...props}
         >
           {trigger && (
@@ -193,7 +215,14 @@ export const FloatButtonGroup = forwardRef<HTMLDivElement, FloatButtonGroupProps
               onClick={() => setOpen(!open)}
               icon={
                 triggerIcon ?? (
-                  <span className={cx("transition-transform duration-200", open && "rotate-45")}>
+                  <span
+                    className={cx(
+                      "transition-transform duration-200",
+                      open && "rotate-45",
+                      classNames?.icon,
+                    )}
+                    style={styles?.icon}
+                  >
                     <Icon name="plus" size={20} />
                   </span>
                 )
@@ -206,7 +235,9 @@ export const FloatButtonGroup = forwardRef<HTMLDivElement, FloatButtonGroupProps
                 "flex items-center gap-3",
                 top ? "flex-col" : "flex-col-reverse",
                 trigger && "sb-fb-menu",
+                classNames?.items,
               )}
+              style={styles?.items}
             >
               {children}
             </div>

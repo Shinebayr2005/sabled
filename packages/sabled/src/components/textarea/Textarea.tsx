@@ -54,6 +54,7 @@ export interface TextareaProps extends Omit<
   onValueChange?: (value: string) => void;
   /** Extra classes for inner parts. */
   classNames?: Partial<Record<TextareaSlot, string>>;
+  styles?: Partial<Record<TextareaSlot, React.CSSProperties>>;
 }
 
 const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
@@ -84,6 +85,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       clearable: isClearable = false,
       onClear,
       classNames,
+      styles,
       onFocus,
       onBlur,
       id,
@@ -221,9 +223,14 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <div
         className={`sb ${fullWidthClass(fullWidth, className, classNames?.base)} ${className} ${classNames?.base ?? ""}`}
+        style={styles?.base}
       >
         {label && (
-          <label htmlFor={textareaId} className={`${labelClasses} ${classNames?.label ?? ""}`}>
+          <label
+            htmlFor={textareaId}
+            className={`${labelClasses} ${classNames?.label ?? ""}`}
+            style={styles?.label}
+          >
             {label}
           </label>
         )}
@@ -251,6 +258,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
               setFocused(false);
               onBlur?.(e);
             }}
+            style={styles?.textarea ? { ...props.style, ...styles?.textarea } : props.style}
           />
           {showClear && (
             <button
@@ -258,6 +266,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
               aria-label="Clear"
               onClick={clear}
               className={`sb absolute right-2 top-2 inline-flex h-6 w-6 items-center justify-center rounded-full text-default-500 hover:bg-default-100 hover:text-default-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${classNames?.clearButton ?? ""}`}
+              style={styles?.clearButton}
             >
               <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4" aria-hidden="true">
                 <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" />
@@ -270,12 +279,14 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           <div
             id={helperId}
             className={`${sizeClasses[size].description} ${showError ? "text-danger-600" : "text-default-500"} ${classNames?.helper ?? ""}`}
+            style={styles?.helper}
           >
             {showError ? errorMessage : description}
           </div>
           {showCharCount && maxLength && (
             <div
               className={`text-sm ${charCount > maxLength * 0.9 ? "text-danger-500" : "text-default-500"} ${classNames?.counter ?? ""}`}
+              style={styles?.counter}
             >
               {charCount}/{maxLength}
             </div>

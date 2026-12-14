@@ -30,6 +30,7 @@ export interface NavbarProps extends React.HTMLAttributes<HTMLElement> {
   /** Max width of the inner row. Default "lg" (1024px). */
   maxWidth?: "sm" | "md" | "lg" | "xl" | "2xl" | "full";
   classNames?: Partial<Record<NavbarSlot, string>>;
+  styles?: Partial<Record<NavbarSlot, React.CSSProperties>>;
 }
 
 const widths = {
@@ -58,6 +59,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
       maxWidth = "lg",
       className,
       classNames,
+      styles,
       ...props
     },
     ref,
@@ -101,6 +103,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
           classNames?.base,
         )}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         <div
           className={cx(
@@ -108,6 +111,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
             widths[maxWidth],
             classNames?.inner,
           )}
+          style={styles?.inner}
         >
           {mobile && (
             <Burger
@@ -123,6 +127,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
                 "flex shrink-0 items-center gap-2 font-semibold text-foreground",
                 classNames?.brand,
               )}
+              style={styles?.brand}
             >
               {brand}
             </div>
@@ -134,6 +139,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
                 "@max-[48rem]/navbar:hidden flex-1 items-center justify-center gap-1 @[48rem]/navbar:flex",
                 classNames?.content,
               )}
+              style={styles?.content}
             >
               {children}
             </nav>
@@ -141,6 +147,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
           {end && (
             <div
               className={cx("ms-auto flex items-center gap-2 whitespace-nowrap", classNames?.end)}
+              style={styles?.end}
             >
               {end}
             </div>
@@ -154,6 +161,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
               "sb-navbar-menu flex flex-col gap-1 border-t border-default-200 px-4 py-3 @[48rem]/navbar:hidden [&_a]:rounded-lg [&_a]:px-3 [&_a]:py-2",
               classNames?.menu,
             )}
+            style={styles?.menu}
           >
             {mobile}
           </nav>

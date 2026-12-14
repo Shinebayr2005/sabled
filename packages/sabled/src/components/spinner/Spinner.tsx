@@ -12,6 +12,7 @@ export type SpinnerSlot = "base" | "label" | "wrapper" | "content" | "overlay";
 interface SpinnerProps {
   /** Extra classes for inner parts. */
   classNames?: Partial<Record<SpinnerSlot, string>>;
+  styles?: Partial<Record<SpinnerSlot, React.CSSProperties>>;
   size?: SpinnerSize;
   variant?: SpinnerVariant;
   color?: SpinnerColor;
@@ -39,6 +40,7 @@ const Spinner = forwardRef<HTMLDivElement, SpinnerProps>(function Spinner(
     delay = 0,
     "aria-label": ariaLabel = "Loading",
     classNames,
+    styles,
   },
   ref,
 ) {
@@ -169,6 +171,7 @@ const Spinner = forwardRef<HTMLDivElement, SpinnerProps>(function Spinner(
       role="status"
       aria-label={label ? undefined : ariaLabel}
       className={`sb inline-flex flex-col items-center ${className} ${classNames?.base ?? ""}`}
+      style={styles?.base}
     >
       <span aria-hidden="true" className="contents">
         {renderSpinner()}
@@ -176,6 +179,7 @@ const Spinner = forwardRef<HTMLDivElement, SpinnerProps>(function Spinner(
       {label && (
         <span
           className={`mt-2 text-sm ${colorClasses[color]} font-medium ${classNames?.label ?? ""}`}
+          style={styles?.label}
         >
           {label}
         </span>
@@ -190,10 +194,12 @@ const Spinner = forwardRef<HTMLDivElement, SpinnerProps>(function Spinner(
     <div
       ref={ref}
       className={`sb relative ${classNames?.wrapper ?? ""}`}
+      style={styles?.wrapper}
       aria-busy={active || undefined}
     >
       <div
         className={`transition-opacity duration-200 ${active ? "opacity-50 pointer-events-none select-none" : ""} ${classNames?.content ?? ""}`}
+        style={styles?.content}
         ref={contentRef}
       >
         {children}
@@ -201,6 +207,7 @@ const Spinner = forwardRef<HTMLDivElement, SpinnerProps>(function Spinner(
       {active && (
         <div
           className={`absolute inset-0 flex items-center justify-center ${classNames?.overlay ?? ""}`}
+          style={styles?.overlay}
         >
           {indicator}
         </div>

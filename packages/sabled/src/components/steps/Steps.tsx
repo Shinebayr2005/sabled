@@ -35,6 +35,7 @@ export interface StepsProps {
   className?: string;
   /** Extra classes for inner parts (`className` styles the outer element). */
   classNames?: Partial<Record<StepsSlot, string>>;
+  styles?: Partial<Record<StepsSlot, React.CSSProperties>>;
 }
 
 const statusText: Record<StepStatus, string> = {
@@ -81,6 +82,7 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
     "aria-label": ariaLabel = "Progress",
     className,
     classNames,
+    styles,
   },
   ref,
 ) {
@@ -104,6 +106,7 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
         className,
         classNames?.base,
       )}
+      style={styles?.base}
     >
       <ol
         className={cx(
@@ -129,6 +132,7 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
                 !last && !vertical && "@[40rem]/steps:flex-1",
                 classNames?.item,
               )}
+              style={styles?.item}
             >
               <Tag
                 {...(onChange
@@ -154,6 +158,7 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
                     clickable && state === "wait" && "group-hover:border-primary",
                     classNames?.indicator,
                   )}
+                  style={styles?.indicator}
                 >
                   {item.icon ?? (state === "finish" ? check : state === "error" ? cross : i + 1)}
                 </span>
@@ -170,6 +175,7 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
                       clickable && "group-hover:text-primary-600",
                       classNames?.title,
                     )}
+                    style={styles?.title}
                   >
                     {item.title}
                     <span className="sr-only">{`, ${statusText[state]}`}</span>
@@ -180,6 +186,7 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
                         "mt-0.5 text-tiny leading-4 text-default-500",
                         classNames?.description,
                       )}
+                      style={styles?.description}
                     >
                       {item.description}
                     </span>
@@ -204,6 +211,7 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
                         ),
                     classNames?.connector,
                   )}
+                  style={styles?.connector}
                 />
               )}
             </li>

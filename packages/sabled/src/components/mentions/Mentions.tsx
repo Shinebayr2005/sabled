@@ -45,6 +45,9 @@ export interface MentionsProps
   classNames?: Partial<
     Record<"base" | "label" | "field" | "textarea" | "listbox" | "helper", string>
   >;
+  styles?: Partial<
+    Record<"base" | "label" | "field" | "textarea" | "listbox" | "helper", React.CSSProperties>
+  >;
 }
 
 interface Match {
@@ -96,6 +99,7 @@ const Mentions = forwardRef<HTMLTextAreaElement, MentionsProps>(
       name,
       className,
       classNames,
+      styles,
       id: idProp,
       onKeyDown,
       onBlur,
@@ -157,6 +161,7 @@ const Mentions = forwardRef<HTMLTextAreaElement, MentionsProps>(
         fullWidth={fullWidth}
         className={className}
         classNames={classNames}
+        styles={styles}
       >
         <div
           ref={box}
@@ -165,6 +170,7 @@ const Mentions = forwardRef<HTMLTextAreaElement, MentionsProps>(
             "h-auto py-2",
             classNames?.field,
           )}
+          style={styles?.field}
         >
           <textarea
             ref={area}
@@ -222,6 +228,7 @@ const Mentions = forwardRef<HTMLTextAreaElement, MentionsProps>(
               classNames?.textarea,
             )}
             {...props}
+            style={styles?.textarea ? { ...props.style, ...styles?.textarea } : props.style}
           />
         </div>
         <FloatingPanel open={open} anchor={box} onDismiss={() => setMatch(null)} className="w-64">
@@ -235,6 +242,7 @@ const Mentions = forwardRef<HTMLTextAreaElement, MentionsProps>(
             emptyText={emptyText}
             loading={loading}
             className={classNames?.listbox}
+            style={styles?.listbox}
           />
         </FloatingPanel>
       </FieldFrame>

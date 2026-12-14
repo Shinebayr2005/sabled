@@ -4,6 +4,9 @@ import React, { forwardRef, useId, useLayoutEffect, useRef, useState } from "rea
 import { cx } from "../../utils/cx";
 
 export interface SpoilerProps extends React.HTMLAttributes<HTMLDivElement> {
+  classNames?: Partial<Record<"base" | "content" | "fade" | "toggle", string>>;
+  styles?: Partial<Record<"base" | "content" | "fade" | "toggle", React.CSSProperties>>;
+
   children: React.ReactNode;
   /** Visible height in px while collapsed. Default 120. */
   maxHeight?: number;
@@ -20,6 +23,8 @@ export interface SpoilerProps extends React.HTMLAttributes<HTMLDivElement> {
 const Spoiler = forwardRef<HTMLDivElement, SpoilerProps>(
   (
     {
+      classNames,
+      styles,
       children,
       maxHeight = 120,
       showLabel = "Show more",
@@ -50,20 +55,33 @@ const Spoiler = forwardRef<HTMLDivElement, SpoilerProps>(
     }, []);
     const overflow = full > maxHeight;
     return (
-      <div ref={ref} className={cx("sb", className)} {...props}>
+      <div
+        ref={ref}
+        className={cx("sb", className, classNames?.base)}
+        {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
+      >
         <div
           id={id}
-          className="relative overflow-hidden motion-reduce:!transition-none"
+          className={cx(
+            "relative overflow-hidden motion-reduce:!transition-none",
+            classNames?.content,
+          )}
           style={{
             maxHeight: !overflow || expanded ? full || undefined : maxHeight,
             transition: `max-height ${duration}ms ease`,
+            ...styles?.content,
           }}
         >
           <div ref={inner}>{children}</div>
           {overflow && !expanded && (
             <span
               aria-hidden
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-background to-transparent"
+              className={cx(
+                "pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-background to-transparent",
+                classNames?.fade,
+              )}
+              style={styles?.fade}
             />
           )}
         </div>
@@ -76,7 +94,11 @@ const Spoiler = forwardRef<HTMLDivElement, SpoilerProps>(
               setExp(!expanded);
               onExpandedChange?.(!expanded);
             }}
-            className="mt-1 rounded text-sm font-medium text-primary-600 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            className={cx(
+              "mt-1 rounded text-sm font-medium text-primary-600 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+              classNames?.toggle,
+            )}
+            style={styles?.toggle}
           >
             {expanded ? hideLabel : showLabel}
           </button>

@@ -35,6 +35,7 @@ export interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "o
   disabled?: boolean;
   /** Extra classes for inner parts. */
   classNames?: Partial<Record<CardSlot, string>>;
+  styles?: Partial<Record<CardSlot, React.CSSProperties>>;
   footer?: React.ReactNode;
   shadow?: "none" | "sm" | "md" | "lg" | "xl";
   fullWidth?: boolean;
@@ -49,6 +50,7 @@ const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
     radius = "lg",
     className = "",
     classNames,
+    styles,
     hoverable: isHoverable = false,
     pressable: isPressable = false,
     blurred: isBlurred = false,
@@ -143,31 +145,43 @@ const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
           onClick?.(e);
         }
       }}
+      style={styles?.base ? { ...rest.style, ...styles?.base } : rest.style}
     >
-      {cover && <div className={`overflow-hidden ${classNames?.cover ?? ""}`}>{cover}</div>}
+      {cover && (
+        <div className={`overflow-hidden ${classNames?.cover ?? ""}`} style={styles?.cover}>
+          {cover}
+        </div>
+      )}
       {!header && (title || extra) && (
         <div
           className={`flex items-center justify-between gap-3 border-b border-default-200/80 px-4 py-3 bg-default-50/50 ${classNames?.header ?? ""}`}
+          style={styles?.header}
         >
           {title && (
             <div
               className={`min-w-0 truncate font-semibold text-foreground ${classNames?.title ?? ""}`}
+              style={styles?.title}
             >
               {title}
             </div>
           )}
-          {extra && <div className={`shrink-0 text-sm ${classNames?.extra ?? ""}`}>{extra}</div>}
+          {extra && (
+            <div className={`shrink-0 text-sm ${classNames?.extra ?? ""}`} style={styles?.extra}>
+              {extra}
+            </div>
+          )}
         </div>
       )}
       {header && (
         <div
           className={`border-b border-default-200/80 px-4 py-3 ${isFooterBlurred ? "backdrop-blur-md bg-content1/70" : "bg-default-50/50"} ${classNames?.header ?? ""}`}
+          style={styles?.header}
         >
           {header}
         </div>
       )}
 
-      <div className={`${sizeClasses[size]} ${classNames?.body ?? ""}`}>
+      <div className={`${sizeClasses[size]} ${classNames?.body ?? ""}`} style={styles?.body}>
         {isLoading ? (
           <div className="flex flex-col gap-2.5" aria-hidden="true">
             <div className="h-3 w-2/5 rounded-full bg-default-200 motion-safe:animate-pulse" />
@@ -182,6 +196,7 @@ const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
       {footer && (
         <div
           className={`border-t border-default-200/80 px-4 py-3 ${isFooterBlurred ? "backdrop-blur-md bg-content1/70" : "bg-default-50/50"} ${classNames?.footer ?? ""}`}
+          style={styles?.footer}
         >
           {footer}
         </div>

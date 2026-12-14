@@ -19,6 +19,8 @@ export interface VirtualListHandle {
 }
 
 export interface VirtualListProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
+  classNames?: Partial<Record<"base" | "content" | "item", string>>;
+  styles?: Partial<Record<"base" | "content" | "item", React.CSSProperties>>;
   /** Number of items. */
   count: number;
   /** Renders one item. */
@@ -54,6 +56,8 @@ const VirtualList = forwardRef<VirtualListHandle, VirtualListProps>(
       gap = 0,
       onEndReached,
       className,
+      classNames,
+      styles,
       style,
       onScroll,
       ...props
@@ -163,7 +167,8 @@ const VirtualList = forwardRef<VirtualListHandle, VirtualListProps>(
           role="listitem"
           aria-posinset={i + 1}
           aria-setsize={count}
-          style={{ position: "absolute", top: offsets[i], left: 0, right: 0 }}
+          className={classNames?.item}
+          style={{ position: "absolute", top: offsets[i], left: 0, right: 0, ...styles?.item }}
         >
           {children(i)}
         </div>,
@@ -179,15 +184,21 @@ const VirtualList = forwardRef<VirtualListHandle, VirtualListProps>(
         className={cx(
           "sb relative overflow-auto overscroll-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
           className,
+          classNames?.base,
         )}
-        style={{ height, ...style }}
+        style={{ height, ...style, ...styles?.base }}
         onScroll={(e) => {
           setScrollTop(e.currentTarget.scrollTop);
           onScroll?.(e);
         }}
         {...props}
       >
-        <div style={{ height: total, position: "relative" }}>{rows}</div>
+        <div
+          className={classNames?.content}
+          style={{ height: total, position: "relative", ...styles?.content }}
+        >
+          {rows}
+        </div>
       </div>
     );
   },

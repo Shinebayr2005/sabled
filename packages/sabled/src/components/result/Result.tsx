@@ -20,6 +20,7 @@ export interface ResultProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 
   /** More content under the actions. */
   children?: React.ReactNode;
   classNames?: Partial<Record<ResultSlot, string>>;
+  styles?: Partial<Record<ResultSlot, React.CSSProperties>>;
 }
 
 const tone: Record<string, string> = {
@@ -49,7 +50,18 @@ const code: Record<string, { title: string; text: string }> = {
 /** The outcome of an action or a whole-page state: success, error, 404, 403, 500. */
 const Result = forwardRef<HTMLDivElement, ResultProps>(
   (
-    { status = "info", title, description, icon, extra, children, className, classNames, ...props },
+    {
+      status = "info",
+      title,
+      description,
+      icon,
+      extra,
+      children,
+      className,
+      classNames,
+      styles,
+      ...props
+    },
     ref,
   ) => {
     const isCode = status in code;
@@ -62,8 +74,9 @@ const Result = forwardRef<HTMLDivElement, ResultProps>(
           classNames?.base,
         )}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
-        <div className={cx("mb-6", classNames?.icon)}>
+        <div className={cx("mb-6", classNames?.icon)} style={styles?.icon}>
           {icon ??
             (isCode ? (
               <span
@@ -97,16 +110,23 @@ const Result = forwardRef<HTMLDivElement, ResultProps>(
         </div>
         <h2
           className={cx("m-0 text-xl font-semibold text-foreground sm:text-2xl", classNames?.title)}
+          style={styles?.title}
         >
           {title ?? (isCode ? code[status].title : null)}
         </h2>
         {(description ?? (isCode && code[status].text)) && (
-          <p className={cx("mt-2 mb-0 max-w-md text-default-600", classNames?.description)}>
+          <p
+            className={cx("mt-2 mb-0 max-w-md text-default-600", classNames?.description)}
+            style={styles?.description}
+          >
             {description ?? code[status].text}
           </p>
         )}
         {extra && (
-          <div className={cx("mt-6 flex flex-wrap justify-center gap-3", classNames?.extra)}>
+          <div
+            className={cx("mt-6 flex flex-wrap justify-center gap-3", classNames?.extra)}
+            style={styles?.extra}
+          >
             {extra}
           </div>
         )}

@@ -12,6 +12,9 @@ export interface AnchorItem {
 }
 
 export interface AnchorProps extends Omit<React.HTMLAttributes<HTMLElement>, "onChange"> {
+  classNames?: Partial<Record<"list" | "link" | "base", string>>;
+  styles?: Partial<Record<"list" | "link" | "base", React.CSSProperties>>;
+
   items: AnchorItem[];
   /** Distance from the top (px) where a section counts as reached, e.g. a sticky header's height. */
   offset?: number;
@@ -35,6 +38,8 @@ const flat = (items: AnchorItem[]): AnchorItem[] =>
 const Anchor = forwardRef<HTMLElement, AnchorProps>(
   (
     {
+      classNames,
+      styles,
       items,
       offset = 80,
       container,
@@ -109,7 +114,7 @@ const Anchor = forwardRef<HTMLElement, AnchorProps>(
     };
 
     const list = (its: AnchorItem[], depth: number): React.ReactNode => (
-      <ul className="m-0 list-none p-0">
+      <ul className={cx("m-0 list-none p-0", classNames?.list)} style={styles?.list}>
         {its.map((it) => {
           const on = it.href === active;
           return (
@@ -126,7 +131,9 @@ const Anchor = forwardRef<HTMLElement, AnchorProps>(
                       ? "border-primary font-medium text-primary-700"
                       : "border-foreground font-medium text-foreground"
                     : "border-transparent text-default-600 hover:text-foreground",
+                  classNames?.link,
                 )}
+                style={styles?.link}
               >
                 {it.title}
               </a>
@@ -140,8 +147,9 @@ const Anchor = forwardRef<HTMLElement, AnchorProps>(
       <nav
         ref={ref}
         aria-label={ariaLabel}
-        className={cx("sb border-s border-default-200", className)}
+        className={cx("sb border-s border-default-200", className, classNames?.base)}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         {list(items, 0)}
       </nav>

@@ -36,6 +36,7 @@ export interface CheckboxGroupProps {
   className?: string;
   /** Extra classes for inner parts (`className` styles the outer element). */
   classNames?: Partial<Record<CheckboxGroupSlot, string>>;
+  styles?: Partial<Record<CheckboxGroupSlot, React.CSSProperties>>;
 }
 
 /** An item of CheckboxGroup's `options` list. */
@@ -66,6 +67,7 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function Ch
     size,
     className,
     classNames,
+    styles,
   },
   ref,
 ) {
@@ -101,6 +103,7 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function Ch
         aria-labelledby={label ? labelId : undefined}
         aria-describedby={describedBy}
         className={cx("sb flex flex-col gap-1", className, classNames?.base)}
+        style={styles?.base}
       >
         {label && (
           <span
@@ -111,6 +114,7 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function Ch
               isRequired && "after:ml-1 after:text-danger-500 after:content-['*']",
               classNames?.label,
             )}
+            style={styles?.label}
           >
             {label}
           </span>
@@ -119,6 +123,7 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function Ch
           <span
             id={descriptionId}
             className={cx("text-tiny text-default-500", classNames?.description)}
+            style={styles?.description}
           >
             {description}
           </span>
@@ -129,6 +134,7 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function Ch
             orientation === "horizontal" ? "flex-row flex-wrap gap-x-6 gap-y-2" : "flex-col gap-2",
             classNames?.wrapper,
           )}
+          style={styles?.wrapper}
         >
           {options?.map((option) => {
             const o = typeof option === "string" ? { value: option, label: option } : option;
@@ -144,6 +150,7 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function Ch
           <span
             id={errorId}
             className={cx("mt-1 text-tiny text-danger-600", classNames?.errorMessage)}
+            style={styles?.errorMessage}
           >
             {errorMessage}
           </span>

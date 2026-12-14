@@ -31,6 +31,7 @@ export interface NotificationOptions {
   className?: string;
   /** Extra classes for inner parts. */
   classNames?: Partial<Record<NotificationSlot, string>>;
+  styles?: Partial<Record<NotificationSlot, React.CSSProperties>>;
 }
 
 /** Inner parts of a notification that `classNames` can style. */
@@ -254,9 +255,13 @@ const Card = ({ item }: { item: Item }) => {
         item.className,
         item.classNames?.base,
       )}
+      style={item.styles?.base}
     >
       {item.icon !== null && (
-        <span className={cx("mt-px flex shrink-0", iconColor[type], item.classNames?.icon)}>
+        <span
+          className={cx("mt-px flex shrink-0", iconColor[type], item.classNames?.icon)}
+          style={item.styles?.icon}
+        >
           {item.icon ?? (
             <svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden>
               {icons[type]}
@@ -264,15 +269,26 @@ const Card = ({ item }: { item: Item }) => {
           )}
         </span>
       )}
-      <div className={cx("min-w-0 flex-1", item.classNames?.content)}>
-        <div className={cx("font-semibold leading-5", item.classNames?.title)}>{item.title}</div>
+      <div className={cx("min-w-0 flex-1", item.classNames?.content)} style={item.styles?.content}>
+        <div
+          className={cx("font-semibold leading-5", item.classNames?.title)}
+          style={item.styles?.title}
+        >
+          {item.title}
+        </div>
         {item.description && (
-          <div className={cx("mt-1 leading-5 text-default-600", item.classNames?.description)}>
+          <div
+            className={cx("mt-1 leading-5 text-default-600", item.classNames?.description)}
+            style={item.styles?.description}
+          >
             {item.description}
           </div>
         )}
         {item.action && (
-          <div className={cx("mt-3 flex flex-wrap justify-end gap-2", item.classNames?.actions)}>
+          <div
+            className={cx("mt-3 flex flex-wrap justify-end gap-2", item.classNames?.actions)}
+            style={item.styles?.actions}
+          >
             {item.action}
           </div>
         )}
@@ -286,6 +302,7 @@ const Card = ({ item }: { item: Item }) => {
             "sb sb-press sb-press-sm -mr-1 -mt-1 inline-flex size-7 shrink-0 items-center justify-center rounded-md text-default-500 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus",
             item.classNames?.closeButton,
           )}
+          style={item.styles?.closeButton}
         >
           <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden>
             <path d="M4.5 4.5l7 7m0-7l-7 7" {...stroke} />

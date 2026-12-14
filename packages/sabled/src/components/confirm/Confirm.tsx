@@ -11,6 +11,7 @@ export type ConfirmSlot =
 export interface ConfirmProps {
   /** Extra classes for inner parts. */
   classNames?: Partial<Record<ConfirmSlot, string>>;
+  styles?: Partial<Record<ConfirmSlot, React.CSSProperties>>;
   title?: React.ReactNode;
   content?: React.ReactNode;
   /**
@@ -56,6 +57,7 @@ const Confirm: React.FC<ConfirmProps> = ({
   className = "",
   overlayClassName = "",
   classNames,
+  styles,
   showIcon = true,
   icon,
   type = "default",
@@ -204,7 +206,7 @@ const Confirm: React.FC<ConfirmProps> = ({
       className={`sb fixed inset-0 flex items-center justify-center backdrop-blur-sm bg-overlay/50 z-50 transition-opacity duration-300 ${
         visible ? "opacity-100" : "opacity-0"
       } ${overlayClassName} ${classNames?.backdrop ?? ""}`}
-      style={{ overscrollBehavior: "none", overflow: "hidden" }}
+      style={{ overscrollBehavior: "none", overflow: "hidden", ...styles?.backdrop }}
     >
       {/* Backdrop: click outside to cancel (keyboard users have Escape); it also
           swallows scroll gestures so the page behind doesn't move. */}
@@ -225,7 +227,7 @@ const Confirm: React.FC<ConfirmProps> = ({
         className={`relative bg-content1 border border-default-200 p-6 rounded-lg transform transition-transform duration-300 max-h-[90vh] overflow-y-auto ${
           visible ? "scale-100" : "scale-90"
         } ${className} ${classNames?.base ?? ""}`}
-        style={{ width: widthStyle }}
+        style={{ width: widthStyle, ...styles?.base }}
       >
         {closable && (
           <button
@@ -233,7 +235,12 @@ const Confirm: React.FC<ConfirmProps> = ({
             aria-label="Close"
             onClick={() => cancel()}
             className={`sb absolute top-4 right-4 text-default-400 hover:text-default-600 text-xl leading-none ${classNames?.closeButton ?? ""}`}
-            style={{ position: "absolute", top: "16px", right: "16px" }}
+            style={{
+              position: "absolute",
+              top: "16px",
+              right: "16px",
+              ...styles?.closeButton,
+            }}
           >
             ×
           </button>
@@ -241,7 +248,9 @@ const Confirm: React.FC<ConfirmProps> = ({
 
         <div className="flex items-start gap-4">
           {showIcon && (
-            <div className={`flex-shrink-0 mt-1 ${classNames?.icon ?? ""}`}>{getTypeIcon()}</div>
+            <div className={`flex-shrink-0 mt-1 ${classNames?.icon ?? ""}`} style={styles?.icon}>
+              {getTypeIcon()}
+            </div>
           )}
 
           <div className="flex-1">
@@ -249,6 +258,7 @@ const Confirm: React.FC<ConfirmProps> = ({
               <h3
                 id={titleId}
                 className={`sb text-lg font-bold mb-2 text-default-900 pr-8 ${classNames?.title ?? ""}`}
+                style={styles?.title}
               >
                 {title}
               </h3>
@@ -257,6 +267,7 @@ const Confirm: React.FC<ConfirmProps> = ({
               <div
                 id={contentId}
                 className={`sb text-default-700 mb-6 leading-relaxed ${classNames?.content ?? ""}`}
+                style={styles?.content}
               >
                 {content}
               </div>
@@ -264,7 +275,10 @@ const Confirm: React.FC<ConfirmProps> = ({
           </div>
         </div>
 
-        <div className={`flex justify-end space-x-3 mt-6 ${classNames?.actions ?? ""}`}>
+        <div
+          className={`flex justify-end space-x-3 mt-6 ${classNames?.actions ?? ""}`}
+          style={styles?.actions}
+        >
           {showCancel && (
             <Button
               data-autofocus={type === "danger" ? true : undefined}

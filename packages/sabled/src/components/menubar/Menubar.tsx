@@ -18,6 +18,9 @@ export interface MenubarMenu {
 }
 
 export interface MenubarProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onSelect"> {
+  classNames?: Partial<Record<"base" | "item", string>>;
+  styles?: Partial<Record<"base" | "item", React.CSSProperties>>;
+
   menus: MenubarMenu[];
   /** Called with the menu's key and the item's key. */
   onAction?: (menuKey: string, itemKey: string) => void;
@@ -30,7 +33,10 @@ export interface MenubarProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
  * between menus, also while one is open; Down or Enter opens.
  */
 const Menubar = forwardRef<HTMLDivElement, MenubarProps>(
-  ({ menus, onAction, "aria-label": ariaLabel = "Menu", className, ...props }, ref) => {
+  (
+    { classNames, styles, menus, onAction, "aria-label": ariaLabel = "Menu", className, ...props },
+    ref,
+  ) => {
     const [openIdx, setOpenIdx] = useState<number | null>(null);
     const [focusIdx, setFocusIdx] = useState(() =>
       Math.max(
@@ -76,8 +82,10 @@ const Menubar = forwardRef<HTMLDivElement, MenubarProps>(
         className={cx(
           "sb inline-flex w-fit max-w-full flex-wrap items-center gap-0.5 rounded-xl border border-default-200 bg-content1 p-1",
           className,
+          classNames?.base,
         )}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         {menus.map((mn, i) => (
           <button
@@ -120,7 +128,9 @@ const Menubar = forwardRef<HTMLDivElement, MenubarProps>(
             className={cx(
               "sb cursor-pointer rounded-lg px-3 py-2 text-sm text-foreground outline-none transition-colors hover:bg-default-100 focus-visible:ring-2 focus-visible:ring-focus aria-expanded:bg-default-100",
               mn.disabled && "pointer-events-none opacity-50",
+              classNames?.item,
             )}
+            style={styles?.item}
           >
             {mn.label}
           </button>

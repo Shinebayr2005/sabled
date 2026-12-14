@@ -1,3 +1,4 @@
+import { cx } from "../../utils/cx";
 import "../../styles/base.css";
 import "../business/styles.css";
 import React, { useState } from "react";
@@ -10,6 +11,9 @@ export interface KanbanCard {
   disabled?: boolean;
 }
 export interface KanbanProps {
+  classNames?: Partial<Record<"base" | "column" | "card", string>>;
+  styles?: Partial<Record<"base" | "column" | "card", React.CSSProperties>>;
+
   columns: readonly { key: string; title: string }[];
   cards: readonly KanbanCard[];
   onMove: (id: string, column: string) => void;
@@ -18,6 +22,8 @@ export interface KanbanProps {
   renderCard?: (card: KanbanCard) => React.ReactNode;
 }
 export function Kanban({
+  classNames,
+  styles,
   columns,
   cards,
   onMove,
@@ -35,14 +41,18 @@ export function Kanban({
     }
   };
   return (
-    <div className={"sb sb-business-grid " + (className ?? "")}>
+    <div
+      className={cx("sb sb-business-grid " + (className ?? ""), classNames?.base)}
+      style={styles?.base}
+    >
       {columns.map((col) => {
         const lane = cards.filter((x) => x.column === col.key);
         return (
           <section
             key={col.key}
             aria-label={col.title}
-            className="sb-business-card sb-business-lane"
+            className={cx("sb-business-card sb-business-lane", classNames?.column)}
+            style={styles?.column}
             data-over={over === col.key}
             onDragOver={(e) => {
               if (drag) {
@@ -64,7 +74,8 @@ export function Kanban({
             {lane.map((card) => (
               <article
                 key={card.id}
-                className="sb-business-card"
+                className={cx("sb-business-card", classNames?.card)}
+                style={styles?.card}
                 draggable={!card.disabled}
                 onDragStart={(e) => {
                   e.dataTransfer.setData("text/plain", card.id);

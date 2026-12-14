@@ -22,6 +22,7 @@ export interface BannerProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 
   /** Stick to the top of the page. */
   sticky?: boolean;
   classNames?: Partial<Record<BannerSlot, string>>;
+  styles?: Partial<Record<BannerSlot, React.CSSProperties>>;
 }
 
 const solid: Record<Color, string> = {
@@ -55,6 +56,7 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(
       sticky = false,
       className,
       classNames,
+      styles,
       ...props
     },
     ref,
@@ -71,12 +73,18 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(
         classNames?.base,
       )}
       {...props}
+      style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
     >
       <div className="mx-auto flex min-w-0 flex-1 flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
         {icon && (
-          <span className={cx("flex shrink-0 [&>svg]:size-4", classNames?.icon)}>{icon}</span>
+          <span
+            className={cx("flex shrink-0 [&>svg]:size-4", classNames?.icon)}
+            style={styles?.icon}
+          >
+            {icon}
+          </span>
         )}
-        <p className={cx("m-0 min-w-0", classNames?.content)}>
+        <p className={cx("m-0 min-w-0", classNames?.content)} style={styles?.content}>
           {title && <strong className="font-semibold">{title}</strong>}
           {title && children && (
             <span aria-hidden className="mx-2 opacity-50">
@@ -91,6 +99,7 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(
               "shrink-0 font-semibold [&_a]:underline [&_a]:underline-offset-2",
               classNames?.action,
             )}
+            style={styles?.action}
           >
             {action}
           </span>

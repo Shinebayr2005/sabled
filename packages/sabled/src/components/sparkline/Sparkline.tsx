@@ -10,6 +10,9 @@ export interface SparklineProps extends Omit<
   React.SVGAttributes<SVGSVGElement>,
   "color" | "values" | "format"
 > {
+  classNames?: Partial<Record<"base" | "guide" | "point" | "label", string>>;
+  styles?: Partial<Record<"base" | "guide" | "point" | "label", React.CSSProperties>>;
+
   data: number[];
   /** Px. Default 120 × 32. */
   width?: number;
@@ -36,6 +39,8 @@ export interface SparklineProps extends Omit<
 const Sparkline = forwardRef<SVGSVGElement, SparklineProps>(
   (
     {
+      classNames,
+      styles,
       data,
       width = 120,
       height = 32,
@@ -82,7 +87,11 @@ const Sparkline = forwardRef<SVGSVGElement, SparklineProps>(
         width={width}
         height={height}
         viewBox={`0 0 ${width} ${height}`}
-        className={cx("sb sb-chart inline-block overflow-visible align-middle", className)}
+        className={cx(
+          "sb sb-chart inline-block overflow-visible align-middle",
+          className,
+          classNames?.base,
+        )}
         onPointerMove={
           interactive && n
             ? (e) => {
@@ -99,6 +108,7 @@ const Sparkline = forwardRef<SVGSVGElement, SparklineProps>(
         }
         onPointerLeave={() => setHover(null)}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         {variant === "bar" && (
           <defs>
@@ -165,7 +175,8 @@ const Sparkline = forwardRef<SVGSVGElement, SparklineProps>(
                 x2={x(h)}
                 y1={0}
                 y2={height}
-                className="stroke-default-300"
+                className={cx("stroke-default-300", classNames?.guide)}
+                style={styles?.guide}
                 strokeWidth="1"
               />
             )}
@@ -182,23 +193,27 @@ const Sparkline = forwardRef<SVGSVGElement, SparklineProps>(
               style={{
                 opacity: drawn ? 1 : 0,
                 transition: "opacity 200ms ease-out, cx 90ms ease-out, cy 90ms ease-out",
+                ...styles?.point,
               }}
               cx={x(h)}
               cy={y(data[h])}
               r="3.5"
               fill={c}
-              className="stroke-background"
+              className={cx("stroke-background", classNames?.point)}
               strokeWidth="2"
             />
           </g>
         )}
         {hover !== null && h !== null && h < n && (
           <text
-            style={{ transition: "x 90ms ease-out" }}
+            style={{ transition: "x 90ms ease-out", ...styles?.label }}
             x={Math.min(Math.max(x(h), 16), width - 16)}
             y={-6}
             textAnchor="middle"
-            className="fill-foreground text-[10px] font-semibold tabular-nums"
+            className={cx(
+              "fill-foreground text-[10px] font-semibold tabular-nums",
+              classNames?.label,
+            )}
           >
             {format(data[h])}
           </text>

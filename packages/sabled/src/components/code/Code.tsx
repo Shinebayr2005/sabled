@@ -31,6 +31,7 @@ export interface CodeBlockProps extends Omit<React.HTMLAttributes<HTMLDivElement
   /** Wrap long lines instead of scrolling sideways. */
   wrap?: boolean;
   classNames?: Partial<Record<CodeBlockSlot, string>>;
+  styles?: Partial<Record<CodeBlockSlot, React.CSSProperties>>;
 }
 
 const tints: Record<SbColor, string> = {
@@ -77,6 +78,7 @@ export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(
       wrap = false,
       className,
       classNames,
+      styles,
       ...props
     },
     ref,
@@ -95,6 +97,7 @@ export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(
           classNames?.base,
         )}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         {header && (
           <div
@@ -102,6 +105,7 @@ export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(
               "flex h-9 items-center border-b border-default-200 ps-4 pe-12 font-mono text-tiny text-default-500",
               classNames?.header,
             )}
+            style={styles?.header}
           >
             {header}
           </div>
@@ -116,7 +120,10 @@ export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(
             !perLine && "px-4",
             classNames?.pre,
           )}
-          style={{ maxHeight: typeof maxHeight === "number" ? `${maxHeight}px` : maxHeight }}
+          style={{
+            maxHeight: typeof maxHeight === "number" ? `${maxHeight}px` : maxHeight,
+            ...styles?.pre,
+          }}
         >
           <code className={perLine ? "grid min-w-max" : undefined}>
             {perLine
@@ -131,6 +138,7 @@ export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(
                         : "",
                       classNames?.line,
                     )}
+                    style={styles?.line}
                   >
                     {lineNumbers && (
                       <span
@@ -156,6 +164,7 @@ export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(
               header ? "top-1" : "top-2",
               classNames?.copy,
             )}
+            style={styles?.copy}
           />
         )}
       </div>

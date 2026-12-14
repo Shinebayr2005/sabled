@@ -11,6 +11,8 @@ import { PickerField } from "../../utils/picker";
 import type { FieldBaseProps } from "../../utils/field";
 
 interface Common extends FieldBaseProps {
+  classNames?: Partial<Record<"base" | "label" | "helper" | "trigger" | "panel", string>>;
+  styles?: Partial<Record<"base" | "label" | "helper" | "trigger" | "panel", React.CSSProperties>>;
   /** First day of the chosen month (MonthPicker) or Jan 1 of the year (YearPicker). */
   value?: Date | null;
   defaultValue?: Date | null;

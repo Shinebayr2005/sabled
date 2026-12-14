@@ -13,6 +13,37 @@ import Tree, { type TreeNode } from "../tree/Tree";
 import { fold } from "../../utils/options";
 
 interface Common extends FieldBaseProps {
+  classNames?: Partial<
+    Record<
+      | "wrapper"
+      | "search"
+      | "label"
+      | "input"
+      | "tree"
+      | "empty"
+      | "base"
+      | "helper"
+      | "trigger"
+      | "panel",
+      string
+    >
+  >;
+  styles?: Partial<
+    Record<
+      | "wrapper"
+      | "search"
+      | "label"
+      | "input"
+      | "tree"
+      | "empty"
+      | "base"
+      | "helper"
+      | "trigger"
+      | "panel",
+      React.CSSProperties
+    >
+  >;
+
   data: TreeNode[];
   placeholder?: string;
   /** Show a search field that filters the tree. */
@@ -80,6 +111,8 @@ function prune(nodes: TreeNode[], q: string): TreeNode[] {
 /** A select whose options are a tree (categories, folders, org units). */
 const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>((props, ref) => {
   const {
+    classNames,
+    styles,
     data,
     multiple = false,
     value,
@@ -132,7 +165,11 @@ const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>((props, ref) => {
       : `${text(nodes.get(shownKeys[0])!)}, ${text(nodes.get(shownKeys[1])!)} +${shownKeys.length - 2}`;
 
   return (
-    <div ref={root} className={cx(field.fullWidth === false ? "inline-block" : "w-full")}>
+    <div
+      ref={root}
+      className={cx(field.fullWidth === false ? "inline-block" : "w-full", classNames?.wrapper)}
+      style={styles?.wrapper}
+    >
       <PickerField
         onFormReset={() => setVal(initial)}
         {...field}
@@ -150,25 +187,45 @@ const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>((props, ref) => {
         formValue={multiple ? shownKeys : (shownKeys[0] ?? "")}
         panelClassName="min-w-56"
         initialFocus={searchable ? () => search.current : undefined}
+        classNames={classNames}
+        styles={styles}
       >
         {searchable && (
-          <div className="border-b border-default-200 p-2">
-            <label className="flex items-center gap-2 rounded-lg bg-default-100 px-2.5">
+          <div
+            className={cx("border-b border-default-200 p-2", classNames?.search)}
+            style={styles?.search}
+          >
+            <label
+              className={cx(
+                "flex items-center gap-2 rounded-lg bg-default-100 px-2.5",
+                classNames?.label,
+              )}
+              style={styles?.label}
+            >
               <Icon name="search" size={14} className="text-default-500" />
               <input
                 ref={search}
                 aria-label="Search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="sb h-8 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-default-500"
+                className={cx(
+                  "sb h-8 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-default-500",
+                  classNames?.input,
+                )}
+                style={styles?.input}
                 placeholder="Search…"
               />
             </label>
           </div>
         )}
-        <div className="max-h-72 overflow-auto p-1">
+        <div className={cx("max-h-72 overflow-auto p-1", classNames?.tree)} style={styles?.tree}>
           {tree.length === 0 ? (
-            <p className="px-3 py-2 text-default-500">{emptyText}</p>
+            <p
+              className={cx("px-3 py-2 text-default-500", classNames?.empty)}
+              style={styles?.empty}
+            >
+              {emptyText}
+            </p>
           ) : (
             <Tree
               aria-label={typeof field.label === "string" ? field.label : "Options"}

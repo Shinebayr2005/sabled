@@ -4,6 +4,9 @@ import React, { forwardRef, useEffect, useState } from "react";
 import { cx } from "../../utils/cx";
 
 export interface CollapseProps extends React.HTMLAttributes<HTMLDivElement> {
+  classNames?: Partial<Record<"base" | "content", string>>;
+  styles?: Partial<Record<"base" | "content", React.CSSProperties>>;
+
   /** Shown (expanded) or hidden. */
   open: boolean;
   /** Animation length in ms. Default 200 (0 with reduced motion). */
@@ -28,6 +31,8 @@ const reduced = () =>
 const Collapse = forwardRef<HTMLDivElement, CollapseProps>(
   (
     {
+      classNames,
+      styles,
       open,
       duration = 200,
       keepMounted = true,
@@ -48,7 +53,7 @@ const Collapse = forwardRef<HTMLDivElement, CollapseProps>(
       <div
         ref={ref}
         data-state={open ? "open" : "closed"}
-        className={cx("sb grid", className)}
+        className={cx("sb grid", className, classNames?.base)}
         style={{
           gridTemplateRows: open ? "1fr" : "0fr",
           opacity: fade && !open ? 0 : undefined,
@@ -57,6 +62,7 @@ const Collapse = forwardRef<HTMLDivElement, CollapseProps>(
             ? `grid-template-rows ${ms}ms ease, opacity ${ms}ms ease, visibility 0s linear ${open ? 0 : ms}ms`
             : undefined,
           ...style,
+          ...styles?.base,
         }}
         onTransitionEnd={(e) => {
           if (e.target !== e.currentTarget || e.propertyName !== "grid-template-rows") return;
@@ -65,7 +71,9 @@ const Collapse = forwardRef<HTMLDivElement, CollapseProps>(
         }}
         {...props}
       >
-        <div className="min-h-0 overflow-hidden">{rendered && children}</div>
+        <div className={cx("min-h-0 overflow-hidden", classNames?.content)} style={styles?.content}>
+          {rendered && children}
+        </div>
       </div>
     );
   },

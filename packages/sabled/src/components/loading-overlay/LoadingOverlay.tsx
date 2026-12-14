@@ -6,6 +6,9 @@ import { usePresence } from "../../hooks/usePresence";
 import Spinner from "../spinner/Spinner";
 
 export interface LoadingOverlayProps extends React.HTMLAttributes<HTMLDivElement> {
+  classNames?: Partial<Record<"base" | "label", string>>;
+  styles?: Partial<Record<"base" | "label", React.CSSProperties>>;
+
   visible: boolean;
   /** Text under the spinner (also its accessible name). Default "Loading". */
   label?: string;
@@ -27,6 +30,8 @@ export interface LoadingOverlayProps extends React.HTMLAttributes<HTMLDivElement
 const LoadingOverlay = forwardRef<HTMLDivElement, LoadingOverlayProps>(
   (
     {
+      classNames,
+      styles,
       visible,
       label = "Loading",
       showLabel = false,
@@ -51,8 +56,9 @@ const LoadingOverlay = forwardRef<HTMLDivElement, LoadingOverlayProps>(
           fixed ? "fixed" : "absolute rounded-[inherit]",
           blur && "backdrop-blur-[2px]",
           className,
+          classNames?.base,
         )}
-        style={{ zIndex, ...style }}
+        style={{ zIndex, ...style, ...styles?.base }}
         {...props}
       >
         {loader ? (
@@ -60,7 +66,11 @@ const LoadingOverlay = forwardRef<HTMLDivElement, LoadingOverlayProps>(
             {loader}
             <span
               role="status"
-              className={showLabel ? "text-sm font-medium text-default-700" : "sr-only"}
+              className={cx(
+                showLabel ? "text-sm font-medium text-default-700" : "sr-only",
+                classNames?.label,
+              )}
+              style={styles?.label}
             >
               {label}
             </span>

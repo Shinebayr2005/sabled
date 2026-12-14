@@ -4,6 +4,11 @@ import React, { forwardRef, useId } from "react";
 import { cx } from "../../utils/cx";
 
 export interface MeterProps extends React.HTMLAttributes<HTMLDivElement> {
+  classNames?: Partial<Record<"base" | "header" | "label" | "value" | "track" | "fill", string>>;
+  styles?: Partial<
+    Record<"base" | "header" | "label" | "value" | "track" | "fill", React.CSSProperties>
+  >;
+
   value: number;
   minValue?: number;
   maxValue?: number;
@@ -41,6 +46,8 @@ const heights = { sm: "h-1.5", md: "h-2.5", lg: "h-4" };
 const Meter = forwardRef<HTMLDivElement, MeterProps>(
   (
     {
+      classNames,
+      styles,
       value,
       minValue = 0,
       maxValue = 100,
@@ -78,15 +85,34 @@ const Meter = forwardRef<HTMLDivElement, MeterProps>(
               : "danger";
     const text = valueLabel ?? new Intl.NumberFormat(undefined, formatOptions).format(pct);
     return (
-      <div ref={ref} className={cx("sb flex w-full flex-col gap-1.5", className)} {...props}>
+      <div
+        ref={ref}
+        className={cx("sb flex w-full flex-col gap-1.5", className, classNames?.base)}
+        {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
+      >
         {(label || showValue) && (
-          <div className="flex items-baseline justify-between gap-3 text-sm">
+          <div
+            className={cx("flex items-baseline justify-between gap-3 text-sm", classNames?.header)}
+            style={styles?.header}
+          >
             {label && (
-              <span id={`${id}-l`} className="font-medium text-foreground">
+              <span
+                id={`${id}-l`}
+                className={cx("font-medium text-foreground", classNames?.label)}
+                style={styles?.label}
+              >
                 {label}
               </span>
             )}
-            {showValue && <span className="text-default-600 tabular-nums">{text}</span>}
+            {showValue && (
+              <span
+                className={cx("text-default-600 tabular-nums", classNames?.value)}
+                style={styles?.value}
+              >
+                {text}
+              </span>
+            )}
           </div>
         )}
         <div
@@ -97,14 +123,20 @@ const Meter = forwardRef<HTMLDivElement, MeterProps>(
           aria-valuemax={maxValue}
           aria-valuenow={value}
           aria-valuetext={typeof text === "string" ? text : undefined}
-          className={cx("w-full overflow-hidden rounded-full bg-default-200", heights[size])}
+          className={cx(
+            "w-full overflow-hidden rounded-full bg-default-200",
+            heights[size],
+            classNames?.track,
+          )}
+          style={styles?.track}
         >
           <div
             className={cx(
               "h-full rounded-full transition-[width] duration-500 motion-reduce:transition-none",
               fill[color ?? auto],
+              classNames?.fill,
             )}
-            style={{ width: `${pct * 100}%` }}
+            style={{ width: `${pct * 100}%`, ...styles?.fill }}
           />
         </div>
       </div>

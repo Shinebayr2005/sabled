@@ -31,6 +31,7 @@ export interface SidebarProps extends React.HTMLAttributes<HTMLElement> {
   /** Name of the landmark. Default "Sidebar". */
   "aria-label"?: string;
   classNames?: Partial<Record<SidebarSlot, string>>;
+  styles?: Partial<Record<SidebarSlot, React.CSSProperties>>;
 }
 
 /**
@@ -54,6 +55,7 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(
       "aria-label": ariaLabel = "Sidebar",
       className,
       classNames,
+      styles,
       style,
       ...props
     },
@@ -82,6 +84,7 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(
             : "end-3",
           classNames?.toggle,
         )}
+        style={styles?.toggle}
       >
         {/* panel icon: the bar slides to show which way it will go */}
         <svg
@@ -131,6 +134,7 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(
                 showToggle && !narrow ? "pe-12" : "pe-3",
                 classNames?.header,
               )}
+              style={styles?.header}
             >
               {header && <div className="min-w-0 flex-1">{header}</div>}
               {showToggle && toggle}
@@ -141,6 +145,7 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(
               "min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-2 py-2",
               classNames?.content,
             )}
+            style={styles?.content}
           >
             {children}
           </div>
@@ -150,6 +155,7 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(
                 "flex shrink-0 flex-col items-start gap-2 overflow-hidden border-t border-default-200 py-2 ps-[var(--sb-pad,0.75rem)] pe-3",
                 classNames?.footer,
               )}
+              style={styles?.footer}
             >
               {footer}
             </div>
@@ -168,16 +174,17 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(
             className,
             classNames?.base,
           )}
-          style={
-            {
+          style={{
+            ...({
               width: collapsed ? collapsedWidth : width,
               // the rail's centre column: 2rem items (logo, avatar) and the
               // menu's 18px icons line up on it whether open or collapsed
               "--sb-pad": `calc(${collapsedWidth} / 2 - 1rem)`,
               "--sb-navlink-ps": `calc(${collapsedWidth} / 2 - 0.5rem - 9px)`,
               ...style,
-            } as React.CSSProperties
-          }
+            } as React.CSSProperties),
+            ...styles?.base,
+          }}
           {...props}
         >
           {body(false)}

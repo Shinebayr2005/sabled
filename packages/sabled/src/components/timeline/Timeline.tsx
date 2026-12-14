@@ -30,6 +30,7 @@ export interface TimelineProps extends React.HTMLAttributes<HTMLOListElement> {
   /** Dashed line. */
   dashed?: boolean;
   classNames?: Partial<Record<TimelineSlot, string>>;
+  styles?: Partial<Record<TimelineSlot, React.CSSProperties>>;
 }
 
 const dotColor: Record<Color, string> = {
@@ -60,7 +61,16 @@ const iconColor: Record<Color, string> = {
 /** Events in order (activity feeds, order tracking, changelogs). An ordered list. */
 const Timeline = forwardRef<HTMLOListElement, TimelineProps>(
   (
-    { items, mode = "left", reverse = false, dashed = false, className, classNames, ...props },
+    {
+      items,
+      mode = "left",
+      reverse = false,
+      dashed = false,
+      className,
+      classNames,
+      styles,
+      ...props
+    },
     ref,
   ) => {
     const list = reverse ? [...items].reverse() : items;
@@ -69,6 +79,7 @@ const Timeline = forwardRef<HTMLOListElement, TimelineProps>(
         ref={ref}
         className={cx("sb m-0 list-none p-0 text-sm", className, classNames?.base)}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         {list.map((it, i) => {
           const color = it.color ?? "primary";
@@ -83,17 +94,26 @@ const Timeline = forwardRef<HTMLOListElement, TimelineProps>(
               )}
             >
               {it.time && mode !== "alternate" && (
-                <div className={cx("mb-0.5 text-xs text-default-600", classNames?.time)}>
+                <div
+                  className={cx("mb-0.5 text-xs text-default-600", classNames?.time)}
+                  style={styles?.time}
+                >
                   {it.time}
                 </div>
               )}
               {it.title && (
-                <div className={cx("font-medium text-foreground", classNames?.title)}>
+                <div
+                  className={cx("font-medium text-foreground", classNames?.title)}
+                  style={styles?.title}
+                >
                   {it.title}
                 </div>
               )}
               {it.children && (
-                <div className={cx("mt-0.5 text-default-600", classNames?.content)}>
+                <div
+                  className={cx("mt-0.5 text-default-600", classNames?.content)}
+                  style={styles?.content}
+                >
                   {it.children}
                 </div>
               )}
@@ -106,12 +126,17 @@ const Timeline = forwardRef<HTMLOListElement, TimelineProps>(
                 side === "left" && "text-end",
                 classNames?.time,
               )}
+              style={styles?.time}
             >
               {it.time}
             </div>
           );
           return (
-            <li key={it.key ?? i} className={cx("relative flex gap-3", classNames?.item)}>
+            <li
+              key={it.key ?? i}
+              className={cx("relative flex gap-3", classNames?.item)}
+              style={styles?.item}
+            >
               {mode === "alternate" && (side === "left" ? opposite : body)}
               {mode === "right" && body}
               <div className="relative flex w-4 shrink-0 flex-col items-center">
@@ -123,6 +148,7 @@ const Timeline = forwardRef<HTMLOListElement, TimelineProps>(
                         iconColor[color],
                         classNames?.dot,
                       )}
+                      style={styles?.dot}
                     >
                       {it.icon}
                     </span>
@@ -133,6 +159,7 @@ const Timeline = forwardRef<HTMLOListElement, TimelineProps>(
                         ringColor[color],
                         classNames?.dot,
                       )}
+                      style={styles?.dot}
                     >
                       <span
                         className={cx(
@@ -148,6 +175,7 @@ const Timeline = forwardRef<HTMLOListElement, TimelineProps>(
                         dotColor[color],
                         classNames?.dot,
                       )}
+                      style={styles?.dot}
                     />
                   )}
                 </span>
@@ -159,6 +187,7 @@ const Timeline = forwardRef<HTMLOListElement, TimelineProps>(
                       dashed && "border-dashed",
                       classNames?.line,
                     )}
+                    style={styles?.line}
                   />
                 )}
               </div>

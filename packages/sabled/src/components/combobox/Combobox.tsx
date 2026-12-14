@@ -61,6 +61,9 @@ export interface ComboboxProps
   ) => React.ReactNode;
   onOpenChange?: (open: boolean) => void;
   classNames?: Partial<Record<"base" | "label" | "field" | "input" | "listbox" | "helper", string>>;
+  styles?: Partial<
+    Record<"base" | "label" | "field" | "input" | "listbox" | "helper", React.CSSProperties>
+  >;
 }
 
 /**
@@ -101,6 +104,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
       name,
       className,
       classNames,
+      styles,
       id: idProp,
       onFocus,
       onBlur,
@@ -200,6 +204,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
         fullWidth={fullWidth}
         className={className}
         classNames={classNames}
+        styles={styles}
       >
         <div
           ref={box}
@@ -208,6 +213,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
             "gap-2",
             classNames?.field,
           )}
+          style={styles?.field}
         >
           {startContent && <span className="shrink-0 text-default-500">{startContent}</span>}
           <input
@@ -278,6 +284,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
               classNames?.input,
             )}
             {...props}
+            style={styles?.input ? { ...props.style, ...styles?.input } : props.style}
           />
           {clearable && text && !disabled && !readOnly && (
             <button
@@ -338,6 +345,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
             renderOption={renderOption}
             label={typeof label === "string" ? label : undefined}
             className={classNames?.listbox}
+            style={styles?.listbox}
           />
         </FloatingPanel>
       </FieldFrame>

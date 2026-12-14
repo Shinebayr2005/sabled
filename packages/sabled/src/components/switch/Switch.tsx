@@ -37,6 +37,7 @@ export interface SwitchProps extends Omit<
   endContent?: React.ReactNode;
   /** Extra classes for inner parts (`className` styles the outer label). */
   classNames?: Partial<Record<SwitchSlot, string>>;
+  styles?: Partial<Record<SwitchSlot, React.CSSProperties>>;
 }
 
 // min-width: a track with text in it grows to fit the text
@@ -115,6 +116,7 @@ const Switch = forwardRef<HTMLInputElement, SwitchProps>(
       endContent,
       className,
       classNames,
+      styles,
       id,
       ...props
     },
@@ -137,6 +139,7 @@ const Switch = forwardRef<HTMLInputElement, SwitchProps>(
           className,
           classNames?.base,
         )}
+        style={styles?.base}
       >
         <input
           ref={ref}
@@ -165,6 +168,7 @@ const Switch = forwardRef<HTMLInputElement, SwitchProps>(
             selected ? on[color] : "bg-default-300 text-default-600",
             classNames?.track,
           )}
+          style={styles?.track}
         >
           {hasContent && (
             // both texts share one grid cell, so the track is as wide as the longer one
@@ -200,6 +204,7 @@ const Switch = forwardRef<HTMLInputElement, SwitchProps>(
               selected ? cx(thumbOn[size], thumbInk[color]) : "start-0.5 text-[#71717a]",
               classNames?.thumb,
             )}
+            style={styles?.thumb}
           >
             {isLoading ? (
               // a thin ring in the thumb, like antd's loading switch
@@ -219,6 +224,7 @@ const Switch = forwardRef<HTMLInputElement, SwitchProps>(
                   size === "lg" ? "leading-7" : size === "md" ? "leading-6" : "leading-5",
                   classNames?.label,
                 )}
+                style={styles?.label}
               >
                 {children}
               </span>
@@ -227,6 +233,7 @@ const Switch = forwardRef<HTMLInputElement, SwitchProps>(
               <span
                 id={descId}
                 className={cx("text-tiny text-default-500", classNames?.description)}
+                style={styles?.description}
               >
                 {description}
               </span>

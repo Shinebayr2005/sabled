@@ -1,14 +1,18 @@
+import { cx } from "../../utils/cx";
 import "../../styles/base.css";
 import "./styles.css";
 import React from "react";
 
 export interface ErrorFallbackProps {
+  classNames?: Partial<Record<"base" | "title" | "message" | "retry", string>>;
+  styles?: Partial<Record<"base" | "title" | "message" | "retry", React.CSSProperties>>;
+
   error: Error;
   /** Clear the error and render the children again. */
   reset: () => void;
 }
 
-export interface ErrorBoundaryProps {
+export interface ErrorBoundaryProps extends Pick<ErrorFallbackProps, "styles" | "classNames"> {
   children: React.ReactNode;
   /** What to show instead. A node, or a function that gets the error and `reset`. Default: a small card with a retry button. */
   fallback?: React.ReactNode | ((p: ErrorFallbackProps) => React.ReactNode);
@@ -25,18 +29,33 @@ interface State {
 }
 
 /** The default fallback card. */
-export function ErrorFallback({ error, reset }: ErrorFallbackProps) {
+export function ErrorFallback({ error, reset, classNames, styles }: ErrorFallbackProps) {
   return (
     <div
       role="alert"
-      className="sb flex flex-col items-start gap-2 rounded-xl border border-danger/30 bg-danger-50 p-4 text-sm text-danger-800"
+      className={cx(
+        "sb flex flex-col items-start gap-2 rounded-xl border border-danger/30 bg-danger-50 p-4 text-sm text-danger-800",
+        classNames?.base,
+      )}
+      style={styles?.base}
     >
-      <strong className="font-semibold">Something went wrong</strong>
-      <code className="max-w-full overflow-auto text-xs opacity-80">{error.message}</code>
+      <strong className={cx("font-semibold", classNames?.title)} style={styles?.title}>
+        Something went wrong
+      </strong>
+      <code
+        className={cx("max-w-full overflow-auto text-xs opacity-80", classNames?.message)}
+        style={styles?.message}
+      >
+        {error.message}
+      </code>
       <button
         type="button"
         onClick={reset}
-        className="sb mt-1 rounded-lg bg-danger px-3 py-1.5 text-xs font-semibold text-danger-foreground hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        className={cx(
+          "sb mt-1 rounded-lg bg-danger px-3 py-1.5 text-xs font-semibold text-danger-foreground hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+          classNames?.retry,
+        )}
+        style={styles?.retry}
       >
         Try again
       </button>
@@ -69,7 +88,16 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, State> {
     if (!error) return this.props.children;
     const { fallback } = this.props;
     if (typeof fallback === "function") return fallback({ error, reset: this.reset });
-    return fallback ?? <ErrorFallback error={error} reset={this.reset} />;
+    return (
+      fallback ?? (
+        <ErrorFallback
+          styles={this.props.styles}
+          classNames={this.props.classNames}
+          error={error}
+          reset={this.reset}
+        />
+      )
+    );
   }
 }
 export default ErrorBoundary;

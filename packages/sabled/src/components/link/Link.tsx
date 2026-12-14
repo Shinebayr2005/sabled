@@ -7,6 +7,9 @@ import { textSize, textWeight, type TextSize, type TextWeight } from "../../util
 import type { SbColor } from "../../utils/props";
 
 export interface LinkProps extends Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "color"> {
+  classNames?: Partial<Record<"base", string>>;
+  styles?: Partial<Record<"base", React.CSSProperties>>;
+
   color?: SbColor | "foreground" | "inherit";
   /** When to underline: on `hover` (default), `always` or `none`. */
   underline?: "hover" | "always" | "none";
@@ -45,6 +48,8 @@ const lines = {
 const Link = forwardRef<HTMLAnchorElement, LinkProps>(
   (
     {
+      classNames,
+      styles,
       color = "primary",
       underline = "hover",
       size,
@@ -86,8 +91,10 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(
         textWeight[weight],
         disabled ? "pointer-events-none opacity-50" : "cursor-pointer hover:opacity-85",
         className,
+        classNames?.base,
       )}
       {...props}
+      style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
     >
       {children}
       {external && (

@@ -6,12 +6,6 @@ const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayout
 /** Gap between an adornment and the text, in px. */
 const GAP = 8;
 
-function pad(field: HTMLElement, start: HTMLElement | null, end: HTMLElement | null) {
-  field.style.paddingLeft = start ? `${start.offsetLeft + start.offsetWidth + GAP}px` : "";
-  const parent = end?.offsetParent as HTMLElement | null;
-  field.style.paddingRight = end && parent ? `${parent.clientWidth - end.offsetLeft + GAP}px` : "";
-}
-
 /**
  * Pads a field so its text starts after the start adornment and stops before
  * the end one, whatever their width (an icon, "https://", a unit, buttons).
@@ -26,13 +20,24 @@ export function useAdornmentPadding(
 ) {
   useIsoLayoutEffect(() => {
     const el = field.current;
-    if (!el) return;
-    const update = () => pad(el, start.current, end.current);
+    if (!el || (!start.current && !end.current)) return;
+    // Only manage sides without explicit user padding.
+    const left = el.style.paddingLeft ? null : start.current;
+    const right = el.style.paddingRight ? null : end.current;
+    const update = () => {
+      if (left)
+        el.style.setProperty("padding-left", `${left.offsetLeft + left.offsetWidth + GAP}px`);
+      const parent = right?.offsetParent;
+      if (right && parent)
+        el.style.setProperty("padding-right", `${parent.clientWidth - right.offsetLeft + GAP}px`);
+    };
     update();
-    if (!start.current && !end.current) return;
-    if (typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(update);
-    for (const node of [start.current, end.current, el]) if (node) ro.observe(node);
-    return () => ro.disconnect();
+    const ro = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(update);
+    for (const node of [left, right, el]) if (node) ro?.observe(node);
+    return () => {
+      ro?.disconnect();
+      if (left) el.style.removeProperty("padding-left");
+      if (right) el.style.removeProperty("padding-right");
+    };
   }, deps);
 }

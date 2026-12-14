@@ -1,3 +1,4 @@
+import { cx } from "../../utils/cx";
 import "../../styles/base.css";
 import "../business/styles.css";
 import React, { useState } from "react";
@@ -10,6 +11,9 @@ export interface TableView {
   layout?: ColumnLayout;
 }
 export interface SavedViewsProps {
+  classNames?: Partial<Record<"base" | "items" | "actions", string>>;
+  styles?: Partial<Record<"base" | "items" | "actions", React.CSSProperties>>;
+
   views: Record<string, TableView>;
   current: TableView;
   onChange: (views: Record<string, TableView>) => void;
@@ -19,6 +23,8 @@ export interface SavedViewsProps {
   className?: string;
 }
 export function SavedViews({
+  classNames,
+  styles,
   views,
   current,
   onApply,
@@ -30,8 +36,14 @@ export function SavedViews({
   const [name, setName] = useState("");
   const key = name.trim();
   return (
-    <div className={"sb sb-business " + (className ?? "")}>
-      <div className="sb-business-row" style={{ alignItems: "end" }}>
+    <div
+      className={cx("sb sb-business " + (className ?? ""), classNames?.base)}
+      style={styles?.base}
+    >
+      <div
+        className={cx("sb-business-row", classNames?.items)}
+        style={{ alignItems: "end", ...styles?.items }}
+      >
         <div style={{ flex: "1 1 9rem", minWidth: 0 }}>
           <Input fullWidth label={label} value={name} onValueChange={setName} />
         </div>
@@ -45,7 +57,7 @@ export function SavedViews({
           {saveLabel}
         </Button>
       </div>
-      <div className="sb-business-row">
+      <div className={cx("sb-business-row", classNames?.actions)} style={styles?.actions}>
         {Object.entries(views).map(([k, v]) => (
           <Chip
             key={k}

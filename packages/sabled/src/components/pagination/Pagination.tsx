@@ -39,6 +39,7 @@ export interface PaginationProps {
   className?: string;
   /** Extra classes for inner parts (`className` styles the outer element). */
   classNames?: Partial<Record<PaginationSlot, string>>;
+  styles?: Partial<Record<PaginationSlot, React.CSSProperties>>;
 }
 
 type Item = number | "dots-start" | "dots-end";
@@ -138,6 +139,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
     "aria-label": ariaLabel = "Pagination",
     className,
     classNames,
+    styles,
   },
   ref,
 ) {
@@ -193,7 +195,12 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
   const idle = cx("text-default-700", variantClass[variant]);
 
   return (
-    <nav ref={ref} aria-label={ariaLabel} className={cx("sb", className, classNames?.base)}>
+    <nav
+      ref={ref}
+      aria-label={ariaLabel}
+      className={cx("sb", className, classNames?.base)}
+      style={styles?.base}
+    >
       <ul
         ref={listRef}
         className={cx(
@@ -215,7 +222,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
               cursorClass[color],
               classNames?.cursor,
             )}
-            style={cursor}
+            style={{ ...cursor, ...styles?.cursor }}
           />
         )}
         {showControls && (
@@ -226,6 +233,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
               disabled={isDisabled || page <= 1}
               onClick={() => go(page - 1)}
               className={cx(base, idle, classNames?.prev)}
+              style={styles?.prev}
             >
               <Icon d="M10 4L6 8l4 4" />
             </button>
@@ -247,6 +255,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
                     variantClass.light,
                     classNames?.dots,
                   )}
+                  style={styles?.dots}
                 >
                   <span aria-hidden className="group-hover:hidden group-focus-visible:hidden">
                     …
@@ -276,6 +285,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
                   current ? cx("relative z-[2]", activeText[color]) : idle,
                   classNames?.item,
                 )}
+                style={styles?.item}
               >
                 {it}
               </button>
@@ -290,6 +300,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
               disabled={isDisabled || page >= pages}
               onClick={() => go(page + 1)}
               className={cx(base, idle, classNames?.next)}
+              style={styles?.next}
             >
               <Icon d="M6 4l4 4-4 4" />
             </button>

@@ -10,6 +10,16 @@ export interface EditableProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "onChange" | "defaultValue" | "onSubmit"
 > {
+  classNames?: Partial<
+    Record<"base" | "input" | "message" | "actions" | "save" | "cancel" | "preview", string>
+  >;
+  styles?: Partial<
+    Record<
+      "base" | "input" | "message" | "actions" | "save" | "cancel" | "preview",
+      React.CSSProperties
+    >
+  >;
+
   value?: string;
   defaultValue?: string;
   /** Called with the saved text (Enter, blur or the check button). */
@@ -47,6 +57,8 @@ const text: Record<SbSize, string> = {
 const Editable = forwardRef<HTMLDivElement, EditableProps>(
   (
     {
+      classNames,
+      styles,
       value,
       defaultValue = "",
       onValueChange,
@@ -119,8 +131,14 @@ const Editable = forwardRef<HTMLDivElement, EditableProps>(
     return (
       <div
         ref={root}
-        className={cx("sb group inline-flex max-w-full items-start gap-1", text[size], className)}
+        className={cx(
+          "sb group inline-flex max-w-full items-start gap-1",
+          text[size],
+          className,
+          classNames?.base,
+        )}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         {editing ? (
           <>
@@ -158,21 +176,34 @@ const Editable = forwardRef<HTMLDivElement, EditableProps>(
               className={cx(
                 "sb min-w-[8ch] flex-1 rounded-md bg-content1 px-1.5 py-0.5 text-inherit outline-2 outline-primary [font:inherit] [field-sizing:content]",
                 multiline && "resize-y",
+                classNames?.input,
               )}
+              style={styles?.input}
             />
             {failed && (
-              <span role="alert" className="text-xs text-danger-700">
+              <span
+                role="alert"
+                className={cx("text-xs text-danger-700", classNames?.message)}
+                style={styles?.message}
+              >
                 {saveErrorLabel}
               </span>
             )}
             {controls && (
-              <span className="flex shrink-0 gap-1 self-center">
+              <span
+                className={cx("flex shrink-0 gap-1 self-center", classNames?.actions)}
+                style={styles?.actions}
+              >
                 <button
                   type="button"
                   disabled={pending}
                   aria-label="Save"
                   onClick={() => finish(true)}
-                  className="sb inline-flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground hover:opacity-90"
+                  className={cx(
+                    "sb inline-flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground hover:opacity-90",
+                    classNames?.save,
+                  )}
+                  style={styles?.save}
                 >
                   <Icon name="check" size={14} strokeWidth={2.5} />
                 </button>
@@ -181,7 +212,11 @@ const Editable = forwardRef<HTMLDivElement, EditableProps>(
                   disabled={pending}
                   aria-label="Cancel"
                   onClick={() => finish(false)}
-                  className="sb inline-flex size-7 items-center justify-center rounded-md bg-default-100 text-default-700 hover:bg-default-200"
+                  className={cx(
+                    "sb inline-flex size-7 items-center justify-center rounded-md bg-default-100 text-default-700 hover:bg-default-200",
+                    classNames?.cancel,
+                  )}
+                  style={styles?.cancel}
                 >
                   <Icon name="close" size={14} />
                 </button>
@@ -198,7 +233,9 @@ const Editable = forwardRef<HTMLDivElement, EditableProps>(
             className={cx(
               "sb -mx-1.5 max-w-[calc(100%+0.75rem)] rounded-md px-1.5 py-0.5 text-start break-words whitespace-pre-wrap transition-colors hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:hover:bg-transparent",
               !saved && "text-default-400",
+              classNames?.preview,
             )}
+            style={styles?.preview}
           >
             {saved || placeholder}
           </button>

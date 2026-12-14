@@ -11,6 +11,16 @@ export interface NavLinkProps extends Omit<
   React.AnchorHTMLAttributes<HTMLAnchorElement>,
   "children"
 > {
+  classNames?: Partial<
+    Record<"icon" | "content" | "label" | "description" | "toggle" | "children", string>
+  >;
+  styles?: Partial<
+    Record<
+      "icon" | "content" | "label" | "description" | "toggle" | "children",
+      React.CSSProperties
+    >
+  >;
+
   label: React.ReactNode;
   /** Smaller text under the label. */
   description?: React.ReactNode;
@@ -56,6 +66,8 @@ const filled: Record<Color, string> = {
 const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(
   (
     {
+      classNames,
+      styles,
       label,
       description,
       href,
@@ -102,20 +114,33 @@ const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(
     );
     const inside = (
       <>
-        {icon && <span className="flex shrink-0 [&>svg]:size-[18px]">{icon}</span>}
+        {icon && (
+          <span
+            className={cx("flex shrink-0 [&>svg]:size-[18px]", classNames?.icon)}
+            style={styles?.icon}
+          >
+            {icon}
+          </span>
+        )}
         <span
           className={cx(
             "flex min-w-0 flex-1 flex-col transition-opacity duration-150",
             compact && "opacity-0",
+            classNames?.content,
           )}
+          style={styles?.content}
         >
-          <span className="truncate">{label}</span>
+          <span className={cx("truncate", classNames?.label)} style={styles?.label}>
+            {label}
+          </span>
           {description && (
             <span
               className={cx(
                 "truncate text-xs",
                 active && variant === "filled" ? "opacity-80" : "text-default-600",
+                classNames?.description,
               )}
+              style={styles?.description}
             >
               {description}
             </span>
@@ -146,12 +171,19 @@ const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(
               setInner(!open);
               onOpenChange?.(!open);
             }}
-            className={row}
+            className={cx(row, classNames?.toggle)}
+            style={styles?.toggle}
           >
             {inside}
           </button>
           <Collapse open={!!open} id={id} keepMounted={false}>
-            <div className="ms-5 mt-0.5 flex flex-col gap-0.5 border-s border-default-200 ps-2">
+            <div
+              className={cx(
+                "ms-5 mt-0.5 flex flex-col gap-0.5 border-s border-default-200 ps-2",
+                classNames?.children,
+              )}
+              style={styles?.children}
+            >
               {children}
             </div>
           </Collapse>

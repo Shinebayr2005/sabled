@@ -14,6 +14,7 @@ export type BadgeSlot = "base" | "badge";
 export interface BadgeProps {
   /** Extra classes for inner parts (`className` styles the badge). */
   classNames?: Partial<Record<BadgeSlot, string>>;
+  styles?: Partial<Record<BadgeSlot, React.CSSProperties>>;
   children?: React.ReactNode;
   variant?: BadgeVariant;
   color?: BadgeColor;
@@ -42,6 +43,7 @@ const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
     radius = "md",
     className = "",
     classNames,
+    styles,
     content,
     showOutline = false,
     oneChar: isOneChar = false,
@@ -154,6 +156,7 @@ const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
       <div
         ref={ref as React.Ref<HTMLDivElement>}
         className={`relative inline-flex z-10 ${classNames?.base ?? ""}`}
+        style={styles?.base}
       >
         {children}
         {!hidden && (
@@ -172,6 +175,7 @@ const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
             `
               .replace(/\s+/g, " ")
               .trim()}
+            style={styles?.badge}
           >
             {!isDot && badgeContent}
           </span>
@@ -196,6 +200,7 @@ const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
       `
         .replace(/\s+/g, " ")
         .trim()}
+      style={styles?.badge}
     >
       {!isDot && badgeContent}
     </span>

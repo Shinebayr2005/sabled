@@ -51,10 +51,19 @@ export interface AccordionProps {
   className?: string;
   /** Extra classes for inner parts (`className` styles the outer element). */
   classNames?: Partial<Record<AccordionSlot, string>>;
+  styles?: Partial<Record<AccordionSlot, React.CSSProperties>>;
 }
 
-const Chevron = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden className={className}>
+const Chevron = ({ className, style }: { className?: string; style?: React.CSSProperties }) => (
+  <svg
+    viewBox="0 0 16 16"
+    width="16"
+    height="16"
+    fill="none"
+    aria-hidden
+    style={style}
+    className={className}
+  >
     <path
       d="M6 4l4 4-4 4"
       stroke="currentColor"
@@ -94,6 +103,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
     hideIndicator = false,
     className,
     classNames,
+    styles,
   },
   ref,
 ) {
@@ -150,6 +160,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
         className,
         classNames?.base,
       )}
+      style={styles?.base}
     >
       {items.map((it, i) => {
         const isOpen = open.includes(it.id);
@@ -161,8 +172,9 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
             key={it.id}
             data-open={isOpen || undefined}
             className={cx(itemVariant[variant], classNames?.item)}
+            style={styles?.item}
           >
-            <H className={cx("m-0", classNames?.heading)}>
+            <H className={cx("m-0", classNames?.heading)} style={styles?.heading}>
               <button
                 ref={(el) => {
                   if (el) triggers.current.set(it.id, el);
@@ -182,6 +194,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
                   disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
                   classNames?.trigger,
                 )}
+                style={styles?.trigger}
               >
                 {it.startContent && <span className="flex shrink-0">{it.startContent}</span>}
                 <span className="flex min-w-0 flex-1 flex-col">
@@ -191,11 +204,15 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
                       isCompact ? "text-small" : "text-medium",
                       classNames?.title,
                     )}
+                    style={styles?.title}
                   >
                     {it.title}
                   </span>
                   {it.subtitle && (
-                    <span className={cx("text-small text-default-500", classNames?.subtitle)}>
+                    <span
+                      className={cx("text-small text-default-500", classNames?.subtitle)}
+                      style={styles?.subtitle}
+                    >
                       {it.subtitle}
                     </span>
                   )}
@@ -207,6 +224,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
                       isOpen && "rotate-90",
                       classNames?.indicator,
                     )}
+                    style={styles?.indicator}
                   />
                 )}
               </button>
@@ -228,6 +246,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
                       isCompact ? "pb-2" : "pb-4",
                       classNames?.content,
                     )}
+                    style={styles?.content}
                   >
                     {it.children}
                   </div>

@@ -1,3 +1,4 @@
+import { cx } from "../../utils/cx";
 import "../../styles/base.css";
 import "../business/styles.css";
 import React, { useState } from "react";
@@ -17,6 +18,9 @@ export interface BuilderStep {
   fields: readonly BuilderField[];
 }
 export interface FormBuilderProps {
+  classNames?: Partial<Record<"base" | "actions", string>>;
+  styles?: Partial<Record<"base" | "actions", React.CSSProperties>>;
+
   steps: readonly BuilderStep[];
   defaultValues?: Record<string, string>;
   onSave: (data: Record<string, string>) => Promise<void | FormErrors> | void | FormErrors;
@@ -24,6 +28,8 @@ export interface FormBuilderProps {
   labels?: Partial<Record<"next" | "back" | "submit" | "error", string>>;
 }
 export function FormBuilder({
+  classNames,
+  styles,
   steps,
   defaultValues = {},
   onSave,
@@ -40,7 +46,10 @@ export function FormBuilder({
   const visible = (f: BuilderField) => !f.when || values[f.when.field] === f.when.equals;
   const last = current === steps.length - 1;
   return (
-    <div className={"sb sb-business " + (className ?? "")}>
+    <div
+      className={cx("sb sb-business " + (className ?? ""), classNames?.base)}
+      style={styles?.base}
+    >
       {steps.length > 1 && (
         <Steps
           orientation="horizontal"
@@ -94,7 +103,7 @@ export function FormBuilder({
           />
         ))}
         {failed && <span role="alert">{labels?.error ?? "Could not save. Try again."}</span>}
-        <div className="sb-business-row">
+        <div className={cx("sb-business-row", classNames?.actions)} style={styles?.actions}>
           {current > 0 && (
             <Button type="button" disabled={busy} onClick={() => setIndex(current - 1)}>
               {labels?.back ?? "Back"}

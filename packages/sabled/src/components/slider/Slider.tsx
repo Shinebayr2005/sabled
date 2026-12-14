@@ -54,6 +54,7 @@ export interface SliderProps {
   className?: string;
   /** Extra classes for inner parts (`className` styles the outer element). */
   classNames?: Partial<Record<SliderSlot, string>>;
+  styles?: Partial<Record<SliderSlot, React.CSSProperties>>;
 }
 
 const trackSize: Record<SliderSize, string> = { sm: "h-1", md: "h-1.5", lg: "h-2" };
@@ -101,6 +102,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
     name,
     className,
     classNames,
+    styles,
   },
   ref,
 ) {
@@ -210,6 +212,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
         className,
         classNames?.base,
       )}
+      style={styles?.base}
     >
       {(label || showValue) && (
         <div
@@ -217,9 +220,14 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
             "flex items-center justify-between gap-3 text-small",
             classNames?.labelWrapper,
           )}
+          style={styles?.labelWrapper}
         >
           {label && (
-            <span id={labelId} className={cx("font-medium text-default-700", classNames?.label)}>
+            <span
+              id={labelId}
+              className={cx("font-medium text-default-700", classNames?.label)}
+              style={styles?.label}
+            >
               {label}
             </span>
           )}
@@ -228,6 +236,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
               id={outputId}
               aria-live="off"
               className={cx("ml-auto tabular-nums text-default-500", classNames?.value)}
+              style={styles?.value}
             >
               {valueText}
             </output>
@@ -249,10 +258,11 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
             trackSize[size],
             classNames?.track,
           )}
+          style={styles?.track}
         >
           <div
             className={cx("absolute inset-y-0 rounded-full", fill[color], classNames?.filler)}
-            style={{ left: `${lo}%`, width: `${hi - lo}%` }}
+            style={{ left: `${lo}%`, width: `${hi - lo}%`, ...styles?.filler }}
           />
           {stepDots.map((v) => (
             <span
@@ -296,7 +306,11 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
                   active === i && "ring-4 ring-focus/20",
                   classNames?.thumb,
                 )}
-                style={{ left: `${pct(v)}%`, zIndex: active === i ? 2 : 1 }}
+                style={{
+                  left: `${pct(v)}%`,
+                  zIndex: active === i ? 2 : 1,
+                  ...styles?.thumb,
+                }}
               >
                 {show && (
                   <span
@@ -317,7 +331,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
             <span
               key={m.value}
               className={cx("absolute -translate-x-1/2 whitespace-nowrap", classNames?.mark)}
-              style={{ left: `${pct(m.value)}%` }}
+              style={{ left: `${pct(m.value)}%`, ...styles?.mark }}
             >
               {m.label ?? fmt.format(m.value)}
             </span>

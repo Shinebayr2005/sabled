@@ -6,6 +6,9 @@ import { useLatest } from "../../hooks/useLatest";
 import Spinner from "../spinner/Spinner";
 
 export interface InfiniteScrollProps extends React.HTMLAttributes<HTMLDivElement> {
+  classNames?: Partial<Record<"base" | "sentinel" | "status" | "retry", string>>;
+  styles?: Partial<Record<"base" | "sentinel" | "status" | "retry", React.CSSProperties>>;
+
   children: React.ReactNode;
   /** Load the next page. Return a promise; no new call starts until it settles. */
   onLoadMore: () => unknown;
@@ -33,6 +36,8 @@ export interface InfiniteScrollProps extends React.HTMLAttributes<HTMLDivElement
 const InfiniteScroll = forwardRef<HTMLDivElement, InfiniteScrollProps>(
   (
     {
+      classNames,
+      styles,
       children,
       onLoadMore,
       hasMore,
@@ -77,10 +82,27 @@ const InfiniteScroll = forwardRef<HTMLDivElement, InfiniteScrollProps>(
       // re-observe after each load so a short page keeps filling
     }, [hasMore, failed, threshold, root, load, loading]);
     return (
-      <div ref={ref} className={cx("sb", className)} aria-busy={loading || undefined} {...props}>
+      <div
+        ref={ref}
+        className={cx("sb", className, classNames?.base)}
+        aria-busy={loading || undefined}
+        {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
+      >
         {children}
-        <div ref={sentinel} aria-hidden className="h-px" />
-        <div className="flex flex-col items-center gap-2 py-4 text-sm text-default-600">
+        <div
+          ref={sentinel}
+          aria-hidden
+          className={cx("h-px", classNames?.sentinel)}
+          style={styles?.sentinel}
+        />
+        <div
+          className={cx(
+            "flex flex-col items-center gap-2 py-4 text-sm text-default-600",
+            classNames?.status,
+          )}
+          style={styles?.status}
+        >
           {loading && (loader ?? <Spinner size="sm" aria-label="Loading more" />)}
           {failed && <span role="alert">{errorMessage}</span>}
           {hasMore && !loading && (
@@ -90,7 +112,9 @@ const InfiniteScroll = forwardRef<HTMLDivElement, InfiniteScrollProps>(
               className={cx(
                 "sb-press rounded-lg px-3 py-1.5 font-medium text-primary-600 hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-focus",
                 !failed && "sr-only focus:not-sr-only",
+                classNames?.retry,
               )}
+              style={styles?.retry}
             >
               {loadMoreText}
             </button>

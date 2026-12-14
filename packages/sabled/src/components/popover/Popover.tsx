@@ -44,6 +44,7 @@ export interface PopoverProps {
   className?: string;
   /** Extra classes for inner parts (`className` styles the floating panel). */
   classNames?: Partial<Record<PopoverSlot, string>>;
+  styles?: Partial<Record<PopoverSlot, React.CSSProperties>>;
 }
 
 const radiusClass: Record<PopoverRadius, string> = {
@@ -81,6 +82,7 @@ const Popover: React.FC<PopoverProps> = ({
   "aria-label": ariaLabel,
   className,
   classNames,
+  styles,
 }) => {
   const [open, setOpen] = useControllable(isOpen, defaultOpen, onOpenChange);
   const visible = open && !isDisabled;
@@ -146,6 +148,7 @@ const Popover: React.FC<PopoverProps> = ({
     <span
       ref={triggerRef}
       className={cx("inline-flex max-w-max", classNames?.trigger)}
+      style={styles?.trigger}
       onClick={
         hover || isDisabled
           ? undefined
@@ -182,7 +185,7 @@ const Popover: React.FC<PopoverProps> = ({
               className,
               classNames?.base,
             )}
-            style={style}
+            style={{ ...style, ...styles?.base }}
           >
             {showArrow && (
               <span
@@ -193,9 +196,13 @@ const Popover: React.FC<PopoverProps> = ({
                 )}
               />
             )}
-            <div className={cx("relative px-4 py-3", classNames?.content)}>
+            <div className={cx("relative px-4 py-3", classNames?.content)} style={styles?.content}>
               {title && (
-                <div id={titleId} className={cx("mb-1 font-semibold", classNames?.title)}>
+                <div
+                  id={titleId}
+                  className={cx("mb-1 font-semibold", classNames?.title)}
+                  style={styles?.title}
+                >
                   {title}
                 </div>
               )}

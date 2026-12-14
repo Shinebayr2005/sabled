@@ -27,6 +27,7 @@ export interface RadioGroupOption {
 export interface RadioGroupProps {
   /** Extra classes for inner parts. */
   classNames?: Partial<Record<RadioGroupSlot, string>>;
+  styles?: Partial<Record<RadioGroupSlot, React.CSSProperties>>;
   children?: React.ReactNode;
   /** Render radios from data instead of children (antd style). Strings use the same text as value and label. */
   options?: Array<string | RadioGroupOption>;
@@ -70,6 +71,7 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGro
     errorMessage: errorMessageProp,
     className = "",
     classNames,
+    styles,
   },
   ref,
 ) {
@@ -132,7 +134,11 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGro
 
   return (
     <RadioGroupContext.Provider value={contextValue}>
-      <div ref={ref} className={`sb w-full ${className} ${classNames?.base ?? ""}`}>
+      <div
+        ref={ref}
+        className={`sb w-full ${className} ${classNames?.base ?? ""}`}
+        style={styles?.base}
+      >
         {/* Group Label */}
         {label && (
           <div className="mb-4">
@@ -142,6 +148,7 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGro
               className={`block text-sm font-semibold transition-colors duration-200 ${
                 isInvalid ? "text-danger-600" : "text-default-800"
               } ${classNames?.label ?? ""}`}
+              style={styles?.label}
             >
               {label}
               {isRequired && (
@@ -154,6 +161,7 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGro
               <p
                 id={`${groupName}-description`}
                 className={`sb text-xs text-default-600 mt-1 leading-relaxed ${classNames?.description ?? ""}`}
+                style={styles?.description}
               >
                 {description}
               </p>
@@ -168,6 +176,7 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGro
     ${orientation === "vertical" ? variantSpacing[variant] : "gap-4"}
     ${classNames?.wrapper ?? ""}
   `}
+          style={styles?.wrapper}
           role="radiogroup"
           aria-labelledby={label ? `${groupName}-label` : undefined}
           aria-required={isRequired || undefined}
@@ -202,6 +211,7 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGro
           <p
             id={`${groupName}-error`}
             className={`sb mt-3 text-xs text-danger-600 transition-colors duration-200 flex items-center gap-1 ${classNames?.errorMessage ?? ""}`}
+            style={styles?.errorMessage}
           >
             <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
               <path

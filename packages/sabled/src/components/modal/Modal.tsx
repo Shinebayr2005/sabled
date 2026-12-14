@@ -14,6 +14,7 @@ export interface ModalProps {
   className?: string;
   /** Extra classes for inner parts. */
   classNames?: Partial<Record<ModalSlot, string>>;
+  styles?: Partial<Record<ModalSlot, React.CSSProperties>>;
   open?: boolean;
   onClose: () => void;
   title?: React.ReactNode;
@@ -47,6 +48,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
     backdrop = "blur",
     className = "",
     classNames,
+    styles,
   },
   ref,
 ) {
@@ -89,6 +91,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
       className={`sb fixed inset-0 z-50 overflow-y-auto transition-[background-color,backdrop-filter] duration-200 ease-[cubic-bezier(.16,1,.3,1)] ${
         !isAnimating ? backdropClasses[backdrop] : "bg-overlay/0 backdrop-blur-none"
       } ${classNames?.backdrop ?? ""}`}
+      style={styles?.backdrop}
     >
       {/* Grows with tall content (scrollBehavior="outside"), so the overlay scrolls. */}
       <div
@@ -117,11 +120,13 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
           }
           ${className} ${classNames?.base ?? ""}
         `}
+          style={styles?.base}
         >
           {/* Header */}
           {(title || showCloseButton) && (
             <div
               className={`flex items-center justify-between p-6 border-b border-default-200/80 rounded-t-xl ${classNames?.header ?? ""}`}
+              style={styles?.header}
             >
               {title && (
                 <h2
@@ -129,7 +134,10 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
                   className={`sb text-xl font-bold text-default-900 transition-[opacity,translate] duration-200 ease-out ${
                     !isAnimating ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
                   } ${classNames?.title ?? ""}`}
-                  style={{ transitionDelay: !isAnimating ? "40ms" : "0ms" }}
+                  style={{
+                    transitionDelay: !isAnimating ? "40ms" : "0ms",
+                    ...styles?.title,
+                  }}
                 >
                   {title}
                 </h2>
@@ -142,7 +150,10 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
                   className={`sb-press sb-press-sm sb text-default-400 hover:text-default-600 transition-[opacity,translate,color,background-color,scale] duration-200 ease-out p-1 rounded-full hover:bg-default-100 ${
                     !isAnimating ? "opacity-100 scale-100" : "opacity-0 scale-75"
                   } ${classNames?.closeButton ?? ""}`}
-                  style={{ transitionDelay: !isAnimating ? "60ms" : "0ms" }}
+                  style={{
+                    transitionDelay: !isAnimating ? "60ms" : "0ms",
+                    ...styles?.closeButton,
+                  }}
                 >
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
@@ -162,7 +173,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
             className={`p-6 ${outside ? "" : "overflow-y-auto max-h-[calc(90vh-8rem)]"} custom-scrollbar transition-[opacity,translate] duration-200 ease-out ${
               !isAnimating ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             } ${classNames?.body ?? ""}`}
-            style={{ transitionDelay: !isAnimating ? "80ms" : "0ms" }}
+            style={{ transitionDelay: !isAnimating ? "80ms" : "0ms", ...styles?.body }}
           >
             {children}
           </div>
@@ -173,7 +184,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
               className={`border-t border-default-200/80 p-6 rounded-b-xl transition-[opacity,translate] duration-200 ease-out ${
                 !isAnimating ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               } ${classNames?.footer ?? ""}`}
-              style={{ transitionDelay: !isAnimating ? "100ms" : "0ms" }}
+              style={{ transitionDelay: !isAnimating ? "100ms" : "0ms", ...styles?.footer }}
             >
               {footer}
             </div>

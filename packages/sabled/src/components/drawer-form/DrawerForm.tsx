@@ -1,3 +1,4 @@
+import { cx } from "../../utils/cx";
 import "../../styles/base.css";
 import "../business/styles.css";
 import React, { useRef, useState } from "react";
@@ -9,12 +10,17 @@ export interface DrawerFormProps extends Pick<
   DrawerProps,
   "open" | "title" | "size" | "placement" | "className"
 > {
+  classNames?: Partial<Record<"fields" | "actions", string>>;
+  styles?: Partial<Record<"fields" | "actions", React.CSSProperties>>;
+
   children: React.ReactNode;
   onOpenChange: (open: boolean) => void;
   onSave: (values: FormValues) => Promise<FormErrors | void> | FormErrors | void;
   labels?: Partial<Record<"save" | "cancel" | "discard" | "error", string>>;
 }
 export function DrawerForm({
+  classNames,
+  styles,
   open,
   onOpenChange,
   onSave,
@@ -73,13 +79,13 @@ export function DrawerForm({
       >
         <fieldset
           disabled={busy}
-          style={{ margin: 0, border: 0, padding: 0, minWidth: 0 }}
-          className="sb-business"
+          style={{ margin: 0, border: 0, padding: 0, minWidth: 0, ...styles?.fields }}
+          className={cx("sb-business", classNames?.fields)}
         >
           {children}
         </fieldset>
         {failed && <span role="alert">{text.error}</span>}
-        <div className="sb-business-row">
+        <div className={cx("sb-business-row", classNames?.actions)} style={styles?.actions}>
           <Button type="button" disabled={busy} onClick={() => void cancel()}>
             {text.cancel}
           </Button>

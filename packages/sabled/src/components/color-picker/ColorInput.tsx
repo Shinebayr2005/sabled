@@ -7,6 +7,19 @@ import type { FieldBaseProps } from "../../utils/field";
 import ColorPicker from "./ColorPicker";
 
 export interface ColorInputProps extends FieldBaseProps {
+  classNames?: Partial<
+    Record<
+      "wrapper" | "swatch" | "value" | "base" | "label" | "helper" | "trigger" | "panel",
+      string
+    >
+  >;
+  styles?: Partial<
+    Record<
+      "wrapper" | "swatch" | "value" | "base" | "label" | "helper" | "trigger" | "panel",
+      React.CSSProperties
+    >
+  >;
+
   value?: string | null;
   defaultValue?: string | null;
   onValueChange?: (hex: string | null) => void;
@@ -25,6 +38,8 @@ export interface ColorInputProps extends FieldBaseProps {
 const ColorInput = forwardRef<HTMLDivElement, ColorInputProps>(
   (
     {
+      classNames,
+      styles,
       value,
       defaultValue = null,
       onValueChange,
@@ -46,7 +61,11 @@ const ColorInput = forwardRef<HTMLDivElement, ColorInputProps>(
     useImperativeHandle(ref, () => root.current!, []);
     const form = useFormField(name);
     return (
-      <div ref={root} className={cx(field.fullWidth === false ? "inline-block" : "w-full")}>
+      <div
+        ref={root}
+        className={cx(field.fullWidth === false ? "inline-block" : "w-full", classNames?.wrapper)}
+        style={styles?.wrapper}
+      >
         <PickerField
           onFormReset={() => setVal(defaultValue)}
           {...field}
@@ -61,11 +80,18 @@ const ColorInput = forwardRef<HTMLDivElement, ColorInputProps>(
           icon={
             <span
               aria-hidden
-              className="block size-5 rounded-md border border-foreground/15"
-              style={{ background: val ?? "transparent" }}
+              className={cx(
+                "block size-5 rounded-md border border-foreground/15",
+                classNames?.swatch,
+              )}
+              style={{ background: val ?? "transparent", ...styles?.swatch }}
             />
           }
-          display={<span className="font-mono uppercase">{val}</span>}
+          display={
+            <span className={cx("font-mono uppercase", classNames?.value)} style={styles?.value}>
+              {val}
+            </span>
+          }
           hasValue={!!val}
           placeholder={placeholder}
           onClear={clearable ? () => setVal(null) : undefined}
@@ -73,6 +99,8 @@ const ColorInput = forwardRef<HTMLDivElement, ColorInputProps>(
           formValue={val ?? undefined}
           panelLabel="Choose colour"
           panelClassName="p-3"
+          classNames={classNames}
+          styles={styles}
         >
           <ColorPicker
             value={val ?? "#6366f1"}

@@ -5,6 +5,39 @@ import { cx } from "../../utils/cx";
 import Sparkline from "../sparkline/Sparkline";
 
 export interface StatCardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
+  classNames?: Partial<
+    Record<
+      | "base"
+      | "header"
+      | "title"
+      | "icon"
+      | "body"
+      | "value"
+      | "detail"
+      | "trend"
+      | "arrow"
+      | "description"
+      | "footer",
+      string
+    >
+  >;
+  styles?: Partial<
+    Record<
+      | "base"
+      | "header"
+      | "title"
+      | "icon"
+      | "body"
+      | "value"
+      | "detail"
+      | "trend"
+      | "arrow"
+      | "description"
+      | "footer",
+      React.CSSProperties
+    >
+  >;
+
   /** What is measured, e.g. "Revenue". */
   label: React.ReactNode;
   /** The headline number, already formatted (use NumberFormatter for money and percent). */
@@ -26,6 +59,8 @@ export interface StatCardProps extends Omit<React.HTMLAttributes<HTMLDivElement>
 const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
   (
     {
+      classNames,
+      styles,
       label,
       value,
       delta,
@@ -49,19 +84,44 @@ const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
         className={cx(
           "sb flex flex-col gap-3 rounded-xl border border-default-200 bg-content1 p-5 text-foreground shadow-xs",
           className,
+          classNames?.base,
         )}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
-        <div className="flex items-start justify-between gap-3">
-          <span className="text-sm font-medium text-default-600">{label}</span>
+        <div
+          className={cx("flex items-start justify-between gap-3", classNames?.header)}
+          style={styles?.header}
+        >
+          <span
+            className={cx("text-sm font-medium text-default-600", classNames?.title)}
+            style={styles?.title}
+          >
+            {label}
+          </span>
           {icon && (
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-default-100 text-default-700 ring-1 ring-default-200/70 ring-inset [&>svg]:size-[18px]">
+            <span
+              className={cx(
+                "flex size-9 shrink-0 items-center justify-center rounded-lg bg-default-100 text-default-700 ring-1 ring-default-200/70 ring-inset [&>svg]:size-[18px]",
+                classNames?.icon,
+              )}
+              style={styles?.icon}
+            >
               {icon}
             </span>
           )}
         </div>
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <span className="min-w-0 [overflow-wrap:anywhere] text-3xl leading-none font-semibold tracking-tight tabular-nums">
+        <div
+          className={cx("flex flex-wrap items-end justify-between gap-2", classNames?.body)}
+          style={styles?.body}
+        >
+          <span
+            className={cx(
+              "min-w-0 [overflow-wrap:anywhere] text-3xl leading-none font-semibold tracking-tight tabular-nums",
+              classNames?.value,
+            )}
+            style={styles?.value}
+          >
             {value}
           </span>
           {trend && trend.length > 1 && (
@@ -77,7 +137,10 @@ const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
           )}
         </div>
         {delta !== undefined && (
-          <span className="flex flex-wrap items-center gap-1.5 text-sm">
+          <span
+            className={cx("flex flex-wrap items-center gap-1.5 text-sm", classNames?.detail)}
+            style={styles?.detail}
+          >
             <span
               className={cx(
                 "inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums",
@@ -86,7 +149,9 @@ const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
                   : good
                     ? "bg-success/15 text-success-700"
                     : "bg-danger/15 text-danger-700",
+                classNames?.trend,
               )}
+              style={styles?.trend}
             >
               {!flat && (
                 <svg
@@ -99,7 +164,8 @@ const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   aria-hidden
-                  className={up ? undefined : "rotate-180"}
+                  className={cx(up ? undefined : "rotate-180", classNames?.arrow)}
+                  style={styles?.arrow}
                 >
                   <path d="M12 19V5M5 12l7-7 7 7" />
                 </svg>
@@ -107,10 +173,24 @@ const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
               <span className="sr-only">{flat ? "No change" : up ? "Up" : "Down"}</span>
               {Math.abs(delta)}%
             </span>
-            {deltaLabel && <span className="text-default-600">{deltaLabel}</span>}
+            {deltaLabel && (
+              <span
+                className={cx("text-default-600", classNames?.description)}
+                style={styles?.description}
+              >
+                {deltaLabel}
+              </span>
+            )}
           </span>
         )}
-        {footer && <div className="border-t border-default-200 pt-3 text-sm">{footer}</div>}
+        {footer && (
+          <div
+            className={cx("border-t border-default-200 pt-3 text-sm", classNames?.footer)}
+            style={styles?.footer}
+          >
+            {footer}
+          </div>
+        )}
       </div>
     );
   },

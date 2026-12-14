@@ -23,6 +23,7 @@ export interface CheckboxCardProps extends Omit<
   indicator?: "start" | "end" | "none";
   onCheckedChange?: (checked: boolean) => void;
   classNames?: Partial<Record<"base" | "title" | "description" | "indicator", string>>;
+  styles?: Partial<Record<"base" | "title" | "description" | "indicator", React.CSSProperties>>;
 }
 
 /**
@@ -47,6 +48,7 @@ const CheckboxCard = forwardRef<HTMLInputElement, CheckboxCardProps>(
       name,
       className,
       classNames,
+      styles,
       id: idProp,
       ...props
     },
@@ -68,6 +70,7 @@ const CheckboxCard = forwardRef<HTMLInputElement, CheckboxCardProps>(
           on ? indicatorOn[color] : "border-default-300 bg-content1",
           classNames?.indicator,
         )}
+        style={styles?.indicator}
       >
         {on && <Icon name="check" size={14} strokeWidth={3} />}
       </span>
@@ -84,6 +87,7 @@ const CheckboxCard = forwardRef<HTMLInputElement, CheckboxCardProps>(
           className,
           classNames?.base,
         )}
+        style={styles?.base}
       >
         <input
           ref={ref}
@@ -105,9 +109,17 @@ const CheckboxCard = forwardRef<HTMLInputElement, CheckboxCardProps>(
         {indicator === "start" && box}
         {icon && <span className="flex shrink-0 items-start text-default-600">{icon}</span>}
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className={cx("font-medium text-foreground", classNames?.title)}>{title}</span>
+          <span
+            className={cx("font-medium text-foreground", classNames?.title)}
+            style={styles?.title}
+          >
+            {title}
+          </span>
           {description && (
-            <span className={cx("text-sm text-default-500", classNames?.description)}>
+            <span
+              className={cx("text-sm text-default-500", classNames?.description)}
+              style={styles?.description}
+            >
               {description}
             </span>
           )}

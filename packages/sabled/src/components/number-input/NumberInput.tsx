@@ -50,6 +50,7 @@ export interface NumberInputProps extends Omit<
   radius?: NumberInputRadius;
   /** Extra classes for inner parts (`className` styles the outer element). */
   classNames?: Partial<Record<NumberInputSlot, string>>;
+  styles?: Partial<Record<NumberInputSlot, React.CSSProperties>>;
 }
 
 const sizeClass: Record<NumberInputSize, { box: string; label: string; text: string }> = {
@@ -125,6 +126,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
       radius = "md",
       className,
       classNames,
+      styles,
       id,
       placeholder,
       onBlur,
@@ -239,6 +241,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
           "sb flex flex-1 items-center justify-center px-1.5 text-default-500 transition-colors hover:bg-default-200 hover:text-foreground disabled:pointer-events-none disabled:opacity-40",
           classNames?.stepper,
         )}
+        style={styles?.stepper}
       >
         <svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden>
           <path
@@ -253,7 +256,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
     );
 
     return (
-      <div className={cx("sb flex flex-col", className, classNames?.base)}>
+      <div className={cx("sb flex flex-col", className, classNames?.base)} style={styles?.base}>
         {label && (
           <label
             htmlFor={inputId}
@@ -264,6 +267,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
               isRequired && "after:ml-1 after:text-danger-500 after:content-['*']",
               classNames?.label,
             )}
+            style={styles?.label}
           >
             {label}
           </label>
@@ -277,6 +281,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
             isDisabled && "pointer-events-none opacity-50",
             classNames?.inputWrapper,
           )}
+          style={styles?.inputWrapper}
         >
           {startContent && (
             <span className="flex items-center pl-3 text-default-600">{startContent}</span>
@@ -336,6 +341,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
               classNames?.input,
             )}
             {...props}
+            style={styles?.input ? { ...props.style, ...styles?.input } : props.style}
           />
           {/* the plain number, not the formatted text ("1000", not "1,000") */}
           <FormValue
@@ -364,6 +370,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
               isInvalid && errorMessage ? "text-danger-600" : "text-default-500",
               classNames?.helper,
             )}
+            style={styles?.helper}
           >
             {helper}
           </p>

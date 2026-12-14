@@ -27,6 +27,9 @@ export interface SortableListProps<T> extends Omit<
   React.HTMLAttributes<HTMLUListElement>,
   "children" | "onChange"
 > {
+  classNames?: Partial<Record<"base" | "item", string>>;
+  styles?: Partial<Record<"base" | "item", React.CSSProperties>>;
+
   items: T[];
   /** Stable key per item. */
   getKey: (item: T) => React.Key;
@@ -54,6 +57,8 @@ const move = <T,>(list: T[], from: number, to: number) => {
  */
 function SortableListInner<T>(
   {
+    classNames,
+    styles,
     items,
     getKey,
     getLabel = String,
@@ -182,8 +187,8 @@ function SortableListInner<T>(
       <ul
         ref={ref}
         id={`${id}-list`}
-        className={cx("sb m-0 flex list-none flex-col p-0", className)}
-        style={{ gap }}
+        className={cx("sb m-0 flex list-none flex-col p-0", className, classNames?.base)}
+        style={{ gap, ...styles?.base }}
         {...props}
       >
         {order.map((item) => {
@@ -193,10 +198,11 @@ function SortableListInner<T>(
             <li
               key={getKey(item)}
               data-dragging={dragging || undefined}
-              className={cx("relative", dragging && "z-10")}
+              className={cx("relative", dragging && "z-10", classNames?.item)}
               style={{
                 transform: drag ? `translateY(${shift(index)}px)` : undefined,
                 transition: drag && drag.from !== index ? "transform 150ms ease" : undefined,
+                ...styles?.item,
               }}
             >
               {children(item, {

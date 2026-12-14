@@ -23,6 +23,7 @@ export interface EmptyProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "
   size?: EmptySize;
   /** Extra classes for inner parts (`className` styles the outer element). */
   classNames?: Partial<Record<EmptySlot, string>>;
+  styles?: Partial<Record<EmptySlot, React.CSSProperties>>;
 }
 
 /** An empty tray, drawn with the theme's neutral colors. */
@@ -54,6 +55,7 @@ const Empty = forwardRef<HTMLDivElement, EmptyProps>(
       size = "md",
       className,
       classNames,
+      styles,
       ...props
     },
     ref,
@@ -69,9 +71,13 @@ const Empty = forwardRef<HTMLDivElement, EmptyProps>(
           classNames?.base,
         )}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         {image !== null && (
-          <div className={cx("mb-1 flex text-default-400", classNames?.image)}>
+          <div
+            className={cx("mb-1 flex text-default-400", classNames?.image)}
+            style={styles?.image}
+          >
             {image ??
               (preset === "default" ? (
                 <Tray className={sm ? "h-9 w-12" : "h-14 w-[4.75rem]"} />
@@ -87,6 +93,7 @@ const Empty = forwardRef<HTMLDivElement, EmptyProps>(
               sm ? "text-small" : "text-medium",
               classNames?.title,
             )}
+            style={styles?.title}
           >
             {title}
           </p>
@@ -98,6 +105,7 @@ const Empty = forwardRef<HTMLDivElement, EmptyProps>(
               sm ? "text-tiny" : "text-small",
               classNames?.description,
             )}
+            style={styles?.description}
           >
             {description}
           </p>
@@ -109,6 +117,7 @@ const Empty = forwardRef<HTMLDivElement, EmptyProps>(
               sm ? "mt-1" : "mt-3",
               classNames?.footer,
             )}
+            style={styles?.footer}
           >
             {children}
           </div>

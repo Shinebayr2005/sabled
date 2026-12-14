@@ -41,6 +41,7 @@ export interface EventCalendarProps extends Omit<
   /** 0 = Sunday … 6 = Saturday. Default 1 (Monday). */
   firstDayOfWeek?: number;
   classNames?: Partial<Record<EventCalendarSlot, string>>;
+  styles?: Partial<Record<EventCalendarSlot, React.CSSProperties>>;
 }
 
 const chip: Record<Color, string> = {
@@ -77,6 +78,7 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
       firstDayOfWeek = 1,
       className,
       classNames,
+      styles,
       ...props
     },
     ref,
@@ -165,8 +167,9 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
           classNames?.base,
         )}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
-        <div className={cx("flex items-center gap-2", classNames?.header)}>
+        <div className={cx("flex items-center gap-2", classNames?.header)} style={styles?.header}>
           <h2
             aria-live="polite"
             className={cx(
@@ -203,6 +206,7 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
             "w-full table-fixed border-collapse overflow-hidden rounded-xl",
             classNames?.grid,
           )}
+          style={styles?.grid}
         >
           <thead>
             <tr>
@@ -269,6 +273,7 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
                         isSel && "bg-primary/5",
                         classNames?.cell,
                       )}
+                      style={styles?.cell}
                     >
                       <span
                         className={cx(
@@ -320,12 +325,13 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
                                   e.stopPropagation();
                                   onEventClick(ev);
                                 }}
+                                style={styles?.event}
                                 className={cx(cls, "hover:brightness-95")}
                               >
                                 {ev.title}
                               </button>
                             ) : (
-                              <span key={ev.key ?? i} className={cls}>
+                              <span key={ev.key ?? i} className={cls} style={styles?.event}>
                                 {ev.title}
                               </span>
                             );
@@ -359,12 +365,13 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
                   type="button"
                   key={ev.key ?? i}
                   className={cls}
+                  style={styles?.event}
                   onClick={() => onEventClick(ev)}
                 >
                   {ev.title}
                 </button>
               ) : (
-                <div key={ev.key ?? i} className={cls}>
+                <div key={ev.key ?? i} className={cls} style={styles?.event}>
                   {ev.title}
                 </div>
               );

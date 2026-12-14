@@ -10,6 +10,9 @@ export interface RingSection {
   label?: string;
 }
 export interface RingProgressProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
+  classNames?: Partial<Record<"base" | "svg" | "track" | "segment" | "label", string>>;
+  styles?: Partial<Record<"base" | "svg" | "track" | "segment" | "label", React.CSSProperties>>;
+
   /** Parts of the ring, each a percentage of the whole. */
   sections: RingSection[];
   size?: number;
@@ -24,7 +27,17 @@ const isToken = (c: string): c is Color => c in stroke;
 /** A ring split into coloured parts (budget breakdowns, disk usage). */
 const RingProgress = forwardRef<HTMLDivElement, RingProgressProps>(
   (
-    { sections, size = 120, thickness = 12, label, "aria-label": ariaLabel, className, ...props },
+    {
+      classNames,
+      styles,
+      sections,
+      size = 120,
+      thickness = 12,
+      label,
+      "aria-label": ariaLabel,
+      className,
+      ...props
+    },
     ref,
   ) => {
     const r = (size - thickness) / 2;
@@ -36,15 +49,16 @@ const RingProgress = forwardRef<HTMLDivElement, RingProgressProps>(
         ref={ref}
         role="img"
         aria-label={ariaLabel ? `${ariaLabel}. ${desc}` : desc}
-        className={cx("sb relative inline-flex", className)}
-        style={{ width: size, height: size }}
+        className={cx("sb relative inline-flex", className, classNames?.base)}
+        style={{ width: size, height: size, ...styles?.base }}
         {...props}
       >
         <svg
           width={size}
           height={size}
           viewBox={`0 0 ${size} ${size}`}
-          className="-rotate-90"
+          className={cx("-rotate-90", classNames?.svg)}
+          style={styles?.svg}
           aria-hidden
         >
           <circle
@@ -53,7 +67,8 @@ const RingProgress = forwardRef<HTMLDivElement, RingProgressProps>(
             r={r}
             fill="none"
             strokeWidth={thickness}
-            className="stroke-default-200"
+            className={cx("stroke-default-200", classNames?.track)}
+            style={styles?.track}
           />
           {sections.map((s, i) => {
             const len = (Math.max(0, s.value) / 100) * c;
@@ -68,7 +83,8 @@ const RingProgress = forwardRef<HTMLDivElement, RingProgressProps>(
                 stroke={isToken(s.color) ? "currentColor" : s.color}
                 strokeDasharray={`${len} ${c - len}`}
                 strokeDashoffset={-acc}
-                className={isToken(s.color) ? stroke[s.color] : undefined}
+                className={cx(isToken(s.color) ? stroke[s.color] : undefined, classNames?.segment)}
+                style={styles?.segment}
               />
             );
             acc += len;
@@ -76,7 +92,13 @@ const RingProgress = forwardRef<HTMLDivElement, RingProgressProps>(
           })}
         </svg>
         {label && (
-          <div className="absolute inset-0 flex items-center justify-center text-center">
+          <div
+            className={cx(
+              "absolute inset-0 flex items-center justify-center text-center",
+              classNames?.label,
+            )}
+            style={styles?.label}
+          >
             {label}
           </div>
         )}

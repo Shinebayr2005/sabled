@@ -26,6 +26,7 @@ export interface DescriptionsProps extends Omit<React.HTMLAttributes<HTMLDivElem
   bordered?: boolean;
   size?: "sm" | "md" | "lg";
   classNames?: Partial<Record<DescriptionsSlot, string>>;
+  styles?: Partial<Record<DescriptionsSlot, React.CSSProperties>>;
 }
 
 const cols = {
@@ -57,15 +58,24 @@ const Descriptions = forwardRef<HTMLDivElement, DescriptionsProps>(
       size = "md",
       className,
       classNames,
+      styles,
       ...props
     },
     ref,
   ) => (
-    <div ref={ref} className={cx("sb text-sm", className, classNames?.base)} {...props}>
+    <div
+      ref={ref}
+      className={cx("sb text-sm", className, classNames?.base)}
+      {...props}
+      style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
+    >
       {(title || extra) && (
         <div className="mb-3 flex items-center justify-between gap-4">
           {title && (
-            <div className={cx("text-base font-semibold text-foreground", classNames?.title)}>
+            <div
+              className={cx("text-base font-semibold text-foreground", classNames?.title)}
+              style={styles?.title}
+            >
               {title}
             </div>
           )}
@@ -98,6 +108,7 @@ const Descriptions = forwardRef<HTMLDivElement, DescriptionsProps>(
                 bordered && layout === "horizontal" && cx("bg-default-50", pad[size]),
                 classNames?.label,
               )}
+              style={styles?.label}
             >
               {it.label}
             </dt>
@@ -107,6 +118,7 @@ const Descriptions = forwardRef<HTMLDivElement, DescriptionsProps>(
                 bordered && layout === "horizontal" && pad[size],
                 classNames?.value,
               )}
+              style={styles?.value}
             >
               {it.children}
             </dd>

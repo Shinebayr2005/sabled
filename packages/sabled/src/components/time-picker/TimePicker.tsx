@@ -12,6 +12,19 @@ import type { FieldBaseProps } from "../../utils/field";
 import { TimePanel, formatTime, parseTime, timeString, type TimeValue } from "./TimePanel";
 
 export interface TimePickerProps extends FieldBaseProps {
+  classNames?: Partial<
+    Record<
+      "wrapper" | "content" | "action" | "base" | "label" | "helper" | "trigger" | "panel",
+      string
+    >
+  >;
+  styles?: Partial<
+    Record<
+      "wrapper" | "content" | "action" | "base" | "label" | "helper" | "trigger" | "panel",
+      React.CSSProperties
+    >
+  >;
+
   /** "HH:mm" or "HH:mm:ss" (24-hour), or null. */
   value?: string | null;
   defaultValue?: string | null;
@@ -42,6 +55,8 @@ const secs = (t: TimeValue) => t.hours * 3600 + t.minutes * 60 + t.seconds;
 const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
   (
     {
+      classNames,
+      styles,
       value,
       defaultValue = null,
       onValueChange,
@@ -81,7 +96,11 @@ const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
     };
 
     return (
-      <div ref={root} className={cx(field.fullWidth === false ? "inline-block" : "w-full")}>
+      <div
+        ref={root}
+        className={cx(field.fullWidth === false ? "inline-block" : "w-full", classNames?.wrapper)}
+        style={styles?.wrapper}
+      >
         <PickerField
           onFormReset={() => setVal(defaultValue)}
           {...field}
@@ -98,6 +117,8 @@ const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
           name={name}
           formValue={val ?? undefined}
           panelLabel="Choose time"
+          classNames={classNames}
+          styles={styles}
         >
           <TimePanel
             value={t}
@@ -107,7 +128,13 @@ const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
             minuteStep={minuteStep}
             isTimeUnavailable={unavailable}
           />
-          <div className="flex items-center justify-between gap-2 border-t border-default-200 p-2">
+          <div
+            className={cx(
+              "flex items-center justify-between gap-2 border-t border-default-200 p-2",
+              classNames?.content,
+            )}
+            style={styles?.content}
+          >
             {showNow ? (
               <button
                 type="button"
@@ -120,7 +147,11 @@ const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
                     seconds: withSeconds ? d.getSeconds() : 0,
                   });
                 }}
-                className="transition-colors sb rounded-md px-2 py-1 text-sm font-medium text-primary-600 hover:bg-primary/10"
+                className={cx(
+                  "transition-colors sb rounded-md px-2 py-1 text-sm font-medium text-primary-600 hover:bg-primary/10",
+                  classNames?.action,
+                )}
+                style={styles?.action}
               >
                 Now
               </button>
@@ -130,7 +161,11 @@ const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="transition-colors sb rounded-md bg-primary px-3 py-1 text-sm font-medium text-primary-foreground hover:opacity-90"
+              className={cx(
+                "transition-colors sb rounded-md bg-primary px-3 py-1 text-sm font-medium text-primary-foreground hover:opacity-90",
+                classNames?.action,
+              )}
+              style={styles?.action}
             >
               OK
             </button>

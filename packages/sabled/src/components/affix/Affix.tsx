@@ -4,6 +4,9 @@ import React, { forwardRef, useEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 
 export interface AffixProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> {
+  classNames?: Partial<Record<"placeholder" | "base", string>>;
+  styles?: Partial<Record<"placeholder" | "base", React.CSSProperties>>;
+
   /** Stick this far from the top of the scrolling area (px). Default 0. */
   offsetTop?: number;
   /** Stick to the bottom instead, this far from it (px). */
@@ -18,7 +21,10 @@ export interface AffixProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "
  * `className="data-[stuck]:shadow-medium"`.
  */
 const Affix = forwardRef<HTMLDivElement, AffixProps>(
-  ({ offsetTop, offsetBottom, onChange, className, style, children, ...props }, ref) => {
+  (
+    { classNames, styles, offsetTop, offsetBottom, onChange, className, style, children, ...props },
+    ref,
+  ) => {
     const sentinel = useRef<HTMLSpanElement>(null);
     const [stuck, setStuck] = useState(false);
     const changed = useRef(onChange);
@@ -51,7 +57,12 @@ const Affix = forwardRef<HTMLDivElement, AffixProps>(
     }, [offset, bottom]);
 
     const marker = (
-      <span ref={sentinel} aria-hidden className={cx("block h-px", bottom ? "-mt-px" : "-mb-px")} />
+      <span
+        ref={sentinel}
+        aria-hidden
+        className={cx("block h-px", bottom ? "-mt-px" : "-mb-px", classNames?.placeholder)}
+        style={styles?.placeholder}
+      />
     );
     return (
       <>
@@ -59,8 +70,11 @@ const Affix = forwardRef<HTMLDivElement, AffixProps>(
         <div
           ref={ref}
           data-stuck={stuck || undefined}
-          className={cx("sb sticky z-10 transition-shadow", className)}
-          style={bottom ? { bottom: offset, ...style } : { top: offset, ...style }}
+          className={cx("sb sticky z-10 transition-shadow", className, classNames?.base)}
+          style={{
+            ...(bottom ? { bottom: offset, ...style } : { top: offset, ...style }),
+            ...styles?.base,
+          }}
           {...props}
         >
           {children}

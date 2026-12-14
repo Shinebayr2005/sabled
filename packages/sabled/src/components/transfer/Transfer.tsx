@@ -17,6 +17,9 @@ export interface TransferProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "onChange" | "defaultValue"
 > {
+  classNames?: Partial<Record<"base" | "actions" | "action", string>>;
+  styles?: Partial<Record<"base" | "actions" | "action", React.CSSProperties>>;
+
   /** Every item, on either side. */
   options: ListOptionInput[];
   /** Values on the right (the chosen side). */
@@ -163,6 +166,8 @@ function Pane({
 const Transfer = forwardRef<HTMLDivElement, TransferProps>(
   (
     {
+      classNames,
+      styles,
       options: raw,
       value,
       defaultValue = [],
@@ -207,8 +212,13 @@ const Transfer = forwardRef<HTMLDivElement, TransferProps>(
     return (
       <div
         ref={ref}
-        className={cx("sb sb-transfer flex w-full flex-wrap items-stretch gap-3", className)}
+        className={cx(
+          "sb sb-transfer flex w-full flex-wrap items-stretch gap-3",
+          className,
+          classNames?.base,
+        )}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         <Pane
           title={titles[0]}
@@ -222,10 +232,17 @@ const Transfer = forwardRef<HTMLDivElement, TransferProps>(
           renderItem={renderItem}
           onMoveOne={(v) => toRight([v])}
         />
-        <div className="sb-transfer-actions flex flex-col items-center justify-center gap-2">
+        <div
+          className={cx(
+            "sb-transfer-actions flex flex-col items-center justify-center gap-2",
+            classNames?.actions,
+          )}
+          style={styles?.actions}
+        >
           <button
             type="button"
-            className={btn}
+            className={cx(btn, classNames?.action)}
+            style={styles?.action}
             aria-label={`Move ${leftPick.length || ""} to ${typeof titles[1] === "string" ? titles[1] : "selected"}`.replace(
               "  ",
               " ",
@@ -237,7 +254,8 @@ const Transfer = forwardRef<HTMLDivElement, TransferProps>(
           </button>
           <button
             type="button"
-            className={btn}
+            className={cx(btn, classNames?.action)}
+            style={styles?.action}
             aria-label={`Move ${rightPick.length || ""} to ${typeof titles[0] === "string" ? titles[0] : "available"}`.replace(
               "  ",
               " ",

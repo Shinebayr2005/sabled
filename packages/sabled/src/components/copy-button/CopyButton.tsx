@@ -10,6 +10,9 @@ export interface CopyButtonProps extends Omit<
   React.ButtonHTMLAttributes<HTMLButtonElement>,
   "value" | "children" | "onCopy"
 > {
+  classNames?: Partial<Record<"base", string>>;
+  styles?: Partial<Record<"base", React.CSSProperties>>;
+
   /** Text to copy, or a function that returns it at click time. */
   value: string | (() => string);
   size?: SbSize;
@@ -40,6 +43,8 @@ const variants = {
 const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(
   (
     {
+      classNames,
+      styles,
       value,
       size = "md",
       variant = "ghost",
@@ -76,8 +81,10 @@ const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(
           variants[variant],
           copied ? "text-success-600" : "text-default-600 hover:text-foreground",
           className,
+          classNames?.base,
         )}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         {children ? (
           children({ copied })

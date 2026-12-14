@@ -4,6 +4,9 @@ import React from "react";
 import Popover, { type PopoverPlacement } from "../popover/Popover";
 
 export interface HoverCardProps {
+  classNames?: Partial<Record<"base" | "trigger" | "content", string>>;
+  styles?: Partial<Record<"base" | "trigger" | "content", React.CSSProperties>>;
+
   /** The link or name that shows the card on hover and focus. */
   children: React.ReactElement;
   /** Card content: a profile, a link preview. */

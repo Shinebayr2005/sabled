@@ -47,6 +47,7 @@ export interface MessageConfig {
   persistent?: boolean;
   /** Extra classes for inner parts of the message. */
   classNames?: import("./Message").MessageProps["classNames"];
+  styles?: import("./Message").MessageProps["styles"];
   className?: string;
   priority?: "low" | "normal" | "high";
   /**
@@ -72,7 +73,7 @@ const VALID_POSITIONS: ValidPosition[] = [
 const defaultConfig: Required<
   Omit<
     MessageConfig,
-    "key" | "text" | "description" | "action" | "onClose" | "className" | "classNames"
+    "key" | "text" | "description" | "action" | "onClose" | "className" | "classNames" | "styles"
   >
 > = {
   type: "info",

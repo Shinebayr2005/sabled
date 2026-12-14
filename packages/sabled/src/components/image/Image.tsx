@@ -14,6 +14,11 @@ import { cx } from "../../utils/cx";
 import { Lightbox, type LightboxImage } from "./Lightbox";
 
 export interface ImageProps extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, "placeholder"> {
+  classNames?: Partial<Record<"fallback" | "image" | "base" | "overlay" | "trigger", string>>;
+  styles?: Partial<
+    Record<"fallback" | "image" | "base" | "overlay" | "trigger", React.CSSProperties>
+  >;
+
   src: string;
   /** Required: describe the image, or "" if it is decorative. */
   alt: string;
@@ -63,6 +68,8 @@ const Group = createContext<GroupCtx | null>(null);
 const Image = forwardRef<HTMLImageElement, ImageProps>(
   (
     {
+      classNames,
+      styles,
       src,
       alt,
       fallback,
@@ -107,7 +114,13 @@ const Image = forwardRef<HTMLImageElement, ImageProps>(
       typeof fallback === "string"
         ? null
         : (fallback ?? (
-            <span className="flex size-full items-center justify-center text-default-400">
+            <span
+              className={cx(
+                "flex size-full items-center justify-center text-default-400",
+                classNames?.fallback,
+              )}
+              style={styles?.fallback}
+            >
               <svg
                 width="28"
                 height="28"
@@ -146,8 +159,10 @@ const Image = forwardRef<HTMLImageElement, ImageProps>(
           fits[fit],
           state === "loading" && placeholder ? "opacity-0" : "opacity-100",
           className,
+          classNames?.image,
         )}
         {...props}
+        style={styles?.image}
       />
     );
     return (
@@ -156,14 +171,24 @@ const Image = forwardRef<HTMLImageElement, ImageProps>(
           "sb relative inline-block max-w-full overflow-hidden bg-default-100 align-middle",
           radii[radius],
           wrapperClassName,
+          classNames?.base,
         )}
-        style={{ width, height, ...style }}
+        style={{ width, height, ...style, ...styles?.base }}
       >
         {state === "loading" && placeholder && (
-          <span aria-hidden className="absolute inset-0 animate-pulse bg-default-200" />
+          <span
+            aria-hidden
+            className={cx("absolute inset-0 animate-pulse bg-default-200", classNames?.overlay)}
+            style={styles?.overlay}
+          />
         )}
         {state === "error" && typeof fallback !== "string" ? (
-          <span role="img" aria-label={alt} className="flex size-full min-h-16 min-w-16">
+          <span
+            role="img"
+            aria-label={alt}
+            className={cx("flex size-full min-h-16 min-w-16", classNames?.fallback)}
+            style={styles?.fallback}
+          >
             {failedNode}
           </span>
         ) : canPreview ? (
@@ -172,7 +197,11 @@ const Image = forwardRef<HTMLImageElement, ImageProps>(
             aria-label={alt ? `Open ${alt}` : "Open image"}
             aria-haspopup="dialog"
             onClick={() => (group ? group.open(id) : setOpen(true))}
-            className="block size-full cursor-zoom-in outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset"
+            className={cx(
+              "block size-full cursor-zoom-in outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset",
+              classNames?.trigger,
+            )}
+            style={styles?.trigger}
           >
             {picture}
           </button>

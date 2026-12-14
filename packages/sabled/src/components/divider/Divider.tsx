@@ -19,6 +19,7 @@ export interface DividerProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   labelPlacement?: DividerLabelPlacement;
   /** Extra classes for inner parts (`className` styles the outer element). */
   classNames?: Partial<Record<DividerSlot, string>>;
+  styles?: Partial<Record<DividerSlot, React.CSSProperties>>;
 }
 
 const borderStyle: Record<DividerVariant, string> = {
@@ -37,6 +38,7 @@ const Divider = forwardRef<HTMLDivElement, DividerProps>(
       labelPlacement = "center",
       className,
       classNames,
+      styles,
       ...props
     },
     ref,
@@ -57,6 +59,7 @@ const Divider = forwardRef<HTMLDivElement, DividerProps>(
             classNames?.base,
           )}
           {...props}
+          style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
         />
       );
     }
@@ -68,12 +71,24 @@ const Divider = forwardRef<HTMLDivElement, DividerProps>(
         // separators hide their content from screen readers; the label must stay readable
         className={cx("sb flex w-full items-center gap-3", className, classNames?.base)}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
-        <span aria-hidden className={cx(line, labelPlacement === "start" && "max-w-6")} />
-        <span className={cx("shrink-0 text-small font-medium text-default-500", classNames?.label)}>
+        <span
+          aria-hidden
+          className={cx(line, labelPlacement === "start" && "max-w-6")}
+          style={styles?.line}
+        />
+        <span
+          className={cx("shrink-0 text-small font-medium text-default-500", classNames?.label)}
+          style={styles?.label}
+        >
           {children}
         </span>
-        <span aria-hidden className={cx(line, labelPlacement === "end" && "max-w-6")} />
+        <span
+          aria-hidden
+          className={cx(line, labelPlacement === "end" && "max-w-6")}
+          style={styles?.line}
+        />
       </div>
     );
   },

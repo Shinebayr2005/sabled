@@ -34,6 +34,7 @@ export interface DrawerProps {
   className?: string;
   /** Extra classes for inner parts (`className` styles the panel). */
   classNames?: Partial<Record<DrawerSlot, string>>;
+  styles?: Partial<Record<DrawerSlot, React.CSSProperties>>;
 }
 
 const DURATION = 250;
@@ -87,6 +88,7 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
     "aria-label": ariaLabel,
     className,
     classNames,
+    styles,
   },
   ref,
 ) {
@@ -116,7 +118,7 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
             shown ? "opacity-100" : "opacity-0",
             classNames?.backdrop,
           )}
-          style={{ transitionDuration: `${DURATION}ms` }}
+          style={{ transitionDuration: `${DURATION}ms`, ...styles?.backdrop }}
           onClick={closeOnOverlayClick ? () => onCloseRef.current() : undefined}
         />
         <div
@@ -134,16 +136,18 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
             className,
             classNames?.base,
           )}
-          style={{ transitionDuration: `${DURATION}ms` }}
+          style={{ transitionDuration: `${DURATION}ms`, ...styles?.base }}
         >
           {(title || showCloseButton) && (
             <div
               className={cx("flex shrink-0 items-center gap-3 px-6 pb-2 pt-5", classNames?.header)}
+              style={styles?.header}
             >
               {title && (
                 <h2
                   id={titleId}
                   className={cx("m-0 flex-1 text-lg font-semibold", classNames?.title)}
+                  style={styles?.title}
                 >
                   {title}
                 </h2>
@@ -157,6 +161,7 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
                     "sb sb-press sb-press-sm -mr-2 ml-auto inline-flex size-8 items-center justify-center rounded-lg text-default-500 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus",
                     classNames?.closeButton,
                   )}
+                  style={styles?.closeButton}
                 >
                   <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden>
                     <path
@@ -175,6 +180,7 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
               "min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-3 text-small",
               classNames?.body,
             )}
+            style={styles?.body}
           >
             {children}
           </div>
@@ -184,6 +190,7 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
                 "flex shrink-0 items-center justify-end gap-2 border-t border-divider px-6 py-4",
                 classNames?.footer,
               )}
+              style={styles?.footer}
             >
               {footer}
             </div>

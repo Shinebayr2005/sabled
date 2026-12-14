@@ -33,6 +33,7 @@ export interface BreadcrumbsProps extends React.HTMLAttributes<HTMLElement> {
   /** Name of the nav landmark. Default "Breadcrumb". */
   "aria-label"?: string;
   classNames?: Partial<Record<BreadcrumbsSlot, string>>;
+  styles?: Partial<Record<BreadcrumbsSlot, React.CSSProperties>>;
 }
 
 const sizes = { sm: "text-xs gap-1", md: "text-sm gap-1.5", lg: "text-base gap-2" };
@@ -51,6 +52,7 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
       "aria-label": ariaLabel = "Breadcrumb",
       className,
       classNames,
+      styles,
       ...props
     },
     ref,
@@ -70,6 +72,7 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
         role="presentation"
         aria-hidden
         className={cx("flex text-default-400", classNames?.separator)}
+        style={styles?.separator}
       >
         {separator ?? <Icon name="chevronRight" size={14} className="rtl:rotate-180" />}
       </li>
@@ -84,6 +87,7 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
         aria-label={ariaLabel}
         className={cx("sb", className, classNames?.base)}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         <ol
           className={cx(
@@ -91,13 +95,14 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
             sizes[size],
             classNames?.list,
           )}
+          style={styles?.list}
         >
           {rows.map((r, i) => {
             const last = i === rows.length - 1;
             if (r === "ellipsis")
               return (
                 <React.Fragment key="ellipsis">
-                  <li className={cx("flex", classNames?.item)}>
+                  <li className={cx("flex", classNames?.item)} style={styles?.item}>
                     <button
                       type="button"
                       aria-label="Show all breadcrumbs"
@@ -118,7 +123,10 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
             );
             return (
               <React.Fragment key={r.key ?? i}>
-                <li className={cx("flex min-w-0 items-center", classNames?.item)}>
+                <li
+                  className={cx("flex min-w-0 items-center", classNames?.item)}
+                  style={styles?.item}
+                >
                   {last ? (
                     <span
                       aria-current="page"
@@ -126,6 +134,7 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
                         "inline-flex items-center gap-1 truncate font-medium text-foreground",
                         classNames?.current,
                       )}
+                      style={styles?.current}
                     >
                       {content}
                     </span>
@@ -138,12 +147,17 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
                         children: content,
                       })
                     ) : (
-                      <a href={r.href} onClick={r.onClick} className={linkCls}>
+                      <a href={r.href} onClick={r.onClick} className={linkCls} style={styles?.link}>
                         {content}
                       </a>
                     )
                   ) : r.onClick ? (
-                    <button type="button" onClick={r.onClick} className={linkCls}>
+                    <button
+                      type="button"
+                      onClick={r.onClick}
+                      className={linkCls}
+                      style={styles?.link}
+                    >
                       {content}
                     </button>
                   ) : (

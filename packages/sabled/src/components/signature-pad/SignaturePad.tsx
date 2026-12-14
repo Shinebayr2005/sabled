@@ -22,6 +22,37 @@ export interface SignaturePadHandle {
 }
 
 export interface SignaturePadProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> {
+  classNames?: Partial<
+    Record<
+      | "base"
+      | "frame"
+      | "canvas"
+      | "placeholder"
+      | "text"
+      | "label"
+      | "caption"
+      | "input"
+      | "actions"
+      | "action",
+      string
+    >
+  >;
+  styles?: Partial<
+    Record<
+      | "base"
+      | "frame"
+      | "canvas"
+      | "placeholder"
+      | "text"
+      | "label"
+      | "caption"
+      | "input"
+      | "actions"
+      | "action",
+      React.CSSProperties
+    >
+  >;
+
   /** Called after each stroke, clear or undo, with the image (or null when empty). */
   onChange?: (dataUrl: string | null) => void;
   /** Px. Default 180. */
@@ -51,6 +82,8 @@ export interface SignaturePadProps extends Omit<React.HTMLAttributes<HTMLDivElem
 const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
   (
     {
+      classNames,
+      styles,
       onChange,
       height = 180,
       lineWidth = 2.5,
@@ -201,8 +234,18 @@ const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
     const btn =
       "transition-colors rounded-md px-2 py-1 text-xs font-medium text-default-700 hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50";
     return (
-      <div className={cx("sb flex flex-col gap-2", className)} {...props}>
-        <div className="relative overflow-hidden rounded-xl border border-default-300 bg-content1 text-foreground">
+      <div
+        className={cx("sb flex flex-col gap-2", className, classNames?.base)}
+        {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
+      >
+        <div
+          className={cx(
+            "relative overflow-hidden rounded-xl border border-default-300 bg-content1 text-foreground",
+            classNames?.frame,
+          )}
+          style={styles?.frame}
+        >
           <canvas
             ref={canvas}
             role="img"
@@ -211,22 +254,34 @@ const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
             className={cx(
               "block w-full touch-none",
               disabled ? "cursor-not-allowed" : "cursor-crosshair",
+              classNames?.canvas,
             )}
-            style={{ height }}
+            style={{ height, ...styles?.canvas }}
           />
           {empty && (
             <span
               aria-hidden
-              className="pointer-events-none absolute inset-x-6 bottom-6 flex items-end gap-2 border-b border-dashed border-default-300 pb-1 text-sm text-default-500"
+              className={cx(
+                "pointer-events-none absolute inset-x-6 bottom-6 flex items-end gap-2 border-b border-dashed border-default-300 pb-1 text-sm text-default-500",
+                classNames?.placeholder,
+              )}
+              style={styles?.placeholder}
             >
-              <span className="text-base">×</span>
+              <span className={cx("text-base", classNames?.text)} style={styles?.text}>
+                ×
+              </span>
               {placeholder}
             </span>
           )}
         </div>
         {typing && (
-          <label className="flex flex-col gap-1 text-sm">
-            <span className="text-default-700">Type your full name</span>
+          <label
+            className={cx("flex flex-col gap-1 text-sm", classNames?.label)}
+            style={styles?.label}
+          >
+            <span className={cx("text-default-700", classNames?.caption)} style={styles?.caption}>
+              Type your full name
+            </span>
             <input
               id={`${id}-typed`}
               value={text}
@@ -238,16 +293,24 @@ const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
                 redraw();
                 changed();
               }}
-              className="sb h-9 rounded-lg border border-default-300 bg-transparent px-3 text-foreground outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30"
+              className={cx(
+                "sb h-9 rounded-lg border border-default-300 bg-transparent px-3 text-foreground outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30",
+                classNames?.input,
+              )}
+              style={styles?.input}
             />
           </label>
         )}
         {showControls && (
-          <div className="flex items-center justify-end gap-1">
+          <div
+            className={cx("flex items-center justify-end gap-1", classNames?.actions)}
+            style={styles?.actions}
+          >
             {allowTyping && (
               <button
                 type="button"
-                className={cx(btn, "me-auto")}
+                className={cx(btn, "me-auto", classNames?.action)}
+                style={styles?.action}
                 disabled={disabled}
                 aria-expanded={typing}
                 onClick={() => setTyping((t) => !t)}
@@ -257,7 +320,8 @@ const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
             )}
             <button
               type="button"
-              className={btn}
+              className={cx(btn, classNames?.action)}
+              style={styles?.action}
               disabled={disabled || empty}
               onClick={() => {
                 if (typed.current) {
@@ -270,7 +334,13 @@ const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
             >
               Undo
             </button>
-            <button type="button" className={btn} disabled={disabled || empty} onClick={clear}>
+            <button
+              type="button"
+              className={cx(btn, classNames?.action)}
+              style={styles?.action}
+              disabled={disabled || empty}
+              onClick={clear}
+            >
               Clear
             </button>
           </div>

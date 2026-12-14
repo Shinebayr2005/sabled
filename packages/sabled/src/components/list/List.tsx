@@ -18,6 +18,9 @@ export interface ListProps extends React.HTMLAttributes<HTMLUListElement | HTMLO
 }
 
 export interface ListItemProps extends React.LiHTMLAttributes<HTMLLIElement> {
+  classNames?: Partial<Record<"base" | "icon" | "content", string>>;
+  styles?: Partial<Record<"base" | "icon" | "content", React.CSSProperties>>;
+
   /** Icon for this item, in place of the list's icon or marker. */
   icon?: React.ReactNode;
 }
@@ -61,21 +64,37 @@ List.displayName = "List";
 
 /** One entry of a List. */
 export const ListItem = forwardRef<HTMLLIElement, ListItemProps>(
-  ({ icon, className, children, ...props }, ref) => {
+  ({ classNames, styles, icon, className, children, ...props }, ref) => {
     const shared = useContext(ListIcon);
     const shown = icon ?? shared;
     if (!shown)
       return (
-        <li ref={ref} className={cx("sb ps-1", className)} {...props}>
+        <li
+          ref={ref}
+          className={cx("sb ps-1", className, classNames?.base)}
+          {...props}
+          style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
+        >
           {children}
         </li>
       );
     return (
-      <li ref={ref} className={cx("sb flex items-start gap-2", className)} {...props}>
-        <span aria-hidden className="mt-[0.2em] inline-flex shrink-0">
+      <li
+        ref={ref}
+        className={cx("sb flex items-start gap-2", className, classNames?.base)}
+        {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
+      >
+        <span
+          aria-hidden
+          className={cx("mt-[0.2em] inline-flex shrink-0", classNames?.icon)}
+          style={styles?.icon}
+        >
           {shown}
         </span>
-        <span className="min-w-0">{children}</span>
+        <span className={cx("min-w-0", classNames?.content)} style={styles?.content}>
+          {children}
+        </span>
       </li>
     );
   },

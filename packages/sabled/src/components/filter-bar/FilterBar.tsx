@@ -1,3 +1,4 @@
+import { cx } from "../../utils/cx";
 import "../../styles/base.css";
 import "../business/styles.css";
 import React, { useState } from "react";
@@ -15,6 +16,9 @@ export type FilterField = { key: string; label: string } & (
   | { type: "dates"; endKey: string }
 );
 export interface FilterBarProps {
+  classNames?: Partial<Record<"field" | "base" | "filters" | "actions", string>>;
+  styles?: Partial<Record<"field" | "base" | "filters" | "actions", React.CSSProperties>>;
+
   fields: readonly FilterField[];
   value: DataFilters;
   onChange: (next: DataFilters) => void;
@@ -28,7 +32,15 @@ function day(d: Date) {
     String(d.getDate()).padStart(2, "0"),
   ].join("-");
 }
-export function FilterBar({ fields, value, onChange, labels, className }: FilterBarProps) {
+export function FilterBar({
+  classNames,
+  styles,
+  fields,
+  value,
+  onChange,
+  labels,
+  className,
+}: FilterBarProps) {
   const { ref, width } = useResizeObserver<HTMLDivElement>();
   const [draft, setDraft] = useState<DataFilters | null>(null);
   const mobile = width > 0 && width < 480;
@@ -41,7 +53,7 @@ export function FilterBar({ fields, value, onChange, labels, className }: Filter
   };
   function controls(v: DataFilters, update: (x: DataFilters) => void) {
     return (
-      <div className="sb-business-grid">
+      <div className={cx("sb-business-grid", classNames?.field)} style={styles?.field}>
         {fields.map((f) => {
           const x = v[f.key];
 
@@ -96,7 +108,11 @@ export function FilterBar({ fields, value, onChange, labels, className }: Filter
     );
   }
   return (
-    <div ref={ref} className={"sb sb-business " + (className ?? "")}>
+    <div
+      ref={ref}
+      className={cx("sb sb-business " + (className ?? ""), classNames?.base)}
+      style={styles?.base}
+    >
       {mobile ? (
         <Button onClick={() => setDraft({ ...value })}>{text.filters}</Button>
       ) : (
@@ -110,7 +126,7 @@ export function FilterBar({ fields, value, onChange, labels, className }: Filter
         }}
       >
         <div style={{ marginBottom: 16 }}>{controls(draft ?? value, setDraft)}</div>
-        <div className="sb-business-row">
+        <div className={cx("sb-business-row", classNames?.filters)} style={styles?.filters}>
           <Button onClick={() => setDraft(null)}>{text.cancel}</Button>
           <Button
             color="primary"
@@ -124,7 +140,7 @@ export function FilterBar({ fields, value, onChange, labels, className }: Filter
         </div>
       </Sheet>
       {Object.keys(value).length > 0 && (
-        <div className="sb-business-row">
+        <div className={cx("sb-business-row", classNames?.actions)} style={styles?.actions}>
           {fields.map((f) => {
             if (value[f.key] === undefined) return null;
             const label =

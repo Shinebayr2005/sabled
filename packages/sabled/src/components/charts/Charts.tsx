@@ -27,6 +27,9 @@ export interface CartesianChartProps
     Omit<React.HTMLAttributes<HTMLDivElement>, "onSelect" | "onRangeChange">,
     RangeOptions,
     PlotOptions {
+  classNames?: Partial<Record<"base" | "plot" | "series" | "tooltip" | "row", string>>;
+  styles?: Partial<Record<"base" | "plot" | "series" | "tooltip" | "row", React.CSSProperties>>;
+
   "aria-label": string;
   /** Category labels in display order. Each category has one value per series. */
   labels: readonly string[];
@@ -51,6 +54,8 @@ function value(s: ChartSeries, i: number) {
   return Number.isFinite(v) ? v : null;
 }
 function Plot({
+  classNames,
+  styles,
   kind,
   labels: source,
   range,
@@ -131,7 +136,12 @@ function Plot({
     );
   if (error || !Number.isFinite(min) || !Number.isFinite(max))
     return (
-      <div {...props} className={cx("sb", className)} role={error ? "alert" : "status"}>
+      <div
+        {...props}
+        className={cx("sb", className, classNames?.base)}
+        role={error ? "alert" : "status"}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
+      >
         {error || (
           <>
             {series.length > 1 && key}
@@ -265,14 +275,16 @@ function Plot({
     <div
       {...props}
       ref={ref}
-      className={cx("sb sb-chart sb-plot", className)}
+      className={cx("sb sb-chart sb-plot", className, classNames?.base)}
       data-motion={animate}
       role="group"
       aria-label={label}
+      style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
     >
       {key}
       <div
-        className="sb-plot-body"
+        className={cx("sb-plot-body", classNames?.plot)}
+        style={styles?.plot}
         data-motion={animate}
         role={interactive ? "slider" : "img"}
         tabIndex={interactive ? 0 : undefined}
@@ -387,7 +399,10 @@ function Plot({
                 </text>
               ),
           )}
-          <g className={animate ? "sb-plot-in" : undefined}>
+          <g
+            className={cx(animate ? "sb-plot-in" : undefined, classNames?.series)}
+            style={styles?.series}
+          >
             {["area", "bar", "line"].map((type) =>
               items
                 .filter((s) => s.kind === type)
@@ -399,7 +414,7 @@ function Plot({
             )}
           </g>
           {active !== null && (
-            <g className="sb-plot-cursor">
+            <g className={cx("sb-plot-cursor", classNames?.series)} style={styles?.series}>
               <line
                 data-point={active}
                 x1={x(active)}
@@ -427,7 +442,12 @@ function Plot({
           )}
         </svg>
         {active !== null && (
-          <div className="sb-plot-tip" aria-hidden="true" ref={tipRef}>
+          <div
+            className={cx("sb-plot-tip", classNames?.tooltip)}
+            style={styles?.tooltip}
+            aria-hidden="true"
+            ref={tipRef}
+          >
             {renderTooltip ? (
               renderTooltip(first + active, summary(active))
             ) : (
@@ -436,7 +456,11 @@ function Plot({
                 {items.map((s) => {
                   const v = value(s, first + active);
                   return (
-                    <div key={s.index} className="sb-tip-row">
+                    <div
+                      key={s.index}
+                      className={cx("sb-tip-row", classNames?.row)}
+                      style={styles?.row}
+                    >
                       <i style={{ background: s.color }} />
                       {s.name} <b>{v === null ? "-" : format(v)}</b>
                     </div>

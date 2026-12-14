@@ -14,6 +14,9 @@ export interface ContextMenuProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "onContextMenu"
 > {
+  classNames?: Partial<Record<"base" | "anchor", string>>;
+  styles?: Partial<Record<"base" | "anchor", React.CSSProperties>>;
+
   /** The area that opens the menu on right-click (or long-press, Shift+F10, the Menu key). */
   children: React.ReactNode;
   items: DropdownItem[];
@@ -32,6 +35,8 @@ export interface ContextMenuProps extends Omit<
 const ContextMenu = forwardRef<HTMLDivElement, ContextMenuProps>(
   (
     {
+      classNames,
+      styles,
       children,
       items,
       onAction,
@@ -76,7 +81,7 @@ const ContextMenu = forwardRef<HTMLDivElement, ContextMenuProps>(
       // eslint-disable-next-line jsx-a11y/no-static-element-interactions
       <div
         ref={area}
-        className={cx("sb", className)}
+        className={cx("sb", className, classNames?.base)}
         onContextMenu={(e) => {
           if (disabled) return;
           e.preventDefault();
@@ -98,6 +103,7 @@ const ContextMenu = forwardRef<HTMLDivElement, ContextMenuProps>(
         onTouchEnd={() => clearTimeout(timer.current)}
         onTouchMove={() => clearTimeout(timer.current)}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         {children}
         {presence.mounted && (
@@ -105,8 +111,8 @@ const ContextMenu = forwardRef<HTMLDivElement, ContextMenuProps>(
             <span
               ref={point}
               aria-hidden
-              className="pointer-events-none fixed size-0"
-              style={{ left: at.x, top: at.y }}
+              className={cx("pointer-events-none fixed size-0", classNames?.anchor)}
+              style={{ left: at.x, top: at.y, ...styles?.anchor }}
             />
             <MenuList
               ref={menu}

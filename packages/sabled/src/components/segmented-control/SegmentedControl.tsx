@@ -17,6 +17,9 @@ export interface SegmentedControlProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "onChange" | "defaultValue" | "color"
 > {
+  classNames?: Partial<Record<"base" | "cursor" | "item", string>>;
+  styles?: Partial<Record<"base" | "cursor" | "item", React.CSSProperties>>;
+
   /** Strings, or objects with a label, icon or disabled flag. */
   options: (string | SegmentedOption)[];
   value?: string;
@@ -61,6 +64,8 @@ const onText: Record<SbColor, string> = {
 const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
   (
     {
+      classNames,
+      styles,
       options,
       value,
       defaultValue,
@@ -149,8 +154,10 @@ const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
           round,
           disabled && "opacity-50",
           className,
+          classNames?.base,
         )}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         <span
           ref={thumbRef}
@@ -159,7 +166,9 @@ const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
             "pointer-events-none absolute inset-y-1 start-0 -z-10 transition-[transform,width] duration-200 ease-out motion-reduce:transition-none",
             radius === "full" ? "rounded-full" : "rounded-md",
             thumb[color],
+            classNames?.cursor,
           )}
+          style={styles?.cursor}
         />
         {items.map((it) => {
           const on = it.value === current;
@@ -181,7 +190,9 @@ const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
                 radius === "full" ? "rounded-full" : "rounded-md",
                 fullWidth && "flex-1",
                 onText[color],
+                classNames?.item,
               )}
+              style={styles?.item}
             >
               {it.icon}
               {it.label}

@@ -37,6 +37,43 @@ const weekStartOf = (locale?: string): number => {
 };
 
 export interface CalendarProps {
+  classNames?: Partial<
+    Record<
+      | "base"
+      | "header"
+      | "navigation"
+      | "title"
+      | "toggle"
+      | "icon"
+      | "months"
+      | "month"
+      | "table"
+      | "weekday"
+      | "cell"
+      | "day"
+      | "indicator",
+      string
+    >
+  >;
+  styles?: Partial<
+    Record<
+      | "base"
+      | "header"
+      | "navigation"
+      | "title"
+      | "toggle"
+      | "icon"
+      | "months"
+      | "month"
+      | "table"
+      | "weekday"
+      | "cell"
+      | "day"
+      | "indicator",
+      React.CSSProperties
+    >
+  >;
+
   /** Controlled selected date; `null` is none. */
   value?: Date | null;
   defaultValue?: Date | null;
@@ -79,6 +116,8 @@ const Arrow = ({ dir }: { dir: "prev" | "next" }) => (
 /** A month grid for picking a date, fully keyboard operable. */
 const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
   {
+    classNames,
+    styles,
     value,
     defaultValue = null,
     onChange,
@@ -226,9 +265,17 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
       ref={ref}
       role="group"
       aria-label={ariaLabel ?? monthLabel}
-      className={cx("sb inline-flex w-[17.5rem] flex-col gap-2 text-small", className)}
+      className={cx(
+        "sb inline-flex w-[17.5rem] flex-col gap-2 text-small",
+        className,
+        classNames?.base,
+      )}
+      style={styles?.base}
     >
-      <div className="flex items-center justify-between">
+      <div
+        className={cx("flex items-center justify-between", classNames?.header)}
+        style={styles?.header}
+      >
         <button
           type="button"
           aria-label={
@@ -244,11 +291,16 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
               ? go(prevMonth, false)
               : go(addMonths(focused, view === "months" ? -12 : -144), false)
           }
-          className={navButton}
+          className={cx(navButton, classNames?.navigation)}
+          style={styles?.navigation}
         >
           <Arrow dir="prev" />
         </button>
-        <h2 aria-live="polite" className="m-0 text-small font-semibold text-foreground">
+        <h2
+          aria-live="polite"
+          className={cx("m-0 text-small font-semibold text-foreground", classNames?.title)}
+          style={styles?.title}
+        >
           <button
             type="button"
             disabled={isDisabled}
@@ -262,7 +314,11 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
             onClick={() =>
               setView(view === "days" ? "months" : view === "months" ? "years" : "days")
             }
-            className="sb sb-press inline-flex h-8 items-center gap-1 rounded-lg px-2 transition-colors hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-focus"
+            className={cx(
+              "sb sb-press inline-flex h-8 items-center gap-1 rounded-lg px-2 transition-colors hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-focus",
+              classNames?.toggle,
+            )}
+            style={styles?.toggle}
           >
             {view === "days"
               ? monthLabel
@@ -278,7 +334,9 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
               className={cx(
                 "text-default-500 transition-transform duration-200",
                 view !== "days" && "rotate-180",
+                classNames?.icon,
               )}
+              style={styles?.icon}
             >
               <path
                 d="M4 6l4 4 4-4"
@@ -301,7 +359,8 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
               ? go(nextMonth, false)
               : go(addMonths(focused, view === "months" ? 12 : 144), false)
           }
-          className={navButton}
+          className={cx(navButton, classNames?.navigation)}
+          style={styles?.navigation}
         >
           <Arrow dir="next" />
         </button>
@@ -311,7 +370,8 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
           key={view + (view === "months" ? focused.getFullYear() : yearsFrom)}
           role="group"
           aria-label={view === "months" ? "Months" : "Years"}
-          className="sb-pop-in grid grid-cols-3 gap-1 py-1"
+          className={cx("sb-pop-in grid grid-cols-3 gap-1 py-1", classNames?.months)}
+          style={styles?.months}
         >
           {(view === "months"
             ? Array.from({ length: 12 }, (_, m) => new Date(focused.getFullYear(), m, 1))
@@ -350,7 +410,9 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
                     : isNow
                       ? "font-semibold text-primary-700 hover:bg-default-100"
                       : "text-foreground hover:bg-default-100",
+                  classNames?.month,
                 )}
+                style={styles?.month}
               >
                 {view === "months" ? monthShort.format(d) : d.getFullYear()}
               </button>
@@ -364,7 +426,8 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
           ref={gridRef}
           role="grid"
           aria-label={monthLabel}
-          className="sb-fade-in w-full border-collapse"
+          className={cx("sb-fade-in w-full border-collapse", classNames?.table)}
+          style={styles?.table}
         >
           <thead>
             <tr>
@@ -373,7 +436,11 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
                   key={d.getDay()}
                   scope="col"
                   abbr={weekdayLong.format(d)}
-                  className="pb-1 text-center text-tiny font-medium text-default-500"
+                  className={cx(
+                    "pb-1 text-center text-tiny font-medium text-default-500",
+                    classNames?.weekday,
+                  )}
+                  style={styles?.weekday}
                 >
                   {weekdayShort.format(d).slice(0, 2)}
                 </th>
@@ -404,7 +471,9 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
                           "bg-primary/10",
                         where === "start" && hi && !sameDay(lo, hi) && "rounded-s-lg",
                         where === "end" && lo && !sameDay(lo, hi) && "rounded-e-lg",
+                        classNames?.cell,
                       )}
+                      style={styles?.cell}
                     >
                       <button
                         type="button"
@@ -431,7 +500,9 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
                                 ? "text-primary-700 hover:bg-primary/15"
                                 : "text-foreground hover:bg-default-100",
                           isToday && !isSelected && "font-semibold text-primary-700",
+                          classNames?.day,
                         )}
+                        style={styles?.day}
                       >
                         {d.getDate()}
                         {isToday && (
@@ -440,7 +511,9 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
                             className={cx(
                               "absolute bottom-1 size-1 rounded-full",
                               isSelected ? "bg-primary-foreground" : "bg-primary",
+                              classNames?.indicator,
                             )}
+                            style={styles?.indicator}
                           />
                         )}
                       </button>

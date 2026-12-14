@@ -5,6 +5,9 @@ import { cx } from "../../utils/cx";
 import { alignValue, space, type FlexAlign, type Space as SpaceValue } from "../../utils/layout";
 
 export interface SpaceProps extends React.HTMLAttributes<HTMLDivElement> {
+  classNames?: Partial<Record<"base" | "separator", string>>;
+  styles?: Partial<Record<"base" | "separator", React.CSSProperties>>;
+
   /** Gap between items: `sm` 0.5rem (default), `md` 1rem, `lg` 1.5rem, pixels or a CSS length. */
   size?: SpaceValue;
   direction?: "horizontal" | "vertical";
@@ -22,6 +25,8 @@ export interface SpaceProps extends React.HTMLAttributes<HTMLDivElement> {
 const Space = forwardRef<HTMLDivElement, SpaceProps>(
   (
     {
+      classNames,
+      styles,
       size = "sm",
       direction = "horizontal",
       align,
@@ -44,18 +49,24 @@ const Space = forwardRef<HTMLDivElement, SpaceProps>(
           vertical ? "flex flex-col" : "inline-flex flex-row",
           !vertical && wrap && "flex-wrap",
           className,
+          classNames?.base,
         )}
         style={{
           gap: space(size),
           alignItems: alignValue(align ?? (vertical ? undefined : "center")),
           ...style,
+          ...styles?.base,
         }}
         {...props}
       >
         {items.map((child, i) => (
           <React.Fragment key={(React.isValidElement(child) && child.key) || i}>
             {i > 0 && split != null && (
-              <span aria-hidden className="text-default-400">
+              <span
+                aria-hidden
+                className={cx("text-default-400", classNames?.separator)}
+                style={styles?.separator}
+              >
                 {split}
               </span>
             )}

@@ -61,6 +61,7 @@ export interface TabsProps {
   className?: string;
   /** Extra classes for inner parts (`className` styles the outer element). */
   classNames?: Partial<Record<TabsSlot, string>>;
+  styles?: Partial<Record<TabsSlot, React.CSSProperties>>;
 }
 
 const sizeClass: Record<TabsSize, string> = {
@@ -138,6 +139,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
     "aria-label": ariaLabel,
     className,
     classNames,
+    styles,
   },
   ref,
 ) {
@@ -243,6 +245,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
         className,
         classNames?.base,
       )}
+      style={styles?.base}
     >
       <div
         ref={listRef}
@@ -250,6 +253,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
         aria-label={ariaLabel}
         aria-orientation={vertical ? "vertical" : "horizontal"}
         className={listClass}
+        style={styles?.tabList}
       >
         {cursor && (
           <span
@@ -266,7 +270,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
                   ),
               classNames?.cursor,
             )}
-            style={cursor}
+            style={{ ...cursor, ...styles?.cursor }}
           />
         )}
         {items.map((t, i) => {
@@ -307,6 +311,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
                 !usable && "cursor-not-allowed opacity-50",
                 classNames?.tab,
               )}
+              style={styles?.tab}
             >
               {t.title}
             </button>
@@ -328,6 +333,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
               "min-w-0 flex-1 rounded-md outline-none focus-visible:outline-2 focus-visible:outline-focus",
               classNames?.panel,
             )}
+            style={styles?.panel}
           >
             {t.children}
           </div>

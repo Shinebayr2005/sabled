@@ -51,6 +51,7 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
   onClear?: () => void;
   /** Extra classes for inner parts, e.g. { label: "uppercase", input: "font-mono" }. */
   classNames?: Partial<Record<InputSlot, string>>;
+  styles?: Partial<Record<InputSlot, React.CSSProperties>>;
 }
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
@@ -82,6 +83,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
       onValueChange,
       onClear,
       classNames,
+      styles,
       onFocus,
       onBlur,
       id,
@@ -212,23 +214,34 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     useAdornmentPadding(inputRef, startRef, endRef, [
       Boolean(startContent),
       Boolean(endContent || canClear || passwordToggle),
+      props.style,
+      styles?.input,
     ]);
 
     return (
       <div
         className={`sb ${fullWidthClass(fullWidth, className, classNames?.base)} ${className} ${classNames?.base ?? ""}`}
+        style={styles?.base}
       >
         {label && (
-          <label htmlFor={inputId} className={`${labelClasses} ${classNames?.label ?? ""}`}>
+          <label
+            htmlFor={inputId}
+            className={`${labelClasses} ${classNames?.label ?? ""}`}
+            style={styles?.label}
+          >
             {label}
           </label>
         )}
 
-        <div className={`relative flex items-center ${classNames?.inputWrapper ?? ""}`}>
+        <div
+          className={`relative flex items-center ${classNames?.inputWrapper ?? ""}`}
+          style={styles?.inputWrapper}
+        >
           {startContent && (
             <div
               ref={startRef}
               className={`absolute left-3 flex items-center justify-center ${sizeClasses[size].content} text-default-600 pointer-events-none z-10 ${classNames?.startContent ?? ""}`}
+              style={styles?.startContent}
             >
               {startContent}
             </div>
@@ -263,6 +276,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
               setFocused(false);
               onBlur?.(e);
             }}
+            style={styles?.input ? { ...props.style, ...styles?.input } : props.style}
           />
 
           {(endContent || canClear || passwordToggle) && (
@@ -276,6 +290,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
                   aria-label="Clear"
                   onClick={handleClear}
                   className={`${action} ${sizeClasses[size].content} ${classNames?.clearButton ?? ""}`}
+                  style={styles?.clearButton}
                 >
                   <svg
                     width="16"
@@ -298,6 +313,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
                   aria-controls={inputId}
                   onClick={() => setRevealed((r) => !r)}
                   className={`${action} ${sizeClasses[size].content} ${classNames?.passwordToggle ?? ""}`}
+                  style={styles?.passwordToggle}
                 >
                   <svg
                     width="16"
@@ -318,6 +334,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
               {endContent && (
                 <div
                   className={`${sizeClasses[size].content} text-default-600 flex items-center justify-center ${classNames?.endContent ?? ""}`}
+                  style={styles?.endContent}
                 >
                   {endContent}
                 </div>
@@ -331,12 +348,14 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             <div
               id={helperId}
               className={`${showError ? "text-danger-600" : "text-default-500"} ${classNames?.helper ?? ""}`}
+              style={styles?.helper}
             >
               {showError ? errorMessage : description}
             </div>
             {showCounter && (
               <div
                 className={`shrink-0 tabular-nums ${charCount >= maxLength ? "text-danger-600" : "text-default-500"} ${classNames?.counter ?? ""}`}
+                style={styles?.counter}
               >
                 {charCount}/{maxLength}
               </div>

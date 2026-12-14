@@ -1,3 +1,4 @@
+import { cx } from "../../utils/cx";
 import "../../styles/base.css";
 import "./styles.css";
 import React, { useState } from "react";
@@ -5,6 +6,16 @@ import Popover, { type PopoverPlacement } from "../popover/Popover";
 import Button, { type ButtonColor } from "../button/Button";
 
 export interface PopconfirmProps {
+  classNames?: Partial<
+    Record<"base" | "trigger" | "content" | "title" | "description" | "actions", string>
+  >;
+  styles?: Partial<
+    Record<
+      "base" | "trigger" | "content" | "title" | "description" | "actions",
+      React.CSSProperties
+    >
+  >;
+
   /** The element that asks, usually a Button. */
   children: React.ReactElement;
   title: React.ReactNode;
@@ -26,6 +37,8 @@ export interface PopconfirmProps {
 /** A small confirm bubble next to the button that triggered it ("Delete this row?"). */
 const Popconfirm: React.FC<PopconfirmProps> = ({
   children,
+  classNames,
+  styles,
   title,
   description,
   onConfirm,
@@ -48,6 +61,8 @@ const Popconfirm: React.FC<PopconfirmProps> = ({
   };
   return (
     <Popover
+      classNames={classNames}
+      styles={styles}
       open={open}
       onOpenChange={setOpen}
       placement={placement}
@@ -70,11 +85,26 @@ const Popconfirm: React.FC<PopconfirmProps> = ({
               </svg>
             )}
             <div className="flex flex-col gap-1">
-              <div className="text-sm font-semibold text-foreground">{title}</div>
-              {description && <div className="text-sm text-default-600">{description}</div>}
+              <div
+                className={cx("text-sm font-semibold text-foreground", classNames?.title)}
+                style={styles?.title}
+              >
+                {title}
+              </div>
+              {description && (
+                <div
+                  className={cx("text-sm text-default-600", classNames?.description)}
+                  style={styles?.description}
+                >
+                  {description}
+                </div>
+              )}
             </div>
           </div>
-          <div className="flex justify-end gap-2">
+          <div
+            className={cx("flex justify-end gap-2", classNames?.actions)}
+            style={styles?.actions}
+          >
             <Button
               size="sm"
               variant="flat"

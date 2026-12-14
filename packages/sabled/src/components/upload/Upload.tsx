@@ -94,6 +94,7 @@ export interface UploadProps {
   className?: string;
   /** Extra classes for inner parts (`className` styles the outer element). */
   classNames?: Partial<Record<UploadSlot, string>>;
+  styles?: Partial<Record<UploadSlot, React.CSSProperties>>;
 }
 
 let seq = 0;
@@ -170,6 +171,7 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
     name,
     className,
     classNames,
+    styles,
   },
   ref,
 ) {
@@ -315,7 +317,11 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
   );
 
   return (
-    <div ref={ref} className={cx("sb flex w-full flex-col gap-3", className, classNames?.base)}>
+    <div
+      ref={ref}
+      className={cx("sb flex w-full flex-col gap-3", className, classNames?.base)}
+      style={styles?.base}
+    >
       <input
         ref={inputRef}
         type="file"
@@ -347,6 +353,7 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
               isDisabled && "cursor-not-allowed opacity-50",
               classNames?.trigger,
             )}
+            style={styles?.trigger}
           >
             <span
               className={cx(
@@ -383,6 +390,7 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
               isDisabled && "cursor-not-allowed opacity-50",
               classNames?.trigger,
             )}
+            style={styles?.trigger}
           >
             <Svg d={icon.upload} />
             {label ?? "Choose file"}
@@ -392,7 +400,10 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
       )}
 
       {!hideList && files.length > 0 && (
-        <ul className={cx("m-0 flex list-none flex-col gap-2 p-0", classNames?.list)}>
+        <ul
+          className={cx("m-0 flex list-none flex-col gap-2 p-0", classNames?.list)}
+          style={styles?.list}
+        >
           {files.map((f) => {
             const failed = f.status === "error";
             const src = listType === "picture" && !broken.has(f.id) ? thumb(f) : undefined;
@@ -404,6 +415,7 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
                   failed ? "border-danger-200 bg-danger-50" : "border-default-200 bg-content1",
                   classNames?.item,
                 )}
+                style={styles?.item}
               >
                 {src ? (
                   <img

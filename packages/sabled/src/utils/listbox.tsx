@@ -41,6 +41,7 @@ export interface OptionListProps {
   renderOption?: (o: ListOption, state: { active: boolean; selected: boolean }) => React.ReactNode;
   label?: string;
   className?: string;
+  style?: React.CSSProperties;
   /** Extra row at the end, e.g. "Create “foo”". */
   footer?: React.ReactNode;
   /** Grow to fill a flex column instead of capping the height. */
@@ -62,6 +63,7 @@ export function OptionList({
   renderOption,
   label,
   className,
+  style,
   footer,
   fill = false,
 }: OptionListProps) {
@@ -74,6 +76,7 @@ export function OptionList({
       role="listbox"
       aria-label={label}
       aria-busy={loading || undefined}
+      style={style}
       className={cx(
         "overflow-auto outline-none",
         fill ? "min-h-0 flex-1 p-2" : "max-h-72 p-1",

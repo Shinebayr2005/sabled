@@ -14,6 +14,7 @@ export interface FieldsetProps extends Omit<
   /** Space between the fields. Default md. */
   gap?: "sm" | "md" | "lg";
   classNames?: Partial<Record<"base" | "legend" | "description" | "content", string>>;
+  styles?: Partial<Record<"base" | "legend" | "description" | "content", React.CSSProperties>>;
 }
 
 const gaps = { sm: "gap-3", md: "gap-4", lg: "gap-6" };
@@ -36,6 +37,7 @@ const Fieldset = forwardRef<HTMLFieldSetElement, FieldsetProps>(
       gap = "md",
       className,
       classNames,
+      styles,
       children,
       ...props
     },
@@ -53,6 +55,7 @@ const Fieldset = forwardRef<HTMLFieldSetElement, FieldsetProps>(
           classNames?.base,
         )}
         {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         {legend && (
           <legend
@@ -61,6 +64,7 @@ const Fieldset = forwardRef<HTMLFieldSetElement, FieldsetProps>(
               "float-left w-full",
               classNames?.legend,
             )}
+            style={styles?.legend}
           >
             {legend}
           </legend>
@@ -69,6 +73,7 @@ const Fieldset = forwardRef<HTMLFieldSetElement, FieldsetProps>(
           <p
             id={`${id}-d`}
             className={cx("clear-both pt-1 text-sm text-default-500", classNames?.description)}
+            style={styles?.description}
           >
             {description}
           </p>
@@ -80,6 +85,7 @@ const Fieldset = forwardRef<HTMLFieldSetElement, FieldsetProps>(
             gaps[gap],
             classNames?.content,
           )}
+          style={styles?.content}
         >
           {children}
         </div>

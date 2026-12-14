@@ -16,6 +16,9 @@ import {
 import { InlineCopy } from "./CopyButton";
 
 export interface TextProps extends Omit<React.HTMLAttributes<HTMLElement>, "color"> {
+  classNames?: Partial<Record<"base" | "content", string>>;
+  styles?: Partial<Record<"base" | "content", React.CSSProperties>>;
+
   /** Element to render: `p` (default), `span`, `div`, `label`... */
   as?: React.ElementType;
   /** Inherits the surrounding size when not set. */
@@ -39,6 +42,8 @@ export interface TextProps extends Omit<React.HTMLAttributes<HTMLElement>, "colo
 const Text = forwardRef<HTMLElement, TextProps>(
   (
     {
+      classNames,
+      styles,
       as: Comp = "p",
       size,
       weight,
@@ -71,8 +76,8 @@ const Text = forwardRef<HTMLElement, TextProps>(
       return (
         <Comp
           ref={ref}
-          className={cx(classes, className)}
-          style={{ ...clampStyle(lineClamp), ...style }}
+          className={cx(classes, className, classNames?.base)}
+          style={{ ...clampStyle(lineClamp), ...style, ...styles?.base }}
           {...props}
         >
           {children}
@@ -81,14 +86,19 @@ const Text = forwardRef<HTMLElement, TextProps>(
     return (
       <Comp
         ref={ref}
-        className={cx(classes, "inline-flex max-w-full items-center gap-1", className)}
-        style={style}
+        className={cx(
+          classes,
+          "inline-flex max-w-full items-center gap-1",
+          className,
+          classNames?.base,
+        )}
+        style={{ ...style, ...styles?.base }}
         {...props}
       >
         <span
           ref={content}
-          className={cx("min-w-0", truncate && "truncate")}
-          style={clampStyle(lineClamp)}
+          className={cx("min-w-0", truncate && "truncate", classNames?.content)}
+          style={{ ...clampStyle(lineClamp), ...styles?.content }}
         >
           {children}
         </span>
