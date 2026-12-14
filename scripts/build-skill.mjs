@@ -41,4 +41,25 @@ for (const name of api.exports) {
   assert.equal(result.example, example);
   assert.deepEqual(result.props, api.props[name]);
 }
+// Git-based installs (npx skills, Claude Code plugins) read the skill folder directly.
+const skillDir = "skills/sabled-ui";
+assert.equal(
+  readFileSync(skillDir + "/references/sabled-api.json", "utf8"),
+  JSON.stringify(api) + "\n",
+  "skills/sabled-ui/references/sabled-api.json is stale: run npm run build:skill and commit it",
+);
+const skill = readFileSync(skillDir + "/SKILL.md", "utf8");
+assert.match(skill, /^---\nname: sabled-ui\ndescription: .{40,1024}\n/, "SKILL.md frontmatter");
+const market = JSON.parse(readFileSync(".claude-plugin/marketplace.json", "utf8"));
+for (const plugin of market.plugins)
+  for (const dir of plugin.skills ?? ["./"])
+    assert.ok(
+      readFileSync(plugin.source + "/" + dir + "/SKILL.md", "utf8").startsWith("---"),
+      plugin.name,
+    );
+const run = (...args) =>
+  spawnSync(process.execPath, [root + "/scripts/lookup.mjs", ...args], { encoding: "utf8" });
+assert.match(JSON.parse(run("ThemeOptions").stdout).declaration, /interface ThemeOptions/);
+assert.ok(JSON.parse(run("--search", "date").stdout).exports.includes("DatePicker"));
+assert.match(run("Select", "--api", "missing.json").stderr, /Reference not found/);
 console.log("Verified offline skill for", Object.keys(api.standalone).length, "components");

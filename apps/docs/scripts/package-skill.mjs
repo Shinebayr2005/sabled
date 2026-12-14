@@ -4,7 +4,14 @@ import { zipSync } from "fflate";
 const root = new URL("../public/", import.meta.url);
 const api = readFileSync(new URL("sabled-api.json", root));
 const { version } = JSON.parse(api);
-const files = { "sabled-ui/references/sabled-api.json": api };
+// Minified copy inside the skill folder, so git-based installs (npx skills, Claude plugins)
+// work offline without this ZIP.
+const compact = JSON.stringify(JSON.parse(api)) + "\n";
+writeFileSync(
+  new URL("../../../skills/sabled-ui/references/sabled-api.json", import.meta.url),
+  compact,
+);
+const files = { "sabled-ui/references/sabled-api.json": Buffer.from(compact) };
 for (const file of [
   "SKILL.md",
   "scripts/lookup.mjs",

@@ -32,7 +32,21 @@ Try [order approval](apps/docs/src/components/OrderQueue.tsx) at
 
 ## Using Sabled with an AI assistant
 
-[Download the free offline skill](https://sabled.vercel.app/downloads/sabled-ui.zip) ([SHA-256](https://sabled.vercel.app/downloads/sabled-ui.zip.sha256)). Extract the sabled-ui folder into your project?s .agents/skills/ directory. Start a new Codex session and ask $sabled-ui to build a form. See the [installation guide](https://sabled.vercel.app/installation).
+The `sabled-ui` skill teaches your coding agent the real Sabled API (offline prop reference, TSX examples, interaction recipes and a lookup script). It uses the open Agent Skills format, so it works in Claude Code, Codex, OpenCode, Cursor and others.
+
+```sh
+# any agent: pick your agents, add -g for every project
+npx skills add Shinebayr2005/sabled --skill sabled-ui
+```
+
+In Claude Code you can also install it as a plugin:
+
+```text
+/plugin marketplace add Shinebayr2005/sabled
+/plugin install sabled-ui@sabled
+```
+
+Offline: download the [ZIP](https://sabled.vercel.app/downloads/sabled-ui.zip) ([SHA-256](https://sabled.vercel.app/downloads/sabled-ui.zip.sha256)) and extract `sabled-ui` into `.claude/skills/` (Claude Code) or `.agents/skills/` (Codex, OpenCode). The source lives in [skills/sabled-ui](skills/sabled-ui). See the [installation guide](https://sabled.vercel.app/installation).
 
 Start with the [component index](https://sabled.vercel.app/llms.txt).
 Each component has a JSON file, such as [Select](https://sabled.vercel.app/api/Select.json),

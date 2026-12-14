@@ -21,8 +21,40 @@ const Installation = () => {
       <Section title="Sabled AI skill">
         <p>
           {tx(
-            "Download the free skill for Codex. It includes the component reference, TSX examples and interaction recipes. No account is required.",
-            "Codex-д зориулсан үнэгүй skill татаж аваарай. Компонентын лавлах, TSX жишээ, хэрэглэгчийн үйлдлийг шалгах заавартай. Бүртгэл шаардахгүй.",
+            "A free skill that teaches your coding agent the real Sabled API: an offline reference of every prop, TSX examples, interaction recipes and a lookup script. It uses the open Agent Skills format (a folder with SKILL.md), so the same skill works in Claude Code, Codex, OpenCode, Cursor and other agents.",
+            "Таны AI агентад Sabled-ийн бодит API-г заадаг үнэгүй skill: бүх props-ийн offline лавлах, TSX жишээ, хэрэглэгчийн үйлдлийн заавар, хайлтын script. Нээлттэй Agent Skills хэлбэртэй (SKILL.md бүхий хавтас) тул Claude Code, Codex, OpenCode, Cursor болон бусад агент дээр адилхан ажиллана.",
+          )}
+        </p>
+        <h3 className="mt-6 mb-2 font-semibold">
+          {tx("Any agent (recommended)", "Ямар ч агент (санал болгох)")}
+        </h3>
+        <p>
+          {tx(
+            "Run this in your project. It asks which agents you use and copies the skill to each one's folder. Add -g to install it for all your projects.",
+            "Төсөл дотроо ажиллуулна. Аль агентуудыг ашигладгийг асуугаад skill-ийг тус бүрийн хавтас руу хуулна. Бүх төсөлд суулгах бол -g нэмнэ.",
+          )}
+        </p>
+        <CodeBlock code="npx skills add Shinebayr2005/sabled --skill sabled-ui" language="bash" />
+        <h3 className="mt-6 mb-2 font-semibold">
+          {tx("Claude Code plugin", "Claude Code plugin")}
+        </h3>
+        <p>
+          {tx(
+            "Inside Claude Code, add the marketplace once and install the plugin. Updates arrive with /plugin marketplace update.",
+            "Claude Code дотор marketplace-ийг нэг удаа нэмээд plugin-ийг суулгана. Шинэчлэлийг /plugin marketplace update-аар авна.",
+          )}
+        </p>
+        <CodeBlock
+          code={"/plugin marketplace add Shinebayr2005/sabled\n/plugin install sabled-ui@sabled"}
+          language="bash"
+        />
+        <h3 className="mt-6 mb-2 font-semibold">
+          {tx("Manual or offline", "Гараар эсвэл интернэтгүй")}
+        </h3>
+        <p>
+          {tx(
+            "Download the ZIP and extract the sabled-ui folder into your project: .claude/skills/ for Claude Code, .agents/skills/ for Codex and OpenCode. OpenCode also reads .claude/skills/.",
+            "ZIP-ийг татаад sabled-ui хавтсыг төсөлдөө задална: Claude Code-д .claude/skills/, Codex болон OpenCode-д .agents/skills/. OpenCode .claude/skills/-ийг ч уншина.",
           )}
         </p>
         <div className="flex flex-wrap items-center gap-4 my-4">
@@ -43,14 +75,14 @@ const Installation = () => {
         </div>
         <p>
           {tx(
-            "Extract the sabled-ui folder into .agents/skills/ in your project. Start a new Codex session and try this prompt.",
-            "Архивын sabled-ui хавтсыг төслийн .agents/skills/ дотор задална. Codex-ийн шинэ сесс нээгээд дараах хүсэлтийг туршаарай.",
+            "Start a new agent session and try a prompt. Codex can call it with $sabled-ui, Claude Code with /sabled-ui (/sabled-ui:sabled-ui from the plugin); every agent also picks it up when you mention Sabled.",
+            "Агентын шинэ сесс нээгээд хүсэлт туршаарай. Codex-д $sabled-ui, Claude Code-д /sabled-ui (plugin-оор суулгасан бол /sabled-ui:sabled-ui) гэж дуудна; Sabled гэж дурдахад бүх агент автоматаар ашиглана.",
           )}
         </p>
         <CodeBlock
           code={tx(
-            "$sabled-ui Build a searchable city selector with keyboard support.",
-            "$sabled-ui Гараар удирдах боломжтой, хайлттай хот сонгох талбар хий.",
+            "Use the sabled-ui skill to build a searchable city selector with keyboard support.",
+            "sabled-ui skill ашиглан гараар удирдах боломжтой, хайлттай хот сонгох талбар хий.",
           )}
         />
       </Section>
