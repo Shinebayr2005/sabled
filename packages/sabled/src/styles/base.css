@@ -105,6 +105,9 @@
  * meaning) and a few components fine-tune this in their own styles.css.
  */
 @media (prefers-reduced-motion: reduce) {
+  .sb-press.sb-press:active {
+    scale: none !important;
+  }
   .sb,
   .sb *:not(.animate-spin, [role="status"] *) {
     animation-duration: 0.01ms !important;

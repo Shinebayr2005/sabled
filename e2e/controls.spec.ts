@@ -32,6 +32,11 @@ for (const theme of ["light", "dark"]) {
     await expect(toggle).toBeFocused();
     await page.keyboard.press("Space");
     await expect(toggle).toHaveAttribute("aria-pressed", "false");
+    await page.mouse.move(0, 0);
+    await expect(controls).toHaveScreenshot("keyboard-selection-" + theme + ".png", {
+      animations: "disabled",
+      maxDiffPixels: 30,
+    });
   });
 }
 
@@ -48,11 +53,29 @@ test("search button responds to hover and press, then returns to rest", async ({
   await expect(search).toHaveCSS("scale", "none");
 });
 
+test("reduced motion leaves the search target steady while held", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/plain.html?controls");
+  const search = page.getByRole("button", { name: "Search", exact: true }).first();
+  await search.hover();
+  await page.mouse.down();
+  await expect(search).toHaveCSS("scale", "none");
+  await page.mouse.up();
+});
+
 test.describe("small touch screens", () => {
   test.use({ viewport: { width: 320, height: 640 }, hasTouch: true, reducedMotion: "reduce" });
   for (const theme of ["light", "dark"]) {
     test("touch controls and wide lists fit in " + theme, async ({ page }) => {
       await page.goto("/plain.html?controls&" + theme);
+      const controls = page.getByRole("region", { name: "Controls" });
+      const favorite = controls.getByRole("button", { name: "Favorite" });
+      await favorite.tap();
+      await expect(favorite).toHaveAttribute("aria-pressed", "false");
+      await expect(controls).toHaveScreenshot("touch-selection-" + theme + ".png", {
+        animations: "disabled",
+        maxDiffPixels: 30,
+      });
       const fields = page.getByRole("region", { name: "Touch fields" });
       const clear = fields.getByRole("button", { name: "Clear", exact: true });
       const calendar = fields.getByRole("button", { name: "Clear date" });
