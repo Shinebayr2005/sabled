@@ -24,3 +24,5 @@ next-env.d.ts
 examples/*/package-lock.json
 examples/*/dist/
 *.tgz
+
+apps/docs/public/downloads/

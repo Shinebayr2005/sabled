@@ -32,6 +32,8 @@ Try [order approval](apps/docs/src/components/OrderQueue.tsx) at
 
 ## Using Sabled with an AI assistant
 
+[Download the free offline skill](https://sabled.vercel.app/downloads/sabled-ui.zip) ([SHA-256](https://sabled.vercel.app/downloads/sabled-ui.zip.sha256)). Extract the sabled-ui folder into your project?s .agents/skills/ directory. Start a new Codex session and ask $sabled-ui to build a form. See the [installation guide](https://sabled.vercel.app/installation).
+
 Start with the [component index](https://sabled.vercel.app/llms.txt).
 Each component has a JSON file, such as [Select](https://sabled.vercel.app/api/Select.json),
 with a version, import, props, callbacks and a standalone TSX example.

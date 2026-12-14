@@ -18,6 +18,43 @@ const Installation = () => {
         <CodeBlock code="npm install sabled" language="bash" />
       </Section>
 
+      <Section title="Sabled AI skill">
+        <p>
+          {tx(
+            "Download the free skill for Codex. It includes the component reference, TSX examples and interaction recipes. No account is required.",
+            "Codex-д зориулсан үнэгүй skill татаж аваарай. Компонентын лавлах, TSX жишээ, хэрэглэгчийн үйлдлийг шалгах заавартай. Бүртгэл шаардахгүй.",
+          )}
+        </p>
+        <div className="flex flex-wrap items-center gap-4 my-4">
+          <a
+            className="sb sb-press inline-flex items-center rounded-lg bg-ink px-4 py-2 text-canvas hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2"
+            href="/downloads/sabled-ui.zip"
+            download
+          >
+            {tx("Download skill (.zip)", "Skill татах (.zip)")}
+          </a>
+          <a
+            className="text-accent-ink underline hover:opacity-80 transition-opacity motion-reduce:transition-none"
+            href="/downloads/sabled-ui.zip.sha256"
+            download
+          >
+            SHA-256
+          </a>
+        </div>
+        <p>
+          {tx(
+            "Extract the sabled-ui folder into .agents/skills/ in your project. Start a new Codex session and try this prompt.",
+            "Архивын sabled-ui хавтсыг төслийн .agents/skills/ дотор задална. Codex-ийн шинэ сесс нээгээд дараах хүсэлтийг туршаарай.",
+          )}
+        </p>
+        <CodeBlock
+          code={tx(
+            "$sabled-ui Build a searchable city selector with keyboard support.",
+            "$sabled-ui Гараар удирдах боломжтой, хайлттай хот сонгох талбар хий.",
+          )}
+        />
+      </Section>
+
       <Section title="Install via yarn">
         <CodeBlock code="yarn add sabled" language="bash" />
       </Section>

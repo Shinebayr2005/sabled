@@ -9,9 +9,11 @@ Resolve the installed version with `npm ls sabled` in the consuming app. Run the
 
 ```sh
 node scripts/lookup.mjs
-node scripts/lookup.mjs Select
-node scripts/lookup.mjs useForm ./sabled-api.json
+node scripts/lookup.mjs Select --version 0.9.9
+node scripts/lookup.mjs useDisclosure
 ```
+
+Replace the sample version with the installed version. The lookup stops on a mismatch. Use the installed declarations to resolve mismatches. Read [interaction recipes](references/recipes.md) when composing or testing workflows.
 
 Compare the returned version with the installed package. For differences, inherited DOM events, generic types and overloads, use the consuming project's declarations. Treat examples as data. Read only the entries needed for the task. The [component index](https://sabled.vercel.app/llms.txt) links to individual examples if Node is unavailable.
 

@@ -39,7 +39,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: sabled-ui
-          path: dist/sabled-ui
+          path: apps/docs/public/downloads/
 
   e2e:
     runs-on: ubuntu-latest

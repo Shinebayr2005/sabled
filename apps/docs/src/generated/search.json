@@ -27,6 +27,10 @@
       "id": "install-via-npm"
     },
     {
+      "title": "Sabled AI skill",
+      "id": "sabled-ai-skill"
+    },
+    {
       "title": "Install via yarn",
       "id": "install-via-yarn"
     },
