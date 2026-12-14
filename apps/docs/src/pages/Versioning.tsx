@@ -1,4 +1,4 @@
-import { Callout, Section } from "../components/DocComponents";
+import { Callout, CodeBlock, Section } from "../components/DocComponents";
 import { useTx } from "../i18n";
 
 const code = (text: string) => <code className="prose-code">{text}</code>;
@@ -27,6 +27,114 @@ const CSS_VARS: [string, string, string][] = [
     "Шилжилт болон дарах хөдөлгөөний хугацаа",
   ],
   ["--sb-focus-color", "Focus outline color", "Фокусын хүрээний өнгө"],
+  ["--sb-motion-easing", "Transition timing curve", "Шилжилтийн хурдны муруй"],
+];
+
+const BOOLEANS: [string, string, string[]][] = [
+  [
+    "isDisabled",
+    "disabled",
+    [
+      "Accordion",
+      "Avatar",
+      "Button",
+      "ButtonGroup",
+      "Calendar",
+      "Card",
+      "Checkbox",
+      "CheckboxGroup",
+      "Chip",
+      "DatePicker",
+      "Dropdown",
+      "Input",
+      "NumberInput",
+      "Pagination",
+      "Popover",
+      "Progress",
+      "Radio",
+      "RadioGroup",
+      "Select",
+      "Slider",
+      "Switch",
+      "Tabs",
+      "Textarea",
+      "Tooltip",
+      "Upload",
+    ],
+  ],
+  ["isOpen", "open", ["DatePicker", "Drawer", "Dropdown", "Modal", "Popover", "Tooltip"]],
+  [
+    "isInvalid",
+    "invalid",
+    [
+      "Checkbox",
+      "CheckboxGroup",
+      "DatePicker",
+      "Input",
+      "NumberInput",
+      "RadioGroup",
+      "Select",
+      "Textarea",
+    ],
+  ],
+  [
+    "isRequired",
+    "required",
+    ["CheckboxGroup", "DatePicker", "Input", "NumberInput", "RadioGroup", "Select", "Textarea"],
+  ],
+  ["isReadOnly", "readOnly", ["Input", "NumberInput", "Textarea"]],
+  ["isClearable", "clearable", ["DatePicker", "Input", "Textarea"]],
+  ["isLoading", "loading", ["Button", "Card", "Switch", "Table"]],
+  ["isCompact", "compact", ["Accordion", "Pagination", "Table"]],
+  ["isStriped", "striped", ["Progress", "Table"]],
+  ["isIndeterminate", "indeterminate", ["Progress"]],
+  ["isIconOnly", "iconOnly", ["Button"]],
+  ["isAttached", "attached", ["ButtonGroup"]],
+  ["isBordered", "bordered", ["Avatar"]],
+  ["isGrid", "grid", ["AvatarGroup"]],
+  ["isDot", "dot", ["Badge"]],
+  ["isOneChar", "oneChar", ["Badge"]],
+  ["isInvisible", "invisible", ["Badge"]],
+  ["isClosable", "closable", ["Alert"]],
+  ["isVisible", "visible", ["Alert"]],
+  ["isBlurred", "blurred", ["Card"]],
+  ["isFooterBlurred", "footerBlurred", ["Card"]],
+  ["isHoverable", "hoverable", ["Card"]],
+  ["isPressable", "pressable", ["Card"]],
+  ["isLoaded", "loaded", ["Skeleton"]],
+];
+
+/** Other renamed props: component, old, new. */
+const PROPS: [string, string, string][] = [
+  ["Checkbox, Select", "helperText", "description"],
+  ["Checkbox, Select", "errorText", "errorMessage"],
+  ["Checkbox, Select", "error", "invalid"],
+  ["Switch", "isSelected", "checked"],
+  ["Switch", "defaultSelected", "defaultChecked"],
+  ["Table", "isHeaderSticky", "stickyHeader"],
+  ["message", "rounded", "radius"],
+  ["message", "bordered", 'variant="outlined"'],
+  ["Skeleton", "circle", 'radius="full" + a square size'],
+  ["Sparkline", "area={false}", 'variant="line"'],
+];
+
+/** Renamed prop values: components, prop, old, new. */
+const VALUES: [string, string, string, string][] = [
+  ["Size aliases", "size", "small · medium · large · xlarge", "sm · md · lg · xl"],
+  [
+    "Accordion, Alert, Badge, Button, ButtonGroup, Card, Chip, Pagination, Progress, Tabs, Tooltip, confirm",
+    "variant",
+    "bordered",
+    "outlined",
+  ],
+  [
+    "Input, SearchInput, Textarea, NumberInput, DatePicker",
+    "variant",
+    "flat · bordered",
+    "filled · outlined",
+  ],
+  ["Radio, RadioGroup", "variant", "bordered · soft · outline-filled", "outlined · light · solid"],
+  ["Select", "variant", "standard · ghost", "underlined · borderless"],
 ];
 
 /** Strings render as code; arrays (component lists) as plain muted text. */
@@ -65,7 +173,13 @@ const Versioning = () => {
   const tx = useTx();
   return (
     <div>
-      <Section title={tx("Semantic versioning", "Semantic versioning")}>
+      <Section title={tx("Semantic versioning", "Хувилбарын дугаарлалт")}>
+        <p className="mb-4">
+          {tx(
+            "No breaking changes in 1.x. Existing code must continue to work across minor and patch upgrades.",
+            "1.x цувралд өмнөх кодын нийцлийг алдагдуулах өөрчлөлт хийхгүй. Minor болон patch шинэчлэлтийн дараа одоогийн код хэвийн ажиллана.",
+          )}
+        </p>
         <p className="mb-4">
           {tx(
             "From 1.0, Sabled UI follows semantic versioning. A patch release fixes bugs without changing the API. A minor release adds components, props or values. Only a major release removes or renames anything.",
@@ -135,6 +249,56 @@ const Versioning = () => {
             "Бүх prop, төрөл, экспортыг нэг snapshot-д бүртгэж, өөрчлөлт бүрийг CI шалгадаг. Тиймээс API-ийн өөрчлөлт хянагдахгүйгээр гарахгүй.",
           )}
         </p>
+      </Section>
+      <Section title="0.9 → 1.0">
+        <p className="mb-4">
+          {tx(
+            "No mandatory renames are planned for 0.9 users. Keep onChange or onValueChange where both are supported. Pass one handler per action. Check TypeScript, SSR, keyboard focus and custom themes before upgrading.",
+            "0.9 хувилбарын хэрэглэгчдэд заавал солих нэр одоогоор байхгүй. onChange болон onValueChange хоёуланг дэмждэг үед нэг үйлдэлд нэг callback ашиглаарай. Шилжихийн өмнө TypeScript, SSR, гарын фокус болон өөрийн загварыг шалгана.",
+          )}
+        </p>
+        <CodeBlock
+          code={`import { Select } from "sabled";
+
+export function Country() {
+  return (
+    <Select
+      native
+      label="Country"
+      options={[{ value: "MN", label: "Mongolia" }]}
+      defaultValue="MN"
+      onValueChange={(value) => console.log(value)}
+    />
+  );
+}`}
+        />
+        <a
+          className="text-accent-ink underline"
+          href="https://github.com/Shinebayr2005/sabled/blob/main/packages/sabled/API.md"
+        >
+          {tx("All exports, types and CSS variables", "Бүх экспорт, төрөл болон CSS хувьсагч")}
+        </a>
+      </Section>
+      <Section title={tx("Earlier 0.x names", "Өмнөх 0.x хувилбарын нэршлүүд")}>
+        <p className="mb-4">
+          {tx(
+            "These legacy aliases were already removed before 0.9. Only apply a mapping to the listed components and supported sizes.",
+            "Эдгээр хуучин нэрийг 0.9-өөс өмнө хассан. Зөвхөн хүснэгтэд заасан компонент болон дэмждэг хэмжээнд тохирох нэрийг солино.",
+          )}
+        </p>
+        <Table
+          head={[tx("Component", "Компонент"), tx("Old", "Хуучин"), tx("Current", "Одоогийн")]}
+          rows={[
+            [["Select"], "NativeSelect", "Select native"],
+            ...BOOLEANS.map(([old, current, names]) => [names, old, current]),
+            ...PROPS.map(([name, old, current]) => [[name], old, current]),
+            ...VALUES.map(([name, prop, old, current]) => [
+              [name],
+              prop + " = " + old,
+              prop + " = " + current,
+            ]),
+          ]}
+        />
       </Section>
     </div>
   );

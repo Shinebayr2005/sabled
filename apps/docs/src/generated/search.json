@@ -99,7 +99,12 @@
       "id": "dark-mode"
     }
   ],
-  "versioning": [],
+  "versioning": [
+    {
+      "title": "0.9 → 1.0",
+      "id": "0-9-1-0"
+    }
+  ],
   "accordion": [
     {
       "title": "Playground",
