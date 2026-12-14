@@ -1,3 +1,4 @@
+import "./api-inventory.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 const api = JSON.parse(readFileSync("apps/docs/public/sabled-api.json", "utf8"));
 const path = "packages/sabled/public-api.txt";

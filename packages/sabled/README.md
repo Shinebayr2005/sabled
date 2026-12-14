@@ -8,7 +8,9 @@
 
 [Documentation](https://sabled.vercel.app/docs) · [Components](https://sabled.vercel.app/components/button) · [Монгол заавар](https://sabled.vercel.app/mn/docs)
 
-A modern React component library designed for practical, accessible, and beautiful user interfaces. Built with TailwindCSS and TypeScript, Sabled offers zero-setup APIs for Confirm dialogs and Message notifications, making it easy to create production-ready UIs with minimal configuration.
+Zero-setup React UI library with 100+ TypeScript components, accessible controls, charts and dark mode. No provider or manual CSS import required.
+
+[Versioning and migration](https://sabled.vercel.app/versioning) | [Public API inventory](https://github.com/Shinebayr2005/sabled/blob/main/packages/sabled/API.md)
 
 ## Using Sabled with an AI assistant
 

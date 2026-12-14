@@ -1,7 +1,7 @@
 {
   "name": "sabled",
   "version": "0.9.10",
-  "description": "A modern, comprehensive React UI component library with beautiful designs and enhanced components. Features advanced Tooltip with smart positioning, Select/Input improvements, Message animations, and more. Built with TailwindCSS and TypeScript for maximum customization and developer experience.",
+  "description": "Zero-setup React UI library with 100+ TypeScript components, accessible controls, charts and dark mode. No provider or manual CSS import required.",
   "main": "dist/index.cjs.js",
   "module": "dist/esm/index.js",
   "types": "dist/esm/index.d.ts",
@@ -31,6 +31,7 @@
     "dist",
     "bin",
     "skill",
+    "API.md",
     "CHANGELOG.md"
   ],
   "scripts": {
