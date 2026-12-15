@@ -160,23 +160,17 @@ export default function App() {
       <Section title="Server rendering (Next.js)">
         <p className="text-ink-muted mb-4">
           {tx(
-            <>
-              Components work in the App Router as they are (every module is marked{" "}
-              {code('"use client"')}). Styles are injected in the browser, so the server HTML
-              arrives unstyled for a moment. To put the styles in the server HTML, import the static
-              stylesheet once in your root layout; sabled then skips its runtime injection.
-            </>,
-            <>
-              Компонентууд App Router дээр шууд ажиллана (модуль бүр {code('"use client"')} гэж
-              тэмдэглэгдсэн). Хөтөч загварыг ачаалж амжаагүй үед серверээс ирсэн хуудас хэсэг зуур
-              загваргүй харагдаж болно. Үүнээс сэргийлэхийн тулд үндсэн layout файлдаа доорх CSS-ийг
-              нэг удаа импортлоорой. Sabled UI загварыг давхар ачаалахгүй.
-            </>,
+            "Import components directly. Next.js App Router loads their styles before hydration. Remove any previous sabled/styles.css import from your layout to avoid duplicate CSS.",
+            "Компонентоо шууд импортлоорой. Next.js App Router нь JavaScript ажиллахаас өмнө загварыг ачаална. Өмнө нь layout файлдаа sabled/styles.css импортолсон бол CSS давхардахаас сэргийлж тэр мөрийг хасаарай.",
           )}
         </p>
         <CodeBlock
-          code={`// app/layout.tsx
-import "sabled/styles.css";`}
+          code={`// app/page.tsx
+import { Button } from "sabled";
+
+export default function Page() {
+  return <Button color="primary">Save</Button>;
+}`}
         />
       </Section>
 

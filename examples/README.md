@@ -2,7 +2,7 @@
 
 Real apps that install **sabled from npm** (not the workspace), to check the
 published package the way users get it: build, SSR, tree-shaking, CSS
-injection and dark mode.
+loading and dark mode.
 
 They are not part of the npm workspaces on purpose. To try the local build
 before publishing, install a tarball instead: `npm pack -w sabled` at the

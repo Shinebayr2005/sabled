@@ -99,7 +99,7 @@ setTheme({ mode: "dark", target: panelElement }); // just one subtree
 resetTheme();
 ```
 
-sabled only styles its own elements: the injected stylesheet does not reset your page.
+sabled only styles its own elements: the stylesheet does not reset your page.
 
 ## Async confirm and messages
 
@@ -125,18 +125,13 @@ message.update(id, { type: "success", text: "Uploaded" });
 
 ## Server rendering (Next.js)
 
-No setup needed here either: components work in the App Router as they are (every module is marked `"use client"`) and inject their own styles in the browser.
+Import components directly in the Next.js App Router. The browser build includes static CSS dependencies so Next.js can link styles before hydration. No provider or CSS import is required. The production example tests this with JavaScript disabled.
 
-Optional: server-rendered HTML shows unstyled for a moment until the JavaScript loads. If you want the first paint styled too, import the static stylesheet once and sabled skips its runtime injection:
-
-```tsx
-// app/layout.tsx
-import "sabled/styles.css";
-```
+If you previously imported `sabled/styles.css` in your layout, remove that import to avoid shipping overlapping styles. The full stylesheet remains available for custom SSR pipelines. Plain Node ESM and CommonJS continue to work without a CSS loader.
 
 ## Bundle size
 
-The ESM build has one file per component, and each component injects only its own CSS (plus a small shared base once). `import { Button } from "sabled"` ships about 5.4 kB (brotli) including styles. Styles target browsers with `color-mix()` and `@property` support (2023+).
+The ESM build has one file per component, and each component imports only its own CSS (plus a small shared base once). `import { Button } from "sabled"` ships about 5.4 kB (brotli) including styles. Styles target browsers with `color-mix()` and `@property` support (2023+).
 
 ## Message Variants
 

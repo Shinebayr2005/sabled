@@ -171,7 +171,7 @@ const Theming = () => {
   }, [options]);
 
   const code = `import { setTheme } from "sabled";\n\nsetTheme(${JSON.stringify(options, null, 2)});`;
-  const css = `/* Load after sabled/styles.css. Set <html data-theme="${mode}">. */
+  const css = `/* Set <html data-theme="${mode}">. */
 :root {
   color-scheme: ${mode};
 ${Object.entries(themeVariables(options))
