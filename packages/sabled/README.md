@@ -27,6 +27,36 @@ npx sabled skill doctor --json
 
 The CLI reads package metadata and the offline reference without executing app config. Use the nearest app folder in a monorepo. Choose agents with `--agent claude,codex,cursor,opencode,copilot,gemini,windsurf,devin`. Claude uses .claude/skills and the other targets share .agents/skills. Doctor checks local copies and versions. It exits nonzero for missing, stale or edited skills. Use the same agent selection for installation and diagnosis. Review edited or pre-0.9.14 folders before using `--force`, which saves a backup outside the skills directory.
 
+### Local MCP server (0.9.15+)
+
+Run the stdio server from the app containing your installed Sabled package. The client starts the process. A terminal running it directly waits for JSON-RPC input. For clients with an `mcpServers` configuration, merge this entry with existing servers:
+
+```json
+{
+  "mcpServers": {
+    "sabled": {
+      "command": "node",
+      "args": ["./node_modules/sabled/bin/sabled.mjs", "mcp"]
+    }
+  }
+}
+```
+
+For Codex, add this entry to your MCP configuration:
+
+```toml
+[mcp_servers.sabled]
+command = "node"
+args = ["./node_modules/sabled/bin/sabled.mjs", "mcp"]
+```
+
+Use an absolute path to the installed CLI if the package is hoisted. Keep the working directory set to the consuming app. Restart the client after upgrading. No API key, network access or file writes are needed by the server.
+
+1. Call `sabled_info` with `{}` to check the project and installed version.
+2. Call `sabled_search` with `{"query":"захиалга батлах"}` or `{"query":"data table"}`.
+3. Call `sabled_api` with `{"name":"DataTable"}`, then query related types such as `DataQuery`. If the reference differs from the installed version, reinstall the matching package.
+4. Call `sabled_check_props` with `{"name":"DataTable","props":["columns","loadpage"]}`. The report flags missing `loadPage` and suggests the correct casing. Unlisted HTML attributes may still be forwarded. Check values, spreads and conditional requirements with TypeScript.
+
 Start with the [component index](https://sabled.vercel.app/llms.txt).
 Each component has a JSON file, such as [Select](https://sabled.vercel.app/api/Select.json),
 with a version, import, props, callbacks and a standalone TSX example.

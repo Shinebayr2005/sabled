@@ -6,6 +6,8 @@ license: MIT
 
 # Sabled
 
+With Sabled MCP (0.9.15+), call sabled_info in the target app, then sabled_search with an English or Mongolian query. Pass an exact result name to sabled_api. Follow relatedTypes with sabled_api and check JSX keys with sabled_check_props before running TypeScript. Unlisted forwarded attributes may be valid. On VERSION_MISMATCH, resolve the installed version before suggesting code. Fall back to the local CLI if MCP is unavailable.
+
 Sabled is a React 18/19 component library: 180+ components and 25+ hooks, typed, tree-shakeable, with styles that load themselves. This skill ships an offline API reference and a lookup script. Trust the reference over memory: prop names differ from other libraries.
 
 ## 1. Look up before writing

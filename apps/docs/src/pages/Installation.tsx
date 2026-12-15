@@ -52,6 +52,20 @@ npx sabled api DataTable --json
 npx sabled search "${tx("order approval", "захиалга батлах")}" --json`}
           language="bash"
         />
+        <h3 className="mt-6 mb-2 font-semibold">{tx("Local MCP server", "Локал MCP сервер")}</h3>
+        <p>
+          {tx(
+            "From your app directory, configure a stdio client to launch the command below with Sabled 0.9.15+. The server only reads local metadata and API references.",
+            "Sabled 0.9.15 ба түүнээс хойших хувилбарт stdio клиентээ төслийн хавтсаас дараах командыг ажиллуулахаар тохируулна. Сервер зөвхөн локал төслийн мэдээлэл болон API лавлахыг уншина.",
+          )}
+        </p>
+        <CodeBlock code="npx --no-install sabled mcp" language="bash" />
+        <p>
+          {tx(
+            "Use sabled_info, sabled_search and sabled_api before writing JSX. Use sabled_check_props for declared names and TypeScript for values.",
+            "JSX бичихийн өмнө sabled_info, sabled_search, sabled_api ашиглана. Prop нэрийг sabled_check_props, утгын төрлийг TypeScript-ээр шалгана.",
+          )}
+        </p>
         <h3 className="mt-6 mb-2 font-semibold">{tx("With the skills CLI", "skills CLI-аар")}</h3>
         <p>
           {tx(
