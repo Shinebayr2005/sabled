@@ -26,7 +26,8 @@
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "changeset publish",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "bench:table": "node apps/docs/scripts/bench-data-table.mjs"
   },
   "engines": {
     "node": ">=20"
