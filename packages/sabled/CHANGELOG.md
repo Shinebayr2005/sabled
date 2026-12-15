@@ -1,5 +1,11 @@
 # sabled
 
+## 0.9.14
+
+### Patch Changes
+
+- Add offline project inspection, API queries, bilingual search and skill diagnostics. Protect locally modified agent skills during updates. Guard confirmation against duplicate submissions and discard late form validation after reset or unmount. Escape dismisses an open Select before its parent dialog. Modal can reopen immediately after its exit.
+
 ## 0.9.13
 
 ### Patch Changes
