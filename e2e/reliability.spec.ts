@@ -2,6 +2,7 @@
 
 test.use({ reducedMotion: "reduce" });
 test.beforeEach(async ({ page }) => {
+  await page.route("**/__qa/status/*", (r) => r.fulfill({ json: { state: "missing" } }));
   await page.route("**/__qa/orders?*", (r) =>
     r.fulfill({ json: { rows: [{ id: "B24" }], total: 1 } }),
   );
@@ -15,12 +16,14 @@ test("rejects duplicate submissions and retains the draft across 422, 500 and co
   const input = page.getByRole("textbox", { name: "Order ID" });
   await input.fill("B24");
   const writes: string[] = [];
+  const keys: string[] = [];
   let release!: () => void;
   const first = new Promise<void>((r) => {
     release = r;
   });
   await page.route("**/__qa/save", async (route) => {
     writes.push(route.request().postDataJSON().id);
+    keys.push(route.request().headers()["idempotency-key"]);
     if (writes.length === 1) await first;
     if (writes.length === 3) return route.abort("connectionreset");
     await route.fulfill({ status: writes.length === 1 ? 422 : writes.length === 2 ? 500 : 200 });
@@ -37,6 +40,7 @@ test("rejects duplicate submissions and retains the draft across 422, 500 and co
   expect(writes).toHaveLength(1);
   release();
   await expect(page.getByText("Check order ID")).toBeVisible();
+  await expect(input).toBeFocused();
   await expect(input).toHaveValue("B24");
   await input.fill("B25");
   for (const count of [2, 3]) {
@@ -49,6 +53,36 @@ test("rejects duplicate submissions and retains the draft across 422, 500 and co
   await send.click();
   await expect(page.getByText("Saved")).toBeVisible();
   expect(writes).toEqual(["B24", "B25", "B25", "B25"]);
+  expect(keys[0]).toBeTruthy();
+  expect(keys[1]).not.toBe(keys[0]);
+  expect(keys.slice(1)).toEqual([keys[1], keys[1], keys[1]]);
+});
+
+test("reconciles a lost acknowledgement before retrying a committed order", async ({ page }) => {
+  const input = page.getByRole("textbox", { name: "Order ID" });
+  const send = page.getByRole("button", { name: "Send" });
+  const writes: string[] = [];
+  let checks = 0;
+  await page.route("**/__qa/save", (r) => {
+    writes.push(r.request().headers()["idempotency-key"]);
+    return r.abort("connectionreset");
+  });
+  await page.route("**/__qa/status/*", (r) => {
+    expect(r.request().url().split("/").at(-1)).toBe(writes[0]);
+    return r.fulfill({ json: { state: ++checks === 1 ? "pending" : "saved" } });
+  });
+  await input.fill("A1");
+  for (let n = 0; n < 2; n++) {
+    await send.click();
+    await expect.poll(() => checks).toBe(n);
+    await expect(page.getByRole("alert").filter({ hasText: "Try again" })).toBeVisible();
+    await expect(page.getByText("Saved", { exact: true })).toHaveCount(0);
+  }
+  await send.click();
+  await expect(page.getByText("Saved", { exact: true })).toBeVisible();
+  expect(writes).toHaveLength(1);
+  await input.fill("A2");
+  await expect(page.getByText("Saved", { exact: true })).toHaveCount(0);
 });
 
 test("aborts old page fetches, remounts and retries only the latest query", async ({ page }) => {

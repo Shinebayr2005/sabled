@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Button,
   DataTable,
@@ -21,17 +21,48 @@ async function loadPage(query: DataQuery, signal: AbortSignal) {
 export default function Reliability() {
   const [open, setOpen] = useState(false);
   const [error, setError] = useState("");
-  const [saved, setSaved] = useState(false);
+  const [saved, setSaved] = useState("");
+  const [draft, setDraft] = useState("");
+  const input = useRef<HTMLInputElement>(null);
+  const pending = useRef<{ body: string; key: string } | null>(null);
   const [mounted, setMounted] = useState(true);
   async function save(values: FormValues) {
     setError("");
+    setSaved("");
+    const body = JSON.stringify(values);
+    const id = String(values.id);
     try {
-      const response = await fetch("/__qa/save", { method: "POST", body: JSON.stringify(values) });
-      if (!response.ok) {
-        setError(response.status === 422 ? "Check order ID" : "Try again");
+      // A lost response does not tell the client whether the write committed.
+      if (pending.current) {
+        const status = await fetch("/__qa/status/" + pending.current.key, { cache: "no-store" });
+        if (!status.ok) throw Error();
+        const { state } = await status.json();
+        if (state === "saved") {
+          const same = pending.current.body === body;
+          pending.current = null;
+          if (same) {
+            setSaved(id);
+            return;
+          }
+        } else if (state !== "missing") throw Error();
+      }
+      if (pending.current?.body !== body) pending.current = { body, key: crypto.randomUUID() };
+      const response = await fetch("/__qa/save", {
+        method: "POST",
+        body,
+        headers: { "Content-Type": "application/json", "Idempotency-Key": pending.current.key },
+      });
+      if (response.status === 422) {
+        pending.current = null;
+        if (input.current?.value === id) {
+          setError("Check order ID");
+          input.current.focus();
+        }
         return;
       }
-      setSaved(true);
+      if (response.status !== 200) throw Error();
+      pending.current = null;
+      setSaved(id);
     } catch {
       setError("Try again");
     }
@@ -49,10 +80,24 @@ export default function Reliability() {
         />
       </Modal>
       <Form onSubmit={save}>
-        <Input name="id" label="Order ID" required invalid={!!error} errorMessage={error} />
+        <Input
+          ref={input}
+          name="id"
+          label="Order ID"
+          required
+          value={draft}
+          onChange={(event) => {
+            setDraft(event.target.value);
+            setError("");
+            setSaved("");
+          }}
+          invalid={error === "Check order ID"}
+          errorMessage={error === "Check order ID" ? error : undefined}
+        />
         <Button type="submit">Send</Button>
       </Form>
-      {saved && <span role="status">Saved</span>}
+      {error === "Try again" && <span role="alert">{error}</span>}
+      {saved && saved === draft && <span role="status">Saved</span>}
       <Button onClick={() => setMounted(!mounted)}>Toggle orders</Button>
       {mounted && (
         <DataTable
