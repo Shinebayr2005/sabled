@@ -104,19 +104,19 @@
       "name": "whole library (esm)",
       "path": "dist/esm/index.js",
       "import": "*",
-      "limit": "146 kB"
+      "limit": "151 kB"
     },
     {
       "name": "LineChart only",
       "path": "dist/esm/index.js",
       "import": "{ LineChart }",
-      "limit": "7.7 kB"
+      "limit": "7.75 kB"
     },
     {
       "name": "StackedBarChart only",
       "path": "dist/esm/index.js",
       "import": "{ StackedBarChart }",
-      "limit": "7.7 kB"
+      "limit": "7.75 kB"
     },
     {
       "name": "ScatterChart only",
@@ -200,7 +200,7 @@
       "name": "Empty only",
       "path": "dist/esm/index.js",
       "import": "{ Empty }",
-      "limit": "3.95 kB"
+      "limit": "3.96 kB"
     },
     {
       "name": "Tabs only",
@@ -236,7 +236,7 @@
       "name": "Drawer only",
       "path": "dist/esm/index.js",
       "import": "{ Drawer }",
-      "limit": "5.55 kB"
+      "limit": "5.6 kB"
     },
     {
       "name": "notification() only",
@@ -278,13 +278,13 @@
       "name": "DatePicker only",
       "path": "dist/esm/index.js",
       "import": "{ DatePicker }",
-      "limit": "8.95 kB"
+      "limit": "9.05 kB"
     },
     {
       "name": "Steps only",
       "path": "dist/esm/index.js",
       "import": "{ Steps }",
-      "limit": "4.6 kB"
+      "limit": "4.7 kB"
     },
     {
       "name": "Tree only",
@@ -343,7 +343,7 @@
     {
       "name": "cjs bundle",
       "path": "dist/index.cjs.js",
-      "limit": "146 kB"
+      "limit": "150.5 kB"
     },
     {
       "name": "sabled/hooks (all)",

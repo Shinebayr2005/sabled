@@ -22,7 +22,7 @@
     "format:check": "prettier --check .",
     "typecheck": "npm run typecheck -w sabled",
     "test": "npm run test -w sabled",
-    "size": "npm run size -w sabled",
+    "size": "npm run size -w sabled && node apps/docs/scripts/check-browser-size.mjs",
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "changeset publish",
