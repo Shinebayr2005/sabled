@@ -81,6 +81,7 @@ const Confirm: React.FC<ConfirmProps> = ({
     return () => cancelAnimationFrame(frame);
   }, []);
 
+  const pending = useRef(false);
   const closingRef = useRef(false);
   const close = (confirmed: boolean) => {
     if (closingRef.current) return;
@@ -91,26 +92,32 @@ const Confirm: React.FC<ConfirmProps> = ({
   };
 
   const cancel = () => {
-    if (loading || closingRef.current) return;
+    if (pending.current || closingRef.current) return;
     onCancel?.();
     close(false);
   };
 
   const confirm = async () => {
-    if (loading || closingRef.current) return;
-    const result = onConfirm?.();
-    if (result && typeof (result as Promise<unknown>).then === "function") {
-      setLoading(true);
-      try {
-        await result;
-      } catch {
-        // Rejected: stay open so the user can retry or cancel.
-        setLoading(false);
-        return;
+    if (pending.current || closingRef.current) return;
+    // Block re-entry even before React commits the disabled button.
+    pending.current = true;
+    try {
+      const result = onConfirm?.();
+      if (result && typeof (result as Promise<unknown>).then === "function") {
+        setLoading(true);
+        try {
+          await result;
+        } catch {
+          // Keep the dialog open for retry.
+          return;
+        } finally {
+          setLoading(false);
+        }
       }
-      setLoading(false);
+      close(true);
+    } finally {
+      pending.current = false;
     }
-    close(true);
   };
 
   // Handle escape key press

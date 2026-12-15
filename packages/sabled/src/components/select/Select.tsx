@@ -349,6 +349,8 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
           }
           break;
         case "Escape":
+          // Only the topmost open surface should consume this key.
+          if (isOpen) e.preventDefault();
           setIsOpen(false);
           setSearchTerm("");
           break;

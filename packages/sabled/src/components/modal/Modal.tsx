@@ -1,9 +1,19 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React, { forwardRef, useImperativeHandle, useEffect, useId, useRef, useState } from "react";
+import React, {
+  forwardRef,
+  useImperativeHandle,
+  useEffect,
+  useLayoutEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import { toLegacySize } from "../../utils/props";
 import { useDialog } from "../../hooks/useDialog";
 import { useLatest } from "../../hooks/useLatest";
+
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 /** Inner parts of Modal that `classNames` can style. */
 export type ModalSlot =
@@ -63,8 +73,8 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
   const { mounted, shown } = useDialog(modalRef, active, 200, closeOnEscape, requestClose);
   const isAnimating = !shown;
   const latest = useLatest(onClose);
-  // Preserve the existing callback timing and cancel stale requests on a parent close.
-  useEffect(() => {
+  // Commit the parent close before focus returns and a new activation can race it.
+  useIsomorphicLayoutEffect(() => {
     if (requested && isOpen && !mounted) latest.current();
   }, [requested, isOpen, mounted, latest]);
   const sizeClasses = {

@@ -83,12 +83,14 @@ const Form = forwardRef<HTMLFormElement, FormProps>(
         target?.focus();
       });
 
+    const revision = useRef(0);
     const submitting = useRef(false);
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault();
       const form = e.currentTarget;
       if (submitting.current) return;
       submitting.current = true;
+      const started = revision.current;
       try {
         // the browser's own checks, shown as sabled messages instead of bubbles
         const found: FormErrors = {};
@@ -101,7 +103,10 @@ const Form = forwardRef<HTMLFormElement, FormProps>(
         const values = valuesOf(form);
         if (!firstError(found) && validate) {
           setSubmitting(true);
-          Object.assign(found, (await validate(values)) ?? {});
+          const errors = await validate(values);
+          // An obsolete validation must never submit a reset or unmounted form.
+          if (formRef.current !== form || started !== revision.current) return;
+          Object.assign(found, errors ?? {});
         }
 
         setErrors(found);
@@ -129,6 +134,7 @@ const Form = forwardRef<HTMLFormElement, FormProps>(
           aria-busy={isSubmitting || undefined}
           onSubmit={handleSubmit}
           onReset={(e) => {
+            revision.current++;
             setErrors({});
             setCleared(new Set(Object.keys(validationErrors ?? {})));
             onReset?.(e);
