@@ -14,6 +14,19 @@ Zero-setup React UI library with 100+ TypeScript components, accessible controls
 
 ## Using Sabled with an AI assistant
 
+After installing sabled, run these commands from the consuming app.
+
+```sh
+npx sabled info --json
+npx sabled api DataTable --json
+npx sabled search "order approval" --json
+npx sabled skill --dry-run
+npx sabled skill
+npx sabled skill doctor --json
+```
+
+The CLI reads package metadata and the offline reference without executing app config. Use the nearest app folder in a monorepo. Choose agents with `--agent claude,codex,cursor,opencode,copilot,gemini,windsurf,devin`. Claude uses .claude/skills and the other targets share .agents/skills. Doctor checks local copies and versions. It exits nonzero for missing, stale or edited skills. Use the same agent selection for installation and diagnosis. Review edited or pre-0.9.14 folders before using `--force`, which saves a backup outside the skills directory.
+
 Start with the [component index](https://sabled.vercel.app/llms.txt).
 Each component has a JSON file, such as [Select](https://sabled.vercel.app/api/Select.json),
 with a version, import, props, callbacks and a standalone TSX example.

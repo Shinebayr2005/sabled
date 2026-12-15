@@ -1,6 +1,6 @@
 ---
 name: sabled
-description: Build, review or migrate React and TypeScript UIs with the sabled npm package (forms, inputs, selects, date pickers, data tables, charts, modals, drawers, toasts, themes, hooks). Use when the project depends on sabled, the user mentions Sabled or Sabled UI, or asks which Sabled component, prop or callback to use.
+description: Use for Sabled UI tasks (хүснэгт, бүртгэлийн форм, сонголт, баталгаажуулалт). Skip backend-only work and tasks explicitly limited to another UI kit. Build, review or migrate React and TypeScript UIs with the sabled npm package (forms, inputs, selects, date pickers, data tables, charts, modals, drawers, toasts, themes, hooks). Use when the project depends on sabled, the user mentions Sabled or Sabled UI, or asks which Sabled component, prop or callback to use.
 license: MIT
 ---
 
@@ -10,7 +10,9 @@ Sabled is a React 18/19 component library: 180+ components and 25+ hooks, typed,
 
 ## 1. Look up before writing
 
-Run the script from the app's root (so it can find the installed version), using this skill's folder as the path:
+For sabled 0.9.14+ use the installed CLI from the target app. Run `npx --no-install sabled info --json` first, then `npx --no-install sabled search "хүснэгт" --json` or `npx --no-install sabled api Select --json`. Follow relatedTypes for referenced declarations. Check skill installation with `npx --no-install sabled skill doctor --agent codex --json` (choose the current agent). Never overwrite a local edit without approval.
+
+Alternatively run the script from the app's root (so it can find the installed version), using this skill's folder as the path:
 
 ```sh
 node <skill-dir>/scripts/lookup.mjs                  # version + every export
@@ -37,13 +39,16 @@ For multi-step flows (approval, editable rows, filters, dialogs) read [reference
 ## 3. API conventions (the usual mistakes)
 
 - Booleans have no `is` prefix: `disabled`, `invalid`, `required`, `loading`, `readOnly`, `open`, `checked`.
-- Values come out through `onValueChange(value)` with the plain value: string for Input, boolean for Switch and Checkbox, string[] for `Select multiple` and CheckboxGroup. Toggle uses `pressed` / `onPressedChange`. Some components also keep `onChange`; bind one callback, not both.
+- Values come out through `onValueChange(value)` with the plain value: string for Input, boolean for Switch and Checkbox, `string[]` for CheckboxGroup. Select accepts numeric and string IDs. Its callback is `string | number | (string | number)[]` even in multiple mode. Narrow with `Array.isArray(value)` and preserve the ID types. For numeric cities use `if (Array.isArray(value) && value.every((id): id is number => typeof id === "number")) setCityIds(value);`. Clear to `[]`. Toggle uses `pressed` / `onPressedChange`. Some components also keep `onChange`; bind one callback, not both.
 - Controlled `value` / `checked` / `open` must stay controlled for the component's lifetime. `default*` props are only for the initial uncontrolled state.
 - Overlays: Modal and Drawer take `open` and `onClose`. `useDisclosure()` returns `[open, { open, close, toggle, set }]`.
 - Fields show errors with `invalid` + `errorMessage`. `Form` gathers named fields and takes `onSubmit`, `validate` and `validationErrors`.
 - Variants: `variant`, `color`, `size` (`sm` / `md` / `lg`), `radius`.
 
 ## 4. Compose
+
+- DataTable: keep loadPage stable, forward the AbortSignal, sort and filter before slicing, and return { rows, total }. Wrap interactive Next.js examples in a client module. Test a late response, HTTP 500 and Retry.
+- Order approval: guard re-entry with a ref before opening confirm. Leave the trigger enabled and focusable while the dialog is open so Escape restores focus. Set loading/disabled only after a positive decision, while the write is pending. Handle failure and enable retry. Keep numeric IDs numeric. Only report success after persistence. Cancel must not write. Test Escape and focus restoration.
 
 - Match the app's data model, language and existing styling. Start from the lookup example and keep its required parent components.
 - Cover loading, empty, error and disabled states. Await `confirm()` before destructive actions and handle cancel and rejected promises.

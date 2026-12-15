@@ -30,11 +30,28 @@ const Installation = () => {
         </h3>
         <p>
           {tx(
-            "Run this in your project root. It installs the skill for Claude Code (.claude/skills) and for Codex and OpenCode (.agents/skills), matching the sabled version you use. Add --global for every project, or --agent claude to pick agents.",
-            "Төслийнхөө үндсэн хавтсанд ажиллуулна. Skill-ийг Claude Code-д (.claude/skills), Codex болон OpenCode-д (.agents/skills) суулгах бөгөөд таны ашиглаж буй sabled-ийн хувилбартай таарна. Бүх төсөлд суулгах бол --global, агентаа сонгох бол --agent claude гэж нэмнэ.",
+            "Run in the consuming app. Claude Code uses .claude/skills. Codex, Cursor, OpenCode, Copilot, Gemini CLI, Windsurf and Devin share .agents/skills. To target one tool, use --agent codex for both install and doctor.",
+            "Ашиглах төслөө нээгээд ажиллуулна. Claude Code нь .claude/skills, Codex, Cursor, OpenCode, Copilot, Gemini CLI, Windsurf, Devin нь .agents/skills замыг ашиглана. Зөвхөн Codex сонгох бол суулгах болон шалгах команддаа --agent codex нэмнэ.",
           )}
         </p>
-        <CodeBlock code="npx sabled skill" language="bash" />
+        <CodeBlock
+          code={`npx sabled skill --dry-run
+npx sabled skill
+npx sabled skill doctor --json`}
+          language="bash"
+        />
+        <p>
+          {tx(
+            "Review existing files before using --force. Modified and older untracked installations are backed up before replacement. Doctor checks files and versions, not agent login.",
+            "Өмнөх хувилбар эсвэл өөрчлөгдсөн файлыг шалгасны дараа --force нэмбэл хуучин хавтсыг нөөцлөөд шинэчилнэ. Doctor нь файл, хувилбарыг шалгана.",
+          )}
+        </p>
+        <CodeBlock
+          code={`npx sabled info --json
+npx sabled api DataTable --json
+npx sabled search "${tx("order approval", "захиалга батлах")}" --json`}
+          language="bash"
+        />
         <h3 className="mt-6 mb-2 font-semibold">{tx("With the skills CLI", "skills CLI-аар")}</h3>
         <p>
           {tx(
@@ -83,8 +100,8 @@ const Installation = () => {
         </div>
         <p>
           {tx(
-            "Start a new agent session and try a prompt. Codex can call it with $sabled, Claude Code with /sabled (/sabled:sabled when installed as a plugin); every agent also picks it up when you mention Sabled.",
-            "Агентын шинэ сесс нээгээд хүсэлт туршаарай. Codex-д $sabled, Claude Code-д /sabled (plugin-оор суулгасан бол /sabled:sabled) гэж дуудна; Sabled гэж дурдахад бүх агент автоматаар ашиглана.",
+            "Start a new agent session and try a prompt. Codex can call it with $sabled, Claude Code with /sabled (/sabled:sabled when installed as a plugin). Automatic activation depends on the agent.",
+            "Агентын шинэ сесс нээгээд хүсэлт туршаарай. Codex-д $sabled, Claude Code-д /sabled (plugin-оор суулгасан бол /sabled:sabled) гэж дуудна. Автоматаар сонгох эсэх нь агентаас хамаарна.",
           )}
         </p>
         <CodeBlock
