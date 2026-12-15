@@ -7,6 +7,8 @@ import {
   Checkbox,
   Combobox,
   DatePicker,
+  DataTable,
+  Form,
   Input,
   Modal,
   Progress,
@@ -28,6 +30,35 @@ const colors = ["default", "primary", "secondary", "success", "warning", "danger
 
 export default function PlainApp() {
   const [open, setOpen] = useState(false);
+  if (new URLSearchParams(location.search).has("orders")) {
+    return (
+      <main style={{ maxWidth: 480 }}>
+        <DataTable
+          aria-label="Orders"
+          selectionMode="multiple"
+          columns={[
+            { key: "id", title: "Order", sortable: true },
+            { key: "total", title: "Total", sortable: true, align: "end" },
+          ]}
+          loadPage={async ({ sort, search }) => {
+            const rows = [
+              { id: "A12", total: 48 },
+              { id: "B24", total: 16 },
+              { id: "C36", total: 32 },
+            ].filter((row) => row.id.includes(search));
+            if (sort)
+              rows.sort(
+                (a, b) =>
+                  (sort.column === "total" ? a.total - b.total : a.id.localeCompare(b.id)) *
+                  (sort.direction === "ascending" ? 1 : -1),
+              );
+            return { rows, total: rows.length };
+          }}
+        />
+        <OrderDialog />
+      </main>
+    );
+  }
   if (new URLSearchParams(location.search).has("controls")) {
     return <Controls />;
   }
@@ -107,6 +138,32 @@ export default function PlainApp() {
         <p>Modal body.</p>
       </Modal>
     </div>
+  );
+}
+
+function OrderDialog() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Edit order</Button>
+      <Modal title="Edit order" open={open} onClose={() => setOpen(false)}>
+        <Form style={{ display: "grid", gap: 16 }} onSubmit={() => setOpen(false)}>
+          <Input name="order" label="Order ID" defaultValue="B24" required />
+          <Select
+            name="status"
+            label="Status"
+            defaultValue="new"
+            options={[
+              { label: "New", value: "new" },
+              { label: "Paid", value: "paid" },
+            ]}
+          />
+          <Button type="submit" color="primary">
+            Save
+          </Button>
+        </Form>
+      </Modal>
+    </>
   );
 }
 
