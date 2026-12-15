@@ -53,6 +53,14 @@ jobs:
       - run: npm ci
       - name: Build library
         run: npm run build
+      - name: Check for install and build changes before browser tests
+        run: |
+          changes=$(git status --porcelain)
+          if [ -n "$changes" ]; then
+            printf '%s\n' "$changes"
+            git diff --summary HEAD
+            exit 1
+          fi
       - name: Install Chromium, Firefox and WebKit
         run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run check:compat
