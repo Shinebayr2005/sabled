@@ -36,6 +36,7 @@ jobs:
       - run: npm run check:examples
       - run: npm run check:api
       - run: node scripts/build-skill.mjs
+      - run: npm run check:agent
       - uses: actions/upload-artifact@v4
         with:
           name: sabled-skill

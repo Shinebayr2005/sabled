@@ -130,6 +130,26 @@ try {
     writeFileSync(join(cwd, "package.json"), JSON.stringify(pkg));
     console.log(app, "React", major);
     run(cwd, npm, "install", "--no-audit", "--no-fund", "--ignore-scripts");
+    // Resolve from the installed tarball, never from the repository's skill folder.
+    const bin = join(cwd, "node_modules/sabled/bin/sabled.mjs");
+    const query = (...args) =>
+      JSON.parse(
+        execFileSync(process.execPath, [bin, ...args, "--json"], { cwd, encoding: "utf8" }),
+      );
+    const project = query("info");
+    if (
+      project.sabled !== version ||
+      project.framework !== (app === "next-app" ? "nextjs" : "vite") ||
+      !project.react.startsWith(String(major) + ".")
+    )
+      throw Error("Incorrect CLI project detection");
+    query("skill", "--agent", "claude,codex");
+    if (
+      !query("skill", "doctor").ok ||
+      query("api", "Select").version !== version ||
+      query("search", "хүснэгт").top[0] !== "DataTable"
+    )
+      throw Error("Packaged CLI or skill failed");
     run(
       cwd,
       "--input-type=module",

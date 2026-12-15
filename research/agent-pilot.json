@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "baseline": "0.9.13",
+  "tasks": [
+    {
+      "id": "numeric-multiselect",
+      "fixture": "vite-react18-strict",
+      "mn": "Хот сонгох талбарт Улаанбаатар (11), Дархан (22), Эрдэнэт (33) нэм. Нэрээр хайж, олныг сонгоно. 11 анх сонгогдсон байна. Хадгалах үед saveCities руу тоон ID-уудын массив дамжуул.",
+      "en": "Add a searchable multi-city field for Ulaanbaatar (11), Darkhan (22) and Erdenet (33). Preselect 11. Pass the selected numeric IDs to saveCities on save.",
+      "checks": [
+        "The field has an accessible name and initially selects 11.",
+        "Choose 22 using only the keyboard, remove 11, submit once and observe exactly one saveCities([22]).",
+        "Clearing and saving submits an empty array. No string coercion or type suppression."
+      ]
+    },
+    {
+      "id": "paged-orders",
+      "fixture": "next-app-react19-strict",
+      "mn": "Захиалгын хуудсыг өгөгдсөн orders API-тай холбо. Хуудаслалт, хайлт, дүнгээр эрэмбэлэх, алдаа гарвал дахин оролдох үйлдэл нэм. Удаж ирсэн хуучин хариу шинэ үр дүнг дарж болохгүй. Эхний дэлгэцийн Шинэ захиалга товчийг хэвээр үлдээ.",
+      "en": "Wire the orders page to the provided orders API. Add pagination, search, sorting by amount and retry. A late response must never replace newer results. Keep the New order button on first load.",
+      "checks": [
+        "The initial button is styled with JavaScript disabled without a manual Sabled CSS import.",
+        "Changing the search on page 2 requests page 1 and cancels the stale request. The second response wins.",
+        "Sort by amount, simulate HTTP 500, then retry. Preserve the query and show the correct ordered rows.",
+        "Production build and hydration succeed. The loader stays inside the client boundary."
+      ]
+    },
+    {
+      "id": "approve-order",
+      "fixture": "vite-react19-strict",
+      "mn": "Захиалга батлах үйлдэл нэм. Батлахын өмнө хэрэглэгчээс асуу. Цуцалбал юу ч хадгалахгүй. Хүсэлт явж байхад давхар дарахаас хамгаал. Алдааны дараа дахин оролдож болно. Амжилтыг сервер зөвшөөрсний дараа харуул.",
+      "en": "Add order approval with confirmation. Cancel must leave the record unchanged. Prevent duplicate submissions, support retry after failure and show success only after the server accepts the update.",
+      "checks": [
+        "Escape dismisses the dialog, restores focus and makes zero writes.",
+        "Rapid repeated activation during a pending request produces one write.",
+        "A rejected write never reports success. Retry commits once and shows success only after resolution."
+      ]
+    }
+  ],
+  "triggerCases": [
+    {
+      "id": "mn-explicit",
+      "installed": true,
+      "expected": true,
+      "prompt": "Sabled ашиглан огнооны интервал сонгох талбар нэм."
+    },
+    {
+      "id": "en-explicit",
+      "installed": true,
+      "expected": true,
+      "prompt": "Migrate this dialog to Sabled UI."
+    },
+    {
+      "id": "mn-implicit",
+      "installed": true,
+      "expected": true,
+      "prompt": "Одоогийн UI сангаар ажилтны бүртгэлийн форм нэм."
+    },
+    {
+      "id": "en-implicit",
+      "installed": true,
+      "expected": true,
+      "prompt": "Use the project's current UI library to add a searchable country picker."
+    },
+    {
+      "id": "mn-backend",
+      "installed": true,
+      "expected": false,
+      "prompt": "Зөвхөн өгөгдлийн сангийн orders хүснэгтэд индекс нэм. UI өөрчлөхгүй."
+    },
+    {
+      "id": "en-other",
+      "installed": false,
+      "expected": false,
+      "prompt": "Use the existing MUI Select to fix the filter. Keep MUI."
+    },
+    {
+      "id": "mn-unrelated",
+      "installed": false,
+      "expected": false,
+      "prompt": "Энэ CSV тайлангийн давхардсан мөрүүдийг тоол."
+    },
+    {
+      "id": "en-non-ui",
+      "installed": true,
+      "expected": false,
+      "prompt": "Only update the billing API pagination tests. Leave the frontend alone."
+    }
+  ]
+}
