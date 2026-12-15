@@ -58,8 +58,17 @@ jobs:
       - run: npm run check:compat
       - name: Browser tests (keyboard, light/dark axe incl. contrast)
         run: npm run e2e
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_NAME: dist/release/browser.json
       - name: Mount generated examples and verify Button tree shaking
         run: npm run check:browser-examples
+      - run: npm run check:release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sabled-release-${{ github.sha }}
+          path: dist/release/
+          if-no-files-found: error
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

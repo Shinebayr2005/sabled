@@ -11,6 +11,8 @@
     "audit:components": "npm run check:browser-examples -- --audit && node scripts/audit-gallery.mjs",
     "check:api": "node scripts/check-api.mjs",
     "check:compat": "node scripts/check-compat.mjs",
+    "check:release": "node scripts/check-release.mjs",
+    "test:soak": "playwright test e2e/reliability.spec.ts --project=chromium --workers=1 --repeat-each=3",
     "hooks:install": "node -e \"require('node:fs').chmodSync('.githooks/pre-push', 0o755)\" && git config --local core.hooksPath .githooks",
     "check:browser-examples": "node apps/docs/scripts/check-browser-examples.mjs",
     "bench:charts": "node apps/docs/scripts/bench-charts.mjs",
