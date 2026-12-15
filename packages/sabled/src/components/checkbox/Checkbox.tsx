@@ -130,7 +130,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
               ref={innerRef}
               id={inputId}
               type="checkbox"
-              className={`sb peer m-0 appearance-none border-2 bg-transparent outline-none transition-[background-color,border-color,box-shadow,scale] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sb-press sb-press-sm
+              className={`sb peer m-0 appearance-none border-2 bg-transparent transition-[background-color,border-color,box-shadow,scale] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sb-press sb-press-sm
               ${box}
               ${error ? "border-danger" : "border-default-300 hover:border-default-400"}
               ${fill[tone]}

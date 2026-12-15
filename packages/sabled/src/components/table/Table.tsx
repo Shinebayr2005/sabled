@@ -76,12 +76,14 @@ export interface TableProps<T> {
 
 const alignClass = { start: "text-start", center: "text-center", end: "text-end" };
 
+let collator: Intl.Collator | undefined;
 const compare = (a: unknown, b: unknown) => {
   if (a == null) return b == null ? 0 : 1; // empty values last
   if (b == null) return -1;
   if (typeof a === "number" && typeof b === "number") return a - b;
   if (a instanceof Date && b instanceof Date) return a.getTime() - b.getTime();
-  return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: "base" });
+  collator ??= new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
+  return collator.compare(String(a), String(b));
 };
 
 const SortIcon = ({ direction }: { direction?: SortDirection }) => (
@@ -172,15 +174,15 @@ function Table<T extends object>({
     const col = columns.find((c) => c.key === sort.column);
     if (!col || !(col.sortable || col.sorter)) return data;
     const cmp = col.sorter ?? ((a: T, b: T) => compare(valueOf(a, col), valueOf(b, col)));
-    const sorted = [...data].sort(cmp);
-    return sort.direction === "descending" ? sorted.reverse() : sorted;
+    return [...data].sort(sort.direction === "descending" ? (a, b) => cmp(b, a) : cmp);
     // valueOf only reads its arguments
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, sort, manualSort, columns]);
 
   const selectable = selectionMode !== "none";
   const disabled = new Set(disabledKeys);
-  const enabledKeys = rows.map(keyOf).filter((k) => !disabled.has(k));
+  const keys = rows.map(keyOf);
+  const enabledKeys = selectionMode === "multiple" ? keys.filter((k) => !disabled.has(k)) : [];
   const selectedSet = new Set(selected);
   const allSelected = enabledKeys.length > 0 && enabledKeys.every((k) => selectedSet.has(k));
   const someSelected = !allSelected && enabledKeys.some((k) => selectedSet.has(k));
@@ -214,11 +216,13 @@ function Table<T extends object>({
       ? { position: "sticky", insetInlineStart: 0, zIndex: 1, background: "var(--color-content1)" }
       : {}),
   });
+  // All cells in a column share geometry, including sticky positioning.
+  const cellStyles = columns.map((col) => ({ ...columnStyle(col), ...styles?.td }));
   const cellPad = isCompact ? "px-3 py-1.5" : "px-4 py-3";
   const colCount = columns.length + (selectable ? 1 : 0);
-  const rowLabel = (row: T) => {
+  const rowLabel = (row: T, key: string) => {
     const first = columns[0] && valueOf(row, columns[0]);
-    return typeof first === "string" || typeof first === "number" ? String(first) : keyOf(row);
+    return typeof first === "string" || typeof first === "number" ? String(first) : key;
   };
 
   return (
@@ -237,7 +241,7 @@ function Table<T extends object>({
         aria-label={scrollable ? (ariaLabel ?? "Table") : undefined}
         tabIndex={scrollable ? 0 : undefined}
         className={cx(
-          "w-full overflow-auto rounded-[inherit] outline-none focus-visible:ring-2 focus-visible:ring-focus",
+          "w-full overflow-auto rounded-[inherit] focus-visible:outline-2 focus-visible:outline-focus focus-visible:-outline-offset-2",
           isHeaderSticky && "max-h-[inherit]",
         )}
       >
@@ -284,7 +288,7 @@ function Table<T extends object>({
                   <th
                     key={col.key}
                     scope="col"
-                    aria-sort={canSort ? (active ?? "none") : undefined}
+                    aria-sort={canSort ? active : undefined}
                     style={{ ...columnStyle(col), ...styles?.th }}
                     className={cx(
                       "whitespace-nowrap text-tiny font-semibold uppercase tracking-wide text-default-600",
@@ -298,7 +302,7 @@ function Table<T extends object>({
                         type="button"
                         onClick={() => toggleSort(col)}
                         className={cx(
-                          "-mx-1 inline-flex items-center gap-1 rounded px-1 uppercase tracking-wide outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-focus",
+                          "sb sb-table-sort sb-press sb-press-sm -mx-1 inline-flex items-center gap-1 rounded px-1 uppercase tracking-wide hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus",
                           active && "text-foreground",
                           col.align === "end" && "flex-row-reverse",
                         )}
@@ -330,7 +334,7 @@ function Table<T extends object>({
                   style={styles?.empty}
                 >
                   {isLoading ? (
-                    <span className="inline-flex items-center gap-2 text-default-500">
+                    <span role="status" className="inline-flex items-center gap-2 text-default-500">
                       <svg
                         viewBox="0 0 16 16"
                         width="16"
@@ -363,7 +367,7 @@ function Table<T extends object>({
               </tr>
             ) : (
               rows.map((row, i) => {
-                const key = keyOf(row);
+                const key = keys[i];
                 const isSelected = selectedSet.has(key);
                 const isDisabled = disabled.has(key);
                 const interactive = (selectable && !isDisabled) || !!onRowAction;
@@ -386,7 +390,7 @@ function Table<T extends object>({
                     tabIndex={onRowAction ? 0 : undefined}
                     className={cx(
                       "border-t border-default-100 transition-colors first:border-t-0",
-                      "outline-none focus-visible:bg-default-100",
+                      "focus-visible:outline-2 focus-visible:outline-focus focus-visible:-outline-offset-2",
                       isStriped && "even:bg-default-50",
                       isSelected
                         ? "bg-primary/10"
@@ -402,7 +406,7 @@ function Table<T extends object>({
                           <input
                             type="radio"
                             name={groupName}
-                            aria-label={`Select ${rowLabel(row)}`}
+                            aria-label={`Select ${rowLabel(row, key)}`}
                             checked={isSelected}
                             disabled={isDisabled}
                             onChange={() => toggleRow(key)}
@@ -418,7 +422,7 @@ function Table<T extends object>({
                         ) : (
                           <Checkbox
                             size="sm"
-                            aria-label={`Select ${rowLabel(row)}`}
+                            aria-label={`Select ${rowLabel(row, key)}`}
                             checked={isSelected}
                             disabled={isDisabled}
                             onChange={() => toggleRow(key)}
@@ -426,11 +430,11 @@ function Table<T extends object>({
                         )}
                       </td>
                     )}
-                    {columns.map((col) => (
+                    {columns.map((col, index) => (
                       <td
                         key={col.key}
                         data-column-label={typeof col.title === "string" ? col.title : undefined}
-                        style={{ ...columnStyle(col), ...styles?.td }}
+                        style={cellStyles[index]}
                         className={cx(
                           "text-foreground",
                           cellPad,

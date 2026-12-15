@@ -303,7 +303,7 @@ describe("Table", () => {
       <Table aria-label="People" columns={columns} data={people} onSortChange={onSortChange} />,
     );
     const nameHeader = screen.getByRole("columnheader", { name: /Name/ });
-    expect(nameHeader).toHaveAttribute("aria-sort", "none");
+    expect(nameHeader).not.toHaveAttribute("aria-sort");
     await userEvent.click(within(nameHeader).getByRole("button"));
     expect(nameHeader).toHaveAttribute("aria-sort", "ascending");
     expect(names()).toEqual(["Ada", "Alan", "Grace"]);
@@ -641,4 +641,36 @@ describe("Tree expandAction", () => {
     await userEvent.click(row2);
     expect(row2).toHaveAttribute("aria-expanded", "false");
   });
+});
+
+it("sorts numeric strings stably and exposes only the sorted column", async () => {
+  const data = [
+    { id: "a", name: "Item 2" },
+    { id: "b", name: "Item 2" },
+    { id: "c", name: "Item 10" },
+  ];
+  const rowKey = vi.fn((row: (typeof data)[number]) => row.id);
+  const { container } = render(
+    <Table
+      columns={[
+        { key: "id", title: "ID", sortable: true },
+        { key: "name", title: "Name", sortable: true },
+      ]}
+      data={data}
+      rowKey={rowKey}
+      selectionMode="multiple"
+    />,
+  );
+  expect(rowKey).toHaveBeenCalledTimes(3);
+  const ids = () =>
+    Array.from(container.querySelectorAll("tbody tr"), (row) => row.children[1].textContent);
+  const sort = screen.getByRole("button", { name: "Name" });
+  await userEvent.click(sort);
+  expect(ids()).toEqual(["a", "b", "c"]);
+  await userEvent.click(sort);
+  expect(ids()).toEqual(["c", "a", "b"]);
+  expect(container.querySelectorAll("[aria-sort]")).toHaveLength(1);
+  await userEvent.click(screen.getByRole("button", { name: "ID" }));
+  expect(sort.closest("th")).not.toHaveAttribute("aria-sort");
+  expect(ids()).toEqual(["a", "b", "c"]);
 });

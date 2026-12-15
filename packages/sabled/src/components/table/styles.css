@@ -3,3 +3,14 @@
 @reference "../../styles/theme.css";
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "./";
+
+@media (pointer: coarse) {
+  .sb-table-sort {
+    min-height: 32px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sb-table-sort > svg path {
+    transition: opacity 120ms ease-out;
+  }
+}
