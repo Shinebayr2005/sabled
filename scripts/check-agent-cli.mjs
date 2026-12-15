@@ -114,6 +114,29 @@ try {
   put(join(app, "node_modules/sabled/package.json"), { ...pkg, version: "0.8.0" });
   assert.equal(run(["skill", "doctor"], 1).sabled, "0.8.0");
   assert(run(["api", "Select"]).notes.length);
+  const frames = [
+    {
+      id: 1,
+      method: "initialize",
+      params: {
+        protocolVersion: "2025-11-25",
+        clientInfo: { name: "workspace", version: "1" },
+        capabilities: {},
+      },
+    },
+    { method: "notifications/initialized" },
+    { id: 2, method: "tools/call", params: { name: "sabled_api", arguments: { name: "Select" } } },
+  ];
+  const mismatch = spawnSync(process.execPath, [cli, "mcp"], {
+    cwd,
+    encoding: "utf8",
+    input: frames.map((frame) => JSON.stringify({ jsonrpc: "2.0", ...frame })).join("\n") + "\n",
+    timeout: 10000,
+  });
+  assert.equal(mismatch.status, 0, mismatch.stderr);
+  const reply = JSON.parse(mismatch.stdout.trim().split("\n").at(-1)).result;
+  assert.equal(reply.isError, true);
+  assert.equal(JSON.parse(reply.content[0].text).code, "VERSION_MISMATCH");
   console.log(
     "CLI, workspace versions, offline lookup, bilingual search and safe reinstall passed",
   );

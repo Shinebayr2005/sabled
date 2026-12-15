@@ -136,6 +136,7 @@ try {
       JSON.parse(
         execFileSync(process.execPath, [bin, ...args, "--json"], { cwd, encoding: "utf8" }),
       );
+    run(cwd, join(process.cwd(), "scripts/check-mcp.mjs"), bin);
     const project = query("info");
     if (
       project.sabled !== version ||

@@ -29,7 +29,8 @@
     "e2e": "playwright test",
     "bench:agent": "node scripts/agent-pilot.mjs",
     "grade:agent": "node scripts/grade-agent.mjs",
-    "check:agent": "node scripts/check-agent-cli.mjs && node scripts/agent-pilot.mjs preview mn && node scripts/agent-pilot.mjs preview en",
+    "check:mcp": "node scripts/check-mcp.mjs",
+    "check:agent": "node scripts/check-agent-cli.mjs && npm run check:mcp && node scripts/agent-pilot.mjs preview mn && node scripts/agent-pilot.mjs preview en",
     "bench:table": "node apps/docs/scripts/bench-data-table.mjs"
   },
   "engines": {
@@ -39,6 +40,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@changesets/cli": "^3.1.0",
     "@eslint/js": "^9.39.5",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@playwright/test": "^1.65.2",
     "eslint": "^9.39.5",
     "eslint-plugin-jsx-a11y": "^6.10.2",
