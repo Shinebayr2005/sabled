@@ -42,7 +42,10 @@ root.unmount();return [mount,update,range]
   try {
     const page = await browser.newPage({ viewport: { width: 1024, height: 768 } });
     await page.setContent("<main></main>");
-    await page.addScriptTag({ content: result[0].output[0].code });
+    for (const item of result[0].output) {
+      if (item.fileName.endsWith(".css")) await page.addStyleTag({ content: item.source });
+    }
+    await page.addScriptTag({ content: result[0].output.find((item) => item.isEntry).code });
     for (const scatter of [false, true])
       for (const n of [100, 1000, 10000]) {
         const values = await page.evaluate(

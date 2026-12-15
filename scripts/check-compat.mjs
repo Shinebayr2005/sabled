@@ -1,5 +1,6 @@
 import { chromium } from "@playwright/test";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
+import { once } from "node:events";
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -12,33 +13,97 @@ function run(cwd, ...args) {
     env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" },
   });
 }
-async function checkInteraction(cwd, next) {
+async function checkNext(cwd, paths = ["/", "/theme/green"]) {
+  // Run the installed app in its own process so each bundler gets a fresh Next runtime.
+  const server = spawn(
+    process.execPath,
+    [
+      "-e",
+      `
+    const app = require("next")({ dev: false });
+    app.prepare().then(() => {
+      const server = require("node:http").createServer(app.getRequestHandler());
+      server.listen(0, "127.0.0.1", () => process.send(server.address().port));
+    });
+  `,
+    ],
+    {
+      cwd,
+      stdio: ["ignore", "inherit", "inherit", "ipc"],
+      env: { ...process.env, NODE_ENV: "production", NEXT_TELEMETRY_DISABLED: "1" },
+    },
+  );
+  const closed = once(server, "close");
+  try {
+    const [port] = await Promise.race([
+      once(server, "message", { signal: AbortSignal.timeout(30000) }),
+      closed.then(() => {
+        throw Error("Next server stopped before listening");
+      }),
+    ]);
+    const base = "http://127.0.0.1:" + port;
+    for (const path of paths) {
+      await checkInteraction(cwd, base + path, true);
+      await checkInteraction(cwd, base + path);
+    }
+  } finally {
+    server.kill();
+    await closed;
+  }
+}
+async function checkInteraction(cwd, next, staticOnly = false) {
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage();
+    const page = await browser.newPage({ javaScriptEnabled: !staticOnly });
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     page.on("console", (msg) => {
       if (msg.type() === "error") errors.push(msg.text());
     });
-    await page.route("**/*", (route) => {
-      const path = new URL(route.request().url()).pathname;
-      if (path === "/")
+    if (!next)
+      await page.route("**/*", (route) => {
+        const path = new URL(route.request().url()).pathname;
+        if (path === "/")
+          return route.fulfill({
+            path: join(cwd, "dist/index.html"),
+          });
+        const prefix = "/assets/";
+        if (!path.startsWith(prefix)) return route.fulfill({ status: 204 });
         return route.fulfill({
-          path: join(cwd, next ? ".next/server/app/index.html" : "dist/index.html"),
+          path: join(cwd, "dist/assets", path.slice(prefix.length)),
         });
-      const prefix = next ? "/_next/static/" : "/assets/";
-      if (!path.startsWith(prefix)) return route.fulfill({ status: 204 });
-      return route.fulfill({
-        path: join(cwd, next ? ".next/static" : "dist/assets", path.slice(prefix.length)),
       });
-    });
-    await page.goto("http://localhost/");
+    if (next && !staticOnly) {
+      await page.route("**/*.js*", async (route) => {
+        await new Promise((resolve) => setTimeout(resolve, 350));
+        await route.continue();
+      });
+    }
+    await page.goto(next || "http://localhost/");
+    if (next) {
+      const button = page.getByRole("button", { name: "Primary", exact: true });
+      const styles = await button.evaluate((el) => {
+        const css = getComputedStyle(el);
+        return [css.display, css.paddingLeft, css.backgroundColor];
+      });
+      // Flex items compute inline-flex as flex. Check utilities and theme together.
+      const color = next.endsWith("/green") ? "rgb(21, 128, 61)" : "rgb(0, 111, 238)";
+      if (styles.join("|") !== "flex|16px|" + color) {
+        throw Error("Missing Button styles without JavaScript: " + styles.join(" / "));
+      }
+      if (staticOnly) {
+        console.log(next, "styled without JavaScript");
+        return;
+      }
+    }
     await page.getByRole("button", { name: next ? "message()" : "Save", exact: true }).click();
     await page
       .getByText(next ? "Hello from Next.js" : "Saved!", { exact: true })
       .first()
       .waitFor({ timeout: 5000 });
+    if (await page.locator("style[data-sabled]").count()) {
+      throw Error("Browser bundle injected runtime CSS");
+    }
     if (errors.length) throw Error(errors.join("\n"));
     console.log("Production interaction passed");
   } finally {
@@ -85,7 +150,17 @@ try {
     ) {
       throw Error("Missing server-rendered button");
     }
-    await checkInteraction(cwd, app === "next-app");
+    if (app === "next-app") {
+      await checkNext(cwd);
+      run(cwd, npm, "run", "build", "--", "--webpack");
+      await checkNext(cwd);
+
+      // Keep the old layout import isolated from the zero-setup tests.
+      const layout = join(cwd, "app/layout.jsx");
+      writeFileSync(layout, 'import "sabled/styles.css";\n' + readFileSync(layout, "utf8"));
+      run(cwd, npm, "run", "build");
+      await checkNext(cwd, ["/"]);
+    } else await checkInteraction(cwd);
   }
 } finally {
   rmSync(temp, { recursive: true, force: true, maxRetries: 3 });

@@ -15,8 +15,8 @@ try {
   if (audit) fs.mkdirSync(output, { recursive: true });
   for (const [name, code] of Object.entries(demos))
     fs.writeFileSync(root + "/" + name + ".tsx", code);
-  const bundle = async (file) =>
-    (
+  const bundle = async (file) => {
+    const output = (
       await build({
         root,
         configFile: false,
@@ -25,12 +25,20 @@ try {
         define: { "process.env.NODE_ENV": '"production"' },
         build: { lib: { entry: root + "/" + file, formats: ["iife"], name: "Demo" }, write: false },
       })
-    )[0].output[0];
+    )[0].output;
+    const css = output
+      .filter((item) => item.fileName.endsWith(".css"))
+      .map((item) => item.source)
+      .join("\n");
+    if (!css) throw Error("Missing extracted CSS for " + file);
+    return { code: output.find((item) => item.type === "chunk" && item.isEntry).code, css };
+  };
   const button = await bundle("Button.tsx");
   if (
-    button.code.includes("sb-plot-body") ||
-    button.code.includes("sb-data-table") ||
-    button.code.includes("sb-business") ||
+    !button.css.includes(".sb-ripple") ||
+    button.css.includes("sb-plot-body") ||
+    button.css.includes("sb-data-table") ||
+    button.css.includes("sb-business") ||
     button.code.includes("No chart SVG found")
   )
     throw Error("unused styles");
@@ -62,6 +70,7 @@ try {
         page.on("pageerror", (e) => errors.push(current + " " + e.message));
         await page.route("**/*", (route) => route.abort());
         await page.setContent('<!doctype html><div id="root"></div>');
+        await page.addStyleTag({ content: js.css });
         await page.evaluate((mode) => {
           document.documentElement.dataset.theme = mode;
           document.documentElement.classList.toggle("dark", mode === "dark");
