@@ -1,9 +1,18 @@
 import { chromium } from "@playwright/test";
 import { execFileSync, spawn } from "node:child_process";
 import { once } from "node:events";
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+  mkdirSync,
+  copyFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { digest, drill } from "./upgrade-drill.mjs";
 
 const temp = mkdtempSync(join(tmpdir(), "sabled-compat-"));
 function run(cwd, ...args) {
@@ -114,6 +123,15 @@ const npm = process.env.npm_execpath;
 try {
   run("packages/sabled", npm, "pack", "--silent", "--ignore-scripts", "--pack-destination", temp);
   const { version } = JSON.parse(readFileSync("packages/sabled/package.json", "utf8"));
+  const filename = "sabled-" + version + ".tgz";
+  const candidate = join(temp, filename);
+  const integrity = digest(candidate);
+  const lock = digest("package-lock.json");
+  const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
+  const commit = git("rev-parse", "HEAD");
+  const dirty = !!git("status", "--porcelain");
+  const result = await drill(temp, candidate, version);
+  console.log("Local rollback passed", result);
   for (const [app, major] of [
     ["vite-app", 18],
     ["vite-app", 19],
@@ -183,6 +201,38 @@ try {
       await checkNext(cwd, ["/"]);
     } else await checkInteraction(cwd);
   }
+  if (
+    digest(candidate) !== integrity ||
+    lock !== digest("package-lock.json") ||
+    commit !== git("rev-parse", "HEAD")
+  )
+    throw Error("Release inputs changed during compatibility tests");
+  const out = "dist/release";
+  mkdirSync(out, { recursive: true });
+  copyFileSync(candidate, join(out, filename));
+  writeFileSync(
+    join(out, "manifest.json"),
+    JSON.stringify(
+      {
+        checkedAt: new Date().toISOString(),
+        version,
+        filename,
+        integrity,
+        commit,
+        dirty,
+        lock,
+        ...result,
+        compatibility: [
+          "vite-react18",
+          "vite-react19",
+          "next-react19-turbopack",
+          "next-react19-webpack",
+        ],
+      },
+      null,
+      2,
+    ) + "\n",
+  );
 } finally {
   rmSync(temp, { recursive: true, force: true, maxRetries: 3 });
 }

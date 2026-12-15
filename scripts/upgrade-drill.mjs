@@ -1,0 +1,124 @@
+import { chromium, expect } from "@playwright/test";
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import {
+  readFileSync,
+  writeFileSync,
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  renameSync,
+} from "node:fs";
+import { join, resolve } from "node:path";
+import { gunzipSync } from "node:zlib";
+
+export const digest = (path) =>
+  "sha512-" + createHash("sha512").update(readFileSync(path)).digest("base64");
+const baseline = "0.9.15";
+const expected =
+  "sha512-MiJqB0ootvTlEYVONGPolbHLfyfm5Kwy1IFafJSzDV42URK5t1phkgZFUePQAovslsgtNHl6kNbe8b1ElwMp+Q==";
+const json = (path) => JSON.parse(readFileSync(path, "utf8"));
+
+async function exercise(browser, dir) {
+  const page = await browser.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  try {
+    await page.route("**/*", (route) => {
+      const path = new URL(route.request().url()).pathname;
+      if (path === "/") return route.fulfill({ path: join(dir, "index.html") });
+      if (!/^\/assets\/[\w.-]+$/.test(path)) return route.fulfill({ status: 204 });
+      return route.fulfill({ path: join(dir, path) });
+    });
+    await page.goto("http://localhost/");
+    const cell = (name) => page.getByRole("cell", { name });
+    await expect(cell("A12")).toBeVisible();
+    await page.getByRole("textbox", { name: "Search" }).fill("B24");
+    await expect(cell("A12")).toHaveCount(0);
+    await expect(cell("B24")).toBeVisible();
+    await page.getByRole("textbox", { name: "Order ID" }).fill("B24");
+    await page.getByRole("button", { name: "Save order" }).click();
+    await expect(page.getByText("Saved B24", { exact: true })).toBeVisible();
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+}
+
+export async function drill(temp, candidate, version) {
+  const cwd = join(temp, "orders");
+  mkdirSync(join(cwd, "src"), { recursive: true });
+  const run = (...args) =>
+    execFileSync(process.execPath, args, { cwd, stdio: "inherit", timeout: 180000 });
+  const npm = (...args) => run(process.env.npm_execpath, ...args);
+  const file = "sabled-" + baseline + ".tgz";
+  const previous = join(temp, file);
+  if (existsSync(join("dist", file))) copyFileSync(join("dist", file), previous);
+  else npm("pack", "sabled@" + baseline, "--ignore-scripts", "--pack-destination", temp);
+  assert.equal(digest(previous), expected, "Baseline archive differs from the published version");
+  const pkg = json("examples/vite-app/package.json");
+  pkg.dependencies.sabled = "file:../" + file;
+  for (const dep of ["@types/react", "@types/react-dom"])
+    pkg.devDependencies[dep] = json("node_modules/" + dep + "/package.json").version;
+  writeFileSync(join(cwd, "package.json"), JSON.stringify(pkg));
+  const entry = join(cwd, "src/main.tsx");
+  copyFileSync("scripts/fixtures/orders.tsx", entry);
+  writeFileSync(
+    join(cwd, "index.html"),
+    readFileSync("examples/vite-app/index.html", "utf8").replace("main.jsx", "main.tsx"),
+  );
+  copyFileSync("examples/vite-app/vite.config.js", join(cwd, "vite.config.js"));
+  const install = ["--ignore-scripts", "--no-fund", "--no-audit"];
+  const browser = await chromium.launch();
+  const oldDir = join(cwd, "previous");
+  const dist = join(cwd, "dist");
+  const build = async (target) => {
+    assert.equal(json(join(cwd, "node_modules/sabled/package.json")).version, target);
+    assert.equal(digest(entry), digest("scripts/fixtures/orders.tsx"));
+    run(
+      resolve("node_modules/typescript/bin/tsc"),
+      "--noEmit",
+      "--strict",
+      "--skipLibCheck",
+      "--jsx",
+      "react-jsx",
+      "--module",
+      "esnext",
+      "--moduleResolution",
+      "bundler",
+      "--target",
+      "es2022",
+      "src/main.tsx",
+    );
+    npm("run", "build");
+    await exercise(browser, dist);
+    console.log("Orders passed", target);
+    return JSON.parse(
+      gunzipSync(
+        readFileSync(join(cwd, "node_modules/sabled/skill/references/sabled-api.json.gz")),
+      ),
+    );
+  };
+  try {
+    npm("install", ...install);
+    const before = await build(baseline);
+    renameSync(dist, oldDir);
+    npm("install", candidate, ...install);
+    const after = await build(version);
+    for (const key of ["exports", "signatures", "types", "props"])
+      assert.deepEqual(after[key], before[key], "Review public API changes to " + key);
+    const start = performance.now();
+    await exercise(browser, oldDir);
+    return {
+      baseline,
+      baselineIntegrity: expected,
+      fixtureIntegrity: digest(entry),
+      apiUnchanged: true,
+      exports: after.exports.length,
+      rollbackSmokeMs: Math.round(performance.now() - start),
+    };
+  } finally {
+    await browser.close();
+  }
+}
