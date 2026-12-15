@@ -1,5 +1,11 @@
 # sabled
 
+## 0.9.15
+
+### Patch Changes
+
+- Add a read-only stdio MCP server via `sabled mcp`. Inspect the current app, search in English or Mongolian, read typed API examples and check declared prop names. CLI and MCP share the offline reference and suggest corrections for mistyped exports. No new runtime dependencies.
+
 ## 0.9.14
 
 ### Patch Changes
