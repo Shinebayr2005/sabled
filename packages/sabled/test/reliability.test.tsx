@@ -2,6 +2,70 @@ import { act, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { it, expect, vi } from "vitest";
 import { Form, Input, Confirm } from "../src";
 
+for (const action of ["edit", "reset"]) {
+  it(
+    "allows a new validation after " + action + " without unlocking an in-flight write",
+    async () => {
+      const finishes: Array<() => void> = [];
+      const wait = () => new Promise<void>((resolve) => finishes.push(resolve));
+      const save = vi.fn(wait);
+      const validate = vi.fn(wait);
+      const capture = vi.fn();
+      render(
+        <Form aria-label="Draft" onChangeCapture={capture} validate={validate} onSubmit={save}>
+          <Input name="id" label="ID" defaultValue="old" />
+        </Form>,
+      );
+      const form = screen.getByRole("form");
+      const input = screen.getByRole("textbox");
+      fireEvent.submit(form);
+      if (action === "reset") fireEvent.reset(form);
+      else fireEvent.change(input, { target: { value: "new" } });
+      expect(form).not.toHaveAttribute("aria-busy");
+      fireEvent.submit(form);
+      expect(validate).toHaveBeenCalledTimes(2);
+      await act(async () => finishes[1]());
+      expect(save).toHaveBeenCalledWith(
+        { id: action === "edit" ? "new" : "old" },
+        expect.anything(),
+      );
+      await act(async () => finishes[0]());
+      fireEvent.change(input, { target: { value: "another" } });
+      expect(capture).toHaveBeenCalled();
+      fireEvent.reset(form);
+      fireEvent.submit(form);
+      expect(form).toHaveAttribute("aria-busy", "true");
+      expect(validate).toHaveBeenCalledTimes(2);
+      expect(save).toHaveBeenCalledTimes(1);
+      await act(async () => finishes[2]());
+      expect(form).not.toHaveAttribute("aria-busy");
+    },
+  );
+}
+
+it("discards a late result when a hidden field changes without a change event", async () => {
+  let finish!: () => void;
+  const save = vi.fn();
+  const view = (id: string) => (
+    <Form
+      aria-label="Order"
+      validate={() =>
+        new Promise<void>((r) => {
+          finish = r;
+        })
+      }
+      onSubmit={save}
+    >
+      <input type="hidden" name="id" value={id} />
+    </Form>
+  );
+  const { rerender } = render(view("A"));
+  fireEvent.submit(screen.getByRole("form"));
+  rerender(view("B"));
+  await act(async () => finish());
+  expect(save).not.toHaveBeenCalled();
+});
+
 for (const action of ["reset", "unmount"]) {
   it("never submits obsolete validation after " + action, async () => {
     let release!: () => void;

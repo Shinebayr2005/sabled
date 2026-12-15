@@ -1,7 +1,6 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useImperativeHandle, useRef, useState } from "react";
-import { cx } from "../../utils/cx";
 import { FormContext } from "./context";
 
 /** Submitted values by field name; repeated names (checkbox groups) become arrays. */
@@ -49,25 +48,23 @@ const Form = forwardRef<HTMLFormElement, FormProps>(
     const [isSubmitting, setSubmitting] = useState(false);
 
     // server errors are shown until their field is edited; a new object shows them all again
-    const [cleared, setCleared] = useState<Set<string>>(new Set());
+    const [server, setServer] = useState<FormErrors>(validationErrors ?? {});
     const [prevServer, setPrevServer] = useState(validationErrors);
     if (validationErrors !== prevServer) {
       setPrevServer(validationErrors);
-      setCleared(new Set());
+      setServer(validationErrors ?? {});
       // the newer answer wins over earlier messages for the same fields
-      if (validationErrors) {
-        const next = { ...errors };
-        for (const k of Object.keys(validationErrors)) delete next[k];
-        setErrors(next);
-      }
+      const next = { ...errors };
+      for (const k in validationErrors) delete next[k];
+      setErrors(next);
     }
 
-    const errorFor = (name: string) =>
-      errors[name] ?? (cleared.has(name) ? undefined : validationErrors?.[name]);
+    const errorFor = (name: string) => errors[name] ?? server[name];
 
     const clear = (name: string) => {
-      if (errors[name]) setErrors(({ [name]: _gone, ...rest }) => rest);
-      if (validationErrors?.[name] && !cleared.has(name)) setCleared(new Set(cleared).add(name));
+      const omit = ({ [name]: _gone, ...rest }: FormErrors) => rest;
+      setErrors(omit);
+      setServer(omit);
     };
 
     const focusFirstInvalid = () =>
@@ -77,20 +74,23 @@ const Form = forwardRef<HTMLFormElement, FormProps>(
         );
         if (!el) return;
         // a group (radio, checkbox) isn't focusable itself: focus its first control
-        const target = el.matches("input, select, textarea, button, [tabindex]")
-          ? el
-          : el.querySelector<HTMLElement>("input, button, [tabindex]");
+        const control = "input,select,textarea,button,[tabindex]";
+        const target = el.matches(control) ? el : el.querySelector<HTMLElement>(control);
         target?.focus();
       });
 
-    const revision = useRef(0);
-    const submitting = useRef(false);
+    const pending = useRef<{ validating: boolean } | null>(null);
+    const invalidate = () => {
+      if (!pending.current?.validating) return;
+      pending.current = null;
+      setSubmitting(false);
+    };
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault();
       const form = e.currentTarget;
-      if (submitting.current) return;
-      submitting.current = true;
-      const started = revision.current;
+      if (pending.current) return;
+      const attempt = { validating: !!validate };
+      pending.current = attempt;
       try {
         // the browser's own checks, shown as sabled messages instead of bubbles
         const found: FormErrors = {};
@@ -103,14 +103,21 @@ const Form = forwardRef<HTMLFormElement, FormProps>(
         const values = valuesOf(form);
         if (!firstError(found) && validate) {
           setSubmitting(true);
+          // Native file edits invalidate via capture. Compare hidden and controlled text fields too.
+          const draft = JSON.stringify(values);
           const errors = await validate(values);
-          // An obsolete validation must never submit a reset or unmounted form.
-          if (formRef.current !== form || started !== revision.current) return;
-          Object.assign(found, errors ?? {});
+          if (
+            formRef.current !== form ||
+            pending.current !== attempt ||
+            draft !== JSON.stringify(valuesOf(form))
+          )
+            return;
+          attempt.validating = false;
+          Object.assign(found, errors);
         }
 
         setErrors(found);
-        setCleared(new Set());
+        setServer(validationErrors ?? {});
         if (firstError(found)) {
           focusFirstInvalid();
           return;
@@ -121,8 +128,10 @@ const Form = forwardRef<HTMLFormElement, FormProps>(
           await result;
         }
       } finally {
-        submitting.current = false;
-        setSubmitting(false);
+        if (pending.current === attempt) {
+          pending.current = null;
+          setSubmitting(false);
+        }
       }
     };
 
@@ -134,13 +143,17 @@ const Form = forwardRef<HTMLFormElement, FormProps>(
           aria-busy={isSubmitting || undefined}
           onSubmit={handleSubmit}
           onReset={(e) => {
-            revision.current++;
+            invalidate();
             setErrors({});
-            setCleared(new Set(Object.keys(validationErrors ?? {})));
+            setServer({});
             onReset?.(e);
           }}
-          className={cx("sb flex flex-col gap-4", className)}
+          className={"sb flex flex-col gap-4" + (className ? " " + className : "")}
           {...props}
+          onChangeCapture={(event) => {
+            invalidate();
+            props.onChangeCapture?.(event);
+          }}
         >
           {children}
         </form>
