@@ -1,5 +1,11 @@
 # sabled
 
+## 0.9.12
+
+### Patch Changes
+
+- Ship static component styles for browser bundlers so Next.js App Router can style server-rendered pages before hydration. Remove existing manual imports of `sabled/styles.css` to avoid duplicate CSS. Node ESM and CommonJS retain the runtime fallback.
+
 ## 0.9.11
 
 ### Patch Changes
