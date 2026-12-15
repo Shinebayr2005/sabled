@@ -23,6 +23,12 @@ export default function DataTableDocs() {
       <Section title="Server requests">
         <p>
           {tx(
+            "Search waits 250 ms after the last edit by default. Typing keeps the current cells in place. When the delay expires, DataTable requests page 1 and cancels the previous request. Forward the AbortSignal to fetch.",
+            "Хайлт анхдагч тохиргоогоор сүүлийн өөрчлөлтөөс хойш 250 мс хүлээнэ. Бичих үед харагдаж буй нүднүүдийг дахин зурахгүй. Хугацаа дуусахад DataTable өмнөх хүсэлтийг цуцалж, эхний хуудсыг хүснэ. AbortSignal-ийг fetch рүү дамжуулаарай.",
+          )}
+        </p>
+        <p>
+          {tx(
             "Pass a stable loadPage function. Filter and sort before slicing pages. Return rows with stable IDs and the total matching count. A rejected request shows Retry.",
             "Тогтвортой loadPage функц дамжуулна. Шүүж, эрэмбэлсний дараа хуудаслаарай. Мөр бүр тогтмол ID-тай байна. Нийт илэрцийн тоог буцаана. Алдаа гарвал дахин оролдох товч гарна.",
           )}

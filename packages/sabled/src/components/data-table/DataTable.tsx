@@ -1,5 +1,5 @@
 import "./styles.css";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useControllable } from "../../hooks/useControllable";
 import Table, { type TableProps, type SortDescriptor } from "../table/Table";
 import Pagination, { type PaginationProps } from "../pagination/Pagination";
@@ -49,6 +49,27 @@ export interface DataTableProps<T extends object> extends Omit<
   paginationProps?: Omit<PaginationProps, "page" | "defaultPage" | "total" | "onChange">;
 }
 
+// Keep the draft local so typing does not render every visible cell.
+function PageSearch({
+  label,
+  filter,
+  debounceMs,
+  apply,
+}: {
+  label: string;
+  filter: string;
+  debounceMs: number;
+  apply: (value: string) => void;
+}) {
+  const [text, setText] = useState("");
+  useEffect(() => {
+    if (text === filter) return;
+    const timer = setTimeout(() => apply(text), debounceMs);
+    return () => clearTimeout(timer);
+  }, [text, filter, debounceMs, apply]);
+  return <Input label={label} value={text} onValueChange={setText} clearable />;
+}
+
 export default function DataTable<T extends object>({
   loadPage,
   pageSize = 10,
@@ -84,7 +105,6 @@ export default function DataTable<T extends object>({
       };
     })
     .sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned));
-  const [text, setText] = useState("");
   const [filter, setFilter] = useState("");
   const [page, setPage] = useState(1);
   const [sort, setSort] = useState(defaultSortDescriptor);
@@ -118,14 +138,13 @@ export default function DataTable<T extends object>({
     [loadPage, attempt, page, size, filter, sort, filterKey],
   );
   const [result, setResult] = useState<{ request: typeof request; data: DataPage<T> | null }>();
-  useEffect(() => {
-    if (text === filter) return;
-    const timer = setTimeout(() => {
+  const applySearch = useCallback(
+    (value: string) => {
       setPage(1);
-      setFilter(text);
-    }, debounceMs);
-    return () => clearTimeout(timer);
-  }, [text, filter, debounceMs]);
+      setFilter(value);
+    },
+    [setPage, setFilter],
+  );
   useEffect(() => {
     const controller = new AbortController();
     const run = async () => {
@@ -146,7 +165,7 @@ export default function DataTable<T extends object>({
   const pages = Math.ceil((result?.data?.total ?? 0) / size);
   return (
     <div className="sb-data-table">
-      <Input label={searchLabel} value={text} onValueChange={setText} clearable />
+      <PageSearch label={searchLabel} filter={filter} debounceMs={debounceMs} apply={applySearch} />
       {renderColumnControls?.(layout, update)}
       {current &&
         renderPageActions?.(

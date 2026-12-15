@@ -90,3 +90,42 @@ it("respects controlled visibility, pin and minimum widths", async () => {
   view.rerender(<DataTable columns={fields} loadPage={paged} columnLayout={{}} />);
   expect(screen.getByText("Status")).toBeVisible();
 });
+
+it("does not render page cells for draft search edits and applies only the last query", async () => {
+  const cell = vi.fn((row: { id: string }) => row.id);
+  const loadPage = vi.fn(async ({ page, search }: DataQuery) => ({
+    rows: [{ id: search || "page" + page }],
+    total: 2,
+  }));
+  render(
+    <DataTable
+      columns={[{ ...columns[0], render: cell }]}
+      loadPage={loadPage}
+      pageSize={1}
+      debounceMs={40}
+    />,
+  );
+  await screen.findByText("page1");
+  fireEvent.click(screen.getByText("2"));
+  await screen.findByText("page2");
+  const input = screen.getByRole("textbox");
+  cell.mockClear();
+  for (const value of ["a", "ab", "abc"]) fireEvent.change(input, { target: { value } });
+  expect(cell).not.toHaveBeenCalled();
+  expect(loadPage).toHaveBeenCalledTimes(2);
+  await screen.findByText("abc");
+  expect(loadPage.mock.calls.map(([q]) => [q.page, q.search])).toEqual([
+    [1, ""],
+    [2, ""],
+    [1, "abc"],
+  ]);
+});
+
+it("reports busy and loading while a page is pending", async () => {
+  render(<DataTable columns={columns} loadPage={paged} />);
+  expect(screen.getByRole("status")).toHaveTextContent("Loading");
+  expect(screen.getByRole("table")).toHaveAttribute("aria-busy", "true");
+  await screen.findByText("row1");
+  expect(screen.queryByRole("status")).toBeNull();
+  expect(screen.getByRole("table")).not.toHaveAttribute("aria-busy");
+});
