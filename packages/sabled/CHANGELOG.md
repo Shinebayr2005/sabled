@@ -1,5 +1,11 @@
 # sabled
 
+## 0.9.13
+
+### Patch Changes
+
+- Keep DataTable search drafts local so typing skips rendering page cells until the search is applied. Preserve the order of equal rows when sorting descending in Table and reuse the numeric string comparator. Announce loading, report only the active sort header, and improve visible keyboard focus and touch sorting.
+
 ## 0.9.12
 
 ### Patch Changes
