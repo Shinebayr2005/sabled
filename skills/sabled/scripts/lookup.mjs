@@ -43,13 +43,30 @@ const normalize = (s) =>
     .trim()
     .replace(/[-_\s]+/g, " ");
 
-function lookup(args, json = false) {
-  function fail(message, code = "INVALID_ARGUMENT", extra = {}) {
-    console.error(
-      json ? JSON.stringify({ schemaVersion: 1, error: { code, message, ...extra } }) : message,
+// Suggest only known identifiers. Allow a case difference, adjacent swap or one edit.
+export function suggest(input, names) {
+  const a = input.toLowerCase();
+  function close(b) {
+    if (a === b) return true;
+    if (a.length < 4 || Math.abs(a.length - b.length) > 1) return false;
+    let i = 0;
+    while (i < a.length && a[i] === b[i]) i++;
+    if (a.length !== b.length)
+      return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+    return (
+      a.slice(i + 1) === b.slice(i + 1) ||
+      (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2))
     );
-    process.exitCode = 1;
-    throw new LookupFailure();
+  }
+  return names
+    .filter((n) => n && close(n.toLowerCase()))
+    .sort((x, y) => Number(y.toLowerCase() === a) - Number(x.toLowerCase() === a))
+    .slice(0, 5);
+}
+
+export function lookup(args) {
+  function fail(message, code = "INVALID_ARGUMENT", extra = {}) {
+    throw Object.assign(new LookupFailure(message), { code, extra });
   }
   const take = (flag) => {
     const i = args.indexOf(flag);
@@ -120,7 +137,6 @@ function lookup(args, json = false) {
     );
   if (!installed && !wanted)
     notes.push("sabled is not installed here. Run npm i sabled (React 18 or 19).");
-  for (const note of notes) console.error("note:", note);
 
   const metadata = {
     schemaVersion: 1,
@@ -165,57 +181,49 @@ function lookup(args, json = false) {
     const byProp = api.exports.filter(
       (n) => !hit(n) && (api.props[n] ?? []).some((p) => hit(p.name ?? "")),
     );
-    console.log(
-      JSON.stringify(
-        {
-          ...metadata,
-          exports: matches,
-          top: [...new Set([...matches, ...byProp])].slice(0, 3),
-          types: [...types.keys()].filter((n) => n && hit(n)),
-          exportsWithMatchingProp: byProp,
-        },
-        null,
-        2,
-      ),
-    );
+    return {
+      ...metadata,
+      exports: matches,
+      top: [...new Set([...matches, ...byProp])].slice(0, 3),
+      types: [...types.keys()].filter((n) => n && hit(n)),
+      exportsWithMatchingProp: byProp,
+    };
   } else if (!name) {
-    console.log(api.version, api.exports.join(", "));
+    return { ...metadata, exports: api.exports };
   } else if (api.exports.includes(name)) {
     const signatures = api.signatures.filter(
       (s) => s.startsWith(name + "(") || s.startsWith(name + ".") || s.startsWith(name + "<"),
     );
-    console.log(
-      JSON.stringify(
-        {
-          ...metadata,
-          name,
-          import: "import { " + name + ' } from "sabled";',
-          required: (api.props[name] ?? []).filter((p) => p.required).map((p) => p.name),
-          callbacks: (api.props[name] ?? [])
-            .filter((p) => /^on[A-Z]/.test(p.name))
-            .map((p) => p.name),
-          relatedTypes: [
-            ...new Set(
-              (api.props[name] ?? [])
-                .flatMap((p) => p.type?.match(/\b[A-Z]\w*/g) ?? [])
-                .filter((t) => types.has(t)),
-            ),
-          ],
-          props: api.props[name],
-          example: api.standalone[name],
-          signatures,
-        },
-        null,
-        2,
-      ),
-    );
+    return {
+      ...metadata,
+      name,
+      import: "import { " + name + ' } from "sabled";',
+      required: (api.props[name] ?? []).filter((p) => p.required).map((p) => p.name),
+      callbacks: (api.props[name] ?? []).filter((p) => /^on[A-Z]/.test(p.name)).map((p) => p.name),
+      relatedTypes: [
+        ...new Set(
+          (api.props[name] ?? [])
+            .flatMap((p) => p.type?.match(/\b[A-Z]\w*/g) ?? [])
+            .filter((t) => types.has(t)),
+        ),
+      ],
+      props: api.props[name],
+      example: api.standalone[name],
+      signatures,
+    };
   } else if (types.has(name)) {
-    console.log(JSON.stringify({ ...metadata, name, declaration: types.get(name) }, null, 2));
+    return { ...metadata, name, declaration: types.get(name) };
   } else {
     const lower = name.toLowerCase();
-    const near = [...api.exports, ...types.keys()].filter(
-      (n) => n && (n.toLowerCase().includes(lower) || lower.includes(n.toLowerCase())),
-    );
+    const names = [...api.exports, ...types.keys()];
+    const near = [
+      ...new Set([
+        ...suggest(name, names),
+        ...names.filter(
+          (n) => n && (n.toLowerCase().includes(lower) || lower.includes(n.toLowerCase())),
+        ),
+      ]),
+    ].slice(0, 8);
     fail(
       "Unknown Sabled export " + name + (near.length ? ". Similar: " + near.join(", ") : ""),
       "UNKNOWN_EXPORT",
@@ -226,14 +234,20 @@ function lookup(args, json = false) {
 class LookupFailure extends Error {}
 export function runLookup(args, json = false) {
   try {
-    lookup(args, json);
+    const result = lookup(args);
+    for (const note of result.notes) console.error("note:", note);
+    if (!result.name && !result.top) console.log(result.version, result.exports.join(", "));
+    else console.log(JSON.stringify(result, null, 2));
   } catch (error) {
-    if (error instanceof LookupFailure) return;
     console.error(
       json
         ? JSON.stringify({
             schemaVersion: 1,
-            error: { code: "BAD_REFERENCE", message: error.message },
+            error: {
+              code: error instanceof LookupFailure ? error.code : "BAD_REFERENCE",
+              message: error.message,
+              ...error.extra,
+            },
           })
         : error.message,
     );
