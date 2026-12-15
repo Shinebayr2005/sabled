@@ -1,5 +1,11 @@
 # sabled
 
+## 0.9.16
+
+### Patch Changes
+
+- Discard obsolete Form validation when the draft changes or resets. A new validation can start immediately. An earlier attempt cannot release the submit lock on a write already in progress. Controlled and hidden field changes are checked again before submission.
+
 ## 0.9.15
 
 ### Patch Changes
