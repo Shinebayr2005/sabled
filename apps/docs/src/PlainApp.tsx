@@ -1,3 +1,4 @@
+import Reliability from "./Reliability";
 import { useState } from "react";
 import {
   Avatar,
@@ -30,6 +31,7 @@ const colors = ["default", "primary", "secondary", "success", "warning", "danger
 
 export default function PlainApp() {
   const [open, setOpen] = useState(false);
+  if (new URLSearchParams(location.search).has("reliability")) return <Reliability />;
   if (new URLSearchParams(location.search).has("orders")) {
     return (
       <main style={{ maxWidth: 480 }}>
