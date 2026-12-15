@@ -12,6 +12,8 @@ Sabled 1.x preserves documented imports, types, props, callbacks, defaults, slot
 {
   ".": {
     "types": "./dist/esm/index.d.ts",
+    "react-server": "./dist/browser/index.js",
+    "browser": "./dist/browser/index.js",
     "import": "./dist/esm/index.js",
     "require": "./dist/index.cjs.js"
   },

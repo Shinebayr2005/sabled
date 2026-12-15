@@ -1,15 +1,6 @@
-// Builds dist/styles.css: every sabled stylesheet (base + all components) in
-// one static file, for server-rendered apps that want styles in the initial
-// HTML (no flash of unstyled content):
-//
-//   import "sabled/styles.css"; // e.g. in Next.js app/layout.tsx
-//
-// It uses the same PostCSS pipeline as the JS build, and adds a marker that
-// tells the runtime injector (src/utils/injectStyle.ts) to stand down, so
-// styles are not added twice.
-import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { cpSync, existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+import { basename, dirname, join, relative } from "node:path";
 import postcss from "postcss";
 import tailwindcss from "@tailwindcss/postcss";
 import autoprefixer from "autoprefixer";
@@ -35,11 +26,25 @@ const processor = postcss([
   cssnano({ preset: ["default", { calc: false }] }),
 ]);
 
+// Browser bundlers need real CSS dependencies to link styles before hydration.
+// Keep the Node ESM graph CSS-free so renderToString works without a loader.
+const browser = join(root, "dist/browser");
+cpSync(join(root, "dist/esm"), browser, {
+  recursive: true,
+  filter: (path) => !path.endsWith(".d.ts"),
+});
+
 // Tailwind repeats identical property registrations in each independent sheet.
 const properties = new Map();
 let out = "";
 for (const file of files) {
   const result = await processor.process(readFileSync(file, "utf8"), { from: file });
+  // Each component must work in isolation, before cross-file deduplication.
+  const target = join(browser, relative(src, file));
+  if (existsSync(target + ".js")) {
+    writeFileSync(target, result.css);
+    writeFileSync(target + ".js", '"use client";\nimport "./' + basename(file) + '";\n');
+  }
   result.root.walkAtRules("property", (rule) => {
     const previous = properties.get(rule.params);
     const definition = rule.toString();
@@ -47,6 +52,12 @@ for (const file of files) {
     else properties.set(rule.params, definition);
   });
   out += result.root.toString();
+}
+// A new shared stylesheet must never silently fall back to runtime injection.
+for (const file of readdirSync(browser, { recursive: true })) {
+  if (file.endsWith(".css.js") && !existsSync(join(browser, file.slice(0, -3)))) {
+    throw Error("Missing browser stylesheet for " + file);
+  }
 }
 // Marker read by injectStyle(): static stylesheet present, skip injection.
 out += "@layer base{:root{--sb-static-css:1}}";
