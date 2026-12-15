@@ -25,6 +25,7 @@ const AGENTS = {
 const help = `sabled ${pkg.version}
 
 Usage
+  npx sabled mcp             Serve read-only MCP tools over stdio
   npx sabled info [--json]   Inspect the consuming project
   npx sabled api <name> [--json]
   npx sabled search <query> [--json]
@@ -63,7 +64,11 @@ if (command === "-v" || command === "--version") {
   process.exit(0);
 }
 async function main() {
-  if (command === "info") {
+  if (command === "mcp") {
+    if (rest.length || json) fail("Expected sabled mcp without options");
+    const { serve } = await import("./mcp.mjs");
+    await serve(pkg.version);
+  } else if (command === "info") {
     if (rest.length) fail("Unexpected info argument");
     console.log(JSON.stringify(project(process.cwd(), pkg.version), null, 2));
     process.exitCode = 0;
