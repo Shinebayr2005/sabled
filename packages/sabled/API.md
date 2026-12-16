@@ -252,7 +252,7 @@ useResizeObserver
 useThrottledCallback
 ```
 
-## sabled TypeScript types (398)
+## sabled TypeScript types (399)
 
 ```text
 AccordionItemProps
@@ -610,6 +610,7 @@ ThemeColor
 ThemeDensity
 ThemeMode
 ThemeOptions
+ThemePreset
 ThemeRadius
 ThemeToggleMode
 ThemeToggleProps

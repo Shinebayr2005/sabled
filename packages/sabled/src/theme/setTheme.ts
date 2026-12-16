@@ -2,6 +2,7 @@
  * Runtime theming without a Provider.
  *
  *   setTheme({ primary: "#3cd763", radius: "lg", mode: "dark" });
+ *   setTheme({ preset: "emerald" });
  *
  * It only writes CSS variables (and the `dark` class) on <html>, or on the
  * element you pass as `target` to theme just one subtree. Every 50–900 shade
@@ -15,7 +16,12 @@ export type ThemeMode = "light" | "dark";
 
 export type ThemeDensity = "compact" | "regular" | "comfortable";
 
+/** A ready-made theme: colours for light and dark mode plus a corner radius. */
+export type ThemePreset = "rose" | "emerald" | "mono";
+
 export interface ThemeOptions extends Partial<Record<ThemeColor, string>> {
+  /** Start from a ready-made theme. Any other option you pass overrides it. */
+  preset?: ThemePreset;
   /** Text colour on solid fills of each colour, e.g. { warning: "#000" }. */
   foreground?: Partial<Record<ThemeColor, string>>;
   /** Corner roundness of every component. */
@@ -55,6 +61,72 @@ const RADII: Record<ThemeRadius, Record<string, string>> = {
   lg: { xs: "0.25rem", sm: "0.375rem", md: "0.5rem", lg: "0.75rem", xl: "1rem", "2xl": "1.25rem" },
 };
 
+type Pair = [light: string, dark: string];
+/** [base, foreground] in light mode, then in dark mode. */
+type PresetColor = [base: Pair, foreground: Pair];
+
+/*
+ * Presets only change what makes them distinct (primary, secondary, radius);
+ * status colours stay on the stylesheet defaults. Dark mode gets brighter
+ * fills with dark text, which read better on dark surfaces. Every fill keeps
+ * its text at WCAG AA (4.5:1) or better.
+ */
+const PRESETS: Record<
+  ThemePreset,
+  { radius: ThemeRadius } & Record<"primary" | "secondary", PresetColor>
+> = {
+  rose: {
+    primary: [
+      ["#e11d48", "#fb7185"],
+      ["#ffffff", "#000000"],
+    ],
+    secondary: [
+      ["#7c3aed", "#a78bfa"],
+      ["#ffffff", "#000000"],
+    ],
+    radius: "lg",
+  },
+  emerald: {
+    primary: [
+      ["#047857", "#34d399"],
+      ["#ffffff", "#000000"],
+    ],
+    secondary: [
+      ["#0e7490", "#22d3ee"],
+      ["#ffffff", "#000000"],
+    ],
+    radius: "md",
+  },
+  mono: {
+    primary: [
+      ["#18181b", "#fafafa"],
+      ["#ffffff", "#000000"],
+    ],
+    secondary: [
+      ["#52525b", "#d4d4d8"],
+      ["#ffffff", "#000000"],
+    ],
+    radius: "sm",
+  },
+};
+
+/*
+ * light-dark() picks a side from the color-scheme of the element that uses
+ * the colour, which .light / .dark set, so a dark subtree inside a light page
+ * gets the dark fills too.
+ */
+const both = ([light, dark]: Pair) => `light-dark(${light}, ${dark})`;
+
+function presetOptions(name: ThemePreset): ThemeOptions {
+  const { radius, primary, secondary } = PRESETS[name];
+  return {
+    radius,
+    primary: both(primary[0]),
+    secondary: both(secondary[0]),
+    foreground: { primary: both(primary[1]), secondary: both(secondary[1]) },
+  };
+}
+
 const tokens = {
   fontFamily: "--sb-font-family",
   fontSize: "--sb-font-size",
@@ -77,26 +149,33 @@ const rootOf = (target?: HTMLElement) =>
 
 /** Create CSS custom properties for SSR, static stylesheets or inline themes. */
 export function themeVariables(options: Omit<ThemeOptions, "target">): Record<string, string> {
+  const preset: ThemeOptions =
+    options.preset && PRESETS[options.preset] ? presetOptions(options.preset) : {};
+  const theme: Omit<ThemeOptions, "target"> = {
+    ...preset,
+    ...options,
+    foreground: { ...preset.foreground, ...options.foreground },
+  };
   const vars: Record<string, string> = {};
   for (const color of COLORS) {
-    const value = options[color];
+    const value = theme[color];
     if (value) vars[`--color-${color}`] = value;
-    const fg = options.foreground?.[color];
+    const fg = theme.foreground?.[color];
     if (fg) vars[`--color-${color}-foreground`] = fg;
   }
 
-  if (options.radius) {
-    for (const [k, v] of Object.entries(RADII[options.radius])) {
+  if (theme.radius) {
+    for (const [k, v] of Object.entries(RADII[theme.radius])) {
       vars[`--radius-${k}`] = v;
     }
   }
 
   for (const key of Object.keys(tokens) as (keyof typeof tokens)[]) {
-    const value = options[key];
+    const value = theme[key];
     // Tailwind composes several shadows. A literal "none" cannot be one item in that list.
     if (value) vars[tokens[key]] = key === "shadow" && value === "none" ? "0 0 transparent" : value;
   }
-  if (options.density) vars["--sb-density"] = density[options.density];
+  if (theme.density) vars["--sb-density"] = density[theme.density];
   return vars;
 }
 

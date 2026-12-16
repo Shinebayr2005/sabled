@@ -159,6 +159,7 @@ export type {
   ThemeColor,
   ThemeRadius,
   ThemeMode,
+  ThemePreset,
 } from "./theme/setTheme";
 
 // Shared prop types
