@@ -84,6 +84,8 @@ describe("Progress", () => {
     expect(bar).not.toHaveAttribute("aria-valuenow");
     expect(bar).toHaveAttribute("aria-busy", "true");
     expect(bar).toHaveAttribute("aria-disabled", "true");
+    rerender(<Progress value={5} />); // the same fallback name as CircularProgress
+    expect(screen.getByRole("progressbar", { name: "Progress" })).toBeInTheDocument();
     rerender(<Progress type="circular" value={30} label="Disk" />);
     expect(screen.getByRole("progressbar", { name: "Disk" })).toHaveAttribute(
       "aria-valuenow",

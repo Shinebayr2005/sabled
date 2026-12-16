@@ -73,7 +73,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
   const a11y = {
     role: "progressbar",
     // JSX lets aria-* through without a declared prop, so honour one if given
-    "aria-label": (props as { "aria-label"?: string })["aria-label"] ?? label,
+    "aria-label": (props as { "aria-label"?: string })["aria-label"] ?? label ?? "Progress",
     "aria-valuemin": minValue,
     "aria-valuemax": maxValue,
     "aria-valuenow": isIndeterminate ? undefined : clampedValue,
