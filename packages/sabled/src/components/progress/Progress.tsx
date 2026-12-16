@@ -69,6 +69,18 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
 
   const clampedValue = Math.min(maxValue, Math.max(minValue, value));
   const percentage = ((clampedValue - minValue) / (maxValue - minValue)) * 100;
+  // exposed as a WAI-ARIA progressbar; no value while indeterminate
+  const a11y = {
+    role: "progressbar",
+    // JSX lets aria-* through without a declared prop, so honour one if given
+    "aria-label": (props as { "aria-label"?: string })["aria-label"] ?? label,
+    "aria-valuemin": minValue,
+    "aria-valuemax": maxValue,
+    "aria-valuenow": isIndeterminate ? undefined : clampedValue,
+    "aria-valuetext": isIndeterminate ? undefined : valueLabel,
+    "aria-busy": isIndeterminate || undefined,
+    "aria-disabled": isDisabled || undefined,
+  } as const;
 
   const getColorClasses = () => {
     const colorMap = {
@@ -239,6 +251,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
     return (
       <div
         ref={ref}
+        {...a11y}
         className={`sb inline-flex items-center justify-center ${className} ${
           isDisabled ? "opacity-50" : ""
         }`}
@@ -312,6 +325,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
   return (
     <div
       ref={ref}
+      {...a11y}
       className={`sb ${isVertical ? "h-full w-fit" : "w-full"} ${className} ${
         isDisabled ? "opacity-50" : ""
       } ${classNames?.base ?? ""}`}
