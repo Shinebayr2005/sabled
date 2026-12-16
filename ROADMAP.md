@@ -1,10 +1,10 @@
 # Sabled Core 1.0.0
 
-Репозитор дахь хувилбар **0.9.20**. 1.0.0 нь бэлтгэл шатанд байна. Өмнөх хувилбаруудын өөрчлөлтийг [CHANGELOG](packages/sabled/CHANGELOG.md), цаашдын саналыг [1.x төлөвлөгөө](ROADMAP-1.x.md) болон [Pro судалгаа](research/sabled-pro.md)-аас харна.
+Репозитор дахь хувилбар **0.9.21**. 1.0.0 нь бэлтгэл шатанд байна. Өмнөх хувилбаруудын өөрчлөлтийг [CHANGELOG](packages/sabled/CHANGELOG.md), цаашдын саналыг [1.x төлөвлөгөө](ROADMAP-1.x.md) болон [Pro судалгаа](research/sabled-pro.md)-аас харна.
 
 ## v1 хүртэлх ажлын дараалал
 
-0.9.19-д [API freeze, RC бэлтгэл ба micro-interaction](research/0.9.19-motion-rc.md) нэмсэн. Нийтийн API-г 0.9.18-ийн гадаргуу дээр царцааж, 1.0 хүртэл хувилбар бүрийн онооны зорилтыг тэнд бүртгэв. 0.9.20 нь тестийг бэхжүүлсэн: Carousel болон chart-ийн Playwright тест гурван браузер дээр, unit coverage statement 89% / branch 85% (CI-ийн доод хязгаар), нийтийн API-ийн type тест. Progress-ийн screen reader-ийн алдааг засав.
+0.9.19-д [API freeze, RC бэлтгэл ба micro-interaction](research/0.9.19-motion-rc.md) нэмсэн. Нийтийн API-г 0.9.18-ийн гадаргуу дээр царцааж, 1.0 хүртэл хувилбар бүрийн онооны зорилтыг тэнд бүртгэв. 0.9.20 нь тестийг бэхжүүлсэн: Carousel болон chart-ийн Playwright тест гурван браузер дээр, unit coverage statement 89% / branch 85% (CI-ийн доод хязгаар), нийтийн API-ийн type тест. Progress-ийн screen reader-ийн алдааг засав. 0.9.21 нь шинэ default theme (brand indigo `#4f46e5`, ягаан secondary, зөөлөн сүүдэр) болон `setTheme({ preset })`-оор сонгодог rose, emerald, mono preset-үүдийг нэмсэн.
 
 0.9.18-д [формын талбарын хүртээмж ба фокусын шалгалт](research/0.9.18-accessibility.md) нэмсэн.
 

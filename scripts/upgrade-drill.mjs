@@ -15,9 +15,9 @@ import { gunzipSync } from "node:zlib";
 
 export const digest = (path) =>
   "sha512-" + createHash("sha512").update(readFileSync(path)).digest("base64");
-const baseline = "0.9.19";
+const baseline = "0.9.20";
 const expected =
-  "sha512-nmyVPIA+3GIZV5i4JAYD9LRA3NcrlZjjzodGuoJMbZZTdjmKIok47PcQfPGAM6asjPrOD5YxxGDrvlBrsHSc3Q==";
+  "sha512-yRsM6/GLRHK7ojWvnZ+STYEw0UITsJQ7zf/szZwjceVZDQC771M5ER8h9PDwoNKY2l3u62xm4fZj0D5nAiq2WQ==";
 const json = (path) => JSON.parse(readFileSync(path, "utf8"));
 // Declarations changed on purpose since the baseline (their exact text is
 // pinned by check:api); every other export, type, signature and prop must
