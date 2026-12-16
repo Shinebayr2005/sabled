@@ -1,7 +1,7 @@
 import React from "react";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { Anchor, Dropzone, Splitter, SplitterPanel } from "../src";
+import { Anchor, Dropzone, MonthPicker, Splitter, SplitterPanel, YearPicker } from "../src";
 
 const file = (name: string, type: string, size = 10) => {
   const f = new File(["x"], name, { type });
@@ -298,5 +298,85 @@ describe("Anchor", () => {
     );
     fireEvent.click(screen.getByRole("link", { name: "Intro" }));
     expect(to).toHaveBeenCalledWith({ top: 220, behavior: "auto" }); // default offset 80
+  });
+});
+
+describe("MonthPicker and YearPicker", () => {
+  const open = () => fireEvent.click(screen.getByRole("combobox"));
+
+  it("months: arrows cross into the next and previous year, PageUp/Down switch years, limits disable", () => {
+    const change = vi.fn();
+    render(
+      <MonthPicker
+        label="Billing"
+        defaultValue={new Date(2024, 0, 1)}
+        minValue={new Date(2023, 11, 15)}
+        maxValue={new Date(2025, 1, 10)}
+        onValueChange={change}
+        locale="en-US"
+        placeholder="Month"
+      />,
+    );
+    open();
+    const grid = screen.getByRole("grid", { name: "2024" });
+    const jan = screen.getByRole("button", { name: "January 2024" });
+    expect(jan.closest("[role=gridcell]")).toHaveAttribute("aria-selected", "true");
+    fireEvent.keyDown(jan, { key: "ArrowLeft" }); // back into December 2023
+    expect(screen.getByRole("grid", { name: "2023" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "November 2023" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "November 2023" }));
+    expect(change).not.toHaveBeenCalled();
+    const dec = screen.getByRole("button", { name: "December 2023" });
+    fireEvent.keyDown(dec, { key: "ArrowRight" }); // forward into January 2024
+    fireEvent.keyDown(screen.getByRole("button", { name: "January 2024" }), { key: "ArrowDown" });
+    fireEvent.keyDown(screen.getByRole("button", { name: "April 2024" }), { key: "ArrowUp" });
+    fireEvent.keyDown(screen.getByRole("button", { name: "January 2024" }), { key: "PageDown" });
+    expect(screen.getByRole("grid", { name: "2025" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "March 2025" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
+    fireEvent.keyDown(screen.getByRole("button", { name: "January 2025" }), { key: "PageUp" });
+    fireEvent.keyDown(screen.getByRole("button", { name: "January 2024" }), { key: "Tab" });
+    fireEvent.click(screen.getByRole("button", { name: "Next year" }));
+    fireEvent.click(screen.getByRole("button", { name: "Previous year" }));
+    fireEvent.click(screen.getByRole("button", { name: "May 2024" }));
+    expect(change).toHaveBeenCalledWith(new Date(2024, 4, 1));
+    expect(grid).toBeDefined();
+  });
+
+  it("years: a grid of twelve that pages by twelve, RTL arrows and no clear button", () => {
+    const change = vi.fn();
+    render(
+      <YearPicker
+        label="Year"
+        value={new Date(2030, 0, 1)}
+        onValueChange={change}
+        minValue={new Date(2025, 5, 1)}
+        maxValue={new Date(2032, 0, 1)}
+        clearable={false}
+        name="year"
+      />,
+    );
+    open();
+    expect(screen.getByRole("grid", { name: "Years" })).toBeInTheDocument();
+    expect(screen.getByText("2028 – 2039")).toBeInTheDocument();
+    const y2030 = screen.getByRole("button", { name: "2030" });
+    y2030.style.direction = "rtl";
+    fireEvent.keyDown(y2030, { key: "ArrowLeft" }); // RTL: forward
+    fireEvent.keyDown(screen.getByRole("button", { name: "2031" }), { key: "ArrowUp" });
+    fireEvent.keyDown(screen.getByRole("button", { name: "2028" }), { key: "ArrowUp" }); // previous decade
+    expect(screen.getByText("2016 – 2027")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "2024" })).toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Next years" }));
+    expect(screen.getByRole("button", { name: "2033" })).toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Previous years" }));
+    fireEvent.click(screen.getByRole("button", { name: "Next years" }));
+    fireEvent.click(screen.getByRole("button", { name: "2029" }));
+    expect(change).toHaveBeenCalledWith(new Date(2029, 0, 1));
+    expect(document.querySelector<HTMLInputElement>('input[name="year"]')?.value).toBe("2030");
   });
 });

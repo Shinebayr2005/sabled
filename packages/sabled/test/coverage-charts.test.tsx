@@ -1,7 +1,16 @@
 import React from "react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { GaugeChart, Heatmap, RadarChart, ScatterChart } from "../src";
+import {
+  AreaChart,
+  BarChart,
+  GaugeChart,
+  Heatmap,
+  LineChart,
+  RadarChart,
+  ScatterChart,
+} from "../src";
+import { exportChart } from "../src/components/charts/exportChart";
 
 const radar = {
   "aria-label": "Skills",
@@ -157,5 +166,162 @@ describe("RadarChart and GaugeChart", () => {
     expect(container.textContent).not.toMatch(/Target \d/);
     rerender(<GaugeChart aria-label="CPU" value={5} min={10} max={10} />);
     expect(screen.getByRole("status")).toBeInTheDocument();
+  });
+});
+
+describe("cartesian charts", () => {
+  const base = {
+    "aria-label": "Sales",
+    labels: ["Jan", "Feb", "Mar", "Apr"],
+    series: [
+      { name: "North", values: [10, 20, null, 40] as (number | null)[] },
+      { name: "South", values: [5, 15, 25, 35] as (number | null)[] },
+    ],
+  };
+  const plot = () => screen.getByRole("slider", { name: "Sales" });
+  const now = () => Number(plot().getAttribute("aria-valuenow"));
+
+  it("keys walk, clamp, select and clear on a line chart", () => {
+    const onSelect = vi.fn();
+    render(<LineChart {...base} onSelect={onSelect} height={80} />);
+    fireEvent.focus(plot());
+    for (const [k, want] of [
+      ["ArrowUp", 2],
+      ["ArrowRight", 3],
+      ["ArrowDown", 2],
+      ["ArrowLeft", 1],
+      ["ArrowLeft", 1],
+      ["End", 4],
+      ["ArrowRight", 4],
+      ["Home", 1],
+    ] as const) {
+      fireEvent.keyDown(plot(), { key: k });
+      expect(now(), k).toBe(want);
+    }
+    expect(plot().getAttribute("aria-valuetext")).toContain("North 10");
+    fireEvent.keyDown(plot(), { key: "End" });
+    fireEvent.keyDown(plot(), { key: "ArrowLeft" });
+    expect(plot().getAttribute("aria-valuetext")).toContain("North -");
+    fireEvent.keyDown(plot(), { key: " " });
+    expect(onSelect).toHaveBeenLastCalledWith(2);
+    fireEvent.keyDown(plot(), { key: "Escape" });
+    expect(document.querySelector(".sb-plot-tip")).toBeNull();
+    fireEvent.keyDown(plot(), { key: "q" });
+    fireEvent.blur(plot());
+  });
+
+  it("pointer picks the nearest x, clicks select and leaving clears", () => {
+    const onSelect = vi.fn();
+    render(<BarChart {...base} onSelect={onSelect} />);
+    const el = plot();
+    el.getBoundingClientRect = () => ({ left: 0, top: 0, width: 560, height: 260 }) as DOMRect;
+    fireEvent.pointerMove(el, { clientX: 559 });
+    expect(now()).toBe(4);
+    fireEvent.pointerMove(el, { clientX: -100 }); // clamped
+    expect(now()).toBe(1);
+    fireEvent.click(el, { detail: 1, clientX: 559 });
+    expect(onSelect).toHaveBeenLastCalledWith(3);
+    expect(el).toHaveFocus();
+    fireEvent.click(el, { detail: 0 }); // keyboard click keeps the active point
+    expect(onSelect).toHaveBeenLastCalledWith(3);
+    fireEvent.pointerLeave(el, { pointerType: "touch" });
+    expect(document.querySelector(".sb-plot-tip")).not.toBeNull();
+    fireEvent.pointerCancel(el);
+    expect(document.querySelector(".sb-plot-tip")).toBeNull();
+  });
+
+  it("flat data gets padding; one point is centred; empty and error states keep the legend", () => {
+    const { container, rerender } = render(
+      <AreaChart {...base} series={[{ name: "Flat", values: [5, 5, 5, 5] }]} interactive={false} />,
+    );
+    expect(screen.getByRole("img", { name: "Sales" })).toBeInTheDocument();
+    rerender(
+      <LineChart aria-label="Sales" labels={["Only"]} series={[{ name: "A", values: [0] }]} />,
+    );
+    expect(container.querySelector("svg")).not.toBeNull();
+    rerender(
+      <LineChart
+        aria-label="Sales"
+        labels={["A"]}
+        series={[
+          { name: "One", values: [null] },
+          { name: "Two", values: [null] },
+        ]}
+        emptyContent="Nothing yet"
+      />,
+    );
+    expect(screen.getByRole("status")).toHaveTextContent("Nothing yet");
+    expect(screen.getByRole("button", { name: "One" })).toBeInTheDocument();
+    rerender(<LineChart {...base} error="Failed to load" />);
+    expect(screen.getByRole("alert")).toHaveTextContent("Failed to load");
+    rerender(<LineChart {...base} loading height={Number.NaN} />);
+    expect(container.querySelector(".sb-plot")).not.toBeNull();
+  });
+});
+
+describe("exportChart", () => {
+  const svgBox = () => {
+    const box = document.createElement("div");
+    box.innerHTML =
+      '<div class="sb-plot-body" aria-label="Revenue"><svg aria-hidden="true" style="x" class="c"><rect class="r" fill="red"/><linearGradient><stop/></linearGradient></svg></div>';
+    document.body.appendChild(box);
+    onTestFinished(() => box.remove());
+    return box;
+  };
+
+  it("rejects a missing or hidden chart", async () => {
+    await expect(exportChart(document.createElement("div"))).rejects.toThrow("No chart SVG found");
+    await expect(exportChart(svgBox())).rejects.toThrow("Chart is not visible");
+  });
+
+  it("inlines computed styles into a standalone SVG", async () => {
+    const box = svgBox();
+    box.querySelector("svg")!.getBoundingClientRect = () =>
+      ({ width: 300, height: 150 }) as DOMRect;
+    const blob = await exportChart(box);
+    expect(blob.type).toBe("image/svg+xml");
+    const text = await blob.text();
+    expect(text).toContain('xmlns="http://www.w3.org/2000/svg"');
+    expect(text).toContain('width="300"');
+    expect(text).toContain('aria-label="Revenue"');
+    expect(text).not.toContain("aria-hidden");
+    expect(text).not.toContain('class="');
+  });
+
+  it("renders a PNG at twice the size, and reports a missing canvas", async () => {
+    const box = svgBox();
+    box.querySelector("svg")!.getBoundingClientRect = () => ({ width: 10, height: 5 }) as DOMRect;
+    const url = vi.fn(() => "blob:x");
+    const revoke = vi.fn();
+    Object.assign(URL, { createObjectURL: url, revokeObjectURL: revoke });
+    const img = HTMLImageElement.prototype as unknown as { decode?: () => Promise<void> };
+    const hadDecode = img.decode;
+    img.decode = () => Promise.resolve();
+    onTestFinished(() => {
+      img.decode = hadDecode;
+    });
+    const ctx = { drawImage: vi.fn() };
+    const getContext = vi
+      .spyOn(HTMLCanvasElement.prototype, "getContext")
+      .mockReturnValue(ctx as never);
+    vi.spyOn(HTMLCanvasElement.prototype, "toBlob").mockImplementation(function (
+      this: HTMLCanvasElement,
+      cb,
+    ) {
+      expect(this.width).toBe(20);
+      cb(new Blob(["png"], { type: "image/png" }));
+    });
+    onTestFinished(() => {
+      vi.restoreAllMocks();
+    });
+    const png = await exportChart(box, "png");
+    expect(png.type).toBe("image/png");
+    expect(ctx.drawImage).toHaveBeenCalled();
+    expect(revoke).toHaveBeenCalledWith("blob:x");
+    getContext.mockReturnValue(null);
+    await expect(exportChart(box, "png")).rejects.toThrow("Canvas unavailable");
+    getContext.mockReturnValue(ctx as never);
+    vi.spyOn(HTMLCanvasElement.prototype, "toBlob").mockImplementation((cb) => cb(null));
+    await expect(exportChart(box, "png")).rejects.toThrow("PNG export failed");
   });
 });
