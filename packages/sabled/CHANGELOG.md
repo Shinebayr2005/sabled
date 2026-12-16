@@ -1,5 +1,12 @@
 # sabled
 
+## 0.9.17
+
+### Patch Changes
+
+- Group native Select options, same-day calendar events and repeated Form values without copying each growing array. Preserve item order, original callback values and the public API.
+- Reduce the optional static stylesheet by keeping the final identical utility rule in cascade order. Simplify generated spacing expressions while retaining nested spacing and density overrides. Automatic component styles still require no CSS import.
+
 ## 0.9.16
 
 ### Patch Changes

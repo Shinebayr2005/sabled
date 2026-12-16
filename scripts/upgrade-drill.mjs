@@ -15,9 +15,9 @@ import { gunzipSync } from "node:zlib";
 
 export const digest = (path) =>
   "sha512-" + createHash("sha512").update(readFileSync(path)).digest("base64");
-const baseline = "0.9.15";
+const baseline = "0.9.16";
 const expected =
-  "sha512-MiJqB0ootvTlEYVONGPolbHLfyfm5Kwy1IFafJSzDV42URK5t1phkgZFUePQAovslsgtNHl6kNbe8b1ElwMp+Q==";
+  "sha512-TeZ3cOGfFHAZz5OTIrzsvOd7xrQ2mFcKeqfmBYL1Vp9SnvZQawwVk/ByCCTac8y6rhk9B6pUeP/QfGIrqqMuOw==";
 const json = (path) => JSON.parse(readFileSync(path, "utf8"));
 
 async function exercise(browser, dir) {
