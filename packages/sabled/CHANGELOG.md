@@ -1,5 +1,13 @@
 # sabled
 
+## 0.9.18
+
+### Patch Changes
+
+- Preserve external `aria-describedby` references alongside field hints and validation errors. Keep Switch names separate from descriptions and expose the Select trigger's name on its listbox.
+- Show an immediate keyboard focus outline on text, numeric, PIN and selection fields, including underlined and borderless variants. Automatic styles and the optional static stylesheet share the same rule.
+- Keep native Select focus callbacks working alongside internal focus state. Step an unfocused NumberInput from its current numeric value without parsing formatted display text.
+
 ## 0.9.17
 
 ### Patch Changes
