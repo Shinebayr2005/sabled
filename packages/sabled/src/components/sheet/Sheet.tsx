@@ -224,7 +224,7 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(
             {footer && (
               <div
                 className={cx(
-                  "flex shrink-0 justify-end gap-2 border-t border-default-200 px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]",
+                  "flex shrink-0 justify-end gap-2 border-t border-default-200 px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]",
                   classNames?.footer,
                 )}
                 style={styles?.footer}
