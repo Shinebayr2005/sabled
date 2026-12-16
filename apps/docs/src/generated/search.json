@@ -83,6 +83,10 @@
   ],
   "theming": [
     {
+      "title": "Presets",
+      "id": "presets"
+    },
+    {
       "title": "Theme builder",
       "id": "theme-builder"
     },
