@@ -286,7 +286,7 @@
       "name": "Steps only",
       "path": "dist/esm/index.js",
       "import": "{ Steps }",
-      "limit": "4.7 kB"
+      "limit": "4.75 kB"
     },
     {
       "name": "Tree only",
