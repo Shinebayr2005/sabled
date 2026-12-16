@@ -33,7 +33,7 @@ export default defineConfig({
       // Concurrent cold Firefox launches consumed 28.5s of the 30s test budget.
       workers: browserName === "firefox" ? 2 : undefined,
       use: { browserName },
-      testMatch: /(charts|patch|keyboard)\.spec\.ts$/,
+      testMatch: /(carousel|charts|patch|keyboard)\.spec\.ts$/,
     })),
   ],
   webServer: {
