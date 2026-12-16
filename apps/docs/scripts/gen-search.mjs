@@ -21,9 +21,12 @@ const idOf = (file) => basename(file, ".tsx").replace(/Docs$/, "").toLowerCase()
 
 const files = [
   ...readdirSync(pagesDir)
+    .sort()
     .filter((f) => f.endsWith(".tsx"))
     .map((f) => join(pagesDir, f)),
-  ...readdirSync(join(pagesDir, "components")).map((f) => join(pagesDir, "components", f)),
+  ...readdirSync(join(pagesDir, "components"))
+    .sort()
+    .map((f) => join(pagesDir, "components", f)),
 ];
 
 const out = {};

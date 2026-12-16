@@ -1899,6 +1899,32 @@
       "description": "`inline-flex` in a `<span>`, to centre an icon or badge inside text."
     }
   ],
+  "ChartSkeleton": [
+    {
+      "name": "animate",
+      "type": "boolean",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "shape",
+      "type": "\"mixed\" | \"area\" | \"line\" | \"bar\" | \"radar\" | \"gauge\" | \"scatter\" | \"heatmap\" | \"funnel\" | \"stack\"",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": ""
+    }
+  ],
   "LineChart": [
     {
       "name": "aria-label",
@@ -2537,32 +2563,6 @@
       "type": "boolean",
       "required": false,
       "description": "Show keyboard-accessible start and end sliders and a reset control."
-    }
-  ],
-  "ChartSkeleton": [
-    {
-      "name": "animate",
-      "type": "boolean",
-      "required": true,
-      "description": ""
-    },
-    {
-      "name": "label",
-      "type": "string",
-      "required": true,
-      "description": ""
-    },
-    {
-      "name": "shape",
-      "type": "\"mixed\" | \"area\" | \"line\" | \"bar\" | \"radar\" | \"gauge\" | \"scatter\" | \"heatmap\" | \"funnel\" | \"stack\"",
-      "required": true,
-      "description": ""
-    },
-    {
-      "name": "height",
-      "type": "number",
-      "required": false,
-      "description": ""
     }
   ],
   "FunnelChart": [

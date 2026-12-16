@@ -1768,7 +1768,7 @@
       "id": "api-reference"
     }
   ],
-  "menubar": [
+  "menu": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -1778,7 +1778,7 @@
       "id": "api-reference"
     }
   ],
-  "menu": [
+  "menubar": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
@@ -1912,16 +1912,6 @@
       "id": "api-reference"
     }
   ],
-  "navbar": [
-    {
-      "title": "Basic Usage",
-      "id": "basic-usage"
-    },
-    {
-      "title": "API Reference",
-      "id": "api-reference"
-    }
-  ],
   "nav-link": [
     {
       "title": "Basic Usage",
@@ -1930,6 +1920,16 @@
     {
       "title": "Variants and colours",
       "id": "variants-and-colours"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "navbar": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
     },
     {
       "title": "API Reference",
@@ -2899,6 +2899,28 @@
       "id": "api-reference"
     }
   ],
+  "text": [
+    {
+      "title": "Playground",
+      "id": "playground"
+    },
+    {
+      "title": "Colors",
+      "id": "colors"
+    },
+    {
+      "title": "Truncate and clamp",
+      "id": "truncate-and-clamp"
+    },
+    {
+      "title": "Copyable",
+      "id": "copyable"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
   "textarea": [
     {
       "title": "Playground",
@@ -2944,50 +2966,10 @@
       "id": "api-reference"
     }
   ],
-  "text": [
-    {
-      "title": "Playground",
-      "id": "playground"
-    },
-    {
-      "title": "Colors",
-      "id": "colors"
-    },
-    {
-      "title": "Truncate and clamp",
-      "id": "truncate-and-clamp"
-    },
-    {
-      "title": "Copyable",
-      "id": "copyable"
-    },
-    {
-      "title": "API Reference",
-      "id": "api-reference"
-    }
-  ],
   "theme-toggle": [
     {
       "title": "Basic Usage",
       "id": "basic-usage"
-    },
-    {
-      "title": "API Reference",
-      "id": "api-reference"
-    }
-  ],
-  "timeline": [
-    {
-      "title": "Basic Usage",
-      "id": "basic-usage"
-    },
-    {
-      "title": "Alternate sides",
-      "id": "alternate-sides"
-    },
-    {
-      "title": "Icons, dashed, newest first",
-      "id": "icons-dashed-newest-first"
     },
     {
       "title": "API Reference",
@@ -3006,6 +2988,24 @@
     {
       "title": "With seconds",
       "id": "with-seconds"
+    },
+    {
+      "title": "API Reference",
+      "id": "api-reference"
+    }
+  ],
+  "timeline": [
+    {
+      "title": "Basic Usage",
+      "id": "basic-usage"
+    },
+    {
+      "title": "Alternate sides",
+      "id": "alternate-sides"
+    },
+    {
+      "title": "Icons, dashed, newest first",
+      "id": "icons-dashed-newest-first"
     },
     {
       "title": "API Reference",

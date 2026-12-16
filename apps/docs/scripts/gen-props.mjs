@@ -20,11 +20,14 @@ const parser = withCustomConfig(join(lib, "tsconfig.json"), {
   propFilter: (prop) => !prop.parent || !/node_modules/.test(prop.parent.fileName),
 });
 
-const files = readdirSync(componentsDir).flatMap((dir) =>
-  readdirSync(join(componentsDir, dir))
-    .filter((f) => /^[A-Z].*\.tsx$/.test(f))
-    .map((f) => join(componentsDir, dir, f)),
-);
+const files = readdirSync(componentsDir)
+  .sort()
+  .flatMap((dir) =>
+    readdirSync(join(componentsDir, dir))
+      .sort()
+      .filter((f) => /^[A-Z].*\.tsx$/.test(f))
+      .map((f) => join(componentsDir, dir, f)),
+  );
 
 /** Readable type: unions of literals are spelled out ("sm" | "md" | "lg"). */
 const typeOf = (t) => {
@@ -65,7 +68,7 @@ for (const doc of parser.parse(files)) {
       required: p.required,
       description: p.description || "",
     }))
-    .sort((a, b) => Number(b.required) - Number(a.required) || a.name.localeCompare(b.name));
+    .sort((a, b) => Number(b.required) - Number(a.required) || a.name.localeCompare(b.name, "en"));
 }
 
 mkdirSync(join(docs, "src", "generated"), { recursive: true });

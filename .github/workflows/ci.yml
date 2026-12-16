@@ -33,6 +33,8 @@ jobs:
         run: npm run size
       - name: Build docs
         run: npm run build -w sabled-docs
+      - name: Verify generated indexes match the repository
+        run: git diff --exit-code --stat -- apps/docs/src/generated skills/sabled/references
       - run: npm run check:examples
       - run: npm run check:api
       - run: node scripts/build-skill.mjs
