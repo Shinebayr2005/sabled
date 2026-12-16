@@ -36,7 +36,10 @@ cpSync(join(root, "dist/esm"), browser, {
 
 // Tailwind repeats identical property registrations in each independent sheet.
 const properties = new Map();
-let out = "";
+const sheets = [];
+// Keep the final occurrence in cascade order. Never move a rule across
+// layers, media queries, or other conditional contexts.
+const utilities = new Map();
 for (const file of files) {
   const result = await processor.process(readFileSync(file, "utf8"), { from: file });
   // Each component must work in isolation, before cross-file deduplication.
@@ -51,16 +54,24 @@ for (const file of files) {
     if (previous === definition) rule.remove();
     else properties.set(rule.params, definition);
   });
-  out += result.root.toString();
+  for (const layer of result.root.nodes) {
+    if (layer.type !== "atrule" || layer.name !== "layer" || layer.params !== "utilities") continue;
+    for (const rule of [...(layer.nodes ?? [])]) {
+      if (rule.type !== "rule") continue;
+      const key = rule.toString();
+      utilities.get(key)?.remove();
+      utilities.set(key, rule);
+    }
+  }
+  sheets.push(result.root);
 }
+const out = sheets.join("") + "@layer base{:root{--sb-static-css:1}}";
 // A new shared stylesheet must never silently fall back to runtime injection.
 for (const file of readdirSync(browser, { recursive: true })) {
   if (file.endsWith(".css.js") && !existsSync(join(browser, file.slice(0, -3)))) {
     throw Error("Missing browser stylesheet for " + file);
   }
 }
-// Marker read by injectStyle(): static stylesheet present, skip injection.
-out += "@layer base{:root{--sb-static-css:1}}";
 
 mkdirSync(join(root, "dist"), { recursive: true });
 writeFileSync(join(root, "dist", "styles.css"), out);

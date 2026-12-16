@@ -1,4 +1,16 @@
 import { test, expect } from "@playwright/test";
+
+test("static utility spacing resolves on the element after deduplication", async ({ page }) => {
+  await page.setContent(
+    '<div class="sb flex gap-4"></div><section style="--sb-spacing: 6px; --sb-density: 0.5"><div class="sb flex gap-4"></div></section>',
+  );
+  await page.addStyleTag({ path: "packages/sabled/dist/styles.css" });
+  const rows = page.locator(".gap-4");
+  await expect(rows.first()).toHaveCSS("gap", "16px");
+  await expect(rows.last()).toHaveCSS("gap", "12px");
+  await rows.last().evaluate((el) => (el as HTMLElement).style.setProperty("--sb-density", "1"));
+  await expect(rows.last()).toHaveCSS("gap", "24px");
+});
 test("static styles preserve motion, nested chart themes and mobile focus", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.setContent(

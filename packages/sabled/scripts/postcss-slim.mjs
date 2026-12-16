@@ -88,7 +88,12 @@ const slim = () => ({
       });
       // 3. drop fallbacks of sabled tokens
       rule.walkDecls((d) => {
-        // Fold only Tailwind's fixed quarter-rem spacing. Keep variable math intact.
+        // Flatten only the repeated Sabled spacing product. Keep both variables
+        // on the consuming element so nested density overrides still apply.
+        d.value = d.value.replace(
+          /calc\(calc\(var\(--sb-spacing,\s*0?\.25rem\)\s*\*\s*var\(--sb-density,\s*1\)\)\s*\*\s*(-?[\d.]+)\)/g,
+          "calc(var(--sb-spacing,.25rem)*var(--sb-density,1)*$1)",
+        );
         d.value = stripTokenFallbacks(d.value).replace(
           /calc\(0?\.25rem\s*\*\s*(-?\d+(?:\.\d+)?)\)/g,
           (_, factor) => Number(factor) / 4 + "rem",
