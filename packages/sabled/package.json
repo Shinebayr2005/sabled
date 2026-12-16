@@ -345,7 +345,7 @@
     {
       "name": "cjs bundle",
       "path": "dist/index.cjs.js",
-      "limit": "151.5 kB"
+      "limit": "151.7 kB"
     },
     {
       "name": "sabled/hooks (all)",

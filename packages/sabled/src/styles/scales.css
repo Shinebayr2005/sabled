@@ -9,21 +9,9 @@
   --text-tiny: calc(var(--sb-font-size, 1rem) * 0.75);
   --text-small: calc(var(--sb-font-size, 1rem) * 0.875);
   --text-medium: var(--sb-font-size, 1rem);
-  --shadow-sm: var(--sb-shadow, 0 1px 2px 0 rgb(0 0 0 / 0.05), 0 1px 3px 0 rgb(0 0 0 / 0.06));
-  --shadow-md: var(
-    --sb-shadow,
-    0 1px 3px -1px rgb(0 0 0 / 0.06),
-    0 4px 12px -2px rgb(0 0 0 / 0.08)
-  );
-  --shadow-lg: var(
-    --sb-shadow,
-    0 2px 6px -2px rgb(0 0 0 / 0.06),
-    0 12px 32px -4px rgb(0 0 0 / 0.12)
-  );
-  --shadow-xl: var(
-    --sb-shadow,
-    0 20px 25px -5px rgb(0 0 0 / 0.1),
-    0 8px 10px -6px rgb(0 0 0 / 0.1)
-  );
+  --shadow-sm: var(--sb-shadow, 0 1px 2px #0000000d, 0 1px 3px #0000000f);
+  --shadow-md: var(--sb-shadow, 0 1px 3px -1px #0000000f, 0 4px 12px -2px #00000014);
+  --shadow-lg: var(--sb-shadow, 0 2px 6px -2px #0000000f, 0 12px 32px -4px #0000001f);
+  --shadow-xl: var(--sb-shadow, 0 20px 25px -5px #0000001a, 0 8px 10px -6px #0000001a);
   --shadow-2xl: var(--sb-shadow, 0 25px 50px -12px rgb(0 0 0 / 0.25));
 }
