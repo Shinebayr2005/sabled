@@ -213,7 +213,10 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
     const [cur, setCur] = useControllable(index, defaultIndex, onIndexChange);
     const curRef = useLatest(cur);
     const setLatest = useLatest(setCur);
-    const fromScroll = useRef(false);
+    // the index the track already rests on (set by scrolling or by aimAt): the
+    // index effect skips its scroll for that index only, so a stale mark can
+    // never swallow a later move (e.g. a dot clicked right after a glide)
+    const fromScroll = useRef<number | null>(null);
     const [atEnd, setAtEnd] = useState(false);
 
     const [paused, setPaused] = useState(false);
@@ -398,10 +401,9 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
     // follow the index (unless the change came from the user scrolling)
     useEffect(() => {
       if (stacked) return;
-      if (fromScroll.current) {
-        fromScroll.current = false;
-        return;
-      }
+      const settled = fromScroll.current === cur;
+      fromScroll.current = null;
+      if (settled) return;
       scrollTo(cur + k);
     }, [cur, scrollTo, stacked, k]);
 
@@ -433,7 +435,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
           setAtEnd(false);
           best = realOf(best);
           if (best !== curRef.current) {
-            fromScroll.current = true;
+            fromScroll.current = best;
             setLatest.current(best);
           }
           return;
@@ -445,7 +447,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
         if (end && !centered) best = Math.max(best, Math.min(last, els.length - 1));
         best = Math.min(best, last);
         if (best !== curRef.current) {
-          fromScroll.current = true;
+          fromScroll.current = best;
           setLatest.current(best);
         }
       };
@@ -521,7 +523,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
     const aimAt = (dom: number) => {
       const real = cloned ? realOf(dom) : dom;
       // this scroll is ours: the index effect must not start another one
-      if (real !== curRef.current) fromScroll.current = true;
+      if (real !== curRef.current) fromScroll.current = real;
       setLatest.current(real);
       scrollTo(dom);
     };
