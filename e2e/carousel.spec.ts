@@ -27,6 +27,9 @@ async function settled(c: Locator, label: string) {
 }
 
 test.beforeEach(async ({ page }) => {
+  // the carousel page is among the first opened in a three-browser run, while the
+  // dev server is still cold: leave room for openDocs to wait it out
+  test.setTimeout(60_000);
   await openDocs(page, "carousel");
 });
 

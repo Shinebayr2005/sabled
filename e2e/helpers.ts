@@ -13,12 +13,14 @@ export async function openDocs(page: Page, id: string, theme: "light" | "dark" =
     route.fulfill({ status: 200, contentType: "image/png", body: PIXEL }),
   );
   await page.addInitScript((t) => localStorage.setItem("sabled-docs-theme", t), theme);
-  await page.goto(`/components/${id}`);
-  await expect(page.locator("main h1")).toBeVisible();
+  // readiness is the heading and the lazy body below, not every subresource:
+  // on a cold dev server shared by three browsers the load event can lag far behind
+  await page.goto(`/components/${id}`, { waitUntil: "domcontentloaded" });
+  await expect(page.locator("main h1")).toBeVisible({ timeout: 20_000 });
   // the page body is lazy-loaded: wait until its components are in
   await expect(
     page.locator("main article > div:not(.animate-pulse) .sb, main article > section .sb").first(),
-  ).toBeAttached();
+  ).toBeAttached({ timeout: 20_000 });
   // let the page-enter animation finish
   await page.waitForTimeout(400);
 }
