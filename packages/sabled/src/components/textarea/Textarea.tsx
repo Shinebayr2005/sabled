@@ -1,5 +1,6 @@
 import { describedBy } from "../../utils/describedBy";
 import "../../styles/base.css";
+import "../../styles/shake.css";
 import "../field-base/styles.css";
 import "./styles.css";
 import { fullWidthClass } from "../../utils/cx";
@@ -13,6 +14,7 @@ import React, {
   useState,
 } from "react";
 import { useFieldError } from "../form/context";
+import { useNativeInvalid } from "../../utils/nativeInvalid";
 import { fieldClasses } from "../../utils/fieldStyles";
 
 export type TextareaVariant = "filled" | "faded" | "outlined" | "underlined" | "borderless";
@@ -96,7 +98,8 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
   ) => {
     // inside a <Form>, the form can mark this field invalid by its name
     const innerRef = useRef<HTMLTextAreaElement>(null);
-    const field = useFieldError(props.name, errorMessageProp, innerRef);
+    const native = useNativeInvalid(innerRef);
+    const field = useFieldError(props.name, errorMessageProp, native);
     useImperativeHandle(ref, () => innerRef.current as HTMLTextAreaElement);
     const isInvalid = isInvalidProp || !!field.error;
     const errorMessage = field.error ?? errorMessageProp;

@@ -1,10 +1,12 @@
 import { describedBy } from "../../utils/describedBy";
 import "../../styles/base.css";
+import "../../styles/shake.css";
 import "../field-base/styles.css";
 import "./styles.css";
 import { fullWidthClass } from "../../utils/cx";
 import React, { forwardRef, useId, useImperativeHandle, useRef, useState } from "react";
 import { useFieldError } from "../form/context";
+import { useNativeInvalid } from "../../utils/nativeInvalid";
 import { fieldClasses } from "../../utils/fieldStyles";
 import { useAdornmentPadding } from "../../hooks/useAdornmentPadding";
 
@@ -94,7 +96,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
   ) => {
     // inside a <Form>, the form can mark this field invalid by its name
     const inputRef = useRef<HTMLInputElement>(null);
-    const field = useFieldError(props.name, errorMessageProp, inputRef);
+    const native = useNativeInvalid(inputRef);
+    const field = useFieldError(props.name, errorMessageProp, native);
     const isInvalid = isInvalidProp || !!field.error;
     const errorMessage = field.error ?? errorMessageProp;
     const startRef = useRef<HTMLDivElement>(null);

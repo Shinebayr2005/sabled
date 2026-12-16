@@ -236,10 +236,10 @@ describe("plain <form>: sabled fields replace the bubble too", () => {
 
 describe("shake respects reduced motion", () => {
   it("only animates inside prefers-reduced-motion: no-preference, with translate", () => {
-    const css = readFileSync(resolve(__dirname, "../src/styles/motion.css"), "utf8");
-    const block = css.slice(css.indexOf("@media (prefers-reduced-motion: no-preference)"));
-    const motionEnd = block.indexOf("\n}\n");
-    expect(block.slice(0, motionEnd)).toContain("[data-shake]");
+    const css = readFileSync(resolve(__dirname, "../src/styles/shake.css"), "utf8");
+    const gate = "@media (prefers-reduced-motion: no-preference) {\n  [data-shake]";
+    expect(css).toContain(gate);
+    expect(css.match(/\[data-shake\]/g)).toHaveLength(1);
     expect(css.slice(css.lastIndexOf("@keyframes sb-shake"))).not.toMatch(
       /transform:|left:|margin/,
     );

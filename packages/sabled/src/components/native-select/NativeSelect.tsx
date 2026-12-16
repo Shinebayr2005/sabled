@@ -1,11 +1,13 @@
 import { describedBy, fieldHint } from "../../utils/describedBy";
 import "../../styles/base.css";
+import "../../styles/shake.css";
 import "../field-base/styles.css";
 import "./styles.css";
 import React, { forwardRef, useId, useImperativeHandle, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import { useFieldError } from "../form/context";
+import { useNativeInvalid } from "../../utils/nativeInvalid";
 import { FieldFrame, fieldBox, type FieldBaseProps } from "../../utils/field";
 
 export interface NativeSelectOption {
@@ -77,7 +79,8 @@ const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
     const id = idProp ?? auto;
     const selectRef = useRef<HTMLSelectElement>(null);
     useImperativeHandle(ref, () => selectRef.current as HTMLSelectElement);
-    const field = useFieldError(name, errorMessage, selectRef);
+    const native = useNativeInvalid(selectRef);
+    const field = useFieldError(name, errorMessage, native);
     const invalid = invalidProp || !!field.error;
     const [focused, setFocused] = useState(false);
     const helperId = `${id}-h`;

@@ -1,5 +1,5 @@
 import "../../styles/base.css";
-import "../../styles/motion.css";
+import "../../styles/shake.css";
 import "./styles.css";
 import React, { forwardRef, useImperativeHandle, useRef, useState } from "react";
 import { FormContext } from "./context";

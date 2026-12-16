@@ -106,7 +106,7 @@
       "name": "whole library (esm)",
       "path": "dist/esm/index.js",
       "import": "*",
-      "limit": "152 kB"
+      "limit": "154 kB"
     },
     {
       "name": "LineChart only",
@@ -250,13 +250,13 @@
       "name": "NumberInput only",
       "path": "dist/esm/index.js",
       "import": "{ NumberInput }",
-      "limit": "5900 B"
+      "limit": "5950 B"
     },
     {
       "name": "Slider only",
       "path": "dist/esm/index.js",
       "import": "{ Slider }",
-      "limit": "5.95 kB"
+      "limit": "5950 B"
     },
     {
       "name": "Upload only",
@@ -268,7 +268,7 @@
       "name": "Form only",
       "path": "dist/esm/index.js",
       "import": "{ Form }",
-      "limit": "3 kB"
+      "limit": "4.8 kB"
     },
     {
       "name": "Table only",
@@ -298,7 +298,7 @@
       "name": "CheckboxGroup only",
       "path": "dist/esm/index.js",
       "import": "{ CheckboxGroup }",
-      "limit": "5.15 kB"
+      "limit": "5.2 kB"
     },
     {
       "name": "AvatarGroup only",
@@ -345,7 +345,7 @@
     {
       "name": "cjs bundle",
       "path": "dist/index.cjs.js",
-      "limit": "151.7 kB"
+      "limit": "153.5 kB"
     },
     {
       "name": "sabled/hooks (all)",
