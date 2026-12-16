@@ -1,5 +1,5 @@
 ---
-"sabled": minor
+"sabled": patch
 ---
 
 A new default theme and three built-in presets.
