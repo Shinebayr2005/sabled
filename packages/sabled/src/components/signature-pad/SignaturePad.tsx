@@ -232,7 +232,7 @@ const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
     };
 
     const btn =
-      "transition-colors rounded-md px-2 py-1 text-xs font-medium text-default-700 hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50";
+      "sb-press rounded-md px-2 py-1 text-xs font-medium text-default-700 hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50";
     return (
       <div
         className={cx("sb flex flex-col gap-2", className, classNames?.base)}

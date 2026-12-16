@@ -220,7 +220,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
                 {!hideIndicator && (
                   <Chevron
                     className={cx(
-                      "shrink-0 text-default-400 transition-transform duration-200 motion-reduce:transition-none",
+                      "shrink-0 text-default-400 transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none",
                       isOpen && "rotate-90",
                       classNames?.indicator,
                     )}

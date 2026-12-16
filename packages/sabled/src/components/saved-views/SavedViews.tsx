@@ -68,7 +68,7 @@ export function SavedViews({
               onChange(next);
             }}
           >
-            <button type="button" onClick={() => onApply(v)}>
+            <button type="button" className="sb-press" onClick={() => onApply(v)}>
               {k}
             </button>
           </Chip>

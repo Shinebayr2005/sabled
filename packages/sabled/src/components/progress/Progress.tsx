@@ -1,4 +1,5 @@
 import "../../styles/base.css";
+import "../../styles/motion.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
 
@@ -362,7 +363,8 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
                 ? `w-full ${variant !== "outlined" && getRadiusClasses()}`
                 : `${heightClasses} ${variant !== "outlined" && getRadiusClasses()}`
             }
-            ${!disableAnimation ? "transition-[width,height,background-color] duration-500 ease-out" : ""}
+            ${!disableAnimation ? "transition-[width,height,background-color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]" : ""}
+            ${!disableAnimation && !isIndeterminate && !isStriped && percentage > 0 && percentage < 100 ? "sb-sheen" : ""}
             ${isIndeterminate ? "animate-pulse" : ""}
             ${isStriped ? "bg-striped" : ""}
             relative overflow-hidden
@@ -394,7 +396,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
             <div
               className={`absolute inset-0 ${
                 variant === "solid"
-                  ? "bg-gradient-to-r from-transparent via-content1/20 to-transparent animate-pulse opacity-60"
+                  ? "bg-gradient-to-r from-transparent via-content1/20 to-transparent opacity-60"
                   : variant === "outlined"
                     ? "bg-gradient-to-r from-transparent via-content1/30 to-transparent"
                     : variant === "flat"

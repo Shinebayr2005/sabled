@@ -42,11 +42,28 @@
     animation: sb-business-in 160ms ease-out;
     transition:
       border-color 150ms,
-      box-shadow 150ms;
+      background-color 150ms,
+      box-shadow 200ms cubic-bezier(0.2, 0, 0, 1),
+      translate 200ms cubic-bezier(0.2, 0, 0, 1),
+      scale 200ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      opacity 150ms;
   }
   .sb-business-card[draggable="true"]:hover {
-    box-shadow: 0 3px 12px #0001;
+    box-shadow: 0 8px 20px -10px #0004;
+    translate: 0 -2px;
     cursor: grab;
+  }
+  /* the card being dragged stays behind as a faded placeholder */
+  .sb-business-card[data-dragging="true"] {
+    opacity: 0.45;
+    scale: 0.97;
+    translate: none;
+    box-shadow: none;
+  }
+  /* a lane under a dragged card tints and swells slightly */
+  .sb-business-lane[data-over="true"] {
+    background: color-mix(in oklab, var(--color-primary) 6%, var(--color-default-50));
+    scale: 1.01;
   }
 }
 @keyframes sb-business-in {

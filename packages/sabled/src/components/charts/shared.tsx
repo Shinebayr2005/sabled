@@ -46,7 +46,7 @@ export function useWindowedRange(count: number, { range, zoomable, onRangeChange
         value={last}
         onChange={(e) => change(first, Math.max(first, +e.target.value))}
       />
-      <button type="button" onClick={() => change(0, count - 1)}>
+      <button type="button" className="sb-press" onClick={() => change(0, count - 1)}>
         Reset
       </button>
     </div>

@@ -1,0 +1,112 @@
+/* Shared micro-interactions; imported only by the components that use them. */
+/*
+ * Small, springy feedback for state changes inside a control. Only transform,
+ * scale, translate, rotate, box-shadow and opacity move. Everything sits behind
+ * prefers-reduced-motion: no-preference, so reduced motion keeps the end state
+ * without the travel. Focus outlines are never animated.
+ *
+ * sb-pop      a mark that appears (check, dot, star, digit, badge count)
+ * sb-lift     a surface that rises under the pointer (card, kanban card)
+ * sb-drag     the item being dragged (sortable row, kanban card)
+ * sb-sheen    a light sweep across a filling bar (progress)
+ * sb-ring     a short bell swing for an icon that just arrived (notification)
+ * sb-grow     a thumb or handle that grows under the pointer (slider)
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .sb-pop {
+    animation: sb-pop 340ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .sb-lift.sb-lift {
+    transition-property:
+      color, background-color, border-color, opacity, box-shadow, scale, translate;
+    transition-duration: 220ms;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+  @media (hover: hover) {
+    .sb-lift:hover:not(:disabled, [aria-disabled="true"], [data-disabled]) {
+      translate: 0 -2px;
+      box-shadow:
+        0 10px 24px -12px rgb(0 0 0 / 28%),
+        0 2px 6px -2px rgb(0 0 0 / 10%);
+    }
+  }
+  .sb-drag {
+    scale: 1.03;
+    rotate: -1deg;
+    box-shadow:
+      0 18px 32px -14px rgb(0 0 0 / 35%),
+      0 4px 10px -4px rgb(0 0 0 / 14%);
+    transition:
+      scale 160ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      rotate 160ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 160ms ease-out;
+  }
+  .sb-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+  .sb-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(255 255 255 / 38%) 50%,
+      transparent 100%
+    );
+    translate: -100% 0;
+    animation: sb-sheen 2.2s cubic-bezier(0.4, 0, 0.2, 1) 400ms infinite;
+    pointer-events: none;
+  }
+  .sb-ring {
+    transform-origin: 50% 10%;
+    animation: sb-ring 700ms cubic-bezier(0.36, 0.07, 0.19, 0.97) 120ms;
+  }
+  .sb-grow.sb-grow {
+    transition-property: scale, box-shadow, background-color, border-color;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @media (hover: hover) {
+    .sb-grow:hover {
+      scale: 1.15;
+    }
+  }
+  .sb-grow:active,
+  .sb-grow[data-dragging] {
+    scale: 1.25;
+  }
+}
+@keyframes sb-pop {
+  0% {
+    opacity: 0;
+    scale: 0.4;
+  }
+  60% {
+    opacity: 1;
+  }
+}
+@keyframes sb-sheen {
+  60%,
+  100% {
+    translate: 100% 0;
+  }
+}
+@keyframes sb-ring {
+  15% {
+    rotate: 14deg;
+  }
+  30% {
+    rotate: -12deg;
+  }
+  45% {
+    rotate: 8deg;
+  }
+  60% {
+    rotate: -5deg;
+  }
+  75% {
+    rotate: 2deg;
+  }
+}

@@ -120,6 +120,33 @@ try {
                   )
                     issues.push("missing press transition");
                 }
+                // every enabled button and link answers the pointer: press feedback or a transition
+                if (!touch)
+                  for (const el of targets) {
+                    if (
+                      !el.matches("button,a[href]") ||
+                      el.matches(":disabled,[aria-disabled=true]")
+                    )
+                      continue;
+                    // bare elements a demo passes in are the app's own markup, not the library's
+                    if (el.closest(".sb-press") || !el.getAttribute("class")) continue;
+                    // field triggers move with their frame (border and background), not by themselves
+                    const moves = (node) =>
+                      node instanceof Element &&
+                      getComputedStyle(node)
+                        .transitionDuration.split(",")
+                        .some((t) => parseFloat(t) > 0);
+                    if (
+                      moves(el) ||
+                      moves(el.parentElement) ||
+                      moves(el.parentElement?.parentElement)
+                    )
+                      continue;
+                    const text = (el.textContent || el.getAttribute("aria-label") || "").trim();
+                    issues.push(
+                      "no motion on " + el.tagName.toLowerCase() + " " + text.slice(0, 30),
+                    );
+                  }
                 const review = [];
                 if (audit) {
                   for (const el of targets) {

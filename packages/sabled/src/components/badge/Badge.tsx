@@ -1,6 +1,7 @@
 import "../../styles/base.css";
+import "../../styles/motion.css";
 import "./styles.css";
-import React, { forwardRef } from "react";
+import React, { forwardRef, useEffect, useRef } from "react";
 
 export type BadgeVariant = "solid" | "flat" | "faded" | "shadow" | "outlined";
 export type BadgeColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
@@ -149,6 +150,12 @@ const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
         ? `${max}+`
         : content;
   const hidden = isInvisible || (content === 0 && !showZero);
+  // a changed count pops the badge in again; the first render stays still so a page of badges doesn't bounce
+  const mounted = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+  }, []);
+  const pop = mounted.current && !disableAnimation ? "sb-pop" : "";
 
   // If badge is used as wrapper (with children)
   if (children && content !== undefined) {
@@ -161,7 +168,8 @@ const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
         {children}
         {!hidden && (
           <span
-            className={`sb 
+            key={String(badgeContent)}
+            className={`sb ${pop}
               absolute
               ${baseClasses}
               ${isOneChar && !isDot ? oneCharClasses[size] : sizeClasses[size]}
@@ -188,8 +196,9 @@ const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
   if (hidden) return null;
   return (
     <span
+      key={String(badgeContent)}
       ref={ref as React.Ref<HTMLSpanElement>}
-      className={`sb 
+      className={`sb ${pop}
         ${baseClasses}
         ${isOneChar && !isDot ? oneCharClasses[size] : sizeClasses[size]}
         ${colorClasses[color][variant]}

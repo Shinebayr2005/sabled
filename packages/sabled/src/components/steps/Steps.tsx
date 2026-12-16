@@ -145,7 +145,8 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
                 aria-current={i === current ? "step" : undefined}
                 className={cx(
                   "sb-step-content group flex min-w-0 items-start gap-3 rounded-lg text-start outline-none",
-                  onChange && "focus-visible:ring-2 focus-visible:ring-focus",
+                  onChange &&
+                    "sb-press [--sb-press:0.98] focus-visible:ring-2 focus-visible:ring-focus",
                   clickable && "cursor-pointer",
                   !!item.disabled && "cursor-not-allowed opacity-50",
                 )}

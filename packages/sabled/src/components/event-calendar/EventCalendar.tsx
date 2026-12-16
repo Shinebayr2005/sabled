@@ -157,7 +157,7 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
       setFocus(m);
     };
     const nav =
-      "inline-flex size-8 items-center justify-center rounded-lg text-default-600 hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus";
+      "sb-press sb-press-sm inline-flex size-8 items-center justify-center rounded-lg text-default-600 hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus";
 
     return (
       <div
@@ -184,7 +184,7 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
           <button
             type="button"
             onClick={() => moveTo(today, false)}
-            className="sb rounded-lg border border-default-200 px-3 py-1 text-sm font-medium text-foreground hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-focus"
+            className="sb sb-press rounded-lg border border-default-200 px-3 py-1 text-sm font-medium text-foreground hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-focus"
           >
             Today
           </button>

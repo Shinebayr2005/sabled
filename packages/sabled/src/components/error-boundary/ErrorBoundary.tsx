@@ -52,7 +52,7 @@ export function ErrorFallback({ error, reset, classNames, styles }: ErrorFallbac
         type="button"
         onClick={reset}
         className={cx(
-          "sb mt-1 rounded-lg bg-danger px-3 py-1.5 text-xs font-semibold text-danger-foreground hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+          "sb sb-press mt-1 rounded-lg bg-danger px-3 py-1.5 text-xs font-semibold text-danger-foreground hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
           classNames?.retry,
         )}
         style={styles?.retry}

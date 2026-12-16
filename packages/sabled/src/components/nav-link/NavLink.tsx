@@ -94,7 +94,7 @@ const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(
     const id = useId();
     const nested = children != null && children !== false;
     const row = cx(
-      "sb group flex w-full items-center gap-3 rounded-lg py-2 text-start text-sm transition-[padding,background-color,color] duration-200 outline-none focus-visible:ring-2 focus-visible:ring-focus",
+      "sb group flex w-full items-center gap-3 rounded-lg py-2 text-start text-sm transition-[padding,background-color,color,scale] duration-200 outline-none active:scale-[0.985] motion-reduce:active:scale-100 focus-visible:ring-2 focus-visible:ring-focus",
       active
         ? variant === "filled"
           ? filled[color]

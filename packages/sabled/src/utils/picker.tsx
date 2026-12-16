@@ -179,7 +179,7 @@ export function PickerField({
                 onClear();
                 trigger.current?.focus();
               }}
-              className="sb pointer-events-auto inline-flex size-5 items-center justify-center rounded text-default-400 hover:text-default-700"
+              className="sb sb-press sb-press-sm pointer-events-auto inline-flex size-5 items-center justify-center rounded text-default-400 hover:text-default-700"
             >
               <Icon name="close" size={14} />
             </button>

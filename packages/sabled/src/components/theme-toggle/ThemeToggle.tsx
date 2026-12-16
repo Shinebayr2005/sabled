@@ -110,7 +110,7 @@ const ThemeToggle = forwardRef<HTMLButtonElement, ThemeToggleProps>(
             .catch(() => {});
         }}
         className={cx(
-          "sb relative inline-flex items-center justify-center overflow-hidden rounded-lg text-default-700 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+          "sb sb-press relative inline-flex items-center justify-center overflow-hidden rounded-lg text-default-700 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
           box[size],
           className,
           classNames?.base,

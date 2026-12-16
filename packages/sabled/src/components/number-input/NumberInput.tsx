@@ -236,7 +236,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
         onPointerLeave={stopHold}
         onPointerCancel={stopHold}
         className={cx(
-          "sb flex flex-1 items-center justify-center px-1.5 text-default-500 transition-colors hover:bg-default-200 hover:text-foreground disabled:pointer-events-none disabled:opacity-40",
+          "sb sb-press sb-press-sm flex flex-1 items-center justify-center px-1.5 text-default-500 transition-colors hover:bg-default-200 hover:text-foreground disabled:pointer-events-none disabled:opacity-40",
           classNames?.stepper,
         )}
         style={styles?.stepper}

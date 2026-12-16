@@ -1,4 +1,5 @@
 import "../../styles/base.css";
+import "../../styles/motion.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
 import { cx } from "../../utils/cx";
@@ -90,7 +91,10 @@ const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(
           children({ copied })
         ) : (
           <>
-            <Icon name={copied ? "check" : "copy"} size={icon} />
+            {/* the check pops in when the copy lands */}
+            <span key={String(copied)} className={cx("inline-flex", copied && "sb-pop")}>
+              <Icon name={copied ? "check" : "copy"} size={icon} />
+            </span>
             {showLabel && <span>{copied ? copiedLabel : label}</span>}
           </>
         )}

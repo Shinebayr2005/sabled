@@ -215,7 +215,7 @@ const PinInput = forwardRef<HTMLDivElement, PinInputProps>(
                   }
                 }}
                 className={cx(
-                  "sb min-w-0 text-center font-semibold tabular-nums transition-[background-color,border-color,box-shadow] duration-150 outline-none placeholder:text-default-300 disabled:cursor-not-allowed disabled:opacity-50",
+                  "sb min-w-0 text-center font-semibold tabular-nums transition-[background-color,border-color,box-shadow,scale] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] outline-none focus:scale-[1.06] motion-reduce:focus:scale-100 placeholder:text-default-300 disabled:cursor-not-allowed disabled:opacity-50",
                   box[size],
                   fieldClasses(tone, variant, !!c),
                   variant !== "underlined" && fieldRadius[radius],

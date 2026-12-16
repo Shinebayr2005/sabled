@@ -16,3 +16,20 @@
     transition: none;
   }
 }
+
+/* Opening content settles in from just above while the height grows. */
+@media (prefers-reduced-motion: no-preference) {
+  .sb-accordion-panel {
+    transition-duration: 280ms;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+  .sb-accordion-panel:not(.invisible) > div > div {
+    animation: sb-accordion-in 280ms cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+@keyframes sb-accordion-in {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}

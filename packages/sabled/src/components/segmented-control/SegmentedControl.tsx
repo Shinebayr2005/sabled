@@ -163,7 +163,7 @@ const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
           ref={thumbRef}
           aria-hidden
           className={cx(
-            "pointer-events-none absolute inset-y-1 start-0 -z-10 transition-[transform,width] duration-200 ease-out motion-reduce:transition-none",
+            "pointer-events-none absolute inset-y-1 start-0 -z-10 transition-[transform,width] duration-300 ease-[cubic-bezier(0.34,1.2,0.64,1)] motion-reduce:transition-none",
             radius === "full" ? "rounded-full" : "rounded-md",
             thumb[color],
             classNames?.cursor,

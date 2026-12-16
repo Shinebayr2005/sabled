@@ -1,4 +1,5 @@
 import "../../styles/base.css";
+import "../../styles/motion.css";
 import "./styles.css";
 import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { cx } from "../../utils/cx";
@@ -259,7 +260,13 @@ const Card = ({ item }: { item: Item }) => {
     >
       {item.icon !== null && (
         <span
-          className={cx("mt-px flex shrink-0", iconColor[type], item.classNames?.icon)}
+          className={cx(
+            "mt-px flex shrink-0",
+            // the icon arrives with the card: a tick pops, anything else swings like a bell
+            type === "success" ? "sb-pop" : "sb-ring",
+            iconColor[type],
+            item.classNames?.icon,
+          )}
           style={item.styles?.icon}
         >
           {item.icon ?? (

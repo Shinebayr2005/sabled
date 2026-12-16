@@ -257,7 +257,7 @@ const BarList = forwardRef<HTMLUListElement, BarListProps>(
             "group col-span-2 grid w-full grid-cols-subgrid items-center gap-x-4 rounded-lg text-start",
             variant === "line" ? "px-2 py-1.5" : "py-0.5",
             interactive &&
-              "cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-focus",
+              "sb-press cursor-pointer outline-none [--sb-press:0.99] focus-visible:ring-2 focus-visible:ring-focus",
             variant === "line" && "transition-colors duration-200 hover:bg-default-100/70",
           );
           return (

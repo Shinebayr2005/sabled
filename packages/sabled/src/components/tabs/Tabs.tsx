@@ -261,7 +261,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
             className={cx(
               "pointer-events-none absolute",
               animate &&
-                "transition-[left,top,width,height,background-color] duration-250 ease-out motion-reduce:transition-none",
+                "transition-[left,top,width,height,background-color] duration-300 ease-[cubic-bezier(0.34,1.2,0.64,1)] motion-reduce:transition-none",
               underlined
                 ? lineColor[color]
                 : cx(

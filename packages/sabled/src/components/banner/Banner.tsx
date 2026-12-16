@@ -110,7 +110,7 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(
           type="button"
           aria-label="Dismiss"
           onClick={onClose}
-          className="sb inline-flex size-7 shrink-0 items-center justify-center rounded-md opacity-80 transition hover:bg-current/15 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+          className="sb sb-press sb-press-sm inline-flex size-7 shrink-0 items-center justify-center rounded-md opacity-80 transition hover:bg-current/15 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
         >
           <svg
             width="14"

@@ -90,6 +90,9 @@ const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(function Avatar
             child.props.className,
             gapRing,
             !isGrid && i > 0 && (overlap[child.props.size as AvatarSize] ?? overlap[size]),
+            // a stacked avatar rises out of the pile under the pointer
+            !isGrid &&
+              "relative [@media(hover:hover)]:hover:z-10 [@media(hover:hover)]:hover:-translate-y-1",
           ),
         }),
       )}

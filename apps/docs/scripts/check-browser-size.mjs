@@ -14,7 +14,7 @@ for (const [name, limit] of [
   ["Select", 11800],
   ["DataTable", 16000],
   ["Form, Input, Select, Button, DataTable, Modal", 26000],
-  ["*", 151000],
+  ["*", 152500],
 ]) {
   const entry = "sabled-size.js";
   const [bundle] = await build({

@@ -1,4 +1,5 @@
 import "../../styles/base.css";
+import "../../styles/motion.css";
 import "./styles.css";
 import React, { forwardRef, useId, useState } from "react";
 import { cx } from "../../utils/cx";
@@ -198,10 +199,13 @@ function SortableListInner<T>(
             <li
               key={getKey(item)}
               data-dragging={dragging || undefined}
-              className={cx("relative", dragging && "z-10", classNames?.item)}
+              className={cx("relative", dragging && "sb-drag z-10 rounded-lg", classNames?.item)}
               style={{
                 transform: drag ? `translateY(${shift(index)}px)` : undefined,
-                transition: drag && drag.from !== index ? "transform 150ms ease" : undefined,
+                transition:
+                  drag && drag.from !== index
+                    ? "transform 220ms cubic-bezier(0.2, 0, 0, 1)"
+                    : undefined,
                 ...styles?.item,
               }}
             >

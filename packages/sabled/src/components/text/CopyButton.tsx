@@ -25,7 +25,7 @@ export const InlineCopy = ({
       aria-label={copied ? "Copied" : label}
       style={style}
       className={cx(
-        "sb inline-flex shrink-0 items-center justify-center rounded-md align-middle transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus",
+        "sb sb-press sb-press-sm inline-flex shrink-0 items-center justify-center rounded-md align-middle transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus",
         size === "md" ? "size-7" : "size-6",
         copied ? "text-success-600" : "text-default-500 hover:bg-default-100 hover:text-foreground",
         className,

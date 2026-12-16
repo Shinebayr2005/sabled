@@ -1,4 +1,5 @@
 import "../../styles/base.css";
+import "../../styles/motion.css";
 import "./styles.css";
 import React, { forwardRef, useId, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
@@ -112,6 +113,8 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
   const trackRef = useRef<HTMLDivElement>(null);
   const thumbRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [active, setActive] = useState<number | null>(null);
+  // the thumb under the pointer grows while it is dragged
+  const [drag, setDrag] = useState<number | null>(null);
   const labelId = useId();
   const outputId = useId();
   const span = max - min || 1;
@@ -155,10 +158,12 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
     let index = i;
     let last = set(index, v);
     setActive(index);
+    setDrag(index);
     thumbRefs.current[index]?.focus({ preventScroll: true });
     const move = (ev: PointerEvent) => {
       const nv = valueAt(ev.clientX);
       if (range && values[0] === values[1]) index = nv < values[0] ? 0 : 1;
+      setDrag(index);
       last = set(index, nv);
     };
     const up = () => {
@@ -166,6 +171,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
       window.removeEventListener("pointerup", up);
       window.removeEventListener("pointercancel", up);
       setActive(null);
+      setDrag(null);
       onChangeEnd?.(last);
     };
     window.addEventListener("pointermove", move);
@@ -300,12 +306,14 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
                 onBlur={() => setActive(null)}
                 className={cx(
                   "group absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 bg-content1 shadow-sm outline-none transition-[box-shadow] duration-150",
+                  !isDisabled && "sb-grow",
                   "focus-visible:ring-4 focus-visible:ring-focus/30",
                   thumbSize[size],
                   ring[color],
                   active === i && "ring-4 ring-focus/20",
                   classNames?.thumb,
                 )}
+                data-dragging={drag === i || undefined}
                 style={{
                   left: `${pct(v)}%`,
                   zIndex: active === i ? 2 : 1,
@@ -315,7 +323,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
                 {show && (
                   <span
                     aria-hidden
-                    className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-foreground px-2 py-0.5 text-tiny font-medium text-background shadow-md"
+                    className="sb-pop-in pointer-events-none absolute bottom-full left-1/2 mb-2 origin-bottom -translate-x-1/2 whitespace-nowrap rounded-md bg-foreground px-2 py-0.5 text-tiny font-medium text-background shadow-md"
                   >
                     {fmt.format(v)}
                   </span>

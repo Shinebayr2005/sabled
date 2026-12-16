@@ -14,6 +14,7 @@ const files = [
   join(src, "styles", "field-focus.css"),
   join(src, "styles", "chart.css"),
   join(src, "styles", "float.css"),
+  join(src, "styles", "motion.css"),
   ...readdirSync(join(src, "components"))
     .sort()
     .map((dir) => join(src, "components", dir, "styles.css"))

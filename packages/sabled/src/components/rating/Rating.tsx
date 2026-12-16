@@ -1,4 +1,5 @@
 import "../../styles/base.css";
+import "../../styles/motion.css";
 import "./styles.css";
 import React, { forwardRef, useId, useState } from "react";
 import { cx } from "../../utils/cx";
@@ -82,6 +83,8 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(
   ) => {
     const [val, setVal] = useControllable(value, defaultValue, onValueChange);
     const [hover, setHover] = useState<number | null>(null);
+    // bumps on each pick so the filled symbols pop in, one after another
+    const [burst, setBurst] = useState(0);
     const id = useId();
     const step = allowHalf ? 0.5 : 1;
     const interactive = !readOnly && !disabled;
@@ -92,6 +95,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(
     const pick = (v: number) => {
       if (!interactive) return;
       setHover(null);
+      setBurst((b) => b + 1);
       setVal(allowClear && v === val ? 0 : v);
     };
     const at = (e: React.MouseEvent<HTMLElement>, i: number) => {
@@ -128,6 +132,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(
           if (next === null) return;
           e.preventDefault();
           setHover(null);
+          setBurst((b) => b + 1);
           setVal(next);
         }}
         onMouseLeave={() => setHover(null)}
@@ -152,20 +157,28 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(
               onMouseMove={interactive && allowHalf ? (e) => setHover(at(e, i)) : undefined}
               onClick={interactive ? (e) => pick(at(e, i)) : undefined}
               className={cx(
-                "relative inline-flex text-default-200 transition-transform duration-150 dark:text-default-300",
-                interactive && "sb-press sb-press-sm hover:scale-110",
+                "relative inline-flex text-default-200 dark:text-default-300",
+                interactive &&
+                  "sb-press sb-press-sm ease-[cubic-bezier(0.34,1.56,0.64,1)] [@media(hover:hover)]:hover:scale-125",
                 classNames?.symbol,
               )}
               style={{ width: s, height: s, ...styles?.symbol }}
             >
               {icon ?? <Star size={s} />}
               <span
+                key={burst}
                 className={cx(
                   "absolute inset-y-0 start-0 overflow-hidden",
+                  burst > 0 && part > 0 && "sb-pop",
                   fill[color],
                   classNames?.fill,
                 )}
-                style={{ width: `${part * 100}%`, ...styles?.fill }}
+                style={{
+                  width: `${part * 100}%`,
+                  animationDelay: `${i * 40}ms`,
+                  animationFillMode: "backwards",
+                  ...styles?.fill,
+                }}
               >
                 {icon ?? <Star size={s} />}
               </span>

@@ -76,6 +76,7 @@ export function Kanban({
                 key={card.id}
                 className={cx("sb-business-card", classNames?.card)}
                 style={styles?.card}
+                data-dragging={drag === card.id || undefined}
                 draggable={!card.disabled}
                 onDragStart={(e) => {
                   e.dataTransfer.setData("text/plain", card.id);

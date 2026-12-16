@@ -200,7 +200,14 @@ const Switch = forwardRef<HTMLInputElement, SwitchProps>(
           )}
           <span
             className={cx(
-              "absolute top-0.5 flex items-center justify-center rounded-full bg-[#fff] shadow-sm transition-[inset-inline-start,color] duration-200 ease-out motion-reduce:transition-none",
+              "absolute top-0.5 flex items-center justify-center rounded-full bg-[#fff] shadow-sm transition-[inset-inline-start,color,scale] duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] motion-reduce:transition-none",
+              // pressing stretches the thumb toward where it will travel, like a slide-to-confirm
+              !off &&
+                !isLoading &&
+                "group-active:scale-x-[1.22] motion-reduce:group-active:scale-x-100",
+              selected
+                ? "origin-[100%_50%] rtl:origin-[0%_50%]"
+                : "origin-[0%_50%] rtl:origin-[100%_50%]",
               thumb[size],
               selected ? cx(thumbOn[size], thumbInk[color]) : "start-0.5 text-[#71717a]",
               classNames?.thumb,

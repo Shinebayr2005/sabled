@@ -126,7 +126,7 @@ const Menubar = forwardRef<HTMLDivElement, MenubarProps>(
               e.preventDefault();
             }}
             className={cx(
-              "sb cursor-pointer rounded-lg px-3 py-2 text-sm text-foreground outline-none transition-colors hover:bg-default-100 focus-visible:ring-2 focus-visible:ring-focus aria-expanded:bg-default-100",
+              "sb sb-press cursor-pointer rounded-lg px-3 py-2 text-sm text-foreground outline-none transition-colors hover:bg-default-100 focus-visible:ring-2 focus-visible:ring-focus aria-expanded:bg-default-100",
               mn.disabled && "pointer-events-none opacity-50",
               classNames?.item,
             )}

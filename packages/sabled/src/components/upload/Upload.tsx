@@ -345,10 +345,10 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
             disabled={isDisabled}
             aria-describedby={description ? hintId : undefined}
             className={cx(
-              "sb flex w-full flex-col items-center gap-2 rounded-xl border-2 border-dashed px-6 py-8 text-center transition-colors",
+              "sb sb-press group flex w-full flex-col items-center gap-2 rounded-xl border-2 border-dashed px-6 py-8 text-center [--sb-press:0.99]",
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
               dragging
-                ? "border-primary bg-primary-50"
+                ? "scale-[1.015] border-primary bg-primary-50"
                 : "border-default-300 hover:border-default-400 hover:bg-default-50",
               isDisabled && "cursor-not-allowed opacity-50",
               classNames?.trigger,
@@ -357,8 +357,11 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
           >
             <span
               className={cx(
-                "flex size-10 items-center justify-center rounded-full",
-                dragging ? "bg-primary-100 text-primary-700" : "bg-default-100 text-default-600",
+                "flex size-10 items-center justify-center rounded-full transition-[translate,scale,background-color,color] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]",
+                // the arrow lifts toward the drop area under the pointer and while a file is held over it
+                dragging
+                  ? "-translate-y-1 scale-110 bg-primary-100 text-primary-700"
+                  : "bg-default-100 text-default-600 [@media(hover:hover)]:group-hover:-translate-y-0.5",
               )}
             >
               <Svg d={icon.upload} size={20} />
@@ -384,7 +387,7 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
             disabled={isDisabled}
             aria-describedby={description ? hintId : undefined}
             className={cx(
-              "sb inline-flex h-9 items-center gap-2 rounded-lg border-2 border-default-200 px-3 text-small font-medium text-foreground transition-colors hover:bg-default-100",
+              "sb sb-press inline-flex h-9 items-center gap-2 rounded-lg border-2 border-default-200 px-3 text-small font-medium text-foreground hover:bg-default-100",
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
               dragging && "border-primary bg-primary-50",
               isDisabled && "cursor-not-allowed opacity-50",

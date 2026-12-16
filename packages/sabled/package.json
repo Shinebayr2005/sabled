@@ -1,6 +1,6 @@
 {
   "name": "sabled",
-  "version": "0.9.18",
+  "version": "0.9.19",
   "description": "Zero-setup React UI library with 100+ TypeScript components, accessible controls, charts and dark mode. No provider or manual CSS import required.",
   "main": "dist/index.cjs.js",
   "module": "dist/esm/index.js",
@@ -104,7 +104,7 @@
       "name": "whole library (esm)",
       "path": "dist/esm/index.js",
       "import": "*",
-      "limit": "151 kB"
+      "limit": "152 kB"
     },
     {
       "name": "LineChart only",
@@ -170,7 +170,7 @@
       "name": "Switch only",
       "path": "dist/esm/index.js",
       "import": "{ Switch }",
-      "limit": "4.65 kB"
+      "limit": "4.9 kB"
     },
     {
       "name": "Chip only",
@@ -212,7 +212,7 @@
       "name": "Accordion only",
       "path": "dist/esm/index.js",
       "import": "{ Accordion }",
-      "limit": "4.55 kB"
+      "limit": "4.6 kB"
     },
     {
       "name": "Pagination only",
@@ -242,25 +242,25 @@
       "name": "notification() only",
       "path": "dist/esm/index.js",
       "import": "{ notification }",
-      "limit": "5.25 kB"
+      "limit": "5.65 kB"
     },
     {
       "name": "NumberInput only",
       "path": "dist/esm/index.js",
       "import": "{ NumberInput }",
-      "limit": "5.85 kB"
+      "limit": "5900 B"
     },
     {
       "name": "Slider only",
       "path": "dist/esm/index.js",
       "import": "{ Slider }",
-      "limit": "5.5 kB"
+      "limit": "5.95 kB"
     },
     {
       "name": "Upload only",
       "path": "dist/esm/index.js",
       "import": "{ Upload }",
-      "limit": "6.25 kB"
+      "limit": "6.5 kB"
     },
     {
       "name": "Form only",
@@ -302,7 +302,7 @@
       "name": "AvatarGroup only",
       "path": "dist/esm/index.js",
       "import": "{ AvatarGroup }",
-      "limit": "3.65 kB"
+      "limit": "3.8 kB"
     },
     {
       "name": "ButtonGroup only",
@@ -343,7 +343,7 @@
     {
       "name": "cjs bundle",
       "path": "dist/index.cjs.js",
-      "limit": "150.5 kB"
+      "limit": "151.5 kB"
     },
     {
       "name": "sabled/hooks (all)",

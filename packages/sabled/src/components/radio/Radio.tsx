@@ -161,7 +161,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
                 ${sizeClasses.dot}
                 sb-radio-dot
                 rounded-full
-                transition-[scale,opacity,background-color] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]
+                transition-[scale,opacity,background-color] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]
                 transform-gpu
                 ${isChecked ? "scale-100 opacity-100" : "scale-0 opacity-0"}
                 ${classNames?.dot ?? ""}

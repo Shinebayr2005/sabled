@@ -1,5 +1,14 @@
 # sabled
 
+## 0.9.19
+
+### Patch Changes
+
+- Freeze the public API at the 0.9.18 surface ahead of the release candidate. `check:api`, its `--update` mode and `check:release` now fail if exports, types, props, defaults or package entrypoints change.
+- Add springy micro-interactions without new props: the Switch thumb stretches while pressed, the Slider thumb grows under the pointer and while dragged, Rating symbols pop in one after another, the Checkbox tick springs as it draws, PIN cells lift on focus, Badge counts pop when they change, Progress bars sweep light while filling, Notification icons swing in, the CopyButton check pops, Upload lifts its arrow when a file is held over it, dragged SortableList rows and Kanban cards lift, and stacked avatars rise on hover. Tabs, SegmentedControl and Accordion settle with a soft overshoot.
+- Give press feedback to the remaining internal buttons (picker clear buttons, Banner close, NumberInput steppers, calendar navigation, Menubar, Editable, Steps, BarList, SavedViews, chart reset and others). Browser example checks now fail when a library button or link has no motion.
+- All new motion uses transform, scale and opacity, and stops under `prefers-reduced-motion: reduce`. Size budgets rise by up to 0.4 kB for the components that use the shared motion styles.
+
 ## 0.9.18
 
 ### Patch Changes
