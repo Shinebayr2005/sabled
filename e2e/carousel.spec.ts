@@ -62,7 +62,9 @@ test("arrows, dots and keys glide to a slide and keep it at rest", async ({ page
   await settled(c, count - 1 + " of " + count);
   await page.keyboard.press("Home");
   await settled(c, "1 of " + count);
-  expect(await scrollPos(c)).toBeLessThanOrEqual(1);
+  // settled() allows 2px, and Firefox's smooth scroll can still be finishing
+  // its last pixel then: wait for the rest position instead of reading once
+  await expect.poll(() => scrollPos(c)).toBeLessThanOrEqual(1);
 });
 
 test("scrolling the track by hand moves the index and the dots", async ({ page }) => {
