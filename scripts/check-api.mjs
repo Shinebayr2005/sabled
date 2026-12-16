@@ -1,4 +1,5 @@
 import "./api-inventory.mjs";
+import { verifyFreeze } from "./api-freeze.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 const api = JSON.parse(readFileSync("apps/docs/public/sabled-api.json", "utf8"));
 const path = "packages/sabled/public-api.txt";
@@ -29,16 +30,19 @@ const lines = [
   .map((line) => line.replaceAll("\r\n", "\n"))
   .sort();
 const current = lines.join("\n") + "\n";
-if (process.argv.includes("--update")) writeFileSync(path, current);
-else {
+if (process.argv.includes("--update")) {
+  verifyFreeze(current);
+  writeFileSync(path, current);
+} else {
   const expected = readFileSync(path, "utf8").replaceAll("\r\n", "\n");
   if (current !== expected) {
     const before = new Set(expected.split("\n")),
       after = new Set(current.split("\n"));
     for (const line of before) if (!after.has(line)) console.error("-", line);
     for (const line of after) if (!before.has(line)) console.error("+", line);
-    throw Error("Review public API changes before running npm run check:api -- --update");
+    throw Error("Public API differs from the frozen v1 surface");
   }
+  verifyFreeze(current);
   console.log(
     "Matched",
     api.exports.length,

@@ -2,11 +2,13 @@ import { createRequire } from "node:module";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { verifyFreeze } from "./api-freeze.mjs";
 import { digest } from "./upgrade-drill.mjs";
 
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
 const json = (path) => JSON.parse(readFileSync(path, "utf8"));
 const dir = "dist/release/";
+verifyFreeze(readFileSync("packages/sabled/public-api.txt", "utf8"));
 const manifest = json(dir + "manifest.json");
 const { version } = json("packages/sabled/package.json");
 assert.equal(manifest.version, version);

@@ -1,0 +1,37 @@
+{
+  "baseline": "0.9.18",
+  "sha256": "005a73cbc4f6eb0ae01b4c182e9266d9da723db111ee7783415599ce85bec644",
+  "entrypoints": {
+    "name": "sabled",
+    "main": "dist/index.cjs.js",
+    "module": "dist/esm/index.js",
+    "types": "dist/esm/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/esm/index.d.ts",
+        "react-server": "./dist/browser/index.js",
+        "browser": "./dist/browser/index.js",
+        "import": "./dist/esm/index.js",
+        "require": "./dist/index.cjs.js"
+      },
+      "./hooks": {
+        "types": "./dist/esm/hooks/index.d.ts",
+        "import": "./dist/esm/hooks/index.js",
+        "require": "./dist/hooks.cjs.js"
+      },
+      "./package.json": "./package.json",
+      "./styles.css": "./dist/styles.css",
+      "./scales.css": "./src/styles/scales.css"
+    },
+    "bin": {
+      "sabled": "bin/sabled.mjs"
+    },
+    "peerDependencies": {
+      "react": ">=18.0.0",
+      "react-dom": ">=18.0.0"
+    },
+    "sideEffects": ["**/*.css", "**/*.css.js", "./dist/index.cjs.js"],
+    "typesVersions": null,
+    "engines": null
+  }
+}
