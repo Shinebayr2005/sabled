@@ -11,13 +11,15 @@
 // would turn components dark inside apps that are light-only.
 import { writeFileSync } from "node:fs";
 
+// The default theme: sabled's brand indigo with a pink secondary. Every
+// [base, foreground] pair keeps the foreground at WCAG AA (4.5:1) or better.
 const colors = {
-  primary: ["#006fee", "#ffffff"],
-  secondary: ["#9353d3", "#ffffff"],
-  success: ["#17c964", "#000000"],
-  warning: ["#f5a524", "#000000"],
-  danger: ["#e11d48", "#ffffff"],
-  info: ["#06b7db", "#000000"],
+  primary: ["#4f46e5", "#ffffff"],
+  secondary: ["#db2777", "#ffffff"],
+  success: ["#16a34a", "#000000"],
+  warning: ["#f59e0b", "#000000"],
+  danger: ["#dc2626", "#ffffff"],
+  info: ["#0891b2", "#000000"],
 };
 
 // % of the base colour mixed into the tint (light end) / shade (dark end).
@@ -58,7 +60,7 @@ const surfaces = {
     "default-foreground": "#000000",
   },
   dark: {
-    background: "#000000",
+    background: "#0b0b0d",
     foreground: "#ecedee",
     content1: "#18181b",
     "content1-foreground": "#fafafa",
@@ -142,7 +144,9 @@ ${shadeFormulas().join("\n")}
 .dark,
 [data-theme="dark"] {
   --color-focus: var(--color-primary);
-  --sb-tint: #000000;
+  /* Light shades (50–400) mix towards the usual dark surface, not black:
+     black made bg-danger-50 and friends darker than the panel they sit on. */
+  --sb-tint: #18181b;
   --sb-shade: #ffffff;
 ${vars(neutralDark, "--color-default-").join("\n")}
 ${vars(surfaces.dark).join("\n")}

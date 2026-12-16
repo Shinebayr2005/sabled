@@ -15,17 +15,17 @@
   --sb-tint: #ffffff;
   --sb-shade: #000000;
 
-  --color-primary: #006fee;
+  --color-primary: #4f46e5;
   --color-primary-foreground: #ffffff;
-  --color-secondary: #9353d3;
+  --color-secondary: #db2777;
   --color-secondary-foreground: #ffffff;
-  --color-success: #17c964;
+  --color-success: #16a34a;
   --color-success-foreground: #000000;
-  --color-warning: #f5a524;
+  --color-warning: #f59e0b;
   --color-warning-foreground: #000000;
-  --color-danger: #e11d48;
+  --color-danger: #dc2626;
   --color-danger-foreground: #ffffff;
-  --color-info: #06b7db;
+  --color-info: #0891b2;
   --color-info-foreground: #000000;
   --color-primary-50: color-mix(in oklab, var(--color-primary) 10%, var(--sb-tint));
   --color-primary-100: color-mix(in oklab, var(--color-primary) 20%, var(--sb-tint));

@@ -44,7 +44,7 @@
 
 @layer components {
   .sb-button:focus-visible {
-    outline: 2px solid var(--sb-focus-color, var(--color-focus, #006fee));
+    outline: 2px solid var(--sb-focus-color, var(--color-focus, #4f46e5));
     outline-offset: 3px;
   }
   .sb-elevated {

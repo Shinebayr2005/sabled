@@ -17,20 +17,20 @@
 /* Keep legacy shadow helpers without pulling in Tailwind's ring machinery. */
 @layer utilities {
   .shadow-small {
-    box-shadow: var(--shadow-small, 0 2px 4px rgb(0 0 0 / 10%));
+    box-shadow: var(--shadow-small, 0 1px 2px rgb(0 0 0 / 5%), 0 1px 3px rgb(0 0 0 / 6%));
   }
   .shadow-medium {
     box-shadow: var(
       --shadow-medium,
-      0 4px 6px -1px rgb(0 0 0 / 10%),
-      0 2px 4px -1px rgb(0 0 0 / 6%)
+      0 1px 3px -1px rgb(0 0 0 / 6%),
+      0 4px 12px -2px rgb(0 0 0 / 8%)
     );
   }
   .shadow-large {
     box-shadow: var(
       --shadow-large,
-      0 10px 15px -3px rgb(0 0 0 / 10%),
-      0 4px 6px -2px rgb(0 0 0 / 5%)
+      0 2px 6px -2px rgb(0 0 0 / 6%),
+      0 12px 32px -4px rgb(0 0 0 / 12%)
     );
   }
 }
