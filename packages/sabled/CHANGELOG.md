@@ -1,5 +1,13 @@
 # sabled
 
+## 0.9.20
+
+### Patch Changes
+
+- Progress is now announced as a progressbar: it exposes its range, current value and `valueLabel`, takes its name from an `aria-label` you pass, then `label`, then "Progress" (as CircularProgress does), drops the value while indeterminate and marks itself busy. Before, screen readers saw only a plain `div`.
+- Fix the Sheet footer's bottom padding: it no longer sets the bottom twice, so the safe-area inset always applies regardless of the host app's CSS order.
+- Test hardening for the release candidate, with no API change: Carousel and chart interaction run in Playwright on Chromium, Firefox and WebKit; unit coverage is 89% statements and 85% branches, with CI failing below that floor; and type tests pin the public API (generics, callback values, refs, colour and size unions) so a type-level breaking change fails `typecheck`. The Steps-only size budget rises by 50 B for its press feedback.
+
 ## 0.9.19
 
 ### Patch Changes
