@@ -1,5 +1,9 @@
 {
   "baseline": "0.9.18",
+  "intentional": {
+    "note": "Declarations deliberately changed since the published baseline. check:api pins their exact text through public-api.txt and sha256; the upgrade drill skips them by name.",
+    "types": ["ThemeOptions", "ThemePreset"]
+  },
   "sha256": "6c3c0e6b567b1d84342685d84d28ea2c90c1e7671cd99d44ad43121925a1fb4b",
   "entrypoints": {
     "name": "sabled",

@@ -96,7 +96,7 @@ async function checkInteraction(cwd, next, staticOnly = false) {
         return [css.display, css.paddingLeft, css.backgroundColor];
       });
       // Flex items compute inline-flex as flex. Check utilities and theme together.
-      const color = next.endsWith("/green") ? "rgb(21, 128, 61)" : "rgb(0, 111, 238)";
+      const color = next.endsWith("/green") ? "rgb(21, 128, 61)" : "rgb(79, 70, 229)"; // the default primary, #4f46e5
       if (styles.join("|") !== "flex|16px|" + color) {
         throw Error("Missing Button styles without JavaScript: " + styles.join(" / "));
       }

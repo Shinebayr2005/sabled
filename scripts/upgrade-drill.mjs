@@ -19,6 +19,13 @@ const baseline = "0.9.19";
 const expected =
   "sha512-nmyVPIA+3GIZV5i4JAYD9LRA3NcrlZjjzodGuoJMbZZTdjmKIok47PcQfPGAM6asjPrOD5YxxGDrvlBrsHSc3Q==";
 const json = (path) => JSON.parse(readFileSync(path, "utf8"));
+// Declarations changed on purpose since the baseline (their exact text is
+// pinned by check:api); every other export, type, signature and prop must
+// match the published package.
+const intentional = new Set(json("scripts/fixtures/api-freeze.json").intentional?.types ?? []);
+const declared = (type) =>
+  /^export (?:declare )?(?:interface|type|class|enum|const) (\w+)/.exec(type)?.[1];
+const stable = (types) => types.filter((type) => !intentional.has(declared(type)));
 
 async function exercise(browser, dir) {
   const page = await browser.newPage();
@@ -106,8 +113,13 @@ export async function drill(temp, candidate, version) {
     renameSync(dist, oldDir);
     npm("install", candidate, ...install);
     const after = await build(version);
-    for (const key of ["exports", "signatures", "types", "props"])
+    for (const key of ["exports", "signatures", "props"])
       assert.deepEqual(after[key], before[key], "Review public API changes to " + key);
+    assert.deepEqual(
+      stable(after.types),
+      stable(before.types),
+      "Review public API changes to types",
+    );
     const start = performance.now();
     await exercise(browser, oldDir);
     return {
