@@ -1,9 +1,10 @@
+import { describedBy } from "../../utils/describedBy";
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useId, useImperativeHandle, useRef } from "react";
 import { useCheckboxGroup } from "./context";
 import { useFormField } from "../form/context";
-import { toLegacySize, type SbColor, type SbLegacySize, type SbSize } from "../../utils/props";
+import { type SbColor, type SbSize } from "../../utils/props";
 
 export type CheckboxSize = SbSize;
 export type CheckboxColor = SbColor;
@@ -67,7 +68,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     const own = props.value === undefined ? undefined : String(props.value);
     const checked = group && own !== undefined ? group.value.includes(own) : checkedOwn;
     const color = colorOwn ?? group?.color ?? "primary";
-    const size = toLegacySize<SbLegacySize>(sizeOwn ?? group?.size ?? "md");
+    const size = sizeOwn ?? group?.size ?? "md";
     // on its own inside a <Form> (e.g. "I accept the terms"), it shows its own error
     const field = useFormField(group ? undefined : name);
     const error = isInvalid || !!group?.isInvalid || !!field.error;
@@ -86,14 +87,12 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     const errorMessage = field.error ?? errorText;
     const helper = error && errorMessage ? errorMessage : helperText;
 
-    const box = {
-      small: "size-4 rounded",
-      medium: "size-5 rounded-md",
-      large: "size-6 rounded-md",
+    // Align helper text with the label beside the box.
+    const [box, text, indent] = {
+      sm: ["size-4 rounded", "text-sm", "ms-6"],
+      md: ["size-5 rounded-md", "text-sm", "ms-7"],
+      lg: ["size-6 rounded-md", "text-base", "ms-8"],
     }[size];
-    const text = { small: "text-sm", medium: "text-sm", large: "text-base" }[size];
-    // the label sits beside the box; helper text lines up under the label
-    const indent = { small: "ms-6", medium: "ms-7", large: "ms-8" }[size];
 
     // filled box once checked (or indeterminate), with the mark drawn on top
     const tone = error ? "danger" : color;
@@ -140,7 +139,6 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
               disabled={disabled}
               checked={checked}
               aria-invalid={error || undefined}
-              aria-describedby={helper ? helperId : undefined}
               name={group?.name ?? name}
               onChange={(e) => {
                 field.clear();
@@ -149,6 +147,10 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
                 onValueChange?.(e.target.checked);
               }}
               {...props}
+              aria-describedby={describedBy(
+                props["aria-describedby"],
+                helper ? helperId : undefined,
+              )}
               style={styles?.input ? { ...props.style, ...styles?.input } : props.style}
             />
             {/* the tick draws itself in (styles.css); the dash shows when indeterminate */}

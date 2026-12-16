@@ -1,3 +1,4 @@
+import { describedBy, fieldHint } from "../../utils/describedBy";
 import "../../styles/base.css";
 import "../field-base/styles.css";
 import "./styles.css";
@@ -185,7 +186,6 @@ const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
             placeholder={tags.length ? undefined : placeholder}
             readOnly={full}
             aria-invalid={invalid || undefined}
-            aria-describedby={description || invalid ? `${id}-h` : undefined}
             onChange={(e) => {
               const v = e.target.value;
               const hit = separators.find((s) => v.includes(s));
@@ -230,6 +230,10 @@ const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
               classNames?.input,
             )}
             {...props}
+            aria-describedby={describedBy(
+              props["aria-describedby"],
+              fieldHint(id, description, invalid && (reason ?? field.error ?? errorMessage)),
+            )}
             style={styles?.input ? { ...props.style, ...styles?.input } : props.style}
           />
           {clearable && tags.length > 0 && !disabled && (

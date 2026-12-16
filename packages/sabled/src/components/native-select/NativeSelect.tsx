@@ -1,3 +1,4 @@
+import { describedBy, fieldHint } from "../../utils/describedBy";
 import "../../styles/base.css";
 import "../field-base/styles.css";
 import "./styles.css";
@@ -78,7 +79,6 @@ const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
     const invalid = invalidProp || !!field.error;
     const [focused, setFocused] = useState(false);
     const helperId = `${id}-h`;
-    const hasHelper = !!description || (invalid && !!(field.error ?? errorMessage));
     return (
       <FieldFrame
         label={label}
@@ -107,9 +107,7 @@ const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
             disabled={disabled}
             required={required}
             aria-invalid={invalid || undefined}
-            aria-describedby={hasHelper ? helperId : undefined}
-            onFocus={() => setFocused(true)}
-            onBlur={() => setFocused(false)}
+
             onChange={(e) => {
               field.clear();
               onChange?.(e);
@@ -120,6 +118,18 @@ const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
               classNames?.select,
             )}
             {...props}
+            onFocus={(e) => {
+              setFocused(true);
+              props.onFocus?.(e);
+            }}
+            onBlur={(e) => {
+              setFocused(false);
+              props.onBlur?.(e);
+            }}
+            aria-describedby={describedBy(
+              props["aria-describedby"],
+              fieldHint(id, description, invalid && (field.error ?? errorMessage)),
+            )}
             style={styles?.select ? { ...props.style, ...styles?.select } : props.style}
           >
             {placeholder !== undefined && (

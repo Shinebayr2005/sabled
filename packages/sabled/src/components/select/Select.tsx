@@ -1,3 +1,4 @@
+import { describedBy } from "../../utils/describedBy";
 import "../../styles/base.css";
 import "../field-base/styles.css";
 import "../../styles/float.css";
@@ -20,7 +21,7 @@ import { nextEnabled } from "../../utils/nextEnabled";
 import Portal from "../../utils/Portal";
 import { useFloating } from "../../hooks/useFloating";
 import { usePresence } from "../../hooks/usePresence";
-import { fieldClasses, fieldRing } from "../../utils/fieldStyles";
+import { fieldClasses } from "../../utils/fieldStyles";
 import NativeSelect, { type NativeSelectProps } from "../native-select/NativeSelect";
 
 export interface SelectOption {
@@ -143,6 +144,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
   const isInvalid = isInvalidProp || !!field.error;
   const errorText = field.error ?? errorMessage;
   const error = isInvalid;
+  const helper = error && errorText ? errorText : helperText;
   // Determine if component is controlled
   const isControlled = value !== undefined;
 
@@ -467,9 +469,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
       isOpen && highlightedIndex >= 0 ? optionId(highlightedIndex) : undefined,
     "aria-label": ariaLabel,
     "aria-labelledby": label && !ariaLabel ? labelId : undefined,
-    "aria-describedby":
-      [ariaDescribedBy, helperText || errorText ? helperId : undefined].filter(Boolean).join(" ") ||
-      undefined,
+    "aria-describedby": describedBy(ariaDescribedBy, helper ? helperId : undefined),
     "aria-invalid": error || undefined,
     "aria-required": isRequired || undefined,
     "aria-disabled": disabled || undefined,
@@ -508,7 +508,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
           ${sizeClasses[size]}
           ${searchable ? "cursor-text" : ""}
           ${fieldClasses(error ? "danger" : color, variant, focused || isOpen)}
-          ${variant === "underlined" ? "rounded-none" : `rounded-md ${fieldRing[error ? "danger" : color]}`}
+          sb-field-focus ${variant === "underlined" ? "rounded-none" : "rounded-md"}
           transition-[opacity,transform] duration-150 hover:transition-[background-color,opacity,transform]
           ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}
           ${fullWidth ? "w-full" : "min-w-48"}
@@ -652,8 +652,9 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
             style={{ ...getDropdownStyles(), ...styles?.listbox }}
             id={listboxId}
             role="listbox"
+            aria-label={ariaLabel}
             aria-multiselectable={multiple}
-            aria-labelledby={label ? labelId : undefined}
+            aria-labelledby={label && !ariaLabel ? labelId : undefined}
           >
             <div className="relative min-h-0 flex-1 overflow-auto" ref={listRef}>
               {filteredOptions.length === 0 ? (
@@ -779,13 +780,13 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
           )
         }
       />
-      {(helperText || errorText) && (
+      {helper && (
         <p
           id={helperId}
           className={`sb mt-1 text-sm ${helperColor} ${classNames?.helper ?? ""}`}
           style={styles?.helper}
         >
-          {error && errorText ? errorText : helperText}
+          {helper}
         </p>
       )}
     </div>

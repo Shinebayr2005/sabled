@@ -1,3 +1,4 @@
+import { fieldHint } from "./describedBy";
 /**
  * The field-plus-popup frame of the pickers (TreeSelect, Cascader,
  * ColorPicker, TimePicker, range and month pickers): a button-like box that
@@ -148,7 +149,7 @@ export function PickerField({
           aria-controls={open ? panelId : undefined}
           aria-invalid={invalid || undefined}
           aria-required={required || undefined}
-          aria-describedby={description || invalid ? `${id}-h` : undefined}
+          aria-describedby={fieldHint(id, description, invalid && errorMessage)}
           disabled={disabled}
           onClick={() => onOpenChange(!open)}
           onKeyDown={(e) => {

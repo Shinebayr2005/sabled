@@ -1,4 +1,6 @@
+import { describedBy } from "../../utils/describedBy";
 import "../../styles/base.css";
+import "../../styles/field-focus.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useId, useRef, useState } from "react";
 import { useFormField } from "../form/context";
@@ -149,8 +151,8 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
     const autoId = useId();
     const inputId = id ?? autoId;
     const helperId = `${inputId}-helper`;
-    const [focused, setFocused] = useState(false);
-    const [draft, setDraft] = useState("");
+    const [draft, setDraft] = useState<string | null>(null);
+    const focused = draft !== null;
     const { group, decimal } = separators(locale);
 
     const clamp = (n: number) =>
@@ -161,7 +163,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
         : focused
           ? String(n).replace(".", decimal)
           : new Intl.NumberFormat(locale, {
-              maximumFractionDigits: Math.max(precision, formatOptions?.maximumFractionDigits ?? 0),
+              maximumFractionDigits: precision,
               ...formatOptions,
             }).format(n);
     const parse = (text: string): number | null => {
@@ -170,7 +172,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
         .join("")
         .replace(decimal, ".")
         .replace(/[^\d.-]/g, "");
-      if (cleaned === "" || cleaned === "-" || cleaned === ".") return null;
+      if (!cleaned) return null;
       const n = Number(cleaned);
       return Number.isFinite(n) ? n : null;
     };
@@ -183,24 +185,18 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
     };
     const stepBy = (dir: 1 | -1, times = 1) => {
       if (isDisabled || isReadOnly) return;
-      const base = parse(draft) ?? current ?? (dir > 0 ? (min ?? 0) - step : (max ?? 0) + step);
+      const base =
+        (focused ? parse(draft) : null) ??
+        current ??
+        (dir > 0 ? (min ?? 0) - step : (max ?? 0) + step);
       const next = commit(base + dir * step * times);
-      setDraft(display(next));
+      if (focused) setDraft(display(next));
     };
-
-    // keep the text in sync when the value changes from outside
-    useEffect(() => {
-      if (!focused) setDraft(display(current));
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [current, focused, locale, precision]);
 
     // press and hold a stepper button to keep stepping (latest value each tick)
     const stepRef = useLatest(stepBy);
-    const hold = useRef<{ t?: number; i?: number }>({});
-    const stopHold = () => {
-      window.clearTimeout(hold.current.t);
-      window.clearInterval(hold.current.i);
-    };
+    const hold = useRef<number | undefined>(undefined);
+    const stopHold = () => window.clearTimeout(hold.current);
     useEffect(() => {
       window.addEventListener("blur", stopHold);
       return () => {
@@ -211,9 +207,11 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
     const startHold = (dir: 1 | -1) => {
       stepBy(dir);
       stopHold();
-      hold.current.t = window.setTimeout(() => {
-        hold.current.i = window.setInterval(() => stepRef.current(dir), 60);
-      }, 400);
+      const repeat = () => {
+        hold.current = window.setTimeout(repeat, 60);
+        stepRef.current(dir);
+      };
+      hold.current = window.setTimeout(repeat, 460);
     };
 
     const atMax = max !== undefined && current !== null && current >= max;
@@ -274,7 +272,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
         )}
         <div
           className={cx(
-            "flex items-stretch overflow-hidden transition-colors",
+            "sb-field-focus flex items-stretch overflow-hidden transition-colors",
             s.box,
             variant !== "underlined" && radiusClass[radius],
             variantClass(variant, isInvalid),
@@ -299,11 +297,10 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
             aria-valuetext={current === null ? undefined : display(current)}
             aria-invalid={isInvalid || undefined}
             aria-required={isRequired || undefined}
-            aria-describedby={helper ? helperId : undefined}
             disabled={isDisabled}
             readOnly={isReadOnly}
             placeholder={placeholder}
-            value={focused ? draft : display(current)}
+            value={draft ?? display(current)}
             onChange={(e) => {
               field.clear();
               setDraft(e.target.value);
@@ -313,13 +310,12 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
               if (e.target.value === "" && current !== null) setCurrent(null);
             }}
             onFocus={(e) => {
-              setFocused(true);
               setDraft(current === null ? "" : String(current).replace(".", decimal));
               onFocus?.(e);
             }}
             onBlur={(e) => {
-              setFocused(false);
-              commit(parse(draft));
+              setDraft(null);
+              if (focused) commit(parse(draft));
               onBlur?.(e);
             }}
             onKeyDown={(e) => {
@@ -332,7 +328,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
               else if (e.key === "PageDown") stepBy(-1, 10);
               else if (e.key === "Home" && min !== undefined) setDraft(display(commit(min)));
               else if (e.key === "End" && max !== undefined) setDraft(display(commit(max)));
-              else if (e.key === "Enter") setDraft(display(commit(parse(draft))));
+              else if (e.key === "Enter" && focused) setDraft(display(commit(parse(draft))));
               else return;
               e.preventDefault();
             }}
@@ -341,6 +337,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
               classNames?.input,
             )}
             {...props}
+            aria-describedby={describedBy(props["aria-describedby"], helper ? helperId : undefined)}
             style={styles?.input ? { ...props.style, ...styles?.input } : props.style}
           />
           {/* the plain number, not the formatted text ("1000", not "1,000") */}

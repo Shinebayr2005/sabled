@@ -1,10 +1,11 @@
+import { describedBy } from "../../utils/describedBy";
 import "../../styles/base.css";
 import "../field-base/styles.css";
 import "./styles.css";
 import { fullWidthClass } from "../../utils/cx";
 import React, { forwardRef, useId, useImperativeHandle, useRef, useState } from "react";
 import { useFormField } from "../form/context";
-import { fieldClasses, fieldRing } from "../../utils/fieldStyles";
+import { fieldClasses } from "../../utils/fieldStyles";
 import { useAdornmentPadding } from "../../hooks/useAdornmentPadding";
 
 export type InputVariant = "filled" | "faded" | "outlined" | "underlined" | "borderless";
@@ -192,7 +193,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     placeholder-default-500
     transition-[background-color,color] duration-150
     focus:outline-none
-    ${variant === "underlined" ? "" : fieldRing[currentColor]}
+    sb-field-focus
     disabled:opacity-50 disabled:cursor-not-allowed
     read-only:cursor-default
     ${sizeClasses[size].input}
@@ -255,7 +256,6 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             value={currentValue}
             onChange={handleChange}
             aria-invalid={isInvalid || undefined}
-            aria-describedby={description || showError ? helperId : undefined}
             disabled={isDisabled}
             readOnly={isReadOnly}
             required={isRequired}
@@ -268,6 +268,10 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
               .replace(/\s+/g, " ")
               .trim()}
             {...props}
+            aria-describedby={describedBy(
+              props["aria-describedby"],
+              description || showError ? helperId : undefined,
+            )}
             onFocus={(e) => {
               setFocused(true);
               onFocus?.(e);

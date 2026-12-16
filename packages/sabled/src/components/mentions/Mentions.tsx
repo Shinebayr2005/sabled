@@ -1,3 +1,4 @@
+import { describedBy, fieldHint } from "../../utils/describedBy";
 import "../../styles/base.css";
 import "../field-base/styles.css";
 import "../listbox-base/styles.css";
@@ -184,7 +185,6 @@ const Mentions = forwardRef<HTMLTextAreaElement, MentionsProps>(
             aria-autocomplete="list"
             aria-activedescendant={open && shown[active] ? optionId(listId, active) : undefined}
             aria-invalid={invalid || undefined}
-            aria-describedby={description || invalid ? `${id}-h` : undefined}
             onChange={(e) => {
               setText(e.target.value);
               update(e.target.value, e.target.selectionStart);
@@ -228,6 +228,10 @@ const Mentions = forwardRef<HTMLTextAreaElement, MentionsProps>(
               classNames?.textarea,
             )}
             {...props}
+            aria-describedby={describedBy(
+              props["aria-describedby"],
+              fieldHint(id, description, invalid && (field.error ?? errorMessage)),
+            )}
             style={styles?.textarea ? { ...props.style, ...styles?.textarea } : props.style}
           />
         </div>

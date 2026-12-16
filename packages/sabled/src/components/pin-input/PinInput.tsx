@@ -1,3 +1,4 @@
+import { describedBy, fieldHint } from "../../utils/describedBy";
 import "../../styles/base.css";
 import "../field-base/styles.css";
 import "./styles.css";
@@ -7,12 +8,7 @@ import { FormValue } from "../../utils/FormValue";
 import { useFormField } from "../form/context";
 import { useControllable } from "../../hooks/useControllable";
 import { FieldFrame, fieldRadius, type FieldRadius } from "../../utils/field";
-import {
-  fieldClasses,
-  fieldRing,
-  type FieldColor,
-  type FieldVariant,
-} from "../../utils/fieldStyles";
+import { fieldClasses, type FieldColor, type FieldVariant } from "../../utils/fieldStyles";
 import type { SbSize } from "../../utils/props";
 
 export interface PinInputProps extends Omit<
@@ -149,9 +145,12 @@ const PinInput = forwardRef<HTMLDivElement, PinInputProps>(
           ref={root}
           role="group"
           aria-labelledby={label ? `${id}-l` : undefined}
-          aria-describedby={description || (invalid && errorMessage) ? `${id}-h` : undefined}
           className={cx("flex items-center gap-2", classNames?.group)}
           {...props}
+          aria-describedby={describedBy(
+            props["aria-describedby"],
+            fieldHint(id, description, invalid && (field.error ?? errorMessage)),
+          )}
           style={styles?.group ? { ...props.style, ...styles?.group } : props.style}
         >
           {chars.map((c, i) => (
@@ -220,7 +219,7 @@ const PinInput = forwardRef<HTMLDivElement, PinInputProps>(
                   box[size],
                   fieldClasses(tone, variant, !!c),
                   variant !== "underlined" && fieldRadius[radius],
-                  variant !== "underlined" && fieldRing[tone],
+                  "sb-field-focus",
                   classNames?.input,
                 )}
                 style={styles?.input}

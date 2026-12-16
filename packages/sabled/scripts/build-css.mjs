@@ -11,6 +11,7 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const src = join(root, "src");
 const files = [
   join(src, "styles", "base.css"),
+  join(src, "styles", "field-focus.css"),
   join(src, "styles", "chart.css"),
   join(src, "styles", "float.css"),
   ...readdirSync(join(src, "components"))

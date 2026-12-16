@@ -1,3 +1,4 @@
+import { describedBy } from "../../utils/describedBy";
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useId, useState } from "react";
@@ -89,9 +90,9 @@ const thumbInk: Record<SwitchColor, string> = {
   danger: "text-danger",
 };
 const label: Record<SwitchSize, string> = {
-  sm: "text-small",
-  md: "text-small",
-  lg: "text-medium",
+  sm: "text-small leading-5",
+  md: "text-small leading-6",
+  lg: "text-medium leading-7",
 };
 
 /** Turn a setting on or off right away, like a light switch. */
@@ -150,7 +151,6 @@ const Switch = forwardRef<HTMLInputElement, SwitchProps>(
           checked={selected}
           disabled={off}
           aria-busy={isLoading || undefined}
-          aria-describedby={descId}
           onChange={(e) => {
             if (isLoading) return;
             if (controlled === undefined) setInner(e.target.checked);
@@ -158,6 +158,7 @@ const Switch = forwardRef<HTMLInputElement, SwitchProps>(
             onValueChange?.(e.target.checked);
           }}
           {...props}
+          aria-describedby={describedBy(props["aria-describedby"], descId)}
         />
         <span
           aria-hidden
@@ -221,7 +222,7 @@ const Switch = forwardRef<HTMLInputElement, SwitchProps>(
                 className={cx(
                   "font-medium text-foreground",
                   label[size],
-                  size === "lg" ? "leading-7" : size === "md" ? "leading-6" : "leading-5",
+
                   classNames?.label,
                 )}
                 style={styles?.label}
@@ -231,6 +232,7 @@ const Switch = forwardRef<HTMLInputElement, SwitchProps>(
             )}
             {description && (
               <span
+                aria-hidden
                 id={descId}
                 className={cx("text-tiny text-default-500", classNames?.description)}
                 style={styles?.description}

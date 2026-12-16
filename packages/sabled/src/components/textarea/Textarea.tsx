@@ -1,3 +1,4 @@
+import { describedBy } from "../../utils/describedBy";
 import "../../styles/base.css";
 import "../field-base/styles.css";
 import "./styles.css";
@@ -12,7 +13,7 @@ import React, {
   useState,
 } from "react";
 import { useFormField } from "../form/context";
-import { fieldClasses, fieldRing } from "../../utils/fieldStyles";
+import { fieldClasses } from "../../utils/fieldStyles";
 
 export type TextareaVariant = "filled" | "faded" | "outlined" | "underlined" | "borderless";
 export type TextareaSize = "sm" | "md" | "lg";
@@ -200,7 +201,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     placeholder-default-500
     transition-[color,background-color,border-color,box-shadow] duration-200
     focus:outline-none
-    ${variant === "underlined" ? "" : fieldRing[currentColor]}
+    sb-field-focus
     disabled:opacity-50 disabled:cursor-not-allowed
     read-only:cursor-default
     ${sizeClasses[size].textarea}
@@ -242,7 +243,6 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
             value={currentValue}
             onChange={handleChange}
             aria-invalid={isInvalid || undefined}
-            aria-describedby={description || showError ? helperId : undefined}
             disabled={isDisabled}
             readOnly={isReadOnly}
             required={isRequired}
@@ -250,6 +250,10 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
             maxLength={maxLength}
             className={`sb ${textareaClasses} ${showClear || isClearable ? "pr-9" : sizeClasses[size].endEdge} ${classNames?.textarea ?? ""}`}
             {...props}
+            aria-describedby={describedBy(
+              props["aria-describedby"],
+              description || showError ? helperId : undefined,
+            )}
             onFocus={(e) => {
               setFocused(true);
               onFocus?.(e);

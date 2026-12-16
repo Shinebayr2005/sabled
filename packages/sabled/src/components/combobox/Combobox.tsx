@@ -1,3 +1,4 @@
+import { describedBy, fieldHint } from "../../utils/describedBy";
 import "../../styles/base.css";
 import "../field-base/styles.css";
 import "../listbox-base/styles.css";
@@ -226,7 +227,6 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
             aria-activedescendant={activeOption ? optionId(listId, active) : undefined}
             aria-invalid={invalid || undefined}
             aria-required={required || undefined}
-            aria-describedby={description || invalid ? `${id}-h` : undefined}
             autoComplete="off"
             disabled={disabled}
             readOnly={readOnly}
@@ -284,6 +284,10 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
               classNames?.input,
             )}
             {...props}
+            aria-describedby={describedBy(
+              props["aria-describedby"],
+              fieldHint(id, description, invalid && (field.error ?? errorMessage)),
+            )}
             style={styles?.input ? { ...props.style, ...styles?.input } : props.style}
           />
           {clearable && text && !disabled && !readOnly && (

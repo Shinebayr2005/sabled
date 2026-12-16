@@ -1,0 +1,9 @@
+/* The entire field owns focus, including searchable and compound controls.
+   The indicator must remain visible when system colors suppress box shadows. */
+@layer utilities {
+  .sb-field-focus.sb-field-focus:is(:focus-visible, :has(:focus-visible)) {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+    transition-property: background-color, color, opacity, transform;
+  }
+}

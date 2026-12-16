@@ -5,7 +5,7 @@
  */
 import React from "react";
 import { cx, fullWidthClass } from "./cx";
-import { fieldClasses, fieldRingWithin, type FieldColor, type FieldVariant } from "./fieldStyles";
+import { fieldClasses, type FieldColor, type FieldVariant } from "./fieldStyles";
 import type { SbSize } from "./props";
 
 export type FieldRadius = "none" | "sm" | "md" | "lg" | "full";
@@ -74,7 +74,7 @@ export function fieldBox({
     padded && fieldPadX[size],
     fieldClasses(tone, variant, focused),
     variant !== "underlined" && fieldRadius[radius],
-    variant !== "underlined" && fieldRingWithin[tone],
+    "sb-field-focus",
     disabled ? "cursor-not-allowed opacity-50" : "",
   );
 }

@@ -1,3 +1,4 @@
+import { describedBy } from "../../utils/describedBy";
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useId, useImperativeHandle, useRef } from "react";
@@ -124,8 +125,11 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             disabled={finalDisabled}
             onChange={handleChange}
             className="sb sr-only peer"
-            aria-describedby={description ? descriptionId : undefined}
             {...props}
+            aria-describedby={describedBy(
+              props["aria-describedby"],
+              description ? descriptionId : undefined,
+            )}
           />
 
           {/* Custom radio circle */}
@@ -168,11 +172,12 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
         </div>
 
         {/* Label section */}
-        {children && (
+        {(children || description) && (
           <div className="min-w-0">
-            <label
-              htmlFor={inputId}
-              className={`
+            {children && (
+              <label
+                htmlFor={inputId}
+                className={`
                 ${sizeClasses.text} 
                 font-medium 
                 cursor-pointer
@@ -184,10 +189,11 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
                 leading-tight
                 ${classNames?.label ?? ""}
               `}
-              style={styles?.label}
-            >
-              {children}
-            </label>
+                style={styles?.label}
+              >
+                {children}
+              </label>
+            )}
             {description && (
               <p
                 id={descriptionId}
