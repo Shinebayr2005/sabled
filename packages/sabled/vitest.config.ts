@@ -13,7 +13,7 @@ export default defineConfig({
       provider: "v8",
       include: ["src/**"],
       reporter: ["text-summary", "json-summary"],
-      thresholds: { statements: 84, branches: 78, functions: 82, lines: 86 },
+      thresholds: { statements: 87, branches: 82, functions: 85, lines: 89 },
     },
   },
 });
