@@ -56,7 +56,7 @@ describe("micro-interactions", () => {
   });
 
   it("CopyButton keeps its accessible name while the icon swaps", () => {
-    render(<CopyButton text="x" />);
+    render(<CopyButton value="x" />);
     expect(screen.getByRole("button")).toHaveClass("sb-press");
   });
 });
