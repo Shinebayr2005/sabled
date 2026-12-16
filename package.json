@@ -33,7 +33,8 @@
     "grade:agent": "node scripts/grade-agent.mjs",
     "check:mcp": "node scripts/check-mcp.mjs",
     "check:agent": "node scripts/check-agent-cli.mjs && npm run check:mcp && node scripts/agent-pilot.mjs preview mn && node scripts/agent-pilot.mjs preview en",
-    "bench:table": "node apps/docs/scripts/bench-data-table.mjs"
+    "bench:table": "node apps/docs/scripts/bench-data-table.mjs",
+    "bench:grouping": "node scripts/bench-grouping.mjs"
   },
   "engines": {
     "node": ">=20"
