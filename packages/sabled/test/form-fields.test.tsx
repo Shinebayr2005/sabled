@@ -34,7 +34,7 @@ describe("custom fields in a Form", () => {
     expect(onSubmit).not.toHaveBeenCalled();
     expect(screen.getByRole("combobox", { name: /Owner/ })).toHaveAttribute("aria-invalid", "true");
     // one message per required field
-    expect(screen.getAllByText(/fill out|select|Constraints/i).length).toBeGreaterThanOrEqual(5);
+    expect(screen.getAllByText(/^(Enter|Choose) /).length).toBeGreaterThanOrEqual(5);
   });
 
   it("submits plain values: a number, not its formatted text; '' for an empty single tree", async () => {

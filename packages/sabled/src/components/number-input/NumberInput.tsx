@@ -3,7 +3,7 @@ import "../../styles/base.css";
 import "../../styles/field-focus.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useId, useRef, useState } from "react";
-import { useFormField } from "../form/context";
+import { useFieldError } from "../form/context";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import { FormValue } from "../../utils/FormValue";
@@ -139,7 +139,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
     },
     ref,
   ) => {
-    const field = useFormField(name);
+    const field = useFieldError(name, errorMessageProp);
     const isInvalid = isInvalidProp || !!field.error;
     const errorMessage = field.error ?? errorMessageProp;
     const [current, setCurrent] = useControllable<number | null>(

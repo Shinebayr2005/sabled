@@ -1,7 +1,9 @@
 import "../../styles/base.css";
+import "../../styles/motion.css";
 import "./styles.css";
 import React, { forwardRef, useImperativeHandle, useRef, useState } from "react";
 import { FormContext } from "./context";
+import { revealInvalid, validityMessage } from "../../utils/validity";
 
 /** Submitted values by field name; repeated names (checkbox groups) become arrays. */
 export type FormValues = Record<string, FormDataEntryValue | FormDataEntryValue[]>;
@@ -46,6 +48,8 @@ const Form = forwardRef<HTMLFormElement, FormProps>(
     const formRef = useRef<HTMLFormElement>(null);
     useImperativeHandle(ref, () => formRef.current as HTMLFormElement);
     const [errors, setErrors] = useState<FormErrors>({});
+    // fields whose current message came from the built-in checks
+    const [builtIn, setBuiltIn] = useState<ReadonlySet<string>>(new Set());
     const [isSubmitting, setSubmitting] = useState(false);
 
     // server errors are shown until their field is edited; a new object shows them all again
@@ -61,6 +65,7 @@ const Form = forwardRef<HTMLFormElement, FormProps>(
     }
 
     const errorFor = (name: string) => errors[name] ?? server[name];
+    const builtInFor = (name: string) => builtIn.has(name) && errors[name] !== undefined;
 
     const clear = (name: string) => {
       const omit = ({ [name]: _gone, ...rest }: FormErrors) => rest;
@@ -68,17 +73,9 @@ const Form = forwardRef<HTMLFormElement, FormProps>(
       setServer(omit);
     };
 
+    // after the messages render: shake every invalid field, focus the first
     const focusFirstInvalid = () =>
-      requestAnimationFrame(() => {
-        const el = formRef.current?.querySelector<HTMLElement>(
-          '[aria-invalid="true"], [data-invalid]',
-        );
-        if (!el) return;
-        // a group (radio, checkbox) isn't focusable itself: focus its first control
-        const control = "input,select,textarea,button,[tabindex]";
-        const target = el.matches(control) ? el : el.querySelector<HTMLElement>(control);
-        target?.focus();
-      });
+      requestAnimationFrame(() => formRef.current && revealInvalid(formRef.current));
 
     const pending = useRef<{ validating: boolean } | null>(null);
     const invalidate = () => {
@@ -99,8 +96,9 @@ const Form = forwardRef<HTMLFormElement, FormProps>(
           // multi-value fields check `required` on a nameless stand-in
           const key = el.name || el.dataset.formName;
           if (!key || !el.willValidate || el.validity.valid) continue;
-          found[key] ??= el.validationMessage;
+          found[key] ??= validityMessage(el) || el.validationMessage;
         }
+        const native = new Set(Object.keys(found));
         const values = valuesOf(form);
         if (!firstError(found) && validate) {
           setSubmitting(true);
@@ -118,6 +116,7 @@ const Form = forwardRef<HTMLFormElement, FormProps>(
         }
 
         setErrors(found);
+        setBuiltIn(native);
         setServer(validationErrors ?? {});
         if (firstError(found)) {
           focusFirstInvalid();
@@ -137,7 +136,7 @@ const Form = forwardRef<HTMLFormElement, FormProps>(
     };
 
     return (
-      <FormContext.Provider value={{ errorFor, clear, isSubmitting }}>
+      <FormContext.Provider value={{ errorFor, builtInFor, clear, isSubmitting }}>
         <form
           ref={formRef}
           noValidate

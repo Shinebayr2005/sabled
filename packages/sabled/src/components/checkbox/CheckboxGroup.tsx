@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useId } from "react";
-import { useFormField } from "../form/context";
+import { useFieldError } from "../form/context";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import { CheckboxGroupContext } from "./context";
@@ -71,7 +71,7 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function Ch
   },
   ref,
 ) {
-  const field = useFormField(name);
+  const field = useFieldError(name, errorMessageProp);
   const isInvalid = isInvalidProp || !!field.error;
   const errorMessage = field.error ?? errorMessageProp;
   const [current, setCurrent] = useControllable(value, defaultValue, (next: string[]) => {

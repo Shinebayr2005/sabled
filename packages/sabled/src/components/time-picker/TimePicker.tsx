@@ -6,7 +6,7 @@ import React, { forwardRef, useImperativeHandle, useRef, useState } from "react"
 import { cx } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
-import { useFormField } from "../form/context";
+import { useFieldError } from "../form/context";
 import { PickerField } from "../../utils/picker";
 import type { FieldBaseProps } from "../../utils/field";
 import { TimePanel, formatTime, parseTime, timeString, type TimeValue } from "./TimePanel";
@@ -84,7 +84,7 @@ const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
     };
     const root = useRef<HTMLDivElement>(null);
     useImperativeHandle(ref, () => root.current!, []);
-    const form = useFormField(name);
+    const form = useFieldError(name, field.errorMessage);
     const t = parseTime(val);
     const lo = parseTime(minTime);
     const hi = parseTime(maxTime);

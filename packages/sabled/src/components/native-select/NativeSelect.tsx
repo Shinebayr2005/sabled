@@ -2,10 +2,10 @@ import { describedBy, fieldHint } from "../../utils/describedBy";
 import "../../styles/base.css";
 import "../field-base/styles.css";
 import "./styles.css";
-import React, { forwardRef, useId, useState } from "react";
+import React, { forwardRef, useId, useImperativeHandle, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
-import { useFormField } from "../form/context";
+import { useFieldError } from "../form/context";
 import { FieldFrame, fieldBox, type FieldBaseProps } from "../../utils/field";
 
 export interface NativeSelectOption {
@@ -75,7 +75,9 @@ const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
   ) => {
     const auto = useId();
     const id = idProp ?? auto;
-    const field = useFormField(name);
+    const selectRef = useRef<HTMLSelectElement>(null);
+    useImperativeHandle(ref, () => selectRef.current as HTMLSelectElement);
+    const field = useFieldError(name, errorMessage, selectRef);
     const invalid = invalidProp || !!field.error;
     const [focused, setFocused] = useState(false);
     const helperId = `${id}-h`;
@@ -101,7 +103,7 @@ const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
           )}
         >
           <select
-            ref={ref}
+            ref={selectRef}
             id={id}
             name={name}
             disabled={disabled}

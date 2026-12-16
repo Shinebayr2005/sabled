@@ -12,7 +12,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { useFormField } from "../form/context";
+import { useFieldError } from "../form/context";
 import { fieldClasses } from "../../utils/fieldStyles";
 
 export type TextareaVariant = "filled" | "faded" | "outlined" | "underlined" | "borderless";
@@ -95,8 +95,8 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     ref,
   ) => {
     // inside a <Form>, the form can mark this field invalid by its name
-    const field = useFormField(props.name);
     const innerRef = useRef<HTMLTextAreaElement>(null);
+    const field = useFieldError(props.name, errorMessageProp, innerRef);
     useImperativeHandle(ref, () => innerRef.current as HTMLTextAreaElement);
     const isInvalid = isInvalidProp || !!field.error;
     const errorMessage = field.error ?? errorMessageProp;

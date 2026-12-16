@@ -6,7 +6,7 @@ import React, { forwardRef, useImperativeHandle, useMemo, useRef, useState } fro
 import { cx } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
-import { useFormField } from "../form/context";
+import { useFieldError } from "../form/context";
 import { PickerField } from "../../utils/picker";
 import type { FieldBaseProps } from "../../utils/field";
 import Tree, { type TreeNode } from "../tree/Tree";
@@ -147,7 +147,7 @@ const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>((props, ref) => {
   const root = useRef<HTMLDivElement>(null);
   const search = useRef<HTMLInputElement>(null);
   useImperativeHandle(ref, () => root.current!, []);
-  const form = useFormField(name);
+  const form = useFieldError(name, field.errorMessage);
   const nodes = useMemo(() => index(data), [data]);
   const list = Array.isArray(val) ? val : val == null ? [] : [val];
   const leaves = list.filter((k) => !nodes.get(k)?.children?.length);

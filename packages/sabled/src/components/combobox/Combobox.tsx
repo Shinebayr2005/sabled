@@ -16,7 +16,7 @@ import { cx } from "../../utils/cx";
 import { FormValue } from "../../utils/FormValue";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
-import { useFormField } from "../form/context";
+import { useFieldError } from "../form/context";
 import { FieldFrame, fieldBox, type FieldBaseProps } from "../../utils/field";
 import { FloatingPanel } from "../../utils/FloatingPanel";
 import {
@@ -131,7 +131,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
     const auto = useId();
     const id = idProp ?? auto;
     const listId = `${id}-list`;
-    const field = useFormField(name);
+    const field = useFieldError(name, errorMessage);
     const invalid = invalidProp || !!field.error;
 
     // Re-sync the text when the value changes from outside while closed.

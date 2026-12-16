@@ -1,0 +1,222 @@
+/**
+ * Built-in validation, said the sabled way: a clear message under the field
+ * instead of the browser's bubble, and a short shake on the field's box.
+ */
+
+type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+
+const DATE_TYPES = /^(date|time|datetime-local|month|week)$/;
+
+/** A custom field's invisible stand-in input (see FormValue). */
+const isStandIn = (el: Element) => el.getAttribute("aria-hidden") === "true";
+
+/** The nearest wrapper that holds a label for this control (a few levels up). */
+function fieldRoot(el: Element) {
+  let node = el.parentElement;
+  for (let i = 0; node && i < 4 && node.tagName !== "FORM"; i++, node = node.parentElement)
+    if (node.querySelector(":scope > label, :scope > legend, :scope > span[id]")) return node;
+  return null;
+}
+
+/** The field's name for people: its aria-label, label, or group legend. */
+function labelOf(el: Element) {
+  const control = el as HTMLInputElement;
+  const root = isStandIn(el) ? fieldRoot(el) : null;
+  const byId = (ids: string | null) =>
+    ids
+      ?.split(/\s+/)
+      .map((id) => el.ownerDocument.getElementById(id)?.textContent ?? "")
+      .join(" ");
+  const raw =
+    el.getAttribute("aria-label") ||
+    control.labels?.[0]?.textContent ||
+    byId(el.getAttribute("aria-labelledby")) ||
+    root?.querySelector(":scope > label, :scope > legend, :scope > span[id]")?.textContent ||
+    el.closest("fieldset")?.querySelector("legend")?.textContent ||
+    "";
+  // required stars are part of the label text in some fields
+  return raw.replace(/\*/g, "").replace(/\s+/g, " ").trim();
+}
+
+/** "Email" → "email", but "URL" stays "URL". */
+const lowerFirst = (s: string) => (/^.[a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
+
+/** "mn", "en" or null (any other language: the browser's own message, already localized). */
+function languageOf(el: Element) {
+  const lang = (
+    el.closest("[lang]")?.getAttribute("lang") ||
+    (typeof navigator === "undefined" ? "" : navigator.language) ||
+    "en"
+  ).toLowerCase();
+  return lang.startsWith("mn") ? "mn" : lang.startsWith("en") ? "en" : null;
+}
+
+/** Two valid neighbours of a value that missed its `step`, e.g. 10 and 15. */
+function nearestSteps(el: HTMLInputElement) {
+  const step = Number(el.step);
+  const value = Number(el.value);
+  if (!(step > 0) || Number.isNaN(value)) return null;
+  const base = el.min !== "" && !Number.isNaN(Number(el.min)) ? Number(el.min) : 0;
+  const decimals = (el.step.split(".")[1] ?? "").length;
+  const lower = base + Math.floor((value - base) / step) * step;
+  const fmt = (n: number) => String(Number(n.toFixed(decimals)));
+  return [fmt(lower), fmt(lower + step)] as const;
+}
+
+/**
+ * Why a field is invalid, in words that help fix it. Reads the field's
+ * `ValidityState`, label and attributes. A message set with
+ * `setCustomValidity` is used as is.
+ */
+export function validityMessage(el: Element): string {
+  const control = el as Control;
+  const v = control.validity;
+  const lang = languageOf(el);
+  if (!v || v.valid) return "";
+  if (v.customError || !lang) return control.validationMessage;
+
+  const mn = lang === "mn";
+  const label = labelOf(el);
+  const type = (control as HTMLInputElement).type ?? "";
+  const value = control.value ?? "";
+  const length = [...value].length;
+  const input = control as HTMLInputElement;
+
+  if (v.valueMissing) {
+    if (type === "checkbox")
+      return label
+        ? mn
+          ? `“${label}” сонголтыг чагтална уу`
+          : `Check “${label}” to continue`
+        : mn
+          ? "Энэ сонголтыг чагтална уу"
+          : "Check this box to continue";
+    if (type === "file") return mn ? "Файл сонгоно уу" : "Choose a file";
+    // a custom picker (select, date, time…) is chosen from, not typed into
+    const root = isStandIn(el) ? fieldRoot(el) : null;
+    const choose =
+      type === "radio" ||
+      control.tagName === "SELECT" ||
+      !!root?.querySelector('[aria-haspopup]:not([aria-haspopup="false"])');
+    if (!label)
+      return choose
+        ? mn
+          ? "Нэгийг сонгоно уу"
+          : "Choose an option"
+        : mn
+          ? "Энэ талбарыг бөглөнө үү"
+          : "Fill in this field";
+    if (mn) return `${label} ${choose ? "сонгоно" : "оруулна"} уу`;
+    return `${choose ? "Choose" : "Enter"} ${lowerFirst(label)}`;
+  }
+  if (v.typeMismatch) {
+    if (type === "email") {
+      const example = mn ? "жишээ: name@example.com" : "e.g. name@example.com";
+      if (!value.includes("@"))
+        return mn ? `“@” тэмдэг дутуу байна (${example})` : `Add an “@” (${example})`;
+      return mn
+        ? `Зөв и-мэйл хаяг оруулна уу (${example})`
+        : `Enter a valid email address (${example})`;
+    }
+    if (type === "url")
+      return mn
+        ? "Зөв холбоос оруулна уу (жишээ: https://example.com)"
+        : "Enter a valid URL (e.g. https://example.com)";
+  }
+  if (v.badInput) {
+    if (type === "number") return mn ? "Тоо оруулна уу" : "Enter a number";
+    if (DATE_TYPES.test(type)) return mn ? "Огноог бүрэн оруулна уу" : "Enter a complete date";
+  }
+  if (v.tooShort)
+    return mn
+      ? `Дор хаяж ${input.minLength} тэмдэгт байх ёстой (одоо ${length})`
+      : `Use at least ${input.minLength} characters (now ${length})`;
+  if (v.tooLong)
+    return mn
+      ? `Хамгийн ихдээ ${input.maxLength} тэмдэгт байна (одоо ${length})`
+      : `Use at most ${input.maxLength} characters (now ${length})`;
+  if (v.rangeUnderflow)
+    return DATE_TYPES.test(type)
+      ? mn
+        ? `Хамгийн эрт нь ${input.min}`
+        : `Choose ${input.min} or later`
+      : mn
+        ? `Хамгийн багадаа ${input.min} байна`
+        : `Must be ${input.min} or more`;
+  if (v.rangeOverflow)
+    return DATE_TYPES.test(type)
+      ? mn
+        ? `Хамгийн хожуу нь ${input.max}`
+        : `Choose ${input.max} or earlier`
+      : mn
+        ? `Хамгийн ихдээ ${input.max} байна`
+        : `Must be ${input.max} or less`;
+  if (v.stepMismatch) {
+    const near = DATE_TYPES.test(type) ? null : nearestSteps(input);
+    if (near)
+      return mn
+        ? `Зөв утга оруулна уу, жишээ нь ${near[0]} эсвэл ${near[1]}`
+        : `Enter a valid value, such as ${near[0]} or ${near[1]}`;
+    return mn ? "Зөв утга оруулна уу" : "Enter a valid value";
+  }
+  if (v.patternMismatch) {
+    // `title` describes the pattern, as in plain HTML
+    const hint = el.getAttribute("title");
+    if (hint) return mn ? `Шаардлагатай хэлбэр: ${hint}` : `Use the format: ${hint}`;
+    return mn ? "Хэлбэр нь таарахгүй байна" : "Use the requested format";
+  }
+  return control.validationMessage;
+}
+
+/** What shakes for an invalid control: its box (a native control's wrapper), or itself. */
+export function shakeTargetOf(el: Element): HTMLElement {
+  const parent = el.parentElement;
+  return /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) &&
+    parent &&
+    !/^(FORM|FIELDSET)$/.test(parent.tagName)
+    ? parent
+    : (el as HTMLElement);
+}
+
+const timers = new WeakMap<Element, ReturnType<typeof setTimeout>>();
+
+/**
+ * Play the short shake (styles/motion.css) on an element, from the start even
+ * if it is still shaking. A data attribute, so re-renders that rewrite
+ * `className` don't cut it short. Reduced motion keeps the field still.
+ */
+export function shake(el: HTMLElement) {
+  clearTimeout(timers.get(el));
+  el.removeAttribute("data-shake");
+  void el.offsetWidth; // restart the animation
+  el.setAttribute("data-shake", "");
+  const done = (e?: AnimationEvent) => {
+    if (e && e.target !== el) return; // a child's animation
+    el.removeAttribute("data-shake");
+    el.removeEventListener("animationend", done);
+  };
+  el.addEventListener("animationend", done);
+  // no animation runs with reduced motion: drop the mark anyway
+  timers.set(
+    el,
+    setTimeout(() => done(), 600),
+  );
+}
+
+/** Shake every invalid field inside `root` (each box once) and focus the first. */
+export function revealInvalid(root: ParentNode) {
+  const found = Array.from(
+    root.querySelectorAll<HTMLElement>('[aria-invalid="true"], [data-invalid]'),
+  );
+  const targets = found.map(shakeTargetOf);
+  targets.forEach((t, i) => {
+    if (!targets.some((o, j) => j !== i && o !== t && o.contains(t)) && targets.indexOf(t) === i)
+      shake(t);
+  });
+  const el = found[0];
+  if (!el) return;
+  // a group (radio, checkbox) isn't focusable itself: focus its first control
+  const control = "input,select,textarea,button,[tabindex]";
+  const target = el.matches(control) ? el : el.querySelector<HTMLElement>(control);
+  target?.focus();
+}
