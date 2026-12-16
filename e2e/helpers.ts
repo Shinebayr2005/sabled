@@ -1,7 +1,17 @@
 import { expect, type Page } from "@playwright/test";
 
+// Some demos (Carousel, Image) show photos from picsum.photos: answer locally
+// so a page's load event never waits on that service.
+const PIXEL = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=",
+  "base64",
+);
+
 /** Open a component's docs page, with the docs theme forced to light or dark. */
 export async function openDocs(page: Page, id: string, theme: "light" | "dark" = "light") {
+  await page.route("https://picsum.photos/**", (route) =>
+    route.fulfill({ status: 200, contentType: "image/png", body: PIXEL }),
+  );
   await page.addInitScript((t) => localStorage.setItem("sabled-docs-theme", t), theme);
   await page.goto(`/components/${id}`);
   await expect(page.locator("main h1")).toBeVisible();
