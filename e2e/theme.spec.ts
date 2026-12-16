@@ -164,6 +164,34 @@ for (const theme of ["light", "dark"] as const) {
       });
     }
 
+    test("every theme preset passes axe in its light and dark panels", async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.addInitScript((t) => localStorage.setItem("sabled-docs-theme", t), theme);
+      await page.goto("/theming", { waitUntil: "domcontentloaded" });
+      const presets = page.getByRole("radiogroup", { name: "Theme preset" });
+      await expect(presets).toBeVisible({ timeout: 20_000 });
+      const expected = {
+        Default: ["rgb(79, 70, 229)", "rgb(79, 70, 229)"],
+        Rose: ["rgb(225, 29, 72)", "rgb(251, 113, 133)"],
+        Emerald: ["rgb(4, 120, 87)", "rgb(52, 211, 153)"],
+        Mono: ["rgb(24, 24, 27)", "rgb(250, 250, 250)"],
+      };
+      for (const [name, [light, dark]] of Object.entries(expected)) {
+        await presets.getByRole("radio", { name }).click();
+        const save = (mode: string) =>
+          page.getByTestId(`preset-${mode}`).getByRole("button").first();
+        await expect(save("light")).toHaveCSS("background-color", light);
+        await expect(save("dark")).toHaveCSS("background-color", dark);
+        const results = await new AxeBuilder({ page })
+          .include('[data-testid^="preset-"]')
+          .analyze();
+        const report = results.violations.map(
+          (v) => `${name} ${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`,
+        );
+        expect(report).toEqual([]);
+      }
+    });
+
     test("components follow the theme", async ({ page }) => {
       await openDocs(page, "card", theme);
       const card = page.locator("main .sb.bg-content1").first();

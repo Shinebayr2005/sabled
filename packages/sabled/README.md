@@ -138,6 +138,7 @@ Or at runtime, for the whole page or one element:
 import { setTheme, resetTheme } from "sabled";
 
 setTheme({ primary: "#3cd763", radius: "lg", mode: "dark" });
+setTheme({ preset: "emerald" }); // or "rose", "mono": light and dark colours plus a radius
 setTheme({ mode: "dark", target: panelElement }); // just one subtree
 resetTheme();
 ```

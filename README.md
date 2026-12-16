@@ -55,6 +55,8 @@ const Action = createComponent(Button, {
 
 Instance props take precedence over a custom variant and defaults. Classes accumulate and inline styles merge by slot. Use the component API table for supported slot names. Single elements accept their normal `className` and `style` props.
 
+Start from a built-in preset with `setTheme({ preset: "rose" })` (also `"emerald"` and `"mono"`). Each sets primary and secondary colours with their own light and dark fills, plus a corner radius; any option you pass next to it wins. Presets write their colours as CSS `light-dark()`, so they need a 2024 or newer browser.
+
 Pass a DOM element as `target` to scope `setTheme`, then call `resetTheme(target)` to clear the overrides. For server rendering, `themeVariables(options)` returns the CSS variables without touching the DOM. Set the mode separately with `data-theme="dark"` or `data-theme="light"`.
 
 Try [order approval](apps/docs/src/components/OrderQueue.tsx) at

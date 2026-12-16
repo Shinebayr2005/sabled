@@ -61,7 +61,7 @@ test("theme typography and contrast survive import and reset", async ({ page }) 
   await page.getByRole("button", { name: "System", exact: true }).press("Enter");
   await serif.press("Enter");
   await page.getByText("Auto contrast for solid fills").click();
-  await page.getByRole("button", { name: "Sunset" }).click();
+  await page.getByRole("button", { name: "Rose", exact: true }).click();
   const download = async (ext: string) =>
     decodeURIComponent(
       (await page.locator(`a[download="sabled-theme.${ext}"]`).getAttribute("href"))!.split(",")[1],
@@ -83,15 +83,15 @@ test("theme typography and contrast survive import and reset", async ({ page }) 
       });
   await upload(json);
   await expect(preview).toHaveCSS("--sb-font-family", "Georgia, serif");
-  await expect(preview).toHaveCSS("--color-primary-foreground", "#000000");
-  await expect(preview).toHaveCSS("--color-secondary-foreground", "#ffffff");
+  await expect(preview).toHaveCSS("--color-primary-foreground", "#ffffff");
+  await expect(preview).toHaveCSS("--color-success-foreground", "#000000");
   const legacy = JSON.parse(json);
   delete legacy.info;
   delete legacy.fontFamily;
   delete legacy.autoContrast;
   await upload(JSON.stringify(legacy));
   await expect(serif).toHaveAttribute("aria-pressed", "false");
-  await expect(preview).toHaveCSS("--color-info", "#06b7db");
+  await expect(preview).toHaveCSS("--color-info", "#0891b2");
 });
 test.describe("touch theme controls", () => {
   test.use({ hasTouch: true, viewport: { width: 375, height: 812 } });
@@ -128,7 +128,7 @@ test("theme export tracks edits and reset", async ({ page }) => {
   await page.goto("/theming");
   const json = page.locator("a[download='sabled-theme.json']");
   const original = await json.getAttribute("href");
-  await page.getByRole("button", { name: "Forest", exact: true }).click();
+  await page.getByRole("button", { name: "Emerald", exact: true }).click();
   await expect(json).not.toHaveAttribute("href", original!);
   await page.getByRole("button", { name: "Reset theme" }).click();
   await expect(json).toHaveAttribute("href", original!);

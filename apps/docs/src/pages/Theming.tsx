@@ -10,61 +10,138 @@ import {
   Input,
   Progress,
   resetTheme,
+  SegmentedControl,
   setTheme,
+  Switch,
   themeVariables,
   type ThemeOptions,
   type ThemeMode,
+  type ThemePreset,
   type ThemeRadius,
 } from "sabled";
 import { CodeBlock, DemoBox, Section } from "../components/DocComponents";
 import { useTx } from "../i18n";
 
+/** sabled's default theme colours (packages/sabled/scripts/gen-tokens.mjs). */
 const DEFAULTS = {
-  primary: "#006fee",
-  secondary: "#9353d3",
-  success: "#17c964",
-  warning: "#f5a524",
-  danger: "#e11d48",
-  info: "#06b7db",
+  primary: "#4f46e5",
+  secondary: "#db2777",
+  success: "#16a34a",
+  warning: "#f59e0b",
+  danger: "#dc2626",
+  info: "#0891b2",
 };
 type Colors = typeof DEFAULTS;
 
+/** Starting palettes for the builder: the light side of each built-in preset. */
 const PRESETS: { name: string; colors: Colors }[] = [
   { name: "Default", colors: DEFAULTS },
-  {
-    name: "Forest",
-    colors: {
-      primary: "#15803d",
-      secondary: "#0e7490",
-      success: "#65a30d",
-      warning: "#ca8a04",
-      danger: "#b91c1c",
-      info: "#0369a1",
-    },
-  },
-  {
-    name: "Sunset",
-    colors: {
-      primary: "#ea580c",
-      secondary: "#db2777",
-      success: "#16a34a",
-      warning: "#eab308",
-      danger: "#dc2626",
-      info: "#2563eb",
-    },
-  },
-  {
-    name: "Mono",
-    colors: {
-      primary: "#3f3f46",
-      secondary: "#71717a",
-      success: "#22c55e",
-      warning: "#f59e0b",
-      danger: "#ef4444",
-      info: "#52525b",
-    },
-  },
+  { name: "Rose", colors: { ...DEFAULTS, primary: "#e11d48", secondary: "#7c3aed" } },
+  { name: "Emerald", colors: { ...DEFAULTS, primary: "#047857", secondary: "#0e7490" } },
+  { name: "Mono", colors: { ...DEFAULTS, primary: "#18181b", secondary: "#52525b" } },
 ];
+
+const THEME_PRESETS: { value: ThemePreset | "default"; name: string; swatch: string }[] = [
+  { value: "default", name: "Default", swatch: DEFAULTS.primary },
+  { value: "rose", name: "Rose", swatch: "#e11d48" },
+  { value: "emerald", name: "Emerald", swatch: "#047857" },
+  { value: "mono", name: "Mono", swatch: "#18181b" },
+];
+
+/** One preview panel, themed on its own element so the docs stay as they are. */
+const PresetPanel = ({ preset, mode }: { preset: ThemePreset | "default"; mode: ThemeMode }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const tx = useTx();
+  useEffect(() => {
+    const target = ref.current;
+    if (!target) return;
+    setTheme(preset === "default" ? { mode, target } : { preset, mode, target });
+    return () => resetTheme(target);
+  }, [preset, mode]);
+  return (
+    <div
+      ref={ref}
+      data-testid={`preset-${mode}`}
+      className="min-w-0 space-y-4 rounded-xl border border-line p-5 motion-safe:transition-colors motion-safe:duration-200"
+      style={{ background: "var(--color-background)", color: "var(--color-foreground)" }}
+    >
+      <p className="text-xs font-medium uppercase tracking-wider opacity-70">
+        {mode === "light" ? tx("Light", "Цайвар") : tx("Dark", "Бараан")}
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <Button color="primary">{tx("Save", "Хадгалах")}</Button>
+        <Button color="secondary" variant="flat">
+          {tx("Share", "Хуваалцах")}
+        </Button>
+        <Button variant="outlined">{tx("Cancel", "Болих")}</Button>
+      </div>
+      <Input
+        label={tx(`Email (${mode})`, `И-мэйл (${mode})`)}
+        placeholder="you@example.com"
+        size="sm"
+      />
+      <div className="flex flex-wrap items-center gap-4">
+        <Checkbox label={tx(`Remember (${mode})`, `Сануулах (${mode})`)} defaultChecked />
+        <Switch defaultChecked>{tx(`Alerts (${mode})`, `Мэдэгдэл (${mode})`)}</Switch>
+        <Badge content="3" color="danger">
+          <Avatar name="Jane Doe" color="primary" size="sm" />
+        </Badge>
+      </div>
+      <Progress
+        value={65}
+        color="primary"
+        size="sm"
+        label={tx(`Storage (${mode})`, `Багтаамж (${mode})`)}
+        showValueLabel
+      />
+    </div>
+  );
+};
+
+const Presets = () => {
+  const tx = useTx();
+  const [preset, setPreset] = useState<ThemePreset | "default">("default");
+  const call =
+    preset === "default"
+      ? `import { resetTheme } from "sabled";\n\nresetTheme(); // the default theme`
+      : `import { setTheme } from "sabled";\n\nsetTheme({ preset: "${preset}" });\n\n// Combine with other options; they win over the preset.\nsetTheme({ preset: "${preset}", radius: "none", mode: "dark" });`;
+  return (
+    <Section title="Presets">
+      <p className="text-ink-muted mb-4">
+        {tx(
+          "Three ready-made themes, each with a full colour scale and its own light and dark fills. Pick one with a single call.",
+          "Бүтэн өнгөний scale, цайвар болон бараан горимын өөрийн өнгөтэй гурван бэлэн загвар. Нэг мөр кодоор сонгоно.",
+        )}
+      </p>
+      <SegmentedControl
+        aria-label={tx("Theme preset", "Бэлэн загвар")}
+        className="mb-4"
+        value={preset}
+        onValueChange={(value) => setPreset(value as ThemePreset | "default")}
+        options={THEME_PRESETS.map((p) => ({
+          value: p.value,
+          label: (
+            <span className="inline-flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                className="size-3 rounded-full ring-1 ring-black/10 dark:ring-white/20"
+                style={{ background: p.swatch }}
+              />
+              {p.name}
+            </span>
+          ),
+        }))}
+      />
+      <div className="grid gap-4 md:grid-cols-2">
+        <PresetPanel preset={preset} mode="light" />
+        <PresetPanel preset={preset} mode="dark" />
+      </div>
+      <div className="mt-4">
+        <CodeBlock code={call} />
+      </div>
+    </Section>
+  );
+};
 
 const FONTS = { System: "", Serif: "Georgia, serif", Mono: "ui-monospace, monospace" };
 const RADII: ThemeRadius[] = ["none", "sm", "md", "lg"];
@@ -193,6 +270,7 @@ ${Object.entries(themeVariables(options))
   };
   return (
     <div>
+      <Presets />
       <Section title="Theme builder">
         <div className="grid gap-6 md:grid-cols-[260px_1fr]">
           <div className="space-y-5">
