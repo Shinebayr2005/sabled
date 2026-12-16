@@ -4,6 +4,8 @@ apps/docs/public/sabled-api.json
 skills/sabled/references/sabled-api.json
 coverage
 node_modules
+# Claude Code worktrees: full checkouts of other branches
+.claude
 package-lock.json
 .changeset/*.md
 

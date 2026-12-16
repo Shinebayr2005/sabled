@@ -41,7 +41,14 @@ const sabledPlugin = {
 };
 
 export default defineConfig([
-  globalIgnores(["**/dist", "**/dist-ssr", "**/coverage", "**/node_modules", "examples/**"]),
+  globalIgnores([
+    "**/dist",
+    "**/dist-ssr",
+    "**/coverage",
+    "**/node_modules",
+    "examples/**",
+    ".claude/**",
+  ]),
   {
     files: ["**/*.{ts,tsx,js,mjs,cjs}"],
     extends: [js.configs.recommended, tseslint.configs.recommended],
