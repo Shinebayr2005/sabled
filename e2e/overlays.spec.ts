@@ -74,6 +74,9 @@ for (const theme of ["light", "dark"] as const) {
       await expect(dialog).toBeVisible();
       const focused = dialog.locator("button:focus");
       await expect(focused).toHaveAttribute("aria-current", "date");
+      // The grid fades in separately from its dialog. Measure the settled colors.
+      await expect(dialog).toHaveCSS("opacity", "1");
+      await expect(dialog.getByRole("grid")).toHaveCSS("opacity", "1");
       expect(await axe(page)).toEqual([]);
       await page.keyboard.press("ArrowRight");
       await page.keyboard.press("Enter");

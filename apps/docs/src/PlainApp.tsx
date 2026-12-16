@@ -12,6 +12,8 @@ import {
   Form,
   Input,
   Modal,
+  NumberInput,
+  Switch,
   Progress,
   Radio,
   RadioGroup,
@@ -31,6 +33,27 @@ const colors = ["default", "primary", "secondary", "success", "warning", "danger
 
 export default function PlainApp() {
   const [open, setOpen] = useState(false);
+  if (new URLSearchParams(location.search).has("fields")) {
+    const options = [{ value: "darkhan", label: "Darkhan" }];
+    return (
+      <main style={{ maxWidth: 480, padding: 12, display: "grid", gap: 18 }}>
+        <h1>Delivery</h1>
+        <p id="policy">Use work details</p>
+        <Input
+          variant="underlined"
+          label="Order"
+          description="Order number"
+          aria-describedby="policy"
+        />
+        <Textarea variant="borderless" label="Notes" />
+        <NumberInput label="Amount" hideStepper />
+        <Select searchable label="City" options={options} />
+        <Select native label="Native city" options={options} />
+        <Select aria-label="Region" options={options} />
+        <Switch description="Send a receipt">Email</Switch>
+      </main>
+    );
+  }
   if (new URLSearchParams(location.search).has("reliability")) return <Reliability />;
   if (new URLSearchParams(location.search).has("orders")) {
     return (
