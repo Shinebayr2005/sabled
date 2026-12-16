@@ -134,9 +134,14 @@ describe("Message view", () => {
 });
 
 describe("message API", () => {
-  afterEach(() => {
+  afterEach(async () => {
+    vi.useRealTimers();
     act(() => message.clear());
     message.config({ maxCount: 5, stack: false, position: "top-right" });
+    // let exits, the queue and stack layout finish here: a timer left over
+    // would render into React after this file's DOM is gone
+    await act(() => new Promise((done) => setTimeout(done, 400)));
+    expect(document.querySelectorAll(".sb-message-wrapper")).toHaveLength(0);
   });
 
   it("warns on bad input and falls back from an unknown position", async () => {
