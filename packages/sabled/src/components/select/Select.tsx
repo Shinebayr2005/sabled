@@ -827,7 +827,11 @@ const Select = forwardRef<HTMLElement, SelectProps>(function Select(props, ref) 
     "aria-describedby": ariaDescribedBy,
   } = props;
   const groups = new Map<string | undefined, SelectOption[]>();
-  for (const o of options) groups.set(o.group, [...(groups.get(o.group) ?? []), o]);
+  for (const option of options) {
+    const group = groups.get(option.group);
+    if (group) group.push(option);
+    else groups.set(option.group, [option]);
+  }
   const item = (o: SelectOption) => ({
     value: String(o.value),
     label: o.label,
@@ -847,8 +851,9 @@ const Select = forwardRef<HTMLElement, SelectProps>(function Select(props, ref) 
         value === undefined ? (str(defaultValue) ?? (placeholder ? "" : undefined)) : undefined
       }
       onValueChange={(v) => {
-        onChange?.(toValue(v));
-        if (onChange !== onValueChange) onValueChange?.(toValue(v));
+        const next = toValue(v);
+        onChange?.(next);
+        if (onChange !== onValueChange) onValueChange?.(next);
       }}
       placeholder={placeholder}
       label={label}

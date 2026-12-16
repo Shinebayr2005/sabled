@@ -117,7 +117,9 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
     const byDay = new Map<string, CalendarEvent[]>();
     events.forEach((e) => {
       const k = keyOf(e.date);
-      byDay.set(k, [...(byDay.get(k) ?? []), e]);
+      const day = byDay.get(k);
+      if (day) day.push(e);
+      else byDay.set(k, [e]);
     });
 
     const first = shown;

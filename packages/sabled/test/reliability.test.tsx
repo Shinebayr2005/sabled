@@ -2,6 +2,22 @@ import { act, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { it, expect, vi } from "vitest";
 import { Form, Input, Confirm } from "../src";
 
+it("preserves repeated field order and keeps submissions independent", () => {
+  const save = vi.fn();
+  render(
+    <Form aria-label="Batch" onSubmit={save}>
+      {["A", "", "B", "A"].map((value, i) => (
+        <input key={i} type="hidden" name="id" value={value} />
+      ))}
+    </Form>,
+  );
+  const form = screen.getByRole("form");
+  fireEvent.submit(form);
+  fireEvent.submit(form);
+  expect(save.mock.calls[0][0].id).toEqual(["A", "", "B", "A"]);
+  expect(save.mock.calls[1][0].id).not.toBe(save.mock.calls[0][0].id);
+});
+
 for (const action of ["edit", "reset"]) {
   it(
     "allows a new validation after " + action + " without unlocking an in-flight write",

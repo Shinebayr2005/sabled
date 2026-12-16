@@ -29,7 +29,8 @@ const valuesOf = (form: HTMLFormElement): FormValues => {
   const out: FormValues = {};
   new FormData(form).forEach((v, k) => {
     const prev = out[k];
-    out[k] = prev === undefined ? v : Array.isArray(prev) ? [...prev, v] : [prev, v];
+    if (Array.isArray(prev)) prev.push(v);
+    else out[k] = prev === undefined ? v : [prev, v];
   });
   return out;
 };
@@ -103,7 +104,7 @@ const Form = forwardRef<HTMLFormElement, FormProps>(
         const values = valuesOf(form);
         if (!firstError(found) && validate) {
           setSubmitting(true);
-          // Native file edits invalidate via capture. Compare hidden and controlled text fields too.
+          // Capture handles file edits. Check non-interactive and controlled fields too.
           const draft = JSON.stringify(values);
           const errors = await validate(values);
           if (
