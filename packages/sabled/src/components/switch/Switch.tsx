@@ -78,7 +78,19 @@ const on: Record<SwitchColor, string> = {
   warning: "bg-warning text-warning-foreground",
   danger: "bg-danger text-danger-foreground",
 };
-// The thumb is white in both themes, so what's drawn on it (icon, spinner)
+// The thumb is white, except on primary and secondary, whose foreground a
+// theme can make dark (the mono preset's near-white dark-mode fill takes
+// black text): there it takes that foreground so it never vanishes into the
+// track. Both are white in the default theme.
+const thumbFill: Record<SwitchColor, string> = {
+  default: "bg-[#fff]",
+  primary: "bg-primary-foreground",
+  secondary: "bg-secondary-foreground",
+  success: "bg-[#fff]",
+  warning: "bg-[#fff]",
+  danger: "bg-[#fff]",
+};
+// What's drawn on the thumb (icon, spinner)
 // takes the track colour when on and a fixed dark grey when off: a theme
 // token such as default-700 turns light in dark mode and vanished.
 const thumbInk: Record<SwitchColor, string> = {
@@ -200,7 +212,7 @@ const Switch = forwardRef<HTMLInputElement, SwitchProps>(
           )}
           <span
             className={cx(
-              "absolute top-0.5 flex items-center justify-center rounded-full bg-[#fff] shadow-sm transition-[inset-inline-start,color,scale] duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] motion-reduce:transition-none",
+              "absolute top-0.5 flex items-center justify-center rounded-full shadow-sm transition-[inset-inline-start,color,scale] duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] motion-reduce:transition-none",
               // pressing stretches the thumb toward where it will travel, like a slide-to-confirm
               !off &&
                 !isLoading &&
@@ -209,7 +221,9 @@ const Switch = forwardRef<HTMLInputElement, SwitchProps>(
                 ? "origin-[100%_50%] rtl:origin-[0%_50%]"
                 : "origin-[0%_50%] rtl:origin-[100%_50%]",
               thumb[size],
-              selected ? cx(thumbOn[size], thumbInk[color]) : "start-0.5 text-[#71717a]",
+              selected
+                ? cx(thumbOn[size], thumbFill[color], thumbInk[color])
+                : "start-0.5 bg-[#fff] text-[#71717a]",
               classNames?.thumb,
             )}
             style={styles?.thumb}
