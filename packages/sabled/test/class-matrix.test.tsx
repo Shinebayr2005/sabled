@@ -236,16 +236,21 @@ function interact(container: HTMLElement) {
 describe("no overlapping classes", () => {
   const table = props as Record<string, Row[]>;
   for (const [name, factory] of Object.entries(BASE)) {
-    it(name, () => {
-      const found = new Set<string>();
-      for (const p of combos(table[name] ?? [])) {
-        const { container } = render(factory(p));
-        interact(container);
-        for (const c of findConflicts(document.body)) found.add(`${c}   (${JSON.stringify(p)})`);
-        cleanup();
-      }
-      expect([...found]).toEqual([]);
-    });
+    it(
+      name,
+      () => {
+        const found = new Set<string>();
+        for (const p of combos(table[name] ?? [])) {
+          const { container } = render(factory(p));
+          interact(container);
+          for (const c of findConflicts(document.body)) found.add(`${c}   (${JSON.stringify(p)})`);
+          cleanup();
+        }
+        expect([...found]).toEqual([]);
+        // each case renders every prop combination: the pickers take seconds on a CI runner
+      },
+      30_000,
+    );
   }
 });
 
