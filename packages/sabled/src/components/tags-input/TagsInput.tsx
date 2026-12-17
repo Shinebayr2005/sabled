@@ -7,7 +7,7 @@ import { cx } from "../../utils/cx";
 import { FormValue } from "../../utils/FormValue";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
-import { useFormField } from "../form/context";
+import { useFieldError } from "../form/context";
 import { FieldFrame, fieldBox, type FieldBaseProps } from "../../utils/field";
 
 export interface TagsInputProps
@@ -83,7 +83,7 @@ const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
     useImperativeHandle(ref, () => input.current!, []);
     const auto = useId();
     const id = idProp ?? auto;
-    const field = useFormField(name);
+    const field = useFieldError(name, errorMessage);
     const invalid = invalidProp || !!field.error || !!reason;
     const tagAction =
       "sb sb-press sb-press-sm inline-flex shrink-0 size-6 pointer-coarse:size-8! items-center justify-center rounded text-default-600 hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus";

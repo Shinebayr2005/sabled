@@ -6,7 +6,7 @@ import React, { forwardRef, useImperativeHandle, useRef, useState } from "react"
 import { cx } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
-import { useFormField } from "../form/context";
+import { useFieldError } from "../form/context";
 import { PickerField } from "../../utils/picker";
 import type { FieldBaseProps } from "../../utils/field";
 import Calendar from "../date-picker/Calendar";
@@ -106,7 +106,7 @@ const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
     };
     const root = useRef<HTMLDivElement>(null);
     useImperativeHandle(ref, () => root.current!, []);
-    const form = useFormField(name);
+    const form = useFieldError(name, field.errorMessage);
     const commit = (d: Date | null) => {
       form.clear();
       setVal(d);

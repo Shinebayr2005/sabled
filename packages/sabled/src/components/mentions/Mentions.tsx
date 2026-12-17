@@ -7,7 +7,7 @@ import React, { forwardRef, useId, useImperativeHandle, useMemo, useRef, useStat
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import { useFormReset } from "../../hooks/useFormReset";
-import { useFormField } from "../form/context";
+import { useFieldError } from "../form/context";
 import { FieldFrame, fieldBox, type FieldBaseProps } from "../../utils/field";
 import { FloatingPanel } from "../../utils/FloatingPanel";
 import {
@@ -119,7 +119,7 @@ const Mentions = forwardRef<HTMLTextAreaElement, MentionsProps>(
     const auto = useId();
     const id = idProp ?? auto;
     const listId = `${id}-list`;
-    const field = useFormField(name);
+    const field = useFieldError(name, errorMessage);
     const invalid = invalidProp || !!field.error;
 
     const shown = useMemo(() => {

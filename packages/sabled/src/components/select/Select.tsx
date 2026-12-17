@@ -13,7 +13,7 @@ import React, {
   useId,
   useImperativeHandle,
 } from "react";
-import { useFormField } from "../form/context";
+import { useFieldError } from "../form/context";
 import { FormValue } from "../../utils/FormValue";
 import { useLatest } from "../../hooks/useLatest";
 import { toLegacySize, type SbLegacySize, type SbSize } from "../../utils/props";
@@ -139,7 +139,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
   const helperText = description;
   const size = toLegacySize<SbLegacySize>(sizeProp);
   const disabled = disabledProp;
-  const field = useFormField(name);
+  const field = useFieldError(name, errorMessage);
   const clearField = useLatest(field.clear);
   const isInvalid = isInvalidProp || !!field.error;
   const errorText = field.error ?? errorMessage;

@@ -3,7 +3,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useId, useImperativeHandle, useRef } from "react";
 import { useCheckboxGroup } from "./context";
-import { useFormField } from "../form/context";
+import { useFieldError } from "../form/context";
 import { type SbColor, type SbSize } from "../../utils/props";
 
 export type CheckboxSize = SbSize;
@@ -70,10 +70,10 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     const color = colorOwn ?? group?.color ?? "primary";
     const size = sizeOwn ?? group?.size ?? "md";
     // on its own inside a <Form> (e.g. "I accept the terms"), it shows its own error
-    const field = useFormField(group ? undefined : name);
+    const innerRef = useRef<HTMLInputElement>(null);
+    const field = useFieldError(group ? undefined : name, errorText);
     const error = isInvalid || !!group?.isInvalid || !!field.error;
     const disabled = isDisabled || !!group?.isDisabled;
-    const innerRef = useRef<HTMLInputElement>(null);
     useImperativeHandle(ref, () => innerRef.current as HTMLInputElement);
 
     // `indeterminate` only exists as a DOM property, not as an HTML attribute

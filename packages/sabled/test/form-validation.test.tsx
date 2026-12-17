@@ -1,0 +1,247 @@
+import React from "react";
+import { readFileSync } from "node:fs";
+import { describe, expect, it, vi } from "vitest";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { resolve } from "node:path";
+import { Form, Input, Textarea } from "../src";
+import { NativeSelect } from "../src/components/native-select";
+import { validityMessage } from "../src/utils/validity";
+
+const submit = (form: HTMLFormElement) => act(async () => void fireEvent.submit(form));
+
+let uid = 0;
+
+/** An input with the given attributes, value and (optionally) a faked ValidityState. */
+function field(
+  attrs: Record<string, string>,
+  value = "",
+  validity?: Partial<ValidityState>,
+  lang = "en",
+) {
+  const wrap = document.createElement("div");
+  wrap.lang = lang;
+  const label = document.createElement("label");
+  label.textContent = attrs.label ?? "Email";
+  const input = document.createElement("input");
+  for (const [k, v] of Object.entries(attrs)) if (k !== "label") input.setAttribute(k, v);
+  input.id = "f" + ++uid;
+  label.htmlFor = input.id;
+  wrap.append(label, input);
+  document.body.append(wrap);
+  input.value = value;
+  if (validity)
+    Object.defineProperty(input, "validity", {
+      value: { valid: false, ...validity },
+    });
+  return input;
+}
+
+describe("validityMessage: one clear sentence per reason", () => {
+  it("valueMissing names the field (en / mn)", () => {
+    expect(validityMessage(field({ required: "" }))).toBe("Enter email");
+    expect(validityMessage(field({ required: "", label: "И-мэйл" }, "", undefined, "mn"))).toBe(
+      "И-мэйл оруулна уу",
+    );
+    expect(validityMessage(field({ required: "", label: "URL" }))).toBe("Enter URL");
+  });
+
+  it("typeMismatch: email and url, with an example", () => {
+    expect(validityMessage(field({ type: "email" }, "ada"))).toBe(
+      "Add an “@” (e.g. name@example.com)",
+    );
+    expect(validityMessage(field({ type: "email" }, "ada@"))).toBe(
+      "Enter a valid email address (e.g. name@example.com)",
+    );
+    expect(validityMessage(field({ type: "email" }, "ada@", undefined, "mn"))).toBe(
+      "Зөв и-мэйл хаяг оруулна уу (жишээ: name@example.com)",
+    );
+    expect(validityMessage(field({ type: "url" }, "nope"))).toBe(
+      "Enter a valid URL (e.g. https://example.com)",
+    );
+  });
+
+  it("tooShort / tooLong count what is there now", () => {
+    const short = field({ minlength: "8", type: "password" }, "abcde", { tooShort: true });
+    expect(validityMessage(short)).toBe("Use at least 8 characters (now 5)");
+    const mn = field({ minlength: "8" }, "abcde", { tooShort: true }, "mn");
+    expect(validityMessage(mn)).toBe("Дор хаяж 8 тэмдэгт байх ёстой (одоо 5)");
+    const long = field({ maxlength: "3" }, "abcd", { tooLong: true });
+    expect(validityMessage(long)).toBe("Use at most 3 characters (now 4)");
+  });
+
+  it("range and step for numbers and dates", () => {
+    expect(validityMessage(field({ type: "number", min: "1" }, "0"))).toBe("Must be 1 or more");
+    expect(validityMessage(field({ type: "number", max: "9" }, "12"))).toBe("Must be 9 or less");
+    expect(validityMessage(field({ type: "number", max: "9" }, "12", undefined, "mn"))).toBe(
+      "Хамгийн ихдээ 9 байна",
+    );
+    expect(validityMessage(field({ type: "number", step: "5" }, "12"))).toBe(
+      "Enter a valid value, such as 10 or 15",
+    );
+    expect(validityMessage(field({ type: "number", step: "0.5", min: "0" }, "1.2"))).toBe(
+      "Enter a valid value, such as 1 or 1.5",
+    );
+    const date = field({ type: "date", min: "2026-01-01" }, "2025-05-05", {
+      rangeUnderflow: true,
+    });
+    expect(validityMessage(date)).toBe("Choose 2026-01-01 or later");
+  });
+
+  it("patternMismatch uses the title, badInput asks for a number", () => {
+    expect(validityMessage(field({ pattern: "[0-9]{4}", title: "4 digits" }, "12"))).toBe(
+      "Use the format: 4 digits",
+    );
+    expect(validityMessage(field({ pattern: "[0-9]{4}" }, "12"))).toBe("Use the requested format");
+    expect(validityMessage(field({ type: "number" }, "", { badInput: true }))).toBe(
+      "Enter a number",
+    );
+  });
+
+  it("a custom validity message and other languages are the browser's own", () => {
+    const custom = field({});
+    custom.setCustomValidity("Taken, pick another");
+    expect(validityMessage(custom)).toBe("Taken, pick another");
+    const de = field({ required: "" }, "", undefined, "de");
+    expect(validityMessage(de)).toBe(de.validationMessage);
+  });
+});
+
+describe("Form: messages, shake and focus instead of the browser bubble", () => {
+  const renderSignIn = (props: Partial<React.ComponentProps<typeof Input>> = {}) =>
+    render(
+      <Form onSubmit={vi.fn()}>
+        <Input name="email" label="Email" type="email" required {...props} />
+        <Input name="password" label="Password" type="password" required minLength={8} />
+        <Textarea name="note" label="Note" required />
+        <NativeSelect
+          name="team"
+          label="Team"
+          placeholder="Pick one"
+          defaultValue=""
+          required
+          options={[{ value: "a", label: "A" }]}
+        />
+      </Form>,
+    );
+
+  it("shows a message per field, shakes every invalid box and focuses the first", async () => {
+    const { container } = renderSignIn();
+    const form = container.querySelector("form")!;
+    expect(form.noValidate).toBe(true);
+    await submit(form);
+    expect(screen.getByText("Enter email")).toBeInTheDocument();
+    expect(screen.getByText("Enter password")).toBeInTheDocument();
+    expect(screen.getByText("Enter note")).toBeInTheDocument();
+    expect(screen.getByText("Choose team")).toBeInTheDocument();
+    const email = screen.getByLabelText("Email");
+    await waitFor(() => expect(email).toHaveFocus());
+    expect(email.parentElement).toHaveAttribute("data-shake");
+    expect(screen.getByLabelText("Password").parentElement).toHaveAttribute("data-shake");
+    expect(container.querySelectorAll("[data-shake]").length).toBe(4);
+
+    // the mark goes when the animation ends, and comes back on the next submit
+    fireEvent.animationEnd(email.parentElement!);
+    expect(email.parentElement).not.toHaveAttribute("data-shake");
+    await submit(form);
+    await waitFor(() => expect(email.parentElement).toHaveAttribute("data-shake"));
+  });
+
+  it("clears a field's message as soon as it is edited", async () => {
+    const { container } = renderSignIn();
+    await submit(container.querySelector("form")!);
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "a" } });
+    expect(screen.queryByText("Enter email")).toBeNull();
+    expect(screen.getByLabelText("Email")).not.toHaveAttribute("aria-invalid");
+    expect(screen.getByText("Enter password")).toBeInTheDocument();
+  });
+
+  it("the field's own errorMessage replaces the built-in one", async () => {
+    const { container } = renderSignIn({ errorMessage: "We need your work email" });
+    await submit(container.querySelector("form")!);
+    expect(screen.getByText("We need your work email")).toBeInTheDocument();
+    expect(screen.queryByText("Enter email")).toBeNull();
+  });
+
+  it("messages follow the page language", async () => {
+    const { container } = render(
+      <div lang="mn">
+        <Form>
+          <Input name="email" label="И-мэйл" type="email" required />
+        </Form>
+      </div>,
+    );
+    await submit(container.querySelector("form")!);
+    expect(screen.getByText("И-мэйл оруулна уу")).toBeInTheDocument();
+  });
+
+  it("validate() and server errors still win over built-in wording", async () => {
+    const { container, rerender } = render(
+      <Form validationErrors={{}}>
+        <Input name="email" label="Email" required errorMessage="Own" />
+      </Form>,
+    );
+    await submit(container.querySelector("form")!);
+    expect(screen.getByText("Own")).toBeInTheDocument();
+    rerender(
+      <Form validationErrors={{ email: "Already registered" }}>
+        <Input name="email" label="Email" required errorMessage="Own" />
+      </Form>,
+    );
+    expect(screen.getByText("Already registered")).toBeInTheDocument();
+  });
+});
+
+describe("plain <form>: sabled fields replace the bubble too", () => {
+  it("cancels the native bubble, shows the message, shakes and focuses", async () => {
+    const onSubmit = vi.fn((e: React.FormEvent) => e.preventDefault());
+    render(
+      <form onSubmit={onSubmit}>
+        <Input name="email" label="Email" type="email" required />
+        <Input name="password" label="Password" type="password" required />
+        <button type="submit">Sign in</button>
+      </form>,
+    );
+    const email = screen.getByLabelText("Email");
+    // nothing shows while typing before a submit
+    fireEvent.change(email, { target: { value: "ada" } });
+    expect(email).not.toHaveAttribute("aria-invalid");
+
+    let shown = true;
+    act(() => {
+      shown = fireEvent.invalid(email); // false: default (the bubble) prevented
+      fireEvent.invalid(screen.getByLabelText("Password"));
+    });
+    expect(shown).toBe(false);
+    expect(screen.getByText("Add an “@” (e.g. name@example.com)")).toBeInTheDocument();
+    expect(screen.getByText("Enter password")).toBeInTheDocument();
+    await waitFor(() => expect(email).toHaveFocus());
+    expect(email.parentElement).toHaveAttribute("data-shake");
+
+    fireEvent.change(email, { target: { value: "ada@example.com" } });
+    expect(screen.queryByText(/Add an/)).toBeNull();
+  });
+
+  it("form.requestSubmit with invalid fields never reaches onSubmit", () => {
+    const onSubmit = vi.fn((e: React.FormEvent) => e.preventDefault());
+    const { container } = render(
+      <form onSubmit={onSubmit}>
+        <Input name="email" label="Email" required />
+      </form>,
+    );
+    act(() => container.querySelector("form")!.requestSubmit());
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(screen.getByText("Enter email")).toBeInTheDocument();
+  });
+});
+
+describe("shake respects reduced motion", () => {
+  it("only animates inside prefers-reduced-motion: no-preference, with translate", () => {
+    const css = readFileSync(resolve(__dirname, "../src/styles/shake.css"), "utf8");
+    const gate = "@media (prefers-reduced-motion: no-preference) {\n  [data-shake]";
+    expect(css).toContain(gate);
+    expect(css.match(/\[data-shake\]/g)).toHaveLength(1);
+    expect(css.slice(css.lastIndexOf("@keyframes sb-shake"))).not.toMatch(
+      /transform:|left:|margin/,
+    );
+  });
+});

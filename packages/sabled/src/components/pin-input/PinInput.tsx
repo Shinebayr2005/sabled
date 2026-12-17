@@ -5,7 +5,7 @@ import "./styles.css";
 import React, { forwardRef, useId, useImperativeHandle, useRef } from "react";
 import { cx } from "../../utils/cx";
 import { FormValue } from "../../utils/FormValue";
-import { useFormField } from "../form/context";
+import { useFieldError } from "../form/context";
 import { useControllable } from "../../hooks/useControllable";
 import { FieldFrame, fieldRadius, type FieldRadius } from "../../utils/field";
 import { fieldClasses, type FieldColor, type FieldVariant } from "../../utils/fieldStyles";
@@ -94,7 +94,7 @@ const PinInput = forwardRef<HTMLDivElement, PinInputProps>(
     ref,
   ) => {
     const [val, setVal] = useControllable(value, defaultValue, onValueChange);
-    const field = useFormField(name);
+    const field = useFieldError(name, errorMessage);
     const invalid = invalidProp || !!field.error;
     const inputs = useRef<(HTMLInputElement | null)[]>([]);
     const root = useRef<HTMLDivElement>(null);

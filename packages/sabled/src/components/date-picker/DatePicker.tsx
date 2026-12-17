@@ -2,7 +2,7 @@ import "../../styles/base.css";
 import "../../styles/float.css";
 import "./styles.css";
 import React, { forwardRef, useId, useMemo, useRef } from "react";
-import { useFormField } from "../form/context";
+import { useFieldError } from "../form/context";
 import Portal from "../../utils/Portal";
 import { FormValue } from "../../utils/FormValue";
 import { cx } from "../../utils/cx";
@@ -125,7 +125,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
   },
   ref,
 ) {
-  const field = useFormField(name);
+  const field = useFieldError(name, errorMessageProp);
   const isInvalid = isInvalidProp || !!field.error;
   const errorMessage = field.error ?? errorMessageProp;
   const [date, setDateState] = useControllable<Date | null>(value, defaultValue, (next) => {

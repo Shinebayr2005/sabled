@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useState, useId } from "react";
-import { useFormField } from "../form/context";
+import { useFieldError } from "../form/context";
 import Radio from "./Radio";
 
 import {
@@ -76,7 +76,7 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGro
   ref,
 ) {
   const disabled = disabledProp;
-  const field = useFormField(name);
+  const field = useFieldError(name, errorMessageProp);
   const isInvalid = isInvalidProp || !!field.error;
   const errorMessage = field.error ?? errorMessageProp;
   const [internalValue, setInternalValue] = useState(defaultValue || "");
