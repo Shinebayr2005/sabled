@@ -1,11 +1,13 @@
 import "../../styles/base.css";
+import "../../styles/float.css";
 import "./styles.css";
-import React, { useEffect, useId, useMemo, useRef, useState } from "react";
+import React, { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import Portal from "../../utils/Portal";
 import { cx } from "../../utils/cx";
-import { useFloating, type FloatingPlacement } from "../../hooks/useFloating";
+import { computePosition, type FloatingPlacement } from "../../hooks/useFloating";
 import { topTrap, useFocusTrap } from "../../hooks/useFocusTrap";
 import { useLatest } from "../../hooks/useLatest";
+import { usePresence } from "../../hooks/usePresence";
 import Button from "../button/Button";
 
 export interface TourStep {
@@ -71,6 +73,8 @@ export interface TourProps {
   className?: string;
 }
 
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
 const resolve = (t: TourStep["target"]): Element | null => {
   if (!t || typeof document === "undefined") return null;
   if (typeof t === "string") return document.querySelector(t);
@@ -78,7 +82,12 @@ const resolve = (t: TourStep["target"]): Element | null => {
   return t.current;
 };
 
-const holePath = (w: number, h: number, r: DOMRect | null, pad: number) => {
+type Box = { left: number; top: number; width: number; height: number };
+
+/** How long the spotlight and card take to leave. */
+const EXIT = 200;
+
+const holePath = (w: number, h: number, r: Box | null, pad: number) => {
   const outer = `M0 0H${w}V${h}H0Z`;
   if (!r) return outer;
   const x = r.left - pad;
@@ -115,38 +124,88 @@ function Tour({
   const id = useId();
   const [inner, setInner] = useState(defaultCurrent);
   const i = Math.min(currentProp ?? inner, steps.length - 1);
+  // stays mounted while the spotlight and card fade out
+  const { mounted, state } = usePresence(open, EXIT);
   const step = steps[i];
-  const [el, setEl] = useState<Element | null>(null);
-  const [rect, setRect] = useState<DOMRect | null>(null);
-  const [vp, setVp] = useState({ w: 0, h: 0 });
+  const [frame, setFrame] = useState<{
+    rect: Box | null;
+    left: number;
+    top: number;
+    side?: string;
+    w: number;
+    h: number;
+  } | null>(null);
+  // which way the last step change went, for the content's slide
+  const [dir, setDir] = useState<"next" | "back">("next");
   const card = useRef<HTMLDivElement>(null);
   const close = useLatest(() => onOpenChange(false));
   const go = (n: number) => {
+    setDir(n < i ? "back" : "next");
     setInner(n);
     onCurrentChange?.(n);
   };
 
-  // find the target after paint, bring it into view, then follow it
-  useEffect(() => {
-    if (!open) return;
-    let raf = requestAnimationFrame(() => {
-      const t = resolve(step?.target);
-      setEl(t);
-      const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-      t?.scrollIntoView?.({
-        block: "center",
-        inline: "nearest",
-        behavior: reduce ? "auto" : "smooth",
-      });
-      const track = () => {
-        setVp({ w: innerWidth, h: innerHeight });
-        setRect(t ? t.getBoundingClientRect() : null);
-        raf = requestAnimationFrame(track);
-      };
-      track();
+  // Sample once per frame. Ease both destinations together, including changes
+  // of side (computing a flip on the moving cutout would jump by a card height).
+  useIsomorphicLayoutEffect(() => {
+    const panel = card.current;
+    if (!open || !step || !panel) {
+      if (!mounted || !step) setFrame(null);
+      return;
+    }
+    const target = resolve(step.target);
+    const motion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    target?.scrollIntoView?.({
+      block: "center",
+      inline: "nearest",
+      behavior: motion?.matches ? "instant" : "smooth",
     });
+    let then = performance.now();
+    let raf: number;
+    const track = (now: number) => {
+      const w = innerWidth;
+      const h = innerHeight;
+      const size = { w: panel.offsetWidth, h: panel.offsetHeight };
+      const goal = target?.getBoundingClientRect();
+      const pos = goal
+        ? computePosition(goal, size, step.placement ?? "bottom", padding + 10)
+        : { left: (w - size.w) / 2, top: (h - size.h) / 2, side: undefined };
+      const k = motion?.matches ? 1 : 1 - Math.exp(-Math.max(0, now - then) / 70);
+      then = now;
+      const move = (a: number, b: number) => (Math.abs(a - b) < 0.1 ? b : a + (b - a) * k);
+      setFrame((prev) => {
+        const from = prev?.rect;
+        const rect =
+          goal && from
+            ? {
+                left: move(from.left, goal.left),
+                top: move(from.top, goal.top),
+                width: move(from.width, goal.width),
+                height: move(from.height, goal.height),
+              }
+            : (goal ?? null);
+        const left = prev ? move(prev.left, pos.left) : pos.left;
+        const top = prev ? move(prev.top, pos.top) : pos.top;
+        if (
+          prev &&
+          prev.w === w &&
+          prev.h === h &&
+          prev.side === pos.side &&
+          prev.left === left &&
+          prev.top === top &&
+          from?.left === rect?.left &&
+          from?.top === rect?.top &&
+          from?.width === rect?.width &&
+          from?.height === rect?.height
+        )
+          return prev;
+        return { rect, left, top, side: pos.side, w, h };
+      });
+      raf = requestAnimationFrame(track);
+    };
+    track(then);
     return () => cancelAnimationFrame(raf);
-  }, [open, step]);
+  }, [open, mounted, step, padding]);
 
   useEffect(() => {
     if (!open) return;
@@ -161,93 +220,91 @@ function Tour({
     };
   }, [open, close]);
 
-  const anchor = useMemo(() => ({ current: el as HTMLElement | null }), [el]);
-  const { style } = useFloating(
-    anchor,
-    card,
-    open && !!el,
-    step?.placement ?? "bottom",
-    padding + 10,
-  );
-  useFocusTrap(card, open);
+  useFocusTrap(card, open && !!step);
 
-  if (!open || !step) return null;
+  if (!mounted || !step) return null;
   const last = i === steps.length - 1;
   return (
     <Portal>
       <div
-        className={cx("sb fixed inset-0 z-[70]", classNames?.overlay)}
+        data-state={state}
+        className={cx("sb sb-tour fixed inset-0 z-[70]", classNames?.overlay)}
         style={{ pointerEvents: "none", ...styles?.overlay }}
       >
         <svg
-          width={vp.w}
-          height={vp.h}
+          width={frame?.w ?? 0}
+          height={frame?.h ?? 0}
           className={cx("absolute inset-0", classNames?.mask)}
           style={styles?.mask}
           aria-hidden
         >
           <path
-            d={holePath(vp.w, vp.h, el ? rect : null, padding)}
+            d={holePath(frame?.w ?? 0, frame?.h ?? 0, frame?.rect ?? null, padding)}
             fillRule="evenodd"
             className={cx("fill-overlay/55", classNames?.cutout)}
             style={{
-              pointerEvents: interactive ? "visiblePainted" : "all",
-              transition: "d 250ms ease",
+              // a leaving tour lets clicks through at once
+              pointerEvents: !open ? "none" : interactive ? "visiblePainted" : "all",
               ...styles?.cutout,
             }}
           />
         </svg>
+
         <div
           ref={card}
+          data-side={frame?.side}
+          data-state={state}
           role="dialog"
           aria-modal="true"
           aria-labelledby={`${id}-t`}
           aria-describedby={step.description ? `${id}-d` : undefined}
           className={cx(
-            "sb-float w-[min(22rem,calc(100vw-2rem))] rounded-xl border border-default-200 bg-content1 p-4 text-foreground shadow-xl outline-none",
+            "sb-float sb-tour-card w-[min(22rem,calc(100vw-2rem))] rounded-xl border border-default-200 bg-content1 p-4 text-foreground shadow-xl outline-none",
             className,
             classNames?.panel,
           )}
           style={{
-            ...(el
-              ? { ...style, pointerEvents: "auto" }
-              : {
-                  position: "fixed",
-                  top: "50%",
-                  left: "50%",
-                  transform: "translate(-50%,-50%)",
-                  pointerEvents: "auto",
-                }),
+            position: "fixed",
+            left: 0,
+            top: 0,
+            translate: frame ? `${frame.left}px ${frame.top}px` : undefined,
+            transformOrigin: frame?.side ? undefined : "center",
+            pointerEvents: open ? "auto" : "none",
             ...styles?.panel,
           }}
         >
-          <div
-            className={cx("mb-1 flex items-start justify-between gap-3", classNames?.header)}
-            style={styles?.header}
-          >
-            <h2
-              id={`${id}-t`}
-              className={cx("m-0 text-base font-semibold", classNames?.title)}
-              style={styles?.title}
-            >
-              {step.title}
-            </h2>
-            <span
-              className={cx("shrink-0 text-xs text-default-600 tabular-nums", classNames?.counter)}
-              style={styles?.counter}
-            >
-              {i + 1} / {steps.length}
-            </span>
-          </div>
-          {step.description && (
+          <div key={i} data-dir={dir} className="sb-tour-step">
             <div
-              id={`${id}-d`}
-              className={cx("text-sm text-default-700", classNames?.content)}
-              style={styles?.content}
+              className={cx("mb-1 flex items-start justify-between gap-3", classNames?.header)}
+              style={styles?.header}
             >
-              {step.description}
+              <h2
+                id={`${id}-t`}
+                className={cx("m-0 text-base font-semibold", classNames?.title)}
+                style={styles?.title}
+              >
+                {step.title}
+              </h2>
+              <span
+                className={cx(
+                  "shrink-0 text-xs text-default-600 tabular-nums",
+                  classNames?.counter,
+                )}
+                style={styles?.counter}
+              >
+                {i + 1} / {steps.length}
+              </span>
             </div>
-          )}
+            {step.description && (
+              <div
+                id={`${id}-d`}
+                className={cx("text-sm text-default-700", classNames?.content)}
+                style={styles?.content}
+              >
+                {step.description}
+              </div>
+            )}
+          </div>
           <div
             aria-hidden
             className={cx("mt-3 flex gap-1", classNames?.indicators)}
@@ -257,7 +314,7 @@ function Tour({
               <span
                 key={k}
                 className={cx(
-                  "h-1 flex-1 rounded-full",
+                  "h-1 flex-1 rounded-full motion-safe:transition-colors motion-safe:duration-300",
                   k <= i ? "bg-primary" : "bg-default-200",
                   classNames?.indicator,
                 )}
@@ -274,7 +331,7 @@ function Tour({
                 type="button"
                 onClick={() => close.current()}
                 className={cx(
-                  "me-auto rounded-md px-1 text-sm text-default-600 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus",
+                  "me-auto rounded-md px-1 text-sm text-default-600 hover:text-foreground motion-safe:transition-[color,scale] motion-safe:active:scale-95 focus-visible:outline-2 focus-visible:outline-focus",
                   classNames?.skip,
                 )}
                 style={styles?.skip}
