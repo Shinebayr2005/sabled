@@ -147,10 +147,7 @@ function Tour({
 
   // React can batch several rAF updates under load. Only advance from the
   // last committed position so queued updates never compound into a jump.
-  const displayed = useRef(frame);
-  useIsomorphicLayoutEffect(() => {
-    displayed.current = frame;
-  }, [frame]);
+  const displayed = useLatest(frame);
 
   // Sample once per frame. Ease both destinations together, including changes
   // of side (computing a flip on the moving cutout would jump by a card height).
