@@ -4,6 +4,10 @@
 
 ### Patch Changes
 
+- Form fields show inline validation messages in English or Mongolian based on the page's `lang`. Both `<Form>` and native `<form>` focus the first invalid field. Invalid fields shake briefly unless reduced motion is enabled. Set `errorMessage` to override the default wording.
+
+- Tour keeps the same card on screen as the spotlight moves between steps, including during scrolling and quick reversals. The card and backdrop fade out together and stop accepting clicks immediately. Reduced motion skips the animations.
+
 - A new default theme and three built-in presets.
 
   - The default theme now uses sabled's brand indigo (`#4f46e5`) as primary with a pink secondary (`#db2777`). Success, warning, danger and info move to crisper hues (`#16a34a`, `#f59e0b`, `#dc2626`, `#0891b2`), and every fill keeps its text at WCAG AA. Shadows are softer, two-layer elevations. Radius stays `md`. To keep the old colours, set them with `setTheme({ primary: "#006fee", secondary: "#9353d3", ... })` or the matching `--color-*` variables.
