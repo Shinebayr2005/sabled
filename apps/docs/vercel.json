@@ -14,5 +14,12 @@
       ]
     }
   ],
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/&",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
 }
