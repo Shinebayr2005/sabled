@@ -11,6 +11,7 @@ try {
   const demos = { ...standalone, ...solutions };
   const audit = process.argv.includes("--audit");
   const report = [];
+  const motion = [];
   const output = "dist/component-audit";
   if (audit) fs.mkdirSync(output, { recursive: true });
   for (const [name, code] of Object.entries(demos))
@@ -148,7 +149,7 @@ try {
                     );
                   }
                 const review = [];
-                if (audit) {
+                {
                   for (const el of targets) {
                     const css = getComputedStyle(el);
                     if (el.matches(":disabled,[aria-disabled=true],input[type=hidden]")) continue;
@@ -157,15 +158,20 @@ try {
                       el.tagName.toLowerCase() +
                       "." +
                       (el.getAttribute("role") || el.getAttribute("type") || "");
-                    if (touch && Math.min(rect.width, rect.height) < 24 && css.opacity !== "0")
+                    if (
+                      touch &&
+                      audit &&
+                      Math.min(rect.width, rect.height) < 24 &&
+                      css.opacity !== "0"
+                    )
                       review.push(id + " <24px");
                     if (
                       !touch &&
-                      css.transitionDuration === "0s" &&
+                      !el.matches(".sb-press") &&
                       el.matches("button,a[href]") &&
                       !el.closest(".sb-press")
                     )
-                      review.push(id + " no transition");
+                      review.push(id + " " + el.className.toString().slice(0, 100));
                     if (
                       !touch &&
                       css.transitionDuration !== "0s" &&
@@ -191,6 +197,7 @@ try {
             await page.evaluate(() => window.clean());
             report.push({ name, theme, touch, file, ...result });
           }
+          motion.push({ name, theme, touch, ...result });
           controls += result.count;
           for (const issue of new Set(result.issues)) errors.push(name + " " + issue);
         }
@@ -282,6 +289,7 @@ try {
         if (errors.length) throw Error(errors.join("\n"));
       }
   } finally {
+    fs.writeFileSync("dist/motion.json", JSON.stringify(motion, null, 2));
     if (audit) {
       fs.writeFileSync(output + "/results.json", JSON.stringify(report, null, 2));
       const rows = Object.keys(standalone).map((name) => {
