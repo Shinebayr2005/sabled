@@ -106,7 +106,7 @@
       "name": "whole library (esm)",
       "path": "dist/esm/index.js",
       "import": "*",
-      "limit": "154 kB"
+      "limit": "154.3 kB"
     },
     {
       "name": "LineChart only",
@@ -345,7 +345,7 @@
     {
       "name": "cjs bundle",
       "path": "dist/index.cjs.js",
-      "limit": "153.5 kB"
+      "limit": "153.9 kB"
     },
     {
       "name": "sabled/hooks (all)",

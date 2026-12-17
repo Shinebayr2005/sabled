@@ -15,7 +15,9 @@
   - Intentional additions to the frozen 0.9.18 API: `ThemeOptions.preset` and the `ThemePreset` type.
   - A selected primary or secondary Switch now draws its thumb in that colour's foreground (white in the default theme), so the thumb stays visible when a theme makes the fill light, as the mono preset does in dark mode.
   - The Theming docs page shows the presets in light and dark side by side and switches them live.
-  - Shadow fallbacks are now written on one line, which drops whitespace the minifier kept inside `var()`. The full CJS bundle budget rises by 0.2 kB for the preset data.
+  - Shadow fallbacks are now written on one line, which drops whitespace the minifier kept inside `var()`.
+
+- The full bundle budgets are now 154.3 kB for ESM and 153.9 kB for CommonJS, including the presets, inline validation and Tour motion. Individual component budgets are unchanged.
 
 ## 0.9.20
 
