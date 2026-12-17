@@ -65,7 +65,15 @@ test.describe("Touch", () => {
     const card = page.locator(".sb-tour-card");
     await card.getByText("Next", { exact: true }).tap();
     await expect(card).toHaveAttribute("data-side", "bottom");
-    expect(await card.evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
+    // Shared reduced-motion CSS may briefly register 0.01ms transitions.
+    expect(
+      await card.evaluate(
+        (el) =>
+          el
+            .getAnimations({ subtree: true })
+            .filter((a) => Number(a.effect?.getComputedTiming().endTime) > 0.01).length,
+      ),
+    ).toBe(0);
     await card.getByText("Back", { exact: true }).tap();
     await expect(card).toContainText("Welcome");
     await page.keyboard.press("Escape");

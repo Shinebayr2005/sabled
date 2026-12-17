@@ -170,7 +170,9 @@ function Tour({
       const pos = goal
         ? computePosition(goal, size, step.placement ?? "bottom", padding + 10)
         : { left: (w - size.w) / 2, top: (h - size.h) / 2, side: undefined };
-      const k = motion?.matches ? 1 : 1 - Math.exp(-Math.max(0, now - then) / 70);
+      // A delayed frame shouldn't skip the start of the glide.
+      const elapsed = Math.min(18, Math.max(0, now - then));
+      const k = motion?.matches ? 1 : 1 - Math.exp(-elapsed / 70);
       then = now;
       const move = (a: number, b: number) => (Math.abs(a - b) < 0.1 ? b : a + (b - a) * k);
       setFrame((prev) => {
