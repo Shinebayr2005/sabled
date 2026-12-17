@@ -11,10 +11,10 @@
 @theme static {
   --color-primary: #4f46e5;
   --color-secondary: #db2777;
-  --color-success: #16a34a;
+  --color-success: #15803d;
   --color-warning: #f59e0b;
   --color-danger: #dc2626;
-  --color-info: #0891b2;
+  --color-info: #0e7490;
 }
 
 /*
@@ -69,7 +69,7 @@
   --d-line: #232328;
   --d-line-strong: #34343b;
   --d-ink: #f4f4f5;
-  --d-ink-muted: #a1a1aa;
+  --d-ink-muted: #babac1; /* APCA Lc 60+ on every dark surface, like sabled default-500 */
   --d-ink-faint: #8b8b94;
   --d-accent: #8b8cf8;
   --d-accent-soft: rgb(99 102 241 / 0.14);

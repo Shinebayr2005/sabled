@@ -16,15 +16,19 @@ import { writeFileSync } from "node:fs";
 const colors = {
   primary: ["#4f46e5", "#ffffff"],
   secondary: ["#db2777", "#ffffff"],
-  success: ["#16a34a", "#000000"],
+  success: ["#15803d", "#ffffff"],
   warning: ["#f59e0b", "#000000"],
   danger: ["#dc2626", "#ffffff"],
-  info: ["#0891b2", "#000000"],
+  info: ["#0e7490", "#ffffff"],
 };
 
 // % of the base colour mixed into the tint (light end) / shade (dark end).
 const tint = { 50: 10, 100: 20, 200: 40, 300: 60, 400: 80 };
 const shade = { 600: 80, 700: 60, 800: 40, 900: 20 };
+// Dark text shades lean further towards white: soft/flat status text (-700 on
+// -100/-200) and the readable shades past it then reach APCA Lc 60 for every
+// built-in colour, indigo included (e2e/apca.spec.ts).
+const shadeDark = { 600: 80, 700: 40, 800: 25, 900: 12 };
 
 const neutralLight = {
   50: "#fafafa",
@@ -38,9 +42,13 @@ const neutralLight = {
   800: "#27272a",
   900: "#18181b",
 };
-const neutralDark = Object.fromEntries(
-  Object.keys(neutralLight).map((k, i, keys) => [k, neutralLight[keys[keys.length - 1 - i]]]),
-);
+const neutralDark = {
+  ...Object.fromEntries(
+    Object.keys(neutralLight).map((k, i, keys) => [k, neutralLight[keys[keys.length - 1 - i]]]),
+  ),
+  // muted text: zinc-400 read at APCA Lc 48–52 on the dark surfaces, this at 62–65
+  500: "#babac1",
+};
 
 const surfaces = {
   light: {
@@ -77,7 +85,7 @@ const surfaces = {
   },
 };
 
-const shadeFormulas = () => {
+const shadeFormulas = (shades = shade) => {
   const out = [];
   for (const name of Object.keys(colors)) {
     for (const [k, p] of Object.entries(tint)) {
@@ -86,7 +94,7 @@ const shadeFormulas = () => {
       );
     }
     out.push(`  --color-${name}-500: var(--color-${name});`);
-    for (const [k, p] of Object.entries(shade)) {
+    for (const [k, p] of Object.entries(shades)) {
       out.push(
         `  --color-${name}-${k}: color-mix(in oklab, var(--color-${name}) ${p}%, var(--sb-shade));`,
       );
@@ -150,7 +158,7 @@ ${shadeFormulas().join("\n")}
   --sb-shade: #ffffff;
 ${vars(neutralDark, "--color-default-").join("\n")}
 ${vars(surfaces.dark).join("\n")}
-${shadeFormulas().join("\n")}
+${shadeFormulas(shadeDark).join("\n")}
   color-scheme: dark;
 }
 `;

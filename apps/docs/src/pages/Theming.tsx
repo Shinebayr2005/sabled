@@ -26,10 +26,10 @@ import { useTx } from "../i18n";
 const DEFAULTS = {
   primary: "#4f46e5",
   secondary: "#db2777",
-  success: "#16a34a",
+  success: "#15803d",
   warning: "#f59e0b",
   danger: "#dc2626",
-  info: "#0891b2",
+  info: "#0e7490",
 };
 type Colors = typeof DEFAULTS;
 

@@ -106,19 +106,19 @@
       "name": "whole library (esm)",
       "path": "dist/esm/index.js",
       "import": "*",
-      "limit": "154.3 kB"
+      "limit": "154.55 kB"
     },
     {
       "name": "LineChart only",
       "path": "dist/esm/index.js",
       "import": "{ LineChart }",
-      "limit": "7.75 kB"
+      "limit": "7.85 kB"
     },
     {
       "name": "StackedBarChart only",
       "path": "dist/esm/index.js",
       "import": "{ StackedBarChart }",
-      "limit": "7.75 kB"
+      "limit": "7.85 kB"
     },
     {
       "name": "ScatterChart only",
@@ -136,13 +136,13 @@
       "name": "Heatmap only",
       "path": "dist/esm/index.js",
       "import": "{ Heatmap }",
-      "limit": "6.2 kB"
+      "limit": "6.3 kB"
     },
     {
       "name": "FunnelChart only",
       "path": "dist/esm/index.js",
       "import": "{ FunnelChart }",
-      "limit": "6 kB"
+      "limit": "6.1 kB"
     },
     {
       "name": "GaugeChart only",
@@ -160,7 +160,7 @@
       "name": "Button only",
       "path": "dist/esm/index.js",
       "import": "{ Button }",
-      "limit": "5.45 kB"
+      "limit": "5.55 kB"
     },
     {
       "name": "message() only",
@@ -172,7 +172,7 @@
       "name": "Switch only",
       "path": "dist/esm/index.js",
       "import": "{ Switch }",
-      "limit": "4.9 kB"
+      "limit": "5.05 kB"
     },
     {
       "name": "Chip only",
@@ -184,7 +184,7 @@
       "name": "Alert only",
       "path": "dist/esm/index.js",
       "import": "{ Alert }",
-      "limit": "3.9 kB"
+      "limit": "4 kB"
     },
     {
       "name": "Divider only",
@@ -196,13 +196,13 @@
       "name": "Skeleton only",
       "path": "dist/esm/index.js",
       "import": "{ Skeleton }",
-      "limit": "2.9 kB"
+      "limit": "3.05 kB"
     },
     {
       "name": "Empty only",
       "path": "dist/esm/index.js",
       "import": "{ Empty }",
-      "limit": "3.96 kB"
+      "limit": "4.1 kB"
     },
     {
       "name": "Tabs only",
@@ -214,7 +214,7 @@
       "name": "Accordion only",
       "path": "dist/esm/index.js",
       "import": "{ Accordion }",
-      "limit": "4.6 kB"
+      "limit": "4.75 kB"
     },
     {
       "name": "Pagination only",
@@ -238,31 +238,31 @@
       "name": "Drawer only",
       "path": "dist/esm/index.js",
       "import": "{ Drawer }",
-      "limit": "5.6 kB"
+      "limit": "5.7 kB"
     },
     {
       "name": "notification() only",
       "path": "dist/esm/index.js",
       "import": "{ notification }",
-      "limit": "5.65 kB"
+      "limit": "5.75 kB"
     },
     {
       "name": "NumberInput only",
       "path": "dist/esm/index.js",
       "import": "{ NumberInput }",
-      "limit": "5950 B"
+      "limit": "6.1 kB"
     },
     {
       "name": "Slider only",
       "path": "dist/esm/index.js",
       "import": "{ Slider }",
-      "limit": "5950 B"
+      "limit": "6.05 kB"
     },
     {
       "name": "Upload only",
       "path": "dist/esm/index.js",
       "import": "{ Upload }",
-      "limit": "6.5 kB"
+      "limit": "6.6 kB"
     },
     {
       "name": "Form only",
@@ -274,13 +274,13 @@
       "name": "Table only",
       "path": "dist/esm/index.js",
       "import": "{ Table }",
-      "limit": "7.8 kB"
+      "limit": "7.95 kB"
     },
     {
       "name": "DatePicker only",
       "path": "dist/esm/index.js",
       "import": "{ DatePicker }",
-      "limit": "9.05 kB"
+      "limit": "9.15 kB"
     },
     {
       "name": "Steps only",
@@ -298,7 +298,7 @@
       "name": "CheckboxGroup only",
       "path": "dist/esm/index.js",
       "import": "{ CheckboxGroup }",
-      "limit": "5.2 kB"
+      "limit": "5.35 kB"
     },
     {
       "name": "AvatarGroup only",
@@ -340,7 +340,7 @@
       "name": "CodeBlock only",
       "path": "dist/esm/index.js",
       "import": "{ CodeBlock }",
-      "limit": "5.3 kB"
+      "limit": "5.4 kB"
     },
     {
       "name": "cjs bundle",

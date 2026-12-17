@@ -84,14 +84,14 @@ test("theme typography and contrast survive import and reset", async ({ page }) 
   await upload(json);
   await expect(preview).toHaveCSS("--sb-font-family", "Georgia, serif");
   await expect(preview).toHaveCSS("--color-primary-foreground", "#ffffff");
-  await expect(preview).toHaveCSS("--color-success-foreground", "#000000");
+  await expect(preview).toHaveCSS("--color-success-foreground", "#ffffff");
   const legacy = JSON.parse(json);
   delete legacy.info;
   delete legacy.fontFamily;
   delete legacy.autoContrast;
   await upload(JSON.stringify(legacy));
   await expect(serif).toHaveAttribute("aria-pressed", "false");
-  await expect(preview).toHaveCSS("--color-info", "#0891b2");
+  await expect(preview).toHaveCSS("--color-info", "#0e7490");
 });
 test.describe("touch theme controls", () => {
   test.use({ hasTouch: true, viewport: { width: 375, height: 812 } });
