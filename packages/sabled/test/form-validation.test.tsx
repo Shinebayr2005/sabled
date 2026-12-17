@@ -106,6 +106,130 @@ describe("validityMessage: one clear sentence per reason", () => {
   });
 });
 
+describe("validityMessage: the rarer reasons and fields", () => {
+  const missing = { valueMissing: true };
+  /** A control of any tag in a lang wrapper, with a faked ValidityState. */
+  function control(html: string, validity: Partial<ValidityState>, lang = "en") {
+    const wrap = document.createElement("div");
+    wrap.lang = lang;
+    wrap.innerHTML = html;
+    document.body.append(wrap);
+    const el = wrap.querySelector("input, select, textarea") as HTMLInputElement;
+    Object.defineProperty(el, "validity", { value: { valid: false, ...validity } });
+    return el;
+  }
+
+  it("valid or unknown fields say nothing", () => {
+    expect(validityMessage(field({}))).toBe("");
+    expect(validityMessage(document.createElement("div"))).toBe("");
+  });
+
+  it("checkboxes, files and pickers ask to check or choose", () => {
+    expect(validityMessage(control('<input type="checkbox" aria-label="Terms">', missing))).toBe(
+      "Check “Terms” to continue",
+    );
+    expect(
+      validityMessage(control('<input type="checkbox" aria-label="Terms">', missing, "mn")),
+    ).toBe("“Terms” сонголтыг чагтална уу");
+    expect(validityMessage(control('<input type="checkbox">', missing))).toBe(
+      "Check this box to continue",
+    );
+    expect(validityMessage(control('<input type="checkbox">', missing, "mn"))).toBe(
+      "Энэ сонголтыг чагтална уу",
+    );
+    expect(validityMessage(control('<input type="file">', missing))).toBe("Choose a file");
+    expect(validityMessage(control('<input type="file">', missing, "mn"))).toBe("Файл сонгоно уу");
+    expect(validityMessage(control('<select aria-label="Country"></select>', missing))).toBe(
+      "Choose country",
+    );
+    expect(validityMessage(control('<select aria-label="Улс"></select>', missing, "mn"))).toBe(
+      "Улс сонгоно уу",
+    );
+    expect(validityMessage(control('<input type="radio">', missing))).toBe("Choose an option");
+    expect(validityMessage(control('<input type="radio">', missing, "mn"))).toBe(
+      "Нэгийг сонгоно уу",
+    );
+    expect(validityMessage(control("<input>", missing))).toBe("Fill in this field");
+    expect(validityMessage(control("<input>", missing, "mn"))).toBe("Энэ талбарыг бөглөнө үү");
+  });
+
+  it("a custom field's stand-in takes its label and picker from the field", () => {
+    const el = control(
+      '<div><span id="l">Start date</span><button aria-haspopup="dialog"></button>' +
+        '<input aria-hidden="true"></div>',
+      missing,
+    );
+    expect(validityMessage(el)).toBe("Choose start date");
+  });
+
+  it("labels come from aria-labelledby or the fieldset legend", () => {
+    expect(
+      validityMessage(control('<span id="n">Nickname</span><input aria-labelledby="n">', missing)),
+    ).toBe("Enter nickname");
+    expect(
+      validityMessage(control("<fieldset><legend>Plan *</legend><input></fieldset>", missing)),
+    ).toBe("Enter plan");
+  });
+
+  it("dates, mn wording and bad input", () => {
+    expect(validityMessage(control('<input type="url">', { typeMismatch: true }, "mn"))).toBe(
+      "Зөв холбоос оруулна уу (жишээ: https://example.com)",
+    );
+    expect(validityMessage(control('<input type="number">', { badInput: true }, "mn"))).toBe(
+      "Тоо оруулна уу",
+    );
+    expect(validityMessage(control('<input type="date">', { badInput: true }))).toBe(
+      "Enter a complete date",
+    );
+    expect(validityMessage(control('<input type="date">', { badInput: true }, "mn"))).toBe(
+      "Огноог бүрэн оруулна уу",
+    );
+    expect(
+      validityMessage(
+        control('<input type="date" min="2026-01-01">', { rangeUnderflow: true }, "mn"),
+      ),
+    ).toBe("Хамгийн эрт нь 2026-01-01");
+    expect(
+      validityMessage(control('<input type="number" min="1">', { rangeUnderflow: true }, "mn")),
+    ).toBe("Хамгийн багадаа 1 байна");
+    expect(
+      validityMessage(control('<input type="date" max="2026-12-31">', { rangeOverflow: true })),
+    ).toBe("Choose 2026-12-31 or earlier");
+    expect(
+      validityMessage(
+        control('<input type="date" max="2026-12-31">', { rangeOverflow: true }, "mn"),
+      ),
+    ).toBe("Хамгийн хожуу нь 2026-12-31");
+    expect(
+      validityMessage(control('<input maxlength="2" value="abc">', { tooLong: true }, "mn")),
+    ).toBe("Хамгийн ихдээ 2 тэмдэгт байна (одоо 3)");
+  });
+
+  it("step and pattern without a usable hint", () => {
+    expect(validityMessage(control('<input type="date" step="7">', { stepMismatch: true }))).toBe(
+      "Enter a valid value",
+    );
+    expect(
+      validityMessage(
+        control('<input type="number" step="5" value="7">', { stepMismatch: true }, "mn"),
+      ),
+    ).toBe("Зөв утга оруулна уу, жишээ нь 5 эсвэл 10");
+    expect(
+      validityMessage(
+        control('<input type="number" step="any" value="7">', { stepMismatch: true }, "mn"),
+      ),
+    ).toBe("Зөв утга оруулна уу");
+    expect(
+      validityMessage(control('<input title="4 digits">', { patternMismatch: true }, "mn")),
+    ).toBe("Шаардлагатай хэлбэр: 4 digits");
+    expect(validityMessage(control("<input>", { patternMismatch: true }, "mn"))).toBe(
+      "Хэлбэр нь таарахгүй байна",
+    );
+    const other = control("<input>", {});
+    expect(validityMessage(other)).toBe(other.validationMessage);
+  });
+});
+
 describe("Form: messages, shake and focus instead of the browser bubble", () => {
   const renderSignIn = (props: Partial<React.ComponentProps<typeof Input>> = {}) =>
     render(
