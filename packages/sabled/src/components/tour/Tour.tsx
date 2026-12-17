@@ -145,6 +145,13 @@ function Tour({
     onCurrentChange?.(n);
   };
 
+  // React can batch several rAF updates under load. Only advance from the
+  // last committed position so queued updates never compound into a jump.
+  const displayed = useRef(frame);
+  useIsomorphicLayoutEffect(() => {
+    displayed.current = frame;
+  }, [frame]);
+
   // Sample once per frame. Ease both destinations together, including changes
   // of side (computing a flip on the moving cutout would jump by a card height).
   useIsomorphicLayoutEffect(() => {
@@ -175,35 +182,34 @@ function Tour({
       const k = motion?.matches ? 1 : 1 - Math.exp(-elapsed / 70);
       then = now;
       const move = (a: number, b: number) => (Math.abs(a - b) < 0.1 ? b : a + (b - a) * k);
-      setFrame((prev) => {
-        const from = prev?.rect;
-        const rect =
-          goal && from
-            ? {
-                left: move(from.left, goal.left),
-                top: move(from.top, goal.top),
-                width: move(from.width, goal.width),
-                height: move(from.height, goal.height),
-              }
-            : (goal ?? null);
-        const left = prev ? move(prev.left, pos.left) : pos.left;
-        const top = prev ? move(prev.top, pos.top) : pos.top;
-        if (
-          prev &&
-          prev.w === w &&
-          prev.h === h &&
-          prev.side === pos.side &&
-          prev.left === left &&
-          prev.top === top &&
-          from?.left === rect?.left &&
-          from?.top === rect?.top &&
-          from?.width === rect?.width &&
-          from?.height === rect?.height
-        )
-          return prev;
-        return { rect, left, top, side: pos.side, w, h };
-      });
+      const prev = displayed.current;
       raf = requestAnimationFrame(track);
+      const from = prev?.rect;
+      const rect =
+        goal && from
+          ? {
+              left: move(from.left, goal.left),
+              top: move(from.top, goal.top),
+              width: move(from.width, goal.width),
+              height: move(from.height, goal.height),
+            }
+          : (goal ?? null);
+      const left = prev ? move(prev.left, pos.left) : pos.left;
+      const top = prev ? move(prev.top, pos.top) : pos.top;
+      if (
+        prev &&
+        prev.w === w &&
+        prev.h === h &&
+        prev.side === pos.side &&
+        prev.left === left &&
+        prev.top === top &&
+        from?.left === rect?.left &&
+        from?.top === rect?.top &&
+        from?.width === rect?.width &&
+        from?.height === rect?.height
+      )
+        return;
+      setFrame({ rect, left, top, side: pos.side, w, h });
     };
     track(then);
     return () => cancelAnimationFrame(raf);
