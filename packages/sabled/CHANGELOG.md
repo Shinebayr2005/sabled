@@ -4,6 +4,7 @@
 
 ### Patch Changes
 
+- 2b47991: An app's own Tailwind utilities now always win over sabled's, whatever order the stylesheets load in. sabled's CSS layers now sit inside the `components` layer (`components.utilities` and so on), below the app's `utilities` and above its `base`. Before, when a bundler linked a lazily loaded component's sheet after the app's CSS, sabled's `.hidden` could override an app's `lg:flex`, so `hidden lg:flex` elements stayed hidden until a reload.
 - 458ffe0: Input, Textarea and NativeSelect in a plain `<form>` no longer attach a native `input` listener to clear their validation message: their own change handler already clears it, so each field now carries one listener fewer.
 - e3787ca: Selecting a row in `Table` or `DataTable` now re-renders only that row instead of every row, which keeps selection instant on large pages (7 component renders instead of 105 on a 100-row page).
 
