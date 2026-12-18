@@ -155,8 +155,20 @@ const RING_SPEED = 0.55; // px per ms
 // the styled band trailing the ring (--trail in index.css is the drawn width):
 // each control stays styled for about a second, then fades back
 const RING_WIDTH = 600;
-// rings in flight at once; a click past that reuses the oldest
-const RINGS = 4;
+// Clicks at the same spot closer together than this add no new ring: the
+// rings would be drawn on top of each other.
+const MERGE_MS = 70;
+const MERGE_PX = 24;
+
+interface Ring {
+  x: number;
+  y: number;
+  t0: number;
+  r: number;
+  /** cells this ring flips as it reaches them, nearest first */
+  flips: { i: number; d: number }[];
+  next: number;
+}
 
 /**
  * @param area the element that receives pointer events (the hero section).
@@ -197,8 +209,14 @@ export default function HeroField({ area }: { area: RefObject<HTMLElement | null
     let tx = x;
     let ty = y;
     let following = false;
-    const rings: ({ x: number; y: number; t0: number; r: number } | null)[] =
-      Array(RINGS).fill(null);
+    // Rings in flight, oldest first. There is no cap: concentric rings whose
+    // bands overlap are drawn as one band in the masks (see paint), so a burst
+    // of clicks costs a few gradients, not a few per click.
+    const rings: Ring[] = [];
+    const cellsAll = Array.from(el.querySelectorAll<HTMLElement>(".field-cell"));
+    const half = cellsAll.length / 2;
+    // last flip per cell, so overlapping rings don't make it flicker
+    const flipped = new Float64Array(half);
     let frame = 0;
     let visible = true;
     const t0 = performance.now();
@@ -206,6 +224,9 @@ export default function HeroField({ area }: { area: RefObject<HTMLElement | null
     // The masks are written here as plain strings: a custom property on these
     // layers would restyle all 600 controls inside them on every frame.
     const accent = (p: number) => `color-mix(in oklab, var(--d-accent) ${p}%, transparent)`;
+    // a thin bright line at the front of each ring
+    const crest = (c: string, r: number) =>
+      `radial-gradient(${c}, transparent ${r - 26}px, ${accent(22)} ${r}px, transparent ${r + 6}px)`;
     const paint = () => {
       const at = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
       const glowL = [
@@ -213,18 +234,39 @@ export default function HeroField({ area }: { area: RefObject<HTMLElement | null
       ];
       const inL = [`radial-gradient(circle ${spot}px at ${at}, #000 62%, transparent 82%)`];
       const outL = [`radial-gradient(circle ${spot}px at ${at}, transparent 62%, #000 82%)`];
-      for (const ring of rings) {
-        if (!ring) continue;
-        const { r } = ring;
-        const c = `circle at ${ring.x}px ${ring.y}px`;
+      // Group concentric rings whose styled bands overlap: one band from the
+      // newest ring's trail to the oldest ring's edge. Rings are oldest first,
+      // so each group is the first free ring plus later rings around the same
+      // point that keep the band unbroken.
+      const taken = new Uint8Array(rings.length);
+      for (let i = 0; i < rings.length; i++) {
+        if (taken[i]) continue;
+        const first = rings[i];
+        const c = `circle at ${first.x}px ${first.y}px`;
+        let inner = first.r;
+        glowL.push(crest(c, first.r));
+        for (let j = i + 1; j < rings.length; j++) {
+          const ring = rings[j];
+          if (
+            taken[j] ||
+            Math.abs(ring.x - first.x) > MERGE_PX * 2 ||
+            Math.abs(ring.y - first.y) > MERGE_PX * 2 ||
+            inner - ring.r > trail * 0.5
+          )
+            continue;
+          taken[j] = 1;
+          inner = ring.r;
+          glowL.push(crest(c, ring.r));
+        }
+        const outer = first.r;
         glowL.push(
-          `radial-gradient(${c}, transparent ${r - trail}px, ${accent(10)} ${r - 80}px, ${accent(22)} ${r}px, transparent ${r + 6}px)`,
+          `radial-gradient(${c}, transparent ${inner - trail}px, ${accent(10)} ${inner - 80}px, ${accent(10)} ${outer - 24}px, transparent ${outer + 6}px)`,
         );
         inL.push(
-          `radial-gradient(${c}, transparent ${r - trail}px, #000 ${r - trail * 0.6}px, #000 ${r}px, transparent ${r + 14}px)`,
+          `radial-gradient(${c}, transparent ${inner - trail}px, #000 ${inner - trail * 0.6}px, #000 ${outer}px, transparent ${outer + 14}px)`,
         );
         outL.push(
-          `radial-gradient(${c}, #000 ${r - trail}px, transparent ${r - trail * 0.6}px, transparent ${r}px, #000 ${r + 14}px)`,
+          `radial-gradient(${c}, #000 ${inner - trail}px, transparent ${inner - trail * 0.6}px, transparent ${outer}px, #000 ${outer + 14}px)`,
         );
       }
       glow.style.backgroundImage = glowL.join(",");
@@ -245,13 +287,16 @@ export default function HeroField({ area }: { area: RefObject<HTMLElement | null
       const moving = Math.abs(dx) > 0.2 || Math.abs(dy) > 0.2;
       x += dx * 0.14;
       y += dy * 0.14;
-      let ringsOut = true;
-      rings.forEach((ring, i) => {
-        if (!ring) return;
+      const gone = Math.hypot(width, height) + RING_WIDTH;
+      for (const ring of rings) {
         ring.r = (now - ring.t0) * RING_SPEED;
-        if (ring.r > Math.hypot(width, height) + RING_WIDTH) rings[i] = null;
-        else ringsOut = false;
-      });
+        // flip switches, checkboxes and sliders as the ring reaches them
+        while (ring.next < ring.flips.length && ring.flips[ring.next].d <= ring.r) {
+          flip(ring.flips[ring.next++].i, now);
+        }
+      }
+      while (rings.length && rings[0].r > gone) rings.shift();
+      const ringsOut = rings.length === 0;
       if (moving || !ringsOut) paint();
       const busy = !following || moving || !ringsOut;
       frame = visible && busy ? requestAnimationFrame(tick) : 0;
@@ -261,6 +306,18 @@ export default function HeroField({ area }: { area: RefObject<HTMLElement | null
       if (visible && !frame) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
+
+    const flip = (i: number, now: number) => {
+      if (now - flipped[i] < 250) return;
+      flipped[i] = now;
+      const cell = cellsAll[i];
+      const twin = cellsAll[i + half];
+      const on = cell.dataset.on !== "true";
+      cell.dataset.on = twin.dataset.on = String(on);
+      const v = String(0.15 + Math.random() * 0.8);
+      cell.style.setProperty("--v", v);
+      twin.style.setProperty("--v", v);
+    };
 
     const local = (e: PointerEvent) => ({ px: e.clientX - box.left, py: e.clientY - box.top });
     const onMove = (e: PointerEvent) => {
@@ -279,32 +336,28 @@ export default function HeroField({ area }: { area: RefObject<HTMLElement | null
       // clicks on links and buttons in the hero do their own thing
       if ((e.target as Element).closest("a, button, input, [role=button]")) return;
       const { px, py } = local(e);
-      // a free slot, else the ring that has travelled furthest
-      let slot = rings.indexOf(null);
-      if (slot < 0) slot = rings.reduce((old, r, i) => (r!.t0 < rings[old]!.t0 ? i : old), 0);
-      rings[slot] = { x: px, y: py, t0: performance.now(), r: 0 };
-      wake();
-      // flip switches, checkboxes and sliders as the ring reaches them
-      const all = el.querySelectorAll<HTMLElement>(".field-cell");
-      const half = all.length / 2;
-      centres ??= Array.from(all, (cell) => {
+      const now = performance.now();
+      const newest = rings[rings.length - 1];
+      if (
+        newest &&
+        now - newest.t0 < MERGE_MS &&
+        Math.abs(newest.x - px) < MERGE_PX &&
+        Math.abs(newest.y - py) < MERGE_PX
+      ) {
+        return;
+      }
+      centres ??= cellsAll.slice(0, half).map((cell) => {
         const c = cell.getBoundingClientRect();
         return { x: c.left + c.width / 2 - box.left, y: c.top + c.height / 2 - box.top };
       });
-      const at = centres;
-      all.forEach((cell, i) => {
-        if (i >= half) return;
-        const d = Math.hypot(at[i].x - px, at[i].y - py);
-        if (d > 900) return;
-        const twin = all[i + half];
-        setTimeout(() => {
-          const on = cell.dataset.on !== "true";
-          cell.dataset.on = twin.dataset.on = String(on);
-          const v = String(0.15 + Math.random() * 0.8);
-          cell.style.setProperty("--v", v);
-          twin.style.setProperty("--v", v);
-        }, d / RING_SPEED);
+      const flips: Ring["flips"] = [];
+      centres.forEach((c, i) => {
+        const d = Math.hypot(c.x - px, c.y - py);
+        if (d <= 900) flips.push({ i, d });
       });
+      flips.sort((p, q) => p.d - q.d);
+      rings.push({ x: px, y: py, t0: now, r: 0, flips, next: 0 });
+      wake();
     };
     const onResize = () => {
       measure();
