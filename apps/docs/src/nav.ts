@@ -68,6 +68,14 @@ export const groups: DocGroup[] = [
         Page: lazy(() => import("./pages/Theming")),
       },
       {
+        id: "bundle-size",
+        title: "Bundle size",
+        path: "/bundle-size",
+        description:
+          "The size of every Sabled UI component after Brotli, JS and CSS apart, with the budget each commit checks.",
+        Page: lazy(() => import("./pages/BundleSize")),
+      },
+      {
         id: "blocks",
         title: "Blocks",
         path: "/blocks",

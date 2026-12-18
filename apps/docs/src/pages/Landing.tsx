@@ -20,6 +20,7 @@ import {
   setTheme,
 } from "sabled";
 import pkg from "sabled/package.json";
+import componentSizes from "../component-sizes.json";
 import compare from "../bundle-compare.json";
 import render from "../render-compare.json";
 import { InstallPill } from "../components/Hero";
@@ -394,20 +395,32 @@ const ZeroSetup = () => {
 /* Bundle size                                                         */
 /* ------------------------------------------------------------------ */
 
-type Budget = { name: string; limit: string };
-
-const sizes = ((pkg as unknown as { "size-limit": Budget[] })["size-limit"] ?? [])
-  .filter((b) => b.name.endsWith(" only"))
-  .map((b) => ({
-    name: b.name.replace(/ only$/, ""),
-    kb: parseFloat(b.limit) / (/\bB$/.test(b.limit) && !/kB$/.test(b.limit) ? 1000 : 1),
-  }))
+// The components people reach for first, measured by npm run size:update.
+const FEATURED = [
+  "Button",
+  "Input",
+  "Checkbox",
+  "Switch",
+  "Tabs",
+  "Tooltip",
+  "Modal",
+  "Popover",
+  "Select",
+  "DatePicker",
+  "Table",
+  "DataTable",
+  "Form",
+  "Drawer",
+];
+const sizes = componentSizes.rows
+  .filter((r) => FEATURED.includes(r.name))
+  .map((r) => ({ name: r.name, kb: r.total / 1000 }))
   .sort((a, b) => a.kb - b.kb);
 
 const BundleSize = () => {
   const tx = useTx();
   const max = Math.max(...sizes.map((s) => s.kb), 1);
-  const shown = sizes.slice(0, 14);
+  const shown = sizes;
   return (
     <section className="border-y border-line bg-sunken/60">
       <div className="mx-auto grid max-w-[80rem] gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[1fr_1.3fr] lg:gap-20 lg:py-32">
@@ -426,9 +439,15 @@ const BundleSize = () => {
         <Reveal>
           <p className="mb-5 text-sm text-ink-muted">
             {tx(
-              "Component size limits including styles, after Brotli compression.",
-              "Загварыг нь багтааж Brotli аргаар шахсан компонент бүрийн хэмжээний дээд хязгаар.",
-            )}
+              "Each component on its own, styles included, after Brotli compression.",
+              "Компонент бүр дангаараа, загвараа оруулаад, Brotli-гаар шахсны дараа.",
+            )}{" "}
+            <Link href="/bundle-size" className="text-accent underline underline-offset-2">
+              {tx(
+                `All ${componentSizes.rows.length} exports`,
+                `Бүх ${componentSizes.rows.length} export`,
+              )}
+            </Link>
           </p>
           <ul
             className="space-y-2.5"

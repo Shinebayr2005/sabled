@@ -86,3 +86,20 @@ test("AI reference includes public props and a working example", async ({ reques
   expect(reference).toContain("await confirm(");
   expect(reference).toContain("message.success(");
 });
+
+for (const theme of ["light", "dark"] as const) {
+  test(`bundle size page lists, filters and sorts every export in ${theme} mode`, async ({
+    page,
+  }) => {
+    await page.addInitScript((t) => localStorage.setItem("sabled-docs-theme", t), theme);
+    await page.goto("/bundle-size", { waitUntil: "domcontentloaded" });
+    const rows = page.locator("main table tbody tr");
+    await expect(rows).toHaveCount(188, { timeout: 20_000 });
+    const results = await new AxeBuilder({ page }).include("main").analyze();
+    expect(results.violations.map((v) => v.id)).toEqual([]);
+    await page.getByRole("searchbox", { name: "Filter exports" }).fill("chart");
+    await expect(rows.first().locator("th")).toHaveText("StackedBarChart");
+    await page.getByRole("radio", { name: "A–Z" }).click();
+    await expect(rows.first().locator("th")).toHaveText("AreaChart");
+  });
+}

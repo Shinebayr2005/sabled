@@ -16,6 +16,10 @@ const searchTitles: Record<string, [string, string]> = {
     "React хяналтын самбар, нэвтрэх болон тохиргооны загвар",
   ],
   theming: ["React themes, colors and dark mode", "React загвар, өнгө ба бараан горим"],
+  "bundle-size": [
+    "React component bundle size per component",
+    "React компонент бүрийн багцын хэмжээ",
+  ],
   "data-table": [
     "React Data Table with server-side pagination",
     "Серверээс хуудаслаж унших React хүснэгт",
