@@ -46,12 +46,12 @@ export function metadata(origin: string, path: string, lang: Lang) {
       : topic + " | Sabled UI"
     : mn
       ? "Sabled UI | React болон TypeScript компонентын сан"
-      : "Sabled UI | Open-source React UI library for TypeScript";
+      : "Sabled UI | React UI library with 150+ React components";
   const description = page
     ? pageDescription(lang, page.id, page.description)
     : mn
-      ? "React төсөлдөө маягт, хүснэгт, график нэмээрэй. Sabled UI сангийн 150 гаруй компонентын жишээг туршиж, TypeScript кодыг нь хуулж ашиглаарай."
-      : "Explore 150+ React components for forms, tables, charts and dashboards. Try live examples and copy TypeScript code for Vite or Next.js. No CSS import required.";
+      ? "Sabled UI бол нээлттэй эхийн React UI сан: маягт, хүснэгт, графикийн 150 гаруй компонент. Жишээг туршиж, TypeScript кодыг нь хуулж ашиглаарай."
+      : "Sabled UI is an open-source React UI library: 150+ components for forms, tables, charts and dashboards. Try live examples and copy TypeScript code. No CSS import.";
   const en = origin + path,
     mongolian = origin + localize(path, "mn");
   const url = mn ? mongolian : en;
@@ -69,7 +69,7 @@ export function metadata(origin: string, path: string, lang: Lang) {
         "@id": origin + "/#site",
         url: origin + "/",
         name: "Sabled UI",
-        alternateName: ["Sabled", "sabled"],
+        alternateName: ["Sabled", "sabled", "sabled UI library"],
         inLanguage: ["en", "mn"],
       },
       {
@@ -96,7 +96,10 @@ export function metadata(origin: string, path: string, lang: Lang) {
         runtimePlatform: "React",
         license: "https://opensource.org/license/mit",
         codeRepository: "https://github.com/Shinebayr2005/sabled",
-        sameAs: "https://www.npmjs.com/package/sabled",
+        alternateName: "sabled",
+        description: "Open-source React UI library for TypeScript with 150+ components.",
+        keywords: "React UI library, React components, TypeScript, component library",
+        sameAs: ["https://www.npmjs.com/package/sabled", "https://github.com/Shinebayr2005/sabled"],
         url: origin + "/",
       },
       ...(page

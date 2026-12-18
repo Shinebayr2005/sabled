@@ -8,7 +8,7 @@
 
 [Documentation](https://sabled.vercel.app/docs) · [Components](https://sabled.vercel.app/components/button) · [Монгол заавар](https://sabled.vercel.app/mn/docs)
 
-Zero-setup React UI library with 100+ TypeScript components, accessible controls, charts and dark mode. No provider or manual CSS import required.
+**[Sabled UI](https://sabled.vercel.app/)** is a zero-setup React UI library: 150+ React components in TypeScript, with accessible controls, charts and dark mode. No provider or manual CSS import required.
 
 [Public API inventory](https://github.com/Shinebayr2005/sabled/blob/main/packages/sabled/API.md)
 

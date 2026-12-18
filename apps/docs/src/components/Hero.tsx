@@ -82,6 +82,9 @@ export default function Hero() {
         </Link>
 
         <h1 className="mt-8 max-w-[14ch] text-[clamp(2.9rem,9vw,7.6rem)] font-semibold leading-[0.92] tracking-[-0.055em] text-ink">
+          {/* The brand next to the headline, for readers and search engines; the
+              logo already shows it on screen. */}
+          <span className="sr-only">{"Sabled UI: "}</span>
           {tx("A React UI library with built-in ", "Загвар нь ")}
           <SelfStyling>{tx("styles.", "бэлэн")}</SelfStyling>
           {tx("", " React UI сан.")}

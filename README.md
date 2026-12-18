@@ -8,7 +8,7 @@
 
 [Documentation](https://sabled.vercel.app/docs) · [Components](https://sabled.vercel.app/components/button) · [Монгол заавар](https://sabled.vercel.app/mn/docs)
 
-Modern React UI components with zero setup, no CSS imports, imperative `confirm()` and `message()`.
+**[Sabled UI](https://sabled.vercel.app/)** (`sabled` on npm) is an open-source React UI library: 150+ TypeScript components with zero setup, no CSS imports, imperative `confirm()` and `message()`.
 
 ```sh
 npm install sabled
