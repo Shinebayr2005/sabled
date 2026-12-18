@@ -1,5 +1,16 @@
 # sabled
 
+## 0.9.23
+
+### Patch Changes
+
+- 458ffe0: Input, Textarea and NativeSelect in a plain `<form>` no longer attach a native `input` listener to clear their validation message: their own change handler already clears it, so each field now carries one listener fewer.
+- e3787ca: Selecting a row in `Table` or `DataTable` now re-renders only that row instead of every row, which keeps selection instant on large pages (7 component renders instead of 105 on a 100-row page).
+
+  Rows re-render when their own data, selection or the `columns` array changes. If a column's `render` reads state from outside the row, build `columns` inside your component (or include that state in a `useMemo` dependency list) so a new array reaches the table when it changes.
+
+- The home page now also compares a 100,000-row data table (mount, sort, next page, memory) and server rendering with hydration against antd, Mantine, HeroUI and MUI. Each commit now checks that opening and closing floating components (Modal, Drawer, Popover, Tooltip, Dropdown, DatePicker, Select, Tour, message, notification) leaves no DOM, listeners or heap behind, and that typing in a Form, moving through Select options and selecting a DataTable row stay within a fixed number of component renders.
+
 ## 0.9.22
 
 ### Patch Changes
