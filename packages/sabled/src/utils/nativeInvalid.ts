@@ -28,13 +28,12 @@ export function useNativeInvalid(control: RefObject<Validatable | null>) {
       // once, for the first invalid field, after the messages render
       if (first === el) requestAnimationFrame(() => revealInvalid(owner ?? el.parentElement!));
     };
+    // Typing clears the message through the field's own onChange (field.clear).
     const onEdit = () => setMessage(undefined);
     el.addEventListener("invalid", onInvalid);
-    el.addEventListener("input", onEdit);
     owner?.addEventListener("reset", onEdit);
     return () => {
       el.removeEventListener("invalid", onInvalid);
-      el.removeEventListener("input", onEdit);
       owner?.removeEventListener("reset", onEdit);
     };
   }, [inForm, control]);
