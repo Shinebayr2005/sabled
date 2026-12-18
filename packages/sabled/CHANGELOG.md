@@ -1,5 +1,19 @@
 # sabled
 
+## 0.9.22
+
+### Patch Changes
+
+- 0435f03: Every component now reads at APCA contrast in light and dark mode. The theme changes:
+
+  - Dark mode's darker shades (`-700`, `-800`, `-900`) sit closer to white, so soft and flat status text stays readable.
+  - Dark muted text (`default-500`) is `#babac1`.
+  - Success is `#15803d` and info is `#0e7490`, both with white text.
+
+  To keep the old hues, set `setTheme({ success: "#16a34a", info: "#0891b2" })`.
+
+- Every public export (188 of them) now has its own size budget, checked on each commit. The sizes are listed at [sabled.vercel.app/bundle-size](https://sabled.vercel.app/bundle-size), and the home page compares bundle size and render time with antd, Mantine, HeroUI and MUI.
+
 ## 0.9.21
 
 ### Patch Changes
