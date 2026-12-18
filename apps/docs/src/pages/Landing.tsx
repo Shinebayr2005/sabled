@@ -472,7 +472,7 @@ const BundleSize = () => {
             ))}
           </ul>
         </Reveal>
-        <Reveal className="lg:col-span-2">
+        <Reveal className="min-w-0 lg:col-span-2">
           <Compare />
         </Reveal>
       </div>
@@ -599,7 +599,7 @@ const Compare = () => {
     },
   ]);
   return (
-    <div className="grid gap-10">
+    <div className="grid grid-cols-1 gap-10">
       <figure className="m-0">
         <figcaption className="mb-4 text-sm text-ink-muted">
           {tx(
