@@ -1,0 +1,41 @@
+{
+  "measured": "2026-12-18",
+  "method": "100 Buttons, 50 Inputs and 20 Selects. renderToString in Node, then hydrateRoot in a fresh headless Chromium page until the last layout effect, React production, median of 9 runs.",
+  "rows": [
+    {
+      "lib": "sabled",
+      "serverMs": 1.1,
+      "htmlKB": 86.5,
+      "hydrateMs": 9.5,
+      "mismatches": 0
+    },
+    {
+      "lib": "antd",
+      "serverMs": 7.2,
+      "htmlKB": 41,
+      "hydrateMs": 50.9,
+      "mismatches": 0
+    },
+    {
+      "lib": "mantine",
+      "serverMs": 6,
+      "htmlKB": 89.5,
+      "hydrateMs": 23.4,
+      "mismatches": 0
+    },
+    {
+      "lib": "heroui",
+      "serverMs": 6.6,
+      "htmlKB": 58.8,
+      "hydrateMs": 29.5,
+      "mismatches": 0
+    },
+    {
+      "lib": "mui",
+      "serverMs": 10,
+      "htmlKB": 1130.1,
+      "hydrateMs": 31.7,
+      "mismatches": 0
+    }
+  ]
+}

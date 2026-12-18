@@ -24,6 +24,7 @@ import componentSizes from "../component-sizes.json";
 import compare from "../bundle-compare.json";
 import render from "../render-compare.json";
 import tables from "../table-compare.json";
+import ssr from "../ssr-compare.json";
 import { InstallPill } from "../components/Hero";
 import { primaryCta, componentPages } from "../landing";
 import { SabledMark } from "../brand/SabledMark";
@@ -611,6 +612,16 @@ const Compare = () => {
     name,
     values: Object.fromEntries(big.map((r) => [r.lib, r[key]])),
   }));
+  const ssrRows = (
+    [
+      ["serverMs", tx("Server render, ms", "Сервер дээр зурах, мс")],
+      ["hydrateMs", tx("Hydrate, ms", "Hydrate, мс")],
+    ] as const
+  ).map(([key, name]) => ({
+    name,
+    values: Object.fromEntries(ssr.rows.map((r) => [r.lib, r[key]])),
+  }));
+  const mismatches = ssr.rows.reduce((sum, r) => sum + r.mismatches, 0);
   return (
     <div className="grid grid-cols-1 gap-10">
       <figure className="m-0">
@@ -649,6 +660,26 @@ const Compare = () => {
           rows={tableRows}
           unit={() => "{n}"}
         />
+      </figure>
+      <figure className="m-0">
+        <figcaption className="mb-4 text-sm text-ink-muted">
+          {tx(
+            "A settings page of 100 Buttons, 50 Inputs and 20 Selects: renderToString in Node, then hydrateRoot in the browser until the page is interactive.",
+            "100 Button, 50 Input, 20 Select-тэй тохиргооны хуудас: Node дээр renderToString, дараа нь браузерт hydrateRoot хийж хуудас ажиллах хүртэл.",
+          )}
+        </figcaption>
+        <CompareTable head="SSR" rows={ssrRows} unit={() => "{n}"} />
+        <p className="mt-3 text-xs text-ink-muted">
+          {mismatches === 0
+            ? tx(
+                "No library had a hydration mismatch. MUI's HTML is the largest because Emotion writes a style tag next to each element; antd's is the smallest because its styles are not extracted on the server.",
+                "Аль ч санд hydration-ийн зөрүү гараагүй. MUI-ийн HTML хамгийн том, учир нь Emotion элемент бүрийн хажууд style tag бичдэг; antd-ийнх хамгийн бага, учир нь загварыг сервер дээр гаргаж авдаггүй.",
+              )
+            : tx(
+                `${mismatches} hydration mismatches were reported.`,
+                `${mismatches} hydration-ийн зөрүү гарсан.`,
+              )}
+        </p>
       </figure>
       <p className="-mt-6 text-xs text-ink-muted">
         {tx(

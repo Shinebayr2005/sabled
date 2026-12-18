@@ -28,3 +28,4 @@ examples/*/dist/
 apps/docs/public/downloads/
 apps/docs/public/.well-known/agent-skills/
 bench/compare/.entries/
+bench/compare/.ssr/

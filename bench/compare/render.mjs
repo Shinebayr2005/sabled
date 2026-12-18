@@ -12,58 +12,12 @@
 import { writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 import { bundleEntry, cleanEntries } from "./build.mjs";
+import { LIBS } from "./scenes.mjs";
 
 const RUNS = Number(process.env.RUNS ?? 9);
 
 /** Copies per run. */
 const SCENARIOS = { button: 1000, input: 500, select: 200 };
-
-// Idiomatic markup for each scenario. `i` is the copy, `k` changes the labels
-// for the update run.
-const LIBS = {
-  sabled: {
-    head: `import { Button, Input, Select } from "sabled";`,
-    wrap: `(el) => el`,
-    button: `<Button>Save {i + k}</Button>`,
-    input: `<Input aria-label="Name" placeholder="Name" />`,
-    select: `<Select aria-label="Fruit" options={OPTIONS} />`,
-  },
-  antd: {
-    head: `import { Button, Input, Select } from "antd";`,
-    wrap: `(el) => el`,
-    button: `<Button>Save {i + k}</Button>`,
-    input: `<Input aria-label="Name" placeholder="Name" />`,
-    select: `<Select aria-label="Fruit" options={OPTIONS} style={{ width: 200 }} />`,
-  },
-  mantine: {
-    head: `import "@mantine/core/styles.css";\nimport { Button, MantineProvider, Select, TextInput } from "@mantine/core";`,
-    wrap: `(el) => <MantineProvider>{el}</MantineProvider>`,
-    button: `<Button>Save {i + k}</Button>`,
-    input: `<TextInput aria-label="Name" placeholder="Name" />`,
-    select: `<Select aria-label="Fruit" data={OPTIONS} />`,
-  },
-  heroui: {
-    head: `import "./heroui.css";\nimport { Button, Input, ListBox, Select } from "@heroui/react";`,
-    wrap: `(el) => el`,
-    button: `<Button>Save {i + k}</Button>`,
-    input: `<Input aria-label="Name" placeholder="Name" />`,
-    select: `<Select aria-label="Fruit" placeholder="Fruit">
-      <Select.Trigger><Select.Value /><Select.Indicator /></Select.Trigger>
-      <Select.Popover>
-        <ListBox>{OPTIONS.map((o) => <ListBox.Item key={o.value} id={o.value} textValue={o.label}>{o.label}</ListBox.Item>)}</ListBox>
-      </Select.Popover>
-    </Select>`,
-  },
-  mui: {
-    head: `import { Button, MenuItem, Select, TextField } from "@mui/material";`,
-    wrap: `(el) => el`,
-    button: `<Button variant="contained">Save {i + k}</Button>`,
-    input: `<TextField size="small" label="Name" />`,
-    select: `<Select size="small" value="" displayEmpty inputProps={{ "aria-label": "Fruit" }}>
-      {OPTIONS.map((o) => <MenuItem key={o.value} value={o.value}>{o.label}</MenuItem>)}
-    </Select>`,
-  },
-};
 
 const entry = (lib) => {
   const l = LIBS[lib];
@@ -115,8 +69,8 @@ const run = ({ name, n }) => {
   flushSync(() => root.render(list(1)));
   void document.body.offsetHeight;
   const update = performance.now() - t1;
-  // DOM elements per copy: shows every copy really rendered.
-  const nodes = Math.round(host.querySelectorAll("*").length / n);
+  // DOM elements per copy: shows every copy really rendered, and what each costs.
+  const nodes = Math.round((host.querySelectorAll("*").length / n) * 10) / 10;
   return { mount, update, nodes };
 };
 
@@ -134,6 +88,7 @@ try {
       const mount = [];
       const update = [];
       let nodes = 0;
+      let listeners = 0;
       for (let r = 0; r < RUNS; r++) {
         const page = await browser.newPage();
         const errors = [];
@@ -141,7 +96,25 @@ try {
         await page.setContent("<!doctype html><html><head></head><body></body></html>");
         if (css) await page.addStyleTag({ content: css });
         await page.addScriptTag({ content: js });
+        // Native listeners on window, the document and every element, so
+        // delegation (React's own) and per-element listeners both show.
+        const cdp = await page.context().newCDPSession(page);
+        const countListeners = async () => {
+          let total = 0;
+          for (const expression of ["window", "document"]) {
+            const { result } = await cdp.send("Runtime.evaluate", { expression });
+            const { listeners } = await cdp.send("DOMDebugger.getEventListeners", {
+              objectId: result.objectId,
+              depth: expression === "document" ? -1 : 0,
+              pierce: true,
+            });
+            total += listeners.length;
+          }
+          return total;
+        };
+        const baseline = r === 0 ? await countListeners() : 0;
         const t = await page.evaluate(run, { name, n });
+        if (r === 0) listeners = Math.round((((await countListeners()) - baseline) / n) * 10) / 10;
         await page.close();
         if (errors.length) throw new Error(`${lib} ${name}: ${errors[0]}`);
         mount.push(t.mount);
@@ -155,6 +128,7 @@ try {
         mount: median(mount),
         update: median(update),
         nodes,
+        listeners,
       };
       rows.push(row);
       console.log(
@@ -166,7 +140,9 @@ try {
         row.update,
         "ms update,",
         nodes,
-        "nodes",
+        "nodes,",
+        listeners,
+        "listeners per copy",
       );
     }
   }
