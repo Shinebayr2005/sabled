@@ -35,7 +35,7 @@
     "check:agent": "node scripts/check-agent-cli.mjs && npm run check:mcp && node scripts/agent-pilot.mjs preview mn && node scripts/agent-pilot.mjs preview en",
     "bench:table": "node apps/docs/scripts/bench-data-table.mjs",
     "bench:grouping": "node scripts/bench-grouping.mjs",
-    "bench:compare": "npm install --prefix bench/compare --no-audit --no-fund --ignore-scripts && node bench/compare/bundle.mjs --json apps/docs/src/bundle-compare.json && prettier --write apps/docs/src/bundle-compare.json"
+    "bench:compare": "npm install --prefix bench/compare --no-audit --no-fund --ignore-scripts && node bench/compare/bundle.mjs --json apps/docs/src/bundle-compare.json && node bench/compare/render.mjs --json apps/docs/src/render-compare.json && prettier --write apps/docs/src/bundle-compare.json apps/docs/src/render-compare.json"
   },
   "engines": {
     "node": ">=20"

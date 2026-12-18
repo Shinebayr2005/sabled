@@ -21,6 +21,7 @@ import {
 } from "sabled";
 import pkg from "sabled/package.json";
 import compare from "../bundle-compare.json";
+import render from "../render-compare.json";
 import { InstallPill } from "../components/Hero";
 import { primaryCta, componentPages } from "../landing";
 import { SabledMark } from "../brand/SabledMark";
@@ -467,81 +468,150 @@ const LIBS = [
   ["heroui", "HeroUI"],
   ["mui", "MUI"],
 ] as const;
-const SETS = [...new Set(compare.rows.map((r) => r.set))];
-const kb = (bytes: number) => (bytes / 1000).toFixed(1);
+
+type Row = { name: string; values: Record<string, number> };
+
+/** One measurement per library and row; the smallest in each row is bold. */
+const CompareTable = ({
+  head,
+  rows,
+  unit,
+  digits = 1,
+}: {
+  head: string;
+  rows: Row[];
+  unit: (n: number) => string;
+  digits?: number;
+}) => (
+  <div className="overflow-x-auto rounded-xl border border-line bg-panel">
+    <table className="w-full min-w-[34rem] border-collapse text-sm">
+      <thead>
+        <tr className="border-b border-line text-left">
+          <th scope="col" className="px-4 py-3 font-medium text-ink-muted">
+            {head}
+          </th>
+          {LIBS.map(([id, name]) => (
+            <th
+              key={id}
+              scope="col"
+              className={`px-4 py-3 text-right font-medium ${id === "sabled" ? "text-ink" : "text-ink-muted"}`}
+            >
+              {name}
+              <span className="block font-mono text-xs font-normal text-ink-muted">
+                {compare.versions[id]}
+              </span>
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => {
+          const best = Math.min(...LIBS.map(([id]) => row.values[id] ?? Infinity));
+          return (
+            <tr key={row.name} className="border-b border-line last:border-0">
+              <th scope="row" className="px-4 py-3 text-left font-medium text-ink">
+                {row.name}
+              </th>
+              {LIBS.map(([id]) => {
+                const v = row.values[id];
+                return (
+                  <td
+                    key={id}
+                    className={`px-4 py-3 text-right font-mono tabular-nums ${v === best ? "font-semibold text-ink" : "text-ink-muted"}`}
+                  >
+                    {v === undefined ? "–" : unit(v).replace("{n}", v.toFixed(digits))}
+                  </td>
+                );
+              })}
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+);
+
+const byRow = <T extends { lib: string }>(
+  list: T[],
+  key: (r: T) => string,
+  value: (r: T) => number,
+) => {
+  const out = new Map<string, Record<string, number>>();
+  for (const r of list) out.set(key(r), { ...out.get(key(r)), [r.lib]: value(r) });
+  return out;
+};
 
 const Compare = () => {
   const tx = useTx();
   const label: Record<string, string> = {
-    Button: "Button",
-    Select: "Select",
-    Modal: "Modal",
     "Form page": tx("Form page", "Форм хуудас"),
     "Whole library": tx("Whole library", "Бүх сан"),
   };
-  const cell = (set: string, lib: string) =>
-    compare.rows.find((r) => r.set === set && r.lib === lib);
+  const sizes = [
+    ...byRow(
+      compare.rows,
+      (r) => r.set,
+      (r) => r.total / 1000,
+    ),
+  ].map(([name, values]) => ({ name: label[name] ?? name, values }));
+  const mount = byRow(
+    render.rows,
+    (r) => r.scenario,
+    (r) => r.mount,
+  );
+  const update = byRow(
+    render.rows,
+    (r) => r.scenario,
+    (r) => r.update,
+  );
+  const copies = Object.fromEntries(render.rows.map((r) => [r.scenario, r.copies]));
+  const what: Record<string, string> = { button: "Button", input: "Input", select: "Select" };
+  const times = [...mount].flatMap(([name, values]) => [
+    {
+      name: tx(`${copies[name]} × ${what[name]}, mount`, `${copies[name]} × ${what[name]}, mount`),
+      values,
+    },
+    {
+      name: tx(
+        `${copies[name]} × ${what[name]}, update`,
+        `${copies[name]} × ${what[name]}, шинэчлэл`,
+      ),
+      values: update.get(name) ?? {},
+    },
+  ]);
   return (
-    <figure className="m-0">
-      <figcaption className="mb-4 text-sm text-ink-muted">
+    <div className="grid gap-10">
+      <figure className="m-0">
+        <figcaption className="mb-4 text-sm text-ink-muted">
+          {tx(
+            "The same job in each library, in kB after Brotli (JS + CSS, React excluded). Each library is set up the way its docs say.",
+            "Ижил ажлыг сан бүрээр хийхэд гарах хэмжээ, Brotli-гаар шахсны дараах kB (JS + CSS, React-ийг хассан). Сан бүрийг өөрийнх нь docs-д заасан тохиргоогоор суулгасан.",
+          )}
+        </figcaption>
+        <CompareTable head={tx("Import", "Импорт")} rows={sizes} unit={() => "{n}"} />
+        <p className="mt-3 text-xs text-ink-muted">
+          {tx(
+            "antd and MUI keep styles inside their JS; Mantine and HeroUI load their full stylesheet.",
+            "antd, MUI загвараа JS дотроо агуулдаг; Mantine, HeroUI бүтэн stylesheet-ээ ачаалдаг.",
+          )}
+        </p>
+      </figure>
+      <figure className="m-0">
+        <figcaption className="mb-4 text-sm text-ink-muted">
+          {tx(
+            "Time to render many copies in one React commit, in milliseconds, layout included. Fresh Chromium page per run, React production build, median of 9 runs.",
+            "Олон хуулбарыг нэг React commit-оор зурах хугацаа, миллисекундээр, layout-ыг оруулаад. Хэмжилт бүрт шинэ Chromium хуудас, React production build, 9 удаагийн медиан.",
+          )}
+        </figcaption>
+        <CompareTable head={tx("Render", "Render")} rows={times} unit={() => "{n}"} />
+      </figure>
+      <p className="-mt-6 text-xs text-ink-muted">
         {tx(
-          "The same job in each library, in kB after Brotli (JS + CSS, React excluded). Each library is set up the way its docs say.",
-          "Ижил ажлыг сан бүрээр хийхэд гарах хэмжээ, Brotli-гаар шахсны дараах kB (JS + CSS, React-ийг хассан). Сан бүрийг өөрийнх нь docs-д заасан тохиргоогоор суулгасан.",
-        )}
-      </figcaption>
-      <div className="overflow-x-auto rounded-xl border border-line bg-panel">
-        <table className="w-full min-w-[34rem] border-collapse text-sm">
-          <thead>
-            <tr className="border-b border-line text-left">
-              <th scope="col" className="px-4 py-3 font-medium text-ink-muted">
-                {tx("Import", "Импорт")}
-              </th>
-              {LIBS.map(([id, name]) => (
-                <th
-                  key={id}
-                  scope="col"
-                  className={`px-4 py-3 text-right font-medium ${id === "sabled" ? "text-ink" : "text-ink-muted"}`}
-                >
-                  {name}
-                  <span className="block font-mono text-xs font-normal text-ink-muted">
-                    {compare.versions[id]}
-                  </span>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {SETS.map((set) => {
-              const best = Math.min(...LIBS.map(([id]) => cell(set, id)?.total ?? Infinity));
-              return (
-                <tr key={set} className="border-b border-line last:border-0">
-                  <th scope="row" className="px-4 py-3 text-left font-medium text-ink">
-                    {label[set] ?? set}
-                  </th>
-                  {LIBS.map(([id]) => {
-                    const r = cell(set, id);
-                    return (
-                      <td
-                        key={id}
-                        className={`px-4 py-3 text-right font-mono tabular-nums ${r?.total === best ? "font-semibold text-ink" : "text-ink-muted"}`}
-                      >
-                        {r ? kb(r.total) : "–"}
-                      </td>
-                    );
-                  })}
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-      <p className="mt-3 text-xs text-ink-muted">
-        {tx(
-          `Measured ${compare.measured} with npm run bench:compare. The smallest in each row is bold. antd and MUI keep styles inside their JS; Mantine and HeroUI load their full stylesheet.`,
-          `${compare.measured}-нд npm run bench:compare-аар хэмжсэн. Мөр бүрийн хамгийн бага нь тод. antd, MUI загвараа JS дотроо агуулдаг; Mantine, HeroUI бүтэн stylesheet-ээ ачаалдаг.`,
+          `Measured ${compare.measured} with npm run bench:compare. Lower is better; the best in each row is bold. Times depend on the machine, so compare columns rather than absolute numbers.`,
+          `${compare.measured}-нд npm run bench:compare-аар хэмжсэн. Бага нь сайн; мөр бүрийн хамгийн сайн нь тод. Хугацаа компьютерээс хамаардаг тул баганыг хооронд нь харьцуулна уу.`,
         )}
       </p>
-    </figure>
+    </div>
   );
 };
 
