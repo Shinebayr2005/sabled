@@ -12,6 +12,7 @@ import { useFloating } from "../../hooks/useFloating";
 import { usePresence } from "../../hooks/usePresence";
 import Calendar, { type CalendarProps } from "./Calendar";
 import type { SbSize } from "../../utils/props";
+import { inert } from "../../utils/inert";
 
 export type DatePickerVariant = "filled" | "faded" | "outlined" | "underlined" | "borderless";
 
@@ -288,7 +289,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
           <div
             ref={panelRef}
             data-state={presence.state}
-            inert={presence.state === "closed" || undefined}
+            inert={inert(presence.state === "closed")}
             data-side={side}
             role="dialog"
             aria-label={typeof label === "string" ? `Choose ${label.toLowerCase()}` : "Choose date"}

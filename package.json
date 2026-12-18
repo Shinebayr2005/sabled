@@ -24,6 +24,7 @@
     "format:check": "prettier --check .",
     "typecheck": "npm run typecheck -w sabled",
     "test": "npm run test -w sabled",
+    "test:react18": "node scripts/react18.mjs",
     "size": "npm run size -w sabled && node apps/docs/scripts/check-browser-size.mjs && node scripts/component-sizes.mjs",
     "size:update": "node scripts/component-sizes.mjs --update && prettier --write apps/docs/src/component-sizes.json packages/sabled/size-budgets.json",
     "changeset": "changeset",

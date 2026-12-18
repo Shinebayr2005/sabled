@@ -8,6 +8,7 @@ import { useControllable } from "../../hooks/useControllable";
 import { useDismiss } from "../../hooks/useDismiss";
 import { useFloating, type FloatingPlacement } from "../../hooks/useFloating";
 import { usePresence } from "../../hooks/usePresence";
+import { inert } from "../../utils/inert";
 
 export type DropdownPlacement = FloatingPlacement;
 export type DropdownSelectionMode = "none" | "single" | "multiple";
@@ -326,7 +327,7 @@ const Dropdown: React.FC<DropdownProps> = ({
             ref={menuRef}
             id={id}
             data-state={presence.state}
-            inert={presence.state === "closed" || undefined}
+            inert={inert(presence.state === "closed")}
             role="menu"
             tabIndex={-1}
             aria-label={ariaLabel}

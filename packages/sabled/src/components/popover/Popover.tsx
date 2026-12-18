@@ -8,6 +8,7 @@ import { useControllable } from "../../hooks/useControllable";
 import { useDismiss } from "../../hooks/useDismiss";
 import { useFloating, type FloatingPlacement } from "../../hooks/useFloating";
 import { usePresence } from "../../hooks/usePresence";
+import { inert } from "../../utils/inert";
 
 export type PopoverPlacement = FloatingPlacement;
 export type PopoverTrigger = "click" | "hover";
@@ -170,7 +171,7 @@ const Popover: React.FC<PopoverProps> = ({
             ref={panelRef}
             id={id}
             data-state={presence.state}
-            inert={presence.state === "closed" || undefined}
+            inert={inert(presence.state === "closed")}
             role="dialog"
             aria-labelledby={title ? titleId : undefined}
             aria-label={title ? undefined : ariaLabel}

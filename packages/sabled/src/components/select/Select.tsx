@@ -23,6 +23,7 @@ import { useFloating } from "../../hooks/useFloating";
 import { usePresence } from "../../hooks/usePresence";
 import { fieldClasses } from "../../utils/fieldStyles";
 import NativeSelect, { type NativeSelectProps } from "../native-select/NativeSelect";
+import { inert } from "../../utils/inert";
 
 export interface SelectOption {
   value: string | number;
@@ -646,7 +647,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
           <div
             ref={dropdownRef}
             data-state={presence.state}
-            inert={!isOpen || undefined}
+            inert={inert(!isOpen)}
             data-side={side}
             className={`sb sb-float z-[1050] flex flex-col bg-content1 border border-default-200 rounded-lg shadow-xl overflow-hidden ${dropdownClassName} ${classNames?.listbox ?? ""}`}
             style={{ ...getDropdownStyles(), ...styles?.listbox }}

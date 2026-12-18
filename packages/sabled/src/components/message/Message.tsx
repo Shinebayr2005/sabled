@@ -4,6 +4,7 @@ import "./styles.css";
 import { usePresence } from "../../hooks/usePresence";
 import React, { useEffect, useState, useRef } from "react";
 import { toLegacySize } from "../../utils/props";
+import { inert } from "../../utils/inert";
 
 /** Inner parts of Message that `classNames` can style. */
 export type MessageSlot = "base" | "icon" | "title" | "description" | "action" | "closeButton";
@@ -385,7 +386,7 @@ export const MessageView: React.FC<MessageProps & { leaving?: boolean }> = ({
     <div
       data-side={position.startsWith("top") ? "top" : "bottom"}
       data-state={presence.state}
-      inert={isExiting || undefined}
+      inert={inert(isExiting)}
       data-message-element
       data-message-id={id}
       className={`sb sb-float wrap-anywhere

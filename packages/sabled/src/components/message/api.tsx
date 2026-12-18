@@ -296,16 +296,20 @@ const message = (config: MessageConfig) => {
         );
       };
 
-      const render = () =>
+      const render = () => {
+        // `key` names the message for update(); spread into JSX it would be
+        // read as React's own key (a warning on React 18), so it stays out.
+        const { key: _key, ...view } = mergedConfig;
         root.render(
           <MessageView
-            {...mergedConfig}
+            {...view}
             leaving={dismissed}
             type={mergedConfig.type ?? "info"}
             id={id}
             onClose={dismissMessage}
           />,
         );
+      };
 
       // Track the message
       activeMessages.set(id, { root, wrapper, close: dismissMessage, render });

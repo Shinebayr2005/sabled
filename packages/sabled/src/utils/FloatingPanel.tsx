@@ -5,6 +5,7 @@ import { cx } from "./cx";
 import { useDismiss } from "../hooks/useDismiss";
 import { useFloating, type FloatingPlacement } from "../hooks/useFloating";
 import { usePresence } from "../hooks/usePresence";
+import { inert } from "./inert";
 
 export interface FloatingPanelProps extends React.HTMLAttributes<HTMLDivElement> {
   open: boolean;
@@ -58,7 +59,7 @@ export const FloatingPanel = forwardRef<HTMLDivElement, FloatingPanelProps>(
         <div
           ref={panel}
           data-state={presence.state}
-          inert={presence.state === "closed" || undefined}
+          inert={inert(presence.state === "closed")}
           data-side={side}
           className={cx(
             "sb sb-float z-[1000] overflow-hidden rounded-xl border border-default-200 bg-content1 text-small text-foreground shadow-large",

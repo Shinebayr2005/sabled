@@ -27,6 +27,8 @@ jobs:
         run: npm run typecheck
       - name: Test
         run: npm run test:coverage -w sabled
+      - name: Test on React 18.3, the oldest supported React
+        run: npm run test:react18
       - name: Build library
         run: npm run build
       - name: Bundle size

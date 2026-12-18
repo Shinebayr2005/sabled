@@ -5,6 +5,7 @@ import type {
   DropdownDivider,
   DropdownItem,
 } from "../components/dropdown/Dropdown";
+import { inert } from "./inert";
 
 const isAction = (i: DropdownItem | DropdownAction | DropdownDivider): i is DropdownAction =>
   !("type" in i);
@@ -152,7 +153,7 @@ export const MenuList = React.forwardRef<
   return (
     <div
       ref={box}
-      inert={rest["data-state"] === "closed" || undefined}
+      inert={inert(rest["data-state"] === "closed")}
       role="menu"
       tabIndex={-1}
       onKeyDown={onKeyDown}
