@@ -2,7 +2,7 @@
   "measured": "2026-12-18",
   "method": "Vite production build, React external, JS and CSS each Brotli-compressed, each library set up as its docs say.",
   "versions": {
-    "sabled": "0.9.21",
+    "sabled": "0.9.22",
     "antd": "6.7.4",
     "mantine": "9.9.1",
     "heroui": "3.2.9",

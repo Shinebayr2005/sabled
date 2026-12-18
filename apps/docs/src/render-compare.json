@@ -6,120 +6,120 @@
       "scenario": "button",
       "copies": 1000,
       "lib": "sabled",
-      "mount": 24.1,
-      "update": 11.1,
+      "mount": 25.8,
+      "update": 11.7,
       "nodes": 2
     },
     {
       "scenario": "input",
       "copies": 500,
       "lib": "sabled",
-      "mount": 19.6,
-      "update": 6.2,
+      "mount": 21.4,
+      "update": 6.4,
       "nodes": 3
     },
     {
       "scenario": "select",
       "copies": 200,
       "lib": "sabled",
-      "mount": 18.9,
-      "update": 4.9,
+      "mount": 20.1,
+      "update": 5.3,
       "nodes": 8
     },
     {
       "scenario": "button",
       "copies": 1000,
       "lib": "antd",
-      "mount": 79.5,
-      "update": 38,
+      "mount": 82.2,
+      "update": 42.3,
       "nodes": 2
     },
     {
       "scenario": "input",
       "copies": 500,
       "lib": "antd",
-      "mount": 50.4,
-      "update": 19.7,
+      "mount": 55.8,
+      "update": 21.5,
       "nodes": 1
     },
     {
       "scenario": "select",
       "copies": 200,
       "lib": "antd",
-      "mount": 82.9,
-      "update": 24.7,
+      "mount": 95,
+      "update": 27.2,
       "nodes": 8
     },
     {
       "scenario": "button",
       "copies": 1000,
       "lib": "mantine",
-      "mount": 46.4,
-      "update": 25.3,
+      "mount": 51.2,
+      "update": 27.5,
       "nodes": 3
     },
     {
       "scenario": "input",
       "copies": 500,
       "lib": "mantine",
-      "mount": 57.9,
-      "update": 17.1,
+      "mount": 64.1,
+      "update": 16.1,
       "nodes": 3
     },
     {
       "scenario": "select",
       "copies": 200,
       "lib": "mantine",
-      "mount": 204.3,
-      "update": 72,
+      "mount": 228.3,
+      "update": 85.4,
       "nodes": 7
     },
     {
       "scenario": "button",
       "copies": 1000,
       "lib": "heroui",
-      "mount": 56.7,
-      "update": 37.5,
+      "mount": 64.1,
+      "update": 46.9,
       "nodes": 1
     },
     {
       "scenario": "input",
       "copies": 500,
       "lib": "heroui",
-      "mount": 20.6,
-      "update": 6.8,
+      "mount": 19.6,
+      "update": 6,
       "nodes": 1
     },
     {
       "scenario": "select",
       "copies": 200,
       "lib": "heroui",
-      "mount": 146.9,
-      "update": 84.1,
+      "mount": 125.8,
+      "update": 76.5,
       "nodes": 20
     },
     {
       "scenario": "button",
       "copies": 1000,
       "lib": "mui",
-      "mount": 47,
-      "update": 33.7,
+      "mount": 43.2,
+      "update": 30.2,
       "nodes": 1
     },
     {
       "scenario": "input",
       "copies": 500,
       "lib": "mui",
-      "mount": 73.8,
-      "update": 37.8,
+      "mount": 63,
+      "update": 33.4,
       "nodes": 7
     },
     {
       "scenario": "select",
       "copies": 200,
       "lib": "mui",
-      "mount": 81.1,
-      "update": 27.3,
+      "mount": 64.6,
+      "update": 21.1,
       "nodes": 9
     }
   ]

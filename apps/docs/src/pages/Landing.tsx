@@ -23,6 +23,7 @@ import pkg from "sabled/package.json";
 import componentSizes from "../component-sizes.json";
 import compare from "../bundle-compare.json";
 import render from "../render-compare.json";
+import tables from "../table-compare.json";
 import { InstallPill } from "../components/Hero";
 import { primaryCta, componentPages } from "../landing";
 import { SabledMark } from "../brand/SabledMark";
@@ -598,6 +599,18 @@ const Compare = () => {
       values: update.get(name) ?? {},
     },
   ]);
+  const big = tables.rows.filter((r) => r.rows === 100000);
+  const tableRows = (
+    [
+      ["mount", tx("Mount, ms", "Mount, мс")],
+      ["sort", tx("Sort by ID, ms", "ID-гаар эрэмбэлэх, мс")],
+      ["page", tx("Next page, ms", "Дараагийн хуудас, мс")],
+      ["heapMB", tx("Memory, MB", "Санах ой, MB")],
+    ] as const
+  ).map(([key, name]) => ({
+    name,
+    values: Object.fromEntries(big.map((r) => [r.lib, r[key]])),
+  }));
   return (
     <div className="grid grid-cols-1 gap-10">
       <figure className="m-0">
@@ -623,6 +636,19 @@ const Compare = () => {
           )}
         </figcaption>
         <CompareTable head={tx("Render", "Render")} rows={times} unit={() => "{n}"} />
+      </figure>
+      <figure className="m-0">
+        <figcaption className="mb-4 text-sm text-ink-muted">
+          {tx(
+            "A data table over 100,000 rows, 50 a page, in each library's own paginated table (sabled DataTable, antd Table, MUI DataGrid; Mantine and HeroUI Table with Pagination). Memory is the JS heap the table adds after garbage collection.",
+            "100,000 мөртэй өгөгдлийн хүснэгт, хуудсанд 50 мөр, сан бүрийн өөрийн хуудаслалттай хүснэгтээр (sabled DataTable, antd Table, MUI DataGrid; Mantine, HeroUI нь Table болон Pagination). Санах ой нь garbage collection-ий дараа хүснэгтийн нэмсэн JS heap.",
+          )}
+        </figcaption>
+        <CompareTable
+          head={tx("100,000 rows", "100,000 мөр")}
+          rows={tableRows}
+          unit={() => "{n}"}
+        />
       </figure>
       <p className="-mt-6 text-xs text-ink-muted">
         {tx(

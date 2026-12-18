@@ -1,0 +1,141 @@
+{
+  "measured": "2026-12-18",
+  "method": "Fresh headless Chromium page per run, React production, 50 rows a page, median of 5 runs. Heap is after a forced GC, without the shared rows.",
+  "rows": [
+    {
+      "rows": 1000,
+      "lib": "sabled",
+      "mount": 18.3,
+      "sort": 4.7,
+      "page": 3.1,
+      "heapMB": 1,
+      "nodes": 349
+    },
+    {
+      "rows": 10000,
+      "lib": "sabled",
+      "mount": 17.7,
+      "sort": 5.4,
+      "page": 3.3,
+      "heapMB": 1,
+      "nodes": 349
+    },
+    {
+      "rows": 100000,
+      "lib": "sabled",
+      "mount": 18.3,
+      "sort": 14.9,
+      "page": 3.8,
+      "heapMB": 1.4,
+      "nodes": 349
+    },
+    {
+      "rows": 1000,
+      "lib": "antd",
+      "mount": 43,
+      "sort": 7.2,
+      "page": 7.2,
+      "heapMB": 3.5,
+      "nodes": 358
+    },
+    {
+      "rows": 10000,
+      "lib": "antd",
+      "mount": 42.6,
+      "sort": 8.7,
+      "page": 6.1,
+      "heapMB": 3.6,
+      "nodes": 358
+    },
+    {
+      "rows": 100000,
+      "lib": "antd",
+      "mount": 43,
+      "sort": 20.8,
+      "page": 5.6,
+      "heapMB": 4.3,
+      "nodes": 358
+    },
+    {
+      "rows": 1000,
+      "lib": "mantine",
+      "mount": 17.6,
+      "sort": 6,
+      "page": 4.6,
+      "heapMB": 1.3,
+      "nodes": 329
+    },
+    {
+      "rows": 10000,
+      "lib": "mantine",
+      "mount": 17.4,
+      "sort": 7.1,
+      "page": 4.5,
+      "heapMB": 1.3,
+      "nodes": 329
+    },
+    {
+      "rows": 100000,
+      "lib": "mantine",
+      "mount": 17.5,
+      "sort": 16.7,
+      "page": 4.4,
+      "heapMB": 1.7,
+      "nodes": 329
+    },
+    {
+      "rows": 1000,
+      "lib": "heroui",
+      "mount": 38.4,
+      "sort": 27.5,
+      "page": 22.7,
+      "heapMB": 9.2,
+      "nodes": 318
+    },
+    {
+      "rows": 10000,
+      "lib": "heroui",
+      "mount": 37.6,
+      "sort": 30.2,
+      "page": 23.5,
+      "heapMB": 9.2,
+      "nodes": 318
+    },
+    {
+      "rows": 100000,
+      "lib": "heroui",
+      "mount": 37.6,
+      "sort": 36.9,
+      "page": 21.9,
+      "heapMB": 9.6,
+      "nodes": 318
+    },
+    {
+      "rows": 1000,
+      "lib": "mui",
+      "mount": 40.6,
+      "sort": 6,
+      "page": 4.7,
+      "heapMB": 4.3,
+      "nodes": 223
+    },
+    {
+      "rows": 10000,
+      "lib": "mui",
+      "mount": 42,
+      "sort": 9.7,
+      "page": 4.3,
+      "heapMB": 5,
+      "nodes": 223
+    },
+    {
+      "rows": 100000,
+      "lib": "mui",
+      "mount": 48.8,
+      "sort": 41,
+      "page": 6.4,
+      "heapMB": 11.6,
+      "nodes": 223
+    }
+  ]
+}

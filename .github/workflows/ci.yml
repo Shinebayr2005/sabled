@@ -72,6 +72,8 @@ jobs:
           PLAYWRIGHT_JSON_OUTPUT_NAME: dist/release/browser.json
       - name: Mount generated examples and verify Button tree shaking
         run: npm run check:browser-examples
+      - name: Open and close floating components without leaks
+        run: npm run check:leaks
       - run: npm run check:release
       - uses: actions/upload-artifact@v4
         with:
