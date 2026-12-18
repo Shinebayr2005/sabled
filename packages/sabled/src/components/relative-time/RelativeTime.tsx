@@ -86,6 +86,9 @@ const RelativeTime = forwardRef<HTMLTimeElement, RelativeTimeProps>(
         className={cx("sb", className)}
         style={style}
         {...props}
+        // The server formats the date in its own time zone and locale, which
+        // can differ from the browser's; the effect switches to relative time.
+        suppressHydrationWarning
       >
         {/* the server renders the absolute date; the client switches to relative */}
         {!valid

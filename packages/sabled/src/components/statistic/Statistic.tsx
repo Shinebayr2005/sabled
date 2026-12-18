@@ -122,7 +122,14 @@ const Statistic = forwardRef<HTMLDivElement, StatisticProps>(
           ) : (
             <>
               {prefix && <span className="text-[0.7em] text-default-600">{prefix}</span>}
-              <span aria-label={num !== null && animate ? fmt.format(num) : undefined}>{text}</span>
+              {/* A Countdown's time and a number formatted in the server's locale
+                  can differ from the browser's first render; the next render fixes it. */}
+              <span
+                aria-label={num !== null && animate ? fmt.format(num) : undefined}
+                suppressHydrationWarning
+              >
+                {text}
+              </span>
               {suffix && (
                 <span className="text-[0.55em] font-medium text-default-600">{suffix}</span>
               )}

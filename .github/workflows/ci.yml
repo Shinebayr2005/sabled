@@ -72,6 +72,8 @@ jobs:
         run: npm run e2e
         env:
           PLAYWRIGHT_JSON_OUTPUT_NAME: dist/release/browser.json
+      - name: Hydrate every example from server HTML on React 19 and 18
+        run: npm run check:hydration
       - name: Mount generated examples and verify Button tree shaking
         run: npm run check:browser-examples
       - name: Open and close floating components without leaks

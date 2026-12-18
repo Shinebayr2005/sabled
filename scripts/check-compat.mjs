@@ -110,6 +110,9 @@ async function checkInteraction(cwd, next, staticOnly = false) {
       .getByText(next ? "Hello from Next.js" : "Saved!", { exact: true })
       .first()
       .waitFor({ timeout: 5000 });
+    // the home page's defaultOpen tooltip opens once the page has hydrated
+    if (next && new URL(next).pathname === "/")
+      await page.getByRole("tooltip").filter({ hasText: "Rendered after hydration" }).waitFor();
     if (await page.locator("style[data-sabled]").count()) {
       throw Error("Browser bundle injected runtime CSS");
     }

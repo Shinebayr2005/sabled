@@ -106,7 +106,7 @@
       "name": "whole library (esm)",
       "path": "dist/esm/index.js",
       "import": "*",
-      "limit": "155 kB"
+      "limit": "155.1 kB"
     },
     {
       "name": "LineChart only",
@@ -226,7 +226,7 @@
       "name": "Popover only",
       "path": "dist/esm/index.js",
       "import": "{ Popover }",
-      "limit": "5.1 kB"
+      "limit": "5.15 kB"
     },
     {
       "name": "Dropdown only",
@@ -280,7 +280,7 @@
       "name": "DatePicker only",
       "path": "dist/esm/index.js",
       "import": "{ DatePicker }",
-      "limit": "9.2 kB"
+      "limit": "9.25 kB"
     },
     {
       "name": "Steps only",

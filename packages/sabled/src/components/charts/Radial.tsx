@@ -24,9 +24,12 @@ export function RadarChart(props: RadarChartProps) {
     Number.isFinite(max) &&
     max > 0 &&
     items.every((s) => labels.every((_, i) => Number.isFinite(s.values[i]) && s.values[i] >= 0));
+  // Rounded to 1/100 px: Node and browsers can differ in the last digit of
+  // sin and cos, which would make server-rendered points mismatch on hydration.
+  const round = (v: number) => Math.round(v * 100) / 100;
   const point = (i: number, r: number) => [
-    250 + r * Math.sin((2 * Math.PI * i) / n),
-    160 - r * Math.cos((2 * Math.PI * i) / n),
+    round(250 + r * Math.sin((2 * Math.PI * i) / n)),
+    round(160 - r * Math.cos((2 * Math.PI * i) / n)),
   ];
   return (
     <Frame

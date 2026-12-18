@@ -36,6 +36,8 @@ if (!Object.keys(want).every(installed)) {
     { cwd: dir },
   );
 }
-run(["run", "test", "-w", "sabled", ...process.argv.slice(2)], {
-  env: { ...process.env, REACT: "18" },
-});
+// `--install` only installs, for other checks that use React 18 (check:hydration).
+if (!process.argv.includes("--install"))
+  run(["run", "test", "-w", "sabled", ...process.argv.slice(2)], {
+    env: { ...process.env, REACT: "18" },
+  });
