@@ -74,6 +74,8 @@ jobs:
         run: npm run check:browser-examples
       - name: Open and close floating components without leaks
         run: npm run check:leaks
+      - name: Keep re-renders per action within budget
+        run: npm run check:renders
       - run: npm run check:release
       - uses: actions/upload-artifact@v4
         with:

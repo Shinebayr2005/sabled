@@ -37,7 +37,8 @@
     "bench:table": "node apps/docs/scripts/bench-data-table.mjs",
     "bench:grouping": "node scripts/bench-grouping.mjs",
     "bench:compare": "npm install --prefix bench/compare --no-audit --no-fund --ignore-scripts && node bench/compare/bundle.mjs --json apps/docs/src/bundle-compare.json && node bench/compare/render.mjs --json apps/docs/src/render-compare.json && node bench/compare/table.mjs --json apps/docs/src/table-compare.json && prettier --write apps/docs/src/bundle-compare.json apps/docs/src/render-compare.json apps/docs/src/table-compare.json",
-    "check:leaks": "node scripts/check-leaks.mjs"
+    "check:leaks": "node scripts/check-leaks.mjs",
+    "check:renders": "node scripts/check-renders.mjs"
   },
   "engines": {
     "node": ">=20"

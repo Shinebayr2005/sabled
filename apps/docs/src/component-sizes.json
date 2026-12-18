@@ -353,10 +353,10 @@
     },
     {
       "name": "DataTable",
-      "js": 11496,
+      "js": 11764,
       "css": 6249,
-      "total": 17745,
-      "budget": 18400
+      "total": 18013,
+      "budget": 18700
     },
     {
       "name": "DatePicker",
@@ -1144,10 +1144,10 @@
     },
     {
       "name": "Table",
-      "js": 3942,
+      "js": 4182,
       "css": 3984,
-      "total": 7926,
-      "budget": 8300
+      "total": 8166,
+      "budget": 8550
     },
     {
       "name": "Tabs",

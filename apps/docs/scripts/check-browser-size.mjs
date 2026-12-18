@@ -12,8 +12,8 @@ if (!sheet.length || sheet.length > 210000 || compressed > 23500) process.exitCo
 for (const [name, limit] of [
   ["Button", 5500],
   ["Select", 13500],
-  ["DataTable", 17500],
-  ["Form, Input, Select, Button, DataTable, Modal", 27500],
+  ["DataTable", 18000],
+  ["Form, Input, Select, Button, DataTable, Modal", 28000],
   ["*", 155000],
 ]) {
   const entry = "sabled-size.js";

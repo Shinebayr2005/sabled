@@ -106,7 +106,7 @@
       "name": "whole library (esm)",
       "path": "dist/esm/index.js",
       "import": "*",
-      "limit": "154.55 kB"
+      "limit": "154.8 kB"
     },
     {
       "name": "LineChart only",
@@ -274,7 +274,7 @@
       "name": "Table only",
       "path": "dist/esm/index.js",
       "import": "{ Table }",
-      "limit": "7.95 kB"
+      "limit": "8.2 kB"
     },
     {
       "name": "DatePicker only",
@@ -345,7 +345,7 @@
     {
       "name": "cjs bundle",
       "path": "dist/index.cjs.js",
-      "limit": "153.9 kB"
+      "limit": "154.2 kB"
     },
     {
       "name": "sabled/hooks (all)",

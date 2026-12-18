@@ -1,9 +1,10 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React, { useEffect, useId, useMemo, useRef, useState } from "react";
+import React, { memo, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import Checkbox from "../checkbox/Checkbox";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
+import { useLatest } from "../../hooks/useLatest";
 
 export type SortDirection = "ascending" | "descending";
 
@@ -107,6 +108,129 @@ const SortIcon = ({ direction }: { direction?: SortDirection }) => (
   </svg>
 );
 
+const cellValue = <T,>(row: T, col: TableColumn<T>) =>
+  (row as Record<string, unknown>)[(col.dataIndex as string) ?? col.key];
+
+interface TableRowProps<T> {
+  row: T;
+  index: number;
+  rowKey: string;
+  label: string;
+  selectionMode: "none" | "single" | "multiple";
+  selected: boolean;
+  disabled: boolean;
+  interactive: boolean;
+  actionable: boolean;
+  groupName: string;
+  columns: TableColumn<T>[];
+  cellStyles: React.CSSProperties[];
+  cellPad: string;
+  striped: boolean;
+  classNames?: Partial<Record<TableSlot, string>>;
+  styles?: Partial<Record<TableSlot, React.CSSProperties>>;
+  onToggle: (key: string) => void;
+  onAction: (key: string, row: T) => void;
+}
+
+// One body row. Memoized so selecting a row re-renders only that row; a new
+// `columns` array (for example from a render that reads outside state)
+// re-renders them all.
+const TableRow = memo(function TableRow<T>({
+  row,
+  index,
+  rowKey,
+  label,
+  selectionMode,
+  selected,
+  disabled,
+  interactive,
+  actionable,
+  groupName,
+  columns,
+  cellStyles,
+  cellPad,
+  striped,
+  classNames,
+  styles,
+  onToggle,
+  onAction,
+}: TableRowProps<T>) {
+  return (
+    <tr
+      aria-selected={selectionMode !== "none" ? selected : undefined}
+      aria-disabled={disabled || undefined}
+      onClick={(e) => {
+        // clicks on the row's own controls (links, buttons) do their own thing
+        const t = e.target as HTMLElement;
+        if (t.closest("a, button, input, select, textarea, [role=button]")) return;
+        if (selectionMode !== "none") onToggle(rowKey);
+        else onAction(rowKey, row);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" && e.target === e.currentTarget) onAction(rowKey, row);
+      }}
+      tabIndex={actionable ? 0 : undefined}
+      className={cx(
+        "border-t border-default-100 transition-colors first:border-t-0",
+        "focus-visible:outline-2 focus-visible:outline-focus focus-visible:-outline-offset-2",
+        striped && "even:bg-default-50",
+        selected ? "bg-primary/10" : interactive && "cursor-pointer hover:bg-default-50",
+        disabled && "opacity-50",
+        classNames?.tr,
+      )}
+      style={styles?.tr}
+    >
+      {selectionMode !== "none" && (
+        <td className={cx("w-10", cellPad)}>
+          {selectionMode === "single" ? (
+            <input
+              type="radio"
+              name={groupName}
+              aria-label={`Select ${label}`}
+              checked={selected}
+              disabled={disabled}
+              onChange={() => onToggle(rowKey)}
+              onClick={(e) => {
+                // a second click on the selected radio clears it
+                if (selected) {
+                  e.preventDefault();
+                  onToggle(rowKey);
+                }
+              }}
+              className="m-0 block size-4 cursor-pointer appearance-none rounded-full border-2 border-default-300 bg-transparent transition-[border-width,border-color] duration-150 hover:border-default-400 checked:border-[5px] checked:border-primary checked:hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed"
+            />
+          ) : (
+            <Checkbox
+              size="sm"
+              aria-label={`Select ${label}`}
+              checked={selected}
+              disabled={disabled}
+              onChange={() => onToggle(rowKey)}
+            />
+          )}
+        </td>
+      )}
+      {columns.map((col, column) => (
+        <td
+          key={col.key}
+          data-column-label={typeof col.title === "string" ? col.title : undefined}
+          style={cellStyles[column]}
+          className={cx(
+            "text-foreground",
+            cellPad,
+            alignClass[col.align ?? "start"],
+            classNames?.td,
+          )}
+        >
+          {col.render
+            ? col.render(row, index)
+            : (cellValue(row, col) as React.ReactNode)?.toString?.()}
+        </td>
+      ))}
+    </tr>
+  );
+}) as <T>(props: TableRowProps<T>) => React.ReactElement;
+
 /** Rows of data in columns, with sorting, row selection and loading and empty states. */
 function Table<T extends object>({
   columns,
@@ -192,6 +316,13 @@ function Table<T extends object>({
     if (selectionMode === "single") setSelected(selectedSet.has(key) ? [] : [key]);
     else setSelected(selectedSet.has(key) ? selected.filter((k) => k !== key) : [...selected, key]);
   };
+  // Rows are memoized: give them callbacks that never change identity.
+  const latest = useLatest({ toggleRow, onRowAction });
+  const onToggle = useCallback((key: string) => latest.current.toggleRow(key), [latest]);
+  const onAction = useCallback(
+    (key: string, row: T) => latest.current.onRowAction?.(key, row),
+    [latest],
+  );
   const toggleAll = () => {
     const enabledSet = new Set(enabledKeys);
     setSelected(
@@ -217,7 +348,13 @@ function Table<T extends object>({
       : {}),
   });
   // All cells in a column share geometry, including sticky positioning.
-  const cellStyles = columns.map((col) => ({ ...columnStyle(col), ...styles?.td }));
+  const tdStyle = styles?.td;
+  const cellStyles = useMemo(
+    () => columns.map((col) => ({ ...columnStyle(col), ...tdStyle })),
+    // columnStyle only reads columns
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [columns, tdStyle],
+  );
   const cellPad = isCompact ? "px-3 py-1.5" : "px-4 py-3";
   const colCount = columns.length + (selectable ? 1 : 0);
   const rowLabel = (row: T, key: string) => {
@@ -368,86 +505,29 @@ function Table<T extends object>({
             ) : (
               rows.map((row, i) => {
                 const key = keys[i];
-                const isSelected = selectedSet.has(key);
                 const isDisabled = disabled.has(key);
-                const interactive = (selectable && !isDisabled) || !!onRowAction;
                 return (
-                  <tr
+                  <TableRow
                     key={key}
-                    aria-selected={selectable ? isSelected : undefined}
-                    aria-disabled={isDisabled || undefined}
-                    onClick={(e) => {
-                      // clicks on the row's own controls (links, buttons) do their own thing
-                      const t = e.target as HTMLElement;
-                      if (t.closest("a, button, input, select, textarea, [role=button]")) return;
-                      if (selectable) toggleRow(key);
-                      else onRowAction?.(key, row);
-                    }}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" && e.target === e.currentTarget)
-                        onRowAction?.(key, row);
-                    }}
-                    tabIndex={onRowAction ? 0 : undefined}
-                    className={cx(
-                      "border-t border-default-100 transition-colors first:border-t-0",
-                      "focus-visible:outline-2 focus-visible:outline-focus focus-visible:-outline-offset-2",
-                      isStriped && "even:bg-default-50",
-                      isSelected
-                        ? "bg-primary/10"
-                        : interactive && "cursor-pointer hover:bg-default-50",
-                      isDisabled && "opacity-50",
-                      classNames?.tr,
-                    )}
-                    style={styles?.tr}
-                  >
-                    {selectable && (
-                      <td className={cx("w-10", cellPad)}>
-                        {selectionMode === "single" ? (
-                          <input
-                            type="radio"
-                            name={groupName}
-                            aria-label={`Select ${rowLabel(row, key)}`}
-                            checked={isSelected}
-                            disabled={isDisabled}
-                            onChange={() => toggleRow(key)}
-                            onClick={(e) => {
-                              // a second click on the selected radio clears it
-                              if (isSelected) {
-                                e.preventDefault();
-                                toggleRow(key);
-                              }
-                            }}
-                            className="m-0 block size-4 cursor-pointer appearance-none rounded-full border-2 border-default-300 bg-transparent transition-[border-width,border-color] duration-150 hover:border-default-400 checked:border-[5px] checked:border-primary checked:hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed"
-                          />
-                        ) : (
-                          <Checkbox
-                            size="sm"
-                            aria-label={`Select ${rowLabel(row, key)}`}
-                            checked={isSelected}
-                            disabled={isDisabled}
-                            onChange={() => toggleRow(key)}
-                          />
-                        )}
-                      </td>
-                    )}
-                    {columns.map((col, index) => (
-                      <td
-                        key={col.key}
-                        data-column-label={typeof col.title === "string" ? col.title : undefined}
-                        style={cellStyles[index]}
-                        className={cx(
-                          "text-foreground",
-                          cellPad,
-                          alignClass[col.align ?? "start"],
-                          classNames?.td,
-                        )}
-                      >
-                        {col.render
-                          ? col.render(row, i)
-                          : (valueOf(row, col) as React.ReactNode)?.toString?.()}
-                      </td>
-                    ))}
-                  </tr>
+                    row={row}
+                    index={i}
+                    rowKey={key}
+                    label={rowLabel(row, key)}
+                    selectionMode={selectionMode}
+                    selected={selectedSet.has(key)}
+                    disabled={isDisabled}
+                    interactive={(selectable && !isDisabled) || !!onRowAction}
+                    actionable={!!onRowAction}
+                    groupName={groupName}
+                    columns={columns}
+                    cellStyles={cellStyles}
+                    cellPad={cellPad}
+                    striped={isStriped}
+                    classNames={classNames}
+                    styles={styles}
+                    onToggle={onToggle}
+                    onAction={onAction}
+                  />
                 );
               })
             )}

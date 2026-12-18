@@ -289,6 +289,31 @@ const names = () =>
     .map((r) => within(r).getAllByRole("cell").slice(-3)[0].textContent);
 
 describe("Table", () => {
+  it("passes the row index to render and re-renders only the row whose selection changed", () => {
+    const seen: Array<[string, number]> = [];
+    const watched: TableColumn<Person>[] = [
+      {
+        key: "name",
+        title: "Name",
+        render: (row, index) => {
+          seen.push([row.name, index]);
+          return row.name;
+        },
+      },
+    ];
+    render(<Table aria-label="People" columns={watched} data={people} selectionMode="multiple" />);
+    expect(seen).toEqual([
+      ["Grace", 0],
+      ["Ada", 1],
+      ["Alan", 2],
+    ]);
+    seen.length = 0;
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select Ada" }));
+    expect(seen).toEqual([["Ada", 1]]);
+    expect(screen.getByRole("checkbox", { name: "Select Ada" })).toBeChecked();
+    expect(screen.getByRole("checkbox", { name: "Select all rows" })).toBePartiallyChecked();
+  });
+
   it("renders a named table and passes axe", async () => {
     render(<Table aria-label="People" columns={columns} data={people} />);
     expect(screen.getByRole("table", { name: "People" })).toBeInTheDocument();

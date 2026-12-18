@@ -94,17 +94,20 @@ export default function DataTable<T extends object>({
 }: DataTableProps<T>) {
   const [layout, update] = useControllable(columnLayout, defaultColumnLayout, onColumnLayoutChange);
   const [selected, select] = useControllable(selectedKeys, defaultSelectedKeys, onSelectionChange);
-  const visible = columns.filter((col) => !layout.hidden?.includes(col.key));
-  const shown = (visible.length ? visible : columns.slice(0, 1))
-    .map((col) => {
-      const width = layout.widths?.[col.key];
-      return {
-        ...col,
-        width: width !== undefined && Number.isFinite(width) ? Math.max(48, width) : col.width,
-        pinned: layout.pinned !== undefined ? col.key === layout.pinned : col.pinned,
-      };
-    })
-    .sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned));
+  // A stable array lets Table skip rows whose data did not change.
+  const shown = useMemo(() => {
+    const visible = columns.filter((col) => !layout.hidden?.includes(col.key));
+    return (visible.length ? visible : columns.slice(0, 1))
+      .map((col) => {
+        const width = layout.widths?.[col.key];
+        return {
+          ...col,
+          width: width !== undefined && Number.isFinite(width) ? Math.max(48, width) : col.width,
+          pinned: layout.pinned !== undefined ? col.key === layout.pinned : col.pinned,
+        };
+      })
+      .sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned));
+  }, [columns, layout]);
   const [filter, setFilter] = useState("");
   const [page, setPage] = useState(1);
   const [sort, setSort] = useState(defaultSortDescriptor);
