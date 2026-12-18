@@ -7,6 +7,7 @@ import external from "rollup-plugin-peer-deps-external";
 import tailwindcss from "@tailwindcss/postcss";
 import autoprefixer from "autoprefixer";
 import slim from "./scripts/postcss-slim.mjs";
+import hostLayer from "./scripts/postcss-host-layer.mjs";
 import { fileURLToPath } from "node:url";
 
 const injectStyle = fileURLToPath(new URL("./src/utils/injectStyle.ts", import.meta.url))
@@ -29,7 +30,7 @@ const css = () =>
 injectStyle(${cssVariable});`,
     // cssnano's calc pass cannot parse Tailwind v4's calc(infinity * 1px)
     minimize: { preset: ["default", { calc: false }] },
-    plugins: [tailwindcss, slim, autoprefixer],
+    plugins: [tailwindcss, slim, autoprefixer, hostLayer],
   });
 
 // Terser drops unknown directives, so add "use client" after minifying.

@@ -6,6 +6,7 @@ import tailwindcss from "@tailwindcss/postcss";
 import autoprefixer from "autoprefixer";
 import cssnano from "cssnano";
 import slim from "./postcss-slim.mjs";
+import hostLayer from "./postcss-host-layer.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const src = join(root, "src");
@@ -26,6 +27,7 @@ const processor = postcss([
   tailwindcss,
   slim,
   autoprefixer,
+  hostLayer,
   cssnano({ preset: ["default", { calc: false }] }),
 ]);
 
@@ -43,6 +45,8 @@ const sheets = [];
 // Keep the final occurrence in cascade order. Never move a rule across
 // layers, media queries, or other conditional contexts.
 const utilities = new Map();
+// Layer order statements are identical in every sheet: the first one is enough.
+const statements = new Set();
 for (const file of files) {
   const result = await processor.process(readFileSync(file, "utf8"), { from: file });
   // Each component must work in isolation, before cross-file deduplication.
@@ -57,8 +61,18 @@ for (const file of files) {
     if (previous === definition) rule.remove();
     else properties.set(rule.params, definition);
   });
+  for (const node of [...result.root.nodes]) {
+    if (node.type !== "atrule" || node.name !== "layer" || node.nodes) continue;
+    if (statements.has(node.params)) node.remove();
+    else statements.add(node.params);
+  }
   for (const layer of result.root.nodes) {
-    if (layer.type !== "atrule" || layer.name !== "layer" || layer.params !== "utilities") continue;
+    if (
+      layer.type !== "atrule" ||
+      layer.name !== "layer" ||
+      layer.params !== "components.utilities"
+    )
+      continue;
     for (const rule of [...(layer.nodes ?? [])]) {
       if (rule.type !== "rule") continue;
       const key = rule.toString();

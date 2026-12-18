@@ -106,7 +106,7 @@
       "name": "whole library (esm)",
       "path": "dist/esm/index.js",
       "import": "*",
-      "limit": "154.8 kB"
+      "limit": "154.9 kB"
     },
     {
       "name": "LineChart only",
@@ -124,13 +124,13 @@
       "name": "ScatterChart only",
       "path": "dist/esm/index.js",
       "import": "{ ScatterChart }",
-      "limit": "6.75 kB"
+      "limit": "6.85 kB"
     },
     {
       "name": "RadarChart only",
       "path": "dist/esm/index.js",
       "import": "{ RadarChart }",
-      "limit": "6.5 kB"
+      "limit": "6.6 kB"
     },
     {
       "name": "Heatmap only",
@@ -148,7 +148,7 @@
       "name": "GaugeChart only",
       "path": "dist/esm/index.js",
       "import": "{ GaugeChart }",
-      "limit": "6.1 kB"
+      "limit": "6.2 kB"
     },
     {
       "name": "exportChart only",
@@ -178,7 +178,7 @@
       "name": "Chip only",
       "path": "dist/esm/index.js",
       "import": "{ Chip }",
-      "limit": "3.8 kB"
+      "limit": "3.9 kB"
     },
     {
       "name": "Alert only",
@@ -190,7 +190,7 @@
       "name": "Divider only",
       "path": "dist/esm/index.js",
       "import": "{ Divider }",
-      "limit": "2.85 kB"
+      "limit": "2.95 kB"
     },
     {
       "name": "Skeleton only",
@@ -220,7 +220,7 @@
       "name": "Pagination only",
       "path": "dist/esm/index.js",
       "import": "{ Pagination }",
-      "limit": "4.8 kB"
+      "limit": "4.9 kB"
     },
     {
       "name": "Popover only",
@@ -286,7 +286,7 @@
       "name": "Steps only",
       "path": "dist/esm/index.js",
       "import": "{ Steps }",
-      "limit": "4.75 kB"
+      "limit": "4.85 kB"
     },
     {
       "name": "Tree only",
@@ -316,7 +316,7 @@
       "name": "Stack only",
       "path": "dist/esm/index.js",
       "import": "{ Stack }",
-      "limit": "2.65 kB"
+      "limit": "2.75 kB"
     },
     {
       "name": "Grid only",
@@ -328,7 +328,7 @@
       "name": "Text only",
       "path": "dist/esm/index.js",
       "import": "{ Text }",
-      "limit": "4.55 kB"
+      "limit": "4.65 kB"
     },
     {
       "name": "Splitter only",
@@ -345,7 +345,7 @@
     {
       "name": "cjs bundle",
       "path": "dist/index.cjs.js",
-      "limit": "154.2 kB"
+      "limit": "154.5 kB"
     },
     {
       "name": "sabled/hooks (all)",
