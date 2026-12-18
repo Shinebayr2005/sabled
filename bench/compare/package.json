@@ -1,0 +1,18 @@
+{
+  "name": "sabled-bench-compare",
+  "private": true,
+  "type": "module",
+  "description": "Installs the libraries sabled is compared with. Kept out of the workspaces so their dependencies never reach the library.",
+  "dependencies": {
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@heroui/react": "3.2.9",
+    "@heroui/styles": "3.2.9",
+    "@mantine/core": "9.9.1",
+    "@mantine/hooks": "9.9.1",
+    "@mui/material": "9.6.0",
+    "antd": "6.7.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

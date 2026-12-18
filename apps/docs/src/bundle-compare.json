@@ -1,0 +1,188 @@
+{
+  "measured": "2026-12-18",
+  "method": "Vite production build, React external, JS and CSS each Brotli-compressed, each library set up as its docs say.",
+  "versions": {
+    "sabled": "0.9.21",
+    "antd": "6.7.4",
+    "mantine": "9.9.1",
+    "heroui": "3.2.9",
+    "mui": "9.6.0"
+  },
+  "rows": [
+    {
+      "set": "Button",
+      "lib": "sabled",
+      "js": 1984,
+      "css": 3427,
+      "total": 5411
+    },
+    {
+      "set": "Button",
+      "lib": "antd",
+      "js": 54506,
+      "css": 0,
+      "total": 54506
+    },
+    {
+      "set": "Button",
+      "lib": "mantine",
+      "js": 13843,
+      "css": 32283,
+      "total": 46126
+    },
+    {
+      "set": "Button",
+      "lib": "heroui",
+      "js": 27632,
+      "css": 32151,
+      "total": 59783
+    },
+    {
+      "set": "Button",
+      "lib": "mui",
+      "js": 33385,
+      "css": 0,
+      "total": 33385
+    },
+    {
+      "set": "Select",
+      "lib": "sabled",
+      "js": 9306,
+      "css": 4078,
+      "total": 13384
+    },
+    {
+      "set": "Select",
+      "lib": "antd",
+      "js": 77892,
+      "css": 0,
+      "total": 77892
+    },
+    {
+      "set": "Select",
+      "lib": "mantine",
+      "js": 42645,
+      "css": 32283,
+      "total": 74928
+    },
+    {
+      "set": "Select",
+      "lib": "heroui",
+      "js": 66777,
+      "css": 32151,
+      "total": 98928
+    },
+    {
+      "set": "Select",
+      "lib": "mui",
+      "js": 52201,
+      "css": 0,
+      "total": 52201
+    },
+    {
+      "set": "Modal",
+      "lib": "sabled",
+      "js": 2488,
+      "css": 3289,
+      "total": 5777
+    },
+    {
+      "set": "Modal",
+      "lib": "antd",
+      "js": 69852,
+      "css": 0,
+      "total": 69852
+    },
+    {
+      "set": "Modal",
+      "lib": "mantine",
+      "js": 26592,
+      "css": 32283,
+      "total": 58875
+    },
+    {
+      "set": "Modal",
+      "lib": "heroui",
+      "js": 42361,
+      "css": 32151,
+      "total": 74512
+    },
+    {
+      "set": "Modal",
+      "lib": "mui",
+      "js": 32913,
+      "css": 0,
+      "total": 32913
+    },
+    {
+      "set": "Form page",
+      "lib": "sabled",
+      "js": 19271,
+      "css": 7909,
+      "total": 27180
+    },
+    {
+      "set": "Form page",
+      "lib": "antd",
+      "js": 185097,
+      "css": 0,
+      "total": 185097
+    },
+    {
+      "set": "Form page",
+      "lib": "mantine",
+      "js": 50453,
+      "css": 32283,
+      "total": 82736
+    },
+    {
+      "set": "Form page",
+      "lib": "heroui",
+      "js": 93609,
+      "css": 32151,
+      "total": 125760
+    },
+    {
+      "set": "Form page",
+      "lib": "mui",
+      "js": 57850,
+      "css": 0,
+      "total": 57850
+    },
+    {
+      "set": "Whole library",
+      "lib": "sabled",
+      "js": 123230,
+      "css": 31299,
+      "total": 154529
+    },
+    {
+      "set": "Whole library",
+      "lib": "antd",
+      "js": 381163,
+      "css": 0,
+      "total": 381163
+    },
+    {
+      "set": "Whole library",
+      "lib": "mantine",
+      "js": 184262,
+      "css": 32283,
+      "total": 216545
+    },
+    {
+      "set": "Whole library",
+      "lib": "heroui",
+      "js": 249380,
+      "css": 32151,
+      "total": 281531
+    },
+    {
+      "set": "Whole library",
+      "lib": "mui",
+      "js": 141519,
+      "css": 0,
+      "total": 141519
+    }
+  ]
+}

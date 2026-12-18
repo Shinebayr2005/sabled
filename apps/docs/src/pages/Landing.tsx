@@ -20,6 +20,7 @@ import {
   setTheme,
 } from "sabled";
 import pkg from "sabled/package.json";
+import compare from "../bundle-compare.json";
 import { InstallPill } from "../components/Hero";
 import { primaryCta, componentPages } from "../landing";
 import { SabledMark } from "../brand/SabledMark";
@@ -451,8 +452,96 @@ const BundleSize = () => {
             ))}
           </ul>
         </Reveal>
+        <Reveal className="lg:col-span-2">
+          <Compare />
+        </Reveal>
       </div>
     </section>
+  );
+};
+
+const LIBS = [
+  ["sabled", "sabled"],
+  ["antd", "antd"],
+  ["mantine", "Mantine"],
+  ["heroui", "HeroUI"],
+  ["mui", "MUI"],
+] as const;
+const SETS = [...new Set(compare.rows.map((r) => r.set))];
+const kb = (bytes: number) => (bytes / 1000).toFixed(1);
+
+const Compare = () => {
+  const tx = useTx();
+  const label: Record<string, string> = {
+    Button: "Button",
+    Select: "Select",
+    Modal: "Modal",
+    "Form page": tx("Form page", "Форм хуудас"),
+    "Whole library": tx("Whole library", "Бүх сан"),
+  };
+  const cell = (set: string, lib: string) =>
+    compare.rows.find((r) => r.set === set && r.lib === lib);
+  return (
+    <figure className="m-0">
+      <figcaption className="mb-4 text-sm text-ink-muted">
+        {tx(
+          "The same job in each library, in kB after Brotli (JS + CSS, React excluded). Each library is set up the way its docs say.",
+          "Ижил ажлыг сан бүрээр хийхэд гарах хэмжээ, Brotli-гаар шахсны дараах kB (JS + CSS, React-ийг хассан). Сан бүрийг өөрийнх нь docs-д заасан тохиргоогоор суулгасан.",
+        )}
+      </figcaption>
+      <div className="overflow-x-auto rounded-xl border border-line bg-panel">
+        <table className="w-full min-w-[34rem] border-collapse text-sm">
+          <thead>
+            <tr className="border-b border-line text-left">
+              <th scope="col" className="px-4 py-3 font-medium text-ink-muted">
+                {tx("Import", "Импорт")}
+              </th>
+              {LIBS.map(([id, name]) => (
+                <th
+                  key={id}
+                  scope="col"
+                  className={`px-4 py-3 text-right font-medium ${id === "sabled" ? "text-ink" : "text-ink-muted"}`}
+                >
+                  {name}
+                  <span className="block font-mono text-xs font-normal text-ink-muted">
+                    {compare.versions[id]}
+                  </span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {SETS.map((set) => {
+              const best = Math.min(...LIBS.map(([id]) => cell(set, id)?.total ?? Infinity));
+              return (
+                <tr key={set} className="border-b border-line last:border-0">
+                  <th scope="row" className="px-4 py-3 text-left font-medium text-ink">
+                    {label[set] ?? set}
+                  </th>
+                  {LIBS.map(([id]) => {
+                    const r = cell(set, id);
+                    return (
+                      <td
+                        key={id}
+                        className={`px-4 py-3 text-right font-mono tabular-nums ${r?.total === best ? "font-semibold text-ink" : "text-ink-muted"}`}
+                      >
+                        {r ? kb(r.total) : "–"}
+                      </td>
+                    );
+                  })}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-3 text-xs text-ink-muted">
+        {tx(
+          `Measured ${compare.measured} with npm run bench:compare. The smallest in each row is bold. antd and MUI keep styles inside their JS; Mantine and HeroUI load their full stylesheet.`,
+          `${compare.measured}-нд npm run bench:compare-аар хэмжсэн. Мөр бүрийн хамгийн бага нь тод. antd, MUI загвараа JS дотроо агуулдаг; Mantine, HeroUI бүтэн stylesheet-ээ ачаалдаг.`,
+        )}
+      </p>
+    </figure>
   );
 };
 
