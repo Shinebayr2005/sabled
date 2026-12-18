@@ -239,24 +239,29 @@ export default function HeroField({ area }: { area: RefObject<HTMLElement | null
       // so each group is the first free ring plus later rings around the same
       // point that keep the band unbroken.
       const taken = new Uint8Array(rings.length);
+      // Keep the work per frame bounded however fast the clicks come: with
+      // many rings, nearby centres merge more loosely and only every n-th
+      // ring draws its crest (about 40 crests and 16 bands at most).
+      const near = MERGE_PX * 2 * Math.max(1, rings.length / 16);
+      const every = Math.ceil(rings.length / 40);
       for (let i = 0; i < rings.length; i++) {
         if (taken[i]) continue;
         const first = rings[i];
         const c = `circle at ${first.x}px ${first.y}px`;
         let inner = first.r;
-        glowL.push(crest(c, first.r));
+        if (i % every === 0) glowL.push(crest(c, first.r));
         for (let j = i + 1; j < rings.length; j++) {
           const ring = rings[j];
           if (
             taken[j] ||
-            Math.abs(ring.x - first.x) > MERGE_PX * 2 ||
-            Math.abs(ring.y - first.y) > MERGE_PX * 2 ||
+            Math.abs(ring.x - first.x) > near ||
+            Math.abs(ring.y - first.y) > near ||
             inner - ring.r > trail * 0.5
           )
             continue;
           taken[j] = 1;
           inner = ring.r;
-          glowL.push(crest(c, ring.r));
+          if (j % every === 0) glowL.push(crest(c, ring.r));
         }
         const outer = first.r;
         glowL.push(
