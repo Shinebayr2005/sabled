@@ -165,7 +165,7 @@
   "Called with the selected key.": "Сонгосон key-ээр дуудагдана.",
   "Called with the shown month.": "Харагдаж буй сараар дуудагдана.",
   "Called with the typed text.": "Бичсэн текстээр дуудагдана.",
-  "Called with the values once everything is valid. Return a promise to show\nsubmit buttons as loading until it settles.": "Бүх зүйл хүчинтэй болоход утгуудаар дуудагдана. Promise буцаавал дуустал submit товчнууд ачаалж буй харагдана.",
+  "Called with the values once everything is valid. Return a promise to show\nsubmit buttons as loading until it settles. Further submits are ignored\nuntil then; a rejected promise unlocks the form for a retry.": "Бүх зүйл хүчинтэй болоход утгуудаар дуудагдана. Promise буцаавал дуустал submit товчнууд ачаалж буй харагдана. Тэр хүртэл дахин илгээхийг үл тооно; reject болсон promise формыг дахин оролдоход нээнэ.",
   "Caption in the viewer.": "Үзэгч дэх тайлбар.",
   "Card content: a profile, a link preview.": "Card-ийн агуулга: профайл, холбоосын урьдчилсан харагдац.",
   "Centre content.": "Голын агуулга.",

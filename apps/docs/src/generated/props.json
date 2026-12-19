@@ -6969,7 +6969,7 @@
       "name": "onSubmit",
       "type": "(values: FormValues, event: FormEvent<HTMLFormElement>) => unknown",
       "required": false,
-      "description": "Called with the values once everything is valid. Return a promise to show\nsubmit buttons as loading until it settles."
+      "description": "Called with the values once everything is valid. Return a promise to show\nsubmit buttons as loading until it settles. Further submits are ignored\nuntil then; a rejected promise unlocks the form for a retry."
     },
     {
       "name": "validate",
