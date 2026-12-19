@@ -1,4 +1,4 @@
-import AxeBuilder from "@axe-core/playwright";
+import AxeBuilder from "./axe";
 import { expect, test } from "@playwright/test";
 import { openDocs } from "./helpers";
 
@@ -24,10 +24,13 @@ test("desktop docs show both navigation columns", async ({ page }) => {
   await expect(page.locator('aside[aria-label="On this page"] a').first()).toBeVisible();
 });
 
-test("skip link moves focus into the page", async ({ page }) => {
+test("skip link moves focus into the page", async ({ page, browserName }) => {
   await openDocs(page, "input");
-  await page.keyboard.press("Tab");
-  await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+  const skip = page.getByRole("link", { name: "Skip to content" });
+  // WebKit leaves links out of the Tab order by default (Safari's setting)
+  if (browserName === "webkit") await skip.focus();
+  else await page.keyboard.press("Tab");
+  await expect(skip).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("main#content")).toBeFocused();
 });

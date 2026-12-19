@@ -33,7 +33,8 @@ export default defineConfig({
       // Concurrent cold Firefox launches consumed 28.5s of the 30s test budget.
       workers: browserName === "firefox" ? 2 : undefined,
       use: { browserName },
-      testMatch: /(carousel|charts|patch|keyboard|tour)\.spec\.ts$/,
+      // Chromium only: pixel baselines, heap metrics over CDP; phones have their own projects
+      testIgnore: /(heap|mobile|visual)\.spec\.ts$/,
     })),
     // Phones: touch, a mobile viewport and user agent, and isMobile (which
     // sets the layout viewport from <meta name="viewport">, as phones do).

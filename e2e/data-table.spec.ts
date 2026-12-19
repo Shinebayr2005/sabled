@@ -1,5 +1,6 @@
+import { pixels } from "./pixels";
 import { expect, test } from "@playwright/test";
-import AxeBuilder from "@axe-core/playwright";
+import AxeBuilder from "./axe";
 
 for (const touch of [false, true]) {
   test.describe(touch ? "touch" : "keyboard", () => {
@@ -30,10 +31,10 @@ for (const touch of [false, true]) {
           await page.keyboard.press("Enter");
         }
         await expect(status).toContainText("Paid");
-        await expect(dialog).toHaveScreenshot(
-          "form-" + (touch ? "touch-" : "keyboard-") + theme + ".png",
-          { animations: "disabled", maxDiffPixelRatio: 0.01 },
-        );
+        await pixels(dialog, "form-" + (touch ? "touch-" : "keyboard-") + theme + ".png", {
+          animations: "disabled",
+          maxDiffPixelRatio: 0.01,
+        });
         expect(
           (await new AxeBuilder({ page }).include('[role="dialog"]').analyze()).violations,
         ).toEqual([]);
@@ -70,10 +71,10 @@ for (const touch of [false, true]) {
         await expect(row).toBeChecked();
         await expect(table.locator("[aria-sort]")).toHaveCount(1);
         await expect(table.locator("[aria-sort]")).toHaveAttribute("aria-sort", "ascending");
-        await expect(table).toHaveScreenshot(
-          "orders-" + (touch ? "touch-" : "keyboard-") + theme + ".png",
-          { animations: "disabled", maxDiffPixelRatio: 0.01 },
-        );
+        await pixels(table, "orders-" + (touch ? "touch-" : "keyboard-") + theme + ".png", {
+          animations: "disabled",
+          maxDiffPixelRatio: 0.01,
+        });
         expect(
           (await new AxeBuilder({ page }).include(".sb-data-table").analyze()).violations,
         ).toEqual([]);

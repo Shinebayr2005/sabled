@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import AxeBuilder from "@axe-core/playwright";
+import AxeBuilder from "./axe";
 
 test.use({ viewport: { width: 320, height: 820 }, hasTouch: true });
 

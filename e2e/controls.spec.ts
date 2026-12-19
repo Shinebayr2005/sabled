@@ -1,11 +1,12 @@
-import AxeBuilder from "@axe-core/playwright";
+import AxeBuilder from "./axe";
+import { pixels } from "./pixels";
 import { expect, test } from "@playwright/test";
 
 for (const theme of ["light", "dark"]) {
   test("control appearance and keyboard focus in " + theme, async ({ page }) => {
     await page.goto("/plain.html?controls&" + theme);
     const controls = page.getByRole("region", { name: "Controls" });
-    await expect(controls).toHaveScreenshot("controls-" + theme + ".png", {
+    await pixels(controls, "controls-" + theme + ".png", {
       animations: "disabled",
       maxDiffPixels: 30,
     });
@@ -33,7 +34,7 @@ for (const theme of ["light", "dark"]) {
     await page.keyboard.press("Space");
     await expect(toggle).toHaveAttribute("aria-pressed", "false");
     await page.mouse.move(0, 0);
-    await expect(controls).toHaveScreenshot("keyboard-selection-" + theme + ".png", {
+    await pixels(controls, "keyboard-selection-" + theme + ".png", {
       animations: "disabled",
       maxDiffPixels: 30,
     });
@@ -72,7 +73,7 @@ test.describe("small touch screens", () => {
       const favorite = controls.getByRole("button", { name: "Favorite" });
       await favorite.tap();
       await expect(favorite).toHaveAttribute("aria-pressed", "false");
-      await expect(controls).toHaveScreenshot("touch-selection-" + theme + ".png", {
+      await pixels(controls, "touch-selection-" + theme + ".png", {
         animations: "disabled",
         maxDiffPixels: 30,
       });

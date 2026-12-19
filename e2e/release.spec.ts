@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import AxeBuilder from "@axe-core/playwright";
+import AxeBuilder from "./axe";
 
 test("blocks use local data, filter, and save changes", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 820 });
