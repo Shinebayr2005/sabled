@@ -22,12 +22,35 @@ const eligible = (el: HTMLElement) =>
 const getFocusable = (container: HTMLElement) =>
   Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(eligible);
 
+// Safari (iOS and macOS) does not focus a button on a tap or click, so the
+// control that opened a dialog is often not document.activeElement. The last
+// pressed control stands in for it, so focus still returns there on close.
+let pressed: { el: HTMLElement; at: number } | null = null;
+if (typeof document !== "undefined")
+  document.addEventListener(
+    "pointerdown",
+    (event) => {
+      const el = (event.target as Element | null)?.closest?.<HTMLElement>(FOCUSABLE);
+      pressed = el ? { el, at: event.timeStamp } : null;
+    },
+    { capture: true, passive: true },
+  );
+const opener = () => {
+  const active = document.activeElement as HTMLElement | null;
+  // Safari moves focus to the pressed control's nearest focusable ancestor
+  // (often <body> or a <main tabindex>), never to the control itself.
+  const recent =
+    pressed && performance.now() - pressed.at < 1000 && pressed.el.isConnected ? pressed.el : null;
+  return recent && (!active || (active !== recent && active.contains(recent))) ? recent : active;
+};
+
 /**
  * Dialog focus management (WAI-ARIA dialog pattern):
  * - on activate, focus `[data-autofocus]`, else the first focusable element,
  *   else the container itself;
  * - keep Tab / Shift+Tab inside the container;
- * - on deactivate, return focus to the element that had it before.
+ * - on deactivate, return focus to the element that had it before, or to the
+ *   control just pressed where the browser did not focus it (Safari).
  */
 export function useFocusTrap(ref: RefObject<HTMLElement | null>, active: boolean) {
   useEffect(() => {
@@ -36,7 +59,7 @@ export function useFocusTrap(ref: RefObject<HTMLElement | null>, active: boolean
     if (!container) return;
 
     traps.push(container);
-    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const previouslyFocused = opener();
 
     const initial =
       container.querySelector<HTMLElement>("[data-autofocus]") ?? getFocusable(container)[0];

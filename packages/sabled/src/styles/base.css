@@ -119,3 +119,28 @@
     border-width: var(--sb-border-width, 2px);
   }
 }
+
+/*
+ * iOS Safari zooms the page in when a text field under 16px takes focus, and
+ * stays zoomed after it. On a touch-first screen fields use at least 16px:
+ * a 14px or smaller size class goes to 16px, and a field that inherits its
+ * size gets at least 16px; larger sizes are left alone. Desktop keeps 14px.
+ */
+@layer utilities {
+  @media (pointer: coarse) {
+    :where(
+      .sb
+        input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"]),
+      .sb textarea,
+      .sb select,
+      input.sb,
+      textarea.sb,
+      select.sb
+    ) {
+      font-size: max(16px, 1em);
+    }
+    :is(input, textarea, select):is(.sb *, .sb):is(.text-xs, .text-sm, .text-small, .text-tiny) {
+      font-size: 16px;
+    }
+  }
+}

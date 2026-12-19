@@ -10,6 +10,8 @@ const CHUNKS = 4;
 
 const pagesOf = async (page: Page) => {
   await page.goto("/docs");
+  // the sidebar is lazy: wait for its links before reading them
+  await page.locator('nav a[href^="/components/"]').first().waitFor({ timeout: 20_000 });
   const links = await page
     .locator(
       'nav a[href^="/components/"], nav a[href="/docs"], nav a[href="/installation"], nav a[href="/theming"], nav a[href="/bundle-size"], nav a[href="/blocks"]',

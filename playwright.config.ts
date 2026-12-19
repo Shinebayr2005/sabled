@@ -27,13 +27,25 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   projects: [
-    { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+    { name: "chromium", use: { ...devices["Desktop Chrome"] }, testIgnore: /mobile\.spec\.ts$/ },
     ...(["firefox", "webkit"] as const).map((browserName) => ({
       name: browserName,
       // Concurrent cold Firefox launches consumed 28.5s of the 30s test budget.
       workers: browserName === "firefox" ? 2 : undefined,
       use: { browserName },
       testMatch: /(carousel|charts|patch|keyboard|tour)\.spec\.ts$/,
+    })),
+    // Phones: touch, a mobile viewport and user agent, and isMobile (which
+    // sets the layout viewport from <meta name="viewport">, as phones do).
+    ...(
+      [
+        ["pixel", "Pixel 7"],
+        ["iphone", "iPhone 15"],
+      ] as const
+    ).map(([name, device]) => ({
+      name,
+      use: { ...devices[device] },
+      testMatch: /(mobile|responsive-nav)\.spec\.ts$/,
     })),
   ],
   webServer: {

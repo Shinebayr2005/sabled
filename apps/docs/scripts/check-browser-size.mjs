@@ -10,11 +10,11 @@ if (!sheet.length || sheet.length > 210000 || compressed > 23500) process.exitCo
 // Measure the public browser export, excluding React supplied by the host.
 // Each asset travels separately, so compress JS and CSS independently.
 for (const [name, limit] of [
-  ["Button", 5500],
-  ["Select", 13500],
+  ["Button", 5650],
+  ["Select", 13700],
   ["DataTable", 18000],
   ["Form, Input, Select, Button, DataTable, Modal", 28000],
-  ["*", 155500],
+  ["*", 156000],
 ]) {
   const entry = "sabled-size.js";
   const [bundle] = await build({

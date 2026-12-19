@@ -54,8 +54,8 @@ const edgeSize: Record<DrawerSize, string> = {
   full: "h-dvh",
 };
 const position: Record<DrawerPlacement, string> = {
-  left: "inset-y-0 left-0 max-w-full h-full border-r",
-  right: "inset-y-0 right-0 max-w-full h-full border-l",
+  left: "inset-y-0 left-0 h-full border-r",
+  right: "inset-y-0 right-0 h-full border-l",
   top: "inset-x-0 top-0 w-full max-h-full border-b",
   bottom: "inset-x-0 bottom-0 w-full max-h-full border-t",
 };
@@ -132,6 +132,8 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
             "transition-transform ease-out motion-reduce:transition-none",
             position[placement],
             horizontal ? sideSize[size] : edgeSize[size],
+            // on a phone a side panel leaves a 3rem strip of page to tap away
+            horizontal && (size === "full" ? "max-w-full" : "max-w-[calc(100vw-3rem)]"),
             !shown && hiddenPose[placement],
             className,
             classNames?.base,

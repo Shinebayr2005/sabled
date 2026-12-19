@@ -87,6 +87,35 @@ describe("stacked dialogs", () => {
   });
 });
 
+describe("focus return after a tap in Safari", () => {
+  function Opener() {
+    const [open, setOpen] = useState(false);
+    return (
+      <main tabIndex={-1}>
+        <button type="button" onClick={() => setOpen(true)}>
+          Filters
+        </button>
+        <Drawer open={open} onClose={() => setOpen(false)} title="Filters">
+          <button type="button">Apply</button>
+        </Drawer>
+      </main>
+    );
+  }
+
+  it("returns focus to the pressed opener that Safari left unfocused", async () => {
+    render(<Opener />);
+    const opener = screen.getByRole("button", { name: "Filters" });
+    // Safari: the press focuses the nearest focusable ancestor, not the button
+    fireEvent.pointerDown(opener);
+    act(() => screen.getByRole("main").focus());
+    fireEvent.click(opener);
+    const drawer = await screen.findByRole("dialog", { name: "Filters" });
+    await waitFor(() => expect(drawer.contains(document.activeElement)).toBe(true));
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(opener).toHaveFocus());
+  });
+});
+
 describe("NumberInput press and hold", () => {
   it("stops repeating when the window loses focus", () => {
     vi.useFakeTimers();
