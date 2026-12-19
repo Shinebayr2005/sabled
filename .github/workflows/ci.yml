@@ -3,6 +3,8 @@ name: CI
 on:
   push:
     branches: [main]
+    # a release tag runs every check again, then publishes the checked archive
+    tags: ["sabled@*"]
   pull_request:
 
 concurrency:
@@ -93,3 +95,27 @@ jobs:
           name: playwright-traces
           path: test-results/
           retention-days: 7
+
+  publish:
+    # Only for a pushed sabled@x.y.z tag, and only after every check above
+    # passed on that commit. Publishes the exact archive check:release
+    # verified, with npm provenance (signed by GitHub, shown on npmjs.com).
+    # npm trusts this workflow through Trusted Publishing, so no token is stored.
+    if: startsWith(github.ref, 'refs/tags/sabled@')
+    needs: [check, e2e]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@v4
+        with:
+          name: sabled-release-${{ github.sha }}
+          path: dist/release
+      - name: Publish the checked archive with provenance
+        run: node scripts/publish-archive.mjs
