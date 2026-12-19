@@ -39,6 +39,8 @@ if (process.argv.includes("--archive-only")) {
   assert.deepEqual(report.config.projects.map((p) => p.name).sort(), [
     "chromium",
     "firefox",
+    "iphone",
+    "pixel",
     "webkit",
   ]);
   // Compare identities, not just counts. A filtered run must not qualify.
