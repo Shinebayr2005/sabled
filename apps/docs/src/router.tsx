@@ -55,14 +55,14 @@ export function scrollToHash(hash: string, behavior: ScrollBehavior = "instant")
   }
   const id = decodeURIComponent(hash.slice(1));
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let tries = 0;
+  // lazy pages may still be loading; a cold load can take seconds, not frames
+  const giveUp = performance.now() + 5000;
   const attempt = () => {
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: reduce ? "instant" : behavior, block: "start" });
       if (behavior === "instant") keepAligned(el);
-    } else if (tries++ < 30) {
-      // lazy pages may still be loading
+    } else if (performance.now() < giveUp) {
       requestAnimationFrame(attempt);
     }
   };
