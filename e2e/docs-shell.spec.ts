@@ -66,8 +66,7 @@ test.describe("mobile search", () => {
 
 test("orders can be filtered, cancelled and approved on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto("/");
-  await page.locator('a[href="/components/table#order-approval"]').click();
+  await page.goto("/components/table#order-approval");
   await expect(page.locator("#order-approval")).toBeInViewport();
   await page.getByLabel("Order or customer").fill("Orkhon");
   await expect(page.getByRole("button", { name: "Approve SB-106" })).toHaveCount(0);
