@@ -22,7 +22,6 @@ import {
 import pkg from "sabled/package.json";
 import componentSizes from "../component-sizes.json";
 import compare from "../bundle-compare.json";
-import render from "../render-compare.json";
 import tables from "../table-compare.json";
 import ssr from "../ssr-compare.json";
 import { InstallPill } from "../components/Hero";
@@ -552,54 +551,8 @@ const CompareTable = ({
   </div>
 );
 
-const byRow = <T extends { lib: string }>(
-  list: T[],
-  key: (r: T) => string,
-  value: (r: T) => number,
-) => {
-  const out = new Map<string, Record<string, number>>();
-  for (const r of list) out.set(key(r), { ...out.get(key(r)), [r.lib]: value(r) });
-  return out;
-};
-
 const Compare = () => {
   const tx = useTx();
-  const label: Record<string, string> = {
-    "Form page": tx("Form page", "Форм хуудас"),
-    "Whole library": tx("Whole library", "Бүх сан"),
-  };
-  const sizes = [
-    ...byRow(
-      compare.rows,
-      (r) => r.set,
-      (r) => r.total / 1000,
-    ),
-  ].map(([name, values]) => ({ name: label[name] ?? name, values }));
-  const mount = byRow(
-    render.rows,
-    (r) => r.scenario,
-    (r) => r.mount,
-  );
-  const update = byRow(
-    render.rows,
-    (r) => r.scenario,
-    (r) => r.update,
-  );
-  const copies = Object.fromEntries(render.rows.map((r) => [r.scenario, r.copies]));
-  const what: Record<string, string> = { button: "Button", input: "Input", select: "Select" };
-  const times = [...mount].flatMap(([name, values]) => [
-    {
-      name: tx(`${copies[name]} × ${what[name]}, mount`, `${copies[name]} × ${what[name]}, mount`),
-      values,
-    },
-    {
-      name: tx(
-        `${copies[name]} × ${what[name]}, update`,
-        `${copies[name]} × ${what[name]}, шинэчлэл`,
-      ),
-      values: update.get(name) ?? {},
-    },
-  ]);
   const big = tables.rows.filter((r) => r.rows === 100000);
   const tableRows = (
     [
@@ -624,30 +577,6 @@ const Compare = () => {
   const mismatches = ssr.rows.reduce((sum, r) => sum + r.mismatches, 0);
   return (
     <div className="grid grid-cols-1 gap-10">
-      <figure className="m-0">
-        <figcaption className="mb-4 text-sm text-ink-muted">
-          {tx(
-            "The same job in each library, in kB after Brotli (JS + CSS, React excluded). Each library is set up the way its docs say.",
-            "Ижил ажлыг сан бүрээр хийхэд гарах хэмжээ, Brotli-гаар шахсны дараах kB (JS + CSS, React-ийг хассан). Сан бүрийг өөрийнх нь docs-д заасан тохиргоогоор суулгасан.",
-          )}
-        </figcaption>
-        <CompareTable head={tx("Import", "Импорт")} rows={sizes} unit={() => "{n}"} />
-        <p className="mt-3 text-xs text-ink-muted">
-          {tx(
-            "antd and MUI keep styles inside their JS; Mantine and HeroUI load their full stylesheet.",
-            "antd, MUI загвараа JS дотроо агуулдаг; Mantine, HeroUI бүтэн stylesheet-ээ ачаалдаг.",
-          )}
-        </p>
-      </figure>
-      <figure className="m-0">
-        <figcaption className="mb-4 text-sm text-ink-muted">
-          {tx(
-            "Time to render many copies in one React commit, in milliseconds, layout included. Fresh Chromium page per run, React production build, median of 9 runs.",
-            "Олон хуулбарыг нэг React commit-оор зурах хугацаа, миллисекундээр, layout-ыг оруулаад. Хэмжилт бүрт шинэ Chromium хуудас, React production build, 9 удаагийн медиан.",
-          )}
-        </figcaption>
-        <CompareTable head={tx("Render", "Render")} rows={times} unit={() => "{n}"} />
-      </figure>
       <figure className="m-0">
         <figcaption className="mb-4 text-sm text-ink-muted">
           {tx(
