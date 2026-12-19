@@ -17,7 +17,8 @@ export interface FormProps extends Omit<
   children: React.ReactNode;
   /**
    * Called with the values once everything is valid. Return a promise to show
-   * submit buttons as loading until it settles.
+   * submit buttons as loading until it settles. Further submits are ignored
+   * until then; a rejected promise unlocks the form for a retry.
    */
   onSubmit?: (values: FormValues, event: React.FormEvent<HTMLFormElement>) => unknown;
   /** Your own checks, after the built-in ones (`required`, `type="email"`, `pattern`…). */
@@ -104,7 +105,13 @@ const Form = forwardRef<HTMLFormElement, FormProps>(
           setSubmitting(true);
           // Capture handles file edits. Check non-interactive and controlled fields too.
           const draft = JSON.stringify(values);
-          const errors = await validate(values);
+          let errors: FormErrors | void;
+          try {
+            errors = await validate(values);
+          } catch {
+            // a check that failed (e.g. offline) proves nothing: don't send, unlock
+            return;
+          }
           if (
             formRef.current !== form ||
             pending.current !== attempt ||
@@ -125,7 +132,12 @@ const Form = forwardRef<HTMLFormElement, FormProps>(
         const result = onSubmit?.(values, e);
         if (result && typeof (result as Promise<unknown>).then === "function") {
           setSubmitting(true);
-          await result;
+          try {
+            await result;
+          } catch {
+            // Like confirm(): a failed save unlocks the form for a retry. The
+            // promise is yours, so show the error from onSubmit itself.
+          }
         }
       } finally {
         if (pending.current === attempt) {

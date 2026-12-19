@@ -146,6 +146,16 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
       [options, filter, query],
     );
 
+    // New results (a server answer, a reorder) keep the same option highlighted,
+    // so Enter picks what the user is looking at, not whatever slid into its row.
+    const [prevShown, setPrevShown] = useState(shown);
+    if (prevShown !== shown) {
+      setPrevShown(shown);
+      const was = prevShown[cursor]?.value;
+      const now = was === undefined ? -1 : shown.findIndex((o) => o.value === was);
+      if (now !== cursor) setActive(now);
+    }
+
     const expanded =
       open && !disabled && !readOnly && (shown.length > 0 || loading || !allowCustomValue);
     const active = !expanded
