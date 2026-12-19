@@ -21,9 +21,6 @@ import {
 } from "sabled";
 import pkg from "sabled/package.json";
 import componentSizes from "../component-sizes.json";
-import compare from "../bundle-compare.json";
-import tables from "../table-compare.json";
-import ssr from "../ssr-compare.json";
 import { InstallPill } from "../components/Hero";
 import { primaryCta, componentPages } from "../landing";
 import { SabledMark } from "../brand/SabledMark";
@@ -473,156 +470,10 @@ const BundleSize = () => {
             ))}
           </ul>
         </Reveal>
-        <Reveal className="min-w-0 lg:col-span-2">
-          <Compare />
-        </Reveal>
       </div>
     </section>
   );
 };
-
-const LIBS = [
-  ["sabled", "sabled"],
-  ["antd", "antd"],
-  ["mantine", "Mantine"],
-  ["heroui", "HeroUI"],
-  ["mui", "MUI"],
-] as const;
-
-type Row = { name: string; values: Record<string, number> };
-
-/** One measurement per library and row; the smallest in each row is bold. */
-const CompareTable = ({
-  head,
-  rows,
-  unit,
-  digits = 1,
-}: {
-  head: string;
-  rows: Row[];
-  unit: (n: number) => string;
-  digits?: number;
-}) => (
-  <div className="overflow-x-auto rounded-xl border border-line bg-panel">
-    <table className="w-full min-w-[34rem] border-collapse text-sm">
-      <thead>
-        <tr className="border-b border-line text-left">
-          <th scope="col" className="px-4 py-3 font-medium text-ink-muted">
-            {head}
-          </th>
-          {LIBS.map(([id, name]) => (
-            <th
-              key={id}
-              scope="col"
-              className={`px-4 py-3 text-right font-medium ${id === "sabled" ? "text-ink" : "text-ink-muted"}`}
-            >
-              {name}
-              <span className="block font-mono text-xs font-normal text-ink-muted">
-                {compare.versions[id]}
-              </span>
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row) => {
-          const best = Math.min(...LIBS.map(([id]) => row.values[id] ?? Infinity));
-          return (
-            <tr key={row.name} className="border-b border-line last:border-0">
-              <th scope="row" className="px-4 py-3 text-left font-medium text-ink">
-                {row.name}
-              </th>
-              {LIBS.map(([id]) => {
-                const v = row.values[id];
-                return (
-                  <td
-                    key={id}
-                    className={`px-4 py-3 text-right font-mono tabular-nums ${v === best ? "font-semibold text-ink" : "text-ink-muted"}`}
-                  >
-                    {v === undefined ? "–" : unit(v).replace("{n}", v.toFixed(digits))}
-                  </td>
-                );
-              })}
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
-  </div>
-);
-
-const Compare = () => {
-  const tx = useTx();
-  const big = tables.rows.filter((r) => r.rows === 100000);
-  const tableRows = (
-    [
-      ["mount", tx("Mount, ms", "Mount, мс")],
-      ["sort", tx("Sort by ID, ms", "ID-гаар эрэмбэлэх, мс")],
-      ["page", tx("Next page, ms", "Дараагийн хуудас, мс")],
-      ["heapMB", tx("Memory, MB", "Санах ой, MB")],
-    ] as const
-  ).map(([key, name]) => ({
-    name,
-    values: Object.fromEntries(big.map((r) => [r.lib, r[key]])),
-  }));
-  const ssrRows = (
-    [
-      ["serverMs", tx("Server render, ms", "Сервер дээр зурах, мс")],
-      ["hydrateMs", tx("Hydrate, ms", "Hydrate, мс")],
-    ] as const
-  ).map(([key, name]) => ({
-    name,
-    values: Object.fromEntries(ssr.rows.map((r) => [r.lib, r[key]])),
-  }));
-  const mismatches = ssr.rows.reduce((sum, r) => sum + r.mismatches, 0);
-  return (
-    <div className="grid grid-cols-1 gap-10">
-      <figure className="m-0">
-        <figcaption className="mb-4 text-sm text-ink-muted">
-          {tx(
-            "A data table over 100,000 rows, 50 a page, in each library's own paginated table (sabled DataTable, antd Table, MUI DataGrid; Mantine and HeroUI Table with Pagination). Memory is the JS heap the table adds after garbage collection.",
-            "100,000 мөртэй өгөгдлийн хүснэгт, хуудсанд 50 мөр, сан бүрийн өөрийн хуудаслалттай хүснэгтээр (sabled DataTable, antd Table, MUI DataGrid; Mantine, HeroUI нь Table болон Pagination). Санах ой нь garbage collection-ий дараа хүснэгтийн нэмсэн JS heap.",
-          )}
-        </figcaption>
-        <CompareTable
-          head={tx("100,000 rows", "100,000 мөр")}
-          rows={tableRows}
-          unit={() => "{n}"}
-        />
-      </figure>
-      <figure className="m-0">
-        <figcaption className="mb-4 text-sm text-ink-muted">
-          {tx(
-            "A settings page of 100 Buttons, 50 Inputs and 20 Selects: renderToString in Node, then hydrateRoot in the browser until the page is interactive.",
-            "100 Button, 50 Input, 20 Select-тэй тохиргооны хуудас: Node дээр renderToString, дараа нь браузерт hydrateRoot хийж хуудас ажиллах хүртэл.",
-          )}
-        </figcaption>
-        <CompareTable head="SSR" rows={ssrRows} unit={() => "{n}"} />
-        <p className="mt-3 text-xs text-ink-muted">
-          {mismatches === 0
-            ? tx(
-                "No library had a hydration mismatch. MUI's HTML is the largest because Emotion writes a style tag next to each element; antd's is the smallest because its styles are not extracted on the server.",
-                "Аль ч санд hydration-ийн зөрүү гараагүй. MUI-ийн HTML хамгийн том, учир нь Emotion элемент бүрийн хажууд style tag бичдэг; antd-ийнх хамгийн бага, учир нь загварыг сервер дээр гаргаж авдаггүй.",
-              )
-            : tx(
-                `${mismatches} hydration mismatches were reported.`,
-                `${mismatches} hydration-ийн зөрүү гарсан.`,
-              )}
-        </p>
-      </figure>
-      <p className="-mt-6 text-xs text-ink-muted">
-        {tx(
-          `Measured ${compare.measured} with npm run bench:compare. Lower is better; the best in each row is bold. Times depend on the machine, so compare columns rather than absolute numbers.`,
-          `${compare.measured}-нд npm run bench:compare-аар хэмжсэн. Бага нь сайн; мөр бүрийн хамгийн сайн нь тод. Хугацаа компьютерээс хамаардаг тул баганыг хооронд нь харьцуулна уу.`,
-        )}
-      </p>
-    </div>
-  );
-};
-
-/* ------------------------------------------------------------------ */
-/* Principles                                                          */
-/* ------------------------------------------------------------------ */
 
 const Principles = () => {
   const tx = useTx();
@@ -782,95 +633,11 @@ const Footer = () => {
 };
 
 export default function Landing() {
-  const tx = useTx();
   return (
     <>
       <Showcase />
       <Marquee />
       <ZeroSetup />
-      <section className="mx-auto max-w-[80rem] px-5 pb-16 sm:px-8">
-        <h2 className="text-3xl font-semibold tracking-tight">
-          {tx(
-            "Which React component fits your project?",
-            "Төсөлдөө ямар React компонент сонгох вэ?",
-          )}
-        </h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {[
-            [
-              "/components/data-table",
-              tx("Server-side data tables", "Серверээс унших хүснэгт"),
-              tx(
-                "Use DataTable when sorting or searching should request a new page from your API. For rows already in memory, start with Table.",
-                "Хайх, эрэмбэлэх бүрд API-аас шинэ хуудас авах бол DataTable сонгоорой. Өгөгдөл бэлэн бол Table тохиромжтой.",
-              ),
-            ],
-            [
-              "/components/combobox",
-              tx("Searchable form fields", "Хайлттай сонголт"),
-              tx(
-                "Choose Combobox to filter a long list as someone types. Use Select for a short list or a native mobile picker.",
-                "Бичихэд урт жагсаалтыг шүүх бол Combobox ашиглаарай. Цөөн сонголттой эсвэл утасны өөрийн цэсийг ашиглах бол Select тохирно.",
-              ),
-            ],
-            [
-              "/components/line-chart",
-              tx("Dashboard charts", "Хяналтын самбарын график"),
-              tx(
-                "Use LineChart to track a measure over time. For comparisons between categories, try BarChart.",
-                "Хугацааны явцад үзүүлэлт хэрхэн өөрчлөгдөхийг LineChart-аар харуулаарай. Ангилал хооронд харьцуулах бол BarChart сонгоно.",
-              ),
-            ],
-          ].map(([href, title, body]) => (
-            <Link
-              key={href}
-              href={href}
-              className="sb sb-press rounded-2xl border border-line p-6 hover:bg-sunken hover:border-accent focus-visible:outline-2 focus-visible:outline-accent"
-            >
-              <h3 className="text-lg font-semibold text-accent-ink">
-                {title} <span aria-hidden>→</span>
-              </h3>
-              <p className="mt-3 leading-relaxed text-ink-muted">{body}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-      <section className="mx-auto max-w-[80rem] px-5 pb-20 sm:px-8">
-        <Reveal>
-          <Link
-            href="/components/table#order-approval"
-            className="group flex flex-wrap items-center justify-between gap-6 rounded-3xl border border-line bg-sunken/60 p-6 hover:border-accent focus-visible:outline-accent motion-safe:transition-colors motion-safe:duration-300 sm:p-10"
-          >
-            <div>
-              <Eyebrow>{tx("Business example", "Бизнесийн жишээ")}</Eyebrow>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight">
-                {tx("Order approval", "Захиалга батлах")}
-              </h2>
-              <p className="mt-2 text-ink-muted">
-                {tx(
-                  "Filter orders, confirm a decision and show the result.",
-                  "Захиалга шүүж, батлаад үр дүнг харуулна.",
-                )}
-              </p>
-            </div>
-            <span className="font-medium text-accent-ink motion-safe:transition-transform motion-safe:group-hover:translate-x-1">
-              {tx("Try it and copy the code", "Туршиж үзээд кодыг хуулах")} →
-            </span>
-          </Link>
-        </Reveal>
-      </section>
-      <div className="mx-auto -mt-12 flex max-w-[80rem] flex-wrap gap-x-8 gap-y-3 px-5 pb-16 text-sm font-medium text-accent-ink sm:px-8">
-        <Link className="hover:underline" href="/blocks">
-          {tx(
-            "Explore dashboard, sign-in and settings blocks",
-            "Хяналтын самбар, нэвтрэх, тохиргооны загварууд",
-          )}{" "}
-          →
-        </Link>
-        <Link className="hover:underline" href="/theming">
-          {tx("Build and export a theme", "Загвар үүсгэж татах")} →
-        </Link>
-      </div>
       <BundleSize />
       <Principles />
       <Closing />
