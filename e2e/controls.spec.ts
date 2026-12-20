@@ -83,7 +83,8 @@ test.describe("small touch screens", () => {
       const toggle = fields.getByRole("button", { name: "Show options" });
       for (const target of [clear, calendar, toggle]) {
         const rect = (await target.boundingBox())!;
-        expect(Math.min(rect.width, rect.height)).toBeGreaterThanOrEqual(32);
+        // Firefox on Linux reports 31.99998 for a 32px box
+        expect(Math.min(rect.width, rect.height)).toBeGreaterThanOrEqual(31.99);
       }
       await clear.tap();
       const city = fields.getByRole("combobox", { name: "City" });
@@ -124,7 +125,8 @@ test.describe("small touch screens", () => {
       page.getByRole("button", { name: "Search", exact: true }).first(),
     ]) {
       const rect = (await action.boundingBox())!;
-      expect(Math.min(rect.width, rect.height)).toBeGreaterThanOrEqual(32);
+      // Firefox on Linux reports 31.99998 for a 32px box
+      expect(Math.min(rect.width, rect.height)).toBeGreaterThanOrEqual(31.99);
       expect(
         await action.evaluate((el) => parseFloat(getComputedStyle(el).transitionDuration)),
       ).toBeLessThan(0.001);
