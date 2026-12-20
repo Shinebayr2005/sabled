@@ -40,7 +40,9 @@ for (const theme of ["light", "dark"] as const) {
         await page.evaluate(() => document.fonts.ready);
         // let lazy content and entrance transitions settle
         await page.waitForTimeout(300);
-        await expect(canvas).toHaveScreenshot(`${id}-${theme}.png`, {
+        // fonts rasterize differently per OS: Windows baselines for local
+        // runs, Linux ones for CI
+        await expect(canvas).toHaveScreenshot(`${id}-${theme}-${process.platform}.png`, {
           animations: "disabled",
           caret: "hide",
           mask: [canvas.locator("img, video, iframe")],
