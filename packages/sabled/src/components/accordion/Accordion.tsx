@@ -174,7 +174,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
             className={cx(itemVariant[variant], classNames?.item)}
             style={styles?.item}
           >
-            <H className={cx("m-0", classNames?.heading)} style={styles?.heading}>
+            <H className={cx("sb m-0", classNames?.heading)} style={styles?.heading}>
               <button
                 ref={(el) => {
                   if (el) triggers.current.set(it.id, el);

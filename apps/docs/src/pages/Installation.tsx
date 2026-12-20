@@ -205,6 +205,21 @@ export default function Page() {
         />
       </Section>
 
+      <Section title="Global CSS from other libraries">
+        <p className="text-ink-muted mb-4">
+          {tx(
+            "sabled adds no global reset, so your page keeps its own look. Its styles sit in cascade layers so your Tailwind classes override them. CSS outside any layer, such as Bootstrap or antd's reset.css, outranks every layer, so put it in a layer of its own, named first:",
+            "sabled глобал reset нэмдэггүй тул таны хуудасны харагдах байдал хэвээр үлдэнэ. Түүний style-ууд cascade layer дотор байдаг тул таны Tailwind класс тэднийг дарна. Bootstrap эсвэл antd-ийн reset.css шиг layer-гүй CSS бүх layer-ээс давуу тул түүнийг өөрийн layer-т хийж, хамгийн эхэнд нэрлээрэй:",
+          )}
+        </p>
+        <CodeBlock
+          code={`/* app.css, before anything else */
+@layer legacy, theme, base, components, utilities;
+@import "antd/dist/reset.css" layer(legacy);
+@import "bootstrap/dist/css/bootstrap-reboot.css" layer(legacy);`}
+        />
+      </Section>
+
       <Section title="Content Security Policy">
         <p className="text-ink-muted mb-4">
           {tx(

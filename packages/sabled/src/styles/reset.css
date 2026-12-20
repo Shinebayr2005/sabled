@@ -58,6 +58,21 @@
     resize: vertical;
   }
 
+  /* Text fields draw their own box: native look off, whatever a host reset says */
+  :where(
+    textarea.sb,
+    input.sb:not([type]),
+    input.sb[type="text"],
+    input.sb[type="search"],
+    input.sb[type="number"],
+    input.sb[type="email"],
+    input.sb[type="password"],
+    input.sb[type="tel"],
+    input.sb[type="url"]
+  ) {
+    appearance: none;
+  }
+
   :where(button.sb) {
     cursor: pointer;
   }

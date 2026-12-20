@@ -36,8 +36,8 @@ export default defineConfig({
       // the first page loads, so their tests get twice the budget.
       timeout: 60_000,
       use: { browserName },
-      // Chromium only: pixel baselines, heap metrics over CDP; phones have their own projects
-      testIgnore: /(heap|mobile|visual)\.spec\.ts$/,
+      // Chromium only: pixel baselines, heap metrics over CDP, the cascade sweep; phones have their own projects
+      testIgnore: /(heap|isolation|mobile|visual)\.spec\.ts$/,
     })),
     // Phones: touch, a mobile viewport and user agent, and isMobile (which
     // sets the layout viewport from <meta name="viewport">, as phones do).

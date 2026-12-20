@@ -22,6 +22,19 @@ export const sameDay = (a?: Date | null, b?: Date | null) =>
 const sameMonth = (a: Date, b: Date) =>
   a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth();
 
+/**
+ * Column headers: the short name cut to two letters (Su Mo Tu), unless that
+ * makes days alike, as in Arabic where every name starts with "ال"; then the
+ * narrow name, then the whole short one.
+ */
+const weekdayHeaders = (locale: string | undefined, days: Date[]) => {
+  const short = days.map((d) => new Intl.DateTimeFormat(locale, { weekday: "short" }).format(d));
+  const narrow = days.map((d) => new Intl.DateTimeFormat(locale, { weekday: "narrow" }).format(d));
+  const cut = short.map((n) => n.slice(0, 2));
+  const distinct = (names: string[]) => new Set(names).size === names.length;
+  return distinct(cut) ? cut : distinct(narrow) ? narrow : short;
+};
+
 /** First day of the week for a locale (0 = Sunday), where the browser knows it. */
 const weekStartOf = (locale?: string): number => {
   try {
@@ -246,12 +259,12 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
     month: "long",
     day: "numeric",
   });
-  const weekdayShort = new Intl.DateTimeFormat(locale, { weekday: "short" });
   const monthShort = new Intl.DateTimeFormat(locale, { month: "short" });
   const yearsFrom = focused.getFullYear() - (focused.getFullYear() % 12);
   const weekdayLong = new Intl.DateTimeFormat(locale, { weekday: "long" });
   // any week will do for the header names: start from a known Sunday
   const header = Array.from({ length: 7 }, (_, i) => new Date(2023, 0, 1 + ((weekStart + i) % 7)));
+  const weekdayNames = weekdayHeaders(locale, header);
 
   const prevMonth = addMonths(first, -1);
   const nextMonth = addMonths(first, 1);
@@ -433,7 +446,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
         >
           <thead>
             <tr>
-              {header.map((d) => (
+              {header.map((d, i) => (
                 <th
                   key={d.getDay()}
                   scope="col"
@@ -444,7 +457,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
                   )}
                   style={styles?.weekday}
                 >
-                  {weekdayShort.format(d).slice(0, 2)}
+                  {weekdayNames[i]}
                 </th>
               ))}
             </tr>

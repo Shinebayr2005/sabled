@@ -56,6 +56,10 @@
       "id": "server-rendering-next-js"
     },
     {
+      "title": "Global CSS from other libraries",
+      "id": "global-css-from-other-libraries"
+    },
+    {
       "title": "Content Security Policy",
       "id": "content-security-policy"
     },
