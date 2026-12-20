@@ -7,6 +7,8 @@ import SignIn from "../blocks/SignIn";
 import SignInCode from "../blocks/SignIn.tsx?raw";
 import Settings from "../blocks/Settings";
 import SettingsCode from "../blocks/Settings.tsx?raw";
+import Crud from "../blocks/Crud";
+import CrudCode from "../blocks/Crud.tsx?raw";
 import Wizard from "../blocks/Wizard";
 import wizardCode from "../blocks/Wizard.tsx?raw";
 export default function Blocks() {
@@ -28,6 +30,11 @@ export default function Blocks() {
           DataTable API →
         </Link>
       </Section>
+      <Section title="Create, edit and delete">
+        <Example code={CrudCode}>
+          <Crud mn={mn} />
+        </Example>
+      </Section>
       <Section title="Sign in">
         <Example code={SignInCode}>
           <SignIn mn={mn} />
@@ -43,7 +50,7 @@ export default function Blocks() {
         <Example code={wizardCode}>
           <Wizard mn={mn} />
         </Example>
-      </Section>{" "}
+      </Section>
     </>
   );
 }

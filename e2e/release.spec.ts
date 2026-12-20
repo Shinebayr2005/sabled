@@ -17,6 +17,34 @@ test("blocks use local data, filter, and save changes", async ({ page }) => {
   await expect(save).toBeDisabled();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
+test("the CRUD block adds, validates, edits and deletes", async ({ page }) => {
+  await page.goto("/blocks");
+  const table = page.getByRole("table", { name: "Members" });
+  await page.getByRole("button", { name: "Add member" }).click();
+  const drawer = page.getByRole("dialog", { name: "New member" });
+  await expect(drawer).toBeVisible();
+  // an empty form is refused, with the reason on each field
+  await drawer.getByRole("button", { name: "Save" }).click();
+  await expect(drawer.getByText("Enter a name")).toBeVisible();
+  await drawer.getByLabel("Name").fill("Katherine Johnson");
+  await drawer.getByLabel("Email").fill("katherine@example.com");
+  await drawer.getByRole("button", { name: "Save" }).click();
+  await expect(drawer).toBeHidden();
+  await expect(table.getByRole("cell", { name: "Katherine Johnson", exact: true })).toBeVisible();
+
+  await page.getByRole("button", { name: "Edit Alan Turing" }).click();
+  const edit = page.getByRole("dialog", { name: "Edit member" });
+  await edit.getByLabel("Name").fill("Alan M. Turing");
+  await edit.getByLabel("Name").press("Enter");
+  await expect(table.getByRole("cell", { name: "Alan M. Turing", exact: true })).toBeVisible();
+
+  await page.getByRole("button", { name: "Delete Grace Hopper" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Delete", exact: true }).click();
+  await expect(table.getByRole("cell", { name: "Grace Hopper", exact: true })).toHaveCount(0);
+
+  await page.getByLabel("Search members").fill("kath");
+  await expect(table.getByRole("row")).toHaveCount(2);
+});
 test("landing fits small screens in both languages", async ({ page }) => {
   for (const lang of ["en", "mn"]) {
     await page.goto(lang === "mn" ? "/mn" : "/");

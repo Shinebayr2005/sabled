@@ -79,8 +79,33 @@ export const groups: DocGroup[] = [
         id: "blocks",
         title: "Blocks",
         path: "/blocks",
-        description: "Copy a working dashboard, sign-in form or settings panel into your app.",
+        description:
+          "Copy a working dashboard, CRUD table, sign-in form or settings panel into your app.",
         Page: lazy(() => import("./pages/Blocks")),
+      },
+      {
+        id: "migration",
+        title: "Migration",
+        path: "/migration",
+        description:
+          "Move a React app from Ant Design, MUI or Mantine to Sabled one screen at a time, with a prop-by-prop map.",
+        Page: lazy(() => import("./pages/Migration")),
+      },
+      {
+        id: "troubleshooting",
+        title: "Troubleshooting",
+        path: "/troubleshooting",
+        description:
+          "Fix overridden styles, CSP, duplicate CSS in Next.js, dark mode, controlled inputs and dates that shift by a day.",
+        Page: lazy(() => import("./pages/Troubleshooting")),
+      },
+      {
+        id: "best-practices",
+        title: "Best practices",
+        path: "/best-practices",
+        description:
+          "Accessible labels, form validation, feedback, performance and theming habits for apps built with Sabled.",
+        Page: lazy(() => import("./pages/BestPractices")),
       },
     ],
   },

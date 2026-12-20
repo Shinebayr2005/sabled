@@ -90,12 +90,21 @@ const pageTitles: Record<string, string> = {
   theming: "Theme тохируулах",
   "bundle-size": "Багцын хэмжээ",
   blocks: "Бэлэн загварууд",
+  migration: "Шилжих заавар",
+  troubleshooting: "Асуудал шийдэх",
+  "best-practices": "Зөв хэрэглээ",
 };
 
 /** Page descriptions by page id. */
 const pageDescriptions: Record<string, string> = {
   blocks:
-    "Нэвтрэх маягт, хяналтын самбар, тохиргооны хуудасны бэлэн загваруудаас сонгож, кодыг нь төсөлдөө ашиглаарай.",
+    "Нэвтрэх маягт, хяналтын самбар, CRUD хүснэгт, тохиргооны хуудасны бэлэн загваруудаас сонгож, кодыг нь төсөлдөө ашиглаарай.",
+  migration:
+    "Ant Design, MUI, Mantine-аас Sabled руу React аппаа нэг дэлгэцээр шилжүүлэх заавар, prop бүрийн харьцуулалттай.",
+  troubleshooting:
+    "Дарагдсан загвар, CSP, Next.js-ийн давхар CSS, бараан горим, удирдлагатай input, нэг өдрөөр зөрөх огноог засах.",
+  "best-practices":
+    "Sabled-ээр апп бүтээхэд хүртээмжтэй label, формын шалгалт, хариу мэдэгдэл, гүйцэтгэл, theme-ийн зөв дадал.",
   "filter-bar":
     "Хайлт болон хэд хэдэн шүүлтүүрийг нэг дор байрлуулж, сонгосон нөхцөлүүдээ арилгах боломж олгоно.",
   "drawer-form": "Жагсаалтаас гаралгүйгээр хажуугийн самбарт мэдээлэл нэмж, засах маягт нээнэ.",
@@ -550,6 +559,18 @@ const headings: Record<string, string> = {
   Changelog: "Хувилбарын өөрчлөлт",
   "Server requests": "Серверийн хүсэлт",
   Dashboard: "Хяналтын самбар",
+  "Create, edit and delete": "Үүсгэх, засах, устгах",
+  "From Ant Design": "Ant Design-аас",
+  "From MUI": "MUI-аас",
+  "From Mantine": "Mantine-аас",
+  "Check the result": "Үр дүнг шалгах",
+  Styles: "Загвар",
+  Theme: "Theme",
+  Theming: "Theme тохируулах",
+  Behaviour: "Ажиллагаа",
+  "Still stuck": "Шийдэгдээгүй бол",
+  Forms: "Форм",
+  Performance: "Гүйцэтгэл",
   "Sign in": "Нэвтрэх",
   Settings: "Тохиргоо",
   "Order approval": "Захиалга батлах",

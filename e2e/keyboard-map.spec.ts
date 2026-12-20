@@ -63,9 +63,16 @@ async function verify(
         )
         .toBe(true);
     else
+      // a different element has focus; read from the page, as the target may be gone
+      // (Editable swaps a field in at the same place)
       await expect
-        .poll(async () => (await snapshot(page, target)).focusedId)
-        .not.toBe(before.focusedId);
+        .poll(() =>
+          page.evaluate(
+            () =>
+              !!document.activeElement && !document.activeElement.hasAttribute("data-kb-before"),
+          ),
+        )
+        .toBe(true);
     return;
   }
   // the rest settle on the next frame or two; poll until they do
@@ -111,10 +118,13 @@ for (const [id, map] of Object.entries(KEYBOARD)) {
       test(`row ${i + 1}: ${row.keys.join(" ")} ${row.en}`, async ({ page }) => {
         await openDocs(page, id);
         const { role, name } = map.target;
-        const target = page
+        // pin the element: a toggle may rename itself (Open menu → Close menu)
+        await page
           .locator("main")
           .getByRole(role, name ? { name } : {})
-          .first();
+          .first()
+          .evaluate((el) => el.setAttribute("data-kb-target", ""));
+        const target = page.locator("[data-kb-target]");
         await target.focus();
         for (const key of row.setup ?? []) await page.keyboard.press(key);
         if (row.setup?.length) await page.waitForTimeout(300);
@@ -126,6 +136,7 @@ for (const [id, map] of Object.entries(KEYBOARD)) {
         const grouped = role === "tab" || role === "radio";
         if (grouped) await chosen.first().focus();
         const before = await snapshot(page, grouped ? chosen.first() : target);
+        await page.evaluate(() => document.activeElement?.setAttribute("data-kb-before", ""));
         for (const key of row.keys) await page.keyboard.press(key);
         const subject = grouped ? group.getByRole(role).first() : target;
         for (const check of row.check) await verify(page, subject, check, before);

@@ -43,7 +43,8 @@ export interface KeyMap {
       | "separator"
       | "textbox"
       | "gridcell"
-      | "link";
+      | "link"
+      | "menuitem";
     name?: string | RegExp;
   };
   rows: KeyRow[];
@@ -284,6 +285,24 @@ const pickerField = (
   ],
 });
 
+/** A button that shows or hides a region: Enter or Space flips aria-expanded. */
+const disclosure = (
+  name: string,
+  what: { en: string; mn: string },
+  en = "Opens or closes the",
+  mn = "нээнэ эсвэл хаана",
+): KeyMap => ({
+  target: { role: "button", name },
+  rows: [
+    {
+      keys: ["Enter"],
+      en: `${en} ${what.en} (Space too)`,
+      mn: `${what.mn} ${mn} (Space ч мөн)`,
+      check: [{ expanded: "toggles" }],
+    },
+  ],
+});
+
 const valueKeys = (more: { en: string; mn: string } = { en: "", mn: "" }): KeyRow[] => [
   {
     keys: ["ArrowRight"],
@@ -520,6 +539,67 @@ Object.assign(KEYBOARD, {
   }),
   popconfirm: dialogTrigger("Delete", { en: "confirmation", mn: "Баталгаажуулах цонхыг" }),
   "command-palette": dialogTrigger("Open palette", { en: "palette", mn: "Командын цонхыг" }),
+  "date-time-picker": pickerField("dialog", {
+    en: "date and time panel",
+    mn: "Огноо, цагийн самбарыг",
+  }),
+  sheet: dialogTrigger("Open filters", { en: "sheet", mn: "Sheet-ийг" }),
+  popover: dialogTrigger("Usage", { en: "popover", mn: "Popover-ийг" }),
+  image: dialogTrigger("Open Mountain valley", { en: "preview", mn: "Томруулсан зургийг" }),
+  tour: dialogTrigger("Start tour", { en: "first step", mn: "Эхний алхмыг" }),
+  burger: disclosure("Open menu", { en: "menu", mn: "Цэсийг" }),
+  navbar: disclosure("Open menu", { en: "mobile menu", mn: "Гар утасны цэсийг" }),
+  menu: disclosure("Projects", { en: "submenu", mn: "Дэд цэсийг" }),
+  sidebar: disclosure(
+    "Collapse sidebar",
+    { en: "sidebar", mn: "Хажуу самбарыг" },
+    "Collapses or expands the",
+    "хураана эсвэл дэлгэнэ",
+  ),
+  menubar: {
+    target: { role: "menuitem", name: "File" },
+    rows: [
+      {
+        keys: ["Enter"],
+        en: "Opens the menu and focuses its first item (Space and ↓ too)",
+        mn: "Цэсийг нээж эхний зүйлд focus хийнэ (Space болон ↓ ч мөн)",
+        check: [{ popup: "menu", open: true }, { focus: "inside" }],
+      },
+      {
+        keys: ["ArrowRight"],
+        en: "Moves to the next menu in the bar (← to the previous)",
+        mn: "Мөр дэх дараагийн цэс рүү шилжинэ (← өмнөх рүү)",
+        check: [{ focus: "moves" }],
+      },
+      escapeCloses("menu", ["Enter"]),
+    ],
+  },
+  editable: {
+    target: { role: "button", name: "Document title" },
+    rows: [
+      {
+        keys: ["Enter"],
+        en: "Starts editing in a text field; Enter saves, Escape cancels",
+        mn: "Текст талбарт засаж эхэлнэ; Enter хадгална, Escape цуцална",
+        check: [{ focus: "moves" }],
+      },
+    ],
+  },
+  "sortable-list": {
+    target: { role: "button", name: /^Move / },
+    rows: [
+      {
+        keys: ["Space"],
+        en: "Picks the item up; ↑ ↓ move it, Space drops it, Escape puts it back",
+        mn: "Зүйлийг өргөнө; ↑ ↓ зөөнө, Space тавина, Escape буцаана",
+        check: [{ pressed: "toggles" }],
+      },
+    ],
+  },
+  "color-picker": {
+    target: { role: "slider", name: "Hue" },
+    rows: valueKeys({ en: "; Shift moves faster", mn: "" }),
+  },
   "date-picker": dialogTrigger("Select a date", { en: "calendar", mn: "Календарийг" }),
   "date-range-picker": pickerField("dialog", { en: "calendar", mn: "Календарийг" }),
   "month-picker": pickerField("grid", { en: "months", mn: "Сарын жагсаалтыг" }),

@@ -1,8 +1,34 @@
 {
+  "best-practices": [
+    {
+      "title": "Accessibility",
+      "id": "accessibility"
+    },
+    {
+      "title": "Forms",
+      "id": "forms"
+    },
+    {
+      "title": "Feedback",
+      "id": "feedback"
+    },
+    {
+      "title": "Performance",
+      "id": "performance"
+    },
+    {
+      "title": "Theming",
+      "id": "theming"
+    }
+  ],
   "blocks": [
     {
       "title": "Dashboard",
       "id": "dashboard"
+    },
+    {
+      "title": "Create, edit and delete",
+      "id": "create-edit-and-delete"
     },
     {
       "title": "Sign in",
@@ -90,6 +116,24 @@
       "id": "components"
     }
   ],
+  "migration": [
+    {
+      "title": "From Ant Design",
+      "id": "from-ant-design"
+    },
+    {
+      "title": "From MUI",
+      "id": "from-mui"
+    },
+    {
+      "title": "From Mantine",
+      "id": "from-mantine"
+    },
+    {
+      "title": "Check the result",
+      "id": "check-the-result"
+    }
+  ],
   "theming": [
     {
       "title": "Presets",
@@ -118,6 +162,24 @@
     {
       "title": "Dark mode",
       "id": "dark-mode"
+    }
+  ],
+  "troubleshooting": [
+    {
+      "title": "Styles",
+      "id": "styles"
+    },
+    {
+      "title": "Theme",
+      "id": "theme"
+    },
+    {
+      "title": "Behaviour",
+      "id": "behaviour"
+    },
+    {
+      "title": "Still stuck",
+      "id": "still-stuck"
     }
   ],
   "accordion": [
