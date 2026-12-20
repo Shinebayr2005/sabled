@@ -116,20 +116,20 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 
     const sizeClasses = {
       sm: {
-        textarea: "pl-3 py-2 text-sm min-h-[60px]",
-        endEdge: "pr-3",
+        textarea: "ps-3 py-2 text-sm min-h-[60px]",
+        endEdge: "pe-3",
         label: "text-xs",
         description: "text-xs mt-1",
       },
       md: {
-        textarea: "pl-3 py-2.5 text-sm min-h-[80px]",
-        endEdge: "pr-3",
+        textarea: "ps-3 py-2.5 text-sm min-h-[80px]",
+        endEdge: "pe-3",
         label: "text-sm",
         description: "text-sm mt-1.5",
       },
       lg: {
-        textarea: "pl-4 py-3 text-base min-h-[100px]",
-        endEdge: "pr-4",
+        textarea: "ps-4 py-3 text-base min-h-[100px]",
+        endEdge: "pe-4",
         label: "text-base",
         description: "text-sm mt-2",
       },
@@ -219,7 +219,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     block font-medium mb-1.5
     ${sizeClasses[size].label}
     ${isInvalid ? "text-danger-600" : "text-default-700"}
-    ${isRequired ? "after:content-['*'] after:text-danger-500 after:ml-1" : ""}
+    ${isRequired ? "after:content-['*'] after:text-danger-500 after:ms-1" : ""}
   `
       .replace(/\s+/g, " ")
       .trim();
@@ -251,7 +251,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
             required={isRequired}
             rows={minRows}
             maxLength={maxLength}
-            className={`sb ${textareaClasses} ${showClear || isClearable ? "pr-9" : sizeClasses[size].endEdge} ${classNames?.textarea ?? ""}`}
+            className={`sb ${textareaClasses} ${showClear || isClearable ? "pe-9" : sizeClasses[size].endEdge} ${classNames?.textarea ?? ""}`}
             {...props}
             aria-describedby={describedBy(
               props["aria-describedby"],
@@ -272,7 +272,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
               type="button"
               aria-label="Clear"
               onClick={clear}
-              className={`sb absolute right-2 top-2 inline-flex h-6 w-6 items-center justify-center rounded-full text-default-500 hover:bg-default-100 hover:text-default-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${classNames?.clearButton ?? ""}`}
+              className={`sb absolute end-2 top-2 inline-flex h-6 w-6 items-center justify-center rounded-full text-default-500 hover:bg-default-100 hover:text-default-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${classNames?.clearButton ?? ""}`}
               style={styles?.clearButton}
             >
               <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4" aria-hidden="true">

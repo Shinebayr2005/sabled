@@ -261,7 +261,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {/* Loading Spinner */}
         {loading && (
           <span
-            className={`${isIconOnly ? "" : "mr-2"} ${classNames?.spinner ?? ""}`}
+            className={`${isIconOnly ? "" : "me-2"} ${classNames?.spinner ?? ""}`}
             style={styles?.spinner}
             aria-hidden="true"
           >
@@ -272,7 +272,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {/* Start Content */}
         {!(isIconOnly && loading) && startContent && (
           <span
-            className={`${children ? "mr-2" : ""} flex items-center ${classNames?.startContent ?? ""}`}
+            className={`${children ? "me-2" : ""} flex items-center ${classNames?.startContent ?? ""}`}
             style={styles?.startContent}
           >
             {startContent}
@@ -285,7 +285,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {/* End Content */}
         {endContent && (
           <span
-            className={`${children ? "ml-2" : ""} flex items-center ${classNames?.endContent ?? ""}`}
+            className={`${children ? "ms-2" : ""} flex items-center ${classNames?.endContent ?? ""}`}
             style={styles?.endContent}
           >
             {endContent}

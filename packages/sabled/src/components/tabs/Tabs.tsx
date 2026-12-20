@@ -71,7 +71,7 @@ const sizeClass: Record<TabsSize, string> = {
 };
 const padClass: Record<TabsSize, string> = { sm: "px-2.5", md: "px-3", lg: "px-4" };
 // vertical underlined tabs leave room for the line on the left
-const padEnd: Record<TabsSize, string> = { sm: "pr-2.5", md: "pr-3", lg: "pr-4" };
+const padEnd: Record<TabsSize, string> = { sm: "pe-2.5", md: "pe-3", lg: "pe-4" };
 const radiusClass: Record<TabsRadius, string> = {
   none: "rounded-none",
   sm: "rounded-sm",
@@ -201,8 +201,10 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
   }, [cursor, animate]);
 
   const onKeyDown = (e: React.KeyboardEvent, index: number) => {
-    const next = vertical ? "ArrowDown" : "ArrowRight";
-    const prev = vertical ? "ArrowUp" : "ArrowLeft";
+    // arrows follow what the eye sees: right-to-left tabs run leftward
+    const rtl = !vertical && getComputedStyle(e.currentTarget).direction === "rtl";
+    const next = vertical ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
+    const prev = vertical ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
     const usable = items.map((t, i) => (enabled(t) ? i : -1)).filter((i) => i >= 0);
     if (!usable.length) return;
     const pos = usable.indexOf(index);
@@ -230,7 +232,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
     !vertical && (fullWidth ? "w-full" : "self-start"),
     variant === "solid" && cx("bg-default-100 p-1", listRadius[radius]),
     variant === "outlined" && cx("border-2 border-default-200 p-1", listRadius[radius]),
-    underlined && (vertical ? "border-l border-divider" : "border-b border-divider"),
+    underlined && (vertical ? "border-s border-divider" : "border-b border-divider"),
     !underlined && "gap-1",
     !vertical && "max-w-full overflow-x-auto sb-tabs-scroll",
     classNames?.tabList,
@@ -297,7 +299,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
                 "sb sb-press relative z-10 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-medium outline-none transition-colors",
                 "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
                 sizeClass[size],
-                underlined && vertical ? `pl-4 ${padEnd[size]}` : padClass[size],
+                underlined && vertical ? `ps-4 ${padEnd[size]}` : padClass[size],
                 underlined ? "rounded-none" : radiusClass[radius],
                 fullWidth && !vertical && "flex-1",
                 vertical ? "justify-start" : "justify-center",

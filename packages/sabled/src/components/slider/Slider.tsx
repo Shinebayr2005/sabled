@@ -143,9 +143,13 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
     return next;
   };
 
+  // right-to-left: the track starts at the right edge
+  const isRtl = () => !!trackRef.current && getComputedStyle(trackRef.current).direction === "rtl";
+
   const valueAt = (clientX: number) => {
     const r = trackRef.current!.getBoundingClientRect();
-    return min + Math.min(1, Math.max(0, (clientX - r.left) / r.width)) * span;
+    const from = isRtl() ? r.right - clientX : clientX - r.left;
+    return min + Math.min(1, Math.max(0, from / r.width)) * span;
   };
 
   // press anywhere on the track: the nearest thumb jumps there and follows the pointer
@@ -182,10 +186,12 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
   const onKeyDown = (e: React.KeyboardEvent, i: number) => {
     const big = Math.max(step, (max - min) / 10);
     const v = values[i];
+    // in right-to-left the value grows leftward, like a native range input
+    const [up, down] = isRtl() ? ["ArrowLeft", "ArrowRight"] : ["ArrowRight", "ArrowLeft"];
     const target =
-      e.key === "ArrowRight" || e.key === "ArrowUp"
+      e.key === up || e.key === "ArrowUp"
         ? v + step
-        : e.key === "ArrowLeft" || e.key === "ArrowDown"
+        : e.key === down || e.key === "ArrowDown"
           ? v - step
           : e.key === "PageUp"
             ? v + big
@@ -241,7 +247,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
             <output
               id={outputId}
               aria-live="off"
-              className={cx("ml-auto tabular-nums text-default-500", classNames?.value)}
+              className={cx("ms-auto tabular-nums text-default-500", classNames?.value)}
               style={styles?.value}
             >
               {valueText}
@@ -268,7 +274,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
         >
           <div
             className={cx("absolute inset-y-0 rounded-full", fill[color], classNames?.filler)}
-            style={{ left: `${lo}%`, width: `${hi - lo}%`, ...styles?.filler }}
+            style={{ insetInlineStart: `${lo}%`, width: `${hi - lo}%`, ...styles?.filler }}
           />
           {stepDots.map((v) => (
             <span
@@ -280,7 +286,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
                   ? "bg-content1/70"
                   : "bg-default-400",
               )}
-              style={{ left: `${pct(v)}%` }}
+              style={{ insetInlineStart: `${pct(v)}%` }}
             />
           ))}
           {values.map((v, i) => {
@@ -305,7 +311,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
                 onFocus={() => setActive(i)}
                 onBlur={() => setActive(null)}
                 className={cx(
-                  "group absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 bg-content1 shadow-sm outline-none transition-[box-shadow] duration-150",
+                  "group absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2 rounded-full border-2 bg-content1 shadow-sm outline-none transition-[box-shadow] duration-150",
                   !isDisabled && "sb-grow",
                   "focus-visible:ring-4 focus-visible:ring-focus/30",
                   thumbSize[size],
@@ -315,7 +321,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
                 )}
                 data-dragging={drag === i || undefined}
                 style={{
-                  left: `${pct(v)}%`,
+                  insetInlineStart: `${pct(v)}%`,
                   zIndex: active === i ? 2 : 1,
                   ...styles?.thumb,
                 }}
@@ -338,8 +344,11 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
           {marks.map((m) => (
             <span
               key={m.value}
-              className={cx("absolute -translate-x-1/2 whitespace-nowrap", classNames?.mark)}
-              style={{ left: `${pct(m.value)}%`, ...styles?.mark }}
+              className={cx(
+                "absolute -translate-x-1/2 rtl:translate-x-1/2 whitespace-nowrap",
+                classNames?.mark,
+              )}
+              style={{ insetInlineStart: `${pct(m.value)}%`, ...styles?.mark }}
             >
               {m.label ?? fmt.format(m.value)}
             </span>

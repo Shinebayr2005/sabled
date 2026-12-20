@@ -54,7 +54,7 @@ const Divider = forwardRef<HTMLDivElement, DividerProps>(
           className={cx(
             "sb shrink-0 border-divider",
             borderStyle[variant],
-            vertical ? "mx-2 inline-block h-auto min-h-4 self-stretch border-l" : "w-full border-t",
+            vertical ? "mx-2 inline-block h-auto min-h-4 self-stretch border-s" : "w-full border-t",
             className,
             classNames?.base,
           )}

@@ -494,7 +494,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
         >
           {label}
           {isRequired && (
-            <span className="ml-1 text-danger-500" aria-hidden>
+            <span className="ms-1 text-danger-500" aria-hidden>
               *
             </span>
           )}
@@ -696,7 +696,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
                       }
                       ${isSelected ? "bg-primary-50 text-primary-700" : "text-default-900"}
                       ${isHighlighted ? "bg-default-100" : ""}
-                      ${isSelected ? "border-l-4 border-primary-500" : "border-l-4 border-transparent"}
+                      ${isSelected ? "border-s-4 border-primary-500" : "border-s-4 border-transparent"}
                       ${classNames?.option ?? ""}
                     `}
                       style={styles?.option}

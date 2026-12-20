@@ -262,7 +262,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
               "mb-1.5 block font-medium",
               s.label,
               isInvalid ? "text-danger-600" : "text-default-700",
-              isRequired && "after:ml-1 after:text-danger-500 after:content-['*']",
+              isRequired && "after:ms-1 after:text-danger-500 after:content-['*']",
               classNames?.label,
             )}
             style={styles?.label}
@@ -282,7 +282,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
           style={styles?.inputWrapper}
         >
           {startContent && (
-            <span className="flex items-center pl-3 text-default-600">{startContent}</span>
+            <span className="flex items-center ps-3 text-default-600">{startContent}</span>
           )}
           <input
             ref={ref}
@@ -349,10 +349,10 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
             onReset={() => setCurrent(defaultValue)}
           />
           {endContent && (
-            <span className="flex items-center pr-3 text-default-600">{endContent}</span>
+            <span className="flex items-center pe-3 text-default-600">{endContent}</span>
           )}
           {!hideStepper && (
-            <div className="flex w-7 shrink-0 flex-col border-l border-default-200">
+            <div className="flex w-7 shrink-0 flex-col border-s border-default-200">
               {stepButton(1)}
               <span className="border-t border-default-200" />
               {stepButton(-1)}

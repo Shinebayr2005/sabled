@@ -41,9 +41,9 @@ const sizeClass: Record<ChipSize, string> = {
 };
 
 const avatarSize: Record<ChipSize, string> = {
-  sm: "[&>*]:size-4 -ml-1",
-  md: "[&>*]:size-5 -ml-1.5",
-  lg: "[&>*]:size-6 -ml-2",
+  sm: "[&>*]:size-4 -ms-1",
+  md: "[&>*]:size-5 -ms-1.5",
+  lg: "[&>*]:size-6 -ms-2",
 };
 
 const radiusClass: Record<ChipRadius, string> = {
@@ -156,7 +156,7 @@ const Chip = forwardRef<HTMLSpanElement, ChipProps>(
             disabled={isDisabled}
             onClick={onClose}
             className={cx(
-              "sb sb-press sb-press-sm -mr-1 inline-flex shrink-0 items-center justify-center rounded-full p-0.5 opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-focus",
+              "sb sb-press sb-press-sm -me-1 inline-flex shrink-0 items-center justify-center rounded-full p-0.5 opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-focus",
               classNames?.closeButton,
             )}
             style={styles?.closeButton}

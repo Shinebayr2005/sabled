@@ -241,7 +241,7 @@ const Confirm: React.FC<ConfirmProps> = ({
             type="button"
             aria-label="Close"
             onClick={() => cancel()}
-            className={`sb absolute top-4 right-4 text-default-400 hover:text-default-600 text-xl leading-none ${classNames?.closeButton ?? ""}`}
+            className={`sb absolute top-4 end-4 text-default-400 hover:text-default-600 text-xl leading-none ${classNames?.closeButton ?? ""}`}
             style={{
               position: "absolute",
               top: "16px",
@@ -264,7 +264,7 @@ const Confirm: React.FC<ConfirmProps> = ({
             {title && (
               <h3
                 id={titleId}
-                className={`sb text-lg font-bold mb-2 text-default-900 pr-8 ${classNames?.title ?? ""}`}
+                className={`sb text-lg font-bold mb-2 text-default-900 pe-8 ${classNames?.title ?? ""}`}
                 style={styles?.title}
               >
                 {title}

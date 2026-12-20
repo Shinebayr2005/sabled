@@ -160,7 +160,7 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
                   aria-label="Close"
                   onClick={() => onCloseRef.current()}
                   className={cx(
-                    "sb sb-press sb-press-sm -mr-2 ml-auto inline-flex size-8 items-center justify-center rounded-lg text-default-500 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus",
+                    "sb sb-press sb-press-sm -me-2 ms-auto inline-flex size-8 items-center justify-center rounded-lg text-default-500 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus",
                     classNames?.closeButton,
                   )}
                   style={styles?.closeButton}

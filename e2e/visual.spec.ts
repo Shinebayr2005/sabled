@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 /**
  * Visual regression for every component: the first example on each component
- * page, in light and dark, compared with a committed screenshot. A change to a
+ * page, in light, dark and right-to-left, compared with a committed screenshot. A change to a
  * component's look shows up here as a diff to review, then accept with
  *   npx playwright test e2e/visual.spec.ts --update-snapshots
  *
@@ -27,16 +27,20 @@ const ids = [...readFileSync("apps/docs/src/nav.ts", "utf8").matchAll(/\bc\(\s*"
 
 const FIXED = new Date("2026-03-12T10:30:00Z");
 
-for (const theme of ["light", "dark"] as const) {
+// "rtl" is the light theme with the document set to right-to-left (Arabic, Hebrew)
+for (const theme of ["light", "dark", "rtl"] as const) {
   test.describe(theme, () => {
     for (const id of ids) {
       test(id, async ({ page }) => {
         await page.clock.setFixedTime(FIXED);
         await page.emulateMedia({ reducedMotion: "reduce" });
-        await page.addInitScript((t) => localStorage.setItem("sabled-docs-theme", t), theme);
+        await page.addInitScript((t) => {
+          localStorage.setItem("sabled-docs-theme", t === "rtl" ? "light" : t);
+        }, theme);
         await page.goto("/components/" + id);
         const canvas = page.locator(".preview-canvas").first();
         await canvas.waitFor();
+        if (theme === "rtl") await page.evaluate(() => (document.documentElement.dir = "rtl"));
         await page.evaluate(() => document.fonts.ready);
         // let lazy content and entrance transitions settle
         await page.waitForTimeout(300);

@@ -61,7 +61,7 @@ const Fieldset = forwardRef<HTMLFieldSetElement, FieldsetProps>(
           <legend
             className={cx(
               "p-0 text-base font-semibold text-foreground",
-              "float-left w-full",
+              "float-start w-full",
               classNames?.legend,
             )}
             style={styles?.legend}

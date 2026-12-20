@@ -126,33 +126,33 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     const sizeClasses = {
       sm: {
         input: "py-1.5 text-sm min-h-8",
-        startEdge: "pl-3",
-        endEdge: "pr-3",
+        startEdge: "ps-3",
+        endEdge: "pe-3",
         label: "text-xs",
         description: "text-xs mt-1",
         content: "text-sm",
-        startPadding: "pl-9",
-        endPadding: "pr-9",
+        startPadding: "ps-9",
+        endPadding: "pe-9",
       },
       md: {
         input: "py-2 text-sm min-h-10",
-        startEdge: "pl-3",
-        endEdge: "pr-3",
+        startEdge: "ps-3",
+        endEdge: "pe-3",
         label: "text-sm",
         description: "text-sm mt-1.5",
         content: "text-sm",
-        startPadding: "pl-10",
-        endPadding: "pr-10",
+        startPadding: "ps-10",
+        endPadding: "pe-10",
       },
       lg: {
         input: "py-3 text-base min-h-12",
-        startEdge: "pl-4",
-        endEdge: "pr-4",
+        startEdge: "ps-4",
+        endEdge: "pe-4",
         label: "text-base",
         description: "text-sm mt-2",
         content: "text-base",
-        startPadding: "pl-12",
-        endPadding: "pr-12",
+        startPadding: "ps-12",
+        endPadding: "pe-12",
       },
     };
 
@@ -210,7 +210,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     block font-medium mb-1.5
     ${sizeClasses[size].label}
     ${isInvalid ? "text-danger-600" : "text-default-700"}
-    ${isRequired ? "after:content-['*'] after:text-danger-500 after:ml-1" : ""}
+    ${isRequired ? "after:content-['*'] after:text-danger-500 after:ms-1" : ""}
   `
       .replace(/\s+/g, " ")
       .trim();
@@ -244,7 +244,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           {startContent && (
             <div
               ref={startRef}
-              className={`absolute left-3 flex items-center justify-center ${sizeClasses[size].content} text-default-600 pointer-events-none z-10 ${classNames?.startContent ?? ""}`}
+              className={`absolute start-3 flex items-center justify-center ${sizeClasses[size].content} text-default-600 pointer-events-none z-10 ${classNames?.startContent ?? ""}`}
               style={styles?.startContent}
             >
               {startContent}
@@ -289,7 +289,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           {(endContent || canClear || passwordToggle) && (
             <div
               ref={endRef}
-              className="absolute right-3 flex items-center justify-center gap-1 z-10"
+              className="absolute end-3 flex items-center justify-center gap-1 z-10"
             >
               {canClear && (
                 <button

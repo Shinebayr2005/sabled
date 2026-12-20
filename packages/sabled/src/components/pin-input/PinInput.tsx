@@ -200,12 +200,11 @@ const PinInput = forwardRef<HTMLDivElement, PinInputProps>(
                     next[i - 1] = "";
                     if (i > 0) commit(next);
                     focus(i - 1);
-                  } else if (e.key === "ArrowLeft") {
+                  } else if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+                    // the boxes run leftward in right-to-left
                     e.preventDefault();
-                    focus(i - 1);
-                  } else if (e.key === "ArrowRight") {
-                    e.preventDefault();
-                    focus(i + 1);
+                    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+                    focus(i + ((e.key === "ArrowRight") !== rtl ? 1 : -1));
                   } else if (e.key === "Home") {
                     e.preventDefault();
                     focus(0);

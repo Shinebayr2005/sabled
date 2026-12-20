@@ -108,8 +108,16 @@ const variantClass: Record<PaginationVariant, string> = {
   light: "hover:bg-default-100",
 };
 
+// arrows point the reading direction: mirrored in right-to-left
 const Icon = ({ d }: { d: string }) => (
-  <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden>
+  <svg
+    viewBox="0 0 16 16"
+    width="16"
+    height="16"
+    fill="none"
+    aria-hidden
+    className="rtl:-scale-x-100"
+  >
     <path
       d={d}
       stroke="currentColor"
@@ -207,7 +215,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
           "relative m-0 flex list-none items-center p-0",
           !isCompact && "flex-wrap",
           isCompact ? cx("isolate overflow-hidden", radiusClass[radius]) : "gap-1",
-          isCompact && variant === "outlined" && "[&>li:not(:first-child)>*]:-ml-0.5",
+          isCompact && variant === "outlined" && "[&>li:not(:first-child)>*]:-ms-0.5",
         )}
       >
         {cursor && (

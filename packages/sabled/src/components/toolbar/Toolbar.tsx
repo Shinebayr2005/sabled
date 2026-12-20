@@ -66,8 +66,9 @@ const Toolbar = forwardRef<HTMLDivElement, ToolbarProps>(
           const list = items();
           const i = list.indexOf(e.target as HTMLElement);
           if (i < 0) return;
-          const prev = orientation === "vertical" ? "ArrowUp" : "ArrowLeft";
-          const next = orientation === "vertical" ? "ArrowDown" : "ArrowRight";
+          const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+          const prev = orientation === "vertical" ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
+          const next = orientation === "vertical" ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
           // let text inputs keep their own arrow keys
           if (
             (tag === "INPUT" || tag === "TEXTAREA") &&

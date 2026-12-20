@@ -152,7 +152,7 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGro
             >
               {label}
               {isRequired && (
-                <span className="text-danger-500 ml-1" aria-hidden="true">
+                <span className="text-danger-500 ms-1" aria-hidden="true">
                   *
                 </span>
               )}

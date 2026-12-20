@@ -197,11 +197,13 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
   const onKeyDown = (e: React.KeyboardEvent) => {
     const d = focused;
     const dow = (d.getDay() - weekStart + 7) % 7;
+    // right-to-left weeks run leftward, so ← is the next day
+    const ahead = getComputedStyle(e.currentTarget).direction === "rtl" ? -1 : 1;
     const next =
       e.key === "ArrowLeft"
-        ? addDays(d, -1)
+        ? addDays(d, -ahead)
         : e.key === "ArrowRight"
-          ? addDays(d, 1)
+          ? addDays(d, ahead)
           : e.key === "ArrowUp"
             ? addDays(d, -7)
             : e.key === "ArrowDown"

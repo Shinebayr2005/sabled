@@ -277,7 +277,7 @@ const Dropdown: React.FC<DropdownProps> = ({
           )}
         </span>
         {a.shortcut && (
-          <kbd className="ml-3 shrink-0 font-sans text-tiny text-default-500 group-focus:text-default-600">
+          <kbd className="ms-3 shrink-0 font-sans text-tiny text-default-500 group-focus:text-default-600">
             {a.shortcut}
           </kbd>
         )}

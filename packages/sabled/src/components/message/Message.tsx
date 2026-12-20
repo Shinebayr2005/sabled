@@ -187,7 +187,7 @@ export const MessageView: React.FC<MessageProps & { leaving?: boolean }> = ({
     const getBorderStyle = () => {
       if (variant === "minimal" || variant === "ghost") return "";
       if (variant === "outlined") return "border-2";
-      return "border-l-4";
+      return "border-s-4";
     };
 
     const borderStyle = getBorderStyle();
@@ -265,7 +265,7 @@ export const MessageView: React.FC<MessageProps & { leaving?: boolean }> = ({
     // Icon styling based on variant
     const getIconStyles = () => {
       const baseIconClass =
-        "flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center mr-3";
+        "flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center me-3";
 
       switch (variant) {
         case "solid":
@@ -469,7 +469,7 @@ export const MessageView: React.FC<MessageProps & { leaving?: boolean }> = ({
         {closable && (
           <button
             type="button"
-            className={`sb-press sb-press-sm sb ml-4 transition-opacity flex-shrink-0 w-6 h-6 flex items-center justify-center rounded focus:outline-none focus:ring-2 focus:ring-current focus:ring-opacity-50 ${
+            className={`sb-press sb-press-sm sb ms-4 transition-opacity flex-shrink-0 w-6 h-6 flex items-center justify-center rounded focus:outline-none focus:ring-2 focus:ring-current focus:ring-opacity-50 ${
               variant === "solid"
                 ? "text-current opacity-80 hover:opacity-100 hover:bg-content1/20"
                 : "text-current opacity-60 hover:opacity-100 hover:bg-overlay/10"

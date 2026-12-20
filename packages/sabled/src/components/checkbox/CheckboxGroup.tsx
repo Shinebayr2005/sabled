@@ -111,7 +111,7 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function Ch
             className={cx(
               "text-sm font-medium",
               isInvalid ? "text-danger-600" : "text-default-700",
-              isRequired && "after:ml-1 after:text-danger-500 after:content-['*']",
+              isRequired && "after:ms-1 after:text-danger-500 after:content-['*']",
               classNames?.label,
             )}
             style={styles?.label}

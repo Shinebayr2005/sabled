@@ -74,7 +74,8 @@ const Chevron = ({ open }: { open: boolean }) => (
     height="14"
     fill="none"
     aria-hidden
-    className={cx("transition-transform duration-150", open && "rotate-90")}
+    // closed points to the inline end (left in right-to-left), open points down
+    className={cx("transition-transform duration-150", open ? "rotate-90" : "rtl:rotate-180")}
   >
     <path
       d="M6 4l4 4-4 4"
@@ -281,7 +282,15 @@ const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
     const { node } = row;
     const hasKids = !!node.children?.length;
     const isOpen = open.has(node.key);
-    switch (e.key) {
+    // right-to-left trees open with ← and close with →
+    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+    const key =
+      rtl && e.key === "ArrowLeft"
+        ? "ArrowRight"
+        : rtl && e.key === "ArrowRight"
+          ? "ArrowLeft"
+          : e.key;
+    switch (key) {
       case "ArrowDown":
         if (rows[i + 1]) focus(rows[i + 1].node.key);
         break;
