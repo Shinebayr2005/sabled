@@ -25,7 +25,13 @@ const json = (path) => JSON.parse(readFileSync(path, "utf8"));
 const intentional = new Set(json("scripts/fixtures/api-freeze.json").intentional?.types ?? []);
 const declared = (type) =>
   /^export (?:declare )?(?:interface|type|class|enum|const) (\w+)/.exec(type)?.[1];
-const stable = (types) => types.filter((type) => !intentional.has(declared(type)));
+// doc comments are documentation, not API
+const stable = (types) =>
+  types
+    .filter((type) => !intentional.has(declared(type)))
+    .map((type) => type.replace(/\/\*\*[\s\S]*?\*\/\s*/g, ""));
+const undocumented = (value) =>
+  JSON.parse(JSON.stringify(value, (key, v) => (key === "description" ? undefined : v)));
 
 async function exercise(browser, dir) {
   const page = await browser.newPage();
@@ -113,8 +119,15 @@ export async function drill(temp, candidate, version) {
     renameSync(dist, oldDir);
     npm("install", candidate, ...install);
     const after = await build(version);
-    for (const key of ["exports", "signatures", "props"])
+    for (const key of ["exports", "signatures"])
       assert.deepEqual(after[key], before[key], "Review public API changes to " + key);
+    // a prop's description is documentation; its name, type, default and
+    // whether it is required are the API
+    assert.deepEqual(
+      undocumented(after.props),
+      undocumented(before.props),
+      "Review public API changes to props",
+    );
     assert.deepEqual(
       stable(after.types),
       stable(before.types),
