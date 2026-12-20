@@ -1,5 +1,12 @@
 # sabled
 
+## 0.9.25
+
+### Patch Changes
+
+- 9c16c3e: Clear buttons in Cascader, TreeSelect, TimePicker and the other pickers are now 24px targets (WCAG 2.2 2.5.8) with the same look, and Carousel's dots sit 24px apart.
+- Every docs component page has a Keyboard table listing what each key does, and a browser test presses every row in Chromium, Firefox and WebKit. New browser tests cover WCAG 2.2 AA: focused controls stay visible below a sticky header, SortableList reorders without dragging, forms keep values after a failed submit, and password and one-time-code fields allow paste and autofill. axe now checks target size on every page.
+
 ## 0.9.24
 
 ### Patch Changes
