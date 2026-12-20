@@ -1,5 +1,14 @@
 # sabled
 
+## 0.9.26
+
+### Patch Changes
+
+- 59e180e: Works under a strict Content-Security-Policy: injected style sheets take the nonce of `<meta property="csp-nonce">` (what Vite's `html.cspNonce` writes). Without a nonce, import `sabled/styles.css`. SECURITY.md describes how to report a vulnerability.
+- 9c9b8e3: NumberInput reads Arabic, Persian, Devanagari and other digits and the Unicode minus sign, so a field set to `ar-EG` accepts what an Arabic keyboard types. Calendar weekday headers stay distinct in every locale: Arabic showed "ال" for all seven days. Text fields turn the native look off themselves, and Accordion headings take sabled's reset, so a host reset such as antd's reset.css changes nothing on them.
+- 1156671: Right-to-left layouts mirror correctly: Slider fills, drags and steps from the right, Pagination and Tree arrows point the reading direction, and the arrow keys of Tabs, Tree, Toolbar, the calendar and PinInput follow what the eye sees. Paddings, margins and close buttons in 22 components use logical sides, so they flip with `dir="rtl"`.
+- New tests: user text with script, event-handler, `javascript:` and style payloads renders as text in 19 components and in messages and notifications, on the client and from the server; a strict CSP blocks nothing in Chromium, Firefox and WebKit; every component is screenshot-compared right-to-left; numbers, currency and dates are checked in English, German, Mongolian and Arabic; and the installation page shows how to keep Bootstrap or antd's reset.css from overriding sabled. CI fails on high-severity `npm audit` findings.
+
 ## 0.9.25
 
 ### Patch Changes
