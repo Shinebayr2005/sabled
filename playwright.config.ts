@@ -32,6 +32,9 @@ export default defineConfig({
       name: browserName,
       // Concurrent cold Firefox launches consumed 28.5s of the 30s test budget.
       workers: browserName === "firefox" ? 2 : undefined,
+      // Cold WebKit and Firefox launches on Windows can take most of 30s before
+      // the first page loads, so their tests get twice the budget.
+      timeout: 60_000,
       use: { browserName },
       // Chromium only: pixel baselines, heap metrics over CDP; phones have their own projects
       testIgnore: /(heap|mobile|visual)\.spec\.ts$/,
