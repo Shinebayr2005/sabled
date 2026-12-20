@@ -54,7 +54,7 @@ const cases = (p: string): [string, React.ReactElement][] => [
     "Input label, description and value",
     <Input label={p} description={p} defaultValue={p} placeholder={p} />,
   ],
-  ["Select options", <Select label={p} defaultOpen options={[{ value: "a", label: p }]} />],
+  ["Select options", <Select label={p} defaultValue="a" options={[{ value: "a", label: p }]} />],
   [
     "Combobox options",
     <Combobox label={p} defaultValue="a" options={[{ value: "a", label: p }]} />,
