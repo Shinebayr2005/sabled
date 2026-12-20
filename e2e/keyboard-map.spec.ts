@@ -4,7 +4,14 @@ import { openDocs } from "./helpers";
 
 // Every row of the keyboard table the docs show is pressed here, on that page.
 
-const POPUP = { listbox: "listbox", menu: "menu", dialog: "dialog", tooltip: "tooltip" } as const;
+const POPUP = {
+  listbox: "listbox",
+  menu: "menu",
+  dialog: "dialog",
+  tooltip: "tooltip",
+  tree: "tree",
+  grid: "grid",
+} as const;
 
 /** State a check compares before and after the keys. */
 async function snapshot(page: Page, target: Locator) {
@@ -16,6 +23,7 @@ async function snapshot(page: Page, target: Locator) {
     return {
       focusedId: focused ? [...document.querySelectorAll("*")].indexOf(focused) : -1,
       checked: el.getAttribute("aria-checked") ?? String((el as HTMLInputElement).checked),
+      pressed: el.getAttribute("aria-pressed"),
       expanded: el.getAttribute("aria-expanded"),
       value: Number(el.getAttribute("aria-valuenow")),
       min: Number(el.getAttribute("aria-valuemin")),
@@ -35,11 +43,6 @@ async function verify(
   check: KeyCheck,
   before: Awaited<ReturnType<typeof snapshot>>,
 ) {
-  const popupOpen = page.locator(
-    Object.values(POPUP)
-      .map((r) => `[role="${r}"]:visible`)
-      .join(", "),
-  );
   if ("popup" in check) {
     const popup = page.getByRole(POPUP[check.popup]);
     if (check.open) await expect(popup.first()).toBeVisible();
@@ -49,7 +52,16 @@ async function verify(
   if ("focus" in check) {
     if (check.focus === "returns") await expect(target).toBeFocused();
     else if (check.focus === "inside")
-      await expect(popupOpen.first().locator(":focus")).toHaveCount(1);
+      await expect
+        .poll(() =>
+          page.evaluate(
+            (sel) => !!document.activeElement?.closest(sel),
+            Object.values(POPUP)
+              .map((r) => `[role="${r}"]`)
+              .join(", "),
+          ),
+        )
+        .toBe(true);
     else
       await expect
         .poll(async () => (await snapshot(page, target)).focusedId)
@@ -67,6 +79,8 @@ async function verify(
       await expect.poll(async () => (await snapshot(page, target)).radio).not.toBe(before.radio);
       await expect(page.locator('[role="radio"]:focus, input[type="radio"]:focus')).toBeChecked();
     }
+  } else if ("pressed" in check) {
+    await expect.poll(async () => (await snapshot(page, target)).pressed).not.toBe(before.pressed);
   } else if ("expanded" in check) {
     await expect
       .poll(async () => (await snapshot(page, target)).expanded)

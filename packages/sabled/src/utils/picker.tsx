@@ -93,8 +93,11 @@ export function PickerField({
     if (open) {
       wasOpen.current = true;
       const raf = requestAnimationFrame(() => {
+        // the current item of the grid, list or tree (its roving tab stop),
+        // else the first control in the panel
         const el =
           focusTarget.current?.() ??
+          panel.current?.querySelector<HTMLElement>(`[role="${popup}"] [tabindex="0"]`) ??
           panel.current?.querySelector<HTMLElement>(FOCUSABLE) ??
           panel.current;
         el?.focus({ preventScroll: true });
@@ -105,7 +108,7 @@ export function PickerField({
       wasOpen.current = false;
       if (!box.current?.contains(document.activeElement)) trigger.current?.focus();
     }
-  }, [open, focusTarget]);
+  }, [open, focusTarget, popup]);
 
   const panelId = `${id}-panel`;
   return (

@@ -6,10 +6,11 @@
 
 /** What a row's key press must do, checked in the browser. */
 export type KeyCheck =
-  | { popup: "listbox" | "menu" | "dialog" | "tooltip"; open: boolean }
+  | { popup: "listbox" | "menu" | "dialog" | "tooltip" | "tree" | "grid"; open: boolean }
   /** returns: back on the target; inside: within the open popup; moves: elsewhere than before */
   | { focus: "returns" | "inside" | "moves" }
   | { checked: "toggles" | "next" }
+  | { pressed: "toggles" }
   | { expanded: "toggles" }
   | { value: "up" | "down" | "min" | "max" }
   | { selected: "moves" }
@@ -29,13 +30,29 @@ export interface KeyRow {
 export interface KeyMap {
   /** First element on the page with this role (and name) receives the keys. */
   target: {
-    role: "combobox" | "button" | "tab" | "checkbox" | "switch" | "radio" | "slider";
-    name?: string;
+    role:
+      | "combobox"
+      | "button"
+      | "tab"
+      | "checkbox"
+      | "switch"
+      | "radio"
+      | "slider"
+      | "spinbutton"
+      | "treeitem"
+      | "separator"
+      | "textbox"
+      | "gridcell"
+      | "link";
+    name?: string | RegExp;
   };
   rows: KeyRow[];
 }
 
-const escapeCloses = (popup: "listbox" | "menu" | "dialog", setup: string[]): KeyRow => ({
+const escapeCloses = (
+  popup: "listbox" | "menu" | "dialog" | "tree" | "grid",
+  setup: string[],
+): KeyRow => ({
   keys: ["Escape"],
   setup,
   en: "Closes it and keeps focus on the trigger",
@@ -235,6 +252,292 @@ export const KEYBOARD: Record<string, KeyMap> = {
     ],
   },
 };
+
+/** Enter opens a dialog and moves focus into it; Escape closes it again. */
+const dialogTrigger = (name: string, what: { en: string; mn: string }): KeyMap => ({
+  target: { role: "button", name },
+  rows: [
+    {
+      keys: ["Enter"],
+      en: `Opens the ${what.en} and moves focus into it (Space too)`,
+      mn: `${what.mn} нээж focus-ийг дотор нь оруулна (Space ч мөн)`,
+      check: [{ popup: "dialog", open: true }, { focus: "inside" }],
+    },
+    escapeCloses("dialog", ["Enter"]),
+  ],
+});
+
+/** A field that opens a panel: Enter or ↓ opens it, Escape closes it. */
+const pickerField = (
+  popup: "listbox" | "dialog" | "tree" | "grid",
+  what: { en: string; mn: string },
+): KeyMap => ({
+  target: { role: "combobox" },
+  rows: [
+    {
+      keys: ["Enter"],
+      en: `Opens the ${what.en} and moves focus into it (Space and ↓ too)`,
+      mn: `${what.mn} нээж focus-ийг дотор нь оруулна (Space болон ↓ ч мөн)`,
+      check: [{ popup, open: true }, { focus: "inside" }],
+    },
+    escapeCloses(popup, ["Enter"]),
+  ],
+});
+
+const valueKeys = (more: { en: string; mn: string } = { en: "", mn: "" }): KeyRow[] => [
+  {
+    keys: ["ArrowRight"],
+    en: `Increases the value by one step (↑ too)${more.en}`,
+    mn: `Утгыг нэг алхмаар нэмнэ (↑ ч мөн)${more.mn}`,
+    check: [{ value: "up" }],
+  },
+  {
+    keys: ["ArrowLeft"],
+    en: "Decreases the value by one step (↓ too)",
+    mn: "Утгыг нэг алхмаар хасна (↓ ч мөн)",
+    check: [{ value: "down" }],
+  },
+];
+
+Object.assign(KEYBOARD, {
+  combobox: {
+    target: { role: "combobox" },
+    rows: [
+      {
+        keys: ["ArrowDown"],
+        en: "Opens the list",
+        mn: "Жагсаалтыг нээнэ",
+        check: [{ popup: "listbox", open: true }],
+      },
+      {
+        keys: ["ArrowDown"],
+        setup: ["ArrowDown"],
+        en: "Moves the highlight; typing filters the list",
+        mn: "Тодруулгыг шилжүүлнэ; бичихэд жагсаалт шүүгдэнэ",
+        check: [{ active: "moves" }],
+      },
+      {
+        keys: ["Escape"],
+        setup: ["ArrowDown"],
+        en: "Closes the list and keeps what you typed",
+        mn: "Жагсаалтыг хааж бичсэн текстийг үлдээнэ",
+        check: [{ popup: "listbox", open: false }, { focus: "returns" }],
+      },
+    ],
+  },
+  "number-input": {
+    target: { role: "spinbutton" },
+    rows: [
+      {
+        keys: ["ArrowUp"],
+        en: "Increases the value by one step (Page Up by ten)",
+        mn: "Утгыг нэг алхмаар нэмнэ (Page Up арваар)",
+        check: [{ value: "up" }],
+      },
+      {
+        keys: ["ArrowDown"],
+        en: "Decreases the value by one step (Page Down by ten)",
+        mn: "Утгыг нэг алхмаар хасна (Page Down арваар)",
+        check: [{ value: "down" }],
+      },
+    ],
+  },
+  "angle-slider": { target: { role: "slider" }, rows: valueKeys() },
+  rating: { target: { role: "slider" }, rows: valueKeys() },
+  splitter: {
+    target: { role: "separator" },
+    rows: [
+      {
+        keys: ["ArrowRight"],
+        en: "Makes the first panel wider (← narrower)",
+        mn: "Эхний хэсгийг өргөсгөнө (← нарийсгана)",
+        check: [{ value: "up" }],
+      },
+      {
+        keys: ["ArrowLeft"],
+        en: "Makes the first panel narrower",
+        mn: "Эхний хэсгийг нарийсгана",
+        check: [{ value: "down" }],
+      },
+    ],
+  },
+  "segmented-control": {
+    target: { role: "radio" },
+    rows: [
+      {
+        keys: ["ArrowRight"],
+        en: "Selects and focuses the next option (← the previous)",
+        mn: "Дараагийн сонголтыг сонгож focus хийнэ (← өмнөхийг)",
+        check: [{ checked: "next" }],
+      },
+    ],
+  },
+  "radio-card": {
+    target: { role: "radio" },
+    rows: [
+      {
+        keys: ["ArrowDown"],
+        en: "Selects and focuses the next card (↑ the previous)",
+        mn: "Дараагийн картыг сонгож focus хийнэ (↑ өмнөхийг)",
+        check: [{ checked: "next" }],
+      },
+    ],
+  },
+  "checkbox-card": {
+    target: { role: "checkbox" },
+    rows: [
+      {
+        keys: ["Space"],
+        en: "Selects or clears the card",
+        mn: "Картыг сонгох эсвэл сонголтыг арилгана",
+        check: [{ checked: "toggles" }],
+      },
+    ],
+  },
+  toggle: {
+    target: { role: "button", name: "Bold" },
+    rows: [
+      {
+        keys: ["Space"],
+        en: "Presses or releases it (Enter too)",
+        mn: "Дарах эсвэл суллана (Enter ч мөн)",
+        check: [{ pressed: "toggles" }],
+      },
+    ],
+  },
+  "chip-group": {
+    target: { role: "button", name: "React" },
+    rows: [
+      {
+        keys: ["Space"],
+        en: "Selects or clears the chip (Enter too)",
+        mn: "Chip-ийг сонгох эсвэл сонголтыг арилгана (Enter ч мөн)",
+        check: [{ pressed: "toggles" }],
+      },
+    ],
+  },
+  "toggle-group": {
+    target: { role: "button", name: "Left" },
+    rows: [
+      {
+        keys: ["ArrowRight"],
+        en: "Moves focus to the next button (← the previous)",
+        mn: "Focus-ийг дараагийн товч руу шилжүүлнэ (← өмнөх рүү)",
+        check: [{ focus: "moves" }],
+      },
+    ],
+  },
+  toolbar: {
+    target: { role: "button", name: "Bold" },
+    rows: [
+      {
+        keys: ["ArrowRight"],
+        en: "Moves focus to the next control (← the previous)",
+        mn: "Focus-ийг дараагийн удирдлага руу шилжүүлнэ (← өмнөх рүү)",
+        check: [{ focus: "moves" }],
+      },
+      {
+        keys: ["End"],
+        en: "Moves focus to the last control (Home the first)",
+        mn: "Focus-ийг сүүлийн удирдлага руу шилжүүлнэ (Home эхний рүү)",
+        check: [{ focus: "moves" }],
+      },
+    ],
+  },
+  tree: {
+    target: { role: "treeitem" },
+    rows: [
+      {
+        keys: ["ArrowDown"],
+        en: "Moves focus to the next visible item (↑ the previous)",
+        mn: "Focus-ийг дараагийн харагдах зүйл рүү шилжүүлнэ (↑ өмнөх рүү)",
+        check: [{ focus: "moves" }],
+      },
+      {
+        keys: ["ArrowLeft"],
+        en: "Closes an open folder (→ opens it, then moves into it)",
+        mn: "Нээлттэй хавтсыг хаана (→ нээгээд дотор нь орно)",
+        check: [{ expanded: "toggles" }],
+      },
+    ],
+  },
+  "pin-input": {
+    target: { role: "textbox", name: "Character 1 of 6" },
+    rows: [
+      {
+        keys: ["ArrowRight"],
+        en: "Moves to the next box (← the previous); typing fills and moves on",
+        mn: "Дараагийн нүд рүү шилжинэ (← өмнөх рүү); бичихэд бөглөөд цааш шилжинэ",
+        check: [{ focus: "moves" }],
+      },
+    ],
+  },
+  collapse: {
+    // the label switches between Show and Hide
+    target: { role: "button", name: "details" },
+    rows: [
+      {
+        keys: ["Enter"],
+        en: "Shows or hides the content (Space too)",
+        mn: "Агуулгыг харуулах эсвэл нууна (Space ч мөн)",
+        check: [{ expanded: "toggles" }],
+      },
+    ],
+  },
+  spoiler: {
+    // the label switches between Show more and Show less
+    target: { role: "button", name: /^Show (more|less)$/ },
+    rows: [
+      {
+        keys: ["Enter"],
+        en: "Shows or hides the rest (Space too)",
+        mn: "Үлдсэн хэсгийг харуулах эсвэл нууна (Space ч мөн)",
+        check: [{ expanded: "toggles" }],
+      },
+    ],
+  },
+  tooltip: {
+    target: { role: "button", name: "Hover me" },
+    rows: [
+      {
+        keys: ["Shift+Tab", "Tab"],
+        en: "Focusing the trigger shows the tooltip",
+        mn: "Нээгчид focus ирэхэд tooltip харагдана",
+        check: [{ popup: "tooltip", open: true }],
+      },
+      {
+        keys: ["Escape"],
+        setup: ["Shift+Tab", "Tab"],
+        en: "Hides it and keeps focus where it is",
+        mn: "Нууж focus-ийг байранд нь үлдээнэ",
+        check: [{ popup: "tooltip", open: false }, { focus: "returns" }],
+      },
+    ],
+  },
+  "alert-dialog": dialogTrigger("Delete project", {
+    en: "confirmation",
+    mn: "Баталгаажуулах цонхыг",
+  }),
+  popconfirm: dialogTrigger("Delete", { en: "confirmation", mn: "Баталгаажуулах цонхыг" }),
+  "command-palette": dialogTrigger("Open palette", { en: "palette", mn: "Командын цонхыг" }),
+  "date-picker": dialogTrigger("Select a date", { en: "calendar", mn: "Календарийг" }),
+  "date-range-picker": pickerField("dialog", { en: "calendar", mn: "Календарийг" }),
+  "month-picker": pickerField("grid", { en: "months", mn: "Сарын жагсаалтыг" }),
+  "time-picker": pickerField("dialog", { en: "time panel", mn: "Цагийн самбарыг" }),
+  "tree-select": pickerField("tree", { en: "tree", mn: "Модыг" }),
+  cascader: pickerField("listbox", { en: "list", mn: "Жагсаалтыг" }),
+  "event-calendar": {
+    target: { role: "gridcell" },
+    rows: [
+      {
+        keys: ["ArrowRight"],
+        en: "Moves to the next day (↑ ↓ by a week, Home and End to the week's ends)",
+        mn: "Дараагийн өдөр рүү шилжинэ (↑ ↓ долоо хоногоор, Home ба End долоо хоногийн эхлэл, төгсгөл рүү)",
+        check: [{ focus: "moves" }],
+      },
+    ],
+  },
+} satisfies Record<string, KeyMap>);
 
 /** How a key name reads in the table. */
 export const keyLabel = (key: string) =>
