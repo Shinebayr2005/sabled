@@ -369,7 +369,7 @@ const headings: Record<string, string> = {
   "Inside a field": "Талбар дотор",
   "Interactive Cards": "Интерактив card-ууд",
   Invalid: "Буруу утга",
-  Keyboard: "Keyboard",
+  Keyboard: "Гараар удирдах",
   Layout: "Байршил",
   "Level vs size": "Түвшин ба хэмжээ",
   Levels: "Түвшингүүд",

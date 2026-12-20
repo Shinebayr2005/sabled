@@ -5,6 +5,7 @@ import Header from "./components/Header";
 import Search from "./components/Search";
 import Sidebar from "./components/Sidebar";
 import Toc from "./components/Toc";
+import { KeyboardSection } from "./components/KeyboardTable";
 import { PageFooter, PageHeader } from "./components/PageChrome";
 import { findPage, legacyPath } from "./nav";
 import { scrollToHash, useLegacyHashRedirect, usePath } from "./router";
@@ -115,6 +116,7 @@ function App() {
                   <PageHeader page={page} />
                   <Suspense fallback={<PageSkeleton />}>
                     <page.Page />
+                    <KeyboardSection id={page.id} />
                   </Suspense>
                   <PageFooter page={page} />
                 </>

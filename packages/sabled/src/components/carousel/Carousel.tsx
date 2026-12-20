@@ -1065,9 +1065,10 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                 ref={pagerRef}
                 role="group"
                 aria-label="Choose slide"
+                // 8px dots 24px apart: WCAG 2.5.8 target spacing
                 data-kind="dots"
                 className={cx(
-                  "flex items-center gap-1.5 data-[live]:[&_*]:!transition-none",
+                  "flex items-center gap-4 data-[live]:[&_*]:!transition-none",
                   classNames?.dots,
                 )}
                 style={styles?.dots}

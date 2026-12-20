@@ -10,12 +10,32 @@ for (const theme of ["light", "dark"] as const) {
         await openDocs(page, hash, theme);
         const results = await new AxeBuilder({ page })
           .include(".sb") // sabled's own elements, not the docs chrome
-          // demo pages repeat a component on purpose (several <Pagination> navs)
-          .disableRules(["landmark-unique"])
+          .options({
+            rules: {
+              // demo pages repeat a component on purpose (several <Pagination> navs)
+              "landmark-unique": { enabled: false },
+              // WCAG 2.2 AA 2.5.8: targets of at least 24px or spaced 24px apart
+              "target-size": { enabled: true },
+            },
+          })
           .analyze();
-        const report = results.violations.map(
-          (v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`,
+        // Carousel's "dynamic" dots shrink on purpose; the arrows, swipe and
+        // keys reach every slide (2.5.8's equivalent-control exception)
+        const exempt = await page.evaluate(
+          (targets) =>
+            targets.map((t) => !!document.querySelector(t)?.closest('[data-kind="dynamic"]')),
+          results.violations.flatMap((v) =>
+            v.id === "target-size" ? v.nodes.map((n) => n.target.join(" ")) : [],
+          ),
         );
+        let i = 0;
+        const report = results.violations
+          .map((v) => ({
+            id: v.id,
+            nodes: v.id === "target-size" ? v.nodes.filter(() => !exempt[i++]) : v.nodes,
+          }))
+          .filter((v) => v.nodes.length)
+          .map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`);
         expect(report).toEqual([]);
       });
     }
