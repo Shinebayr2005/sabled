@@ -1,5 +1,15 @@
 # sabled
 
+## 0.9.24
+
+### Patch Changes
+
+- 4142055: Async races. A `Form` whose `onSubmit` or `validate` promise rejects now unlocks for a retry without an unhandled rejection; a rejected `validate` never submits. `Combobox` keeps the same option highlighted when new results (a server search answer) reorder the list, so Enter picks what is highlighted. Tests cover double submit, repeated Enter, unmount during submit and validation, out-of-order validation and late search results.
+- befafb1: Server-rendered pages now hydrate without mismatches. A Tooltip, CommandPalette or other portal panel that starts open (`defaultOpen`) used to make React discard the server HTML and render the whole tree again; it now opens in the commit after hydration. RadarChart rounds its points so Node and the browser agree on the last digit. Countdown, Statistic values and RelativeTime, whose server time, time zone or locale can differ from the browser's, no longer log hydration warnings. `npm run check:hydration` hydrates all 182 docs examples from server HTML on React 19 and 18 in CI.
+- 19912cd: Phones: on a touch-first screen, text fields use at least 16px, so iOS Safari no longer zooms the page in when a field takes focus (desktop keeps 14px). Side drawers leave a 3rem strip of page beside them on narrow screens, so a tap outside can close them. After a tap in Safari, which does not focus the pressed button, closing a Modal, Drawer or other dialog returns focus to the control that opened it instead of the page. Browser tests now also run on Pixel 7 (Chromium) and iPhone 15 (WebKit) emulation.
+- daaf08a: On React 18, closing popovers, dropdowns, menus, selects, date pickers and messages now become inert while they fade out, as they already did on React 19: React 18 dropped `inert={true}` with a warning, so a closing panel could still take a click or focus. `message()` with a `key` no longer warns about a spread `key` on React 18. The unit suite now runs on React 18.3 in CI as well as React 19.
+- Every browser test now runs in Firefox and WebKit as well as Chromium, and each docs component page is screenshot-compared in light and dark mode. A pushed `sabled@x.y.z` tag can publish the exact archive CI verified, with npm provenance, once Trusted Publishing is set up on npmjs.com.
+
 ## 0.9.23
 
 ### Patch Changes
