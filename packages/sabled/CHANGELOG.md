@@ -1,5 +1,12 @@
 # sabled
 
+## 0.9.28
+
+### Patch Changes
+
+- 5c915e1: AI eval grows from 3 tasks to 20 real product tasks (sign-up validation, searchable tables, dialogs, date fields that must survive time zones, menus, wizards and more), each graded in a browser for compiling, working and invented API. CI proves every grader accepts its reference answer and rejects known-wrong ones, and the docs publish the results at /ai-eval. FloatingPanel now hands its element to refs after every render.
+- The grader runs answers in a browser set east of UTC, so a date sent through `toISOString()` is caught, and reports `compiled`, `interaction` and `invented` for each answer. `npm run report:agent` turns graded runs into the docs table.
+
 ## 0.9.27
 
 ### Patch Changes
