@@ -1,0 +1,33 @@
+name: Visual baselines
+
+# Renders the Linux screenshots that visual.spec.ts is missing, on the same
+# runner image as CI, and uploads them. Fonts rasterize differently per OS, so
+# Linux baselines must come from CI itself: push a branch named baselines/...
+# (or run it by hand), download the artifact into e2e/snapshots/visual.spec.ts
+# and commit it.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["baselines/**"]
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Render missing screenshots
+        run: npx playwright test e2e/visual.spec.ts --project=chromium --update-snapshots=missing --reporter=line
+      - name: Check the new screenshots are stable
+        run: npx playwright test e2e/visual.spec.ts --project=chromium --reporter=line
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-baselines
+          path: e2e/snapshots/visual.spec.ts/*-linux-chromium.png
+          if-no-files-found: error
