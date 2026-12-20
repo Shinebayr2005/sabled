@@ -1,5 +1,13 @@
 # sabled
 
+## 0.9.27
+
+### Patch Changes
+
+- 414f60a: Docs: guides for moving from Ant Design, MUI and Mantine, a troubleshooting page and best practices, a full create-edit-delete example in Blocks, and keyboard tables for 52 components, each row pressed in Chromium, Firefox and WebKit.
+- e3da32b: Opening TimePicker, MonthPicker, DateRangePicker, TreeSelect or Cascader from the keyboard now moves focus into the panel, onto the current month, day, time or tree item, as DatePicker already did. Focus used to stay on the field, because the floating panel handed out its element only once, before it first opened.
+- The keyboard-table browser test now pins the element it presses, so a button that renames itself (Open menu → Close menu) or a field that replaces it (Editable) is still checked.
+
 ## 0.9.26
 
 ### Patch Changes
