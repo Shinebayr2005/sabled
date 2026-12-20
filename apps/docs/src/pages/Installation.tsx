@@ -205,6 +205,19 @@ export default function Page() {
         />
       </Section>
 
+      <Section title="Content Security Policy">
+        <p className="text-ink-muted mb-4">
+          {tx(
+            "sabled works under a strict CSP with no 'unsafe-inline'. Its injected style sheets take the nonce of a <meta property=\"csp-nonce\"> tag, which Vite writes when you set html.cspNonce. Without a nonce, import sabled/styles.css once; the components then inject nothing.",
+            "sabled нь 'unsafe-inline'-гүй хатуу CSP дор ажиллана. Автоматаар нэмдэг style sheet нь <meta property=\"csp-nonce\"> tag-ийн nonce-ийг авна. Vite-д html.cspNonce тохируулахад тэр tag бичигдэнэ. Nonce ашиглахгүй бол sabled/styles.css-ийг нэг удаа импортлоход компонентууд юу ч нэмэхгүй.",
+          )}
+        </p>
+        <CodeBlock
+          code={`<!-- index.html, with style-src 'self' 'nonce-RANDOM' -->
+<meta property="csp-nonce" nonce="RANDOM" />`}
+        />
+      </Section>
+
       <Section title="TypeScript Support">
         <p className="text-ink-muted mb-4">
           {tx(

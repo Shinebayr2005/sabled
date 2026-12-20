@@ -21,6 +21,8 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - name: Audit dependencies (no high or critical advisory, dev tools included)
+        run: npm audit --audit-level=high
       - name: Format
         run: npm run format:check
       - name: Lint

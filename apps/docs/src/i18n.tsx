@@ -488,6 +488,7 @@ const headings: Record<string, string> = {
   "Install via pnpm": "pnpm-ээр суулгах",
   "No CSS Import Needed": "CSS import хэрэггүй",
   "Server rendering (Next.js)": "Server рендер (Next.js)",
+  "Content Security Policy": "Content Security Policy (CSP)",
   "TypeScript Support": "TypeScript",
   "Tailwind CSS Integration": "Tailwind CSS-тэй хамт",
   Requirements: "Шаардлага",

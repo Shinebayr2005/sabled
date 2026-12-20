@@ -27,3 +27,23 @@ describe("injectStyle", () => {
     expect(document.head.querySelectorAll("style[data-sabled]")).toHaveLength(0);
   });
 });
+
+describe("injectStyle under a CSP nonce", () => {
+  it("gives each sheet the nonce of <meta property='csp-nonce'>", async () => {
+    const meta = document.createElement("meta");
+    meta.setAttribute("property", "csp-nonce");
+    meta.nonce = "abc123";
+    document.head.append(meta);
+    const injectStyle = await load();
+    injectStyle(".a{}");
+    expect(document.head.querySelector<HTMLStyleElement>("style[data-sabled]")!.nonce).toBe(
+      "abc123",
+    );
+  });
+
+  it("adds no nonce when the page has none", async () => {
+    const injectStyle = await load();
+    injectStyle(".a{}");
+    expect(document.head.querySelector<HTMLStyleElement>("style[data-sabled]")!.nonce).toBe("");
+  });
+});

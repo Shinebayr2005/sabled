@@ -1,4 +1,5 @@
 let staticCss: boolean | undefined;
+let nonce: string | undefined;
 
 /**
  * Inject one stylesheet into <head> (used by every compiled .css module).
@@ -8,6 +9,10 @@ let staticCss: boolean | undefined;
  * once, so every sheet is injected once. No-op during server rendering, and
  * when the app already loads the static `sabled/styles.css` (it sets the
  * --sb-static-css marker).
+ *
+ * Under a Content-Security-Policy whose style-src takes a nonce, the sheets
+ * carry the nonce of `<meta property="csp-nonce" nonce="…">`, the tag Vite's
+ * `html.cspNonce` writes. Without one, load `sabled/styles.css` instead.
  */
 export default function injectStyle(css: string): void {
   if (typeof document === "undefined") return;
@@ -16,7 +21,9 @@ export default function injectStyle(css: string): void {
       getComputedStyle(document.documentElement).getPropertyValue("--sb-static-css").trim() === "1";
   }
   if (staticCss) return;
+  nonce ??= document.querySelector<HTMLMetaElement>('meta[property="csp-nonce"]')?.nonce ?? "";
   const style = document.createElement("style");
+  if (nonce) style.nonce = nonce;
   style.setAttribute("data-sabled", "");
   style.textContent = css;
   document.head.prepend(style);
