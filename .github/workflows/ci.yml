@@ -84,6 +84,8 @@ jobs:
         run: npm run check:leaks
       - name: Keep re-renders per action within budget
         run: npm run check:renders
+      - name: AI-eval graders accept the reference answers and reject wrong ones
+        run: npm run check:agent-eval
       - run: npm run check:release
       - uses: actions/upload-artifact@v4
         with:

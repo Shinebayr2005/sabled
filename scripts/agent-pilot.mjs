@@ -5,6 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
+import { TASKS } from "./agent-tasks.mjs";
 
 const [agent, language, taskId, arm = "current"] = process.argv.slice(2);
 const pilot = JSON.parse(readFileSync("research/agent-pilot.json", "utf8"));
@@ -20,20 +21,6 @@ if (
   );
 const cli = "packages/sabled/bin/sabled.mjs";
 const api = JSON.parse(readFileSync("skills/sabled/references/sabled-api.json", "utf8"));
-const fixtures = {
-  "numeric-multiselect": [
-    "Select Button",
-    'Use Select multiple searchable clearable with label "Cities", option names Ulaanbaatar/Darkhan/Erdenet, and a Save button. Component props { saveCities: (ids: number[]) => void }.',
-  ],
-  "approve-order": [
-    "Button confirm message",
-    'Props { approve: () => Promise<void> }. Use Button labelled Approve and imperative confirm with confirmText "Yes". Report success with message.success("Saved"), failure with message.error("Failed").',
-  ],
-  "paged-orders": [
-    "DataTable DataQuery DataPage Button",
-    "No props. Next App Router client module. Use DataTable with searchable pageSize 2, label Search, sortable Amount column, New order button. GET /orders?page=1&search=&direction= (page is 1-based; direction is ascending, descending or empty). JSON {rows:{id:string,amount:number}[],total:number}. Use loadPage and forward the signal.",
-  ],
-};
 const version =
   agent === "preview"
     ? "preview"
@@ -42,7 +29,7 @@ if (!version) throw Error("Missing agent CLI");
 const work = mkdtempSync(join(tmpdir(), "sabled-prompt-"));
 try {
   for (const task of cases) {
-    const [names, contract] = fixtures[task.id];
+    const { names, contract } = TASKS[task.id];
     const instructions =
       "Synthetic UI benchmark. Do not use any tools or access files. Output only one complete TSX file, default export a React function component. Imports from react and sabled only. TypeScript strict, react-jsx, no any or suppressed errors. Use the specified English accessible labels for the test harness. " +
       contract;

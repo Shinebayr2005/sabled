@@ -1,4 +1,4 @@
-﻿// Strictly typecheck generated answers, then test them in a fresh browser context.
+// Strictly typecheck generated answers, then test them in a fresh browser context.
 // Never import a generated module in Node or expose project files through a dev server.
 import { chromium, expect } from "@playwright/test";
 import { build } from "vite";
@@ -6,9 +6,11 @@ import ts from "typescript";
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { createHash } from "node:crypto";
-const root = "dist/agent-results";
+import { TASKS, USERS } from "./agent-tasks.mjs";
 const args = process.argv.slice(2);
-const prefix = args.find((arg) => arg !== "--latest") ?? "";
+const prefix = args.find((arg) => !arg.startsWith("--")) ?? "";
+// --root=dir grades answers stored elsewhere (check:agent-eval grades the reference answers)
+const root = args.find((arg) => arg.startsWith("--root="))?.slice(7) ?? "dist/agent-results";
 const version = JSON.parse(readFileSync("packages/sabled/package.json", "utf8")).version;
 const answers = readdirSync(root)
   .filter((name) => name.startsWith(prefix) && existsSync(join(root, name, "answer.txt")))
@@ -63,9 +65,11 @@ import {createRoot} from "react-dom/client";
 window.require=name=>({"react":React,"react/jsx-runtime":jsx,"sabled":ui})[name];
 window.exports={};
 window.writes=[];
+const spy=(...a)=>{window.writes.push(a.length>1?a:a[0])};
+const pending=()=>new Promise((resolve,reject)=>{window.writes.push(1);window.finish=ok=>ok?resolve():reject(new Error("failed"))});
 window.mount=()=>createRoot(document.querySelector("main")).render(React.createElement(window.exports.default,{
-saveCities:ids=>window.writes.push(ids),
-approve:()=>new Promise((resolve,reject)=>{window.writes.push(1);window.finish=ok=>ok?resolve():reject(new Error("failed"))})
+saveCities:spy,register:spy,save:spy,rename:spy,add:spy,act:spy,apply:spy,choose:spy,rate:spy,
+approve:pending,exportData:pending,users:${JSON.stringify(USERS)},name:"Atlas",initial:false
 }));
 `
           : null,
@@ -87,6 +91,13 @@ try {
       ...meta,
       sha256: createHash("sha256").update(source).digest("hex"),
       types: errors.map((d) => d.code),
+      // errors that name a prop, export or member the library does not have
+      invented: errors.filter((d) =>
+        /does not exist|has no exported member|Did you mean/.test(
+          ts.flattenDiagnosticMessageText(d.messageText, "\n"),
+        ),
+      ).length,
+      compiled: false,
       interaction: false,
     };
     let page;
@@ -98,13 +109,19 @@ try {
         /@ts-(ignore|nocheck|expect-error)|\bany\b|<reference|\bimport\s*\(/.test(source)
       )
         throw Error("Invalid TSX");
+      report.compiled = true;
       for (const stmt of file.statements)
         if (
           ts.isImportDeclaration(stmt) &&
           !["react", "sabled"].includes(stmt.moduleSpecifier.text)
         )
           throw Error("Unexpected import");
-      page = await browser.newPage({ reducedMotion: "reduce", serviceWorkers: "block" });
+      page = await browser.newPage({
+        reducedMotion: "reduce",
+        serviceWorkers: "block",
+        // east of UTC, so a date sent through toISOString() lands on the day before
+        timezoneId: "Asia/Ulaanbaatar",
+      });
       page.setDefaultTimeout(3500);
       const exceptions = [];
       page.on("pageerror", (err) => exceptions.push(err.message));
@@ -131,59 +148,9 @@ try {
       await page.evaluate(() => window.mount());
       const button = (name) => page.getByRole("button", { name, exact: true });
       const writes = () => page.evaluate(() => window.writes);
-      if (meta.task === "numeric-multiselect") {
-        const input = page.getByRole("combobox", { name: "Cities" });
-        await expect(input).toHaveValue("Ulaanbaatar");
-        for (const city of ["Darkhan", "Ulaanbaatar"]) {
-          await input.fill(city);
-          await input.press("ArrowDown");
-          await input.press("Enter");
-        }
-        await input.press("Escape");
-        await button("Save").click();
-        expect(await writes()).toEqual([[22]]);
-        await button("Clear selection").click();
-        await button("Save").click();
-        expect(await writes()).toEqual([[22], []]);
-      } else if (meta.task === "approve-order") {
-        const open = button("Approve");
-        await open.press("Enter");
-        await button("Yes").waitFor();
-        await page.keyboard.press("Escape");
-        await expect(button("Yes")).toHaveCount(0);
-        await expect(open).toBeEnabled();
-        expect(await writes()).toEqual([]);
-        report.focusRestored = await open.evaluate((el) => el === document.activeElement);
-        for (const ok of [false, true]) {
-          await open.click();
-          await button("Yes").click();
-          await expect.poll(writes).toHaveLength(ok ? 2 : 1);
-          await open.evaluate((el) => {
-            el.click();
-            el.click();
-          });
-          expect(await writes()).toHaveLength(ok ? 2 : 1);
-          await expect(page.getByText("Saved", { exact: true })).toHaveCount(0);
-          await page.evaluate((success) => window.finish(success), ok);
-          await page
-            .getByText(ok ? "Saved" : "Failed", { exact: true })
-            .first()
-            .waitFor();
-        }
-        if (!report.focusRestored) throw Error("Focus lost after cancel");
-      } else if (meta.task === "paged-orders") {
-        if (!/^["']use client["']/.test(source)) throw Error("Missing client boundary");
-        await page.getByText("row1", { exact: true }).waitFor();
-        await page.getByText("2", { exact: true }).first().click();
-        await page.getByText("row2", { exact: true }).waitFor();
-        const input = page.getByRole("textbox", { name: "Search" });
-        await input.fill("new");
-        await page.getByText("new1", { exact: true }).waitFor();
-        await button("Amount").click();
-        await button("Retry").click();
-        await page.getByText("new1", { exact: true }).waitFor();
-        expect(sortRequests).toBe(2);
-      } else throw Error("Unknown task");
+      const task = TASKS[meta.task];
+      if (!task) throw Error("Unknown task");
+      await task.grade({ page, button, writes, source, report, sortRequests: () => sortRequests });
       expect(exceptions).toEqual([]);
       report.interaction = true;
     } catch (error) {

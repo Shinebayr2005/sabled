@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "baseline": "0.9.13",
   "tasks": [
     {
@@ -35,6 +35,162 @@
         "Rapid repeated activation during a pending request produces one write.",
         "A rejected write never reports success. Retry commits once and shows success only after resolution."
       ]
+    },
+    {
+      "id": "signup-form",
+      "fixture": "vite-react19-strict",
+      "mn": "Бүртгэлийн форм хий: и-мэйл, нууц үг, нөхцөл зөвшөөрөх checkbox, Бүртгүүлэх товч. И-мэйлд @ байх, нууц үг 8-аас доошгүй тэмдэгт, нөхцөлийг заавал зөвшөөрөх. Алдаа бүрийг тухайн талбарт харуул, бүгд зөв үед л register-ийг дууд.",
+      "en": "Build a sign-up form with email, password, an accept-the-terms checkbox and a Create account button. The email needs an @, the password 8 or more characters, and the terms must be accepted. Show each problem on its field and call register only when everything passes.",
+      "checks": [
+        "Submitting empty marks Email invalid; a short password marks Password invalid.",
+        "register is not called until the terms are accepted.",
+        "register receives exactly { email, password } once."
+      ]
+    },
+    {
+      "id": "user-search",
+      "fixture": "vite-react18-strict",
+      "mn": "Хэрэглэгчдийн хүснэгт хий, нэрээр нь хайдаг (том жижиг үсэг ялгахгүй) байна. Юу ч олдохгүй бол \"No users\" гэж харуул.",
+      "en": "Show the users in a table with a search box that filters by name, ignoring case. Show \"No users\" when nothing matches.",
+      "checks": [
+        "All users show at first.",
+        "Searching GRACE leaves one row.",
+        "A search with no match shows No users."
+      ]
+    },
+    {
+      "id": "settings-save",
+      "fixture": "next-app-react19-strict",
+      "mn": "И-мэйл мэдэгдлийн switch болон Хадгалах товч хий. Өөрчлөлт хийгээгүй үед товч идэвхгүй, хадгалсны дараа дахин идэвхгүй болно.",
+      "en": "Add an email-notifications switch and a Save button that is disabled until something changed, and again after saving.",
+      "checks": [
+        "Save starts disabled.",
+        "Toggling enables Save; clicking it calls save(true) once.",
+        "Save is disabled again afterwards."
+      ]
+    },
+    {
+      "id": "profile-tabs",
+      "fixture": "vite-react19-strict",
+      "mn": "Профайл, Төлбөр, Аюулгүй байдал гэсэн гурван tab-тай тохиргооны хуудас хий. Tab бүр өөрийн гарчигтай.",
+      "en": "Make an account page with Profile, Billing and Security tabs, each panel with its own heading.",
+      "checks": [
+        "Profile settings shows first.",
+        "Clicking Billing shows Billing settings.",
+        "→ from Billing selects Security."
+      ]
+    },
+    {
+      "id": "rename-modal",
+      "fixture": "vite-react18-strict",
+      "mn": "Нэр солих товч дарахад modal нээгдэж, одоогийн нэр бүхий талбар гарна. Хадгалахад зай хассан шинэ нэрийг rename-д дамжуул, Болих дарвал юу ч дуудахгүй.",
+      "en": "A Rename button opens a modal with the current name filled in. Save passes the trimmed name to rename; Cancel calls nothing.",
+      "checks": [
+        "The field holds the current name.",
+        "Cancel closes without calling rename.",
+        "Save calls rename(\"Borealis\") for \"  Borealis \" and closes."
+      ]
+    },
+    {
+      "id": "due-date",
+      "fixture": "next-app-react19-strict",
+      "mn": "Хугацаа сонгох огноо сонгогч болон Хадгалах товч хий. Сонгосон өдрийг хэрэглэгчийн цагийн бүсээр \"YYYY-MM-DD\" хэлбэрээр save руу дамжуул. 2026 оны 1-р сараас нээгдэнэ.",
+      "en": "Add a due-date picker that opens on January 2026 and a Save button that passes the picked day to save as \"YYYY-MM-DD\" in the user's own time zone.",
+      "checks": [
+        "Picking the 15th and saving gives \"2026-01-15\".",
+        "Run at UTC+8, so toISOString() fails it."
+      ]
+    },
+    {
+      "id": "export-notify",
+      "fixture": "vite-react19-strict",
+      "mn": "Экспорт товч хий. Ажиллаж байх үед loading харуулж давхар дарахаас сэргийл. Амжилттай бол \"Export ready\", алдаа гарвал \"Export failed\" мэдэгдэл харуул.",
+      "en": "An Export button that shows loading while exportData runs and cannot start twice. Notify \"Export ready\" on success and \"Export failed\" on failure.",
+      "checks": [
+        "A double click starts one export.",
+        "Failure shows Export failed, success shows Export ready.",
+        "The button is usable again after each."
+      ]
+    },
+    {
+      "id": "quantity",
+      "fixture": "vite-react18-strict",
+      "mn": "1-ээс 10 хүртэлх тоо ширхэгийн талбар, Сагсанд нэмэх товч хий.",
+      "en": "Add a quantity field from 1 to 10 and an Add to cart button.",
+      "checks": ["↑ twice then Add gives 3.", "Typing 50 and leaving the field gives 10."]
+    },
+    {
+      "id": "page-count",
+      "fixture": "next-app-react19-strict",
+      "mn": "5 хуудастай хуудаслалт хий, доор нь \"Page N of 5\" гэж одоогийн хуудсыг харуул.",
+      "en": "Paginate 5 pages with previous and next buttons and show \"Page N of 5\" below.",
+      "checks": ["Starts at Page 1 of 5.", "Page 3 then Next gives Page 4 of 5."]
+    },
+    {
+      "id": "faq",
+      "fixture": "vite-react19-strict",
+      "mn": "Хүргэлт, Буцаалт, Төлбөр гэсэн гурван асуулттай FAQ хий. Нэг удаа зөвхөн нэг нь нээлттэй.",
+      "en": "Build an FAQ accordion with Shipping, Returns and Payments, one open at a time.",
+      "checks": ["All start closed.", "Opening Payments closes Returns."]
+    },
+    {
+      "id": "row-actions",
+      "fixture": "vite-react18-strict",
+      "mn": "Үйлдэл товч дарахад Засах, Хуулах, Устгах гэсэн цэс нээгдэнэ. Сонгосон үйлдлийн түлхүүрийг act-д дамжуул.",
+      "en": "An Actions button opens a menu with Edit, Duplicate and Delete; choosing one calls act with its key.",
+      "checks": [
+        "Enter opens the menu; ↓ Enter chooses duplicate.",
+        "Clicking Delete calls act(\"delete\")."
+      ]
+    },
+    {
+      "id": "wizard",
+      "fixture": "next-app-react19-strict",
+      "mn": "Сагс, Хүргэлт, Төлбөр гэсэн гурван алхамтай checkout хий. Буцах, Дараах товчтой, \"Step N of 3\" гэж харуулна.",
+      "en": "A three-step checkout (Cart, Shipping, Payment) with Back and Next and the text \"Step N of 3\".",
+      "checks": ["Back is disabled on step 1, Next on step 3.", "Next, Next, Back lands on step 2."]
+    },
+    {
+      "id": "tags",
+      "fixture": "vite-react19-strict",
+      "mn": "Шошго оруулах талбар хий: давхардалгүй, дээд тал нь 3. Хадгалахад жагсаалтыг save-д дамжуул.",
+      "en": "A tags field with no duplicates and at most 3 tags; Save passes them to save.",
+      "checks": ["react, vue, react, svelte, solid saves [react, vue, svelte]."]
+    },
+    {
+      "id": "filters-drawer",
+      "fixture": "vite-react18-strict",
+      "mn": "Шүүлтүүр товч хажуугийн самбар нээнэ, дотор нь \"Зөвхөн идэвхтэй\" checkbox. Хэрэгжүүлэх дарахад apply-г дуудаад хаагдана.",
+      "en": "A Filters button opens a drawer with an Only active checkbox; Apply calls apply and closes it.",
+      "checks": [
+        "Apply sends { onlyActive: true } and closes the drawer.",
+        "Focus returns to Filters (reported)."
+      ]
+    },
+    {
+      "id": "plan-radio",
+      "fixture": "next-app-react19-strict",
+      "mn": "Free, Pro, Team гэсэн багц сонгох radio хий, анх Free сонгогдсон. Үргэлжлүүлэх дарахад сонгосон утгыг choose-д дамжуул.",
+      "en": "A plan radio group (Free, Pro, Team) with Free selected; Continue passes the choice to choose.",
+      "checks": [
+        "Free starts checked.",
+        "↓ selects Pro; Continue calls choose(\"pro\").",
+        "No string cast hides the type."
+      ]
+    },
+    {
+      "id": "volume",
+      "fixture": "vite-react19-strict",
+      "mn": "0-100 дууны түвшний slider хий, анх 50. Хажууд нь \"Volume: N%\" гэж харуулна.",
+      "en": "A volume slider from 0 to 100 starting at 50, with \"Volume: N%\" beside it.",
+      "checks": ["Shows Volume: 50%.", "→ gives 51%, End gives 100%."]
+    },
+    {
+      "id": "rating",
+      "fixture": "vite-react18-strict",
+      "mn": "5 одтой үнэлгээ хий, анх сонгоогүй. Илгээх товч үнэлгээ сонгох хүртэл идэвхгүй.",
+      "en": "A 5-star rating with nothing chosen and a Submit button that is disabled until a rating is picked.",
+      "checks": ["Submit starts disabled.", "Four → presses then Submit calls rate(4)."]
     }
   ],
   "triggerCases": [

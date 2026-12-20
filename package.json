@@ -34,6 +34,8 @@
     "e2e": "playwright test",
     "bench:agent": "node scripts/agent-pilot.mjs",
     "grade:agent": "node scripts/grade-agent.mjs",
+    "check:agent-eval": "node scripts/check-agent-eval.mjs",
+    "report:agent": "node scripts/agent-report.mjs",
     "check:mcp": "node scripts/check-mcp.mjs",
     "check:agent": "node scripts/check-agent-cli.mjs && npm run check:mcp && node scripts/agent-pilot.mjs preview mn && node scripts/agent-pilot.mjs preview en",
     "bench:table": "node apps/docs/scripts/bench-data-table.mjs",

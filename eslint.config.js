@@ -45,6 +45,8 @@ export default defineConfig([
     "**/dist",
     "**/dist-ssr",
     "**/coverage",
+    // answers that are wrong on purpose, to prove the AI-eval graders reject them
+    "scripts/agent-eval-wrong",
     "**/node_modules",
     "examples/**",
     ".claude/**",

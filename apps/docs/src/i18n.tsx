@@ -93,6 +93,7 @@ const pageTitles: Record<string, string> = {
   migration: "Шилжих заавар",
   troubleshooting: "Асуудал шийдэх",
   "best-practices": "Зөв хэрэглээ",
+  "ai-eval": "AI үнэлгээ",
 };
 
 /** Page descriptions by page id. */
@@ -103,6 +104,8 @@ const pageDescriptions: Record<string, string> = {
     "Ant Design, MUI, Mantine-аас Sabled руу React аппаа нэг дэлгэцээр шилжүүлэх заавар, prop бүрийн харьцуулалттай.",
   troubleshooting:
     "Дарагдсан загвар, CSP, Next.js-ийн давхар CSS, бараан горим, удирдлагатай input, нэг өдрөөр зөрөх огноог засах.",
+  "ai-eval":
+    "Кодлогч агентууд Sabled-ээр бодит дэлгэц хэр зөв бүтээдгийг 20 даалгавраар, skill-тэй болон skill-гүйгээр compile хийж browser дээр шалгасан дүн.",
   "best-practices":
     "Sabled-ээр апп бүтээхэд хүртээмжтэй label, формын шалгалт, хариу мэдэгдэл, гүйцэтгэл, theme-ийн зөв дадал.",
   "filter-bar":
@@ -565,6 +568,10 @@ const headings: Record<string, string> = {
   "From Mantine": "Mantine-аас",
   "Check the result": "Үр дүнг шалгах",
   Styles: "Загвар",
+  "What is measured": "Юуг хэмждэг вэ",
+  Results: "Үр дүн",
+  "The tasks": "Даалгаврууд",
+  "Run it yourself": "Өөрөө ажиллуулах",
   Theme: "Theme",
   Theming: "Theme тохируулах",
   Behaviour: "Ажиллагаа",

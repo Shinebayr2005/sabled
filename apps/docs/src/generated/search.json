@@ -1,4 +1,22 @@
 {
+  "ai-eval": [
+    {
+      "title": "What is measured",
+      "id": "what-is-measured"
+    },
+    {
+      "title": "Results",
+      "id": "results"
+    },
+    {
+      "title": "The tasks",
+      "id": "the-tasks"
+    },
+    {
+      "title": "Run it yourself",
+      "id": "run-it-yourself"
+    }
+  ],
   "best-practices": [
     {
       "title": "Accessibility",

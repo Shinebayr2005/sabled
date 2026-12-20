@@ -44,9 +44,10 @@ export const FloatingPanel = forwardRef<HTMLDivElement, FloatingPanelProps>(
   ) => {
     const panel = useRef<HTMLDivElement>(null);
     const presence = usePresence(open);
-    // the panel mounts on open, so hand out the element again each time it does
-    // (with no deps listed, the ref kept the null from the closed first render)
-    useImperativeHandle(ref, () => panel.current!, [presence.mounted]);
+    // no dependency list: the panel mounts and unmounts with presence, so the ref
+    // must be handed out again after each render (an empty list kept the null of
+    // the closed first render, and pickers could not focus into the panel)
+    useImperativeHandle(ref, () => panel.current!);
     const { style: floatStyle, side } = useFloating(
       anchor,
       panel,

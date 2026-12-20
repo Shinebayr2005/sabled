@@ -107,6 +107,14 @@ export const groups: DocGroup[] = [
           "Accessible labels, form validation, feedback, performance and theming habits for apps built with Sabled.",
         Page: lazy(() => import("./pages/BestPractices")),
       },
+      {
+        id: "ai-eval",
+        title: "AI eval",
+        path: "/ai-eval",
+        description:
+          "How well coding agents build real screens with Sabled: 20 tasks, compiled and clicked through in a browser, with and without the skill.",
+        Page: lazy(() => import("./pages/AiEval")),
+      },
     ],
   },
   {
