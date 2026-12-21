@@ -136,6 +136,8 @@ test("gauge tooltip tracks the open center of the dial", async ({ page }) => {
 
 for (const chart of ["heatmap", "funnel-chart", "scatter-chart"]) {
   test(chart + " keeps the tooltip mounted between marks", async ({ page }) => {
+    const start = Date.UTC(2026, 0, 1);
+    await page.clock.install({ time: start });
     await page.goto("/components/" + chart);
     const plot = page.locator(".sb-plot-body").first();
     await plot.scrollIntoViewIfNeeded();
@@ -145,14 +147,18 @@ for (const chart of ["heatmap", "funnel-chart", "scatter-chart"]) {
     await expect(tip).toBeVisible();
     const first = await tip.textContent();
     const original = await tip.elementHandle();
+    // A slow browser's hover action can consume the entire 300 ms grace period.
+    // Advance page time independently of the driver's round trips.
+    await page.clock.pauseAt(start + 60_000);
     await plot.hover({ position: { x: 2, y: 2 } });
-    await page.waitForTimeout(80);
+    await page.clock.runFor(80);
     await marks.nth(1).hover();
     await expect(tip).not.toHaveText(first!);
-    await expect.poll(() => original!.evaluate((el) => el.isConnected)).toBe(true);
-    await page.waitForTimeout(320);
+    expect(await original!.evaluate((el) => el.isConnected)).toBe(true);
+    await page.clock.runFor(320);
     await expect(tip).toBeVisible();
     await page.mouse.move(0, 0);
+    await page.clock.runFor(320);
     await expect(tip).toHaveCount(0);
   });
 }
