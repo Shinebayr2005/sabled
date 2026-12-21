@@ -1,5 +1,12 @@
 # sabled
 
+## 0.9.29
+
+### Patch Changes
+
+- Check controlled prop pairs, change callbacks, sizes and variants in CI. The public component API is unchanged.
+- Add a TanStack Query team switcher with Tailwind layout to Blocks and test invalid input in the React Hook Form and Zod wizard.
+
 ## 0.9.28
 
 ### Patch Changes

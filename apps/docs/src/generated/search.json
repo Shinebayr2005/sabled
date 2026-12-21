@@ -59,6 +59,10 @@
     {
       "title": "React Hook Form + Zod",
       "id": "react-hook-form-zod"
+    },
+    {
+      "title": "TanStack Query + Tailwind CSS",
+      "id": "tanstack-query-tailwind-css"
     }
   ],
   "bundle-size": [],

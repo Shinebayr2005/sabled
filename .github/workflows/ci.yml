@@ -69,6 +69,8 @@ jobs:
             git diff --summary HEAD
             exit 1
           fi
+      - name: Install the pinned Ant Design reset for CSS isolation tests
+        run: npm ci --prefix bench/compare --ignore-scripts --no-audit --no-fund
       - name: Install Chromium, Firefox and WebKit
         run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run check:compat

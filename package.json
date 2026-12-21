@@ -9,7 +9,7 @@
   "scripts": {
     "build:skill": "npm run gen:props -w sabled-docs && node scripts/build-skill.mjs",
     "audit:components": "npm run check:browser-examples -- --audit && node scripts/audit-gallery.mjs",
-    "check:api": "node scripts/check-api.mjs",
+    "check:api": "node scripts/check-api.mjs && node scripts/check-consistency.mjs",
     "check:compat": "node scripts/check-compat.mjs",
     "check:hydration": "node scripts/check-hydration.mjs && node scripts/react18.mjs --install && node scripts/check-hydration.mjs --react 18",
     "check:release": "node scripts/check-release.mjs",

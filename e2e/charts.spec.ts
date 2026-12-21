@@ -47,9 +47,26 @@ test("theme JSON validates before applying", async ({ page }) => {
   await upload({ ...JSON.parse(decodeURIComponent(before!.split(",")[1])), primary: "#abcdef" });
   await expect(link).toHaveAttribute("href", /abcdef/);
 });
+test("TanStack Query switches teams inside a wrapping Tailwind layout", async ({ page }) => {
+  await page.goto("/blocks");
+  const button = page.getByRole("button", { name: "Switch team", exact: true });
+  const row = button.locator("..");
+  await expect(row).toHaveCSS("display", "flex");
+  await expect(row).toHaveCSS("flex-wrap", "wrap");
+  await expect(row.locator("output")).toHaveText("Design · Ada, Sara");
+  await button.focus();
+  await button.press("Enter");
+  await expect(row.locator("output")).toHaveText("Engineering · Lin, Sam");
+  await button.click();
+  await expect(row.locator("output")).toHaveText("Design · Ada, Sara");
+});
+
 test("wizard handles server rejection and retry", async ({ page }) => {
   await page.goto("/blocks");
   const form = page.locator("form").filter({ hasText: /1\/2 Email|2\/2 Name/ });
+  await form.locator("input").fill("invalid");
+  await form.getByText("Next").click();
+  await expect(form).toContainText("Check this field");
   await form.locator("input").fill("taken@example.com");
   await form.getByText("Next").click();
   await form.locator("input").fill("Ada");

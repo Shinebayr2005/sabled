@@ -10,6 +10,8 @@ import SettingsCode from "../blocks/Settings.tsx?raw";
 import Crud from "../blocks/Crud";
 import CrudCode from "../blocks/Crud.tsx?raw";
 import Wizard from "../blocks/Wizard";
+import Directory from "../blocks/Directory";
+import directoryCode from "../blocks/Directory.tsx?raw";
 import wizardCode from "../blocks/Wizard.tsx?raw";
 export default function Blocks() {
   const mn = useLang() === "mn";
@@ -49,6 +51,12 @@ export default function Blocks() {
         <code>npm i react-hook-form zod</code>
         <Example code={wizardCode}>
           <Wizard mn={mn} />
+        </Example>
+      </Section>
+      <Section title="TanStack Query + Tailwind CSS">
+        <code>npm i @tanstack/react-query</code>
+        <Example code={directoryCode}>
+          <Directory mn={mn} />
         </Example>
       </Section>
     </>
