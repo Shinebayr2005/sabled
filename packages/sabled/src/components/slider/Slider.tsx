@@ -317,9 +317,9 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
                 onFocus={() => setActive(i)}
                 onBlur={() => setActive(null)}
                 className={cx(
-                  "group absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2 rounded-full border-2 bg-content1 shadow-sm outline-none transition-[box-shadow] duration-150",
+                  "group absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2 rounded-full border-2 bg-content1 shadow-sm transition-[box-shadow] duration-150",
                   !isDisabled && "sb-grow",
-                  "focus-visible:ring-4 focus-visible:ring-focus/30",
+                  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
                   thumbSize[size],
                   ring[color],
                   active === i && "ring-4 ring-focus/20",

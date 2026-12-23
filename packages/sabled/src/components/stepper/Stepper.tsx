@@ -135,7 +135,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(
             role="group"
             aria-labelledby={`${id}-t`}
             className={cx(
-              "rounded-lg outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus",
+              "rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus",
               classNames?.panel,
             )}
             style={styles?.panel}

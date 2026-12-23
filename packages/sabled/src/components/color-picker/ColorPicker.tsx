@@ -371,7 +371,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
         {showInput && (
           <label
             className={cx(
-              "flex items-center gap-2 rounded-lg bg-default-100 px-2.5",
+              "flex items-center gap-2 rounded-lg bg-default-100 px-2.5 has-focus-visible:outline-2 has-focus-visible:outline-focus",
               classNames?.field,
             )}
             style={styles?.field}

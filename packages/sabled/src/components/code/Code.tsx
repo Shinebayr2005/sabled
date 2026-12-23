@@ -115,7 +115,7 @@ export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(
           // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
           tabIndex={0}
           className={cx(
-            "m-0 overflow-auto py-3 font-mono leading-6 text-foreground outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
+            "m-0 overflow-auto py-3 font-mono leading-6 text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
             wrap ? "whitespace-pre-wrap [overflow-wrap:anywhere]" : "whitespace-pre",
             !perLine && "px-4",
             classNames?.pre,

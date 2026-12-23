@@ -87,7 +87,7 @@ const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(
         data-fade={fade || undefined}
         data-orientation={orientation}
         className={cx(
-          "sb sb-scroll-area relative overscroll-contain outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+          "sb sb-scroll-area relative overscroll-contain focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
           overflow[orientation],
           className,
           classNames?.base,

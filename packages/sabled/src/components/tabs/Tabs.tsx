@@ -296,7 +296,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
               onClick={() => setSelected(t.id)}
               onKeyDown={(e) => onKeyDown(e, i)}
               className={cx(
-                "sb sb-press relative z-10 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-medium outline-none transition-colors",
+                "sb sb-press relative z-10 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-medium transition-colors",
                 "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
                 sizeClass[size],
                 underlined && vertical ? `ps-4 ${padEnd[size]}` : padClass[size],
@@ -330,9 +330,10 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
             id={panelId(t.id)}
             aria-labelledby={tabId(t.id)}
             hidden={!isSel}
-            tabIndex={0}
+            // an empty panel (tabs used as a switch) would be an invisible tab stop
+            tabIndex={t.children == null ? undefined : 0}
             className={cx(
-              "min-w-0 flex-1 rounded-md outline-none focus-visible:outline-2 focus-visible:outline-focus",
+              "min-w-0 flex-1 rounded-md focus-visible:outline-2 focus-visible:outline-focus",
               classNames?.panel,
             )}
             style={styles?.panel}

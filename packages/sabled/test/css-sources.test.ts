@@ -69,3 +69,17 @@ describe("component stylesheets source every file their classes come from", () =
     });
   }
 });
+
+// Tailwind 4's outline-none sets --tw-outline-style, which outline-2 reads: on
+// one element the focus outline has the style "none" and is never drawn.
+it("no class list pairs outline-none with a focus-visible outline", () => {
+  const files = readdirSync(root, { recursive: true, encoding: "utf8" }).filter((f) =>
+    f.endsWith(".tsx"),
+  );
+  const broken = files.filter((f) =>
+    /(["'`\s])outline-none[\s"'`,][^<>;=]*focus-visible:-?outline-\d/.test(
+      readFileSync(join(root, f), "utf8"),
+    ),
+  );
+  expect(broken).toEqual([]);
+});
