@@ -103,6 +103,50 @@
   ],
   "runs": [
     {
+      "agent": "claude",
+      "agentVersion": "2.1.357 (Claude Code)",
+      "arm": "current",
+      "language": "en",
+      "sabled": "0.9.30",
+      "tasks": 20,
+      "compiled": 20,
+      "passed": 20,
+      "invented": 0
+    },
+    {
+      "agent": "claude",
+      "agentVersion": "2.1.357 (Claude Code)",
+      "arm": "current",
+      "language": "mn",
+      "sabled": "0.9.30",
+      "tasks": 20,
+      "compiled": 20,
+      "passed": 20,
+      "invented": 0
+    },
+    {
+      "agent": "claude",
+      "agentVersion": "2.1.357 (Claude Code)",
+      "arm": "none",
+      "language": "en",
+      "sabled": "0.9.30",
+      "tasks": 20,
+      "compiled": 11,
+      "passed": 9,
+      "invented": 15
+    },
+    {
+      "agent": "claude",
+      "agentVersion": "2.1.357 (Claude Code)",
+      "arm": "none",
+      "language": "mn",
+      "sabled": "0.9.30",
+      "tasks": 20,
+      "compiled": 11,
+      "passed": 9,
+      "invented": 21
+    },
+    {
       "agent": "codex",
       "agentVersion": "codex-cli 0.177.4",
       "arm": "current",

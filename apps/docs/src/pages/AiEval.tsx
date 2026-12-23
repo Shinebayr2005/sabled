@@ -94,8 +94,8 @@ export default function AiEval() {
         </div>
         <p className="text-ink-muted">
           {tx(
-            "Rows show the Sabled version each run used. The first pilot ran 3 tasks; runs of all 20 tasks are added here as each agent is measured.",
-            "Мөр бүр тухайн ажиллуулалтын Sabled хувилбарыг харуулна. Анхны pilot 3 даалгавартай байсан; 20 даалгаврын ажиллуулалтыг агент бүрийг хэмжих тусам энд нэмнэ.",
+            "Rows show the Sabled version each run used. Each Claude Code row is one try per task, with no retries; Invented API counts type errors, not tasks. The 0.9.14 Codex rows are the first 3-task pilot. Codex and Cursor runs of all 20 tasks are added as they are measured.",
+            "Мөр бүр тухайн ажиллуулалтын Sabled хувилбарыг харуулна. Claude Code-ийн мөр бүр даалгавар тус бүрийг нэг удаа, дахин оролдлогогүй ажиллуулсан; зохиосон API нь даалгавар биш type алдааны тоо. 0.9.14-ийн Codex мөрүүд нь 3 даалгавартай анхны pilot. Codex, Cursor-ийн 20 даалгаврын дүнг хэмжих тусам нэмнэ.",
           )}
         </p>
       </Section>
