@@ -23,6 +23,21 @@ const json = (path) => JSON.parse(readFileSync(path, "utf8"));
 // pinned by check:api); every other export, type, signature and prop must
 // match the published package.
 const intentional = new Set(json("scripts/fixtures/api-freeze.json").intentional?.types ?? []);
+// Optional props added on purpose since the baseline, as "Component.prop".
+const addedProps = json("scripts/fixtures/api-freeze.json").intentional?.props ?? [];
+/** The candidate's props without those additions, once each is proven to be one. */
+const withoutAdded = (after, before) => {
+  const props = structuredClone(after);
+  for (const path of addedProps) {
+    const [component, name] = path.split(".");
+    const index = props[component]?.findIndex((prop) => prop.name === name) ?? -1;
+    assert.notEqual(index, -1, path + " is listed as added but does not exist");
+    assert.equal(props[component][index].required, false, path + " must be optional");
+    assert(!before[component]?.some((prop) => prop.name === name), path + " is not new");
+    props[component].splice(index, 1);
+  }
+  return props;
+};
 const declared = (type) =>
   /^export (?:declare )?(?:interface|type|class|enum|const) (\w+)/.exec(type)?.[1];
 // doc comments are documentation, not API
@@ -124,7 +139,7 @@ export async function drill(temp, candidate, version) {
     // a prop's description is documentation; its name, type, default and
     // whether it is required are the API
     assert.deepEqual(
-      undocumented(after.props),
+      undocumented(withoutAdded(after.props, before.props)),
       undocumented(before.props),
       "Review public API changes to props",
     );
