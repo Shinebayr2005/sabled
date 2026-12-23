@@ -117,6 +117,15 @@ test.describe("layered host CSS leaves sabled alone", () => {
         await page.goto("/components/" + id);
         await page.locator(".preview-canvas").first().waitFor();
         await settled(page);
+        // a demo can add elements on a timer (Spinner's delay): count them
+        // until the number holds for 300 ms
+        await page.evaluate(async () => {
+          const count = () => document.querySelectorAll(".preview-canvas .sb").length;
+          for (let last = -1; last !== count();) {
+            last = count();
+            await new Promise((resolve) => setTimeout(resolve, 300));
+          }
+        });
         return styles(page, ".preview-canvas .sb");
       };
       const clean = await read(null);

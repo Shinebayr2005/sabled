@@ -8,26 +8,28 @@ const PIXEL = Buffer.from(
 );
 
 /**
- * Wait until finite animations and transitions on the page have finished, in
+ * Wait until the page's transitions and entrance animations have finished, in
  * place of a fixed timeout that a slow CI browser can outrun. Looping ones
- * (spinners, skeleton pulses) are ignored. Two frames first, so a transition
- * that starts on the next frame is already running when we look.
+ * (spinners, skeleton pulses) are ignored, and so are those over two seconds:
+ * they are timers, like Carousel's autoplay ring, which starts again on every
+ * slide. Two frames first, so a transition that starts on the next frame is
+ * already running when we look. Polls rather than awaiting `finished`, which
+ * never settles for an animation that is paused.
  */
 export async function settled(page: Page) {
   await page.evaluate(async () => {
     const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
     await frame();
     await frame();
-    for (let i = 0; i < 20; i++) {
-      const running = document
+    const deadline = performance.now() + 5000;
+    const moving = () =>
+      document
         .getAnimations()
-        .filter(
-          (a) => a.playState === "running" && a.effect?.getComputedTiming().iterations !== Infinity,
+        .some(
+          (a) =>
+            a.playState === "running" && Number(a.effect?.getComputedTiming().endTime ?? 0) <= 2000,
         );
-      if (!running.length) return;
-      await Promise.all(running.map((a) => a.finished.catch(() => undefined)));
-      await frame();
-    }
+    while (moving() && performance.now() < deadline) await frame();
   });
 }
 
