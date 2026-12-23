@@ -37,13 +37,36 @@ test.describe("React Hook Form + Zod", () => {
     await form.getByRole("checkbox", { name: "I accept the terms" }).check();
     await form.getByRole("button", { name: "Send invite" }).click();
     // NumberInput clamps to max on blur, so the schema's max never fires
-    await expect(page.getByRole("status")).toHaveText(
+    await expect(page.getByRole("status").filter({ hasText: "Invited" })).toHaveText(
       /^Invited Ada as editor with 50 seats from \d{4}-\d{2}-\d{2}$/,
     );
     await page.getByRole("button", { name: "Invite another" }).click();
     await expect(
       page.getByRole("form", { name: "Invite" }).getByRole("textbox", { name: "Name" }),
     ).toHaveValue("");
+  });
+
+  test("Upload is a form value: missing, running and failed files block the submit", async ({
+    page,
+  }) => {
+    await page.goto("/integrations");
+    const form = page.getByRole("form", { name: "Report" });
+    const send = form.getByRole("button", { name: "Send report" });
+    const file = (name: string) => ({ name, mimeType: "text/plain", buffer: Buffer.from("x") });
+    await form.getByRole("textbox", { name: "Title" }).fill("Q4");
+    await send.click();
+    await expect(form.getByRole("alert")).toHaveText("Attach at least one file");
+    await form.locator("input[type=file]").setInputFiles(file("fail.txt"));
+    await expect(form.getByText("Server refused the file", { exact: true })).toBeVisible();
+    await send.click();
+    await expect(form.getByRole("alert")).toHaveText("Remove or retry the failed file");
+    await form.getByRole("button", { name: /Remove fail\.txt/ }).click();
+    await form.locator("input[type=file]").setInputFiles(file("notes.txt"));
+    await expect(form.getByRole("alert")).toHaveCount(0);
+    await send.click();
+    await expect(form.getByRole("status").filter({ hasText: "Sent" })).toHaveText(
+      "Sent Q4 with notes.txt",
+    );
   });
 });
 
@@ -85,6 +108,27 @@ test.describe("TanStack Query", () => {
     await expect(lin).not.toBeChecked();
     await expect(sam).toBeChecked();
   });
+  test("DataTable pages, sorts and searches on the server and reuses cached pages", async ({
+    page,
+  }) => {
+    await page.goto("/integrations");
+    const table = page.getByRole("table", { name: "Orders" });
+    const requests = page.getByLabel("Server requests");
+    await expect(table.getByRole("cell", { name: "Ada 1", exact: true })).toBeVisible();
+    const pages = page.locator(".sb-data-table").getByRole("navigation");
+    await pages.getByRole("button", { name: /\b2$/ }).click();
+    await expect(table.getByRole("cell", { name: "Farah 6", exact: true })).toBeVisible();
+    const seen = await requests.textContent();
+    await pages.getByRole("button", { name: /\b1$/ }).click();
+    await expect(table.getByRole("cell", { name: "Ada 1", exact: true })).toBeVisible();
+    await expect(requests).toHaveText(seen!);
+    await table.getByRole("button", { name: "Total" }).click();
+    await expect(table.getByRole("row").nth(1)).toContainText("10");
+    await page.locator(".sb-data-table").getByRole("textbox", { name: "Search" }).fill("dulma");
+    await expect(table.getByRole("row")).toHaveCount(5);
+    await expect(table.getByRole("cell", { name: "Dulma 4", exact: true })).toBeVisible();
+  });
+
   test("TanStack Query switches teams inside a wrapping Tailwind layout", async ({ page }) => {
     await page.goto("/blocks");
     const button = page.getByRole("button", { name: "Switch team", exact: true });

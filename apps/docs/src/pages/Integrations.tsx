@@ -2,6 +2,10 @@ import { Example, Section } from "../components/DocComponents";
 import { useTx } from "../i18n";
 import HookFormZod from "../integrations/HookFormZod";
 import hookFormZodCode from "../integrations/HookFormZod.tsx?raw";
+import HookFormUpload from "../integrations/HookFormUpload";
+import hookFormUploadCode from "../integrations/HookFormUpload.tsx?raw";
+import QueryTable from "../integrations/QueryTable";
+import queryTableCode from "../integrations/QueryTable.tsx?raw";
 import QueryMembers from "../integrations/QueryMembers";
 import queryMembersCode from "../integrations/QueryMembers.tsx?raw";
 import TailwindTheme from "../integrations/TailwindTheme";
@@ -28,6 +32,15 @@ export default function Integrations() {
         <Example code={hookFormZodCode}>
           <HookFormZod />
         </Example>
+        <p>
+          {tx(
+            "Upload's file list is a form value too. The schema waits for running uploads and refuses failed ones; name a file fail.txt to see that.",
+            "Upload-ийн файлын жагсаалт мөн form-ийн утга болно. Schema нь явагдаж буй upload-ыг хүлээлгэж, амжилтгүйг татгалзана; fail.txt нэртэй файлаар туршина уу.",
+          )}
+        </p>
+        <Example code={hookFormUploadCode}>
+          <HookFormUpload />
+        </Example>
       </Section>
       <Section title="TanStack Query">
         <code>npm i @tanstack/react-query</code>
@@ -39,6 +52,15 @@ export default function Integrations() {
         </p>
         <Example code={queryMembersCode}>
           <QueryMembers />
+        </Example>
+        <p>
+          {tx(
+            "DataTable asks for one page at a time. Run its loadPage through fetchQuery and the cache answers pages the user has already seen: go to page 2 and back, and the request count stays the same.",
+            "DataTable нэг удаад нэг хуудас асууна. loadPage-ийг fetchQuery-ээр дамжуулбал өмнө үзсэн хуудсыг cache хариулна: 2-р хуудас руу ороод буцахад хүсэлтийн тоо нэмэгдэхгүй.",
+          )}
+        </p>
+        <Example code={queryTableCode}>
+          <QueryTable />
         </Example>
       </Section>
       <Section title="Tailwind CSS">
