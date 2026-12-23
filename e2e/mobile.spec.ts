@@ -82,15 +82,20 @@ test.describe("phone", () => {
     await page.getByRole("button", { name: "Filters", exact: true }).tap();
     const drawer = page.getByRole("dialog", { name: "Filters" });
     await expect(drawer).toBeVisible();
-    // measure once the slide-in has finished: a slow CI WebKit can still be
-    // mid-transform after a fixed wait
-    await drawer.evaluate((el) =>
-      Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)),
-    );
+    // measure once the slide-in has settled: CI WebKit can still be mid-transform
+    // after a fixed wait, and may not have started the transition yet when the
+    // dialog first becomes visible
+    const { width } = page.viewportSize()!;
+    await expect
+      .poll(async () => {
+        const box = (await drawer.boundingBox())!;
+        return box.x + box.width;
+      })
+      .toBeLessThanOrEqual(width + 1);
     await onScreen(page, drawer);
     // tap the uncovered strip of backdrop beside the panel
     const box = (await drawer.boundingBox())!;
-    const { width, height } = page.viewportSize()!;
+    const { height } = page.viewportSize()!;
     const x = box.x > 20 ? box.x / 2 : (box.x + box.width + width) / 2;
     await page.touchscreen.tap(x, height / 2);
     await expect(drawer).toBeHidden();
