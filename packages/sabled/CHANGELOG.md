@@ -1,5 +1,12 @@
 # sabled
 
+## 0.9.31
+
+### Patch Changes
+
+- f24c794: Calendar and Slider accept `onValueChange` as well as `onChange`, so every component with a `defaultValue` takes `onValueChange`. `npm run check:api` now enforces it.
+- Docs: a new Integrations page runs React Hook Form + Zod, TanStack Query and Tailwind CSS examples, each tested in Chromium, Firefox and WebKit. Troubleshooting explains why a utility such as `rounded-full` can tie with a class Sabled sets, and when to use the prop or a trailing `!` instead.
+
 ## 0.9.30
 
 ### Patch Changes
