@@ -106,7 +106,7 @@
       "name": "whole library (esm)",
       "path": "dist/esm/index.js",
       "import": "*",
-      "limit": "157.05 kB"
+      "limit": "156.3 kB"
     },
     {
       "name": "LineChart only",
@@ -130,7 +130,7 @@
       "name": "RadarChart only",
       "path": "dist/esm/index.js",
       "import": "{ RadarChart }",
-      "limit": "6.85 kB"
+      "limit": "6.8 kB"
     },
     {
       "name": "Heatmap only",
@@ -142,13 +142,13 @@
       "name": "FunnelChart only",
       "path": "dist/esm/index.js",
       "import": "{ FunnelChart }",
-      "limit": "6.35 kB"
+      "limit": "6.3 kB"
     },
     {
       "name": "GaugeChart only",
       "path": "dist/esm/index.js",
       "import": "{ GaugeChart }",
-      "limit": "6.4 kB"
+      "limit": "6.35 kB"
     },
     {
       "name": "exportChart only",
@@ -160,13 +160,13 @@
       "name": "Button only",
       "path": "dist/esm/index.js",
       "import": "{ Button }",
-      "limit": "5.75 kB"
+      "limit": "5.7 kB"
     },
     {
       "name": "message() only",
       "path": "dist/esm/index.js",
       "import": "{ message }",
-      "limit": "9.55 kB"
+      "limit": "9.5 kB"
     },
     {
       "name": "Switch only",
@@ -178,7 +178,7 @@
       "name": "Chip only",
       "path": "dist/esm/index.js",
       "import": "{ Chip }",
-      "limit": "4.1 kB"
+      "limit": "4.05 kB"
     },
     {
       "name": "Alert only",
@@ -208,25 +208,25 @@
       "name": "Tabs only",
       "path": "dist/esm/index.js",
       "import": "{ Tabs }",
-      "limit": "5.5 kB"
+      "limit": "5.45 kB"
     },
     {
       "name": "Accordion only",
       "path": "dist/esm/index.js",
       "import": "{ Accordion }",
-      "limit": "4.95 kB"
+      "limit": "4.9 kB"
     },
     {
       "name": "Pagination only",
       "path": "dist/esm/index.js",
       "import": "{ Pagination }",
-      "limit": "5.15 kB"
+      "limit": "5.1 kB"
     },
     {
       "name": "Popover only",
       "path": "dist/esm/index.js",
       "import": "{ Popover }",
-      "limit": "5.4 kB"
+      "limit": "5.35 kB"
     },
     {
       "name": "Dropdown only",
@@ -244,13 +244,13 @@
       "name": "notification() only",
       "path": "dist/esm/index.js",
       "import": "{ notification }",
-      "limit": "6 kB"
+      "limit": "5.95 kB"
     },
     {
       "name": "NumberInput only",
       "path": "dist/esm/index.js",
       "import": "{ NumberInput }",
-      "limit": "6.45 kB"
+      "limit": "6.4 kB"
     },
     {
       "name": "Slider only",
@@ -262,25 +262,25 @@
       "name": "Upload only",
       "path": "dist/esm/index.js",
       "import": "{ Upload }",
-      "limit": "6.85 kB"
+      "limit": "6.8 kB"
     },
     {
       "name": "Form only",
       "path": "dist/esm/index.js",
       "import": "{ Form }",
-      "limit": "5.1 kB"
+      "limit": "5.05 kB"
     },
     {
       "name": "Table only",
       "path": "dist/esm/index.js",
       "import": "{ Table }",
-      "limit": "8.4 kB"
+      "limit": "8.35 kB"
     },
     {
       "name": "DatePicker only",
       "path": "dist/esm/index.js",
       "import": "{ DatePicker }",
-      "limit": "9.6 kB"
+      "limit": "9.55 kB"
     },
     {
       "name": "Steps only",
@@ -310,7 +310,7 @@
       "name": "ButtonGroup only",
       "path": "dist/esm/index.js",
       "import": "{ ButtonGroup }",
-      "limit": "4.35 kB"
+      "limit": "4.3 kB"
     },
     {
       "name": "Stack only",
@@ -328,24 +328,24 @@
       "name": "Text only",
       "path": "dist/esm/index.js",
       "import": "{ Text }",
-      "limit": "4.85 kB"
+      "limit": "4.8 kB"
     },
     {
       "name": "Splitter only",
       "path": "dist/esm/index.js",
       "import": "{ Splitter }",
-      "limit": "4.05 kB"
+      "limit": "4 kB"
     },
     {
       "name": "CodeBlock only",
       "path": "dist/esm/index.js",
       "import": "{ CodeBlock }",
-      "limit": "5.7 kB"
+      "limit": "5.6 kB"
     },
     {
       "name": "cjs bundle",
       "path": "dist/index.cjs.js",
-      "limit": "156.65 kB"
+      "limit": "156 kB"
     },
     {
       "name": "sabled/hooks (all)",

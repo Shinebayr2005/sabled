@@ -16,6 +16,10 @@
 //    browsers without @property, e.g. Firefox < 128) is dropped; the
 //    @property rules themselves stay.
 
+// 6. Tokens that `.light` repeats from `:root` share one rule. Both blocks stay
+//    in tokens.css, because a `.light` subtree inside a dark page has to
+//    declare them again.
+
 const TOKEN_VAR = /var\(\s*(--color-[\w-]+)\s*,/g;
 
 /** Strip the fallback of var(--token, ...) keeping parentheses balanced. */
@@ -99,6 +103,27 @@ const slim = () => ({
           (_, factor) => Number(factor) / 4 + "rem",
         );
       });
+    });
+
+    // 6. write the light tokens once: `.light` repeats every one of :root's
+    root.walkRules((light) => {
+      if (!light.selectors.includes(".light")) return;
+      const base = light.parent?.nodes.find(
+        (node) => node.type === "rule" && node.selectors.includes(":root"),
+      );
+      if (!base || light.parent.index(base) + 1 !== light.parent.index(light)) return;
+      const shared = base.clone({
+        selectors: [...base.selectors, ...light.selectors],
+        nodes: [],
+      });
+      light.each((decl) => {
+        const twin = base.nodes.find((d) => d.prop === decl.prop && d.value === decl.value);
+        if (!twin) return;
+        twin.remove();
+        shared.append(decl);
+      });
+      if (shared.nodes.length) base.after(shared);
+      if (!light.nodes.length) light.remove();
     });
   },
 });
