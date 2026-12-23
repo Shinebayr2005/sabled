@@ -1,0 +1,493 @@
+{
+  "common": {
+    "internal": "prefixCls rootClassName selectPrefixCls dropdownPrefixCls scrollNumberPrefixCls _skipSemantic skipGroup rootRef refProp stackId getPopupContainer getContainer getTooltipContainer builtinPlacements components fresh forceRender choiceTransitionName transitionName maskTransitionName animation motion maskMotion supportServerRender hasControlInside tailor getContainerWidth measureRowRender removeScrollProps scrollAreaComponent scrollAreaProps middlewares floatingStrategy onPopupAlign panelRef locale direction hiddenInputProps",
+    "styling": "ghost shape radius shadow padding gradient autoContrast iconColor bordered withErrorStyles withSuccessStyles wrapperProps labelProps descriptionProps errorProps successProps inputContainer inputWrapperOrder inputSize leftSectionWidth leftSectionProps leftSectionPointerEvents rightSectionWidth rightSectionProps rightSectionPointerEvents pointer loaderProps loadingPosition closeButtonProps clearButtonProps overlayProps maskProps bodyProps wrapProps rootStyle wrapStyle wrapClassName maskClassName popupStyle openClassName zIndex arrowSize arrowOffset arrowRadius arrowPosition gap labelPosition justify width height success",
+    "renamed": {
+      "htmlType": "type",
+      "leftSection": "startContent",
+      "rightSection": "endContent",
+      "suffix": "endContent",
+      "allowClear": "clearable",
+      "error": "invalid + errorMessage",
+      "status": "invalid",
+      "withAsterisk": "required",
+      "opened": "open",
+      "defaultOpened": "defaultOpen",
+      "arrow": "showArrow",
+      "withArrow": "showArrow",
+      "position": "placement",
+      "keyboard": "closeOnEscape",
+      "withCloseButton": "showCloseButton",
+      "closable": "showCloseButton",
+      "mask": "backdrop",
+      "withOverlay": "backdrop",
+      "closeOnClickOutside": "closeOnOverlayClick",
+      "afterOpenChange": "onOpenChange",
+      "mouseEnterDelay": "delay",
+      "openDelay": "delay",
+      "mouseLeaveDelay": "closeDelay"
+    },
+    "always": "trapFocus focusable returnFocus lockScroll scrollLock withinPortal portalProps destroyOnHidden autoAdjustOverflow hideDetached transitionProps onPositionChange loop",
+    "later": {
+      "keepMounted": "Overlays unmount when closed; keep state in the parent",
+      "keepMountedMode": "Same as keepMounted",
+      "onEnterTransitionEnd": "No event after an overlay's motion ends",
+      "onExitTransitionEnd": "No event after an overlay's motion ends",
+      "closeIcon": "The close icon is fixed; hide it and place CloseButton in the title"
+    }
+  },
+  "Button": {
+    "renamed": {
+      "icon": "startContent, or iconOnly",
+      "iconPlacement": "startContent or endContent",
+      "danger": "color=\"danger\"",
+      "block": "fullWidth"
+    },
+    "no": {
+      "autoInsertSpace": "Spacing between two Chinese characters"
+    }
+  },
+  "Input": {
+    "renamed": {
+      "showCount": "showCharCount",
+      "htmlSize": "className with a width"
+    },
+    "recipe": {
+      "onPressEnter": "onKeyDown, or submit a form",
+      "count": "maxLength with showCharCount",
+      "loading": "endContent={<Spinner size=\"sm\" />}"
+    }
+  },
+  "Select": {
+    "renamed": {
+      "mode": "multiple; TagsInput for free text",
+      "showSearch": "searchable",
+      "notFoundContent": "noOptionsText",
+      "nothingFoundMessage": "noOptionsText",
+      "optionRender": "renderOption",
+      "data": "options",
+      "allowDeselect": "clearable",
+      "popupMatchSelectWidth": "dropdownWidth",
+      "listHeight": "maxHeight",
+      "maxDropdownHeight": "maxHeight",
+      "floatingHeight": "maxHeight",
+      "onDropdownOpen": "onOpenChange",
+      "onDropdownClose": "onOpenChange",
+      "onOptionSubmit": "onValueChange",
+      "onDeselect": "onValueChange",
+      "onClear": "onValueChange with an empty value",
+      "comboboxProps": "placement, dropdownWidth, onOpenChange"
+    },
+    "recipe": {
+      "searchValue": "Combobox inputValue",
+      "defaultSearchValue": "Combobox inputValue",
+      "onSearchChange": "Combobox onInputChange with filter={false}",
+      "filter": "Combobox filter",
+      "openOnFocus": "Combobox openOnFocus",
+      "tokenSeparators": "TagsInput separators",
+      "maxCount": "Control value and ignore a longer list",
+      "limit": "Slice options, or load them on the server with Combobox",
+      "fieldNames": "Map the data to { value, label }",
+      "optionLabelProp": "Map the data to { value, label }",
+      "labelInValue": "Find the option by value"
+    },
+    "styling": "showScrollBar withScrollArea chevronColor withCheckIcon withAlignedLabels checkIconPosition menuItemSelectedIcon loadingIcon removeIcon popupAlign clearSectionMode",
+    "later": {
+      "open": "The list can be observed (onOpenChange) but not controlled",
+      "defaultOpen": "Same as open",
+      "dropdownOpened": "Same as open",
+      "defaultDropdownOpened": "Same as open",
+      "tagRender": "No custom rendering of chosen values",
+      "labelRender": "No custom rendering of chosen values",
+      "maxTagPlaceholder": "The +N text is fixed",
+      "maxTagTextLength": "Long labels are cut by CSS",
+      "popupRender": "No header or footer inside the list",
+      "virtual": "Long lists render every option; use Combobox with server filtering",
+      "listItemHeight": "Only useful with virtual",
+      "onPopupScroll": "Only useful for loading more options"
+    },
+    "no": {
+      "autoComplete": "The control is not a text input; native covers autofill",
+      "maxLength": "Limits the search text only",
+      "showAction": "Opening follows the ARIA combobox pattern",
+      "onInputKeyDown": "The keyboard follows the ARIA combobox pattern",
+      "onActive": "Highlight changes are announced, not reported",
+      "defaultActiveFirstOption": "Highlighting follows the ARIA combobox pattern",
+      "selectFirstOptionOnChange": "Highlighting follows the ARIA combobox pattern",
+      "selectFirstOptionOnDropdownOpen": "Highlighting follows the ARIA combobox pattern",
+      "autoSelectOnBlur": "Choosing on blur surprises keyboard users"
+    }
+  },
+  "Checkbox": {
+    "no": {
+      "type": "Always a checkbox"
+    },
+    "later": {
+      "icon": "The check mark is fixed"
+    }
+  },
+  "Radio": {
+    "renamed": {
+      "label": "children",
+      "error": "RadioGroup errorMessage"
+    },
+    "no": {
+      "type": "Always a radio"
+    },
+    "later": {
+      "icon": "The dot is fixed"
+    }
+  },
+  "Switch": {
+    "renamed": {
+      "label": "children",
+      "checkedChildren": "startContent",
+      "onLabel": "startContent",
+      "unCheckedChildren": "endContent",
+      "offLabel": "endContent",
+      "withThumbIndicator": "thumbIcon"
+    },
+    "recipe": {
+      "error": "Text under the switch, linked with aria-describedby"
+    }
+  },
+  "Slider": {
+    "renamed": {
+      "range": "A two-number value",
+      "onChangeComplete": "onChangeEnd",
+      "dots": "showSteps",
+      "tooltip": "showTooltip",
+      "ariaLabelForHandle": "thumbLabels",
+      "thumbLabel": "thumbLabels",
+      "ariaValueTextFormatterForHandle": "formatOptions",
+      "thumbValueText": "formatOptions"
+    },
+    "always": "keyboard largeStep precision showLabelOnHover",
+    "styling": "labelTransitionProps labelAlwaysOn thumbChildren thumbSize thumbProps",
+    "recipe": {
+      "scale": "Keep the slider linear and convert the value",
+      "domain": "min and max",
+      "ariaLabelledByForHandle": "label or thumbLabels",
+      "ariaDescribedByForHandle": "Describe the group next to the slider"
+    },
+    "later": {
+      "orientation": "Horizontal only",
+      "vertical": "Horizontal only",
+      "reverse": "Direction follows the page's dir",
+      "inverted": "The fill always starts at min",
+      "included": "The fill always starts at min",
+      "startPoint": "The fill always starts at min",
+      "startPointValue": "The fill always starts at min",
+      "restrictToMarks": "Marks do not limit the value; use step"
+    },
+    "no": {
+      "ariaRequired": "A slider always has a value"
+    }
+  },
+  "Rating": {
+    "renamed": {
+      "tooltips": "labels",
+      "getSymbolLabel": "labels",
+      "character": "icon",
+      "fullSymbol": "icon",
+      "emptySymbol": "icon"
+    },
+    "always": "keyboard",
+    "later": {
+      "fractions": "Halves only",
+      "characterRender": "One icon for every position",
+      "onHoverChange": "The previewed value is not reported",
+      "onHover": "The previewed value is not reported",
+      "highlightSelectedOnly": "Every symbol up to the value is filled"
+    }
+  },
+  "Tabs": {
+    "renamed": {
+      "activeKey": "selectedKey",
+      "value": "selectedKey",
+      "defaultActiveKey": "defaultSelectedKey",
+      "tabPlacement": "placement",
+      "orientation": "placement=\"start\"",
+      "type": "variant",
+      "activateTabWithKeyboard": "keyboardActivation",
+      "onTabClick": "onSelectionChange"
+    },
+    "recipe": {
+      "items": "Map the data to <Tab>"
+    },
+    "styling": "centered tabBarGutter tabBarStyle indicator animated inverted",
+    "later": {
+      "onEdit": "No add and close buttons in the list",
+      "addIcon": "No add and close buttons in the list",
+      "removeIcon": "No add and close buttons in the list",
+      "hideAdd": "No add and close buttons in the list",
+      "more": "Many tabs scroll; there is no overflow menu",
+      "moreIcon": "Many tabs scroll; there is no overflow menu",
+      "onTabScroll": "Many tabs scroll without an event",
+      "tabBarExtraContent": "Nothing can sit beside the list",
+      "renderTabBar": "The list cannot be replaced"
+    },
+    "no": {
+      "allowTabDeactivation": "A tab list always shows one panel"
+    }
+  },
+  "Accordion": {
+    "renamed": {
+      "activeKey": "expandedKeys",
+      "value": "expandedKeys",
+      "defaultActiveKey": "defaultExpandedKeys",
+      "accordion": "selectionMode",
+      "multiple": "selectionMode",
+      "size": "compact",
+      "order": "headingLevel",
+      "ghost": "variant",
+      "keepMounted": "keepContentMounted",
+      "keepMountedMode": "keepContentMounted"
+    },
+    "recipe": {
+      "items": "Map the data to <AccordionItem>",
+      "disableCollapse": "Control expandedKeys and ignore an empty list",
+      "collapsible": "disabled on the item"
+    },
+    "styling": "chevronSize chevronIconSize disableChevronRotation transitionDuration",
+    "later": {
+      "expandIcon": "The chevron can be hidden, not replaced",
+      "chevron": "The chevron can be hidden, not replaced",
+      "expandIconPlacement": "The chevron is always at the end",
+      "chevronPosition": "The chevron is always at the end"
+    }
+  },
+  "Modal": {
+    "renamed": {
+      "onCancel": "onClose",
+      "visible": "open",
+      "centered": "placement"
+    },
+    "recipe": {
+      "onOk": "A Button in footer, or confirm()",
+      "okText": "A Button in footer, or confirm({ confirmText })",
+      "okType": "A Button in footer, or confirm({ confirmColor })",
+      "okButtonProps": "A Button in footer",
+      "cancelText": "A Button in footer, or confirm({ cancelText })",
+      "cancelButtonProps": "A Button in footer",
+      "confirmLoading": "loading on the Button in footer",
+      "loading": "Skeleton as children",
+      "fullScreen": "Drawer size=\"full\"",
+      "afterClose": "Reset state when opening"
+    },
+    "styling": "yOffset xOffset",
+    "no": {
+      "modalRender": "Dragging a dialog has no keyboard equivalent",
+      "mousePosition": "Dialogs open from the centre"
+    }
+  },
+  "Drawer": {
+    "recipe": {
+      "extra": "Put the actions in title",
+      "loading": "Skeleton as children"
+    },
+    "styling": "offset",
+    "later": {
+      "resizable": "Fixed sizes only",
+      "maxSize": "Only useful with resizable",
+      "defaultSize": "Only useful with resizable"
+    },
+    "no": {
+      "push": "A second drawer covers the first",
+      "drawerRender": "The panel cannot be replaced"
+    }
+  },
+  "Tooltip": {
+    "renamed": {
+      "overlay": "content",
+      "label": "content",
+      "events": "trigger",
+      "align": "offset"
+    },
+    "always": "interactive multiline",
+    "no": {
+      "unique": "Each tooltip has its own layer",
+      "inline": "The tooltip points at the trigger's box",
+      "target": "Wrap the trigger"
+    }
+  },
+  "Popover": {
+    "renamed": {
+      "onOpen": "onOpenChange",
+      "onClose": "onOpenChange",
+      "onDismiss": "onOpenChange",
+      "align": "placement and offset"
+    },
+    "always": "closeOnClickOutside closeOnEscape withRoles clickOutsideEvents clickOutsideCapture preventPositionChangeWhenVisible",
+    "no": {
+      "unique": "Each popover has its own layer",
+      "withOverlay": "Use Modal when the page should be blocked",
+      "overlayProps": "Use Modal when the page should be blocked"
+    }
+  },
+  "Pagination": {
+    "renamed": {
+      "current": "page",
+      "value": "page",
+      "defaultCurrent": "defaultPage",
+      "showLessItems": "siblings",
+      "withControls": "showControls",
+      "onNextPage": "onChange",
+      "onPreviousPage": "onChange",
+      "onFirstPage": "onChange",
+      "onLastPage": "onChange"
+    },
+    "recipe": {
+      "pageSize": "total={Math.ceil(count / pageSize)}",
+      "defaultPageSize": "total={Math.ceil(count / pageSize)}",
+      "pageSizeOptions": "A Select beside it",
+      "showSizeChanger": "A Select beside it",
+      "totalBoundaryShowSizeChanger": "A Select beside it",
+      "onShowSizeChange": "A Select beside it",
+      "showQuickJumper": "A NumberInput beside it",
+      "showTotal": "Text beside it",
+      "hideOnSinglePage": "{pages > 1 && <Pagination />}",
+      "hideWithOnePage": "{pages > 1 && <Pagination />}",
+      "withEdges": "boundaries={1} keeps the first and last page"
+    },
+    "styling": "align responsive layout",
+    "later": {
+      "itemRender": "Pages are buttons, not links",
+      "getItemProps": "Pages are buttons, not links",
+      "getControlProps": "Pages are buttons, not links",
+      "formatLabel": "Page numbers are not formatted",
+      "simple": "No \"2 / 10\" form",
+      "withPages": "No form with only the controls",
+      "prevIcon": "Icons are fixed",
+      "previousIcon": "Icons are fixed",
+      "nextIcon": "Icons are fixed",
+      "firstIcon": "Icons are fixed",
+      "lastIcon": "Icons are fixed",
+      "dotsIcon": "Icons are fixed",
+      "jumpPrevIcon": "Icons are fixed",
+      "jumpNextIcon": "Icons are fixed"
+    },
+    "no": {
+      "showTitle": "A title repeats the visible number",
+      "showPrevNextJumpers": "The gap is not a button",
+      "startValue": "Pages start at 1"
+    }
+  },
+  "Progress": {
+    "renamed": {
+      "percent": "value",
+      "format": "valueLabel",
+      "showInfo": "showValueLabel",
+      "status": "color",
+      "railColor": "trackStroke",
+      "strokeColor": "color"
+    },
+    "styling": "strokeLinecap transitionDuration percentPosition",
+    "recipe": {
+      "gapDegree": "GaugeChart",
+      "gapPlacement": "GaugeChart",
+      "rounding": "formatOptions"
+    },
+    "later": {
+      "steps": "No bar split into steps",
+      "success": "One value per bar",
+      "animated": "The stripes do not move"
+    }
+  },
+  "Avatar": {
+    "renamed": {
+      "srcSet": "imgProps",
+      "crossOrigin": "imgProps",
+      "imageProps": "imgProps"
+    },
+    "later": {
+      "allowedInitialsColors": "Initials do not pick a colour from the name"
+    }
+  },
+  "Badge": {
+    "renamed": {
+      "count": "content",
+      "overflowCount": "max",
+      "status": "dot with color",
+      "circle": "oneChar"
+    },
+    "recipe": {
+      "text": "Text beside a dot, or Chip",
+      "leftSection": "Chip startContent",
+      "rightSection": "Chip endContent",
+      "fullWidth": "Chip with className"
+    },
+    "styling": "offset"
+  },
+  "Table": {
+    "renamed": {
+      "dataSource": "data",
+      "rowSelection": "selectionMode, selectedKeys, onSelectionChange",
+      "onRow": "onRowAction",
+      "size": "compact",
+      "sticky": "stickyHeader",
+      "withTableBorder": "removeWrapper"
+    },
+    "recipe": {
+      "pagination": "DataTable, or Pagination under the table",
+      "column": "Map the columns",
+      "scroll": "maxHeight in styles; wide tables scroll by themselves",
+      "virtual": "VirtualList for long lists"
+    },
+    "styling": "tableLayout layout borderColor withColumnBorders withRowBorders horizontalSpacing verticalSpacing stripedColor highlightOnHover highlightOnHoverColor rowHoverable stickyHeaderOffset tabularNums captionSide",
+    "later": {
+      "expandable": "No expanding or nested rows",
+      "summary": "No totals row",
+      "footer": "No footer row",
+      "rowClassName": "Rows cannot be styled by their data",
+      "onHeaderRow": "Header rows take no props",
+      "showHeader": "The header is always shown",
+      "sortDirections": "Ascending then descending"
+    },
+    "no": {
+      "showSorterTooltip": "Sorting is announced with aria-sort"
+    }
+  },
+  "Upload": {
+    "renamed": {
+      "value": "fileList",
+      "component": "upload",
+      "customRequest": "upload",
+      "beforeUpload": "validate",
+      "showUploadList": "hideList",
+      "placeholder": "label",
+      "onRemove": "onChange"
+    },
+    "recipe": {
+      "action": "fetch inside upload",
+      "method": "fetch inside upload",
+      "headers": "fetch inside upload",
+      "data": "fetch inside upload",
+      "withCredentials": "fetch inside upload",
+      "clearable": "Set fileList to []",
+      "resetRef": "Set fileList to []",
+      "itemRender": "hideList and your own list",
+      "valueComponent": "hideList and your own list",
+      "onPreview": "hideList and your own list",
+      "onDownload": "hideList and your own list",
+      "error": "Text under the field, as in the React Hook Form example",
+      "errorProps": "Text under the field, as in the React Hook Form example",
+      "required": "Check the list in the form's schema",
+      "withAsterisk": "Check the list in the form's schema",
+      "readOnly": "disabled",
+      "loading": "Each file shows its own progress",
+      "openFileDialogOnClick": "Dropzone"
+    },
+    "styling": "size progress iconRender leftSection rightSection clearSectionMode fileInputProps",
+    "always": "previewFile isImageUrl",
+    "later": {
+      "directory": "Files only",
+      "capture": "The camera is one of the system picker's choices",
+      "pastable": "Files cannot be pasted"
+    },
+    "no": {
+      "type": "Always a file input",
+      "form": "Pass the files from onChange"
+    }
+  }
+}

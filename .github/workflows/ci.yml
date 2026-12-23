@@ -71,6 +71,8 @@ jobs:
           fi
       - name: Install the pinned Ant Design reset for CSS isolation tests
         run: npm ci --prefix bench/compare --ignore-scripts --no-audit --no-fund
+      - name: Every Ant Design and Mantine prop has a decision
+        run: node scripts/compare-props.mjs
       - name: Install Chromium, Firefox and WebKit
         run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run check:compat
