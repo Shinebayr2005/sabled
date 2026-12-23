@@ -82,7 +82,11 @@ test.describe("phone", () => {
     await page.getByRole("button", { name: "Filters", exact: true }).tap();
     const drawer = page.getByRole("dialog", { name: "Filters" });
     await expect(drawer).toBeVisible();
-    await page.waitForTimeout(400);
+    // measure once the slide-in has finished: a slow CI WebKit can still be
+    // mid-transform after a fixed wait
+    await drawer.evaluate((el) =>
+      Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)),
+    );
     await onScreen(page, drawer);
     // tap the uncovered strip of backdrop beside the panel
     const box = (await drawer.boundingBox())!;
