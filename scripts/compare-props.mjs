@@ -7,6 +7,7 @@
 //   npm ci --prefix bench/compare --ignore-scripts && node scripts/compare-props.mjs [--list]
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { format, resolveConfig } from "prettier";
 import ts from "typescript";
 
 // Sabled name: [antd export, Mantine export]
@@ -195,5 +196,7 @@ ${Object.keys(PAIRS)
       table(name, "no", "Decided against:"),
   )
   .join("")}`;
-writeFileSync("research/prop-comparison.md", page);
+// formatted like the committed copy, so an unchanged run leaves the checkout clean
+const out = "research/prop-comparison.md";
+writeFileSync(out, await format(page, { ...(await resolveConfig(out)), filepath: out }));
 console.log(Object.keys(PAIRS).length, "components,", count, "props:", totals);
