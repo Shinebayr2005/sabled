@@ -195,6 +195,13 @@
   (axe light/dark, SSR, forwardRef, classNames, docs playground, браузер дээр нүдээр шалгасан).
 - Wave-ийн дараалал: Layout эхэлж (бусад нь түүнийг ашиглана), Form дараа нь (хамгийн их хүсэлттэй), Pro-д хэрэгтэй суурь (VirtualList, Sortable) Wave D-д.
 
+### 0.9.x-д шийдээд 1.x-д үлдээсэн өөрчлөлт (API freeze-ийн улмаас)
+
+- **className merge.** Sabled-ийн тавьдаг utility-тай ижил property-ийн хэрэглэгчийн класс (`rounded-full` ба `rounded-md`) Tailwind-ийн дарааллаар шийдэгддэг. Компонент бүрийн root className-д жижиг merge хийж хэрэглэгчийн классыг ялуулах ([0.9.29-review](research/0.9.29-review.md)).
+- **Select-ийн өргөн.** Input шиг блок өргөнтэй болгож, `min-w-48`-ийн үхмэл классыг цэвэрлэх ([0.9.32-design](research/0.9.32-design.md)).
+- **Талбарын бичгийн жин.** Бүх талбарын утгыг HeroUI, antd, Mantine шиг 400 болгох эсэх; visual baseline шинэчлэлтэй хамт.
+- **Slider босоо, Rating-ийн дөрөвний нэг, Upload-ийн хавтас** ([0.9.29-comparison](research/0.9.29-comparison.md)).
+
 ---
 
 ## 3. Төлбөртэй хэсэг: sabled Pro

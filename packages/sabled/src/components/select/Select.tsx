@@ -526,7 +526,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
         {...(searchable ? {} : { ...comboProps, tabIndex: disabled ? -1 : 0 })}
       >
         <span
-          className={`flex-1 truncate ${displayValue ? "text-default-900" : "text-default-600"} ${classNames?.value ?? ""}`}
+          className={`flex-1 truncate ${displayValue ? "font-medium text-default-900" : "text-default-600"} ${classNames?.value ?? ""}`}
           style={styles?.value}
         >
           {loading ? (

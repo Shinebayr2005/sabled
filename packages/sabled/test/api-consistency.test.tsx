@@ -162,3 +162,16 @@ describe("onValueChange on every value component", () => {
     expect(both).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("field text weight", () => {
+  it("a chosen Select value is medium weight, like typed Input text", () => {
+    render(
+      <>
+        <Select aria-label="Fruit" options={options} defaultValue="a" />
+        <Select aria-label="Empty" options={options} placeholder="Pick" />
+      </>,
+    );
+    expect(screen.getByText("Apple").parentElement).toHaveClass("font-medium");
+    expect(screen.getByText("Pick")).not.toHaveClass("font-medium");
+  });
+});
