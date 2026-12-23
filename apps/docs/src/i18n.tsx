@@ -90,6 +90,7 @@ const pageTitles: Record<string, string> = {
   theming: "Theme тохируулах",
   "bundle-size": "Багцын хэмжээ",
   blocks: "Бэлэн загварууд",
+  integrations: "Холболтууд",
   migration: "Шилжих заавар",
   troubleshooting: "Асуудал шийдэх",
   "best-practices": "Зөв хэрэглээ",
@@ -100,6 +101,8 @@ const pageTitles: Record<string, string> = {
 const pageDescriptions: Record<string, string> = {
   blocks:
     "Нэвтрэх маягт, хяналтын самбар, CRUD хүснэгт, тохиргооны хуудасны бэлэн загваруудаас сонгож, кодыг нь төсөлдөө ашиглаарай.",
+  integrations:
+    "Sabled UI-г React Hook Form ба Zod, TanStack Query, Tailwind CSS-тэй холбох, тестлэгдсэн хуулж болох жишээнүүд.",
   migration:
     "Ant Design, MUI, Mantine-аас Sabled руу React аппаа нэг дэлгэцээр шилжүүлэх заавар, prop бүрийн харьцуулалттай.",
   troubleshooting:

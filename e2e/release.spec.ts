@@ -188,9 +188,13 @@ test("API metadata covers public components, hooks and imperative calls", async 
 for (const theme of ["light", "dark"]) {
   test("DataTable and blocks are accessible in " + theme, async ({ page }) => {
     await page.addInitScript((t) => localStorage.setItem("sabled-docs-theme", t), theme);
-    for (const path of ["/components/data-table", "/blocks"]) {
+    for (const [path, ready] of [
+      ["/components/data-table", "Orkhon"],
+      ["/blocks", "Orkhon"],
+      ["/integrations", "Ada"],
+    ]) {
       await page.goto(path);
-      await page.getByRole("cell", { name: "Orkhon", exact: true }).waitFor();
+      await page.getByRole("cell", { name: ready, exact: true }).waitFor();
       const result = await new AxeBuilder({ page }).include("main").analyze();
       expect(
         result.violations.map((v) => v.id + ": " + v.nodes.map((n) => n.target.join(" "))),

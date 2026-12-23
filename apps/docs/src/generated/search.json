@@ -120,6 +120,20 @@
       "id": "tailwind-css-integration"
     }
   ],
+  "integrations": [
+    {
+      "title": "React Hook Form + Zod",
+      "id": "react-hook-form-zod"
+    },
+    {
+      "title": "TanStack Query",
+      "id": "tanstack-query"
+    },
+    {
+      "title": "Tailwind CSS",
+      "id": "tailwind-css"
+    }
+  ],
   "introduction": [
     {
       "title": "Try it",

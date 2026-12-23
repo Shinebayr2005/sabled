@@ -15,6 +15,10 @@ const searchTitles: Record<string, [string, string]> = {
     "React dashboard, sign-in and settings templates",
     "React хяналтын самбар, нэвтрэх болон тохиргооны загвар",
   ],
+  integrations: [
+    "React Hook Form, Zod, TanStack Query and Tailwind with Sabled UI",
+    "Sabled UI-г React Hook Form, Zod, TanStack Query, Tailwind-тай хэрэглэх",
+  ],
   theming: ["React themes, colors and dark mode", "React загвар, өнгө ба бараан горим"],
   "bundle-size": [
     "React component bundle size per component",

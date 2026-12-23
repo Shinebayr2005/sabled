@@ -60,6 +60,12 @@ export default function Troubleshooting() {
               'className нь гадна элементэд үйлчилнэ. Дотоод хэсгүүд classNames-аар, slot-оор нь: classNames={{ trigger: "…" }}. Slot-ын нэрс компонент бүрийн props хүснэгтэд бий.',
             )}
           </p>
+          <p>
+            {tx(
+              'A utility that sets the same property as one sabled puts on the element, such as rounded-full against the default rounded-md, ties with it when your own Tailwind build also generates that class, and Tailwind\'s class order picks the winner. Use the prop for what it covers (radius="full", size, color), or mark the utility important: rounded-full!.',
+              'sabled-ийн элементэд тавьдаг класстай ижил property-г тохируулдаг utility (жишээ нь анхдагч rounded-md-ийн эсрэг rounded-full) нь таны Tailwind тэр классыг бас үүсгэсэн үед тэнцэж, Tailwind-ийн классын дараалал ялагчийг сонгоно. Prop хамардаг зүйлд prop-ийг ашиглана (radius="full", size, color), эсвэл utility-г important болгоно: rounded-full!.',
+            )}
+          </p>
         </Problem>
       </Section>
       <Section title="Theme">

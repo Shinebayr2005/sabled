@@ -15,7 +15,7 @@ const pagesOf = async (page: Page) => {
   await page.locator('nav a[href^="/components/"]').first().waitFor({ timeout: 20_000 });
   const links = await page
     .locator(
-      'nav a[href^="/components/"], nav a[href="/docs"], nav a[href="/installation"], nav a[href="/theming"], nav a[href="/bundle-size"], nav a[href="/blocks"], nav a[href="/migration"], nav a[href="/troubleshooting"], nav a[href="/best-practices"], nav a[href="/ai-eval"]',
+      'nav a[href^="/components/"], nav a[href="/docs"], nav a[href="/installation"], nav a[href="/theming"], nav a[href="/bundle-size"], nav a[href="/blocks"], nav a[href="/integrations"], nav a[href="/migration"], nav a[href="/troubleshooting"], nav a[href="/best-practices"], nav a[href="/ai-eval"]',
     )
     .evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute("href")!))]);
   expect(links.length).toBeGreaterThan(100);

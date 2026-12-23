@@ -208,8 +208,8 @@ export default function Page() {
       <Section title="Global CSS from other libraries">
         <p className="text-ink-muted mb-4">
           {tx(
-            "sabled adds no global reset, so your page keeps its own look. Its styles sit in cascade layers so your Tailwind classes override them. CSS outside any layer, such as Bootstrap or antd's reset.css, outranks every layer, so put it in a layer of its own, named first:",
-            "sabled глобал reset нэмдэггүй тул таны хуудасны харагдах байдал хэвээр үлдэнэ. Түүний style-ууд cascade layer дотор байдаг тул таны Tailwind класс тэднийг дарна. Bootstrap эсвэл antd-ийн reset.css шиг layer-гүй CSS бүх layer-ээс давуу тул түүнийг өөрийн layer-т хийж, хамгийн эхэнд нэрлээрэй:",
+            "sabled adds no global reset, so your page keeps its own look. Its styles sit in cascade layers so your Tailwind classes override them; for a property a prop sets, such as radius, use the prop. CSS outside any layer, such as Bootstrap or antd's reset.css, outranks every layer, so put it in a layer of its own, named first:",
+            "sabled глобал reset нэмдэггүй тул таны хуудасны харагдах байдал хэвээр үлдэнэ. Түүний style-ууд cascade layer дотор байдаг тул таны Tailwind класс тэднийг дарна; radius шиг prop тохируулдаг property-д prop-ийг ашиглана. Bootstrap эсвэл antd-ийн reset.css шиг layer-гүй CSS бүх layer-ээс давуу тул түүнийг өөрийн layer-т хийж, хамгийн эхэнд нэрлээрэй:",
           )}
         </p>
         <CodeBlock

@@ -84,6 +84,14 @@ export const groups: DocGroup[] = [
         Page: lazy(() => import("./pages/Blocks")),
       },
       {
+        id: "integrations",
+        title: "Integrations",
+        path: "/integrations",
+        description:
+          "Use Sabled UI with React Hook Form and Zod, TanStack Query and Tailwind CSS: tested, copyable examples.",
+        Page: lazy(() => import("./pages/Integrations")),
+      },
+      {
         id: "migration",
         title: "Migration",
         path: "/migration",
