@@ -27,7 +27,13 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   projects: [
-    { name: "chromium", use: { ...devices["Desktop Chrome"] }, testIgnore: /mobile\.spec\.ts$/ },
+    {
+      name: "chromium",
+      use: { ...devices["Desktop Chrome"] },
+      // the nightly flaky run (.github/workflows/flaky.yml) skips pixel baselines,
+      // which CI renders once per commit
+      testIgnore: process.env.FLAKY ? /(mobile|visual)\.spec\.ts$/ : /mobile\.spec\.ts$/,
+    },
     ...(["firefox", "webkit"] as const).map((browserName) => ({
       name: browserName,
       // Concurrent cold Firefox launches consumed 28.5s of the 30s test budget.

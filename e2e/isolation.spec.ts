@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
+import { settled } from "./helpers";
 
 /**
  * CSS isolation, both ways.
@@ -115,7 +116,7 @@ test.describe("layered host CSS leaves sabled alone", () => {
         await page.emulateMedia({ reducedMotion: "reduce" });
         await page.goto("/components/" + id);
         await page.locator(".preview-canvas").first().waitFor();
-        await page.waitForTimeout(200);
+        await settled(page);
         return styles(page, ".preview-canvas .sb");
       };
       const clean = await read(null);

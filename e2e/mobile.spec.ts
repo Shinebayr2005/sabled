@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { openDocs } from "./helpers";
+import { openDocs, settled } from "./helpers";
 
 // Runs in the "pixel" (Chromium, Pixel 7) and "iphone" (WebKit, iPhone 15)
 // projects: a real phone viewport, touch, a mobile user agent and isMobile.
@@ -108,11 +108,11 @@ test.describe("phone", () => {
     await page.getByRole("button", { name: "Open Modal with Footer" }).tap();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
-    await page.waitForTimeout(400);
+    await settled(page);
     const { width, height } = page.viewportSize()!;
     // Android resizes the layout viewport when the keyboard opens
     await page.setViewportSize({ width, height: Math.round(height / 2) });
-    await page.waitForTimeout(200);
+    await settled(page);
     const box = (await dialog.boundingBox())!;
     expect(box.y).toBeGreaterThanOrEqual(-1);
     expect(box.y + box.height).toBeLessThanOrEqual(Math.round(height / 2) + 1);

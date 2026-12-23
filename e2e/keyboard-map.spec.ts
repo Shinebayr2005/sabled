@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { KEYBOARD, type KeyCheck } from "../apps/docs/src/keyboard";
-import { openDocs } from "./helpers";
+import { openDocs, settled } from "./helpers";
 
 // Every row of the keyboard table the docs show is pressed here, on that page.
 
@@ -127,7 +127,14 @@ for (const [id, map] of Object.entries(KEYBOARD)) {
         const target = page.locator("[data-kb-target]");
         await target.focus();
         for (const key of row.setup ?? []) await page.keyboard.press(key);
-        if (row.setup?.length) await page.waitForTimeout(300);
+        if (row.setup?.length) {
+          // a row that checks a popup closes must start with it open (a tooltip
+          // opens after its delay, a timer the animation wait cannot see)
+          for (const check of row.check)
+            if ("popup" in check && !check.open)
+              await expect(page.getByRole(POPUP[check.popup]).first()).toBeVisible();
+          await settled(page);
+        }
         // tabs and radios start from the chosen one in the first group, so arrow from there
         const group = page.locator('main [role="tablist"], main [role="radiogroup"]').first();
         const chosen = group.locator(

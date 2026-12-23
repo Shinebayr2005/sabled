@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+import { settled } from "./helpers";
 
 /**
  * Visual regression for every component: the first example on each component
@@ -43,7 +44,7 @@ for (const theme of ["light", "dark", "rtl"] as const) {
         if (theme === "rtl") await page.evaluate(() => (document.documentElement.dir = "rtl"));
         await page.evaluate(() => document.fonts.ready);
         // let lazy content and entrance transitions settle
-        await page.waitForTimeout(300);
+        await settled(page);
         // fonts rasterize differently per OS: Windows baselines for local
         // runs, Linux ones for CI
         await expect(canvas).toHaveScreenshot(`${id}-${theme}-${process.platform}.png`, {

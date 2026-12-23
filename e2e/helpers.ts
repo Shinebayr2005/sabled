@@ -7,6 +7,30 @@ const PIXEL = Buffer.from(
   "base64",
 );
 
+/**
+ * Wait until finite animations and transitions on the page have finished, in
+ * place of a fixed timeout that a slow CI browser can outrun. Looping ones
+ * (spinners, skeleton pulses) are ignored. Two frames first, so a transition
+ * that starts on the next frame is already running when we look.
+ */
+export async function settled(page: Page) {
+  await page.evaluate(async () => {
+    const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+    await frame();
+    await frame();
+    for (let i = 0; i < 20; i++) {
+      const running = document
+        .getAnimations()
+        .filter(
+          (a) => a.playState === "running" && a.effect?.getComputedTiming().iterations !== Infinity,
+        );
+      if (!running.length) return;
+      await Promise.all(running.map((a) => a.finished.catch(() => undefined)));
+      await frame();
+    }
+  });
+}
+
 /** Open a component's docs page, with the docs theme forced to light or dark. */
 export async function openDocs(page: Page, id: string, theme: "light" | "dark" = "light") {
   await page.route("https://picsum.photos/**", (route) =>
@@ -22,5 +46,5 @@ export async function openDocs(page: Page, id: string, theme: "light" | "dark" =
     page.locator("main article > div:not(.animate-pulse) .sb, main article > section .sb").first(),
   ).toBeAttached({ timeout: 20_000 });
   // let the page-enter animation finish
-  await page.waitForTimeout(400);
+  await settled(page);
 }

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { settled } from "./helpers";
 
 /**
  * Every docs page must render without a deprecation warning, a React warning
@@ -45,7 +46,7 @@ for (let chunk = 0; chunk < CHUNKS; chunk++) {
       current = href;
       await page.goto(href);
       await page.locator("main h1").first().waitFor();
-      await page.waitForTimeout(150);
+      await settled(page);
       await page.setViewportSize({ width: 360, height: 780 });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       if (overflow > 1) problems.push(href + " mobile overflow " + overflow + "px");

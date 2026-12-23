@@ -1,6 +1,6 @@
 import AxeBuilder from "./axe";
 import { expect, test } from "@playwright/test";
-import { openDocs } from "./helpers";
+import { openDocs, settled } from "./helpers";
 
 const axe = async (page: import("@playwright/test").Page) => {
   const results = await new AxeBuilder({ page }).include(".sb").analyze();
@@ -45,7 +45,7 @@ for (const theme of ["light", "dark"] as const) {
       await trigger.click();
       const dialog = page.getByRole("dialog", { name: "Filters" });
       await expect(dialog).toBeVisible();
-      await page.waitForTimeout(300); // slide-in
+      await settled(page); // slide-in
       const box = (await dialog.boundingBox())!;
       expect(Math.round(box.x + box.width)).toBe(page.viewportSize()!.width);
       for (let i = 0; i < 12; i++) await page.keyboard.press("Tab");
@@ -98,7 +98,7 @@ for (const theme of ["light", "dark"] as const) {
       await openDocs(page, "tabs", theme);
       const list = page.getByRole("tablist", { name: "Dashboard" });
       await list.getByRole("tab", { name: "Reports" }).click();
-      await page.waitForTimeout(350);
+      await settled(page);
       const [tab, cursor] = await list.evaluate((el) => {
         const t = el.querySelector('[aria-selected="true"]')!.getBoundingClientRect();
         const c = el.querySelector("span[aria-hidden]")!.getBoundingClientRect();
