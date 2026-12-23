@@ -89,6 +89,42 @@ describe("Message onDismiss", () => {
   });
 });
 
+describe("Tooltip delay", () => {
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => vi.useRealTimers());
+
+  it("Escape during the delay cancels the pending open", () => {
+    render(
+      <Tooltip content="Hint" delay={500}>
+        <button type="button">Target</button>
+      </Tooltip>,
+    );
+    const target = screen.getByRole("button", { name: "Target" });
+    fireEvent.focus(target);
+    act(() => {
+      vi.advanceTimersByTime(300);
+    });
+    fireEvent.keyDown(document, { key: "Escape" });
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(screen.queryByText("Hint")).not.toBeInTheDocument();
+  });
+
+  it("opens after the delay when nothing cancels it", () => {
+    render(
+      <Tooltip content="Hint" delay={500}>
+        <button type="button">Target</button>
+      </Tooltip>,
+    );
+    fireEvent.focus(screen.getByRole("button", { name: "Target" }));
+    act(() => {
+      vi.advanceTimersByTime(600);
+    });
+    expect(screen.getByText("Hint")).toBeInTheDocument();
+  });
+});
+
 describe("Tooltip arrow", () => {
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => vi.useRealTimers());

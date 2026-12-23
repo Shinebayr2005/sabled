@@ -78,6 +78,7 @@ const Tooltip: React.FC<TooltipProps> = ({
   };
   const showTimeoutRef = useRef<number | null>(null);
   const closeDelayTimeoutRef = useRef<number | null>(null);
+  const cancelPendingKeyRef = useRef<(() => void) | null>(null);
   const triggerRef = useRef<HTMLSpanElement>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
   const tooltipId = useId();
@@ -247,17 +248,28 @@ const Tooltip: React.FC<TooltipProps> = ({
       closeDelayTimeoutRef.current = null;
     }
     if (open || showTimeoutRef.current) return;
+    // Escape during the delay cancels the pending open too (WCAG 1.4.13),
+    // otherwise the tooltip would appear after the user dismissed it
+    const onPendingKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") cancelShow();
+    };
+    document.addEventListener("keydown", onPendingKey);
+    cancelPendingKeyRef.current = () => document.removeEventListener("keydown", onPendingKey);
     showTimeoutRef.current = window.setTimeout(() => {
-      showTimeoutRef.current = null;
+      cancelShow();
       setOpen(true);
     }, delay);
   };
 
+  const cancelShow = () => {
+    if (showTimeoutRef.current) clearTimeout(showTimeoutRef.current);
+    showTimeoutRef.current = null;
+    cancelPendingKeyRef.current?.();
+    cancelPendingKeyRef.current = null;
+  };
+
   const hide = () => {
-    if (showTimeoutRef.current) {
-      clearTimeout(showTimeoutRef.current);
-      showTimeoutRef.current = null;
-    }
+    cancelShow();
     if (!open || closeDelayTimeoutRef.current) return;
     if (closeDelay > 0) {
       closeDelayTimeoutRef.current = window.setTimeout(() => {
@@ -293,6 +305,7 @@ const Tooltip: React.FC<TooltipProps> = ({
     return () => {
       if (showTimeoutRef.current) clearTimeout(showTimeoutRef.current);
       if (closeDelayTimeoutRef.current) clearTimeout(closeDelayTimeoutRef.current);
+      cancelPendingKeyRef.current?.();
     };
   }, []);
 
