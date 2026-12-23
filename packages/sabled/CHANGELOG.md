@@ -1,5 +1,11 @@
 # sabled
 
+## 0.9.30
+
+### Patch Changes
+
+- 4c3b859: Tooltip: Escape pressed while the open delay is still running now cancels the pending open, so the tooltip no longer appears after the user dismissed it (WCAG 1.4.13).
+
 ## 0.9.29
 
 ### Patch Changes
