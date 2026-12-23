@@ -1,5 +1,12 @@
 # sabled
 
+## 0.9.33
+
+### Patch Changes
+
+- ef45742: The light theme's tokens are written once in the shared stylesheet, not twice: every app parses 5 kB less CSS.
+- 60f5edd: Keyboard focus is visible again on Tabs, Accordion, Pagination, ScrollArea, Code and Stepper, and on ColorPicker's hex field. Their outline was written but never drawn, because `outline-none` on the same element also switches off the outline's style in Tailwind 4. Slider's thumb now has the same solid ring in place of a faint glow, and an empty Tabs panel is no longer an invisible tab stop.
+
 ## 0.9.32
 
 ### Patch Changes
