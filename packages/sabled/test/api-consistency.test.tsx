@@ -1,7 +1,18 @@
 import React from "react";
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { Button, Checkbox, DatePicker, Modal, Radio, RadioGroup, Select, Spinner } from "../src";
+import {
+  Button,
+  Calendar,
+  Checkbox,
+  DatePicker,
+  Modal,
+  Radio,
+  RadioGroup,
+  Select,
+  Slider,
+  Spinner,
+} from "../src";
 
 const options = [{ value: "a", label: "Apple" }];
 
@@ -116,5 +127,38 @@ describe("field values", () => {
     ];
     render(<Select aria-label="Numbers" multiple value={[2, 0]} options={items} />);
     expect(screen.getByRole("combobox")).toHaveTextContent("Numeric, Last");
+  });
+});
+
+describe("onValueChange on every value component", () => {
+  it("Calendar calls onChange and onValueChange once each", () => {
+    const onChange = vi.fn();
+    const onValueChange = vi.fn();
+    render(
+      <Calendar
+        aria-label="Day"
+        defaultMonth={new Date(2026, 0, 1)}
+        onChange={onChange}
+        onValueChange={onValueChange}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /January 15/ }));
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onValueChange).toHaveBeenCalledTimes(1);
+    expect(onValueChange.mock.calls[0][0].getDate()).toBe(15);
+  });
+
+  it("Slider calls onValueChange while stepping", () => {
+    const onValueChange = vi.fn();
+    render(<Slider aria-label="Volume" defaultValue={10} onValueChange={onValueChange} />);
+    fireEvent.keyDown(screen.getByRole("slider"), { key: "ArrowRight" });
+    expect(onValueChange).toHaveBeenCalledWith(11);
+  });
+
+  it("passing one function to both props calls it once", () => {
+    const both = vi.fn();
+    render(<Slider aria-label="Volume" defaultValue={10} onChange={both} onValueChange={both} />);
+    fireEvent.keyDown(screen.getByRole("slider"), { key: "ArrowRight" });
+    expect(both).toHaveBeenCalledTimes(1);
   });
 });

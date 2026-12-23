@@ -5079,6 +5079,12 @@
       "description": "Called with the day under the pointer (or focus), for range previews."
     },
     {
+      "name": "onValueChange",
+      "type": "(date: Date) => void",
+      "required": false,
+      "description": "Same as `onChange`; matches the other form components."
+    },
+    {
       "name": "range",
       "type": "{ start: Date | null; end: Date | null; }",
       "required": false,
@@ -11607,6 +11613,12 @@
       "type": "(value: SliderValue) => void",
       "required": false,
       "description": "Called once the change is finished (pointer up, key press)."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: SliderValue) => void",
+      "required": false,
+      "description": "Same as `onChange`; matches the other form components."
     },
     {
       "name": "showSteps",

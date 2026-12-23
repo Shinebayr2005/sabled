@@ -91,6 +91,8 @@ export interface CalendarProps {
   value?: Date | null;
   defaultValue?: Date | null;
   onChange?: (date: Date) => void;
+  /** Same as `onChange`; matches the other form components. */
+  onValueChange?: (date: Date) => void;
   /** Earliest date that can be picked. */
   minValue?: Date;
   /** Latest date that can be picked. */
@@ -133,7 +135,8 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
     styles,
     value,
     defaultValue = null,
-    onChange,
+    onChange: onChangeOwn,
+    onValueChange,
     minValue,
     maxValue,
     isDateUnavailable,
@@ -149,6 +152,13 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
   },
   ref,
 ) {
+  const onChange =
+    onValueChange && onValueChange !== onChangeOwn
+      ? (d: Date) => {
+          onChangeOwn?.(d);
+          onValueChange(d);
+        }
+      : onChangeOwn;
   const [selected, setSelected] = useControllable<Date | null>(
     value,
     defaultValue,

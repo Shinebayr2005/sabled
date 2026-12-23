@@ -27,6 +27,8 @@ export interface SliderProps {
   defaultValue?: SliderValue;
   /** Called while dragging or stepping. */
   onChange?: (value: SliderValue) => void;
+  /** Same as `onChange`; matches the other form components. */
+  onValueChange?: (value: SliderValue) => void;
   /** Called once the change is finished (pointer up, key press). */
   onChangeEnd?: (value: SliderValue) => void;
   min?: number;
@@ -85,6 +87,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
     value,
     defaultValue,
     onChange,
+    onValueChange,
     onChangeEnd,
     min = 0,
     max = 100,
@@ -107,7 +110,10 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
   },
   ref,
 ) {
-  const [current, setCurrent] = useControllable<SliderValue>(value, defaultValue ?? min, onChange);
+  const [current, setCurrent] = useControllable<SliderValue>(value, defaultValue ?? min, (next) => {
+    onChange?.(next);
+    if (onChange !== onValueChange) onValueChange?.(next);
+  });
   const range = Array.isArray(current);
   const values: number[] = range ? current : [current];
   const trackRef = useRef<HTMLDivElement>(null);

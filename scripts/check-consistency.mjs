@@ -46,5 +46,13 @@ for (const [component, entries] of Object.entries(props)) {
     pairs++;
   }
 }
+// Every component with an uncontrolled value (defaultValue) also takes
+// onValueChange, the name agents and the other form components use. Controlled
+// building blocks such as FilterBar keep a required onChange only.
+for (const [component, entries] of Object.entries(props)) {
+  const names = new Set(entries.map(({ name }) => name));
+  if (names.has("defaultValue"))
+    assert(names.has("onValueChange"), component + " needs onValueChange");
+}
 assert.equal(initialOnly.size, 0, "Review obsolete initial-only exceptions");
 console.log(Object.keys(props).length, "prop tables,", pairs, "controlled pairs checked");
