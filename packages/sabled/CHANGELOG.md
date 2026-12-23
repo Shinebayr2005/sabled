@@ -1,5 +1,11 @@
 # sabled
 
+## 0.9.32
+
+### Patch Changes
+
+- 58e4284: Select shows a chosen value at medium weight, like Input, DatePicker and the other fields; the placeholder stays regular.
+
 ## 0.9.31
 
 ### Patch Changes
