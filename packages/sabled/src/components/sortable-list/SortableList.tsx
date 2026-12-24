@@ -148,10 +148,11 @@ function SortableListInner<T>(
     pointer.current.pressed = false;
     if (disabled || kb || typed.current || byPointer || !handle) return;
     pickUp(index, true);
-    requestAnimationFrame(() => {
-      handle.blur();
-      handle.focus();
-    });
+    // apart, or Chrome reports no change of focus to the screen reader
+    requestAnimationFrame(() => handle.blur());
+    setTimeout(() => {
+      if (document.activeElement === document.body) handle.focus();
+    }, 100);
   };
 
   const onKey = (index: number, e: React.KeyboardEvent) => {
