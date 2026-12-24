@@ -6,6 +6,7 @@ import React, { forwardRef, useId, useMemo, useRef } from "react";
 import { useFieldError } from "../form/context";
 import Portal from "../../utils/Portal";
 import { FormValue } from "../../utils/FormValue";
+import { announce } from "../../utils/announce";
 import { cx } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import { useDismiss } from "../../hooks/useDismiss";
@@ -311,6 +312,8 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
               onChange={(d) => {
                 setDate(d);
                 close(true);
+                // focus is back before the new value is: NVDA reads the old date there
+                announce(new Intl.DateTimeFormat(locale, formatOptions).format(d));
               }}
               minValue={minValue}
               maxValue={maxValue}

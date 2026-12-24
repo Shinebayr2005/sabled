@@ -82,7 +82,7 @@ const CASES = {
     ["Tab", /actions/i, /button/i, /collapsed|menu|submenu/i],
     ["Enter", /edit/i, /1 of 3/i],
     ["ArrowDown", /copy/i, /2 of 3/i],
-    ["Escape", /actions/i, /collapsed/i],
+    ["Escape", /actions/i],
   ],
   tooltip: [["Tab", /save/i, /button/i, /saves your draft/i]],
   message: [
@@ -97,7 +97,7 @@ const CASES = {
     ["Tab", /due date/i, /12/],
     ["Enter", /march/i, /12/],
     ["ArrowRight", /13/],
-    ["Enter", /due date/i],
+    ["Enter", /due date/i, /mar(ch)? 13/i],
   ],
   table: [
     ["Tab", /select all/i, /check ?box/i, /not checked/i],

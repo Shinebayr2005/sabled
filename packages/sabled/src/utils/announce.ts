@@ -9,13 +9,7 @@
 let host: HTMLElement | null = null;
 let region: HTMLElement | null = null;
 
-export function announce(content: HTMLElement | null) {
-  // title and description; the buttons are there to be found, not read out
-  const text = Array.from(content?.children ?? [])
-    .filter((el) => !el.querySelector("button, a"))
-    .map((el) => el.textContent)
-    .filter(Boolean)
-    .join(". ");
+export function announce(text: string) {
   if (!text) return;
   if (!host || !region) {
     host = document.createElement("div");
@@ -35,3 +29,11 @@ export function announce(content: HTMLElement | null) {
   setTimeout(() => to.append(line), 100);
   setTimeout(() => line.remove(), 5000);
 }
+
+/** A toast's title and description; its buttons are there to be found, not read out. */
+export const toastText = (content: HTMLElement | null) =>
+  Array.from(content?.children ?? [])
+    .filter((el) => !el.querySelector("button, a"))
+    .map((el) => el.textContent)
+    .filter(Boolean)
+    .join(". ");

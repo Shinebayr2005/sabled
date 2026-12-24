@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "../../styles/float.css";
 import "./styles.css";
-import { announce } from "../../utils/announce";
+import { announce, toastText } from "../../utils/announce";
 import { usePresence } from "../../hooks/usePresence";
 import React, { useEffect, useState, useRef } from "react";
 import { toLegacySize } from "../../utils/props";
@@ -75,7 +75,7 @@ export const MessageView: React.FC<MessageProps & { leaving?: boolean }> = ({
   const presence = usePresence(!isExiting);
   const contentRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (kind !== "error") announce(contentRef.current);
+    if (kind !== "error") announce(toastText(contentRef.current));
   }, [kind, text, description]);
   const [isPaused, setIsPaused] = useState(false);
   const timerRef = useRef<number | undefined>(undefined);

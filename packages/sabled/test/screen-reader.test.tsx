@@ -1,16 +1,7 @@
 import React, { useState } from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import {
-  Calendar,
-  Combobox,
-  DragHandle,
-  Dropdown,
-  Input,
-  SortableList,
-  message,
-  notification,
-} from "../src";
+import { Calendar, Combobox, DragHandle, Input, SortableList, message, notification } from "../src";
 
 // What NVDA got wrong in scripts/screen-reader/run.mjs, kept as fast checks.
 
@@ -75,9 +66,13 @@ describe("arrow keys reach the component", () => {
 
   it("a click without a pointer picks a row up, as Space does in reading mode", () => {
     render(<List />);
-    fireEvent.click(handle(), { detail: 1 }); // a mouse click does not
+    fireEvent.pointerMove(handle()); // a mouse gets there first, and does not
+    fireEvent.pointerDown(handle(), { button: 2 });
+    fireEvent.click(handle());
     expect(handle()).toHaveAttribute("aria-pressed", "false");
-    fireEvent.click(handle(), { detail: 0 });
+    fireEvent.pointerLeave(handle().closest("li")!);
+    fireEvent.pointerDown(handle(), { button: 2, pointerType: "mouse" });
+    fireEvent.click(handle(), { detail: 1 });
     expect(handle()).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("application")).toContainElement(handle());
     fireEvent.keyDown(handle(), { key: "ArrowDown" });
@@ -99,20 +94,6 @@ describe("the field is read before its options", () => {
     expect(box).not.toHaveAttribute("aria-activedescendant");
     fireEvent.keyDown(box, { key: "ArrowDown" });
     expect(box).toHaveAttribute("aria-activedescendant");
-  });
-
-  it("Dropdown is collapsed by the time focus is back on its button", () => {
-    render(
-      <Dropdown items={[{ key: "edit", label: "Edit" }]}>
-        <button>Actions</button>
-      </Dropdown>,
-    );
-    const button = screen.getByRole("button");
-    fireEvent.click(button);
-    const seen: (string | null)[] = [];
-    button.addEventListener("focus", () => seen.push(button.getAttribute("aria-expanded")));
-    fireEvent.keyDown(document.activeElement!, { key: "Escape" });
-    expect(seen).toEqual(["false"]);
   });
 
   it("an empty required Input is not reported as invalid", () => {

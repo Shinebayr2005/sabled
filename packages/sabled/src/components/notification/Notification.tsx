@@ -2,7 +2,7 @@ import "../../styles/base.css";
 import "../../styles/motion.css";
 import "./styles.css";
 import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { announce } from "../../utils/announce";
+import { announce, toastText } from "../../utils/announce";
 import { cx } from "../../utils/cx";
 import { mountInHost } from "../../utils/host";
 
@@ -241,7 +241,7 @@ const Card = ({ item }: { item: Item }) => {
   const type = item.type ?? "info";
   const content = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (type !== "error") announce(content.current);
+    if (type !== "error") announce(toastText(content.current));
   }, [type, item.version]);
   const left = item.placement?.endsWith("left");
   const centered = item.placement === "top" || item.placement === "bottom";

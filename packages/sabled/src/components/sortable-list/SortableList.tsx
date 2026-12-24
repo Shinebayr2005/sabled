@@ -130,6 +130,7 @@ function SortableListInner<T>(
 
   // a <button> handle also clicks when the Space that dropped the row comes up
   const typed = useRef(false);
+  const pointer = useRef({ over: false, pressed: false });
   const pickUp = (index: number, reading = false) => {
     setKb({ from: index, at: index, reading });
     setAnnounce(
@@ -137,12 +138,15 @@ function SortableListInner<T>(
     );
   };
 
-  // A screen reader in reading mode turns Space into a click without a pointer
-  // and keeps the arrow keys. The row is then an "application" while held, and
+  // A screen reader in reading mode turns Space into a click and keeps the arrow
+  // keys. Its click may come with a press but never with a pointer that moved
+  // there, which a mouse or a finger always does. The row is then an "application" while held, and
   // focusing the handle again makes the screen reader hand the keys over.
   const onHandleClick = (index: number, e: React.MouseEvent) => {
     const handle = (e.target as Element).closest<HTMLElement>("[data-sortable-handle]");
-    if (disabled || kb || typed.current || e.detail !== 0 || !handle) return;
+    const byPointer = pointer.current.pressed;
+    pointer.current.pressed = false;
+    if (disabled || kb || typed.current || byPointer || !handle) return;
     pickUp(index, true);
     requestAnimationFrame(() => {
       handle.blur();
@@ -221,6 +225,11 @@ function SortableListInner<T>(
               key={getKey(item)}
               role={kb?.reading && kb.from === index ? "application" : undefined}
               onClick={(e) => onHandleClick(index, e)}
+              onPointerMove={() => (pointer.current.over = true)}
+              onPointerLeave={() => (pointer.current.over = false)}
+              onPointerDownCapture={(e) =>
+                (pointer.current.pressed = pointer.current.over || e.pointerType === "touch")
+              }
               onKeyDownCapture={() => (typed.current = true)}
               onKeyUp={() => setTimeout(() => (typed.current = false))}
               data-dragging={dragging || undefined}

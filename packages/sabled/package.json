@@ -244,7 +244,7 @@
       "name": "notification() only",
       "path": "dist/esm/index.js",
       "import": "{ notification }",
-      "limit": "6.15 kB"
+      "limit": "6.2 kB"
     },
     {
       "name": "NumberInput only",
@@ -280,7 +280,7 @@
       "name": "DatePicker only",
       "path": "dist/esm/index.js",
       "import": "{ DatePicker }",
-      "limit": "9.55 kB"
+      "limit": "9.65 kB"
     },
     {
       "name": "Steps only",
