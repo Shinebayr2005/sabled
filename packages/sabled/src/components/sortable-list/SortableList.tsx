@@ -140,19 +140,15 @@ function SortableListInner<T>(
 
   // A screen reader in reading mode turns Space into a click and keeps the arrow
   // keys. Its click may come with a press but never with a pointer that moved
-  // there, which a mouse or a finger always does. The row is then an "application" while held, and
-  // focusing the handle again makes the screen reader hand the keys over.
+  // there, which a mouse or a finger always does. The row is then moved from a
+  // new, unseen "application" element: focus there makes NVDA hand the keys
+  // over, which it does not in Chrome when an element that was there changes role.
   const onHandleClick = (index: number, e: React.MouseEvent) => {
     const handle = (e.target as Element).closest<HTMLElement>("[data-sortable-handle]");
     const byPointer = pointer.current.pressed;
     pointer.current.pressed = false;
     if (disabled || kb || typed.current || byPointer || !handle) return;
     pickUp(index, true);
-    // apart, or Chrome reports no change of focus to the screen reader
-    requestAnimationFrame(() => handle.blur());
-    setTimeout(() => {
-      if (document.activeElement === document.body) handle.focus();
-    }, 100);
   };
 
   const onKey = (index: number, e: React.KeyboardEvent) => {
@@ -176,13 +172,13 @@ function SortableListInner<T>(
       const at = Math.max(0, Math.min(n - 1, kb.at + step));
       setKb({ ...kb, at });
       setAnnounce(`${label(kb.from)}, position ${at + 1} of ${n}.`);
-      requestAnimationFrame(() => focusHandle(kb.from));
+      if (!kb.reading) requestAnimationFrame(() => focusHandle(kb.from));
     } else if (e.key === "Home" || e.key === "End") {
       e.preventDefault();
       const at = e.key === "Home" ? 0 : n - 1;
       setKb({ ...kb, at });
       setAnnounce(`${label(kb.from)}, position ${at + 1} of ${n}.`);
-      requestAnimationFrame(() => focusHandle(kb.from));
+      if (!kb.reading) requestAnimationFrame(() => focusHandle(kb.from));
     } else if (e.key === " " || e.key === "Enter") {
       e.preventDefault();
       if (kb.at !== kb.from) onReorder(move(items, kb.from, kb.at));
@@ -194,6 +190,7 @@ function SortableListInner<T>(
       if (e.key === "Escape") e.preventDefault();
       setAnnounce(`Move cancelled. ${label(kb.from)} is back at position ${kb.from + 1}.`);
       setKb(null);
+      if (kb.reading && e.key === "Escape") requestAnimationFrame(() => focusHandle(kb.from));
     }
   };
 
@@ -224,7 +221,6 @@ function SortableListInner<T>(
             // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
             <li
               key={getKey(item)}
-              role={kb?.reading && kb.from === index ? "application" : undefined}
               onClick={(e) => onHandleClick(index, e)}
               onPointerMove={() => (pointer.current.over = true)}
               onPointerLeave={() => (pointer.current.over = false)}
@@ -266,6 +262,19 @@ function SortableListInner<T>(
           );
         })}
       </ul>
+      {kb?.reading && (
+        // an application takes keys; the rule counts it as static content
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
+        <span
+          ref={(el) => el?.focus({ preventScroll: true })}
+          role="application"
+          aria-label={label(kb.from)}
+          tabIndex={-1}
+          className="sr-only"
+          onKeyDown={(e) => onKey(kb.from, e)}
+          onBlur={() => setKb(null)}
+        />
+      )}
       <span id={`${id}-help`} className="sr-only">
         Press Space to pick up, arrow keys to move, Space to drop, Escape to cancel.
       </span>

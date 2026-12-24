@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Calendar, Combobox, DragHandle, Input, SortableList, message, notification } from "../src";
 
@@ -64,7 +64,7 @@ describe("arrow keys reach the component", () => {
   };
   const handle = () => screen.getByRole("button", { name: "Move Design" });
 
-  it("a click without a pointer picks a row up, as Space does in reading mode", () => {
+  it("a click without a pointer picks a row up, as Space does in reading mode", async () => {
     render(<List />);
     fireEvent.pointerMove(handle()); // a mouse gets there first, and does not
     fireEvent.pointerDown(handle(), { button: 2 });
@@ -74,13 +74,27 @@ describe("arrow keys reach the component", () => {
     fireEvent.pointerDown(handle(), { button: 2, pointerType: "mouse" });
     fireEvent.click(handle(), { detail: 1 });
     expect(handle()).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByRole("application")).toContainElement(handle());
-    fireEvent.keyDown(handle(), { key: "ArrowDown" });
-    fireEvent.keyDown(handle(), { key: " " });
+    const mover = screen.getByRole("application", { name: "Design" });
+    expect(mover).toHaveFocus();
+    fireEvent.keyDown(mover, { key: "ArrowDown" });
+    expect(mover).toHaveFocus();
+    fireEvent.keyDown(mover, { key: " " });
     expect(screen.getByRole("status")).toHaveTextContent("Design dropped at position 2 of 3.");
     expect(screen.queryByRole("application")).toBeNull();
-    // the click some browsers send when that Space comes up must not lift it again
-    fireEvent.click(handle(), { detail: 0 });
+    await waitFor(() => expect(handle()).toHaveFocus());
+
+    fireEvent.click(handle());
+    fireEvent.keyDown(screen.getByRole("application"), { key: "Escape" });
+    await waitFor(() => expect(handle()).toHaveFocus());
+    expect(handle()).toHaveAttribute("aria-pressed", "false");
+  });
+
+  it("the click a <button> handle sends when Space comes up does not lift the row again", () => {
+    render(<List />);
+    fireEvent.keyDown(handle(), { key: " " });
+    fireEvent.click(handle());
+    fireEvent.keyDown(handle(), { key: " " });
+    fireEvent.click(handle());
     expect(handle()).toHaveAttribute("aria-pressed", "false");
   });
 });
