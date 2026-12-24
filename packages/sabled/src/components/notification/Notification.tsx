@@ -2,6 +2,7 @@ import "../../styles/base.css";
 import "../../styles/motion.css";
 import "./styles.css";
 import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { announce } from "../../utils/announce";
 import { cx } from "../../utils/cx";
 import { mountInHost } from "../../utils/host";
 
@@ -238,6 +239,10 @@ const Card = ({ item }: { item: Item }) => {
   }, [item.exiting, item.key]);
 
   const type = item.type ?? "info";
+  const content = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (type !== "error") announce(content.current);
+  }, [type, item.version]);
   const left = item.placement?.endsWith("left");
   const centered = item.placement === "top" || item.placement === "bottom";
 
@@ -245,6 +250,8 @@ const Card = ({ item }: { item: Item }) => {
     <div
       ref={ref}
       role={type === "error" ? "alert" : "status"}
+      // errors are alerts, read as they appear; the rest goes through announce()
+      aria-live={type === "error" ? undefined : "off"}
       data-exiting={item.exiting || undefined}
       data-from={centered ? (item.placement === "top" ? "top" : "bottom") : left ? "left" : "right"}
       onMouseEnter={() => setPaused(true)}
@@ -276,7 +283,11 @@ const Card = ({ item }: { item: Item }) => {
           )}
         </span>
       )}
-      <div className={cx("min-w-0 flex-1", item.classNames?.content)} style={item.styles?.content}>
+      <div
+        ref={content}
+        className={cx("min-w-0 flex-1", item.classNames?.content)}
+        style={item.styles?.content}
+      >
         <div
           className={cx("font-semibold leading-5", item.classNames?.title)}
           style={item.styles?.title}

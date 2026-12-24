@@ -93,7 +93,8 @@ function PeriodGrid({ mode, value, onPick, minValue, maxValue, locale }: GridPro
   const nav =
     "sb-press sb-press-sm inline-flex size-8 items-center justify-center rounded-lg text-default-600 hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus";
   return (
-    <div className="w-64 p-3">
+    // like Calendar: screen readers leave the arrow keys to the grid
+    <div role="application" aria-label={mode === "month" ? "Months" : "Years"} className="w-64 p-3">
       <div className="mb-2 flex items-center justify-between">
         <button
           type="button"

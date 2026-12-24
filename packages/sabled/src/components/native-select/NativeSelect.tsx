@@ -111,7 +111,7 @@ const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
             name={name}
             disabled={disabled}
             required={required}
-            aria-invalid={invalid || undefined}
+            aria-invalid={invalid || (required ? false : undefined)}
 
             onChange={(e) => {
               field.clear();

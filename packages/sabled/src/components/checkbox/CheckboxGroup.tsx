@@ -1,4 +1,5 @@
 import "../../styles/base.css";
+import "../../styles/required.css";
 import "./styles.css";
 import React, { forwardRef, useId } from "react";
 import { useFieldError } from "../form/context";
@@ -111,7 +112,7 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function Ch
             className={cx(
               "text-sm font-medium",
               isInvalid ? "text-danger-600" : "text-default-700",
-              isRequired && "after:ms-1 after:text-danger-500 after:content-['*']",
+              isRequired && "sb-required",
               classNames?.label,
             )}
             style={styles?.label}

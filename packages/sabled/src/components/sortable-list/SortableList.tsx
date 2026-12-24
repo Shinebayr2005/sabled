@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "../../styles/motion.css";
 import "./styles.css";
-import React, { forwardRef, useId, useState } from "react";
+import React, { forwardRef, useId, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
 
 export interface SortableHandleProps {
@@ -75,7 +75,7 @@ function SortableListInner<T>(
   const id = useId();
   const [announce, setAnnounce] = useState("");
   // keyboard: index of the grabbed item and its current position
-  const [kb, setKb] = useState<{ from: number; at: number } | null>(null);
+  const [kb, setKb] = useState<{ from: number; at: number; reading?: boolean } | null>(null);
   // pointer drag
   const [drag, setDrag] = useState<{ from: number; at: number; dy: number; h: number } | null>(
     null,
@@ -128,16 +128,35 @@ function SortableListInner<T>(
     target.addEventListener("pointercancel", onUp);
   };
 
-  const onKey = (index: number) => (e: React.KeyboardEvent) => {
+  // a <button> handle also clicks when the Space that dropped the row comes up
+  const typed = useRef(false);
+  const pickUp = (index: number, reading = false) => {
+    setKb({ from: index, at: index, reading });
+    setAnnounce(
+      `Picked up ${label(index)}. Position ${index + 1} of ${items.length}. Use the arrow keys to move, Space to drop, Escape to cancel.`,
+    );
+  };
+
+  // A screen reader in reading mode turns Space into a click without a pointer
+  // and keeps the arrow keys. The row is then an "application" while held, and
+  // focusing the handle again makes the screen reader hand the keys over.
+  const onHandleClick = (index: number, e: React.MouseEvent) => {
+    const handle = (e.target as Element).closest<HTMLElement>("[data-sortable-handle]");
+    if (disabled || kb || typed.current || e.detail !== 0 || !handle) return;
+    pickUp(index, true);
+    requestAnimationFrame(() => {
+      handle.blur();
+      handle.focus();
+    });
+  };
+
+  const onKey = (index: number, e: React.KeyboardEvent) => {
     if (disabled) return;
     const n = items.length;
     if (!kb) {
       if (e.key === " " || e.key === "Enter") {
         e.preventDefault();
-        setKb({ from: index, at: index });
-        setAnnounce(
-          `Picked up ${label(index)}. Position ${index + 1} of ${n}. Use the arrow keys to move, Space to drop, Escape to cancel.`,
-        );
+        pickUp(index);
       }
       return;
     }
@@ -196,8 +215,14 @@ function SortableListInner<T>(
           const index = items.indexOf(item);
           const dragging = drag?.from === index || kb?.from === index;
           return (
+            // the handle inside is the control; this only catches its click
+            // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
             <li
               key={getKey(item)}
+              role={kb?.reading && kb.from === index ? "application" : undefined}
+              onClick={(e) => onHandleClick(index, e)}
+              onKeyDownCapture={() => (typed.current = true)}
+              onKeyUp={() => setTimeout(() => (typed.current = false))}
               data-dragging={dragging || undefined}
               className={cx("relative", dragging && "sb-drag z-10 rounded-lg", classNames?.item)}
               style={{
@@ -219,7 +244,7 @@ function SortableListInner<T>(
                   "aria-pressed": kb?.from === index,
                   "aria-describedby": `${id}-help`,
                   onPointerDown: startPointer(index),
-                  onKeyDown: onKey(index),
+                  onKeyDown: (e) => onKey(index, e),
                   style: {
                     touchAction: "none",
                     cursor: disabled ? undefined : drag ? "grabbing" : "grab",

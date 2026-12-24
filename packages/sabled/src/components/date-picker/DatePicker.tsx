@@ -1,4 +1,5 @@
 import "../../styles/base.css";
+import "../../styles/required.css";
 import "../../styles/float.css";
 import "./styles.css";
 import React, { forwardRef, useId, useMemo, useRef } from "react";
@@ -174,7 +175,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
             "mb-1.5 block font-medium",
             s.label,
             isInvalid ? "text-danger-600" : "text-default-700",
-            isRequired && "after:ms-1 after:text-danger-500 after:content-['*']",
+            isRequired && "sb-required",
             classNames?.label,
           )}
           style={styles?.label}

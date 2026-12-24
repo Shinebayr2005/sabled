@@ -288,7 +288,8 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
   return (
     <div
       ref={ref}
-      role="group"
+      // arrow keys belong to the grid: NVDA and JAWS keep them for reading otherwise
+      role="application"
       aria-label={ariaLabel ?? monthLabel}
       className={cx(
         "sb inline-flex w-[17.5rem] flex-col gap-2 text-small",

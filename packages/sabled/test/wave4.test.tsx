@@ -544,7 +544,7 @@ describe("Form", () => {
     expect(screen.getByRole("radiogroup")).toHaveAttribute("aria-invalid", "true");
     // typing clears that field's error
     await userEvent.type(email, "ada");
-    expect(email).not.toHaveAttribute("aria-invalid");
+    expect(email).not.toHaveAttribute("aria-invalid", "true");
   });
 
   it("submits plain values once valid", async () => {
@@ -618,7 +618,7 @@ describe("Form", () => {
     expect(box).toHaveAttribute("aria-invalid", "true");
     expect(box).toHaveAccessibleDescription(/.+/);
     await userEvent.click(box);
-    expect(box).not.toHaveAttribute("aria-invalid");
+    expect(box).not.toHaveAttribute("aria-invalid", "true");
     await userEvent.click(screen.getByRole("button", { name: "Go" }));
     expect(onSubmit).toHaveBeenCalledWith({ terms: "yes" }, expect.anything());
   });

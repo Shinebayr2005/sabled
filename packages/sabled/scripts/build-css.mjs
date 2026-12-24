@@ -16,6 +16,7 @@ const files = [
   join(src, "styles", "chart.css"),
   join(src, "styles", "float.css"),
   join(src, "styles", "motion.css"),
+  join(src, "styles", "required.css"),
   join(src, "styles", "shake.css"),
   ...readdirSync(join(src, "components"))
     .sort()

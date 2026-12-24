@@ -1,5 +1,6 @@
 import { describedBy } from "../../utils/describedBy";
 import "../../styles/base.css";
+import "../../styles/required.css";
 import "../../styles/field-focus.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useId, useRef, useState } from "react";
@@ -281,7 +282,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
               "mb-1.5 block font-medium",
               s.label,
               isInvalid ? "text-danger-600" : "text-default-700",
-              isRequired && "after:ms-1 after:text-danger-500 after:content-['*']",
+              isRequired && "sb-required",
               classNames?.label,
             )}
             style={styles?.label}

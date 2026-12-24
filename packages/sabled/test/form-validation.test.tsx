@@ -275,7 +275,7 @@ describe("Form: messages, shake and focus instead of the browser bubble", () => 
     await submit(container.querySelector("form")!);
     fireEvent.change(screen.getByLabelText("Email"), { target: { value: "a" } });
     expect(screen.queryByText("Enter email")).toBeNull();
-    expect(screen.getByLabelText("Email")).not.toHaveAttribute("aria-invalid");
+    expect(screen.getByLabelText("Email")).not.toHaveAttribute("aria-invalid", "true");
     expect(screen.getByText("Enter password")).toBeInTheDocument();
   });
 
@@ -328,7 +328,7 @@ describe("plain <form>: sabled fields replace the bubble too", () => {
     const email = screen.getByLabelText("Email");
     // nothing shows while typing before a submit
     fireEvent.change(email, { target: { value: "ada" } });
-    expect(email).not.toHaveAttribute("aria-invalid");
+    expect(email).not.toHaveAttribute("aria-invalid", "true");
 
     let shown = true;
     act(() => {

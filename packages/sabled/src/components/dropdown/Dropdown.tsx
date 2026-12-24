@@ -131,10 +131,12 @@ const Dropdown: React.FC<DropdownProps> = ({
   const [focusOn, setFocusOn] = useState<"first" | "last" | null>(null);
 
   const focusKey = (key: string | undefined) => key && itemRefs.current.get(key)?.focus();
-  const focusTrigger = () =>
-    triggerRef.current
-      ?.querySelector<HTMLElement>("button, a[href], [tabindex]")
-      ?.focus({ preventScroll: true });
+  const focusTrigger = () => {
+    const trigger = triggerRef.current?.querySelector<HTMLElement>("button, a[href], [tabindex]");
+    // focus moves before React renders; a screen reader would say "expanded"
+    if (trigger?.hasAttribute("aria-expanded")) trigger.setAttribute("aria-expanded", "false");
+    trigger?.focus({ preventScroll: true });
+  };
   const close = (refocus: boolean) => {
     setOpen(false);
     if (refocus) focusTrigger();

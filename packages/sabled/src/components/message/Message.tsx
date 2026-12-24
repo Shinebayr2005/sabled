@@ -1,6 +1,7 @@
 import "../../styles/base.css";
 import "../../styles/float.css";
 import "./styles.css";
+import { announce } from "../../utils/announce";
 import { usePresence } from "../../hooks/usePresence";
 import React, { useEffect, useState, useRef } from "react";
 import { toLegacySize } from "../../utils/props";
@@ -72,6 +73,10 @@ export const MessageView: React.FC<MessageProps & { leaving?: boolean }> = ({
   const [closed, setClosed] = useState(false);
   const isExiting = closed || leaving;
   const presence = usePresence(!isExiting);
+  const contentRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (kind !== "error") announce(contentRef.current);
+  }, [kind, text, description]);
   const [isPaused, setIsPaused] = useState(false);
   const timerRef = useRef<number | undefined>(undefined);
   const startTimeRef = useRef<number | undefined>(undefined);
@@ -403,7 +408,8 @@ export const MessageView: React.FC<MessageProps & { leaving?: boolean }> = ({
       onKeyDown={handleKeyDown}
       tabIndex={closable ? 0 : -1}
       role={kind === "error" ? "alert" : "status"}
-      aria-live={kind === "error" ? "assertive" : "polite"}
+      // errors are alerts, read as they appear; the rest goes through announce()
+      aria-live={kind === "error" ? "assertive" : "off"}
       aria-atomic="true"
       aria-labelledby={text ? `message-title-${id}` : undefined}
       aria-describedby={description ? `message-desc-${id}` : undefined}
@@ -427,7 +433,7 @@ export const MessageView: React.FC<MessageProps & { leaving?: boolean }> = ({
       <div className={`flex justify-between ${description ? "items-start" : "items-center"}`}>
         <div className={`flex flex-1 min-w-0 ${description ? "items-start" : "items-center"}`}>
           {getTypeIcon()}
-          <div className="flex flex-col flex-1 min-w-0">
+          <div ref={contentRef} className="flex flex-col flex-1 min-w-0">
             {text && (
               <div
                 id={`message-title-${id}`}

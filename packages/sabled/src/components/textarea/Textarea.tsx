@@ -1,5 +1,6 @@
 import { describedBy } from "../../utils/describedBy";
 import "../../styles/base.css";
+import "../../styles/required.css";
 import "../../styles/shake.css";
 import "../field-base/styles.css";
 import "./styles.css";
@@ -218,7 +219,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     block font-medium mb-1.5
     ${sizeClasses[size].label}
     ${isInvalid ? "text-danger-600" : "text-default-700"}
-    ${isRequired ? "after:content-['*'] after:text-danger-500 after:ms-1" : ""}
+    ${isRequired ? "sb-required" : ""}
   `
       .replace(/\s+/g, " ")
       .trim();
@@ -244,7 +245,8 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
             id={textareaId}
             value={currentValue}
             onChange={handleChange}
-            aria-invalid={isInvalid || undefined}
+            // Firefox calls an empty required field invalid unless told otherwise
+            aria-invalid={isInvalid || (isRequired ? false : undefined)}
             disabled={isDisabled}
             readOnly={isReadOnly}
             required={isRequired}

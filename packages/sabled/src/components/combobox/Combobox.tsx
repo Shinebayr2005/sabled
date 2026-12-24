@@ -125,6 +125,8 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
     const [query, setQuery] = useState("");
     const [cursor, setActive] = useState(-1);
     const [focused, setFocused] = useState(false);
+    // opened by focus alone: a screen reader first says the field, not an option
+    const [quiet, setQuiet] = useState(false);
     const input = useRef<HTMLInputElement>(null);
     const box = useRef<HTMLDivElement>(null);
     useImperativeHandle(ref, () => input.current!, []);
@@ -234,7 +236,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
             aria-expanded={expanded}
             aria-controls={expanded ? listId : undefined}
             aria-autocomplete="list"
-            aria-activedescendant={activeOption ? optionId(listId, active) : undefined}
+            aria-activedescendant={activeOption && !quiet ? optionId(listId, active) : undefined}
             aria-invalid={invalid || undefined}
             aria-required={required || undefined}
             autoComplete="off"
@@ -246,6 +248,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
               setTextState(e.target.value);
               setQuery(e.target.value);
               setActive(-1);
+              setQuiet(false);
               if (!open) {
                 setOpenState(true);
                 onOpenChange?.(true);
@@ -254,7 +257,10 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
             onFocus={(e) => {
               onFocus?.(e);
               setFocused(true);
-              if (openOnFocus && !readOnly) setOpen(true);
+              if (openOnFocus && !readOnly) {
+                setQuiet(true);
+                setOpen(true);
+              }
             }}
             onBlur={(e) => {
               onBlur?.(e);
@@ -265,6 +271,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
             onKeyDown={(e) => {
               onKeyDown?.(e);
               if (e.defaultPrevented || readOnly || disabled || e.nativeEvent.isComposing) return;
+              if (e.key.startsWith("Arrow")) setQuiet(false);
               if (e.key === "ArrowDown") {
                 e.preventDefault();
                 if (!open) setOpen(true);

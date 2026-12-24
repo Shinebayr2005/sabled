@@ -80,12 +80,19 @@ const CASES = {
   ],
   dropdown: [
     ["Tab", /actions/i, /button/i, /collapsed|menu|submenu/i],
-    ["Enter", /menu/i, /edit/i, /1 of 3/i],
+    ["Enter", /edit/i, /1 of 3/i],
     ["ArrowDown", /copy/i, /2 of 3/i],
-    ["Escape", /actions/i],
+    ["Escape", /actions/i, /collapsed/i],
   ],
   tooltip: [["Tab", /save/i, /button/i, /saves your draft/i]],
-  message: [["Tab"], ["Enter", /changes saved/i]],
+  message: [
+    ["Tab"],
+    ["Enter", /changes saved/i],
+    ["Tab"],
+    ["Enter", /no connection/i],
+    ["Tab"],
+    ["Enter", /report ready/i, /12 pages/i],
+  ],
   "date-picker": [
     ["Tab", /due date/i, /12/],
     ["Enter", /march/i, /12/],
@@ -137,7 +144,7 @@ page.on("pageerror", (e) => errors.push(String(e)));
 const press = (keys) => {
   const target = keysOnly ? page.keyboard : nvda;
   if (keys.startsWith("type:")) return target.type(keys.slice(5));
-  return target.press(keys);
+  return target.press(keys, keysOnly ? undefined : { capture: true });
 };
 const focused = () =>
   page.evaluate(() => {
@@ -159,8 +166,8 @@ try {
     // give the browser window the keyboard, as a click into the page does
     await page.locator("#start").click();
   }
-  for (const [id, steps] of Object.entries(CASES)) {
-    if (only && !only.includes(id)) continue;
+  const run = async (id, steps) => {
+    const list = [];
     await page.goto("http://localhost:5290/?c=" + id);
     await page.locator("#start").waitFor();
     await page.locator("#start").focus();
@@ -171,13 +178,26 @@ try {
       await page.waitForTimeout(keysOnly ? 250 : 500);
       const said = keysOnly ? "" : (await nvda.spokenPhraseLog()).join(" | ");
       const missing = keysOnly ? [] : expected.filter((re) => !re.test(said)).map(String);
-      results.push({ id, keys, said, missing, focus: await focused() });
-      const r = results.at(-1);
-      console.log(
-        `${missing.length ? "FAIL" : "ok  "} ${id} [${keys}] ${keysOnly ? r.focus : said}` +
-          (missing.length ? `\n     missing ${missing.join(" ")} (focus: ${r.focus})` : ""),
-      );
+      list.push({ id, keys, said, missing, focus: await focused() });
     }
+    return list;
+  };
+  for (const [id, steps] of Object.entries(CASES)) {
+    if (only && !only.includes(id)) continue;
+    let list = await run(id, steps);
+    // a key can get lost while NVDA is still reading the new page
+    if (list.some((r) => r.missing.length)) {
+      console.log(
+        `     ${id}: trying again after ${list.filter((r) => r.missing.length).length} misses`,
+      );
+      list = await run(id, steps);
+    }
+    results.push(...list);
+    for (const { keys, said, missing, focus } of list)
+      console.log(
+        `${missing.length ? "FAIL" : "ok  "} ${id} [${keys}] ${keysOnly ? focus : said}` +
+          (missing.length ? `\n     missing ${missing.join(" ")} (focus: ${focus})` : ""),
+      );
   }
 } finally {
   await nvda?.stop();

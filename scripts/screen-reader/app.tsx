@@ -25,6 +25,7 @@ import {
   Tabs,
   Tooltip,
   message,
+  notification,
 } from "sabled";
 
 // The twenty components of research/screen-reader-log.md, one at a time
@@ -131,7 +132,15 @@ const cases: Record<string, ReactNode> = {
       <Button>Save</Button>
     </Tooltip>
   ),
-  message: <Button onClick={() => message.success("Changes saved")}>Save</Button>,
+  message: (
+    <>
+      <Button onClick={() => message.success("Changes saved")}>Save</Button>
+      <Button onClick={() => message.error("No connection")}>Send</Button>
+      <Button onClick={() => notification.open({ title: "Report ready", description: "12 pages" })}>
+        Export
+      </Button>
+    </>
+  ),
   "date-picker": <DatePicker label="Due date" defaultValue={new Date(2026, 2, 12)} />,
   table: (
     <Table

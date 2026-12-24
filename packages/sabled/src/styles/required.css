@@ -1,0 +1,14 @@
+/* The star after a required field's label. The field itself says "required",
+   so the star gets an empty name where the browser can give it one. */
+@layer components {
+  .sb-required::after {
+    content: "*";
+    margin-inline-start: 0.25rem;
+    color: var(--color-danger-500);
+  }
+  @supports (content: "*" / "") {
+    .sb-required::after {
+      content: "*" / "";
+    }
+  }
+}

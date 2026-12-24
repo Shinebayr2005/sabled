@@ -166,7 +166,7 @@
       "name": "message() only",
       "path": "dist/esm/index.js",
       "import": "{ message }",
-      "limit": "9.5 kB"
+      "limit": "9.7 kB"
     },
     {
       "name": "Switch only",
@@ -244,7 +244,7 @@
       "name": "notification() only",
       "path": "dist/esm/index.js",
       "import": "{ notification }",
-      "limit": "5.95 kB"
+      "limit": "6.15 kB"
     },
     {
       "name": "NumberInput only",
