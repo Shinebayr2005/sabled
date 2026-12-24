@@ -192,7 +192,6 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 
     const inputClasses = `
     w-full
-    font-medium
     placeholder-default-500
     transition-[background-color,color] duration-150
     focus:outline-none

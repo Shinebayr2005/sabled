@@ -480,7 +480,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
 
   return (
     <div
-      className={`sb relative ${fullWidth ? "w-full" : "inline-block"} ${classNames?.base ?? ""}`}
+      className={`sb relative ${fullWidth ? "w-full" : ""} ${classNames?.base ?? ""}`}
       style={styles?.base}
       ref={selectRef}
     >
@@ -512,7 +512,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
           sb-field-focus ${variant === "underlined" ? "rounded-none" : "rounded-md"}
           transition-[opacity,transform] duration-150 hover:transition-[background-color,opacity,transform]
           ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}
-          ${fullWidth ? "w-full" : "min-w-48"}
+          ${fullWidth ? "w-full" : ""}
           flex items-center justify-between
           outline-none
           ${className}
@@ -526,7 +526,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
         {...(searchable ? {} : { ...comboProps, tabIndex: disabled ? -1 : 0 })}
       >
         <span
-          className={`flex-1 truncate ${displayValue ? "font-medium text-default-900" : "text-default-600"} ${classNames?.value ?? ""}`}
+          className={`flex-1 truncate ${displayValue ? "text-default-900" : "text-default-600"} ${classNames?.value ?? ""}`}
           style={styles?.value}
         >
           {loading ? (

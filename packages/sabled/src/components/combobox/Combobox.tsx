@@ -290,7 +290,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
               }
             }}
             className={cx(
-              "sb min-w-0 flex-1 bg-transparent font-medium text-foreground outline-none placeholder:text-default-500 disabled:cursor-not-allowed",
+              "sb min-w-0 flex-1 bg-transparent text-foreground outline-none placeholder:text-default-500 disabled:cursor-not-allowed",
               classNames?.input,
             )}
             {...props}

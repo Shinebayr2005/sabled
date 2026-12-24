@@ -238,7 +238,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
           </svg>
           <span
             id={valueId}
-            className={cx("truncate", text ? "font-medium text-foreground" : "text-default-600")}
+            className={cx("truncate", text ? "text-foreground" : "text-default-600")}
           >
             {text ?? placeholder}
           </span>

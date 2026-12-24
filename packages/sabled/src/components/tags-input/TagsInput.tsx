@@ -226,7 +226,7 @@ const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
               }
             }}
             className={cx(
-              "sb min-w-[6ch] flex-1 bg-transparent font-medium text-foreground outline-none placeholder:text-default-500",
+              "sb min-w-[6ch] flex-1 bg-transparent text-foreground outline-none placeholder:text-default-500",
               classNames?.input,
             )}
             {...props}

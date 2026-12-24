@@ -352,7 +352,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
               e.preventDefault();
             }}
             className={cx(
-              "sb min-w-0 flex-1 bg-transparent px-3 font-medium tabular-nums text-foreground outline-none placeholder:text-default-500",
+              "sb min-w-0 flex-1 bg-transparent px-3 tabular-nums text-foreground outline-none placeholder:text-default-500",
               classNames?.input,
             )}
             {...props}

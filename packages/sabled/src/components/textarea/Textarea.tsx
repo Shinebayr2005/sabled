@@ -200,7 +200,6 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 
     const textareaClasses = `
     w-full
-    font-medium
     placeholder-default-500
     transition-[color,background-color,border-color,box-shadow] duration-200
     focus:outline-none

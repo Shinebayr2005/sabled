@@ -5,6 +5,7 @@ import {
   Button,
   Calendar,
   Checkbox,
+  Input,
   DatePicker,
   Modal,
   Radio,
@@ -163,15 +164,22 @@ describe("onValueChange on every value component", () => {
   });
 });
 
-describe("field text weight", () => {
-  it("a chosen Select value is medium weight, like typed Input text", () => {
-    render(
-      <>
-        <Select aria-label="Fruit" options={options} defaultValue="a" />
-        <Select aria-label="Empty" options={options} placeholder="Pick" />
-      </>,
-    );
-    expect(screen.getByText("Apple").parentElement).toHaveClass("font-medium");
-    expect(screen.getByText("Pick")).not.toHaveClass("font-medium");
+describe("field text and width", () => {
+  const fields = (
+    <>
+      <Input aria-label="Input" defaultValue="a" />
+      <Select aria-label="Select" options={options} defaultValue="a" />
+      <Select aria-label="Native" native options={options} defaultValue="a" />
+    </>
+  );
+
+  it("entered values keep the inherited weight in every field", () => {
+    const { container } = render(fields);
+    expect(container.querySelectorAll(".font-medium")).toHaveLength(0);
+  });
+
+  it("Select is a block that fills its row, like Input", () => {
+    const { container } = render(fields);
+    for (const field of container.children) expect(field).not.toHaveClass("inline-block");
   });
 });

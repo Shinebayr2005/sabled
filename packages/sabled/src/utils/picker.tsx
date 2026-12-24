@@ -162,7 +162,7 @@ export function PickerField({
             }
           }}
           className={cx(
-            "sb flex h-full min-h-[inherit] w-full min-w-0 items-center gap-2 bg-transparent ps-3 pe-16 text-start font-medium outline-none disabled:cursor-not-allowed",
+            "sb flex h-full min-h-[inherit] w-full min-w-0 items-center gap-2 bg-transparent ps-3 pe-16 text-start outline-none disabled:cursor-not-allowed",
             classNames?.trigger,
           )}
           style={styles?.trigger}

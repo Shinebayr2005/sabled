@@ -224,7 +224,7 @@ const Mentions = forwardRef<HTMLTextAreaElement, MentionsProps>(
               }
             }}
             className={cx(
-              "sb min-w-0 flex-1 resize-y bg-transparent font-medium text-foreground outline-none placeholder:text-default-500 disabled:cursor-not-allowed",
+              "sb min-w-0 flex-1 resize-y bg-transparent text-foreground outline-none placeholder:text-default-500 disabled:cursor-not-allowed",
               classNames?.textarea,
             )}
             {...props}

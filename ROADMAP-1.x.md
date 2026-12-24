@@ -198,8 +198,6 @@
 ### 0.9.x-д шийдээд 1.x-д үлдээсэн өөрчлөлт (API freeze-ийн улмаас)
 
 - **className merge.** Sabled-ийн тавьдаг utility-тай ижил property-ийн хэрэглэгчийн класс (`rounded-full` ба `rounded-md`) Tailwind-ийн дарааллаар шийдэгддэг. Компонент бүрийн root className-д жижиг merge хийж хэрэглэгчийн классыг ялуулах ([0.9.29-review](research/0.9.29-review.md)).
-- **Select-ийн өргөн.** Input шиг блок өргөнтэй болгож, `min-w-48`-ийн үхмэл классыг цэвэрлэх ([0.9.32-design](research/0.9.32-design.md)).
-- **Талбарын бичгийн жин.** Бүх талбарын утгыг HeroUI, antd, Mantine шиг 400 болгох эсэх; visual baseline шинэчлэлтэй хамт.
 - **Дутуу боломж.** antd, Mantine-д байгаад Sabled-д байхгүй prop бүр шалтгаантайгаа [prop-comparison](research/prop-comparison.md)-ийн "Missing" хэсэгт: Slider босоо, Table-ийн дэлгэгддэг мөр ба дүнгийн мөр, Select-ийн `open` ба сонгосон утгын загвар, Tabs-ийн нэмэх/хаах товч, Pagination-ий холбоос, Upload-ийн хавтас гэх мэт.
 
 ---
