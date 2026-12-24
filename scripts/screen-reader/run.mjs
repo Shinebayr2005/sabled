@@ -1,0 +1,192 @@
+// Presses the keys of research/screen-reader-log.md with NVDA running and
+// checks what it says. Needs Windows, a build, and Guidepup, which is not a
+// dependency of this repository (.github/workflows/screen-reader.yml):
+//
+//   npm i --no-save @guidepup/guidepup && npx @guidepup/setup setup && npx @guidepup/setup install
+//   node scripts/screen-reader/run.mjs [--browser=firefox] [--only=select]
+//
+// --keys-only presses the same keys without a screen reader, on any system,
+// and prints what has focus: enough to check the steps themselves.
+import { writeFileSync, mkdirSync } from "node:fs";
+import { resolve } from "node:path";
+import * as playwright from "@playwright/test";
+import { createServer } from "vite";
+
+const arg = (name) =>
+  process.argv.find((a) => a.startsWith("--" + name + "="))?.slice(name.length + 3);
+const keysOnly = process.argv.includes("--keys-only");
+const browserName = arg("browser") ?? "chromium";
+
+// [keys, what must be said]: every pattern has to match the speech of its step
+const CASES = {
+  button: [["Tab", /save/i, /button/i]],
+  input: [
+    ["Tab", /email/i, /edit/i],
+    ["type:abc"],
+    ["Tab"],
+    ["Shift+Tab", /email/i, /invalid/i, /enter an email address/i],
+  ],
+  select: [
+    ["Tab", /team size/i, /combo ?box/i, /collapsed/i],
+    ["ArrowDown", /expanded/i],
+    ["ArrowDown", /small/i],
+    ["ArrowDown", /medium/i],
+    ["Enter", /collapsed/i],
+    ["Shift+Tab"],
+    ["Tab", /team size/i, /medium/i],
+  ],
+  combobox: [
+    ["Tab", /size/i, /combo ?box/i],
+    ["type:l"],
+    ["ArrowDown", /large/i],
+    ["Enter"],
+    ["Shift+Tab"],
+    ["Tab", /large/i],
+  ],
+  checkbox: [
+    ["Tab", /accept terms/i, /check ?box/i, /not checked/i],
+    ["Space", /(?<!not )checked/i],
+  ],
+  radio: [
+    ["Tab", /plan/i, /free/i, /radio button/i, /1 of 3/i],
+    ["ArrowDown", /pro/i, /checked/i, /2 of 3/i],
+  ],
+  switch: [
+    ["Tab", /notifications/i, /switch/i, /off|not (checked|pressed)/i],
+    ["Space", /\bon\b|(?<!not )(checked|pressed)/i],
+  ],
+  slider: [
+    ["Tab", /volume/i, /slider/i, /40/],
+    ["ArrowRight", /41/],
+  ],
+  tabs: [
+    ["Tab", /profile/i, /tab/i, /selected/i, /1 of 3/i],
+    ["ArrowRight", /billing/i, /selected/i, /2 of 3/i],
+    ["Tab", /billing/i],
+  ],
+  accordion: [
+    ["Tab", /shipping/i, /button/i, /collapsed/i],
+    ["Enter", /expanded/i],
+  ],
+  modal: [
+    ["Tab", /open settings/i],
+    ["Enter", /settings/i, /dialog/i],
+    ["Escape", /open settings/i],
+  ],
+  drawer: [
+    ["Tab", /open settings/i],
+    ["Enter", /settings/i, /dialog/i],
+    ["Escape", /open settings/i],
+  ],
+  dropdown: [
+    ["Tab", /actions/i, /button/i, /collapsed|menu|submenu/i],
+    ["Enter", /menu/i, /edit/i, /1 of 3/i],
+    ["ArrowDown", /copy/i, /2 of 3/i],
+    ["Escape", /actions/i],
+  ],
+  tooltip: [["Tab", /save/i, /button/i, /saves your draft/i]],
+  message: [["Tab"], ["Enter", /changes saved/i]],
+  "date-picker": [
+    ["Tab", /due date/i, /12/],
+    ["Enter", /march/i, /12/],
+    ["ArrowRight", /13/],
+    ["Enter", /due date/i],
+  ],
+  table: [
+    ["Tab", /select all/i, /check ?box/i, /not checked/i],
+    ["Tab", /name/i, /button/i],
+    ["Enter", /ascending/i],
+    ["Tab", /check ?box/i, /ada|select/i],
+    ["Space", /(?<!not )(checked|selected)/i],
+  ],
+  pagination: [
+    ["Tab", /pagination/i, /navigation/i, /page/i],
+    ["Tab", /2/],
+    ["Enter", /current/i],
+  ],
+  form: [
+    ["Tab", /company/i, /required/i],
+    ["Tab", /send/i, /button/i],
+    ["Enter", /company/i, /edit/i, /invalid|required|fill/i],
+  ],
+  "sortable-list": [
+    ["Tab", /move design/i, /button/i],
+    ["Space", /picked up|grabbed|arrow/i],
+    ["ArrowDown", /2 of 3/i],
+    ["Space", /dropped|moved/i, /2 of 3/i],
+  ],
+};
+
+const { nvda } = keysOnly ? {} : (await import("@guidepup/guidepup")).default;
+const server = await createServer({
+  configFile: false,
+  root: resolve("scripts/screen-reader"),
+  server: { port: 5290, strictPort: true, fs: { allow: [resolve(".")] } },
+  esbuild: { jsx: "automatic" },
+  optimizeDeps: {
+    include: ["react", "react-dom/client", "react/jsx-runtime", "react/jsx-dev-runtime"],
+  },
+  logLevel: "warn",
+});
+await server.listen();
+const browser = await playwright[browserName].launch({ headless: keysOnly });
+const page = await browser.newPage();
+const errors = [];
+page.on("pageerror", (e) => errors.push(String(e)));
+
+const press = (keys) => {
+  const target = keysOnly ? page.keyboard : nvda;
+  if (keys.startsWith("type:")) return target.type(keys.slice(5));
+  return target.press(keys);
+};
+const focused = () =>
+  page.evaluate(() => {
+    const e = document.activeElement;
+    return [e.tagName, e.getAttribute("role"), e.getAttribute("aria-label"), e.textContent]
+      .filter(Boolean)
+      .join(" ")
+      .slice(0, 80);
+  });
+
+const results = [];
+const only = arg("only")?.split(",");
+try {
+  await page.goto("http://localhost:5290/");
+  await page.bringToFront();
+  if (!keysOnly) {
+    // report every phrase, not only the first after a key
+    await nvda.start({ capture: true });
+    // give the browser window the keyboard, as a click into the page does
+    await page.locator("#start").click();
+  }
+  for (const [id, steps] of Object.entries(CASES)) {
+    if (only && !only.includes(id)) continue;
+    await page.goto("http://localhost:5290/?c=" + id);
+    await page.locator("#start").waitFor();
+    await page.locator("#start").focus();
+    await page.waitForTimeout(keysOnly ? 50 : 1500);
+    for (const [keys, ...expected] of steps) {
+      await nvda?.clearSpokenPhraseLog();
+      await press(keys);
+      await page.waitForTimeout(keysOnly ? 250 : 500);
+      const said = keysOnly ? "" : (await nvda.spokenPhraseLog()).join(" | ");
+      const missing = keysOnly ? [] : expected.filter((re) => !re.test(said)).map(String);
+      results.push({ id, keys, said, missing, focus: await focused() });
+      const r = results.at(-1);
+      console.log(
+        `${missing.length ? "FAIL" : "ok  "} ${id} [${keys}] ${keysOnly ? r.focus : said}` +
+          (missing.length ? `\n     missing ${missing.join(" ")} (focus: ${r.focus})` : ""),
+      );
+    }
+  }
+} finally {
+  await nvda?.stop();
+  await browser.close();
+  await server.close();
+}
+mkdirSync("dist/screen-reader", { recursive: true });
+writeFileSync(`dist/screen-reader/nvda-${browserName}.json`, JSON.stringify(results, null, 2));
+const failed = results.filter((r) => r.missing.length);
+if (errors.length) console.error(errors.join("\n"));
+console.log(`${results.length - failed.length} of ${results.length} steps as expected`);
+process.exit(failed.length || errors.length ? 1 : 0);
