@@ -75,7 +75,9 @@ function SortableListInner<T>(
   const id = useId();
   const [announce, setAnnounce] = useState("");
   // keyboard: index of the grabbed item and its current position
-  const [kb, setKb] = useState<{ from: number; at: number; reading?: boolean } | null>(null);
+  const [held, setKb] = useState<{ from: number; at: number; reading?: boolean } | null>(null);
+  // the list can get shorter while an item is held
+  const kb = held && held.from < items.length && held.at < items.length ? held : null;
   // pointer drag
   const [drag, setDrag] = useState<{ from: number; at: number; dy: number; h: number } | null>(
     null,
@@ -213,8 +215,14 @@ function SortableListInner<T>(
         style={{ gap, ...styles?.base }}
         {...props}
       >
-        {order.map((item) => {
-          const index = items.indexOf(item);
+        {order.map((item, i) => {
+          // where the row stands in `items`: a held row is shown elsewhere
+          const index =
+            !kb || i === kb.at
+              ? (kb?.from ?? i)
+              : i < kb.at
+                ? i + +(i >= kb.from)
+                : i - +(i <= kb.from);
           const dragging = drag?.from === index || kb?.from === index;
           return (
             // the handle inside is the control; this only catches its click

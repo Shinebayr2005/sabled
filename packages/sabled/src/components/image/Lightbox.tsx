@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Portal from "../../utils/Portal";
 import { cx } from "../../utils/cx";
+import { finite } from "../../utils/finite";
 import { Icon } from "../../utils/icons";
 import { useFocusTrap } from "../../hooks/useFocusTrap";
 import { usePresence } from "../../hooks/usePresence";
@@ -77,7 +78,7 @@ export function Lightbox({
   loop = true,
   className,
 }: LightboxProps) {
-  const [i, setI] = useControllable(index, defaultIndex, onIndexChange);
+  const [raw, setI] = useControllable(index, defaultIndex, onIndexChange);
   const [zoom, setZoom] = useState(1);
   const [rot, setRot] = useState(0);
   const box = useRef<HTMLDivElement>(null);
@@ -89,6 +90,8 @@ export function Lightbox({
     return unlockScroll;
   }, [open]);
   const n = images.length;
+  // the list may have got shorter since
+  const i = Math.max(0, Math.min(n - 1, Math.floor(finite(raw))));
   const go = (d: number) => {
     const next = loop ? (i + d + n) % n : Math.min(n - 1, Math.max(0, i + d));
     if (next !== i) {
@@ -99,7 +102,7 @@ export function Lightbox({
   };
   const touch = useRef<number | null>(null);
   if (!presence.mounted || n === 0) return null;
-  const img = images[Math.min(i, n - 1)];
+  const img = images[i];
   return (
     <Portal>
       {/* the dialog handles its own keys (arrows, zoom, Escape) */}

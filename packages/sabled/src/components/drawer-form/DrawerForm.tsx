@@ -1,11 +1,11 @@
 import { cx } from "../../utils/cx";
 import "../../styles/base.css";
 import "../business/styles.css";
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Drawer, type DrawerProps } from "../drawer";
 import { Form, type FormValues, type FormErrors } from "../form";
 import { Button } from "../button";
-import { confirm } from "../confirm";
+import { openConfirm } from "../confirm/api";
 export interface DrawerFormProps extends Pick<
   DrawerProps,
   "open" | "title" | "size" | "placement" | "className"
@@ -33,6 +33,9 @@ export function DrawerForm({
     [errors, setErrors] = useState<FormErrors>(),
     [failed, setFailed] = useState(false);
   const locked = useRef(false);
+  // leaving the page takes the "Discard changes?" question along
+  const asking = useRef<() => void>(undefined);
+  useEffect(() => () => asking.current?.(), []);
   const text = {
     save: "Save",
     cancel: "Cancel",
@@ -50,8 +53,14 @@ export function DrawerForm({
     if (locked.current) return;
     locked.current = true;
     try {
-      if (!dirty || (await confirm({ title: text.discard }))) close();
+      if (dirty) {
+        const question = openConfirm({ title: text.discard });
+        asking.current = question.close;
+        if (!(await question.result)) return;
+      }
+      close();
     } finally {
+      asking.current = undefined;
       locked.current = false;
     }
   }

@@ -2,6 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
 import { cx } from "../../utils/cx";
+import { finite, fractionOf } from "../../utils/finite";
 
 export type Color = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 
@@ -71,16 +72,19 @@ const CircularProgress = forwardRef<HTMLDivElement, CircularProgressProps>(
     const t = thickness ?? Math.max(3, size / 10);
     const r = (size - t) / 2;
     const c = 2 * Math.PI * r;
-    const pct = Math.min(1, Math.max(0, (value - minValue) / (maxValue - minValue || 1)));
+    const min = finite(minValue);
+    const max = finite(maxValue, 100);
+    const now = finite(value, min);
+    const pct = fractionOf(now, min, max);
     const text = new Intl.NumberFormat(undefined, formatOptions).format(pct);
     return (
       <div
         ref={ref}
         role="progressbar"
         aria-label={ariaLabel ?? (typeof label === "string" ? label : undefined) ?? "Progress"}
-        aria-valuemin={indeterminate ? undefined : minValue}
-        aria-valuemax={indeterminate ? undefined : maxValue}
-        aria-valuenow={indeterminate ? undefined : value}
+        aria-valuemin={indeterminate ? undefined : min}
+        aria-valuemax={indeterminate ? undefined : max}
+        aria-valuenow={indeterminate ? undefined : now}
         aria-valuetext={indeterminate ? undefined : text}
         className={cx("sb inline-flex flex-col items-center gap-1.5", className, classNames?.base)}
         {...props}

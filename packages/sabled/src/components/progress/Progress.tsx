@@ -2,6 +2,7 @@ import "../../styles/base.css";
 import "../../styles/motion.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
+import { finite, fractionOf } from "../../utils/finite";
 
 type ProgressVariant = "solid" | "outlined" | "light" | "flat";
 type ProgressSize = "sm" | "md" | "lg";
@@ -48,8 +49,8 @@ type ProgressProps =
 const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(props, ref) {
   const {
     value = 0,
-    minValue = 0,
-    maxValue = 100,
+    minValue: minProp = 0,
+    maxValue: maxProp = 100,
     color = "primary",
     size = "md",
     radius = "full",
@@ -67,8 +68,10 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
   const isIndeterminate = indeterminate;
   const isDisabled = disabled;
 
-  const clampedValue = Math.min(maxValue, Math.max(minValue, value));
-  const percentage = ((clampedValue - minValue) / (maxValue - minValue)) * 100;
+  const minValue = finite(minProp);
+  const maxValue = finite(maxProp, 100);
+  const clampedValue = Math.min(maxValue, Math.max(minValue, finite(value, minValue)));
+  const percentage = fractionOf(clampedValue, minValue, maxValue) * 100;
   // exposed as a WAI-ARIA progressbar; no value while indeterminate
   const a11y = {
     role: "progressbar",
@@ -339,7 +342,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
         >
           {/* empty span keeps the value right-aligned when there is no label */}
           <span
-            className={`text-sm font-medium text-default-700 ${classNames?.label ?? ""}`}
+            className={`min-w-0 text-sm font-medium text-default-700 ${classNames?.label ?? ""}`}
             style={styles?.label}
           >
             {label}

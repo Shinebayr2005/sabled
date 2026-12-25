@@ -183,7 +183,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
             <label
               htmlFor={inputId}
               className={`
-                ${text} font-medium select-none
+                min-w-0 ${text} font-medium select-none
                 ${disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"}
                 ${error ? "text-danger-600" : "text-default-700"}
                 ${classNames?.label ?? ""}

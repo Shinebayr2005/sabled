@@ -138,7 +138,9 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const { onPointerDown, ...buttonProps } = rest;
 
     const sizeClasses = isIconOnly
-      ? { sm: "size-8 text-sm", md: "size-10 text-sm", lg: "size-12 text-base" }
+      ? fullWidth
+        ? { sm: "h-8 text-sm", md: "h-10 text-sm", lg: "h-12 text-base" }
+        : { sm: "size-8 text-sm", md: "size-10 text-sm", lg: "size-12 text-base" }
       : {
           sm: "px-3 py-1.5 text-sm min-h-8",
           md: "px-4 py-2 text-sm min-h-10",

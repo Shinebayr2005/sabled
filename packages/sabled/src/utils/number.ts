@@ -11,6 +11,25 @@ const powers: Record<string, string> = {
   trillion: "их наяд",
 };
 
+const build = (locale?: string, options: Intl.NumberFormatOptions = {}) => {
+  try {
+    return new Intl.NumberFormat(locale, options);
+  } catch {
+    // A currency code or number of decimals Intl refuses must not take the page down.
+    const { style, currency, minimumFractionDigits: lo, maximumFractionDigits: hi } = options;
+    const known = /^[a-z]{3}$/i.test(currency ?? "");
+    const digits = (n?: number) =>
+      n === undefined ? n : Math.min(20, Math.max(0, Math.floor(n) || 0));
+    return new Intl.NumberFormat(locale, {
+      ...options,
+      style: style === "currency" && !known ? "decimal" : style,
+      currency: known ? currency : undefined,
+      minimumFractionDigits: digits(lo),
+      maximumFractionDigits: digits(hi),
+    });
+  }
+};
+
 /**
  * Like Intl.NumberFormat, right in Mongolian too. Chrome and Edge have no
  * Mongolian data and fall back to the browser's own language ("MNT 5,000" and
@@ -18,8 +37,8 @@ const powers: Record<string, string> = {
  */
 export const numberFormatter = (locale?: string, options: Intl.NumberFormatOptions = {}) => {
   if (!isMongolian(locale) || options.style === "unit" || options.currencyDisplay === "name")
-    return new Intl.NumberFormat(locale, options);
-  const intl = new Intl.NumberFormat("en", { ...options, currencySign: "standard" });
+    return build(locale, options);
+  const intl = build("en", { ...options, currencySign: "standard" });
   const code = options.currencyDisplay === "code";
   return {
     format: (n: number) =>

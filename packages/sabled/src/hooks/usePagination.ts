@@ -1,4 +1,5 @@
 import { useControllable } from "./useControllable";
+import { finite } from "../utils/finite";
 
 export type PageItem = number | "start-ellipsis" | "end-ellipsis";
 
@@ -42,18 +43,20 @@ export function usePagination({
   siblings?: number;
   boundaries?: number;
 }) {
-  const [active, setActive] = useControllable(page, defaultPage, onChange);
-  const clamp = (p: number) => Math.min(Math.max(1, p), Math.max(1, total));
+  const pages = finite(total);
+  const [raw, setActive] = useControllable(page, defaultPage, onChange);
+  const active = finite(raw, 1);
+  const clamp = (p: number) => Math.min(Math.max(1, p), Math.max(1, pages));
   const set = (p: number) => setActive(clamp(p));
   return {
     active,
-    range: paginationRange(active, total, siblings, boundaries),
+    range: paginationRange(active, pages, siblings, boundaries),
     setPage: set,
     next: () => set(active + 1),
     previous: () => set(active - 1),
     first: () => set(1),
-    last: () => set(total),
+    last: () => set(pages),
     isFirst: active <= 1,
-    isLast: active >= total,
+    isLast: active >= pages,
   };
 }

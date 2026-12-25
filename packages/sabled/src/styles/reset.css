@@ -33,6 +33,11 @@
     padding: 0;
   }
 
+  /* A word longer than its line breaks instead of sticking out */
+  :where(.sb) {
+    overflow-wrap: break-word;
+  }
+
   /* Typeface for components; override with --sb-font-family */
   :where(.sb) {
     font-family: var(

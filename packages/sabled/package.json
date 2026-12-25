@@ -1,6 +1,6 @@
 {
   "name": "sabled",
-  "version": "0.9.36",
+  "version": "0.9.37",
   "description": "Sabled UI: a zero-setup React UI library with 150+ TypeScript components, accessible controls, charts and dark mode. No provider or manual CSS import required.",
   "main": "dist/index.cjs.js",
   "module": "dist/esm/index.js",
@@ -106,7 +106,7 @@
       "name": "whole library (esm)",
       "path": "dist/esm/index.js",
       "import": "*",
-      "limit": "159.6 kB"
+      "limit": "160.6 kB"
     },
     {
       "name": "LineChart only",
@@ -160,7 +160,7 @@
       "name": "Button only",
       "path": "dist/esm/index.js",
       "import": "{ Button }",
-      "limit": "5.7 kB"
+      "limit": "5.75 kB"
     },
     {
       "name": "message() only",
@@ -238,7 +238,7 @@
       "name": "Drawer only",
       "path": "dist/esm/index.js",
       "import": "{ Drawer }",
-      "limit": "6.1 kB"
+      "limit": "6.2 kB"
     },
     {
       "name": "notification() only",
@@ -250,13 +250,13 @@
       "name": "NumberInput only",
       "path": "dist/esm/index.js",
       "import": "{ NumberInput }",
-      "limit": "6.65 kB"
+      "limit": "6.8 kB"
     },
     {
       "name": "Slider only",
       "path": "dist/esm/index.js",
       "import": "{ Slider }",
-      "limit": "6.4 kB"
+      "limit": "6.45 kB"
     },
     {
       "name": "Upload only",
@@ -334,7 +334,7 @@
       "name": "Splitter only",
       "path": "dist/esm/index.js",
       "import": "{ Splitter }",
-      "limit": "4 kB"
+      "limit": "4.1 kB"
     },
     {
       "name": "CodeBlock only",
@@ -345,13 +345,13 @@
     {
       "name": "cjs bundle",
       "path": "dist/index.cjs.js",
-      "limit": "159 kB"
+      "limit": "160.1 kB"
     },
     {
       "name": "sabled/hooks (all)",
       "path": "dist/esm/hooks/index.js",
       "import": "*",
-      "limit": "3.8 kB"
+      "limit": "3.85 kB"
     }
   ],
   "repository": {

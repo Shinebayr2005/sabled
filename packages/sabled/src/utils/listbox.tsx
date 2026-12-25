@@ -3,7 +3,8 @@
  * role="listbox" of role="option" rows, driven by aria-activedescendant
  * from the text field (focus never leaves the field). Internal.
  */
-import React from "react";
+import React, { useEffect, useRef } from "react";
+import { showRow, useRows } from "./useRows";
 import { cx } from "./cx";
 import { Icon } from "./icons";
 
@@ -67,18 +68,33 @@ export function OptionList({
   footer,
   fill = false,
 }: OptionListProps) {
+  const rows = useRows(options.length, active);
+  const list = useRef<HTMLUListElement>(null);
+  const hovered = useRef(-1);
+  const activeValue = options[active]?.value;
+  // The keyboard's row stays in view; one the mouse points at already is.
+  useEffect(() => {
+    const byMouse = hovered.current === active;
+    hovered.current = -1;
+    const row = list.current?.querySelector<HTMLElement>("[data-active]");
+    if (byMouse || !list.current || !row) return;
+    if (active === 0) list.current.scrollTop = 0;
+    else showRow(list.current, row);
+  }, [active, activeValue]);
   const headers = options.map((o, i) =>
     o.group && o.group !== options[i - 1]?.group ? o.group : null,
   );
   return (
     <ul
+      ref={list}
       id={id}
       role="listbox"
       aria-label={label}
       aria-busy={loading || undefined}
       style={style}
+      onScroll={rows.onScroll}
       className={cx(
-        "overflow-auto outline-none",
+        "relative overflow-auto outline-none",
         fill ? "min-h-0 flex-1 p-2" : "max-h-72 p-1",
         className,
       )}
@@ -97,7 +113,7 @@ export function OptionList({
           {emptyText}
         </li>
       )}
-      {options.map((o, i) => {
+      {options.slice(0, rows.count).map((o, i) => {
         const header = headers[i];
         const on = i === active;
         const sel = selected?.(o) ?? false;
@@ -115,11 +131,16 @@ export function OptionList({
             {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events */}
             <li
               id={optionId(id, i)}
+              {...rows.position(i)}
               role="option"
               aria-selected={sel}
               aria-disabled={o.disabled || undefined}
               data-active={on || undefined}
-              onMouseMove={() => !o.disabled && i !== active && onHover(i)}
+              onMouseMove={() => {
+                if (o.disabled || i === active) return;
+                hovered.current = i;
+                onHover(i);
+              }}
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => !o.disabled && onPick(o)}
               className={cx(

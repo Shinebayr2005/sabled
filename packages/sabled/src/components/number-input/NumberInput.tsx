@@ -111,8 +111,8 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
       value,
       defaultValue = null,
       onValueChange,
-      min,
-      max,
+      min: minProp,
+      max: maxProp,
       step = 1,
       precision: precisionProp,
       formatOptions,
@@ -146,12 +146,12 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
     const field = useFieldError(name, errorMessageProp);
     const isInvalid = isInvalidProp || !!field.error;
     const errorMessage = field.error ?? errorMessageProp;
-    const [current, setCurrent] = useControllable<number | null>(
-      value,
-      defaultValue,
-      onValueChange,
-    );
-    const precision = precisionProp ?? decimals(step);
+    const [raw, setCurrent] = useControllable<number | null>(value, defaultValue, onValueChange);
+    // NaN from a failed parse is an empty field; a NaN limit is no limit
+    const current = Number.isNaN(raw) ? null : raw;
+    const min = Number.isNaN(minProp) ? undefined : minProp;
+    const max = Number.isNaN(maxProp) ? undefined : maxProp;
+    const precision = Math.min(20, Math.max(0, precisionProp ?? decimals(step)));
     const autoId = useId();
     const inputId = id ?? autoId;
     const helperId = `${inputId}-helper`;

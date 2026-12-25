@@ -132,7 +132,7 @@ const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
         to = (i - 1 + enabled.length) % enabled.length;
       else if (e.key === "Home") to = 0;
       else if (e.key === "End") to = enabled.length - 1;
-      if (to < 0) return;
+      if (to < 0 || !enabled.length) return;
       e.preventDefault();
       const v = enabled[to].value;
       pick(v);
@@ -195,7 +195,7 @@ const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
               style={styles?.item}
             >
               {it.icon}
-              {it.label}
+              <span className="min-w-0 truncate">{it.label}</span>
             </button>
           );
         })}

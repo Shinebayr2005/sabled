@@ -3,6 +3,7 @@ import "../../styles/motion.css";
 import "./styles.css";
 import React, { forwardRef, useId, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
+import { finite, stepOf } from "../../utils/finite";
 import { useControllable } from "../../hooks/useControllable";
 import { FormValue } from "../../utils/FormValue";
 import type { SbColor, SbSize } from "../../utils/props";
@@ -89,9 +90,9 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
     onChange,
     onValueChange,
     onChangeEnd,
-    min = 0,
-    max = 100,
-    step = 1,
+    min: minProp = 0,
+    max: maxProp = 100,
+    step: stepProp = 1,
     label,
     showValue = true,
     formatOptions,
@@ -110,12 +111,15 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
   },
   ref,
 ) {
-  const [current, setCurrent] = useControllable<SliderValue>(value, defaultValue ?? min, (next) => {
+  const min = finite(minProp);
+  const max = finite(maxProp, 100);
+  const step = stepOf(stepProp);
+  const [raw, setCurrent] = useControllable<SliderValue>(value, defaultValue ?? min, (next) => {
     onChange?.(next);
     if (onChange !== onValueChange) onValueChange?.(next);
   });
-  const range = Array.isArray(current);
-  const values: number[] = range ? current : [current];
+  const range = Array.isArray(raw);
+  const values = (range ? raw : [raw]).map((v, i) => finite(v, i ? max : min));
   const trackRef = useRef<HTMLDivElement>(null);
   const thumbRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [active, setActive] = useState<number | null>(null);
@@ -136,7 +140,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
   };
   const make = (i: number, v: number): SliderValue => {
     if (!range) return v;
-    const [a, b] = current as [number, number];
+    const [a, b] = values;
     // thumbs can meet but not cross
     return i === 0 ? [Math.min(v, b), b] : [a, Math.max(v, a)];
   };
@@ -243,7 +247,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
           {label && (
             <span
               id={labelId}
-              className={cx("font-medium text-default-700", classNames?.label)}
+              className={cx("min-w-0 font-medium text-default-700", classNames?.label)}
               style={styles?.label}
             >
               {label}
@@ -363,7 +367,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
       )}
       <FormValue
         name={name}
-        value={range ? values.map(String) : String(current)}
+        value={range ? values.map(String) : String(values[0])}
         onReset={() => setCurrent(defaultValue ?? min)}
       />
     </div>

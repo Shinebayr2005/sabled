@@ -286,7 +286,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         <div className="flex justify-between items-start mt-1.5">
           <div
             id={helperId}
-            className={`${sizeClasses[size].description} ${showError ? "text-danger-600" : "text-default-500"} ${classNames?.helper ?? ""}`}
+            className={`min-w-0 ${sizeClasses[size].description} ${showError ? "text-danger-600" : "text-default-500"} ${classNames?.helper ?? ""}`}
             style={styles?.helper}
           >
             {showError ? errorMessage : description}

@@ -192,40 +192,44 @@ const Dropzone = forwardRef<HTMLDivElement, DropzoneProps>(
           {...props}
           style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
         >
-          {children ?? (
-            <>
-              <svg
-                width="28"
-                height="28"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden
-                className={cx("text-default-500", classNames?.icon)}
-                style={styles?.icon}
-              >
-                <path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
-              </svg>
-              <span
-                className={cx("font-medium text-foreground", classNames?.title)}
-                style={styles?.title}
-              >
-                Drop files here or click to choose
-              </span>
-              {(accept || maxSize) && (
-                <span
-                  className={cx("text-default-600", classNames?.description)}
-                  style={styles?.description}
+          {typeof children === "string" ? (
+            <span className="max-w-full">{children}</span>
+          ) : (
+            (children ?? (
+              <>
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden
+                  className={cx("text-default-500", classNames?.icon)}
+                  style={styles?.icon}
                 >
-                  {[accept, maxSize && `up to ${Math.round(maxSize / 1048576) || "<1"} MB`]
-                    .filter(Boolean)
-                    .join(" · ")}
+                  <path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
+                </svg>
+                <span
+                  className={cx("font-medium text-foreground", classNames?.title)}
+                  style={styles?.title}
+                >
+                  Drop files here or click to choose
                 </span>
-              )}
-            </>
+                {(accept || maxSize) && (
+                  <span
+                    className={cx("text-default-600", classNames?.description)}
+                    style={styles?.description}
+                  >
+                    {[accept, maxSize && `up to ${Math.round(maxSize / 1048576) || "<1"} MB`]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </span>
+                )}
+              </>
+            ))
           )}
           {loading && (
             <span

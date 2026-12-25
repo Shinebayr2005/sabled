@@ -1,6 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useState } from "react";
+import { breakable } from "../../utils/breakable";
 import { cx } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 
@@ -78,7 +79,7 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
       </li>
     );
     const linkCls = cx(
-      "inline-flex items-center gap-1 rounded-sm text-default-600 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+      "inline-flex max-w-full items-center gap-1 rounded-sm text-default-600 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
       classNames?.link,
     );
     return (
@@ -118,7 +119,13 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
             const content = (
               <>
                 {r.icon && <span className="flex shrink-0 [&>svg]:size-[1.1em]">{r.icon}</span>}
-                {r.label}
+                {last && r.icon ? (
+                  <span className="min-w-0 truncate">{r.label}</span>
+                ) : last ? (
+                  r.label
+                ) : (
+                  breakable(r.label)
+                )}
               </>
             );
             return (
@@ -131,7 +138,8 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
                     <span
                       aria-current="page"
                       className={cx(
-                        "inline-flex items-center gap-1 truncate font-medium text-foreground",
+                        "truncate font-medium text-foreground",
+                        r.icon && "inline-flex items-center gap-1",
                         classNames?.current,
                       )}
                       style={styles?.current}
@@ -161,7 +169,7 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
                       {content}
                     </button>
                   ) : (
-                    <span className="inline-flex items-center gap-1 text-default-600">
+                    <span className="inline-flex max-w-full items-center gap-1 text-default-600">
                       {content}
                     </span>
                   )}

@@ -2,6 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useId } from "react";
 import { cx } from "../../utils/cx";
+import { finite, fractionOf } from "../../utils/finite";
 
 export interface MeterProps extends React.HTMLAttributes<HTMLDivElement> {
   classNames?: Partial<Record<"base" | "header" | "label" | "value" | "track" | "fill", string>>;
@@ -48,9 +49,9 @@ const Meter = forwardRef<HTMLDivElement, MeterProps>(
     {
       classNames,
       styles,
-      value,
-      minValue = 0,
-      maxValue = 100,
+      value: valueProp,
+      minValue: minProp = 0,
+      maxValue: maxProp = 100,
       label,
       showValue = true,
       low,
@@ -66,7 +67,10 @@ const Meter = forwardRef<HTMLDivElement, MeterProps>(
     ref,
   ) => {
     const id = useId();
-    const pct = Math.min(1, Math.max(0, (value - minValue) / (maxValue - minValue || 1)));
+    const minValue = finite(minProp);
+    const maxValue = finite(maxProp, 100);
+    const value = finite(valueProp, minValue);
+    const pct = fractionOf(value, minValue, maxValue);
     const zone =
       low !== undefined && value < low
         ? "low"
@@ -99,7 +103,7 @@ const Meter = forwardRef<HTMLDivElement, MeterProps>(
             {label && (
               <span
                 id={`${id}-l`}
-                className={cx("font-medium text-foreground", classNames?.label)}
+                className={cx("min-w-0 font-medium text-foreground", classNames?.label)}
                 style={styles?.label}
               >
                 {label}

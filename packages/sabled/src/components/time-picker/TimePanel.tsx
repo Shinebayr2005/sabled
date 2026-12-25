@@ -1,5 +1,6 @@
 import React, { useEffect, useId, useRef } from "react";
 import { cx } from "../../utils/cx";
+import { stepOf } from "../../utils/finite";
 
 export interface TimeValue {
   hours: number;
@@ -41,6 +42,10 @@ function Column({ label, items, current, onPick }: ColumnProps) {
     if (el && list.current) list.current.scrollTop = el.offsetTop - 4;
   }, [current]);
   const idx = items.findIndex((i) => i.value === current);
+  const pickFirst = (from: typeof items) => {
+    const it = from.find((i) => !i.disabled); // none when every time is off
+    if (it) onPick(it.value);
+  };
   const move = (dir: number) => {
     const n = items.length;
     for (let k = 1; k <= n; k++) {
@@ -58,8 +63,8 @@ function Column({ label, items, current, onPick }: ColumnProps) {
       onKeyDown={(e) => {
         if (e.key === "ArrowDown") move(1);
         else if (e.key === "ArrowUp") move(-1);
-        else if (e.key === "Home") onPick(items.find((i) => !i.disabled)!.value);
-        else if (e.key === "End") onPick([...items].reverse().find((i) => !i.disabled)!.value);
+        else if (e.key === "Home") pickFirst(items);
+        else if (e.key === "End") pickFirst([...items].reverse());
         else return;
         e.preventDefault();
       }}
@@ -99,11 +104,12 @@ export function TimePanel({
   onChange,
   withSeconds = false,
   hour12 = false,
-  minuteStep = 1,
+  minuteStep: stepProp = 1,
   isTimeUnavailable,
   translate = (text) => text,
   className,
 }: TimePanelProps) {
+  const minuteStep = Math.ceil(stepOf(stepProp));
   const t = value ?? { hours: 0, minutes: 0, seconds: 0 };
   const set = (patch: Partial<TimeValue>) => onChange({ ...t, ...patch });
   const off = (patch: Partial<TimeValue>) => !!isTimeUnavailable?.({ ...t, ...patch });

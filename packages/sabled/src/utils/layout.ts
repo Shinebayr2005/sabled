@@ -61,13 +61,15 @@ const JUSTIFY: Record<FlexJustify, string> = {
   around: "space-around",
   evenly: "space-evenly",
 };
-/** gap / rowGap / columnGap styles, leaving out the ones not given (so they don't clear each other). */
+/**
+ * gap / rowGap / columnGap as the one `gap` shorthand: React warns, and can lose a
+ * gap, when a rerender mixes the shorthand with the two longhands.
+ */
 export const gapStyle = (gap?: Space, rowGap?: Space, columnGap?: Space): React.CSSProperties => {
-  const out: React.CSSProperties = {};
-  if (gap !== undefined) out.gap = space(gap);
-  if (rowGap !== undefined) out.rowGap = space(rowGap);
-  if (columnGap !== undefined) out.columnGap = space(columnGap);
-  return out;
+  const row = space(rowGap ?? gap);
+  const column = space(columnGap ?? gap);
+  if (row === undefined && column === undefined) return {};
+  return { gap: row === column ? row : `${row ?? "normal"} ${column ?? "normal"}` };
 };
 
 export const alignValue = (a?: FlexAlign) => (a ? ALIGN[a] : undefined);

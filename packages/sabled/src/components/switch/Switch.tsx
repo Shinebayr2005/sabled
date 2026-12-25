@@ -147,7 +147,7 @@ const Switch = forwardRef<HTMLInputElement, SwitchProps>(
     return (
       <label
         className={cx(
-          "sb group inline-flex max-w-fit items-start gap-2.5",
+          "sb group inline-flex max-w-full items-start gap-2.5",
           off ? "cursor-not-allowed opacity-50" : isLoading ? "cursor-wait" : "cursor-pointer",
           className,
           classNames?.base,
@@ -237,7 +237,7 @@ const Switch = forwardRef<HTMLInputElement, SwitchProps>(
           </span>
         </span>
         {(children || description) && (
-          <span className="flex flex-col">
+          <span className="flex min-w-0 flex-col">
             {children && (
               <span
                 className={cx(

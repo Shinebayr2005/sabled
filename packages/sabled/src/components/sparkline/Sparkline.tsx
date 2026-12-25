@@ -63,8 +63,9 @@ const Sparkline = forwardRef<SVGSVGElement, SparklineProps>(
     const [hover, setHover] = useState<number | null>(null);
     const c = resolveColor(color, 0);
     const n = data.length;
-    const min = Math.min(...data);
-    const max = Math.max(...data);
+    // not Math.min(...data): that overflows the stack on a very long list
+    const min = data.reduce((a, b) => Math.min(a, b), Infinity);
+    const max = data.reduce((a, b) => Math.max(a, b), -Infinity);
     const pad = 3;
     const x = (i: number) => (n < 2 ? width / 2 : pad + (i / (n - 1)) * (width - pad * 2));
     const y = (v: number) =>

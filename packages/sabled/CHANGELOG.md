@@ -1,5 +1,18 @@
 # sabled
 
+## 0.9.37
+
+### Patch Changes
+
+- Every component went through a stress test: random props, 0 and 10,000 entries, 50 quick open/close rounds in StrictMode, and very long words. What it found is fixed.
+
+  - Select, Combobox, CommandPalette and Mentions draw a long list in parts, so 10,000 options open at once instead of after about a second. Screen readers still hear "5 of 10,000".
+  - Combobox, CommandPalette and Mentions scroll the option chosen with the arrow keys into view.
+  - `NaN`, reversed limits and zero steps no longer break Slider, Rating, NumberInput, Progress, Meter, Pagination, Splitter, TimePicker and the other number components.
+  - Tree and SortableList stay fast with 10,000 entries.
+  - Very long words wrap or shorten inside Modal, Drawer, Confirm, Button, Link, Breadcrumbs, Empty, Result, StatCard and the field labels instead of sticking out.
+  - QRCode warns instead of throwing when the text is too long, currency and digit options `Intl` refuses fall back, and DrawerForm closes its "Discard changes?" question when it unmounts.
+
 ## 0.9.36
 
 ### Patch Changes

@@ -272,10 +272,11 @@ const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
     itemRefs.current.get(key)?.focus();
   };
 
+  const chosen = new Set(selected);
   // the one row in the Tab order: the focused one, else the first selected, else the first
   const tabKey =
     (focusKey && rows.some((r) => r.node.key === focusKey) && focusKey) ||
-    rows.find((r) => selected.includes(r.node.key))?.node.key ||
+    rows.find((r) => chosen.has(r.node.key))?.node.key ||
     rows[0]?.node.key;
 
   const onKeyDown = (e: React.KeyboardEvent, row: Row, i: number) => {
@@ -368,7 +369,7 @@ const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
           );
         const hasKids = !!node.children?.length;
         const isOpen = open.has(node.key);
-        const isSelected = selected.includes(node.key);
+        const isSelected = chosen.has(node.key);
         const state = checkState.get(node.key) ?? false;
         return (
           <div

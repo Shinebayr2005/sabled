@@ -100,7 +100,7 @@ const Image = forwardRef<HTMLImageElement, ImageProps>(
     const [open, setOpen] = useState(false);
     const group = useContext(Group);
     const id = useId();
-    const entry = { src: previewSrc ?? src, alt, caption };
+    const entry = { src: previewSrc || src, alt, caption };
     group?.register(id, entry);
     const img = useRef<HTMLImageElement | null>(null);
     useImperativeHandle(ref, () => img.current as HTMLImageElement, []);

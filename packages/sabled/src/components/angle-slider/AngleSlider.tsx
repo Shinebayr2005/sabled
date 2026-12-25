@@ -2,6 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useRef } from "react";
 import { cx } from "../../utils/cx";
+import { finite, stepOf } from "../../utils/finite";
 import { useControllable } from "../../hooks/useControllable";
 import { FormValue } from "../../utils/FormValue";
 
@@ -55,7 +56,7 @@ const AngleSlider = forwardRef<HTMLDivElement, AngleSliderProps>(
       defaultValue = 0,
       onValueChange,
       onValueCommit,
-      step = 1,
+      step: stepProp = 1,
       size = 80,
       color = "primary",
       showValue = true,
@@ -69,7 +70,9 @@ const AngleSlider = forwardRef<HTMLDivElement, AngleSliderProps>(
     },
     ref,
   ) => {
-    const [deg, setDeg] = useControllable(value, defaultValue, onValueChange);
+    const [raw, setDeg] = useControllable(value, defaultValue, onValueChange);
+    const deg = finite(raw);
+    const step = stepOf(stepProp);
     const dial = useRef<HTMLDivElement>(null);
     const norm = (d: number) => (((Math.round(d / step) * step) % 360) + 360) % 360;
     const set = (d: number) => {

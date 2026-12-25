@@ -16,6 +16,7 @@ import React, {
 import { useFieldError } from "../form/context";
 import { FormValue } from "../../utils/FormValue";
 import { useLatest } from "../../hooks/useLatest";
+import { showRow, useRows } from "../../utils/useRows";
 import { toLegacySize, type SbLegacySize, type SbSize } from "../../utils/props";
 import { nextEnabled } from "../../utils/nextEnabled";
 import Portal from "../../utils/Portal";
@@ -299,16 +300,14 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
     [searchable, multiple, isControlled, onChange, onValueChange, clearField],
   );
 
+  const rows = useRows(filteredOptions.length, highlightedIndex);
+  if (!presence.mounted) rows.reset();
+
   // Only scroll the list, keeping the page and the combobox stationary.
   useEffect(() => {
     const list = listRef.current;
     const row = list?.children[highlightedIndex] as HTMLElement | undefined;
-    if (!isOpen || !list || !row) return;
-    const top = row.offsetTop;
-    const bottom = top + row.offsetHeight;
-    if (top < list.scrollTop) list.scrollTop = top;
-    else if (bottom > list.scrollTop + list.clientHeight)
-      list.scrollTop = bottom - list.clientHeight;
+    if (isOpen && list && row) showRow(list, row);
   }, [highlightedIndex, isOpen]);
 
   // Keyboard navigation
@@ -657,7 +656,11 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
             aria-multiselectable={multiple}
             aria-labelledby={label && !ariaLabel ? labelId : undefined}
           >
-            <div className="relative min-h-0 flex-1 overflow-auto" ref={listRef}>
+            <div
+              className="relative min-h-0 flex-1 overflow-auto"
+              ref={listRef}
+              onScroll={rows.onScroll}
+            >
               {filteredOptions.length === 0 ? (
                 <div className="px-4 py-8 text-center">
                   <svg
@@ -676,7 +679,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
                   <p className="sb text-default-500 text-sm">{noOptionsText}</p>
                 </div>
               ) : (
-                filteredOptions.map((option, index) => {
+                filteredOptions.slice(0, rows.count).map((option, index) => {
                   const isSelected = selectedValues
                     ? selectedValues.has(option.value)
                     : currentValue === option.value;
@@ -686,6 +689,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
                     <div
                       key={option.value}
                       id={optionId(index)}
+                      {...rows.position(index)}
                       data-active={isHighlighted || undefined}
                       className={`
                       sb-press relative px-4 py-3 cursor-pointer flex items-start gap-3 group

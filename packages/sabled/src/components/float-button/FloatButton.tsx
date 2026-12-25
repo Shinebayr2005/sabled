@@ -72,14 +72,17 @@ const FloatButton = forwardRef<HTMLButtonElement, FloatButtonProps>(
   ) => {
     const grouped = useContext(InGroup);
     const cls = cx(
-      "sb sb-press relative inline-flex shrink-0 items-center justify-center gap-2 font-medium shadow-large focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+      "sb sb-press relative inline-flex shrink-0 items-center justify-center font-medium shadow-large focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
       !grouped && "fixed z-[900]",
       !grouped && place[position],
       extended
-        ? "h-12 rounded-full px-5 text-sm"
+        ? "h-12 gap-2 rounded-full px-5 text-sm"
         : shape === "circle"
-          ? "size-12 rounded-full"
-          : cx("min-h-12 w-12 rounded-xl text-[10px]", description && "flex-col gap-0.5 py-1.5"),
+          ? "size-12 gap-2 rounded-full"
+          : cx(
+              "min-h-12 w-12 rounded-xl text-[10px]",
+              description ? "flex-col gap-0.5 py-1.5" : "gap-2",
+            ),
       tone[color],
       className,
     );

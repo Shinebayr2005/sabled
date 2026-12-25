@@ -4,6 +4,7 @@ import "../picker-base/styles.css";
 import "./styles.css";
 import React, { forwardRef, useImperativeHandle, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
+import { stepOf } from "../../utils/finite";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
 import { useFieldError } from "../form/context";
@@ -140,7 +141,8 @@ const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
                 type="button"
                 onClick={() => {
                   const d = new Date();
-                  const m = Math.floor(d.getMinutes() / minuteStep) * minuteStep;
+                  const step = Math.ceil(stepOf(minuteStep));
+                  const m = Math.floor(d.getMinutes() / step) * step;
                   commit({
                     hours: d.getHours(),
                     minutes: m,

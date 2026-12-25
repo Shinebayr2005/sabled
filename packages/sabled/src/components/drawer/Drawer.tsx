@@ -148,7 +148,7 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
               {title && (
                 <h2
                   id={titleId}
-                  className={cx("m-0 flex-1 text-lg font-semibold", classNames?.title)}
+                  className={cx("m-0 min-w-0 flex-1 text-lg font-semibold", classNames?.title)}
                   style={styles?.title}
                 >
                   {title}

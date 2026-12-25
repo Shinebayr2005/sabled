@@ -89,7 +89,7 @@ const Empty = forwardRef<HTMLDivElement, EmptyProps>(
         {title && (
           <p
             className={cx(
-              "font-semibold text-foreground",
+              "max-w-full font-semibold text-foreground",
               sm ? "text-small" : "text-medium",
               classNames?.title,
             )}
@@ -101,7 +101,7 @@ const Empty = forwardRef<HTMLDivElement, EmptyProps>(
         {description && (
           <p
             className={cx(
-              "max-w-sm text-default-500",
+              "max-w-[min(24rem,100%)] text-default-500",
               sm ? "text-tiny" : "text-small",
               classNames?.description,
             )}

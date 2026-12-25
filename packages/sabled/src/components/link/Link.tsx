@@ -1,6 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
+import { breakable } from "../../utils/breakable";
 import { cx } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import { textSize, textWeight, type TextSize, type TextWeight } from "../../utils/typography";
@@ -84,7 +85,7 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(
         onClick?.(e);
       }}
       className={cx(
-        "sb inline-flex items-center gap-1 rounded-sm underline-offset-4 transition-[color,opacity] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+        "sb inline-flex max-w-full items-center gap-1 rounded-sm underline-offset-4 transition-[color,opacity] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
         colors[color],
         lines[underline],
         size && textSize[size],
@@ -96,7 +97,7 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(
       {...props}
       style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
     >
-      {children}
+      {breakable(children)}
       {external && (
         <>
           {!hideExternalIcon && <Icon name="external" size={13} className="shrink-0" />}

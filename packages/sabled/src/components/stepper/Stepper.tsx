@@ -2,6 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useId, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
+import { finite } from "../../utils/finite";
 import Steps from "../steps/Steps";
 import Button from "../button/Button";
 
@@ -67,7 +68,8 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(
   ) => {
     const id = useId();
     const [inner, setInner] = useState(defaultActive);
-    const active = activeProp ?? inner;
+    // a saved step can be past the end once the list gets shorter
+    const active = Math.max(0, Math.min(steps.length - 1, finite(activeProp ?? inner)));
     const [done, setDone] = useState(false);
     const [busy, setBusy] = useState(false);
     const panel = useRef<HTMLDivElement>(null);

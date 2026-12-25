@@ -93,7 +93,8 @@ const Statistic = forwardRef<HTMLDivElement, StatisticProps>(
       num !== null && Number.isInteger(num) && precision === undefined && !formatOptions
         ? Math.round(shown ?? num)
         : (shown ?? num);
-    const text = display === null ? value : fmt.format(display);
+    const text = display === null ? value : Number.isNaN(display) ? "-" : fmt.format(display);
+    const hasTrend = trend !== undefined && Number.isFinite(trend);
     const good = trend !== undefined && (invertTrend ? trend < 0 : trend > 0);
     return (
       <div
@@ -126,7 +127,8 @@ const Statistic = forwardRef<HTMLDivElement, StatisticProps>(
               {/* A Countdown's time and a number formatted in the server's locale
                   can differ from the browser's first render; the next render fixes it. */}
               <span
-                aria-label={num !== null && animate ? fmt.format(num) : undefined}
+                className="min-w-0"
+                aria-label={num && animate ? fmt.format(num) : undefined}
                 suppressHydrationWarning
               >
                 {text}
@@ -137,7 +139,7 @@ const Statistic = forwardRef<HTMLDivElement, StatisticProps>(
             </>
           )}
         </div>
-        {trend !== undefined && !loading && (
+        {hasTrend && !loading && (
           <div
             className={cx("flex items-center gap-1.5 text-sm", classNames?.trend)}
             style={styles?.trend}
@@ -156,7 +158,7 @@ const Statistic = forwardRef<HTMLDivElement, StatisticProps>(
               <span className="sr-only">{trend > 0 ? "Up" : trend < 0 ? "Down" : "No change"}</span>
               {Math.abs(trend)}%
             </span>
-            {trendLabel && <span className="text-default-600">{trendLabel}</span>}
+            {trendLabel && <span className="min-w-0 text-default-600">{trendLabel}</span>}
           </div>
         )}
       </div>

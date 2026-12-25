@@ -141,7 +141,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
               {title && (
                 <h2
                   id={titleId}
-                  className={`sb text-xl font-bold text-default-900 transition-[opacity,translate] duration-200 ease-out ${
+                  className={`sb min-w-0 text-xl font-bold text-default-900 transition-[opacity,translate] duration-200 ease-out ${
                     !isAnimating ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
                   } ${classNames?.title ?? ""}`}
                   style={{
@@ -157,7 +157,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
                   type="button"
                   aria-label="Close"
                   onClick={() => requestClose()}
-                  className={`sb-press sb-press-sm sb text-default-400 hover:text-default-600 transition-[opacity,translate,color,background-color,scale] duration-200 ease-out p-1 rounded-full hover:bg-default-100 ${
+                  className={`sb-press sb-press-sm sb shrink-0 text-default-400 hover:text-default-600 transition-[opacity,translate,color,background-color,scale] duration-200 ease-out p-1 rounded-full hover:bg-default-100 ${
                     !isAnimating ? "opacity-100 scale-100" : "opacity-0 scale-75"
                   } ${classNames?.closeButton ?? ""}`}
                   style={{

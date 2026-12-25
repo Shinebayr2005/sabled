@@ -2,6 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
+import { finite } from "../../utils/finite";
 import { useControllable } from "../../hooks/useControllable";
 import type { SbColor, SbSize } from "../../utils/props";
 
@@ -151,9 +152,9 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
   },
   ref,
 ) {
-  const pages = Math.max(1, Math.floor(total));
+  const pages = Math.max(1, Math.floor(finite(total, 1)));
   const [raw, setPage] = useControllable(pageProp, defaultPage, onChange);
-  const page = Math.min(Math.max(1, raw), pages);
+  const page = Math.min(Math.max(1, finite(raw, 1)), pages);
   const go = (p: number) => {
     const next = Math.min(Math.max(1, p), pages);
     if (next !== page) setPage(next);

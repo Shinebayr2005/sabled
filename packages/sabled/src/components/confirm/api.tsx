@@ -16,7 +16,13 @@ export type ConfirmOptions = Omit<ConfirmProps, "afterClose">;
  * confirm button shows a spinner until it settles (if it rejects, the dialog
  * stays open).
  */
-const confirm = (options: ConfirmOptions = {}): Promise<boolean> => {
+const confirm = (options: ConfirmOptions = {}): Promise<boolean> => openConfirm(options).result;
+
+/** confirm() that its opener can take away again; `close` counts as a cancel. */
+export function openConfirm(options: ConfirmOptions): {
+  result: Promise<boolean>;
+  close: () => void;
+} {
   const {
     confirmText = "Confirm",
     cancelText = "Cancel",
@@ -31,7 +37,7 @@ const confirm = (options: ConfirmOptions = {}): Promise<boolean> => {
   } = options;
   // Create a wrapper div for the dialog
   if (typeof document === "undefined") {
-    return Promise.resolve(false); // server rendering
+    return { result: Promise.resolve(false), close: () => {} }; // server rendering
   }
 
   const wrapper = document.createElement("div");
@@ -39,14 +45,20 @@ const confirm = (options: ConfirmOptions = {}): Promise<boolean> => {
   lockScroll();
   const host = mountInHost(wrapper);
 
-  const cleanup = () => {
+  let closed = false;
+  let settle: (confirmed: boolean) => void = () => {};
+  const finish = (confirmed: boolean) => {
+    if (closed) return;
+    closed = true;
     host.unmount();
     unlockScroll();
     wrapper.remove();
+    settle(confirmed);
   };
 
   // Render the ConfirmDialog
-  return new Promise<boolean>((resolve) => {
+  const result = new Promise<boolean>((resolve) => {
+    settle = resolve;
     host.render(
       <Confirm
         {...options}
@@ -60,13 +72,11 @@ const confirm = (options: ConfirmOptions = {}): Promise<boolean> => {
         width={width}
         showIcon={showIcon}
         closable={closable}
-        afterClose={(confirmed) => {
-          cleanup();
-          resolve(confirmed);
-        }}
+        afterClose={finish}
       />,
     );
   });
-};
+  return { result, close: () => finish(false) };
+}
 
 export default confirm;

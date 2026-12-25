@@ -355,7 +355,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           <div className={`flex justify-between gap-2 ${sizeClasses[size].description}`}>
             <div
               id={helperId}
-              className={`${showError ? "text-danger-600" : "text-default-500"} ${classNames?.helper ?? ""}`}
+              className={`min-w-0 ${showError ? "text-danger-600" : "text-default-500"} ${classNames?.helper ?? ""}`}
               style={styles?.helper}
             >
               {showError ? errorMessage : description}

@@ -1,4 +1,5 @@
 import Reliability from "./Reliability";
+import Stress from "./Stress";
 import { useState } from "react";
 import {
   Avatar,
@@ -54,6 +55,8 @@ export default function PlainApp() {
       </main>
     );
   }
+  const stress = new URLSearchParams(location.search).get("stress");
+  if (stress !== null) return <Stress view={stress} />;
   if (new URLSearchParams(location.search).has("reliability")) return <Reliability />;
   if (new URLSearchParams(location.search).has("orders")) {
     return (

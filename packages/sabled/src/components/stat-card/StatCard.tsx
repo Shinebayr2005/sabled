@@ -94,7 +94,7 @@ const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
           style={styles?.header}
         >
           <span
-            className={cx("text-sm font-medium text-default-600", classNames?.title)}
+            className={cx("min-w-0 text-sm font-medium text-default-600", classNames?.title)}
             style={styles?.title}
           >
             {label}
@@ -136,7 +136,7 @@ const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
             />
           )}
         </div>
-        {delta !== undefined && (
+        {delta !== undefined && Number.isFinite(delta) && (
           <span
             className={cx("flex flex-wrap items-center gap-1.5 text-sm", classNames?.detail)}
             style={styles?.detail}
@@ -175,7 +175,7 @@ const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
             </span>
             {deltaLabel && (
               <span
-                className={cx("text-default-600", classNames?.description)}
+                className={cx("min-w-0 text-default-600", classNames?.description)}
                 style={styles?.description}
               >
                 {deltaLabel}

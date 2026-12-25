@@ -25,6 +25,19 @@ export interface QRCodeProps extends Omit<React.SVGAttributes<SVGSVGElement>, "c
   "aria-label"?: string;
 }
 
+/** Long text gets the strongest correction it still fits with; past 2,953 bytes there is no code. */
+const encode = (value: string, level: QrLevel): boolean[][] => {
+  for (const l of ["H", "Q", "M", "L"].slice("HQML".indexOf(level)) as QrLevel[]) {
+    try {
+      return encodeQr(value, l);
+    } catch {
+      // too long for this level
+    }
+  }
+  console.warn("QRCode: the text is too long for a QR code");
+  return [];
+};
+
 /** A QR code drawn as one SVG path. No dependencies. */
 const QRCode = forwardRef<SVGSVGElement, QRCodeProps>(
   (
@@ -45,7 +58,7 @@ const QRCode = forwardRef<SVGSVGElement, QRCodeProps>(
   ) => {
     const lvl = level ?? (icon ? "H" : "M");
     const { d, n } = useMemo(() => {
-      const m = encodeQr(value, lvl);
+      const m = encode(value, lvl);
       let path = "";
       m.forEach((row, y) =>
         row.forEach((on, x) => {

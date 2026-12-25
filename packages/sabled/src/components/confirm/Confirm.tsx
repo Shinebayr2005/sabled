@@ -260,7 +260,7 @@ const Confirm: React.FC<ConfirmProps> = ({
             </div>
           )}
 
-          <div className="flex-1">
+          <div className="min-w-0 flex-1">
             {title && (
               <h3
                 id={titleId}

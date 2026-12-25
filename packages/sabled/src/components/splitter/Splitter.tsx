@@ -2,6 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useCallback, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
+import { finite } from "../../utils/finite";
 
 export type SplitterSlot = "base" | "panel" | "handle";
 
@@ -60,14 +61,22 @@ const Splitter = forwardRef<HTMLDivElement, SplitterProps>(
     const panels = React.Children.toArray(children).filter(
       React.isValidElement,
     ) as React.ReactElement<SplitterPanelProps>[];
-    const limits = panels.map((p) => ({ min: p.props.min ?? 10, max: p.props.max ?? 90 }));
-    const [own, setOwn] = useState<number[]>(() => {
-      const given = panels.map((p) => p.props.defaultSize);
+    const limits = panels.map((p) => ({
+      min: finite(p.props.min, 10),
+      max: finite(p.props.max, 90),
+    }));
+    const [own, setOwn] = useState<number[] | null>(null);
+    const initial = () => {
+      const given = panels.map((p) =>
+        Number.isNaN(p.props.defaultSize) ? undefined : p.props.defaultSize,
+      );
       const used = given.reduce<number>((a, b) => a + (b ?? 0), 0);
       const free = given.filter((g) => g === undefined).length;
       return given.map((g) => g ?? (free ? (100 - used) / free : 0));
-    });
-    const sizes = sizesProp ?? own;
+    };
+    // panels can come and go: then the sizes start over
+    const base = sizesProp ?? (own?.length === panels.length ? own : initial());
+    const sizes = panels.map((_, i) => Math.max(0, finite(base[i], 100 / panels.length)));
     const latest = useRef(sizes);
     latest.current = sizes;
     const root = useRef<HTMLDivElement | null>(null);

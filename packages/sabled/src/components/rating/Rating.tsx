@@ -3,6 +3,7 @@ import "../../styles/motion.css";
 import "./styles.css";
 import React, { forwardRef, useId, useState } from "react";
 import { cx } from "../../utils/cx";
+import { finite } from "../../utils/finite";
 import { useControllable } from "../../hooks/useControllable";
 import { FormValue } from "../../utils/FormValue";
 import type { SbColor, SbSize } from "../../utils/props";
@@ -64,7 +65,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(
       value,
       defaultValue = 0,
       onValueChange,
-      count = 5,
+      count: countProp = 5,
       allowHalf = false,
       allowClear = true,
       readOnly = false,
@@ -81,7 +82,9 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(
     },
     ref,
   ) => {
-    const [val, setVal] = useControllable(value, defaultValue, onValueChange);
+    const count = finite(countProp, 5);
+    const [raw, setVal] = useControllable(value, defaultValue, onValueChange);
+    const val = finite(raw);
     const [hover, setHover] = useState<number | null>(null);
     // bumps on each pick so the filled symbols pop in, one after another
     const [burst, setBurst] = useState(0);

@@ -109,14 +109,20 @@ const Result = forwardRef<HTMLDivElement, ResultProps>(
             ))}
         </div>
         <h2
-          className={cx("m-0 text-xl font-semibold text-foreground sm:text-2xl", classNames?.title)}
+          className={cx(
+            "m-0 max-w-full text-xl font-semibold text-foreground sm:text-2xl",
+            classNames?.title,
+          )}
           style={styles?.title}
         >
           {title ?? (isCode ? code[status].title : null)}
         </h2>
         {(description ?? (isCode && code[status].text)) && (
           <p
-            className={cx("mt-2 mb-0 max-w-md text-default-600", classNames?.description)}
+            className={cx(
+              "mt-2 mb-0 max-w-[min(28rem,100%)] text-default-600",
+              classNames?.description,
+            )}
             style={styles?.description}
           >
             {description ?? code[status].text}

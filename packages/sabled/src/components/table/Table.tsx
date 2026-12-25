@@ -355,6 +355,8 @@ function Table<T extends object>({
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [columns, tdStyle],
   );
+  // a bare 0 or "" beside the rows is invalid HTML
+  const hasCaption = !!caption || caption === 0;
   const cellPad = isCompact ? "px-3 py-1.5" : "px-4 py-3";
   const colCount = columns.length + (selectable ? 1 : 0);
   const rowLabel = (row: T, key: string) => {
@@ -383,12 +385,12 @@ function Table<T extends object>({
         )}
       >
         <table
-          aria-label={caption ? undefined : ariaLabel}
+          aria-label={hasCaption ? undefined : ariaLabel}
           aria-busy={isLoading || undefined}
           className={cx("sb-table w-full border-collapse text-small", classNames?.table)}
           style={styles?.table}
         >
-          {caption && (
+          {hasCaption && (
             <caption className="px-4 pb-1 pt-3 text-start font-semibold text-foreground">
               {caption}
             </caption>
