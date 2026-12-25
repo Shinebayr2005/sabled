@@ -42,6 +42,12 @@ const NumberFormatterDocs = () => (
               <Row label='currency="MNT" locale="mn-MN"'>
                 <NumberFormatter value={1250000} currency="MNT" locale="mn-MN" />
               </Row>
+              <Row label='currency="MNT" notation="compact" locale="mn"'>
+                <NumberFormatter value={2450000} currency="MNT" notation="compact" locale="mn" />
+              </Row>
+              <Row label='suffix="₮"'>
+                <NumberFormatter value={1250000} suffix="₮" locale="mn" />
+              </Row>
               <Row label='notation="compact"'>
                 <NumberFormatter value={2450000} notation="compact" locale="en-US" />
               </Row>

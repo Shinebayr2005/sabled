@@ -2,6 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
+import { numberFormatter } from "../../utils/number";
 import { useLatest } from "../../hooks/useLatest";
 
 /** Inner parts of Statistic that `classNames` can style. */
@@ -80,7 +81,7 @@ const Statistic = forwardRef<HTMLDivElement, StatisticProps>(
       raf = requestAnimationFrame(tick);
       return () => cancelAnimationFrame(raf);
     }, [num, animate]);
-    const fmt = new Intl.NumberFormat(locale, {
+    const fmt = numberFormatter(locale, {
       ...(precision !== undefined && {
         minimumFractionDigits: precision,
         maximumFractionDigits: precision,

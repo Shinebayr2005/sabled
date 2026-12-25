@@ -14,6 +14,7 @@
     "props": [
       "Calendar.onValueChange",
       "Slider.onValueChange",
+      "DatePicker.editable",
       "DatePicker.format",
       "DateRangePicker.format",
       "DateTimePicker.format",
@@ -21,7 +22,7 @@
       "YearPicker.format"
     ]
   },
-  "sha256": "b15ac1998a068b47d943b368722398176a485b9cd05c8cfaf14bd790c3c829ee",
+  "sha256": "8ae4fab1f4d972b8f779e5fe8baa8a910703ffcd8828293cbb9492da01ee01bb",
   "entrypoints": {
     "name": "sabled",
     "main": "dist/index.cjs.js",

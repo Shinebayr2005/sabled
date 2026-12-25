@@ -2,7 +2,8 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DatePicker, DateRangePicker, DateTimePicker, MonthPicker, RelativeTime } from "../src";
 import { formatRelative } from "../src/components/relative-time/RelativeTime";
-import { dateFormatter, formatDate, isMongolian } from "../src/utils/date";
+import { dateFormatter, formatDate } from "../src/utils/date";
+import { isMongolian } from "../src/utils/isMongolian";
 
 const date = new Date(2026, 11, 5, 14, 7, 9);
 

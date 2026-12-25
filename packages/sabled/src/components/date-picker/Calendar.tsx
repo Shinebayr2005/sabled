@@ -2,7 +2,9 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
-import { dateFormatter, isMongolian } from "../../utils/date";
+import { say } from "../../utils/words";
+import { dateFormatter } from "../../utils/date";
+import { isMongolian } from "../../utils/isMongolian";
 import { useControllable } from "../../hooks/useControllable";
 
 /* ---------- date helpers (local dates, time ignored) ---------- */
@@ -309,10 +311,10 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
           type="button"
           aria-label={
             view === "days"
-              ? "Previous month"
+              ? say(locale, "Previous month")
               : view === "months"
-                ? "Previous year"
-                : "Previous years"
+                ? say(locale, "Previous year")
+                : say(locale, "Previous years")
           }
           disabled={view === "days" ? prevDisabled : isDisabled}
           onClick={() =>
@@ -335,10 +337,10 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
             disabled={isDisabled}
             aria-label={
               view === "days"
-                ? `${monthLabel}, choose month and year`
+                ? `${monthLabel}, ${say(locale, "choose month and year")}`
                 : view === "months"
-                  ? `${focused.getFullYear()}, choose year`
-                  : "Back to days"
+                  ? `${focused.getFullYear()}, ${say(locale, "choose year")}`
+                  : say(locale, "Back to days")
             }
             onClick={() =>
               setView(view === "days" ? "months" : view === "months" ? "years" : "days")
@@ -379,9 +381,10 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
         </h2>
         <button
           type="button"
-          aria-label={
-            view === "days" ? "Next month" : view === "months" ? "Next year" : "Next years"
-          }
+          aria-label={say(
+            locale,
+            view === "days" ? "Next month" : view === "months" ? "Next year" : "Next years",
+          )}
           disabled={view === "days" ? nextDisabled : isDisabled}
           onClick={() =>
             view === "days"
@@ -398,7 +401,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
         <div
           key={view + (view === "months" ? focused.getFullYear() : yearsFrom)}
           role="group"
-          aria-label={view === "months" ? "Months" : "Years"}
+          aria-label={say(locale, view === "months" ? "Months" : "Years")}
           className={cx("sb-pop-in grid grid-cols-3 gap-1 py-1", classNames?.months)}
           style={styles?.months}
         >

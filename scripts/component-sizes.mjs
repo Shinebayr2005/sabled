@@ -5,7 +5,7 @@
 // the two files a browser fetches. Run after `npm run build`.
 //
 //   node scripts/component-sizes.mjs           check every size against its budget
-//   node scripts/component-sizes.mjs --update  rewrite the budgets and the docs table
+//   node scripts/component-sizes.mjs --update  raise the budgets that are exceeded, rewrite the docs table
 //
 // Budgets live in packages/sabled/size-budgets.json; the docs table in
 // apps/docs/src/component-sizes.json.
@@ -82,13 +82,15 @@ rows.sort((a, b) => a.name.localeCompare(b.name));
 const budgetFor = (total) => Math.ceil((total * 1.03 + 100) / 50) * 50;
 
 if (process.argv.includes("--update")) {
+  // a budget that still holds stays: growing one component must not loosen the rest
+  const old = JSON.parse(readFileSync(budgetsFile, "utf8"));
+  const budgetOf = (r) => (r.total <= old[r.name] ? old[r.name] : budgetFor(r.total));
   writeFileSync(
     budgetsFile,
-    JSON.stringify(Object.fromEntries(rows.map((r) => [r.name, budgetFor(r.total)])), null, 2) +
-      "\n",
+    JSON.stringify(Object.fromEntries(rows.map((r) => [r.name, budgetOf(r)])), null, 2) + "\n",
   );
   const version = JSON.parse(readFileSync(join(pkg, "package.json"), "utf8")).version;
-  const table = rows.map((r) => ({ ...r, budget: budgetFor(r.total) }));
+  const table = rows.map((r) => ({ ...r, budget: budgetOf(r) }));
   writeFileSync(tableFile, JSON.stringify({ version, rows: table }, null, 2) + "\n");
   console.log(`Wrote ${rows.length} budgets and the docs table.`);
 } else {

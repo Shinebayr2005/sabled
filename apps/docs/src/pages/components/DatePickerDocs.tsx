@@ -25,7 +25,7 @@ const DatePickerDocs = () => (
       <Playground
         of="DatePicker"
         component={DatePicker as never}
-        include={["variant", "size", "clearable", "required", "invalid", "disabled"]}
+        include={["variant", "size", "editable", "clearable", "required", "invalid", "disabled"]}
         fixedProps={{ label: "Start date", errorMessage: "Pick a date" }}
         fixedCode={['label="Start date"']}
         frame={(n) => <div className="w-full max-w-xs">{n}</div>}
@@ -80,6 +80,42 @@ const DatePickerDocs = () => (
           maxValue={inDays(60)}
           isDateUnavailable={(d) => d.getDay() === 0 || d.getDay() === 6}
           description="Weekdays in the next two months"
+        />
+      </Example>
+    </Section>
+
+    <Section title="Typing a date">
+      <p className="leading-relaxed text-ink-muted">
+        <Tx
+          mn={
+            <>
+              <code>editable</code> бол огноог календариас сонгохоос гадна гараар бичиж болно.{" "}
+              <code>2026.12.25</code>, <code>26/12/25</code>, <code>20261225</code>,{" "}
+              <code>12/25</code> (энэ жил), <code>2026 оны 12-р сарын 25</code> гэх мэтээр уншина.
+              Enter дарах эсвэл талбараас гарахад утга болно. Огноо биш зүйл бичвэл үгийг нь үлдээж,
+              алдааг хэлж, формыг илгээхийг зогсооно. Доош сум календарийг нээнэ.
+            </>
+          }
+        >
+          With <code>editable</code>, people can type the date as well as pick it. It reads{" "}
+          <code>2026.12.25</code>, <code>20261225</code>, <code>12/25</code> (this year) and{" "}
+          <code>Dec 25, 2026</code>, in the order the format or the locale uses, on Enter or when
+          the field loses focus. Words that aren't a date stay in the field with an error, and the
+          form isn't submitted. The down arrow opens the calendar.
+        </Tx>
+      </p>
+      <Example
+        className="grid gap-4 sm:grid-cols-2"
+        code={`<DatePicker editable label="Birthday" placeholder="MM/DD/YYYY" format="MM/DD/YYYY" />
+<DatePicker editable label="Төрсөн өдөр" locale="mn" placeholder="2026.12.25" format="YYYY.MM.DD" />`}
+      >
+        <DatePicker editable label="Birthday" placeholder="MM/DD/YYYY" format="MM/DD/YYYY" />
+        <DatePicker
+          editable
+          label="Төрсөн өдөр"
+          locale="mn"
+          placeholder="2026.12.25"
+          format="YYYY.MM.DD"
         />
       </Example>
     </Section>

@@ -3,7 +3,9 @@ import "./styles.css";
 import React, { forwardRef, useEffect, useRef, useState } from "react";
 import { useResizeObserver } from "../../hooks/useObservers";
 import { cx } from "../../utils/cx";
+import { say } from "../../utils/words";
 import { dateFormatter } from "../../utils/date";
+import { isMongolian } from "../../utils/isMongolian";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
 
@@ -187,17 +189,22 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
             onClick={() => moveTo(today, false)}
             className="sb sb-press rounded-lg border border-default-200 px-3 py-1 text-sm font-medium text-foreground hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-focus"
           >
-            Today
+            {say(locale, "Today")}
           </button>
           <button
             type="button"
-            aria-label="Previous month"
+            aria-label={say(locale, "Previous month")}
             onClick={() => shift(-1)}
             className={nav}
           >
             <Icon name="chevronLeft" size={16} className="rtl:rotate-180" />
           </button>
-          <button type="button" aria-label="Next month" onClick={() => shift(1)} className={nav}>
+          <button
+            type="button"
+            aria-label={say(locale, "Next month")}
+            onClick={() => shift(1)}
+            className={nav}
+          >
             <Icon name="chevronRight" size={16} className="rtl:rotate-180" />
           </button>
         </div>
@@ -307,7 +314,7 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
                           ))}
                           {evs.length > 0 && (
                             <span className="sr-only">
-                              {evs.length} {evs.length === 1 ? "event" : "events"}
+                              {evs.length} {say(locale, evs.length === 1 ? "event" : "events")}
                             </span>
                           )}
                         </span>
@@ -341,7 +348,9 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
                           })}
                           {evs.length > maxEvents && (
                             <span className="ps-1 text-xs font-medium text-default-600">
-                              +{evs.length - maxEvents} more
+                              {isMongolian(locale)
+                                ? `Өөр ${evs.length - maxEvents}`
+                                : `+${evs.length - maxEvents} more`}
                             </span>
                           )}
                         </span>

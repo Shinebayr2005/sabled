@@ -1,5 +1,16 @@
 # sabled
 
+## 0.9.36
+
+### Patch Changes
+
+- Type a date, and more Mongolian:
+
+  - DatePicker takes `editable`: people can type the date as well as pick it. It reads "2026.12.25", "20261225", "12/25", "Dec 25, 2026" or "2026 оны 12-р сарын 25" on Enter or blur. Anything else stays in the field with an error and keeps the form from being submitted.
+  - With `locale="mn"`, NumberFormatter, Statistic and NumberInput write "₮ 5,000" and "1.2 сая" in Chrome and Edge too, which have no Mongolian data.
+  - With `locale="mn"`, the date components' own words are Mongolian: button names, placeholders, hints. Text you pass still wins.
+  - Scheduler's title was still in English in Chrome with `locale="mn"`.
+
 ## 0.9.35
 
 ### Patch Changes

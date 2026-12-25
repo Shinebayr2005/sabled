@@ -1,7 +1,8 @@
 import "../../styles/base.css";
 import React, { forwardRef, useEffect, useState } from "react";
 import { cx } from "../../utils/cx";
-import { dateFormatter, isMongolian } from "../../utils/date";
+import { dateFormatter } from "../../utils/date";
+import { isMongolian } from "../../utils/isMongolian";
 
 export interface RelativeTimeProps extends Omit<
   React.TimeHTMLAttributes<HTMLTimeElement>,

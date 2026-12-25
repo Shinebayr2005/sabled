@@ -4,6 +4,7 @@ import "../picker-base/styles.css";
 import "./styles.css";
 import React, { forwardRef, useImperativeHandle, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
+import { say } from "../../utils/words";
 import { dateFormatter, formatDate, type DateFormat } from "../../utils/date";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
@@ -100,11 +101,15 @@ function PeriodGrid({ mode, value, onPick, minValue, maxValue, locale }: GridPro
     "sb-press sb-press-sm inline-flex size-8 items-center justify-center rounded-lg text-default-600 hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus";
   return (
     // like Calendar: screen readers leave the arrow keys to the grid
-    <div role="application" aria-label={mode === "month" ? "Months" : "Years"} className="w-64 p-3">
+    <div
+      role="application"
+      aria-label={say(locale, mode === "month" ? "Months" : "Years")}
+      className="w-64 p-3"
+    >
       <div className="mb-2 flex items-center justify-between">
         <button
           type="button"
-          aria-label={mode === "month" ? "Previous year" : "Previous years"}
+          aria-label={say(locale, mode === "month" ? "Previous year" : "Previous years")}
           onClick={() => shift(-1)}
           className={nav}
         >
@@ -115,7 +120,7 @@ function PeriodGrid({ mode, value, onPick, minValue, maxValue, locale }: GridPro
         </span>
         <button
           type="button"
-          aria-label={mode === "month" ? "Next year" : "Next years"}
+          aria-label={say(locale, mode === "month" ? "Next year" : "Next years")}
           onClick={() => shift(1)}
           className={nav}
         >
@@ -125,7 +130,7 @@ function PeriodGrid({ mode, value, onPick, minValue, maxValue, locale }: GridPro
       <div
         ref={grid}
         role="grid"
-        aria-label={mode === "month" ? String(year) : "Years"}
+        aria-label={mode === "month" ? String(year) : say(locale, "Years")}
         className="grid grid-cols-3 gap-1"
       >
         {[0, 1, 2, 3].map((r) => (
@@ -237,7 +242,8 @@ function makePicker(mode: "month" | "year") {
             icon={<Icon name="calendar" size={16} />}
             display={display}
             hasValue={!!val}
-            placeholder={placeholder}
+            placeholder={say(locale, placeholder)}
+            clearLabel={say(locale, "Clear")}
             onClear={clearable ? () => commit(null) : undefined}
             name={name}
             formValue={
@@ -247,7 +253,7 @@ function makePicker(mode: "month" | "year") {
                   : String(val.getFullYear())
                 : undefined
             }
-            panelLabel={mode === "month" ? "Choose month" : "Choose year"}
+            panelLabel={say(locale, mode === "month" ? "Choose month" : "Choose year")}
           >
             <PeriodGrid
               mode={mode}

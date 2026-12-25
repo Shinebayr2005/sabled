@@ -6,6 +6,9 @@ import "./styles.css";
 import React, { forwardRef, useEffect, useId, useRef, useState } from "react";
 import { useFieldError } from "../form/context";
 import { cx } from "../../utils/cx";
+import { toLatinDigits } from "../../utils/digits";
+import { isMongolian } from "../../utils/isMongolian";
+import { numberFormatter } from "../../utils/number";
 import { useControllable } from "../../hooks/useControllable";
 import { FormValue } from "../../utils/FormValue";
 import { useLatest } from "../../hooks/useLatest";
@@ -92,27 +95,9 @@ const variantClass = (variant: NumberInputVariant, invalid: boolean) => {
 const decimals = (n: number) => (String(n).split(".")[1] ?? "").length;
 const round = (n: number, p: number) => Number(n.toFixed(p));
 
-/**
- * Arabic, Persian, Devanagari and other digits as 0–9: an Arabic keyboard types
- * ١٢٣, and the field shows them that way when the locale formats so.
- */
-// the zero of each digit set Intl can format with (arab, arabext, deva, beng,
-// guru, gujr, orya, tamldec, telu, knda, mlym, thai, laoo, tibt, mymr, khmr,
-// mong, fullwide)
-const zeros = [
-  0x660, 0x6f0, 0x966, 0x9e6, 0xa66, 0xae6, 0xb66, 0xbe6, 0xc66, 0xce6, 0xd66, 0xe50, 0xed0, 0xf20,
-  0x1040, 0x17e0, 0x1810, 0xff10,
-];
-const toLatinDigits = (text: string) =>
-  text.replace(/[^\p{ASCII}]/gu, (c) => {
-    const code = c.charCodeAt(0);
-    const zero = zeros.find((z) => code >= z && code <= z + 9);
-    return zero === undefined ? c : String(code - zero);
-  });
-
 /** Characters the locale uses for grouping and decimals, to parse what people type. */
 const separators = (locale?: string) => {
-  const parts = new Intl.NumberFormat(locale).formatToParts(12345.6);
+  const parts = new Intl.NumberFormat(isMongolian(locale) ? "en" : locale).formatToParts(12345.6);
   return {
     group: parts.find((p) => p.type === "group")?.value ?? ",",
     decimal: parts.find((p) => p.type === "decimal")?.value ?? ".",
@@ -181,7 +166,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
         ? ""
         : focused
           ? String(n).replace(".", decimal)
-          : new Intl.NumberFormat(locale, {
+          : numberFormatter(locale, {
               maximumFractionDigits: precision,
               ...formatOptions,
             }).format(n);

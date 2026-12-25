@@ -4,6 +4,7 @@ import "../picker-base/styles.css";
 import "./styles.css";
 import React, { forwardRef, useImperativeHandle, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
+import { say } from "../../utils/words";
 import { dateFormatter, formatDate, type DateFormat } from "../../utils/date";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
@@ -204,18 +205,19 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
           icon={<Icon name="calendar" size={16} />}
           display={display}
           hasValue={!!val}
-          placeholder={placeholder}
+          placeholder={say(locale, placeholder)}
+          clearLabel={say(locale, "Clear")}
           onClear={clearable ? () => commit(null) : undefined}
           name={name}
           formValue={val ? `${iso(val.start)}/${iso(val.end)}` : undefined}
-          panelLabel="Choose dates"
+          panelLabel={say(locale, "Choose dates")}
           classNames={classNames}
           styles={styles}
         >
           <div className={cx("flex max-sm:flex-col", classNames?.content)} style={styles?.content}>
             {presets && presets.length > 0 && (
               <ul
-                aria-label="Presets"
+                aria-label={say(locale, "Presets")}
                 className={cx(
                   "flex shrink-0 flex-wrap gap-0.5 border-default-200 p-2 max-sm:border-b sm:w-36 sm:flex-col sm:border-e",
                   classNames?.presets,
@@ -259,7 +261,7 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
                 className={cx("mt-2 text-xs text-default-500", classNames?.hint)}
                 style={styles?.hint}
               >
-                {anchor ? "Now pick the end date" : "Pick the start date"}
+                {say(locale, anchor ? "Now pick the end date" : "Pick the start date")}
               </p>
             </div>
           </div>

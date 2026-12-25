@@ -32,6 +32,8 @@ export interface PickerFieldProps extends FieldBaseProps {
   initialFocus?: () => HTMLElement | null | undefined;
   panelClassName?: string;
   panelLabel?: string;
+  /** Name of the button that empties the field. */
+  clearLabel?: string;
   id?: string;
   name?: string;
   /** Hidden inputs for forms. */
@@ -61,6 +63,7 @@ export function PickerField({
   initialFocus,
   panelClassName,
   panelLabel,
+  clearLabel = "Clear",
   label,
   description,
   errorMessage,
@@ -176,7 +179,7 @@ export function PickerField({
           {onClear && hasValue && !disabled && (
             <button
               type="button"
-              aria-label="Clear"
+              aria-label={clearLabel}
               onClick={(e) => {
                 e.stopPropagation();
                 onClear();

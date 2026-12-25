@@ -1,4 +1,5 @@
 import { cx } from "../../utils/cx";
+import { say } from "../../utils/words";
 import { dateFormatter } from "../../utils/date";
 import "../../styles/base.css";
 import "../business/styles.css";
@@ -55,26 +56,34 @@ export function Scheduler({
       <div className={cx("sb-business-row", classNames?.header)} style={styles?.header}>
         <Button
           size="sm"
-          aria-label={labels?.previous ?? "Previous day"}
+          aria-label={labels?.previous ?? say(locale, "Previous day")}
           onClick={() => onDateChange(shift(-1))}
         >
           ‹
         </Button>
         <Button size="sm" onClick={() => onDateChange(new Date())}>
-          {labels?.today ?? "Today"}
+          {labels?.today ?? say(locale, "Today")}
         </Button>
-        <Button size="sm" aria-label={labels?.next ?? "Next day"} onClick={() => onDateChange(end)}>
+        <Button
+          size="sm"
+          aria-label={labels?.next ?? say(locale, "Next day")}
+          onClick={() => onDateChange(end)}
+        >
           ›
         </Button>
       </div>
-      <strong aria-live="polite">{start.toLocaleDateString(locale, { dateStyle: "full" })}</strong>
+      <strong aria-live="polite">
+        {dateFormatter(locale, { dateStyle: "full" }).format(start)}
+      </strong>
       <div
         className={cx("sb-business sb-business-enter", classNames?.grid)}
         style={styles?.grid}
         key={+start}
       >
         {list.length === 0
-          ? emptyContent
+          ? typeof emptyContent === "string"
+            ? say(locale, emptyContent)
+            : emptyContent
           : list.map((e) => (
               <article
                 className={cx("sb-business-card", classNames?.event)}

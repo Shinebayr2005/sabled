@@ -17,6 +17,8 @@ export interface TimePanelProps {
   minuteStep?: number;
   /** Return true for times that can't be picked. */
   isTimeUnavailable?: (t: TimeValue) => boolean;
+  /** Translates the column names. */
+  translate?: (text: string) => string;
   className?: string;
 }
 
@@ -99,6 +101,7 @@ export function TimePanel({
   hour12 = false,
   minuteStep = 1,
   isTimeUnavailable,
+  translate = (text) => text,
   className,
 }: TimePanelProps) {
   const t = value ?? { hours: 0, minutes: 0, seconds: 0 };
@@ -124,20 +127,20 @@ export function TimePanel({
   return (
     <div className={cx("flex gap-1 p-1", className)}>
       <Column
-        label="Hours"
+        label={translate("Hours")}
         items={hours}
         current={value ? t.hours : null}
         onPick={(h) => set({ hours: h })}
       />
       <Column
-        label="Minutes"
+        label={translate("Minutes")}
         items={steps(60, "minutes")}
         current={value ? t.minutes : null}
         onPick={(m) => set({ minutes: m })}
       />
       {withSeconds && (
         <Column
-          label="Seconds"
+          label={translate("Seconds")}
           items={steps(60, "seconds")}
           current={value ? t.seconds : null}
           onPick={(s) => set({ seconds: s })}
@@ -145,10 +148,10 @@ export function TimePanel({
       )}
       {hour12 && (
         <Column
-          label="AM/PM"
+          label={translate("AM/PM")}
           items={[
-            { value: 0, text: "AM" },
-            { value: 1, text: "PM" },
+            { value: 0, text: translate("AM") },
+            { value: 1, text: translate("PM") },
           ]}
           current={value ? (pm ? 1 : 0) : null}
           onPick={(p) => set({ hours: (t.hours % 12) + (p ? 12 : 0) })}

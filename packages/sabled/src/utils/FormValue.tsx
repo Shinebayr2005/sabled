@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { useFormReset } from "../hooks/useFormReset";
 
 /** Invisible, but still a real input: the browser validates it and the Form reads it. */
@@ -25,7 +25,10 @@ export function FormValue({
   disabled = false,
   onReset,
   id,
+  error = "",
 }: {
+  /** Why the field can't be submitted as it is; blocks the form until it is gone. */
+  error?: string;
   /** Put the field back to its default when the form is reset. */
   onReset?: () => void;
   id?: string;
@@ -36,6 +39,7 @@ export function FormValue({
 }) {
   const ref = useRef<HTMLInputElement>(null);
   useFormReset(ref, () => onReset?.());
+  useEffect(() => ref.current?.setCustomValidity(error), [error]);
   if (!name && !required) return null;
   const multi = Array.isArray(value);
   const list: readonly string[] = multi ? value : value ? [value as string] : [];

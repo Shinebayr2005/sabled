@@ -1089,6 +1089,10 @@
       "id": "limits-and-unavailable-days"
     },
     {
+      "title": "Typing a date",
+      "id": "typing-a-date"
+    },
+    {
       "title": "Format and locale",
       "id": "format-and-locale"
     },

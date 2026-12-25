@@ -4,6 +4,7 @@ import "../picker-base/styles.css";
 import "./styles.css";
 import React, { forwardRef, useImperativeHandle, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
+import { say } from "../../utils/words";
 import { dateFormatter, formatDate, type DateFormat } from "../../utils/date";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
@@ -148,11 +149,12 @@ const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
           icon={<Icon name="calendar" size={16} />}
           display={val && (format ? formatDate(val, format, locale) : fmt.format(val))}
           hasValue={!!val}
-          placeholder={placeholder}
+          placeholder={say(locale, placeholder)}
+          clearLabel={say(locale, "Clear")}
           onClear={clearable ? () => commit(null) : undefined}
           name={name}
           formValue={val ? local(val, withSeconds) : undefined}
-          panelLabel="Choose date and time"
+          panelLabel={say(locale, "Choose date and time")}
           classNames={classNames}
           styles={styles}
         >
@@ -211,6 +213,7 @@ const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
                 }}
                 withSeconds={withSeconds}
                 hour12={hour12}
+                translate={(text) => say(locale, text)}
                 minuteStep={minuteStep}
               />
               <div

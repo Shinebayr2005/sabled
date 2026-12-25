@@ -5150,6 +5150,13 @@
       "description": ""
     },
     {
+      "name": "editable",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Let people type the date too: \"2026.12.25\", \"12/25\" or \"2026 оны 12-р сарын 25\".\nIt is read on Enter or when the field loses focus."
+    },
+    {
       "name": "errorMessage",
       "type": "ReactNode",
       "required": false,
@@ -13486,6 +13493,13 @@
       "default": "1",
       "required": false,
       "description": "Minute (and second) step, e.g. 15."
+    },
+    {
+      "name": "translate",
+      "type": "(text: string) => string",
+      "default": "(text) => text",
+      "required": false,
+      "description": "Translates the column names."
     },
     {
       "name": "withSeconds",

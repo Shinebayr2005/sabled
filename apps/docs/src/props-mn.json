@@ -398,6 +398,8 @@
   "How the date is written: a pattern such as \"YYYY.MM.DD\" or \"YYYY оны M сарын D\",\nor a function. Wins over `formatOptions`.": "Огноог хэрхэн бичих: \"YYYY.MM.DD\", \"YYYY оны M сарын D\" мэт загвар эсвэл функц. `formatOptions`-оос түрүүлж үйлчилнэ.",
   "How the date is written: a pattern such as \"YYYY.MM.DD HH:mm\",\nor a function. Wins over `formatOptions`.": "Огноог хэрхэн бичих: \"YYYY.MM.DD HH:mm\" мэт загвар эсвэл функц. `formatOptions`-оос түрүүлж үйлчилнэ.",
   "How the value is written: a pattern such as \"YYYY.MM\" or \"YYYY оны M сар\",\nor a function.": "Утгыг хэрхэн бичих: \"YYYY.MM\", \"YYYY оны M сар\" мэт загвар эсвэл функц.",
+  "Let people type the date too: \"2026.12.25\", \"12/25\" or \"2026 оны 12-р сарын 25\".\nIt is read on Enter or when the field loses focus.": "Огноог гараар бичихийг зөвшөөрнө: \"2026.12.25\", \"12/25\", \"2026 оны 12-р сарын 25\". Enter дарах эсвэл талбараас гарахад уншина.",
+  "Translates the column names.": "Баганын нэрсийг орчуулна.",
   "How the date is written in the field.": "Огноо талбарт хэрхэн бичигдэх.",
   "How the value is shown when the field isn't focused, e.g. currency or percent.": "Талбар focus-гүй үед утга хэрхэн харагдах, ж.нь валют эсвэл хувь.",
   "How values are written (label, tooltip, screen readers), e.g. currency.": "Утгууд хэрхэн бичигдэх (шошго, tooltip, screen reader), ж.нь валют.",

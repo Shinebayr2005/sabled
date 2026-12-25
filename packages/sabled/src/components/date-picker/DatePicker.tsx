@@ -2,18 +2,21 @@ import "../../styles/base.css";
 import "../../styles/required.css";
 import "../../styles/float.css";
 import "./styles.css";
-import React, { forwardRef, useId, useRef } from "react";
+import React, { forwardRef, useId, useRef, useState } from "react";
 import { useFieldError } from "../form/context";
 import Portal from "../../utils/Portal";
 import { FormValue } from "../../utils/FormValue";
 import { announce } from "../../utils/announce";
 import { cx } from "../../utils/cx";
 import { dateFormatter, formatDate, type DateFormat } from "../../utils/date";
+import { isMongolian } from "../../utils/isMongolian";
+import { parseDate } from "../../utils/parseDate";
+import { say } from "../../utils/words";
 import { useControllable } from "../../hooks/useControllable";
 import { useDismiss } from "../../hooks/useDismiss";
 import { useFloating } from "../../hooks/useFloating";
 import { usePresence } from "../../hooks/usePresence";
-import Calendar, { type CalendarProps } from "./Calendar";
+import Calendar, { sameDay, startOfDay, type CalendarProps } from "./Calendar";
 import type { SbSize } from "../../utils/props";
 import { inert } from "../../utils/inert";
 
@@ -46,6 +49,11 @@ export interface DatePickerProps extends Pick<
   invalid?: boolean;
   disabled?: boolean;
   required?: boolean;
+  /**
+   * Let people type the date too: "2026.12.25", "12/25" or "2026 оны 12-р сарын 25".
+   * It is read on Enter or when the field loses focus.
+   */
+  editable?: boolean;
   /** Show a button that empties the field. */
   clearable?: boolean;
   /** Form name; submits the date as `YYYY-MM-DD`. */
@@ -101,6 +109,33 @@ const defaultFormat: Intl.DateTimeFormatOptions = {
 const iso = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
+const calendarIcon = (
+  <svg
+    viewBox="0 0 16 16"
+    width="16"
+    height="16"
+    fill="none"
+    aria-hidden
+    className="shrink-0 text-default-500"
+  >
+    <rect
+      x="2.25"
+      y="3.25"
+      width="11.5"
+      height="10.5"
+      rx="2"
+      stroke="currentColor"
+      strokeWidth="1.4"
+    />
+    <path
+      d="M2.5 6.5h11M5.5 2v2.5M10.5 2v2.5"
+      stroke="currentColor"
+      strokeWidth="1.4"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
 /** A field that opens a calendar to pick a date. */
 const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePicker(
   {
@@ -117,6 +152,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
     invalid: isInvalidProp = false,
     disabled: isDisabled = false,
     required: isRequired = false,
+    editable: isEditable = false,
     clearable: isClearable = true,
     name,
     variant = "filled",
@@ -136,38 +172,105 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
   ref,
 ) {
   const field = useFieldError(name, errorMessageProp);
-  const isInvalid = isInvalidProp || !!field.error;
-  const errorMessage = field.error ?? errorMessageProp;
+  // what is being typed; null shows the date itself
+  const [draft, setDraft] = useState<string | null>(null);
+  const [typedError, setTypedError] = useState("");
+  const isInvalid = isInvalidProp || !!field.error || !!typedError;
+  const errorMessage = typedError || (field.error ?? errorMessageProp);
   const [date, setDateState] = useControllable<Date | null>(value, defaultValue, (next) => {
     onChange?.(next);
     if (onChange !== onValueChange) onValueChange?.(next);
   });
   const setDate = (d: Date | null) => {
     field.clear();
+    setTypedError("");
+    setDraft(null);
     setDateState(d);
   };
   const [open, setOpen] = useControllable(isOpen, false, onOpenChange);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  /** What opened the calendar, to give focus back to. */
+  const openerRef = useRef<HTMLElement | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const id = useId();
   const labelId = `${id}-label`;
   const valueId = `${id}-value`;
   const helperId = `${id}-helper`;
+  const inputId = `${id}-input`;
   const presence = usePresence(open);
   const { style, side } = useFloating(wrapperRef, panelRef, presence.mounted, "bottom-start", 6);
 
+  const toggle = (opener: HTMLElement) => {
+    openerRef.current = opener;
+    setOpen(!open);
+  };
   const close = (refocus: boolean) => {
     setOpen(false);
-    if (refocus) triggerRef.current?.focus();
+    if (refocus) (openerRef.current ?? triggerRef.current)?.focus();
   };
   useDismiss(open, [wrapperRef, panelRef], (reason) => close(reason === "escape"));
 
   const helper = isInvalid && errorMessage ? errorMessage : description;
   const s = sizeClass[size];
   const write = (d: Date) =>
-    format ? formatDate(d, format, locale) : dateFormatter(locale, formatOptions).format(d);
+    format
+      ? formatDate(d, format, locale)
+      : dateFormatter(
+          locale,
+          // a typed year is Gregorian, so the one shown must be: Thai writes 2569 for 2026
+          isEditable && !isMongolian(locale)
+            ? { ...formatOptions, calendar: "gregory" }
+            : formatOptions,
+        ).format(d);
   const text = date && write(date);
+
+  // a date set from outside replaces what was being typed; the same day in a new
+  // Date object, as an inline value makes on every render, does not
+  const time = date?.getTime();
+  const [prevTime, setPrevTime] = useState(time);
+  if (!Object.is(time, prevTime)) {
+    setPrevTime(time);
+    if (date) {
+      setDraft(null);
+      setTypedError("");
+    }
+  }
+
+  /** Read what was typed. False when it isn't a date that can be picked. */
+  const commitDraft = () => {
+    // what was refused once stays refused until it is edited; don't announce it again
+    if (draft === null || typedError) return !typedError;
+    if (draft === text || !draft.trim()) {
+      if (draft === text) setDraft(null);
+      else setDate(null);
+      return true;
+    }
+    const typed = parseDate(draft, { format, locale });
+    const picked =
+      typed &&
+      !(minValue && typed < startOfDay(minValue)) &&
+      !(maxValue && typed > startOfDay(maxValue)) &&
+      !isDateUnavailable?.(typed);
+    if (picked) {
+      if (sameDay(typed, date)) {
+        setDraft(null);
+        setTypedError("");
+      } else setDate(typed);
+      return true;
+    }
+    // keep the words to be corrected, but never submit another date under them
+    const error = typed
+      ? say(locale, "This date can't be picked")
+      : `${say(locale, "Enter a date like")} ${write(new Date())}`;
+    if (date) setDateState(null);
+    setTypedError(error);
+    announce(error);
+    return false;
+  };
+
+  const Label = isEditable ? "label" : "span";
 
   return (
     <div
@@ -176,8 +279,9 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
       style={styles?.base}
     >
       {label && (
-        <span
+        <Label
           id={labelId}
+          htmlFor={isEditable ? inputId : undefined}
           className={cx(
             "mb-1.5 block font-medium",
             s.label,
@@ -188,7 +292,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
           style={styles?.label}
         >
           {label}
-        </span>
+        </Label>
       )}
       <div
         ref={wrapperRef}
@@ -198,66 +302,90 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
           s.box,
           variantClass(variant, isInvalid, open),
           isDisabled && "pointer-events-none opacity-50",
+          isEditable && "has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-focus",
           classNames?.inputWrapper,
         )}
         style={styles?.inputWrapper}
       >
-        <button
-          ref={triggerRef}
-          type="button"
-          disabled={isDisabled}
-          aria-haspopup="dialog"
-          aria-expanded={open}
-          aria-labelledby={label ? `${labelId} ${valueId}` : valueId}
-          aria-describedby={helper ? helperId : undefined}
-          data-invalid={isInvalid || undefined}
-          onClick={() => setOpen(!open)}
-          onKeyDown={(e) => {
-            if (e.key === "ArrowDown" && !open) {
-              e.preventDefault();
-              setOpen(true);
-            }
-          }}
-          className="sb flex h-full min-w-0 flex-1 items-center gap-2 rounded-[inherit] px-3 text-start outline-none focus-visible:ring-2 focus-visible:ring-focus"
-        >
-          <svg
-            viewBox="0 0 16 16"
-            width="16"
-            height="16"
-            fill="none"
-            aria-hidden
-            className="shrink-0 text-default-500"
-          >
-            <rect
-              x="2.25"
-              y="3.25"
-              width="11.5"
-              height="10.5"
-              rx="2"
-              stroke="currentColor"
-              strokeWidth="1.4"
+        {isEditable ? (
+          <>
+            <button
+              ref={triggerRef}
+              type="button"
+              disabled={isDisabled}
+              aria-haspopup="dialog"
+              aria-expanded={open}
+              aria-label={say(locale, "Choose date")}
+              onClick={(e) => toggle(e.currentTarget)}
+              className="sb sb-press sb-press-sm ms-1.5 inline-flex size-7 pointer-coarse:size-8! shrink-0 items-center justify-center rounded-md hover:bg-default-200 focus-visible:outline-2 focus-visible:outline-focus"
+            >
+              {calendarIcon}
+            </button>
+            <input
+              ref={inputRef}
+              id={inputId}
+              type="text"
+              autoComplete="off"
+              disabled={isDisabled}
+              placeholder={say(locale, placeholder)}
+              aria-invalid={isInvalid || undefined}
+              aria-required={isRequired || undefined}
+              aria-describedby={helper ? helperId : undefined}
+              value={draft ?? text ?? ""}
+              onChange={(e) => {
+                field.clear();
+                setTypedError("");
+                setDraft(e.target.value);
+              }}
+              onBlur={() => commitDraft()}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.nativeEvent.isComposing && draft !== null) {
+                  // the first Enter reads the date, the next one submits the form
+                  if (!commitDraft() || !sameDay(date, parseDate(draft, { format, locale })))
+                    e.preventDefault();
+                } else if (e.key === "ArrowDown" && !open) {
+                  e.preventDefault();
+                  if (commitDraft()) toggle(e.currentTarget);
+                }
+              }}
+              className="sb h-full min-w-0 flex-1 rounded-[inherit] bg-transparent px-1.5 text-foreground outline-none placeholder:text-default-600 pointer-coarse:text-base"
             />
-            <path
-              d="M2.5 6.5h11M5.5 2v2.5M10.5 2v2.5"
-              stroke="currentColor"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-            />
-          </svg>
-          <span
-            id={valueId}
-            className={cx("truncate", text ? "text-foreground" : "text-default-600")}
+          </>
+        ) : (
+          <button
+            ref={triggerRef}
+            type="button"
+            disabled={isDisabled}
+            aria-haspopup="dialog"
+            aria-expanded={open}
+            aria-labelledby={label ? `${labelId} ${valueId}` : valueId}
+            aria-describedby={helper ? helperId : undefined}
+            data-invalid={isInvalid || undefined}
+            onClick={(e) => toggle(e.currentTarget)}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowDown" && !open) {
+                e.preventDefault();
+                toggle(e.currentTarget);
+              }
+            }}
+            className="sb flex h-full min-w-0 flex-1 items-center gap-2 rounded-[inherit] px-3 text-start outline-none focus-visible:ring-2 focus-visible:ring-focus"
           >
-            {text ?? placeholder}
-          </span>
-        </button>
-        {isClearable && date && !isDisabled && (
+            {calendarIcon}
+            <span
+              id={valueId}
+              className={cx("truncate", text ? "text-foreground" : "text-default-600")}
+            >
+              {text ?? say(locale, placeholder)}
+            </span>
+          </button>
+        )}
+        {isClearable && (date || draft) && !isDisabled && (
           <button
             type="button"
-            aria-label="Clear date"
+            aria-label={say(locale, "Clear date")}
             onClick={() => {
               setDate(null);
-              triggerRef.current?.focus();
+              (inputRef.current ?? triggerRef.current)?.focus();
             }}
             className="sb sb-press sb-press-sm me-1.5 inline-flex size-6 pointer-coarse:size-8! shrink-0 items-center justify-center rounded-md text-default-600 hover:bg-default-200 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"
           >
@@ -276,7 +404,12 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
           value={date ? iso(date) : ""}
           required={isRequired}
           disabled={isDisabled}
-          onReset={() => setDateState(defaultValue)}
+          error={typedError}
+          onReset={() => {
+            setDraft(null);
+            setTypedError("");
+            setDateState(defaultValue);
+          }}
         />
       </div>
       {helper && (
@@ -300,7 +433,13 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
             inert={inert(presence.state === "closed")}
             data-side={side}
             role="dialog"
-            aria-label={typeof label === "string" ? `Choose ${label.toLowerCase()}` : "Choose date"}
+            aria-label={
+              typeof label !== "string"
+                ? say(locale, "Choose date")
+                : isMongolian(locale)
+                  ? `${label} сонгох`
+                  : `Choose ${label.toLowerCase()}`
+            }
             style={{ ...style, ...styles?.popover }}
             // Tab past the last button: focus left the calendar, so close it
             onBlur={(e) => {

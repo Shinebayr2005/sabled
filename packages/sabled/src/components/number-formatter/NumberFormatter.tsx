@@ -1,6 +1,7 @@
 import "../../styles/base.css";
 import React, { forwardRef } from "react";
 import { cx } from "../../utils/cx";
+import { numberFormatter } from "../../utils/number";
 
 export interface NumberFormatterProps extends Omit<
   React.HTMLAttributes<HTMLSpanElement>,
@@ -52,7 +53,7 @@ const NumberFormatter = forwardRef<HTMLSpanElement, NumberFormatterProps>(
       value === null || value === undefined || (typeof value === "number" && Number.isNaN(value));
     const text = bad
       ? fallback
-      : new Intl.NumberFormat(locale, {
+      : numberFormatter(locale, {
           style: currency ? "currency" : percent ? "percent" : "decimal",
           currency,
           notation,

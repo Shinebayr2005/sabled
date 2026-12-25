@@ -1,3 +1,5 @@
+import { isMongolian } from "./isMongolian";
+
 /**
  * Dates as text. Everything goes through Intl except Mongolian: Chrome and Edge
  * ship without its data and answer in English, so its words are written here,
@@ -15,9 +17,6 @@ const weekdays = "ням даваа мягмар лхагва пүрэв баа�
 const pad = (n: number, length = 2) => String(n).padStart(length, "0");
 const capital = (s: string) => s[0].toUpperCase() + s.slice(1);
 const monthName = (m: number) => `${m < 10 ? ordinals[m] : `арван ${ordinals[m - 10]}`} сар`;
-
-/** Mongolian in Cyrillic; mn-Mong is another script. */
-export const isMongolian = (locale?: string) => /^mn(-Cyrl)?(-MN)?$/i.test(locale ?? "");
 
 const written = new Set(
   "dateStyle timeStyle weekday year month day hour minute second hour12 hourCycle".split(" "),

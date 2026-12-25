@@ -1,5 +1,5 @@
 {
-  "version": "0.9.35",
+  "version": "0.9.36",
   "rows": [
     {
       "name": "Accordion",
@@ -45,9 +45,9 @@
     },
     {
       "name": "AngleSlider",
-      "js": 1677,
+      "js": 1692,
       "css": 3001,
-      "total": 4678,
+      "total": 4693,
       "budget": 4900
     },
     {
@@ -73,9 +73,9 @@
     },
     {
       "name": "Autocomplete",
-      "js": 6145,
+      "js": 6179,
       "css": 4036,
-      "total": 10181,
+      "total": 10215,
       "budget": 10500
     },
     {
@@ -164,10 +164,10 @@
     },
     {
       "name": "Calendar",
-      "js": 3854,
-      "css": 3601,
-      "total": 7455,
-      "budget": 7800
+      "js": 4434,
+      "css": 3705,
+      "total": 8139,
+      "budget": 8500
     },
     {
       "name": "Card",
@@ -185,9 +185,9 @@
     },
     {
       "name": "Cascader",
-      "js": 5751,
+      "js": 5785,
       "css": 4077,
-      "total": 9828,
+      "total": 9862,
       "budget": 10200
     },
     {
@@ -276,9 +276,9 @@
     },
     {
       "name": "ColorInput",
-      "js": 7316,
+      "js": 7352,
       "css": 4528,
-      "total": 11844,
+      "total": 11880,
       "budget": 12200
     },
     {
@@ -290,9 +290,9 @@
     },
     {
       "name": "Combobox",
-      "js": 6148,
+      "js": 6186,
       "css": 4036,
-      "total": 10184,
+      "total": 10222,
       "budget": 10500
     },
     {
@@ -346,10 +346,10 @@
     },
     {
       "name": "Countdown",
-      "js": 1466,
+      "js": 1764,
       "css": 2763,
-      "total": 4229,
-      "budget": 4400
+      "total": 4527,
+      "budget": 4800
     },
     {
       "name": "DataTable",
@@ -360,24 +360,24 @@
     },
     {
       "name": "DatePicker",
-      "js": 7060,
-      "css": 3877,
-      "total": 10937,
-      "budget": 11400
+      "js": 9065,
+      "css": 3967,
+      "total": 13032,
+      "budget": 13550
     },
     {
       "name": "DateRangePicker",
-      "js": 9006,
-      "css": 4680,
-      "total": 13686,
-      "budget": 14200
+      "js": 9622,
+      "css": 4761,
+      "total": 14383,
+      "budget": 14950
     },
     {
       "name": "DateTimePicker",
-      "js": 9622,
-      "css": 4800,
-      "total": 14422,
-      "budget": 15000
+      "js": 10281,
+      "css": 4883,
+      "total": 15164,
+      "budget": 15750
     },
     {
       "name": "Descriptions",
@@ -465,10 +465,10 @@
     },
     {
       "name": "EventCalendar",
-      "js": 4098,
+      "js": 4702,
       "css": 3791,
-      "total": 7889,
-      "budget": 8250
+      "total": 8493,
+      "budget": 8850
     },
     {
       "name": "exportChart",
@@ -500,9 +500,9 @@
     },
     {
       "name": "FilterBar",
-      "js": 21027,
-      "css": 7703,
-      "total": 28730,
+      "js": 21852,
+      "css": 7775,
+      "total": 29627,
       "budget": 29700
     },
     {
@@ -647,9 +647,9 @@
     },
     {
       "name": "Kanban",
-      "js": 10014,
+      "js": 10059,
       "css": 4615,
-      "total": 14629,
+      "total": 14674,
       "budget": 15150
     },
     {
@@ -773,10 +773,10 @@
     },
     {
       "name": "MonthPicker",
-      "js": 7118,
+      "js": 7760,
       "css": 4068,
-      "total": 11186,
-      "budget": 11650
+      "total": 11828,
+      "budget": 12300
     },
     {
       "name": "Navbar",
@@ -808,17 +808,17 @@
     },
     {
       "name": "NumberFormatter",
-      "js": 365,
+      "js": 675,
       "css": 2161,
-      "total": 2526,
-      "budget": 2650
+      "total": 2836,
+      "budget": 3050
     },
     {
       "name": "NumberInput",
-      "js": 3040,
+      "js": 3347,
       "css": 3230,
-      "total": 6270,
-      "budget": 6400
+      "total": 6577,
+      "budget": 6900
     },
     {
       "name": "Overlay",
@@ -850,9 +850,9 @@
     },
     {
       "name": "PinInput",
-      "js": 2952,
+      "js": 2982,
       "css": 3364,
-      "total": 6316,
+      "total": 6346,
       "budget": 6550
     },
     {
@@ -920,16 +920,16 @@
     },
     {
       "name": "Rating",
-      "js": 1862,
+      "js": 1885,
       "css": 2954,
-      "total": 4816,
+      "total": 4839,
       "budget": 5050
     },
     {
       "name": "RelativeTime",
-      "js": 1884,
+      "js": 1892,
       "css": 2161,
-      "total": 4045,
+      "total": 4053,
       "budget": 4300
     },
     {
@@ -962,10 +962,10 @@
     },
     {
       "name": "Scheduler",
-      "js": 3423,
+      "js": 3988,
       "css": 3977,
-      "total": 7400,
-      "budget": 7750
+      "total": 7965,
+      "budget": 8350
     },
     {
       "name": "ScrollArea",
@@ -983,16 +983,16 @@
     },
     {
       "name": "SegmentedControl",
-      "js": 1957,
+      "js": 1970,
       "css": 3199,
-      "total": 5156,
+      "total": 5169,
       "budget": 5350
     },
     {
       "name": "Select",
-      "js": 9525,
+      "js": 9558,
       "css": 4257,
-      "total": 13782,
+      "total": 13815,
       "budget": 14350
     },
     {
@@ -1032,9 +1032,9 @@
     },
     {
       "name": "Slider",
-      "js": 2588,
+      "js": 2606,
       "css": 3700,
-      "total": 6288,
+      "total": 6306,
       "budget": 6400
     },
     {
@@ -1109,10 +1109,10 @@
     },
     {
       "name": "Statistic",
-      "js": 1466,
+      "js": 1761,
       "css": 2763,
-      "total": 4229,
-      "budget": 4400
+      "total": 4524,
+      "budget": 4800
     },
     {
       "name": "Stepper",
@@ -1158,9 +1158,9 @@
     },
     {
       "name": "TagsInput",
-      "js": 3777,
+      "js": 3820,
       "css": 3467,
-      "total": 7244,
+      "total": 7287,
       "budget": 7550
     },
     {
@@ -1193,9 +1193,9 @@
     },
     {
       "name": "TimePicker",
-      "js": 6225,
+      "js": 6274,
       "css": 4190,
-      "total": 10415,
+      "total": 10464,
       "budget": 10800
     },
     {
@@ -1249,9 +1249,9 @@
     },
     {
       "name": "Transfer",
-      "js": 3918,
+      "js": 3941,
       "css": 4007,
-      "total": 7925,
+      "total": 7948,
       "budget": 8350
     },
     {
@@ -1270,9 +1270,9 @@
     },
     {
       "name": "TreeSelect",
-      "js": 7736,
+      "js": 7752,
       "css": 4360,
-      "total": 12096,
+      "total": 12112,
       "budget": 12350
     },
     {
@@ -1312,10 +1312,10 @@
     },
     {
       "name": "YearPicker",
-      "js": 7139,
+      "js": 7742,
       "css": 4068,
-      "total": 11207,
-      "budget": 11650
+      "total": 11810,
+      "budget": 12300
     }
   ]
 }
