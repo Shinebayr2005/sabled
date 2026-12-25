@@ -1,6 +1,6 @@
 {
   "name": "sabled",
-  "version": "0.9.33",
+  "version": "0.9.34",
   "description": "Sabled UI: a zero-setup React UI library with 150+ TypeScript components, accessible controls, charts and dark mode. No provider or manual CSS import required.",
   "main": "dist/index.cjs.js",
   "module": "dist/esm/index.js",

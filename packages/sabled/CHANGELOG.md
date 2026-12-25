@@ -1,5 +1,18 @@
 # sabled
 
+## 0.9.34
+
+### Patch Changes
+
+- cf71e11: Select fills its row like Input and the other fields. It used to be a narrow inline box unless `fullWidth` was set; give it a width with `className="w-48"` to keep it narrow. Text entered in a field is now regular weight (400) instead of medium, as in HeroUI, Ant Design and Mantine.
+- f2173ba: Fixes found by running NVDA over twenty components in Chrome and Firefox:
+
+  - `message()` and `notification()` are read out. They were silent, because the toast arrived together with its live region.
+  - Calendar, DatePicker and MonthPicker receive the arrow keys, and DatePicker says the date that was chosen.
+  - SortableList rows can be picked up and moved in NVDA's reading mode.
+  - Combobox says its label and role on focus instead of its first option.
+  - The star of a required label is no longer read as "star".
+
 ## 0.9.33
 
 ### Patch Changes
