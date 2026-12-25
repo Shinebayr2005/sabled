@@ -2,12 +2,13 @@ import "../../styles/base.css";
 import "../../styles/required.css";
 import "../../styles/float.css";
 import "./styles.css";
-import React, { forwardRef, useId, useMemo, useRef } from "react";
+import React, { forwardRef, useId, useRef } from "react";
 import { useFieldError } from "../form/context";
 import Portal from "../../utils/Portal";
 import { FormValue } from "../../utils/FormValue";
 import { announce } from "../../utils/announce";
 import { cx } from "../../utils/cx";
+import { dateFormatter, formatDate, type DateFormat } from "../../utils/date";
 import { useControllable } from "../../hooks/useControllable";
 import { useDismiss } from "../../hooks/useDismiss";
 import { useFloating } from "../../hooks/useFloating";
@@ -35,6 +36,11 @@ export interface DatePickerProps extends Pick<
   description?: React.ReactNode;
   errorMessage?: React.ReactNode;
   placeholder?: string;
+  /**
+   * How the date is written: a pattern such as "YYYY.MM.DD" or "YYYY оны M сарын D",
+   * or a function. Wins over `formatOptions`.
+   */
+  format?: DateFormat;
   /** How the date is written in the field. */
   formatOptions?: Intl.DateTimeFormatOptions;
   invalid?: boolean;
@@ -106,6 +112,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
     description,
     errorMessage: errorMessageProp,
     placeholder = "Select a date",
+    format,
     formatOptions = defaultFormat,
     invalid: isInvalidProp = false,
     disabled: isDisabled = false,
@@ -158,10 +165,9 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
 
   const helper = isInvalid && errorMessage ? errorMessage : description;
   const s = sizeClass[size];
-  const text = useMemo(
-    () => (date ? new Intl.DateTimeFormat(locale, formatOptions).format(date) : null),
-    [date, locale, formatOptions],
-  );
+  const write = (d: Date) =>
+    format ? formatDate(d, format, locale) : dateFormatter(locale, formatOptions).format(d);
+  const text = date && write(date);
 
   return (
     <div
@@ -313,7 +319,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
                 setDate(d);
                 close(true);
                 // focus is back before the new value is: NVDA reads the old date there
-                announce(new Intl.DateTimeFormat(locale, formatOptions).format(d));
+                announce(write(d));
               }}
               minValue={minValue}
               maxValue={maxValue}

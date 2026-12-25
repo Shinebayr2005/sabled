@@ -2,10 +2,26 @@
   "baseline": "0.9.18",
   "intentional": {
     "note": "Declarations deliberately changed since the published baseline. check:api pins their exact text through public-api.txt and sha256; the upgrade drill skips them by name.",
-    "types": ["ThemeOptions", "ThemePreset", "CalendarProps", "SliderProps"],
-    "props": ["Calendar.onValueChange", "Slider.onValueChange"]
+    "types": [
+      "ThemeOptions",
+      "ThemePreset",
+      "CalendarProps",
+      "SliderProps",
+      "DatePickerProps",
+      "DateRangePickerProps",
+      "DateTimePickerProps"
+    ],
+    "props": [
+      "Calendar.onValueChange",
+      "Slider.onValueChange",
+      "DatePicker.format",
+      "DateRangePicker.format",
+      "DateTimePicker.format",
+      "MonthPicker.format",
+      "YearPicker.format"
+    ]
   },
-  "sha256": "5e338e78fd724feceeb908c14f774df590ea940c2965a99e41415c2cd0bcc033",
+  "sha256": "b15ac1998a068b47d943b368722398176a485b9cd05c8cfaf14bd790c3c829ee",
   "entrypoints": {
     "name": "sabled",
     "main": "dist/index.cjs.js",

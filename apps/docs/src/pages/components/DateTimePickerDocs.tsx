@@ -45,6 +45,26 @@ const DateTimePickerDocs = () => {
           <DateTimePicker label="Deadline" hour12 variant="outlined" />
         </Example>
       </Section>
+      <Section title="Format">
+        <p className="mb-4 text-sm text-ink-muted">
+          <Tx
+            mn={<>Загварын тэмдэгтүүд DatePicker-ийнхтэй ижил. Форм илгээх утга өөрчлөгдөхгүй.</>}
+          >
+            Patterns use the same tokens as DatePicker. The value a form posts doesn't change.
+          </Tx>
+        </p>
+        <Example
+          className="w-full max-w-xs"
+          code={`<DateTimePicker label="Уулзалт" locale="mn" format="YYYY.MM.DD HH:mm" defaultValue={new Date()} />`}
+        >
+          <DateTimePicker
+            label="Уулзалт"
+            locale="mn"
+            format="YYYY.MM.DD HH:mm"
+            defaultValue={new Date(2026, 11, 25, 14, 30)}
+          />
+        </Example>
+      </Section>
       <Section title="API Reference">
         <PropTable of="DateTimePicker" />
       </Section>

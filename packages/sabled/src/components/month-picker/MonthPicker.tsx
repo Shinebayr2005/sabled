@@ -4,6 +4,7 @@ import "../picker-base/styles.css";
 import "./styles.css";
 import React, { forwardRef, useImperativeHandle, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
+import { dateFormatter, formatDate, type DateFormat } from "../../utils/date";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
 import { useFieldError } from "../form/context";
@@ -20,6 +21,11 @@ interface Common extends FieldBaseProps {
   minValue?: Date;
   maxValue?: Date;
   locale?: string;
+  /**
+   * How the value is written: a pattern such as "YYYY.MM" or "YYYY оны M сар",
+   * or a function.
+   */
+  format?: DateFormat;
   placeholder?: string;
   clearable?: boolean;
   open?: boolean;
@@ -71,11 +77,11 @@ function PeriodGrid({ mode, value, onPick, minValue, maxValue, locale }: GridPro
     d.getFullYear() === now.getFullYear() && (mode === "year" || d.getMonth() === now.getMonth());
   const label = (d: Date) =>
     mode === "month"
-      ? new Intl.DateTimeFormat(locale, { month: "short" }).format(d)
+      ? dateFormatter(locale, { month: "short" }).format(d)
       : String(d.getFullYear());
   const full = (d: Date) =>
     mode === "month"
-      ? new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(d)
+      ? dateFormatter(locale, { month: "long", year: "numeric" }).format(d)
       : String(d.getFullYear());
   const shift = (n: number) => (mode === "month" ? setYear(year + n) : setYear(year + n * 12));
   const move = (to: number) => {
@@ -187,6 +193,7 @@ function makePicker(mode: "month" | "year") {
         minValue,
         maxValue,
         locale,
+        format,
         placeholder = mode === "month" ? "Pick a month" : "Pick a year",
         clearable = true,
         open: openProp,
@@ -210,11 +217,13 @@ function makePicker(mode: "month" | "year") {
         form.clear();
         setVal(d);
       };
-      const display = val
-        ? mode === "month"
-          ? new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(val)
-          : String(val.getFullYear())
-        : null;
+      const display = !val
+        ? null
+        : format
+          ? formatDate(val, format, locale)
+          : mode === "month"
+            ? dateFormatter(locale, { month: "long", year: "numeric" }).format(val)
+            : String(val.getFullYear());
       return (
         <div ref={root} className={cx(field.fullWidth === false ? "inline-block" : "w-full")}>
           <PickerField

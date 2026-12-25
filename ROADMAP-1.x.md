@@ -197,6 +197,8 @@
 
 ### 0.9.x-д шийдээд 1.x-д үлдээсэн өөрчлөлт (API freeze-ийн улмаас)
 
+> **2026-12-25-нд өөрчилсөн:** эдгээрийг 1.0.0-оос өмнө хийнэ. Хуваарь нь [ROADMAP.md](ROADMAP.md)-д.
+
 - **className merge.** Sabled-ийн тавьдаг utility-тай ижил property-ийн хэрэглэгчийн класс (`rounded-full` ба `rounded-md`) Tailwind-ийн дарааллаар шийдэгддэг. Компонент бүрийн root className-д жижиг merge хийж хэрэглэгчийн классыг ялуулах ([0.9.29-review](research/0.9.29-review.md)).
 - **Дутуу боломж.** antd, Mantine-д байгаад Sabled-д байхгүй prop бүр шалтгаантайгаа [prop-comparison](research/prop-comparison.md)-ийн "Missing" хэсэгт: Slider босоо, Table-ийн дэлгэгддэг мөр ба дүнгийн мөр, Select-ийн `open` ба сонгосон утгын загвар, Tabs-ийн нэмэх/хаах товч, Pagination-ий холбоос, Upload-ийн хавтас гэх мэт.
 

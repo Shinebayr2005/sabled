@@ -5162,6 +5162,12 @@
       "description": "0 = Sunday … 6 = Saturday. Defaults to the locale's."
     },
     {
+      "name": "format",
+      "type": "string | (date: Date) => string",
+      "required": false,
+      "description": "How the date is written: a pattern such as \"YYYY.MM.DD\" or \"YYYY оны M сарын D\",\nor a function. Wins over `formatOptions`."
+    },
+    {
       "name": "formatOptions",
       "type": "DateTimeFormatOptions",
       "default": "{\n  year: \"numeric\",\n  month: \"short\",\n  day: \"numeric\",\n}",
@@ -5326,6 +5332,12 @@
       "type": "ReactNode",
       "required": false,
       "description": "Shown instead of the description when `invalid` (or when a surrounding Form reports an error)."
+    },
+    {
+      "name": "format",
+      "type": "string | (date: Date) => string",
+      "required": false,
+      "description": "How the date is written: a pattern such as \"YYYY.MM.DD\" or \"YYYY оны M сарын D\",\nor a function. Wins over `formatOptions`."
     },
     {
       "name": "formatOptions",
@@ -5512,6 +5524,12 @@
       "type": "ReactNode",
       "required": false,
       "description": "Shown instead of the description when `invalid` (or when a surrounding Form reports an error)."
+    },
+    {
+      "name": "format",
+      "type": "string | (date: Date) => string",
+      "required": false,
+      "description": "How the date is written: a pattern such as \"YYYY.MM.DD HH:mm\",\nor a function. Wins over `formatOptions`."
     },
     {
       "name": "formatOptions",
@@ -8640,6 +8658,12 @@
       "description": "Shown instead of the description when `invalid` (or when a surrounding Form reports an error)."
     },
     {
+      "name": "format",
+      "type": "string | (date: Date) => string",
+      "required": false,
+      "description": "How the value is written: a pattern such as \"YYYY.MM\" or \"YYYY оны M сар\",\nor a function."
+    },
+    {
       "name": "fullWidth",
       "type": "boolean",
       "required": false,
@@ -8796,6 +8820,12 @@
       "type": "ReactNode",
       "required": false,
       "description": "Shown instead of the description when `invalid` (or when a surrounding Form reports an error)."
+    },
+    {
+      "name": "format",
+      "type": "string | (date: Date) => string",
+      "required": false,
+      "description": "How the value is written: a pattern such as \"YYYY.MM\" or \"YYYY оны M сар\",\nor a function."
     },
     {
       "name": "fullWidth",

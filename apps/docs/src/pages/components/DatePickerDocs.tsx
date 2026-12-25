@@ -97,6 +97,42 @@ const DatePickerDocs = () => (
         />
         <DatePicker label="Datum" locale="de-DE" defaultValue={today} placeholder="Datum wählen" />
       </Example>
+      <p className="leading-relaxed text-ink-muted">
+        <Tx
+          mn={
+            <>
+              <code>format</code>-оор огноог өөрийн хэвшсэн хэлбэрээр бичнэ. Загварт{" "}
+              <code>YYYY YY</code> он, <code>MMMM MMM MM M</code> сар, <code>DD D</code> өдөр,{" "}
+              <code>dddd ddd dd</code> гараг, <code>HH H hh h mm ss A</code> цагийг орлоно. Кирилл
+              үгийг шууд, латин үгийг <code>[дөрвөлжин хаалтад]</code> бичнэ. Функц ч өгч болно.
+              Форм илгээх утга үргэлж <code>YYYY-MM-DD</code> хэвээр байна.
+            </>
+          }
+        >
+          <code>format</code> writes the date the way your readers do. In a pattern,{" "}
+          <code>YYYY YY</code> is the year, <code>MMMM MMM MM M</code> the month, <code>DD D</code>{" "}
+          the day, <code>dddd ddd dd</code> the weekday and <code>HH H hh h mm ss A</code> the time.
+          Put Latin words in <code>[brackets]</code>. It can also be a function. The value a form
+          posts is always <code>YYYY-MM-DD</code>.
+        </Tx>
+      </p>
+      <Example
+        className="grid gap-4 sm:grid-cols-2"
+        code={`<DatePicker label="Огноо" locale="mn" defaultValue={new Date()} />
+<DatePicker label="Цэгтэй" locale="mn" format="YYYY.MM.DD" defaultValue={new Date()} />
+<DatePicker label="Ташуу зураастай" locale="mn" format="YYYY/MM/DD" defaultValue={new Date()} />
+<DatePicker label="Гарагтай" locale="mn" format="YYYY оны M сарын D, dddd" defaultValue={new Date()} />`}
+      >
+        <DatePicker label="Огноо" locale="mn" defaultValue={today} />
+        <DatePicker label="Цэгтэй" locale="mn" format="YYYY.MM.DD" defaultValue={today} />
+        <DatePicker label="Ташуу зураастай" locale="mn" format="YYYY/MM/DD" defaultValue={today} />
+        <DatePicker
+          label="Гарагтай"
+          locale="mn"
+          format="YYYY оны M сарын D, dddd"
+          defaultValue={today}
+        />
+      </Example>
     </Section>
 
     <Section title="Variants and states">

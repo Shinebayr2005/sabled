@@ -4,6 +4,7 @@ import "../picker-base/styles.css";
 import "./styles.css";
 import React, { forwardRef, useImperativeHandle, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
+import { dateFormatter, formatDate, type DateFormat } from "../../utils/date";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
 import { useFieldError } from "../form/context";
@@ -56,6 +57,11 @@ export interface DateTimePickerProps extends FieldBaseProps {
   maxValue?: Date;
   isDateUnavailable?: (date: Date) => boolean;
   locale?: string;
+  /**
+   * How the date is written: a pattern such as "YYYY.MM.DD HH:mm",
+   * or a function. Wins over `formatOptions`.
+   */
+  format?: DateFormat;
   formatOptions?: Intl.DateTimeFormatOptions;
   placeholder?: string;
   clearable?: boolean;
@@ -87,6 +93,7 @@ const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
       maxValue,
       isDateUnavailable,
       locale,
+      format,
       formatOptions,
       placeholder = "Pick date and time",
       clearable = true,
@@ -111,7 +118,7 @@ const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
       form.clear();
       setVal(d);
     };
-    const fmt = new Intl.DateTimeFormat(
+    const fmt = dateFormatter(
       locale,
       formatOptions ?? {
         year: "numeric",
@@ -139,7 +146,7 @@ const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
           onOpenChange={setOpen}
           popup="dialog"
           icon={<Icon name="calendar" size={16} />}
-          display={val ? fmt.format(val) : null}
+          display={val && (format ? formatDate(val, format, locale) : fmt.format(val))}
           hasValue={!!val}
           placeholder={placeholder}
           onClear={clearable ? () => commit(null) : undefined}

@@ -1,5 +1,14 @@
 # sabled
 
+## 0.9.35
+
+### Patch Changes
+
+- Mongolian dates and a `format` prop for date fields:
+
+  - `locale="mn"` now works in Chrome and Edge. They ship without Mongolian data and wrote dates in English ("Dec 25, 2026"); every date component and RelativeTime now write "2026 оны 12-р сарын 25" and "өчигдөр" in all browsers, the same as the server does.
+  - DatePicker, DateRangePicker, DateTimePicker, MonthPicker and YearPicker take `format`: a pattern with Day.js tokens such as `YYYY.MM.DD`, `YYYY/MM/DD` or `YYYY оны M-р сарын D`, or a function. The value a form posts stays ISO.
+
 ## 0.9.34
 
 ### Patch Changes

@@ -695,6 +695,7 @@ DatePicker.description?: ReactNode
 DatePicker.disabled?: boolean = false
 DatePicker.errorMessage?: ReactNode
 DatePicker.firstDayOfWeek?: number
+DatePicker.format?: string | (date: Date) => string
 DatePicker.formatOptions?: DateTimeFormatOptions = {
   year: "numeric",
   month: "short",
@@ -725,6 +726,7 @@ DateRangePicker.defaultValue?: null | DateRange = null
 DateRangePicker.description?: ReactNode
 DateRangePicker.disabled?: boolean
 DateRangePicker.errorMessage?: ReactNode
+DateRangePicker.format?: string | (date: Date) => string
 DateRangePicker.formatOptions?: DateTimeFormatOptions = { year: "numeric", month: "short", day: "numeric" }
 DateRangePicker.fullWidth?: boolean
 DateRangePicker.id?: string
@@ -755,6 +757,7 @@ DateTimePicker.defaultValue?: null | Date = null
 DateTimePicker.description?: ReactNode
 DateTimePicker.disabled?: boolean
 DateTimePicker.errorMessage?: ReactNode
+DateTimePicker.format?: string | (date: Date) => string
 DateTimePicker.formatOptions?: DateTimeFormatOptions
 DateTimePicker.fullWidth?: boolean
 DateTimePicker.hour12?: boolean = false
@@ -1294,6 +1297,7 @@ MonthPicker.defaultValue?: null | Date
 MonthPicker.description?: ReactNode
 MonthPicker.disabled?: boolean
 MonthPicker.errorMessage?: ReactNode
+MonthPicker.format?: string | (date: Date) => string
 MonthPicker.fullWidth?: boolean
 MonthPicker.id?: string
 MonthPicker.invalid?: boolean
@@ -2255,6 +2259,7 @@ YearPicker.defaultValue?: null | Date
 YearPicker.description?: ReactNode
 YearPicker.disabled?: boolean
 YearPicker.errorMessage?: ReactNode
+YearPicker.format?: string | (date: Date) => string
 YearPicker.fullWidth?: boolean
 YearPicker.id?: string
 YearPicker.invalid?: boolean
@@ -2587,10 +2592,10 @@ export interface CountdownProps extends Omit< StatisticProps, "value" | "precisi
 export interface DataPage<T> { rows: T[]; total: number; }
 export interface DataQuery { filters?: DataFilters; page: number; pageSize: number; search: string; sort: SortDescriptor | null; }
 export interface DataTableProps<T extends object> extends Omit< TableProps<T>, "data" | "loading" | "manualSort" | "sortDescriptor" | "onSortChange" > { loadPage: (query: DataQuery, signal: AbortSignal) => Promise<DataPage<T>>; pageSize?: number; filters?: DataFilters; columnLayout?: ColumnLayout; defaultColumnLayout?: ColumnLayout; onColumnLayoutChange?: (layout: ColumnLayout) => void; renderColumnControls?: ( layout: ColumnLayout, update: (layout: ColumnLayout) => void, ) => React.ReactNode; renderPageActions?: (rows: readonly T[], visibleKeys: string[]) => React.ReactNode; renderBulkActions?: (keys: string[], clear: () => void) => React.ReactNode; debounceMs?: number; searchLabel?: string; errorLabel?: string; retryLabel?: string; paginationProps?: Omit<PaginationProps, "page" | "defaultPage" | "total" | "onChange">; }
-export interface DatePickerProps extends Pick< CalendarProps, "minValue" | "maxValue" | "isDateUnavailable" | "locale" | "firstDayOfWeek" | "defaultMonth" > { value?: Date | null; defaultValue?: Date | null; onChange?: (date: Date | null) => void; onValueChange?: (date: Date | null) => void; label?: React.ReactNode; description?: React.ReactNode; errorMessage?: React.ReactNode; placeholder?: string; formatOptions?: Intl.DateTimeFormatOptions; invalid?: boolean; disabled?: boolean; required?: boolean; clearable?: boolean; name?: string; variant?: DatePickerVariant; size?: SbSize; open?: boolean; onOpenChange?: (open: boolean) => void; className?: string; classNames?: Partial<Record<DatePickerSlot, string>>; styles?: Partial<Record<DatePickerSlot, React.CSSProperties>>; }
-export interface DateRangePickerProps extends FieldBaseProps { classNames?: Partial< Record< | "wrapper" | "content" | "presets" | "preset" | "calendar" | "hint" | "base" | "label" | "helper" | "trigger" | "panel", string > >; styles?: Partial< Record< | "wrapper" | "content" | "presets" | "preset" | "calendar" | "hint" | "base" | "label" | "helper" | "trigger" | "panel", React.CSSProperties > >; value?: DateRange | null; defaultValue?: DateRange | null; onValueChange?: (value: DateRange | null) => void; presets?: DateRangePreset[]; minValue?: Date; maxValue?: Date; isDateUnavailable?: (date: Date) => boolean; maxDays?: number; locale?: string; formatOptions?: Intl.DateTimeFormatOptions; placeholder?: string; clearable?: boolean; open?: boolean; onOpenChange?: (open: boolean) => void; name?: string; id?: string; className?: string; }
+export interface DatePickerProps extends Pick< CalendarProps, "minValue" | "maxValue" | "isDateUnavailable" | "locale" | "firstDayOfWeek" | "defaultMonth" > { value?: Date | null; defaultValue?: Date | null; onChange?: (date: Date | null) => void; onValueChange?: (date: Date | null) => void; label?: React.ReactNode; description?: React.ReactNode; errorMessage?: React.ReactNode; placeholder?: string; format?: DateFormat; formatOptions?: Intl.DateTimeFormatOptions; invalid?: boolean; disabled?: boolean; required?: boolean; clearable?: boolean; name?: string; variant?: DatePickerVariant; size?: SbSize; open?: boolean; onOpenChange?: (open: boolean) => void; className?: string; classNames?: Partial<Record<DatePickerSlot, string>>; styles?: Partial<Record<DatePickerSlot, React.CSSProperties>>; }
+export interface DateRangePickerProps extends FieldBaseProps { classNames?: Partial< Record< | "wrapper" | "content" | "presets" | "preset" | "calendar" | "hint" | "base" | "label" | "helper" | "trigger" | "panel", string > >; styles?: Partial< Record< | "wrapper" | "content" | "presets" | "preset" | "calendar" | "hint" | "base" | "label" | "helper" | "trigger" | "panel", React.CSSProperties > >; value?: DateRange | null; defaultValue?: DateRange | null; onValueChange?: (value: DateRange | null) => void; presets?: DateRangePreset[]; minValue?: Date; maxValue?: Date; isDateUnavailable?: (date: Date) => boolean; maxDays?: number; locale?: string; format?: DateFormat; formatOptions?: Intl.DateTimeFormatOptions; placeholder?: string; clearable?: boolean; open?: boolean; onOpenChange?: (open: boolean) => void; name?: string; id?: string; className?: string; }
 export interface DateRangePreset { label: string; value: DateRange | (() => DateRange); }
-export interface DateTimePickerProps extends FieldBaseProps { classNames?: Partial< Record< | "wrapper" | "content" | "calendar" | "time" | "actions" | "confirm" | "base" | "label" | "helper" | "trigger" | "panel", string > >; styles?: Partial< Record< | "wrapper" | "content" | "calendar" | "time" | "actions" | "confirm" | "base" | "label" | "helper" | "trigger" | "panel", React.CSSProperties > >; value?: Date | null; defaultValue?: Date | null; onValueChange?: (value: Date | null) => void; withSeconds?: boolean; hour12?: boolean; minuteStep?: number; minValue?: Date; maxValue?: Date; isDateUnavailable?: (date: Date) => boolean; locale?: string; formatOptions?: Intl.DateTimeFormatOptions; placeholder?: string; clearable?: boolean; open?: boolean; onOpenChange?: (open: boolean) => void; name?: string; id?: string; className?: string; }
+export interface DateTimePickerProps extends FieldBaseProps { classNames?: Partial< Record< | "wrapper" | "content" | "calendar" | "time" | "actions" | "confirm" | "base" | "label" | "helper" | "trigger" | "panel", string > >; styles?: Partial< Record< | "wrapper" | "content" | "calendar" | "time" | "actions" | "confirm" | "base" | "label" | "helper" | "trigger" | "panel", React.CSSProperties > >; value?: Date | null; defaultValue?: Date | null; onValueChange?: (value: Date | null) => void; withSeconds?: boolean; hour12?: boolean; minuteStep?: number; minValue?: Date; maxValue?: Date; isDateUnavailable?: (date: Date) => boolean; locale?: string; format?: DateFormat; formatOptions?: Intl.DateTimeFormatOptions; placeholder?: string; clearable?: boolean; open?: boolean; onOpenChange?: (open: boolean) => void; name?: string; id?: string; className?: string; }
 export interface DescriptionsItem { key?: string; label: React.ReactNode; children: React.ReactNode; span?: number; }
 export interface DescriptionsProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> { items: DescriptionsItem[]; title?: React.ReactNode; extra?: React.ReactNode; columns?: 1 | 2 | 3 | 4; layout?: "horizontal" | "vertical"; bordered?: boolean; size?: "sm" | "md" | "lg"; classNames?: Partial<Record<DescriptionsSlot, string>>; styles?: Partial<Record<DescriptionsSlot, React.CSSProperties>>; }
 export interface DividerProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> { children?: React.ReactNode; orientation?: DividerOrientation; variant?: DividerVariant; labelPlacement?: DividerLabelPlacement; classNames?: Partial<Record<DividerSlot, string>>; styles?: Partial<Record<DividerSlot, React.CSSProperties>>; }

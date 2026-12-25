@@ -2,6 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
+import { dateFormatter, isMongolian } from "../../utils/date";
 import { useControllable } from "../../hooks/useControllable";
 
 /* ---------- date helpers (local dates, time ignored) ---------- */
@@ -28,8 +29,8 @@ const sameMonth = (a: Date, b: Date) =>
  * narrow name, then the whole short one.
  */
 const weekdayHeaders = (locale: string | undefined, days: Date[]) => {
-  const short = days.map((d) => new Intl.DateTimeFormat(locale, { weekday: "short" }).format(d));
-  const narrow = days.map((d) => new Intl.DateTimeFormat(locale, { weekday: "narrow" }).format(d));
+  const short = days.map((d) => dateFormatter(locale, { weekday: "short" }).format(d));
+  const narrow = days.map((d) => dateFormatter(locale, { weekday: "narrow" }).format(d));
   const cut = short.map((n) => n.slice(0, 2));
   const distinct = (names: string[]) => new Set(names).size === names.length;
   return distinct(cut) ? cut : distinct(narrow) ? narrow : short;
@@ -260,18 +261,20 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
   while (cells.length % 7) cells.push(null);
   const weeks = Array.from({ length: cells.length / 7 }, (_, w) => cells.slice(w * 7, w * 7 + 7));
 
-  const monthLabel = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(
-    focused,
-  );
-  const dayLabel = new Intl.DateTimeFormat(locale, {
+  const monthLabel = dateFormatter(locale, {
+    // "арван хоёрдугаар сар" doesn't fit the title, and "12-р сар" is how it's written
+    month: isMongolian(locale) ? "short" : "long",
+    year: "numeric",
+  }).format(focused);
+  const dayLabel = dateFormatter(locale, {
     weekday: "long",
     year: "numeric",
     month: "long",
     day: "numeric",
   });
-  const monthShort = new Intl.DateTimeFormat(locale, { month: "short" });
+  const monthShort = dateFormatter(locale, { month: "short" });
   const yearsFrom = focused.getFullYear() - (focused.getFullYear() % 12);
-  const weekdayLong = new Intl.DateTimeFormat(locale, { weekday: "long" });
+  const weekdayLong = dateFormatter(locale, { weekday: "long" });
   // any week will do for the header names: start from a known Sunday
   const header = Array.from({ length: 7 }, (_, i) => new Date(2023, 0, 1 + ((weekStart + i) % 7)));
   const weekdayNames = weekdayHeaders(locale, header);

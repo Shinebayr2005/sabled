@@ -1123,6 +1123,10 @@
       "id": "limits"
     },
     {
+      "title": "Format",
+      "id": "format"
+    },
+    {
       "title": "API Reference",
       "id": "api-reference"
     }
@@ -1135,6 +1139,10 @@
     {
       "title": "12-hour clock",
       "id": "12-hour-clock"
+    },
+    {
+      "title": "Format",
+      "id": "format"
     },
     {
       "title": "API Reference",
@@ -2017,6 +2025,10 @@
     {
       "title": "YearPicker",
       "id": "yearpicker"
+    },
+    {
+      "title": "Format",
+      "id": "format"
     },
     {
       "title": "API Reference",

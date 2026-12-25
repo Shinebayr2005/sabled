@@ -1,4 +1,5 @@
 import { cx } from "../../utils/cx";
+import { dateFormatter } from "../../utils/date";
 import "../../styles/base.css";
 import "../business/styles.css";
 import React from "react";
@@ -35,7 +36,7 @@ export function Scheduler({
   emptyContent = "No events",
   labels,
 }: SchedulerProps) {
-  const fmt = new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit" });
+  const fmt = dateFormatter(locale, { hour: "2-digit", minute: "2-digit" });
   const start = new Date(date.getFullYear(), date.getMonth(), date.getDate());
   function shift(n: number) {
     const day = new Date(start);

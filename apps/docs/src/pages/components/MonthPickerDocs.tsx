@@ -35,6 +35,24 @@ const MonthPickerDocs = () => (
         />
       </Example>
     </Section>
+    <Section title="Format">
+      <p className="mb-4 text-sm text-ink-muted">
+        <Tx mn={<>Загварын тэмдэгтүүд DatePicker-ийнхтэй ижил. Форм илгээх утга өөрчлөгдөхгүй.</>}>
+          Patterns use the same tokens as DatePicker. The value a form posts doesn't change.
+        </Tx>
+      </p>
+      <Example
+        className="w-full max-w-xs"
+        code={`<MonthPicker label="Тайлант сар" locale="mn" format="YYYY оны M сар" defaultValue={new Date()} />`}
+      >
+        <MonthPicker
+          label="Тайлант сар"
+          locale="mn"
+          format="YYYY оны M сар"
+          defaultValue={new Date(2026, 11, 1)}
+        />
+      </Example>
+    </Section>
     <Section title="API Reference">
       <PropTable of="MonthPicker" />
       <PropTable of="YearPicker" />

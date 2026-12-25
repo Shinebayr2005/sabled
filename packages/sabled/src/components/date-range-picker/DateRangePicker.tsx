@@ -4,6 +4,7 @@ import "../picker-base/styles.css";
 import "./styles.css";
 import React, { forwardRef, useImperativeHandle, useRef, useState } from "react";
 import { cx } from "../../utils/cx";
+import { dateFormatter, formatDate, type DateFormat } from "../../utils/date";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
 import { useFieldError } from "../form/context";
@@ -64,6 +65,11 @@ export interface DateRangePickerProps extends FieldBaseProps {
   /** Longest allowed range in days. */
   maxDays?: number;
   locale?: string;
+  /**
+   * How the date is written: a pattern such as "YYYY.MM.DD" or "YYYY оны M сарын D",
+   * or a function. Wins over `formatOptions`.
+   */
+  format?: DateFormat;
   formatOptions?: Intl.DateTimeFormatOptions;
   placeholder?: string;
   clearable?: boolean;
@@ -128,6 +134,7 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
       isDateUnavailable,
       maxDays,
       locale,
+      format,
       formatOptions = { year: "numeric", month: "short", day: "numeric" },
       placeholder = "Start date – End date",
       clearable = true,
@@ -168,7 +175,9 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
       commit({ start, end });
       setOpen(false);
     };
-    const fmt = new Intl.DateTimeFormat(locale, formatOptions);
+    const fmt = format
+      ? { format: (d: Date) => formatDate(d, format, locale) }
+      : dateFormatter(locale, formatOptions);
     const display = val
       ? sameDay(val.start, val.end)
         ? fmt.format(val.start)

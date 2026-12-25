@@ -82,6 +82,26 @@ const DateRangePickerDocs = () => {
           />
         </Example>
       </Section>
+      <Section title="Format">
+        <p className="mb-4 text-sm text-ink-muted">
+          <Tx
+            mn={<>Загварын тэмдэгтүүд DatePicker-ийнхтэй ижил. Форм илгээх утга өөрчлөгдөхгүй.</>}
+          >
+            Patterns use the same tokens as DatePicker. The value a form posts doesn't change.
+          </Tx>
+        </p>
+        <Example
+          className="w-full max-w-xs"
+          code={`<DateRangePicker label="Хугацаа" locale="mn" format="YYYY.MM.DD" defaultValue={{ start, end }} />`}
+        >
+          <DateRangePicker
+            label="Хугацаа"
+            locale="mn"
+            format="YYYY.MM.DD"
+            defaultValue={{ start: new Date(2026, 11, 5), end: new Date(2026, 11, 25) }}
+          />
+        </Example>
+      </Section>
       <Section title="API Reference">
         <PropTable of="DateRangePicker" />
       </Section>

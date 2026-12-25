@@ -1,6 +1,7 @@
 import "../../styles/base.css";
 import React, { forwardRef, useEffect, useState } from "react";
 import { cx } from "../../utils/cx";
+import { dateFormatter, isMongolian } from "../../utils/date";
 
 export interface RelativeTimeProps extends Omit<
   React.TimeHTMLAttributes<HTMLTimeElement>,
@@ -31,6 +32,28 @@ const units: [Intl.RelativeTimeFormatUnit, number][] = [
   ["second", 1],
 ];
 
+const mnUnits: Partial<Record<Intl.RelativeTimeFormatUnit, string>> = {
+  year: "жил",
+  month: "сар",
+  week: "долоо хоног",
+  day: "өдөр",
+  hour: "цаг",
+  minute: "минут",
+  second: "секунд",
+};
+/** Mongolian, which Chrome and Edge have no data for (see utils/date). */
+const mnRelative = (n: number, unit: Intl.RelativeTimeFormatUnit, auto: boolean) => {
+  const name = mnUnits[unit]!;
+  if (auto && Object.is(Math.abs(n), 0)) return unit === "second" ? "одоо" : `энэ ${name}`;
+  if (auto && unit === "day" && Math.abs(n) <= 2)
+    return ["уржигдар", "өчигдөр", "", "маргааш", "нөгөөдөр"][n + 2];
+  if (auto && Math.abs(n) === 1 && /year|month|week/.test(unit))
+    return `${n < 0 ? "өнгөрсөн" : "ирэх"} ${name}`;
+  // the genitive: жилийн, цагийн, өдрийн, but сарын, минутын, секундын, хоногийн
+  const of = unit === "day" ? "өдрийн" : name + (/month|minute|second/.test(unit) ? "ын" : "ийн");
+  return `${Math.abs(n)} ${of} ${n < 0 ? "өмнө" : "дараа"}`;
+};
+
 /** "3 minutes ago" / "in 2 days" text for a moment, in the user's language. */
 export function formatRelative(
   date: Date,
@@ -40,7 +63,12 @@ export function formatRelative(
   const { locale, ...rest } = opts;
   const diff = (date.getTime() - now) / 1000;
   const abs = Math.abs(diff);
-  const fmt = new Intl.RelativeTimeFormat(locale, { numeric: "auto", ...rest });
+  const fmt = isMongolian(locale)
+    ? {
+        format: (n: number, unit: Intl.RelativeTimeFormatUnit) =>
+          mnRelative(n, unit, rest.numeric !== "always"),
+      }
+    : new Intl.RelativeTimeFormat(locale, { numeric: "auto", ...rest });
   if (abs < 45) return fmt.format(0, "second");
   for (const [u, s] of units)
     if (abs >= s || u === "second") return fmt.format(Math.round(diff / s), u);
@@ -76,7 +104,7 @@ const RelativeTime = forwardRef<HTMLTimeElement, RelativeTimeProps>(
     }, [live, d.getTime()]); // eslint-disable-line react-hooks/exhaustive-deps
     const valid = !Number.isNaN(d.getTime());
     const full = valid
-      ? new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(d)
+      ? dateFormatter(locale, { dateStyle: "medium", timeStyle: "short" }).format(d)
       : "";
     return (
       <time

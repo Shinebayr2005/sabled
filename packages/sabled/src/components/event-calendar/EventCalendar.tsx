@@ -3,6 +3,7 @@ import "./styles.css";
 import React, { forwardRef, useEffect, useRef, useState } from "react";
 import { useResizeObserver } from "../../hooks/useObservers";
 import { cx } from "../../utils/cx";
+import { dateFormatter } from "../../utils/date";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
 
@@ -131,14 +132,14 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
       { length: weeks * 7 },
       (_, i) => new Date(start.getFullYear(), start.getMonth(), start.getDate() + i),
     );
-    const title = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(first);
+    const title = dateFormatter(locale, { month: "long", year: "numeric" }).format(first);
     const selectedEvents =
       sel && sel.getMonth() === first.getMonth() && sel.getFullYear() === first.getFullYear()
         ? byDay.get(keyOf(sel))
         : undefined;
-    const wdShort = new Intl.DateTimeFormat(locale, { weekday: "short" });
-    const wdLong = new Intl.DateTimeFormat(locale, { weekday: "long" });
-    const full = new Intl.DateTimeFormat(locale, {
+    const wdShort = dateFormatter(locale, { weekday: "short" });
+    const wdLong = dateFormatter(locale, { weekday: "long" });
+    const full = dateFormatter(locale, {
       weekday: "long",
       month: "long",
       day: "numeric",
