@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import AxeBuilder from "./axe";
 import { expect, test } from "@playwright/test";
 import { openDocs } from "./helpers";
@@ -100,8 +101,19 @@ for (const theme of ["light", "dark"] as const) {
     const results = await new AxeBuilder({ page }).include("main").analyze();
     expect(results.violations.map((v) => v.id)).toEqual([]);
     await page.getByRole("searchbox", { name: "Filter exports" }).fill("chart");
-    await expect(rows.first().locator("th")).toHaveText("StackedBarChart");
+    // the order comes from the measured sizes, which move by a few bytes each release
+    const charts = (
+      JSON.parse(readFileSync("apps/docs/src/component-sizes.json", "utf8")) as {
+        rows: { name: string; total: number }[];
+      }
+    ).rows.filter((r) => /chart/i.test(r.name));
+    const byName = charts.map((r) => r.name).sort((a, b) => a.localeCompare(b));
+    const bySize = [...charts]
+      .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name))
+      .map((r) => r.name);
+    expect(bySize).not.toEqual(byName);
+    await expect(rows.locator("th")).toHaveText(bySize);
     await page.getByRole("radio", { name: "A–Z" }).click();
-    await expect(rows.first().locator("th")).toHaveText("AreaChart");
+    await expect(rows.locator("th")).toHaveText(byName);
   });
 }
