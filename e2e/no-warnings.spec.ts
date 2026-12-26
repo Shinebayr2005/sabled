@@ -38,6 +38,10 @@ for (let chunk = 0; chunk < CHUNKS; chunk++) {
       const text = m.text();
       // demo images come from the network; a failed fetch is not a code problem
       if (text.startsWith("Failed to load resource")) return;
+      // Firefox: going to the next page stopped the font (NS_BINDING_ABORTED);
+      // a font that really fails has another status
+      if (text.includes("downloadable font: download failed") && text.includes("status=2152398850"))
+        return;
       if (m.type() === "error" || (m.type() === "warning" && noisy(text)))
         problems.push(`${current}: ${m.type()}: ${text.slice(0, 300)}`);
     });
