@@ -9,7 +9,11 @@
       "SliderProps",
       "DatePickerProps",
       "DateRangePickerProps",
-      "DateTimePickerProps"
+      "DateTimePickerProps",
+      "SelectProps",
+      "CheckboxProps",
+      "CheckboxGroupProps",
+      "RadioGroupProps"
     ],
     "props": [
       "Calendar.onValueChange",
@@ -19,10 +23,21 @@
       "DateRangePicker.format",
       "DateTimePicker.format",
       "MonthPicker.format",
-      "YearPicker.format"
+      "YearPicker.format",
+      "Select.open",
+      "Select.defaultOpen",
+      "Select.renderValue",
+      "Select.dropdownHeader",
+      "Select.dropdownFooter",
+      "Select.onLoadMore",
+      "Checkbox.icon",
+      "Checkbox.indeterminateIcon",
+      "CheckboxGroup.icon",
+      "Radio.icon",
+      "RadioGroup.icon"
     ]
   },
-  "sha256": "8ae4fab1f4d972b8f779e5fe8baa8a910703ffcd8828293cbb9492da01ee01bb",
+  "sha256": "9753a5ff6b3d0a05b21ccad5b47eb3a28fed8c217a47dbaa279b4540588c68a1",
   "entrypoints": {
     "name": "sabled",
     "main": "dist/index.cjs.js",

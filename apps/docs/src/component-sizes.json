@@ -1,5 +1,5 @@
 {
-  "version": "0.9.38",
+  "version": "0.9.39",
   "rows": [
     {
       "name": "Accordion",
@@ -73,9 +73,9 @@
     },
     {
       "name": "Autocomplete",
-      "js": 8088,
-      "css": 4052,
-      "total": 12140,
+      "js": 8310,
+      "css": 4064,
+      "total": 12374,
       "budget": 12650
     },
     {
@@ -185,9 +185,9 @@
     },
     {
       "name": "Cascader",
-      "js": 7378,
+      "js": 7386,
       "css": 4098,
-      "total": 11476,
+      "total": 11484,
       "budget": 11950
     },
     {
@@ -199,9 +199,9 @@
     },
     {
       "name": "Checkbox",
-      "js": 3185,
-      "css": 3170,
-      "total": 6355,
+      "js": 3276,
+      "css": 3241,
+      "total": 6517,
       "budget": 6650
     },
     {
@@ -213,9 +213,9 @@
     },
     {
       "name": "CheckboxGroup",
-      "js": 3842,
-      "css": 3184,
-      "total": 7026,
+      "js": 3924,
+      "css": 3271,
+      "total": 7195,
       "budget": 7350
     },
     {
@@ -276,9 +276,9 @@
     },
     {
       "name": "ColorInput",
-      "js": 8948,
+      "js": 8955,
       "css": 4549,
-      "total": 13497,
+      "total": 13504,
       "budget": 14050
     },
     {
@@ -290,16 +290,16 @@
     },
     {
       "name": "Combobox",
-      "js": 8077,
-      "css": 4052,
-      "total": 12129,
+      "js": 8328,
+      "css": 4064,
+      "total": 12392,
       "budget": 12600
     },
     {
       "name": "CommandPalette",
-      "js": 6876,
-      "css": 3502,
-      "total": 10378,
+      "js": 7129,
+      "css": 3534,
+      "total": 10663,
       "budget": 10800
     },
     {
@@ -332,9 +332,9 @@
     },
     {
       "name": "ContextMenu",
-      "js": 4601,
+      "js": 4630,
       "css": 3212,
-      "total": 7813,
+      "total": 7842,
       "budget": 8150
     },
     {
@@ -353,30 +353,30 @@
     },
     {
       "name": "DataTable",
-      "js": 13366,
-      "css": 6493,
-      "total": 19859,
+      "js": 13444,
+      "css": 6529,
+      "total": 19973,
       "budget": 20600
     },
     {
       "name": "DatePicker",
-      "js": 10719,
+      "js": 10696,
       "css": 3995,
-      "total": 14714,
+      "total": 14691,
       "budget": 15300
     },
     {
       "name": "DateRangePicker",
-      "js": 11222,
+      "js": 11241,
       "css": 4781,
-      "total": 16003,
+      "total": 16022,
       "budget": 16600
     },
     {
       "name": "DateTimePicker",
-      "js": 11927,
+      "js": 11989,
       "css": 4898,
-      "total": 16825,
+      "total": 16887,
       "budget": 17450
     },
     {
@@ -423,9 +423,9 @@
     },
     {
       "name": "Dropdown",
-      "js": 4825,
+      "js": 4847,
       "css": 3226,
-      "total": 8051,
+      "total": 8073,
       "budget": 8400
     },
     {
@@ -500,10 +500,10 @@
     },
     {
       "name": "FilterBar",
-      "js": 23697,
-      "css": 7793,
-      "total": 31490,
-      "budget": 32550
+      "js": 24719,
+      "css": 7837,
+      "total": 32556,
+      "budget": 33650
     },
     {
       "name": "Flex",
@@ -598,9 +598,9 @@
     },
     {
       "name": "HoverCard",
-      "js": 3904,
+      "js": 3898,
       "css": 3028,
-      "total": 6932,
+      "total": 6926,
       "budget": 7250
     },
     {
@@ -647,10 +647,10 @@
     },
     {
       "name": "Kanban",
-      "js": 11745,
-      "css": 4604,
-      "total": 16349,
-      "budget": 16950
+      "js": 12849,
+      "css": 4684,
+      "total": 17533,
+      "budget": 18150
     },
     {
       "name": "Kbd",
@@ -724,9 +724,9 @@
     },
     {
       "name": "Mentions",
-      "js": 7399,
-      "css": 3838,
-      "total": 11237,
+      "js": 7578,
+      "css": 3859,
+      "total": 11437,
       "budget": 11700
     },
     {
@@ -738,9 +738,9 @@
     },
     {
       "name": "Menubar",
-      "js": 4929,
+      "js": 4925,
       "css": 3394,
-      "total": 8323,
+      "total": 8319,
       "budget": 8700
     },
     {
@@ -773,9 +773,9 @@
     },
     {
       "name": "MonthPicker",
-      "js": 9323,
+      "js": 9330,
       "css": 4081,
-      "total": 13404,
+      "total": 13411,
       "budget": 13950
     },
     {
@@ -857,16 +857,16 @@
     },
     {
       "name": "Popconfirm",
-      "js": 6030,
+      "js": 6029,
       "css": 4460,
-      "total": 10490,
+      "total": 10489,
       "budget": 10950
     },
     {
       "name": "Popover",
-      "js": 3828,
+      "js": 3836,
       "css": 3017,
-      "total": 6845,
+      "total": 6853,
       "budget": 7200
     },
     {
@@ -899,9 +899,9 @@
     },
     {
       "name": "Radio",
-      "js": 2847,
-      "css": 3534,
-      "total": 6381,
+      "js": 2909,
+      "css": 3598,
+      "total": 6507,
       "budget": 6700
     },
     {
@@ -913,9 +913,9 @@
     },
     {
       "name": "RadioGroup",
-      "js": 3761,
-      "css": 3534,
-      "total": 7295,
+      "js": 3806,
+      "css": 3598,
+      "total": 7404,
       "budget": 7650
     },
     {
@@ -990,10 +990,10 @@
     },
     {
       "name": "Select",
-      "js": 11290,
-      "css": 4287,
-      "total": 15577,
-      "budget": 16150
+      "js": 12303,
+      "css": 4323,
+      "total": 16626,
+      "budget": 17250
     },
     {
       "name": "setTheme",
@@ -1144,9 +1144,9 @@
     },
     {
       "name": "Table",
-      "js": 5811,
-      "css": 4094,
-      "total": 9905,
+      "js": 5913,
+      "css": 4170,
+      "total": 10083,
       "budget": 10350
     },
     {
@@ -1193,9 +1193,9 @@
     },
     {
       "name": "TimePicker",
-      "js": 7893,
+      "js": 7895,
       "css": 4217,
-      "total": 12110,
+      "total": 12112,
       "budget": 12600
     },
     {
@@ -1235,23 +1235,23 @@
     },
     {
       "name": "Tooltip",
-      "js": 4399,
+      "js": 4411,
       "css": 3722,
-      "total": 8121,
+      "total": 8133,
       "budget": 8500
     },
     {
       "name": "Tour",
-      "js": 6527,
+      "js": 6501,
       "css": 4760,
-      "total": 11287,
+      "total": 11261,
       "budget": 11750
     },
     {
       "name": "Transfer",
-      "js": 5543,
-      "css": 4004,
-      "total": 9547,
+      "js": 5637,
+      "css": 4063,
+      "total": 9700,
       "budget": 9950
     },
     {
@@ -1270,9 +1270,9 @@
     },
     {
       "name": "TreeSelect",
-      "js": 9353,
+      "js": 9357,
       "css": 4375,
-      "total": 13728,
+      "total": 13732,
       "budget": 14250
     },
     {
@@ -1312,9 +1312,9 @@
     },
     {
       "name": "YearPicker",
-      "js": 9321,
+      "js": 9341,
       "css": 4081,
-      "total": 13402,
+      "total": 13422,
       "budget": 13950
     }
   ]

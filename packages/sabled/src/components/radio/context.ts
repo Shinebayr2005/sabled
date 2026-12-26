@@ -1,4 +1,4 @@
-import { createContext, useContext } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 
 export type RadioGroupOrientation = "horizontal" | "vertical";
 export type RadioGroupSize = "sm" | "md" | "lg";
@@ -13,6 +13,7 @@ export interface RadioGroupContextType {
   size?: RadioGroupSize;
   color?: RadioGroupColor;
   variant?: RadioGroupVariant;
+  icon?: ReactNode;
   disabled?: boolean;
   isInvalid?: boolean;
   isRequired?: boolean;

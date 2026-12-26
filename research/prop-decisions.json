@@ -76,7 +76,14 @@
       "onOptionSubmit": "onValueChange",
       "onDeselect": "onValueChange",
       "onClear": "onValueChange with an empty value",
-      "comboboxProps": "placement, dropdownWidth, onOpenChange"
+      "comboboxProps": "placement, dropdownWidth, onOpenChange",
+      "dropdownOpened": "open",
+      "defaultDropdownOpened": "defaultOpen",
+      "tagRender": "renderValue",
+      "labelRender": "renderValue",
+      "popupRender": "dropdownHeader, dropdownFooter",
+      "onPopupScroll": "onLoadMore",
+      "virtual": "always on: only the rows around the ones in view are drawn"
     },
     "recipe": {
       "searchValue": "Combobox inputValue",
@@ -89,23 +96,11 @@
       "limit": "Slice options, or load them on the server with Combobox",
       "fieldNames": "Map the data to { value, label }",
       "optionLabelProp": "Map the data to { value, label }",
-      "labelInValue": "Find the option by value"
+      "labelInValue": "Find the option by value",
+      "maxTagPlaceholder": "renderValue",
+      "maxTagTextLength": "renderValue"
     },
     "styling": "showScrollBar withScrollArea chevronColor withCheckIcon withAlignedLabels checkIconPosition menuItemSelectedIcon loadingIcon removeIcon popupAlign clearSectionMode",
-    "later": {
-      "open": "The list can be observed (onOpenChange) but not controlled",
-      "defaultOpen": "Same as open",
-      "dropdownOpened": "Same as open",
-      "defaultDropdownOpened": "Same as open",
-      "tagRender": "No custom rendering of chosen values",
-      "labelRender": "No custom rendering of chosen values",
-      "maxTagPlaceholder": "The +N text is fixed",
-      "maxTagTextLength": "Long labels are cut by CSS",
-      "popupRender": "No header or footer inside the list",
-      "virtual": "Long lists render every option; use Combobox with server filtering",
-      "listItemHeight": "Only useful with virtual",
-      "onPopupScroll": "Only useful for loading more options"
-    },
     "no": {
       "autoComplete": "The control is not a text input; native covers autofill",
       "maxLength": "Limits the search text only",
@@ -115,15 +110,13 @@
       "defaultActiveFirstOption": "Highlighting follows the ARIA combobox pattern",
       "selectFirstOptionOnChange": "Highlighting follows the ARIA combobox pattern",
       "selectFirstOptionOnDropdownOpen": "Highlighting follows the ARIA combobox pattern",
-      "autoSelectOnBlur": "Choosing on blur surprises keyboard users"
+      "autoSelectOnBlur": "Choosing on blur surprises keyboard users",
+      "listItemHeight": "Rows are measured, not assumed"
     }
   },
   "Checkbox": {
     "no": {
       "type": "Always a checkbox"
-    },
-    "later": {
-      "icon": "The check mark is fixed"
     }
   },
   "Radio": {
@@ -133,9 +126,6 @@
     },
     "no": {
       "type": "Always a radio"
-    },
-    "later": {
-      "icon": "The dot is fixed"
     }
   },
   "Switch": {

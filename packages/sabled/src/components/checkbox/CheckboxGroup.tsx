@@ -34,6 +34,8 @@ export interface CheckboxGroupProps {
   orientation?: "horizontal" | "vertical";
   color?: SbColor;
   size?: SbSize;
+  /** Drawn in place of the check mark in every checkbox. */
+  icon?: React.ReactNode;
   className?: string;
   /** Extra classes for inner parts (`className` styles the outer element). */
   classNames?: Partial<Record<CheckboxGroupSlot, string>>;
@@ -66,6 +68,7 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function Ch
     orientation = "vertical",
     color,
     size,
+    icon,
     className,
     classNames,
     styles,
@@ -96,7 +99,7 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function Ch
 
   return (
     <CheckboxGroupContext.Provider
-      value={{ value: current, toggle, name, color, size, isDisabled, isInvalid }}
+      value={{ value: current, toggle, name, color, size, icon, isDisabled, isInvalid }}
     >
       <div
         ref={ref}

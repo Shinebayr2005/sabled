@@ -1,6 +1,6 @@
 {
   "name": "sabled",
-  "version": "0.9.38",
+  "version": "0.9.39",
   "description": "Sabled UI: a zero-setup React UI library with 150+ TypeScript components, accessible controls, charts and dark mode. No provider or manual CSS import required.",
   "main": "dist/index.cjs.js",
   "module": "dist/esm/index.js",
@@ -106,7 +106,7 @@
       "name": "whole library (esm)",
       "path": "dist/esm/index.js",
       "import": "*",
-      "limit": "162 kB"
+      "limit": "163.4 kB"
     },
     {
       "name": "LineChart only",
@@ -178,7 +178,7 @@
       "name": "Chip only",
       "path": "dist/esm/index.js",
       "import": "{ Chip }",
-      "limit": "5.7 kB"
+      "limit": "5.75 kB"
     },
     {
       "name": "Alert only",
@@ -274,13 +274,13 @@
       "name": "Table only",
       "path": "dist/esm/index.js",
       "import": "{ Table }",
-      "limit": "9.85 kB"
+      "limit": "10.05 kB"
     },
     {
       "name": "DatePicker only",
       "path": "dist/esm/index.js",
       "import": "{ DatePicker }",
-      "limit": "14.35 kB"
+      "limit": "14.4 kB"
     },
     {
       "name": "Steps only",
@@ -298,13 +298,13 @@
       "name": "CheckboxGroup only",
       "path": "dist/esm/index.js",
       "import": "{ CheckboxGroup }",
-      "limit": "7.1 kB"
+      "limit": "7.25 kB"
     },
     {
       "name": "AvatarGroup only",
       "path": "dist/esm/index.js",
       "import": "{ AvatarGroup }",
-      "limit": "5.7 kB"
+      "limit": "5.75 kB"
     },
     {
       "name": "ButtonGroup only",
@@ -334,7 +334,7 @@
       "name": "Splitter only",
       "path": "dist/esm/index.js",
       "import": "{ Splitter }",
-      "limit": "5.7 kB"
+      "limit": "5.75 kB"
     },
     {
       "name": "CodeBlock only",
@@ -345,7 +345,7 @@
     {
       "name": "cjs bundle",
       "path": "dist/index.cjs.js",
-      "limit": "161.6 kB"
+      "limit": "163.05 kB"
     },
     {
       "name": "sabled/hooks (all)",

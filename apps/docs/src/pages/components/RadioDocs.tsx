@@ -1,7 +1,33 @@
 import { useState } from "react";
 import { Radio, RadioGroup } from "sabled";
 import { Example, PropTable, Section, SubSection } from "../../components/DocComponents";
+import { Tx } from "../../Tx";
 import { Playground } from "../../components/Playground";
+
+const check = (
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.5}>
+    <path d="M3.5 8.5l3 3 6-7" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const Icons = () => (
+  <RadioGroup label="Plan" icon={check} defaultValue="team">
+    <Radio value="solo">Solo</Radio>
+    <Radio value="team">Team</Radio>
+  </RadioGroup>
+);
+const IconsCode = `const check = (
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2.5}>
+    <path d="M3.5 8.5l3 3 6-7" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const Icons = () => (
+  <RadioGroup label="Plan" icon={check} defaultValue="team">
+    <Radio value="solo">Solo</Radio>
+    <Radio value="team">Team</Radio>
+  </RadioGroup>
+);`;
 
 const RadioDocs = () => {
   const [selected, setSelected] = useState("react");
@@ -170,6 +196,25 @@ const RadioDocs = () => {
             </Radio>
             <Radio value="3">Another enabled</Radio>
           </RadioGroup>
+        </Example>
+      </Section>
+
+      <Section title="Custom icon">
+        <p className="mb-4 text-sm text-ink-muted">
+          <Tx
+            mn={
+              <>
+                <code>icon</code> сонгосон radio-гийн цэгийг солино. Бүлэгт өгвөл бүх radio-д
+                үйлчилнэ.
+              </>
+            }
+          >
+            <code>icon</code> replaces the dot of the chosen radio. On a group, it applies to every
+            radio.
+          </Tx>
+        </p>
+        <Example className="max-w-md" code={IconsCode}>
+          <Icons />
         </Example>
       </Section>
 

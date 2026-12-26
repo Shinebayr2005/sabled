@@ -769,6 +769,10 @@
       "id": "group"
     },
     {
+      "title": "Custom icon",
+      "id": "custom-icon"
+    },
+    {
       "title": "API Reference",
       "id": "api-reference"
     }
@@ -2383,6 +2387,10 @@
       "id": "disabled"
     },
     {
+      "title": "Custom icon",
+      "id": "custom-icon"
+    },
+    {
       "title": "RadioGroup API",
       "id": "radiogroup-api"
     },
@@ -2553,6 +2561,18 @@
       "title": "With Descriptions",
       "id": "with-descriptions",
       "parent": "Features"
+    },
+    {
+      "title": "Chosen values",
+      "id": "chosen-values"
+    },
+    {
+      "title": "Popup header and footer",
+      "id": "popup-header-and-footer"
+    },
+    {
+      "title": "Load more",
+      "id": "load-more"
     },
     {
       "title": "Native",

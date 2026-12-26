@@ -13,6 +13,9 @@
   .sb-radio-dot {
     background: var(--sb-radio-accent);
   }
+  .sb-radio-icon {
+    color: var(--sb-radio-accent);
+  }
   .sb-radio-control[data-variant="outlined"] {
     border-color: color-mix(in oklab, var(--sb-radio-accent) 55%, transparent);
   }
@@ -43,6 +46,9 @@
   }
   input:checked + .sb-radio-control[data-variant="solid"] .sb-radio-dot {
     background: var(--color-content1);
+  }
+  input:checked + .sb-radio-control[data-variant="solid"] .sb-radio-icon {
+    color: var(--color-content1);
   }
   input:checked + .sb-radio-control:is([data-variant="flat"], [data-variant="ghost"]) {
     border-color: transparent;

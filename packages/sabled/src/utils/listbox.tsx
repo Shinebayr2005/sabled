@@ -68,8 +68,8 @@ export function OptionList({
   footer,
   fill = false,
 }: OptionListProps) {
-  const rows = useRows(options.length, active);
   const list = useRef<HTMLUListElement>(null);
+  const rows = useRows(options.length, active, list);
   const hovered = useRef(-1);
   const activeValue = options[active]?.value;
   // The keyboard's row stays in view; one the mouse points at already is.
@@ -94,7 +94,10 @@ export function OptionList({
       style={style}
       onScroll={rows.onScroll}
       className={merge(
-        cx("relative overflow-auto outline-none", fill ? "min-h-0 flex-1 p-2" : "max-h-72 p-1"),
+        cx(
+          "relative overflow-auto outline-none [overflow-anchor:none]",
+          fill ? "min-h-0 flex-1 p-2" : "max-h-72 p-1",
+        ),
         className,
       )}
     >
@@ -112,7 +115,8 @@ export function OptionList({
           {emptyText}
         </li>
       )}
-      {options.slice(0, rows.count).map((o, i) => {
+      {options.slice(rows.from, rows.to).map((o, k) => {
+        const i = rows.from + k;
         const header = headers[i];
         const on = i === active;
         const sel = selected?.(o) ?? false;

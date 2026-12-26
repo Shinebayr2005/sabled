@@ -42,6 +42,8 @@ export interface RadioGroupProps {
   size?: RadioGroupSize;
   color?: RadioGroupColor;
   variant?: RadioGroupVariant;
+  /** Drawn in place of the dot in the chosen radio. */
+  icon?: React.ReactNode;
   disabled?: boolean;
   invalid?: boolean;
   required?: boolean;
@@ -64,6 +66,7 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGro
     size = "md",
     color = "primary",
     variant = "solid",
+    icon,
     disabled: disabledProp = false,
     invalid: isInvalidProp = false,
     required: isRequired = false,
@@ -104,6 +107,7 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGro
     size,
     color,
     variant,
+    icon,
     disabled,
     isInvalid,
     isRequired,

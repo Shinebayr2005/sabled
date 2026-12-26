@@ -1,5 +1,11 @@
 # sabled
 
+## 0.9.39
+
+### Patch Changes
+
+- Select: `open` and `defaultOpen` control the list, `renderValue` draws the chosen options your own way (chips, a count), `dropdownHeader` and `dropdownFooter` add content around the options, and `onLoadMore` appends options as the list is scrolled. Checkbox and Radio, and their groups, take an `icon`; Checkbox also takes an `indeterminateIcon`. In long lists of Select, Combobox, Mentions and CommandPalette, only the rows around the ones in view are drawn, so End is quick with 10,000 options. The remove button of Chip is 24px to press, at the same look.
+
 ## 0.9.38
 
 ### Patch Changes

@@ -23,6 +23,10 @@ export interface CheckboxProps extends Omit<
   /** Label content, like Radio and Switch (`label` wins when both are set). */
   children?: React.ReactNode;
   indeterminate?: boolean;
+  /** Drawn in place of the check mark. It fills the box and takes its color. */
+  icon?: React.ReactNode;
+  /** Drawn in place of the dash while `indeterminate`. */
+  indeterminateIcon?: React.ReactNode;
   /** Marks the checkbox as invalid: red styling and `aria-invalid`. */
   invalid?: boolean;
   disabled?: boolean;
@@ -45,6 +49,8 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       label: labelProp,
       children,
       indeterminate = false,
+      icon: iconOwn,
+      indeterminateIcon,
       invalid: isInvalid = false,
       disabled: isDisabled = false,
       description,
@@ -69,6 +75,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     const own = props.value === undefined ? undefined : String(props.value);
     const checked = group && own !== undefined ? group.value.includes(own) : checkedOwn;
     const color = colorOwn ?? group?.color ?? "primary";
+    const icon = iconOwn ?? group?.icon;
     const size = sizeOwn ?? group?.size ?? "md";
     // on its own inside a <Form> (e.g. "I accept the terms"), it shows its own error
     const innerRef = useRef<HTMLInputElement>(null);
@@ -120,6 +127,8 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       danger: "text-danger-foreground",
     };
 
+    const ownMark = `pointer-events-none absolute inset-0 m-auto flex size-[70%] items-center justify-center text-xs leading-none [&>svg]:size-full ${mark[tone]}`;
+
     const helperColor = error ? "text-danger-600" : "text-default-500";
 
     return (
@@ -157,29 +166,41 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
               style={styles?.input ? { ...props.style, ...styles?.input } : props.style}
             />
             {/* the tick draws itself in (styles.css); the dash shows when indeterminate */}
-            <svg
-              aria-hidden
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2.5}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className={`sb-checkbox-tick pointer-events-none absolute inset-0 m-auto size-[70%] ${mark[tone]}`}
-            >
-              <path d="M3.5 8.5l3 3 6-7" />
-            </svg>
-            <svg
-              aria-hidden
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2.5}
-              strokeLinecap="round"
-              className={`sb-checkbox-dash pointer-events-none absolute inset-0 m-auto size-[70%] ${mark[tone]}`}
-            >
-              <path d="M4 8h8" />
-            </svg>
+            {icon ? (
+              <span aria-hidden className={`sb-checkbox-icon ${ownMark}`}>
+                {icon}
+              </span>
+            ) : (
+              <svg
+                aria-hidden
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2.5}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className={`sb-checkbox-tick pointer-events-none absolute inset-0 m-auto size-[70%] ${mark[tone]}`}
+              >
+                <path d="M3.5 8.5l3 3 6-7" />
+              </svg>
+            )}
+            {indeterminateIcon ? (
+              <span aria-hidden className={`sb-checkbox-dash ${ownMark}`}>
+                {indeterminateIcon}
+              </span>
+            ) : (
+              <svg
+                aria-hidden
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2.5}
+                strokeLinecap="round"
+                className={`sb-checkbox-dash pointer-events-none absolute inset-0 m-auto size-[70%] ${mark[tone]}`}
+              >
+                <path d="M4 8h8" />
+              </svg>
+            )}
           </span>
 
           {label && (

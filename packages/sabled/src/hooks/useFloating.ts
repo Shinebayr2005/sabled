@@ -1,6 +1,7 @@
 import { RefObject, useEffect, useLayoutEffect, useState } from "react";
 
-const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+export const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 export type FloatingSide = "top" | "bottom" | "left" | "right";
 export type FloatingPlacement = FloatingSide | `${FloatingSide}-start` | `${FloatingSide}-end`;

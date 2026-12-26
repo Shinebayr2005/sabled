@@ -887,7 +887,7 @@
   "Unique key, passed to onAction.": "Давтагдашгүй key, onAction-д дамжина.",
   "Upload one file. Resolve when done (optionally with its URL), throw to fail\n(the error's message is shown). Without it, picked files are just listed.": "Нэг файл байршуулна. Дуусахад resolve (хүсвэл URL-тай), амжилтгүй бол throw (алдааны мессеж харагдана). Үүнгүй бол сонгосон файлууд зөвхөн жагсаалтад орно.",
   "Use a monospace font.": "Monospace фонт ашиглана.",
-  "Use the browser's own select: the system picker on phones, no popup\nscript, best for long simple lists. Styled like the other fields. Not\nwith `multiple`, `searchable` or `renderOption`. The ref is then the `<select>`.": "Браузерын өөрийн select-ийг ашиглана: утсан дээр системийн сонгогч, popup script байхгүй, урт энгийн жагсаалтад хамгийн тохиромжтой. Бусад талбартай ижил стильтэй. `multiple`, `searchable`, `renderOption`-той хамт ажиллахгүй. Ref нь `<select>` болно.",
+  "Use the browser's own select: the system picker on phones, no popup\nscript, best for long simple lists. Styled like the other fields. Not\nwith `multiple`, `searchable`, `open` or the custom parts of the popup and\nvalue. The ref is then the `<select>`.": "Браузерын өөрийн select-ийг ашиглана: утсан дээр системийн сонгогч, popup script байхгүй, урт энгийн жагсаалтад хамгийн тохиромжтой. Бусад талбартай ижил стильтэй. `multiple`, `searchable`, `open`, жагсаалт ба утгын өөрийн загвартай хамт ажиллахгүй. Ref нь `<select>` болно.",
   "Values for a sparkline under the number.": "Тооны доорх sparkline-ий утгууд.",
   "Values on the right (the chosen side).": "Баруун талын утгууд (сонгосон тал).",
   "Vertical alignment of the items in their row.": "Зүйлсийн мөрөн доторх босоо тэгшлэл.",
@@ -988,5 +988,16 @@
   "Show keyboard-accessible start and end sliders and a reset control.": "Мужийн эхлэл, төгсгөлийг гараар удирдах гулсуур болон сэргээх товчийг харуулна.",
   "Inclusive start and end indices. ScatterChart uses visible points sorted by X.": "Эхлэл ба төгсгөлийн индексийг хоёуланг нь багтаана. ScatterChart нь харагдах цэгүүдийг X утгаар эрэмбэлнэ.",
   "Receives the new inclusive range after a slider change or reset.": "Гулсуур өөрчлөгдөх эсвэл мужийг сэргээхэд шинэ индексүүдийг авна.",
-  "Render a custom tooltip from the data index and accessible summary.": "Өгөгдлийн индекс, тайлбараар өөрийн tooltip-ийг үүсгэнэ."
+  "Render a custom tooltip from the data index and accessible summary.": "Өгөгдлийн индекс, тайлбараар өөрийн tooltip-ийг үүсгэнэ.",
+  "Whether the list is open. Leave it out to let Select open and close itself.": "Жагсаалт нээлттэй эсэх. Өгөхгүй бол Select өөрөө нээж хаана.",
+  "Start with the list open.": "Эхлэхдээ жагсаалт нээлттэй байна.",
+  "Draw the chosen options your own way, such as chips. `remove` takes one out\nof the value.": "Сонгосон утгыг өөрийнхөөрөө, жишээ нь chip-ээр зурна. `remove` нэгийг нь утгаас хасна.",
+  "Content above the options, inside the popup.": "Жагсаалтын дотор, сонголтуудын дээрх агуулга.",
+  "Content below the options, inside the popup, such as an \"Add new\" button.": "Жагсаалтын дотор, сонголтуудын доорх агуулга, жишээ нь \"Шинээр нэмэх\" товч.",
+  "Called when the end of the list comes into view, to append more `options`.\nReturn a promise to show a loading row until it settles. Leave it out once\nthere is nothing more to load.": "Жагсаалтын төгсгөл харагдахад дуудагдана; `options`-д цааш нэмнэ. Promise буцаавал дуустал нь ачаалж буй мөр харагдана. Ачаалах зүйл дууссан бол бүү өг.",
+  "Drawn in place of the check mark in every checkbox.": "Checkbox бүрийн сонгосон тэмдгийн оронд зурна.",
+  "Drawn in place of the check mark. It fills the box and takes its color.": "Сонгосон тэмдгийн оронд зурна. Хайрцгийг дүүргэж, өнгийг нь авна.",
+  "Drawn in place of the dash while `indeterminate`.": "`indeterminate` үед зураасны оронд зурна.",
+  "Drawn in place of the dot in the chosen radio.": "Сонгосон radio-гийн цэгийн оронд зурна.",
+  "Drawn in place of the dot. It takes the color of the dot.": "Цэгийн оронд зурна. Цэгийн өнгийг авна."
 }

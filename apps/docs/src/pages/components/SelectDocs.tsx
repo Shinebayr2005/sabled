@@ -1,4 +1,5 @@
-import { Select } from "sabled";
+import { useState } from "react";
+import { Button, Chip, Select } from "sabled";
 import { Example, PropTable, Section, SubSection } from "../../components/DocComponents";
 import { Playground } from "../../components/Playground";
 import { Tx } from "../../Tx";
@@ -24,6 +25,119 @@ const optionsWithDesc = [
     description: "Platform for building mobile and desktop web apps",
   },
 ];
+
+const Tags = () => (
+  <Select
+    label="Frameworks"
+    multiple
+    options={options}
+    defaultValue={["react", "vue"]}
+    renderValue={(selected, remove) =>
+      selected.map((o) => (
+        <Chip key={o.value} size="sm" color="primary" onClose={() => remove(o.value)}>
+          {o.label}
+        </Chip>
+      ))
+    }
+  />
+);
+const TagsCode = `const Tags = () => (
+  <Select
+    label="Frameworks"
+    multiple
+    options={options}
+    defaultValue={["react", "vue"]}
+    renderValue={(selected, remove) =>
+      selected.map((o) => (
+        <Chip key={o.value} size="sm" color="primary" onClose={() => remove(o.value)}>
+          {o.label}
+        </Chip>
+      ))
+    }
+  />
+);`;
+
+const AddNew = () => {
+  const [teams, setTeams] = useState(["Design", "Mobile"]);
+  const [team, setTeam] = useState("Design");
+  const [open, setOpen] = useState(false);
+  const add = () => {
+    const name = `Team ${teams.length + 1}`;
+    setTeams([...teams, name]);
+    setTeam(name);
+    setOpen(false);
+  };
+  return (
+    <Select
+      label="Team"
+      options={teams.map((name) => ({ value: name, label: name }))}
+      value={team}
+      onValueChange={(v) => setTeam(String(v))}
+      open={open}
+      onOpenChange={setOpen}
+      dropdownFooter={
+        <Button size="sm" variant="ghost" fullWidth onClick={add}>
+          Add a team
+        </Button>
+      }
+    />
+  );
+};
+const AddNewCode = `const AddNew = () => {
+  const [teams, setTeams] = useState(["Design", "Mobile"]);
+  const [team, setTeam] = useState("Design");
+  const [open, setOpen] = useState(false);
+  const add = () => {
+    const name = \`Team \${teams.length + 1}\`;
+    setTeams([...teams, name]);
+    setTeam(name);
+    setOpen(false);
+  };
+  return (
+    <Select
+      label="Team"
+      options={teams.map((name) => ({ value: name, label: name }))}
+      value={team}
+      onValueChange={(v) => setTeam(String(v))}
+      open={open}
+      onOpenChange={setOpen}
+      dropdownFooter={
+        <Button size="sm" variant="ghost" fullWidth onClick={add}>
+          Add a team
+        </Button>
+      }
+    />
+  );
+};`;
+
+const LoadMore = () => {
+  const [count, setCount] = useState(20);
+  const load = async () => {
+    await new Promise((resolve) => setTimeout(resolve, 600)); // your request
+    setCount((n) => n + 20);
+  };
+  return (
+    <Select
+      label="Order"
+      options={Array.from({ length: count }, (_, i) => ({ value: i, label: `Order ${i + 1}` }))}
+      onLoadMore={count < 100 ? load : undefined}
+    />
+  );
+};
+const LoadMoreCode = `const LoadMore = () => {
+  const [count, setCount] = useState(20);
+  const load = async () => {
+    await new Promise((resolve) => setTimeout(resolve, 600)); // your request
+    setCount((n) => n + 20);
+  };
+  return (
+    <Select
+      label="Order"
+      options={Array.from({ length: count }, (_, i) => ({ value: i, label: \`Order \${i + 1}\` }))}
+      onLoadMore={count < 100 ? load : undefined}
+    />
+  );
+};`;
 
 /** Remounts when `multiple` flips, since the value changes shape. */
 const SelectPlay = (props: Record<string, unknown>) => (
@@ -193,6 +307,67 @@ const SelectDocs = () => {
             />
           </Example>
         </SubSection>
+      </Section>
+
+      <Section title="Chosen values">
+        <p className="mb-4 text-sm text-ink-muted">
+          <Tx
+            mn={
+              <>
+                <code>renderValue</code> сонгосон утгыг өөрийнхөөрөө зурна. <code>remove</code>{" "}
+                тухайн сонголтыг хасна.
+              </>
+            }
+          >
+            <code>renderValue</code> draws the chosen options your own way. Call <code>remove</code>{" "}
+            to take one out.
+          </Tx>
+        </p>
+        <Example className="max-w-md" code={TagsCode}>
+          <Tags />
+        </Example>
+      </Section>
+
+      <Section title="Popup header and footer">
+        <p className="mb-4 text-sm text-ink-muted">
+          <Tx
+            mn={
+              <>
+                <code>dropdownHeader</code> ба <code>dropdownFooter</code> сонголтуудын дээр, доор
+                нэмэлт зүйл байрлуулна. Tab товч талбараас тэдгээр рүү очно. <code>open</code>{" "}
+                жагсаалтыг гаднаас нээж хаана.
+              </>
+            }
+          >
+            <code>dropdownHeader</code> and <code>dropdownFooter</code> put your own content above
+            and below the options. Tab goes from the field to them. <code>open</code> controls the
+            list from outside.
+          </Tx>
+        </p>
+        <Example className="max-w-md" code={AddNewCode}>
+          <AddNew />
+        </Example>
+      </Section>
+
+      <Section title="Load more">
+        <p className="mb-4 text-sm text-ink-muted">
+          <Tx
+            mn={
+              <>
+                Жагсаалтын төгсгөл харагдахад <code>onLoadMore</code> дуудагдана. Promise буцаавал
+                дуустал нь ачаалж буй мөр харагдана. Аль хэдийн байгаа 10,000 сонголтод үүнийг
+                ашиглах шаардлагагүй: Select зөвхөн харагдах орчмын мөрүүдийг зурдаг.
+              </>
+            }
+          >
+            <code>onLoadMore</code> runs when the end of the list comes into view. Return a promise
+            to show a loading row until it settles. You do not need it for 10,000 options you
+            already have: Select draws only the rows around the ones in view.
+          </Tx>
+        </p>
+        <Example className="max-w-md" code={LoadMoreCode}>
+          <LoadMore />
+        </Example>
       </Section>
 
       <Section title="Native">

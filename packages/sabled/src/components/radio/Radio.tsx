@@ -21,6 +21,8 @@ interface RadioProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "
   size?: RadioSize;
   color?: RadioColor;
   variant?: RadioVariant;
+  /** Drawn in place of the dot. It takes the color of the dot. */
+  icon?: React.ReactNode;
   description?: string;
   disabled?: boolean;
   className?: string;
@@ -34,6 +36,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
       size,
       color,
       variant,
+      icon: iconOwn,
       description,
       disabled: isDisabled,
       className = "",
@@ -57,6 +60,7 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
     const finalSize = size || groupContext?.size || "md";
     const finalColor = color || groupContext?.color || "primary";
     const finalVariant = variant || groupContext?.variant || "solid";
+    const icon = iconOwn ?? groupContext?.icon;
     const finalDisabled = isDisabled || groupContext?.disabled || false;
     const finalInvalid = groupContext?.isInvalid || false;
 
@@ -163,16 +167,16 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             {/* Inner dot with smooth animation */}
             <div
               className={merge(
-                `${sizeClasses.dot}
-                sb-radio-dot
-                rounded-full
+                `${icon ? "sb-radio-icon flex size-[70%] items-center justify-center text-xs leading-none [&>svg]:size-full" : `${sizeClasses.dot} sb-radio-dot rounded-full`}
                 transition-[scale,opacity,background-color] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]
                 transform-gpu
                 ${isChecked ? "scale-100 opacity-100" : "scale-0 opacity-0"}`,
                 classNames?.dot,
               )}
               style={styles?.dot}
-            />
+            >
+              {icon}
+            </div>
           </div>
         </div>
 

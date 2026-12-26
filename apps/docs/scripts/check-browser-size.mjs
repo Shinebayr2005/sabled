@@ -11,10 +11,10 @@ if (!sheet.length || sheet.length > 210000 || compressed > 23500) process.exitCo
 // Each asset travels separately, so compress JS and CSS independently.
 for (const [name, limit] of [
   ["Button", 7350],
-  ["Select", 15450],
-  ["DataTable", 19500],
-  ["Form, Input, Select, Button, DataTable, Modal", 29550],
-  ["*", 162750],
+  ["Select", 16500],
+  ["DataTable", 19600],
+  ["Form, Input, Select, Button, DataTable, Modal", 30750],
+  ["*", 163700],
 ]) {
   const entry = "sabled-size.js";
   const [bundle] = await build({

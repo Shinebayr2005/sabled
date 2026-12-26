@@ -152,13 +152,14 @@ const Chip = forwardRef<HTMLSpanElement, ChipProps>(
         </span>
         {endContent}
         {onClose && (
+          // 24px to press; the margins keep the room it takes at the size of the icon
           <button
             type="button"
             aria-label={closeLabel}
             disabled={isDisabled}
             onClick={onClose}
             className={merge(
-              "sb sb-press sb-press-sm -me-1 inline-flex shrink-0 items-center justify-center rounded-full p-0.5 opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-focus",
+              "sb sb-press sb-press-sm -my-1 ms-[calc(0.5em-10px)] me-[calc(0.5em-14px)] inline-flex size-6 shrink-0 items-center justify-center rounded-full opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-focus",
               classNames?.closeButton,
             )}
             style={styles?.closeButton}

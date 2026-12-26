@@ -4,6 +4,31 @@ import { Playground } from "../../components/Playground";
 import { Example, PropTable, Section, SubSection } from "../../components/DocComponents";
 import { Tx } from "../../Tx";
 
+const heart = (
+  <svg viewBox="0 0 16 16" fill="currentColor">
+    <path d="M8 14 2.4 8.3a3.6 3.6 0 0 1 5.1-5.1l.5.5.5-.5a3.6 3.6 0 0 1 5.1 5.1z" />
+  </svg>
+);
+
+const Icons = () => (
+  <CheckboxGroup label="Favorites" icon={heart} color="danger" defaultValue={["tea"]}>
+    <Checkbox value="tea" label="Tea" />
+    <Checkbox value="coffee" label="Coffee" />
+  </CheckboxGroup>
+);
+const IconsCode = `const heart = (
+  <svg viewBox="0 0 16 16" fill="currentColor">
+    <path d="M8 14 2.4 8.3a3.6 3.6 0 0 1 5.1-5.1l.5.5.5-.5a3.6 3.6 0 0 1 5.1 5.1z" />
+  </svg>
+);
+
+const Icons = () => (
+  <CheckboxGroup label="Favorites" icon={heart} color="danger" defaultValue={["tea"]}>
+    <Checkbox value="tea" label="Tea" />
+    <Checkbox value="coffee" label="Coffee" />
+  </CheckboxGroup>
+);`;
+
 const CheckboxDocs = () => {
   const [checked, setChecked] = useState(false);
 
@@ -159,6 +184,25 @@ const CheckboxDocs = () => {
             <Checkbox value="tue" label="Tue" />
             <Checkbox value="wed" label="Wed" />
           </CheckboxGroup>
+        </Example>
+      </Section>
+
+      <Section title="Custom icon">
+        <p className="mb-4 text-sm text-ink-muted">
+          <Tx
+            mn={
+              <>
+                <code>icon</code> сонгосон тэмдгийг, <code>indeterminateIcon</code> зураасыг солино.
+                Бүлэгт өгвөл бүх checkbox-д үйлчилнэ.
+              </>
+            }
+          >
+            <code>icon</code> replaces the check mark and <code>indeterminateIcon</code> the dash.
+            On a group, <code>icon</code> applies to every checkbox.
+          </Tx>
+        </p>
+        <Example className="max-w-md" code={IconsCode}>
+          <Icons />
         </Example>
       </Section>
 

@@ -21,7 +21,7 @@ import { showRow, useRows } from "../../utils/useRows";
 import { toLegacySize, type SbLegacySize, type SbSize } from "../../utils/props";
 import { nextEnabled } from "../../utils/nextEnabled";
 import Portal from "../../utils/Portal";
-import { useFloating } from "../../hooks/useFloating";
+import { useFloating, useIsomorphicLayoutEffect } from "../../hooks/useFloating";
 import { usePresence } from "../../hooks/usePresence";
 import { fieldClasses } from "../../utils/fieldStyles";
 import NativeSelect, { type NativeSelectProps } from "../native-select/NativeSelect";
@@ -87,15 +87,82 @@ export interface SelectProps {
   onValueChange?: (value: string | number | (string | number)[]) => void;
   /** Called when the list opens or closes. */
   onOpenChange?: (isOpen: boolean) => void;
+  /** Whether the list is open. Leave it out to let Select open and close itself. */
+  open?: boolean;
+  /** Start with the list open. */
+  defaultOpen?: boolean;
+  /**
+   * Draw the chosen options your own way, such as chips. `remove` takes one out
+   * of the value.
+   */
+  renderValue?: (
+    selected: SelectOption[],
+    remove: (value: string | number) => void,
+  ) => React.ReactNode;
+  /** Content above the options, inside the popup. */
+  dropdownHeader?: React.ReactNode;
+  /** Content below the options, inside the popup, such as an "Add new" button. */
+  dropdownFooter?: React.ReactNode;
+  /**
+   * Called when the end of the list comes into view, to append more `options`.
+   * Return a promise to show a loading row until it settles. Leave it out once
+   * there is nothing more to load.
+   */
+  onLoadMore?: () => unknown;
   /** With `multiple`: how many selected labels to show before "+N". */
   maxTagCount?: number;
   /**
    * Use the browser's own select: the system picker on phones, no popup
    * script, best for long simple lists. Styled like the other fields. Not
-   * with `multiple`, `searchable` or `renderOption`. The ref is then the `<select>`.
+   * with `multiple`, `searchable`, `open` or the custom parts of the popup and
+   * value. The ref is then the `<select>`.
    */
   native?: boolean;
 }
+
+const CONTROLS = "button, a[href], input, select, textarea, [tabindex]";
+
+/** A control inside the trigger that the event started on, such as a chip's remove button. */
+const innerControl = (e: React.SyntheticEvent) => {
+  const control = (e.target as Element).closest(CONTROLS);
+  return (
+    !!control &&
+    control !== e.currentTarget &&
+    control.tagName !== "INPUT" &&
+    e.currentTarget.contains(control)
+  );
+};
+
+const tabStops = (root: HTMLElement | null) =>
+  [...(root?.querySelectorAll<HTMLElement>(CONTROLS) ?? [])].filter(
+    (el) => el.tabIndex >= 0 && !el.matches(":disabled"),
+  );
+
+/** Pressing plain text in the popup leaves the focus in the field. */
+const keepFocus = (e: React.MouseEvent) => {
+  if (!(e.target as Element).closest(CONTROLS)) e.preventDefault();
+};
+
+const PopupPart = ({ footer, children }: { footer?: boolean; children: React.ReactNode }) => (
+  // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- only keeps the focus where it is
+  <div
+    className={`shrink-0 border-default-200 p-2 text-sm ${footer ? "border-t" : "border-b"}`}
+    onMouseDown={keepFocus}
+  >
+    {children}
+  </div>
+);
+
+const Spin = () => (
+  <svg className="w-4 h-4 animate-spin text-default-400" fill="none" viewBox="0 0 24 24">
+    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+    <path
+      className="opacity-75"
+      fill="currentColor"
+      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+    />
+  </svg>
+);
 
 const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSelect(
   {
@@ -136,6 +203,12 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
     onValueChange,
     onOpenChange,
     maxTagCount,
+    open,
+    defaultOpen = false,
+    renderValue,
+    dropdownHeader,
+    dropdownFooter,
+    onLoadMore,
   },
   ref,
 ) {
@@ -151,14 +224,25 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
   // Determine if component is controlled
   const isControlled = value !== undefined;
 
-  const [isOpen, setIsOpen] = useState(false);
+  const [innerOpen, setInnerOpen] = useState(defaultOpen);
+  // Busy: nothing can be picked until the options have arrived.
+  const isOpen = (open ?? innerOpen) && !loading && !disabled;
+  if (innerOpen && !isOpen) setInnerOpen(false);
   const onOpenChangeRef = useLatest(onOpenChange);
-  const wasOpen = useRef(false);
+  // Controlled: ask the parent. Otherwise report what happened.
+  const setIsOpen = useCallback(
+    (next: boolean) => {
+      if (open === undefined) setInnerOpen(next);
+      else if (next !== open) onOpenChangeRef.current?.(next);
+    },
+    [open, onOpenChangeRef],
+  );
+  const wasOpen = useRef(innerOpen);
   useEffect(() => {
-    if (wasOpen.current === isOpen) return;
-    wasOpen.current = isOpen;
-    onOpenChangeRef.current?.(isOpen);
-  }, [isOpen, onOpenChangeRef]);
+    if (wasOpen.current === innerOpen) return;
+    wasOpen.current = innerOpen;
+    onOpenChangeRef.current?.(innerOpen);
+  }, [innerOpen, onOpenChangeRef]);
   const [internalValue, setInternalValue] = useState(() => {
     if (multiple) {
       return (defaultValue as (string | number)[]) || [];
@@ -178,18 +262,22 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
   const labelId = `${baseId}-label`;
   const listboxId = `${baseId}-listbox`;
   const helperId = `${baseId}-helper`;
+  const valueId = `${baseId}-value`;
   const optionId = (index: number) => `${baseId}-option-${index}`;
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  // Busy: nothing can be picked until the options have arrived.
-  if ((loading || disabled) && isOpen) setIsOpen(false);
   if (!isOpen && highlightedIndex !== -1) setHighlightedIndex(-1);
   // A search only lasts while the list is open.
   if (!isOpen && searchTerm) setSearchTerm("");
   // Stays mounted while the leave animation plays. Positioned under the
   // trigger (flipped above when there's no room) from the scroll listener.
   const presence = usePresence(isOpen);
+  // The list is as wide as the field, also when it starts open.
+  const [fieldWidth, setFieldWidth] = useState(0);
+  useIsomorphicLayoutEffect(() => {
+    if (presence.mounted) setFieldWidth(comboboxRef.current?.offsetWidth ?? 0);
+  });
   const { style: floatStyle, side } = useFloating(
     comboboxRef,
     dropdownRef,
@@ -245,6 +333,16 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
   };
   const labelSize = { small: "text-xs", medium: "text-sm", large: "text-base" };
 
+  const commit = useCallback(
+    (newValue: string | number | (string | number)[]) => {
+      if (!isControlled) setInternalValue(newValue);
+      clearField.current();
+      onChange?.(newValue);
+      if (onChange !== onValueChange) onValueChange?.(newValue);
+    },
+    [isControlled, onChange, onValueChange, clearField],
+  );
+
   const handleSelect = useCallback(
     (optionValue: string | number) => {
       let newValue: string | number | (string | number)[];
@@ -266,17 +364,11 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
         setIsOpen(false);
       }
 
-      if (!isControlled) {
-        setInternalValue(newValue);
-      }
-
       setSearchTerm("");
       setHighlightedIndex(-1);
-      clearField.current();
-      onChange?.(newValue);
-      if (onChange !== onValueChange) onValueChange?.(newValue);
+      commit(newValue);
     },
-    [currentValue, multiple, isControlled, onChange, onValueChange, clearField, loading],
+    [currentValue, multiple, commit, loading, setIsOpen],
   );
 
   const hasValue = multiple
@@ -288,34 +380,79 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
     (e: React.SyntheticEvent) => {
       e.stopPropagation();
       (searchable ? inputRef : comboboxRef).current?.focus();
-      const newValue = multiple ? [] : "";
-
-      if (!isControlled) {
-        setInternalValue(newValue);
-      }
-
-      clearField.current();
-      onChange?.(newValue);
-      if (onChange !== onValueChange) onValueChange?.(newValue);
+      commit(multiple ? [] : "");
     },
-    [searchable, multiple, isControlled, onChange, onValueChange, clearField],
+    [searchable, multiple, commit],
   );
 
-  const rows = useRows(filteredOptions.length, highlightedIndex);
+  const remove = useCallback(
+    (optionValue: string | number) => {
+      if (disabled || loading) return;
+      // the pressed button goes away with its option: keep the focus in the field
+      if (comboboxRef.current?.contains(document.activeElement))
+        (searchable ? inputRef : comboboxRef).current?.focus();
+      if (Array.isArray(currentValue)) commit(currentValue.filter((v) => v !== optionValue));
+      else if (currentValue === optionValue) commit("");
+    },
+    [currentValue, commit, disabled, loading, searchable],
+  );
+  const chosen = Array.isArray(selectedOption)
+    ? selectedOption
+    : selectedOption
+      ? [selectedOption]
+      : [];
+  // A single choice makes room for what is typed.
+  const customValue =
+    !loading && renderValue && chosen.length > 0 && (multiple || !searchTerm)
+      ? // eslint-disable-next-line react-hooks/refs -- `remove` runs on a press, not while drawing
+        renderValue(chosen, remove)
+      : null;
+
+  const rows = useRows(filteredOptions.length, highlightedIndex, listRef);
   if (!presence.mounted) rows.reset();
 
   // Only scroll the list, keeping the page and the combobox stationary.
   useEffect(() => {
     const list = listRef.current;
-    const row = list?.children[highlightedIndex] as HTMLElement | undefined;
+    const row = list?.querySelector<HTMLElement>("[data-active]");
     if (isOpen && list && row) showRow(list, row);
   }, [highlightedIndex, isOpen]);
+
+  const [loadingMore, setLoadingMore] = useState(false);
+  const asked = useRef({ length: -1, failed: false });
+  const loadMore = () => {
+    const list = listRef.current;
+    if (!onLoadMore || !isOpen || loadingMore || !list) return;
+    if (asked.current.length === options.length || rows.to < filteredOptions.length) return;
+    if (list.scrollHeight - list.scrollTop - list.clientHeight > 80) return;
+    asked.current = { length: options.length, failed: false };
+    const result = onLoadMore();
+    if (!(result instanceof Promise)) return;
+    setLoadingMore(true);
+    result.then(
+      () => setLoadingMore(false),
+      (error: unknown) => {
+        // the next scroll to the end tries again
+        asked.current = { length: -1, failed: true };
+        setLoadingMore(false);
+        throw error;
+      },
+    );
+  };
+  // Options that do not fill the list cannot be scrolled: ask for more at once.
+  const loadMoreRef = useLatest(loadMore);
+  useEffect(() => {
+    if (!isOpen) asked.current = { length: -1, failed: false };
+    else if (!searchTerm && !loadingMore && !asked.current.failed) loadMoreRef.current();
+  }, [isOpen, options.length, searchTerm, loadingMore, loadMoreRef]);
 
   // Keyboard navigation
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
       if (disabled || e.defaultPrevented || e.nativeEvent.isComposing) return;
       if (loading && e.key !== "Tab") return;
+      // a button inside renderValue keeps its own keys
+      if (innerControl(e)) return;
 
       switch (e.key) {
         case "Delete":
@@ -357,9 +494,19 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
           setIsOpen(false);
           setSearchTerm("");
           break;
-        case "Tab":
-          setIsOpen(false);
+        case "Backspace":
+          if (searchable && multiple && renderValue && !searchTerm && Array.isArray(currentValue))
+            commit(currentValue.slice(0, -1));
           break;
+        case "Tab": {
+          // on to the header or footer, which come next for the eye too
+          const next = isOpen && !e.shiftKey && tabStops(dropdownRef.current)[0];
+          if (next) {
+            e.preventDefault();
+            next.focus();
+          } else setIsOpen(false);
+          break;
+        }
       }
     },
     [
@@ -372,8 +519,31 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
       handleSelect,
       canClear,
       handleClear,
+      setIsOpen,
+      multiple,
+      renderValue,
+      searchTerm,
+      currentValue,
+      commit,
     ],
   );
+
+  /** Keys of the controls in the header and footer. */
+  const handlePopupKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.defaultPrevented) return;
+    const field = searchable ? inputRef.current : comboboxRef.current;
+    const stops = tabStops(e.currentTarget);
+    if (e.key === "Escape") {
+      e.preventDefault();
+      setIsOpen(false);
+      field?.focus();
+    } else if (e.key === "Tab" && e.target === stops[e.shiftKey ? 0 : stops.length - 1]) {
+      // back to the field; going forward, the browser moves on from there
+      field?.focus();
+      if (e.shiftKey) e.preventDefault();
+      else setIsOpen(false);
+    }
+  };
 
   // Handle click outside
   useEffect(() => {
@@ -392,7 +562,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
 
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  }, [setIsOpen]);
 
   // Reset the highlighted option when the visible options change (search,
   // new options), adjusting state during render rather than in an effect.
@@ -402,12 +572,15 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
     setHighlightedIndex(-1);
   }
 
-  const handleToggle = useCallback(() => {
-    if (disabled || loading) return;
-    // searchable: the search box is the field itself, so keep focus in it
-    if (searchable) inputRef.current?.focus();
-    setIsOpen(!isOpen);
-  }, [disabled, loading, isOpen, searchable]);
+  const handleToggle = useCallback(
+    (e: React.MouseEvent) => {
+      if (disabled || loading || innerControl(e)) return;
+      // searchable: the search box is the field itself, so keep focus in it
+      if (searchable) inputRef.current?.focus();
+      setIsOpen(!isOpen);
+    },
+    [disabled, loading, isOpen, searchable, setIsOpen],
+  );
 
   // Width of the list; its position comes from useFloating.
   const getDropdownStyles = () => {
@@ -416,8 +589,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
       maxHeight,
       maxWidth: "calc(100vw - 16px)",
     };
-    const w = comboboxRef.current?.offsetWidth;
-    const triggerWidth = w ? `${w}px` : undefined;
+    const triggerWidth = fieldWidth ? `${fieldWidth}px` : undefined;
     if (dropdownWidth === "auto") {
       styles.minWidth = triggerWidth && `min(${triggerWidth}, calc(100vw - 16px))`;
       styles.width = "max-content";
@@ -470,12 +642,27 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
       isOpen && highlightedIndex >= 0 ? optionId(highlightedIndex) : undefined,
     "aria-label": ariaLabel,
     "aria-labelledby": label && !ariaLabel ? labelId : undefined,
-    "aria-describedby": describedBy(ariaDescribedBy, helper ? helperId : undefined),
+    "aria-describedby": describedBy(
+      ariaDescribedBy,
+      // the search box itself is empty beside a custom value
+      describedBy(searchable && customValue ? valueId : undefined, helper ? helperId : undefined),
+    ),
     "aria-invalid": error || undefined,
     "aria-required": isRequired || undefined,
     "aria-disabled": disabled || undefined,
     "aria-busy": loading || undefined,
     id: baseId,
+  };
+
+  // A listbox may hold only options, so with a header or footer it is the inner part.
+  const framed = !!(dropdownHeader || dropdownFooter);
+  const listProps = {
+    id: listboxId,
+    role: "listbox",
+    "aria-label": ariaLabel,
+    "aria-multiselectable": multiple,
+    "aria-labelledby": label && !ariaLabel ? labelId : undefined,
+    "aria-busy": loadingMore || undefined,
   };
 
   return (
@@ -530,51 +717,42 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
       >
         <span
           className={merge(
-            `flex-1 truncate ${displayValue ? "text-default-900" : "text-default-600"}`,
+            `flex-1 ${customValue ? "flex min-w-0 flex-wrap items-center gap-1" : "truncate"} ${displayValue ? "text-default-900" : "text-default-600"}`,
             classNames?.value,
           )}
           style={styles?.value}
         >
           {loading ? (
             <div className="flex items-center gap-2">
-              <svg
-                className="w-4 h-4 animate-spin text-default-400"
-                fill="none"
-                viewBox="0 0 24 24"
-              >
-                <circle
-                  className="opacity-25"
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                ></circle>
-                <path
-                  className="opacity-75"
-                  fill="currentColor"
-                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                ></path>
-              </svg>
+              <Spin />
               <span className="truncate">Loading...</span>
             </div>
           ) : searchable ? (
-            <input
-              ref={inputRef}
-              {...comboProps}
-              type="text"
-              autoComplete="off"
-              disabled={disabled}
-              // open: what was typed (the current choice shows as the hint);
-              // closed: the current choice
-              value={isOpen ? searchTerm : displayValue}
-              placeholder={isOpen && displayValue ? displayValue : placeholder}
-              onChange={(e) => {
-                setSearchTerm(e.target.value);
-                if (!isOpen) setIsOpen(true);
-              }}
-              className="sb w-full min-w-0 truncate bg-transparent p-0 text-inherit outline-none placeholder:text-default-500"
-            />
+            <>
+              {customValue && (
+                <span id={valueId} className="contents">
+                  {customValue}
+                </span>
+              )}
+              <input
+                ref={inputRef}
+                {...comboProps}
+                type="text"
+                autoComplete="off"
+                disabled={disabled}
+                // open: what was typed (the current choice shows as the hint);
+                // closed: the current choice
+                value={isOpen ? searchTerm : customValue ? "" : displayValue}
+                placeholder={customValue ? "" : isOpen && displayValue ? displayValue : placeholder}
+                onChange={(e) => {
+                  setSearchTerm(e.target.value);
+                  if (!isOpen) setIsOpen(true);
+                }}
+                className={`sb ${customValue ? "w-12 flex-1" : "w-full"} min-w-0 truncate bg-transparent p-0 text-inherit outline-none placeholder:text-default-500`}
+              />
+            </>
+          ) : customValue ? (
+            customValue
           ) : (
             <span className="truncate" title={displayValue}>
               {displayValue || placeholder}
@@ -606,25 +784,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
 
           {loading ? (
             <div className="flex items-center justify-center p-1">
-              <svg
-                className="w-4 h-4 animate-spin text-default-400"
-                fill="none"
-                viewBox="0 0 24 24"
-              >
-                <circle
-                  className="opacity-25"
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                ></circle>
-                <path
-                  className="opacity-75"
-                  fill="currentColor"
-                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                ></path>
-              </svg>
+              <Spin />
             </div>
           ) : (
             <div className="p-1">
@@ -661,16 +821,17 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
               classNames?.listbox,
             )}
             style={{ ...getDropdownStyles(), ...styles?.listbox }}
-            id={listboxId}
-            role="listbox"
-            aria-label={ariaLabel}
-            aria-multiselectable={multiple}
-            aria-labelledby={label && !ariaLabel ? labelId : undefined}
+            {...(framed ? { onKeyDown: handlePopupKeyDown } : listProps)}
           >
+            {dropdownHeader && <PopupPart>{dropdownHeader}</PopupPart>}
             <div
-              className="relative min-h-0 flex-1 overflow-auto"
+              className="relative min-h-0 flex-1 overflow-auto [overflow-anchor:none]"
               ref={listRef}
-              onScroll={rows.onScroll}
+              onScroll={(e) => {
+                rows.onScroll(e);
+                loadMore();
+              }}
+              {...(framed ? listProps : {})}
             >
               {filteredOptions.length === 0 ? (
                 <div className="px-4 py-8 text-center">
@@ -690,7 +851,8 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
                   <p className="sb text-default-500 text-sm">{noOptionsText}</p>
                 </div>
               ) : (
-                filteredOptions.slice(0, rows.count).map((option, index) => {
+                filteredOptions.slice(rows.from, rows.to).map((option, i) => {
+                  const index = rows.from + i;
                   const isSelected = selectedValues
                     ? selectedValues.has(option.value)
                     : currentValue === option.value;
@@ -774,7 +936,13 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
                   );
                 })
               )}
+              {loadingMore && (
+                <div role="presentation" className="flex justify-center py-3 text-default-400">
+                  <Spin />
+                </div>
+              )}
             </div>
+            {dropdownFooter && <PopupPart footer>{dropdownFooter}</PopupPart>}
           </div>
         </Portal>
       )}
