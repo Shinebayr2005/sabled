@@ -1,3 +1,4 @@
+import { merge } from "../../utils/cx";
 import "../../styles/base.css";
 import "./styles.css";
 import React, { useState, useEffect, useId, useRef } from "react";
@@ -210,9 +211,11 @@ const Confirm: React.FC<ConfirmProps> = ({
 
   return (
     <div
-      className={`sb fixed inset-0 flex items-center justify-center backdrop-blur-sm bg-overlay/50 z-50 transition-opacity duration-300 ${
-        visible ? "opacity-100" : "opacity-0"
-      } ${overlayClassName} ${classNames?.backdrop ?? ""}`}
+      className={merge(
+        `sb fixed inset-0 flex items-center justify-center backdrop-blur-sm bg-overlay/50 z-50 transition-opacity duration-300 ${visible ? "opacity-100" : "opacity-0"}`,
+        overlayClassName,
+        classNames?.backdrop,
+      )}
       style={{ overscrollBehavior: "none", overflow: "hidden", ...styles?.backdrop }}
     >
       {/* Backdrop: click outside to cancel (keyboard users have Escape); it also
@@ -231,9 +234,11 @@ const Confirm: React.FC<ConfirmProps> = ({
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
         aria-describedby={content ? contentId : undefined}
-        className={`relative bg-content1 border border-default-200 p-6 rounded-lg transform transition-transform duration-300 max-h-[90vh] overflow-y-auto ${
-          visible ? "scale-100" : "scale-90"
-        } ${className} ${classNames?.base ?? ""}`}
+        className={merge(
+          `relative bg-content1 border border-default-200 p-6 rounded-lg transform transition-transform duration-300 max-h-[90vh] overflow-y-auto ${visible ? "scale-100" : "scale-90"}`,
+          className,
+          classNames?.base,
+        )}
         style={{ width: widthStyle, ...styles?.base }}
       >
         {closable && (
@@ -241,7 +246,10 @@ const Confirm: React.FC<ConfirmProps> = ({
             type="button"
             aria-label="Close"
             onClick={() => cancel()}
-            className={`sb absolute top-4 end-4 text-default-400 hover:text-default-600 text-xl leading-none ${classNames?.closeButton ?? ""}`}
+            className={merge(
+              "sb absolute top-4 end-4 text-default-400 hover:text-default-600 text-xl leading-none",
+              classNames?.closeButton,
+            )}
             style={{
               position: "absolute",
               top: "16px",
@@ -255,7 +263,7 @@ const Confirm: React.FC<ConfirmProps> = ({
 
         <div className="flex items-start gap-4">
           {showIcon && (
-            <div className={`flex-shrink-0 mt-1 ${classNames?.icon ?? ""}`} style={styles?.icon}>
+            <div className={merge("flex-shrink-0 mt-1", classNames?.icon)} style={styles?.icon}>
               {getTypeIcon()}
             </div>
           )}
@@ -264,7 +272,10 @@ const Confirm: React.FC<ConfirmProps> = ({
             {title && (
               <h3
                 id={titleId}
-                className={`sb text-lg font-bold mb-2 text-default-900 pe-8 ${classNames?.title ?? ""}`}
+                className={merge(
+                  "sb text-lg font-bold mb-2 text-default-900 pe-8",
+                  classNames?.title,
+                )}
                 style={styles?.title}
               >
                 {title}
@@ -273,7 +284,7 @@ const Confirm: React.FC<ConfirmProps> = ({
             {content && (
               <div
                 id={contentId}
-                className={`sb text-default-700 mb-6 leading-relaxed ${classNames?.content ?? ""}`}
+                className={merge("sb text-default-700 mb-6 leading-relaxed", classNames?.content)}
                 style={styles?.content}
               >
                 {content}
@@ -283,7 +294,7 @@ const Confirm: React.FC<ConfirmProps> = ({
         </div>
 
         <div
-          className={`flex justify-end space-x-3 mt-6 ${classNames?.actions ?? ""}`}
+          className={merge("flex justify-end space-x-3 mt-6", classNames?.actions)}
           style={styles?.actions}
         >
           {showCancel && (

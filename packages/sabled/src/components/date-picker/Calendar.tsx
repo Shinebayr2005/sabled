@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { say } from "../../utils/words";
 import { dateFormatter } from "../../utils/date";
 import { isMongolian } from "../../utils/isMongolian";
@@ -296,7 +296,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
       // arrow keys belong to the grid: NVDA and JAWS keep them for reading otherwise
       role="application"
       aria-label={ariaLabel ?? monthLabel}
-      className={cx(
+      className={merge(
         "sb inline-flex w-[17.5rem] flex-col gap-2 text-small",
         className,
         classNames?.base,
@@ -304,7 +304,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
       style={styles?.base}
     >
       <div
-        className={cx("flex items-center justify-between", classNames?.header)}
+        className={merge("flex items-center justify-between", classNames?.header)}
         style={styles?.header}
       >
         <button
@@ -322,14 +322,14 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
               ? go(prevMonth, false)
               : go(addMonths(focused, view === "months" ? -12 : -144), false)
           }
-          className={cx(navButton, classNames?.navigation)}
+          className={merge(cx(navButton), classNames?.navigation)}
           style={styles?.navigation}
         >
           <Arrow dir="prev" />
         </button>
         <h2
           aria-live="polite"
-          className={cx("m-0 text-small font-semibold text-foreground", classNames?.title)}
+          className={merge("m-0 text-small font-semibold text-foreground", classNames?.title)}
           style={styles?.title}
         >
           <button
@@ -345,7 +345,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
             onClick={() =>
               setView(view === "days" ? "months" : view === "months" ? "years" : "days")
             }
-            className={cx(
+            className={merge(
               "sb sb-press inline-flex h-8 items-center gap-1 rounded-lg px-2 transition-colors hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-focus",
               classNames?.toggle,
             )}
@@ -362,9 +362,11 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
               height="12"
               fill="none"
               aria-hidden
-              className={cx(
-                "text-default-500 transition-transform duration-200",
-                view !== "days" && "rotate-180",
+              className={merge(
+                cx(
+                  "text-default-500 transition-transform duration-200",
+                  view !== "days" && "rotate-180",
+                ),
                 classNames?.icon,
               )}
               style={styles?.icon}
@@ -391,7 +393,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
               ? go(nextMonth, false)
               : go(addMonths(focused, view === "months" ? 12 : 144), false)
           }
-          className={cx(navButton, classNames?.navigation)}
+          className={merge(cx(navButton), classNames?.navigation)}
           style={styles?.navigation}
         >
           <Arrow dir="next" />
@@ -402,7 +404,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
           key={view + (view === "months" ? focused.getFullYear() : yearsFrom)}
           role="group"
           aria-label={say(locale, view === "months" ? "Months" : "Years")}
-          className={cx("sb-pop-in grid grid-cols-3 gap-1 py-1", classNames?.months)}
+          className={merge("sb-pop-in grid grid-cols-3 gap-1 py-1", classNames?.months)}
           style={styles?.months}
         >
           {(view === "months"
@@ -435,13 +437,15 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
                   go(new Date(d.getFullYear(), d.getMonth(), day), false);
                   setView(view === "years" ? "months" : "days");
                 }}
-                className={cx(
-                  "sb sb-press h-11 rounded-lg text-small transition-colors focus-visible:outline-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-40",
-                  current
-                    ? "bg-primary font-semibold text-primary-foreground"
-                    : isNow
-                      ? "font-semibold text-primary-700 hover:bg-default-100"
-                      : "text-foreground hover:bg-default-100",
+                className={merge(
+                  cx(
+                    "sb sb-press h-11 rounded-lg text-small transition-colors focus-visible:outline-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-40",
+                    current
+                      ? "bg-primary font-semibold text-primary-foreground"
+                      : isNow
+                        ? "font-semibold text-primary-700 hover:bg-default-100"
+                        : "text-foreground hover:bg-default-100",
+                  ),
                   classNames?.month,
                 )}
                 style={styles?.month}
@@ -458,7 +462,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
           ref={gridRef}
           role="grid"
           aria-label={monthLabel}
-          className={cx("sb-fade-in w-full border-collapse", classNames?.table)}
+          className={merge("sb-fade-in w-full border-collapse", classNames?.table)}
           style={styles?.table}
         >
           <thead>
@@ -468,7 +472,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
                   key={d.getDay()}
                   scope="col"
                   abbr={weekdayLong.format(d)}
-                  className={cx(
+                  className={merge(
                     "pb-1 text-center text-tiny font-medium text-default-500",
                     classNames?.weekday,
                   )}
@@ -496,13 +500,15 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
                       key={i}
                       role="gridcell"
                       aria-selected={isSelected || inside || undefined}
-                      className={cx(
-                        "p-0.5 text-center",
-                        range &&
-                          (inside || (lo && hi && !sameDay(lo, hi) && isSelected)) &&
-                          "bg-primary/10",
-                        where === "start" && hi && !sameDay(lo, hi) && "rounded-s-lg",
-                        where === "end" && lo && !sameDay(lo, hi) && "rounded-e-lg",
+                      className={merge(
+                        cx(
+                          "p-0.5 text-center",
+                          range &&
+                            (inside || (lo && hi && !sameDay(lo, hi) && isSelected)) &&
+                            "bg-primary/10",
+                          where === "start" && hi && !sameDay(lo, hi) && "rounded-s-lg",
+                          where === "end" && lo && !sameDay(lo, hi) && "rounded-e-lg",
+                        ),
                         classNames?.cell,
                       )}
                       style={styles?.cell}
@@ -521,17 +527,19 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
                           onDayHover?.(d);
                         }}
                         onMouseEnter={onDayHover ? () => onDayHover(d) : undefined}
-                        className={cx(
-                          "sb sb-press relative inline-flex size-9 items-center justify-center rounded-lg tabular-nums outline-none transition-colors",
-                          "focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1",
-                          isSelected
-                            ? "bg-primary font-semibold text-primary-foreground"
-                            : off
-                              ? "cursor-not-allowed text-default-300 line-through"
-                              : inside
-                                ? "text-primary-700 hover:bg-primary/15"
-                                : "text-foreground hover:bg-default-100",
-                          isToday && !isSelected && "font-semibold text-primary-700",
+                        className={merge(
+                          cx(
+                            "sb sb-press relative inline-flex size-9 items-center justify-center rounded-lg tabular-nums outline-none transition-colors",
+                            "focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-1",
+                            isSelected
+                              ? "bg-primary font-semibold text-primary-foreground"
+                              : off
+                                ? "cursor-not-allowed text-default-300 line-through"
+                                : inside
+                                  ? "text-primary-700 hover:bg-primary/15"
+                                  : "text-foreground hover:bg-default-100",
+                            isToday && !isSelected && "font-semibold text-primary-700",
+                          ),
                           classNames?.day,
                         )}
                         style={styles?.day}
@@ -540,9 +548,11 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
                         {isToday && (
                           <span
                             aria-hidden
-                            className={cx(
-                              "absolute bottom-1 size-1 rounded-full",
-                              isSelected ? "bg-primary-foreground" : "bg-primary",
+                            className={merge(
+                              cx(
+                                "absolute bottom-1 size-1 rounded-full",
+                                isSelected ? "bg-primary-foreground" : "bg-primary",
+                              ),
                               classNames?.indicator,
                             )}
                             style={styles?.indicator}

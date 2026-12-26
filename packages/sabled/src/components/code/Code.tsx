@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import type { SbColor } from "../../utils/props";
 import { InlineCopy } from "../text/CopyButton";
 
@@ -48,9 +48,11 @@ const Code = forwardRef<HTMLElement, CodeProps>(
   ({ color = "default", className, ...props }, ref) => (
     <code
       ref={ref}
-      className={cx(
-        "sb rounded-md px-1.5 py-0.5 font-mono text-[0.875em] [overflow-wrap:anywhere]",
-        tints[color],
+      className={merge(
+        cx(
+          "sb rounded-md px-1.5 py-0.5 font-mono text-[0.875em] [overflow-wrap:anywhere]",
+          tints[color],
+        ),
         className,
       )}
       {...props}
@@ -91,7 +93,7 @@ export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(
     return (
       <div
         ref={ref}
-        className={cx(
+        className={merge(
           "sb group relative overflow-hidden rounded-xl border border-default-200 bg-default-50 text-small",
           className,
           classNames?.base,
@@ -101,7 +103,7 @@ export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(
       >
         {header && (
           <div
-            className={cx(
+            className={merge(
               "flex h-9 items-center border-b border-default-200 ps-4 pe-12 font-mono text-tiny text-default-500",
               classNames?.header,
             )}
@@ -114,10 +116,12 @@ export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(
         <pre
           // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
           tabIndex={0}
-          className={cx(
-            "m-0 overflow-auto py-3 font-mono leading-6 text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
-            wrap ? "whitespace-pre-wrap [overflow-wrap:anywhere]" : "whitespace-pre",
-            !perLine && "px-4",
+          className={merge(
+            cx(
+              "m-0 overflow-auto py-3 font-mono leading-6 text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
+              wrap ? "whitespace-pre-wrap [overflow-wrap:anywhere]" : "whitespace-pre",
+              !perLine && "px-4",
+            ),
             classNames?.pre,
           )}
           style={{
@@ -131,11 +135,13 @@ export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(
                   <span
                     key={i}
                     data-highlighted={marked.has(i + 1) || undefined}
-                    className={cx(
-                      "flex ps-4 pe-4",
-                      marked.has(i + 1)
-                        ? "bg-primary-100/60 shadow-[inset_2px_0_0_var(--color-primary)]"
-                        : "",
+                    className={merge(
+                      cx(
+                        "flex ps-4 pe-4",
+                        marked.has(i + 1)
+                          ? "bg-primary-100/60 shadow-[inset_2px_0_0_var(--color-primary)]"
+                          : "",
+                      ),
                       classNames?.line,
                     )}
                     style={styles?.line}
@@ -159,9 +165,8 @@ export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(
             value={() => text}
             label="Copy code"
             size="md"
-            className={cx(
-              "absolute end-2 bg-default-50",
-              header ? "top-1" : "top-2",
+            className={merge(
+              cx("absolute end-2 bg-default-50", header ? "top-1" : "top-2"),
               classNames?.copy,
             )}
             style={styles?.copy}

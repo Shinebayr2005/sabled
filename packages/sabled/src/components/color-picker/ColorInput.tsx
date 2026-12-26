@@ -1,5 +1,5 @@
 import React, { forwardRef, useImperativeHandle, useRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import { useFieldError } from "../form/context";
 import { PickerField } from "../../utils/picker";
@@ -63,7 +63,10 @@ const ColorInput = forwardRef<HTMLDivElement, ColorInputProps>(
     return (
       <div
         ref={root}
-        className={cx(field.fullWidth === false ? "inline-block" : "w-full", classNames?.wrapper)}
+        className={merge(
+          cx(field.fullWidth === false ? "inline-block" : "w-full"),
+          classNames?.wrapper,
+        )}
         style={styles?.wrapper}
       >
         <PickerField
@@ -80,7 +83,7 @@ const ColorInput = forwardRef<HTMLDivElement, ColorInputProps>(
           icon={
             <span
               aria-hidden
-              className={cx(
+              className={merge(
                 "block size-5 rounded-md border border-foreground/15",
                 classNames?.swatch,
               )}
@@ -88,7 +91,7 @@ const ColorInput = forwardRef<HTMLDivElement, ColorInputProps>(
             />
           }
           display={
-            <span className={cx("font-mono uppercase", classNames?.value)} style={styles?.value}>
+            <span className={merge("font-mono uppercase", classNames?.value)} style={styles?.value}>
               {val}
             </span>
           }

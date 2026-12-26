@@ -3,7 +3,7 @@ import "../../styles/float.css";
 import "./styles.css";
 import React, { useEffect, useId, useRef, useState } from "react";
 import Portal from "../../utils/Portal";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import { useDismiss } from "../../hooks/useDismiss";
 import { useFloating, type FloatingPlacement } from "../../hooks/useFloating";
@@ -245,12 +245,14 @@ const Dropdown: React.FC<DropdownProps> = ({
           if (!a.disabled && document.activeElement !== e.currentTarget)
             e.currentTarget.focus({ preventScroll: true });
         }}
-        className={cx(
-          "sb-press group flex cursor-pointer select-none items-center gap-2.5 rounded-md px-2 py-1.5 outline-none",
-          danger
-            ? "text-danger-600 focus:bg-danger-50 focus:text-danger-700"
-            : "text-foreground focus:bg-default-100",
-          !!a.disabled && "pointer-events-none opacity-50",
+        className={merge(
+          cx(
+            "sb-press group flex cursor-pointer select-none items-center gap-2.5 rounded-md px-2 py-1.5 outline-none",
+            danger
+              ? "text-danger-600 focus:bg-danger-50 focus:text-danger-700"
+              : "text-foreground focus:bg-default-100",
+            !!a.disabled && "pointer-events-none opacity-50",
+          ),
           classNames?.item,
         )}
         style={styles?.item}
@@ -289,7 +291,7 @@ const Dropdown: React.FC<DropdownProps> = ({
     <div
       key={key}
       role="separator"
-      className={cx("-mx-1 my-1 border-t border-divider", classNames?.divider)}
+      className={merge("-mx-1 my-1 border-t border-divider", classNames?.divider)}
       style={styles?.divider}
     />
   );
@@ -311,7 +313,7 @@ const Dropdown: React.FC<DropdownProps> = ({
     // eslint-disable-next-line jsx-a11y/no-static-element-interactions
     <span
       ref={triggerRef}
-      className={cx("inline-flex max-w-max", classNames?.trigger)}
+      className={merge("inline-flex max-w-max", classNames?.trigger)}
       style={styles?.trigger}
       onClick={(e) => {
         if (isDisabled || menuRef.current?.contains(e.target as Node)) return;
@@ -334,7 +336,7 @@ const Dropdown: React.FC<DropdownProps> = ({
             aria-labelledby={ariaLabel ? undefined : labelledBy}
             data-side={side}
             onKeyDown={onMenuKeyDown}
-            className={cx(
+            className={merge(
               "sb sb-float z-[1050] min-w-48 max-w-[min(20rem,calc(100vw-1rem))] rounded-xl border border-default-200 bg-content1 p-1 text-small shadow-lg outline-none",
               className,
               classNames?.menu,
@@ -350,7 +352,7 @@ const Dropdown: React.FC<DropdownProps> = ({
                   key={item.key}
                   role="group"
                   aria-labelledby={headingId}
-                  className={cx(i > 0 && "mt-1", classNames?.section)}
+                  className={merge(cx(i > 0 && "mt-1"), classNames?.section)}
                   style={styles?.section}
                 >
                   <div

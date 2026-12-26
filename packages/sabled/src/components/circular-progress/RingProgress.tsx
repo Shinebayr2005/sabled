@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { stroke, type Color } from "./CircularProgress";
 
 export interface RingSection {
@@ -49,7 +49,7 @@ const RingProgress = forwardRef<HTMLDivElement, RingProgressProps>(
         ref={ref}
         role="img"
         aria-label={ariaLabel ? `${ariaLabel}. ${desc}` : desc}
-        className={cx("sb relative inline-flex", className, classNames?.base)}
+        className={merge("sb relative inline-flex", className, classNames?.base)}
         style={{ width: size, height: size, ...styles?.base }}
         {...props}
       >
@@ -57,7 +57,7 @@ const RingProgress = forwardRef<HTMLDivElement, RingProgressProps>(
           width={size}
           height={size}
           viewBox={`0 0 ${size} ${size}`}
-          className={cx("-rotate-90", classNames?.svg)}
+          className={merge("-rotate-90", classNames?.svg)}
           style={styles?.svg}
           aria-hidden
         >
@@ -67,7 +67,7 @@ const RingProgress = forwardRef<HTMLDivElement, RingProgressProps>(
             r={r}
             fill="none"
             strokeWidth={thickness}
-            className={cx("stroke-default-200", classNames?.track)}
+            className={merge("stroke-default-200", classNames?.track)}
             style={styles?.track}
           />
           {sections.map((s, i) => {
@@ -83,7 +83,10 @@ const RingProgress = forwardRef<HTMLDivElement, RingProgressProps>(
                 stroke={isToken(s.color) ? "currentColor" : s.color}
                 strokeDasharray={`${len} ${c - len}`}
                 strokeDashoffset={-acc}
-                className={cx(isToken(s.color) ? stroke[s.color] : undefined, classNames?.segment)}
+                className={merge(
+                  cx(isToken(s.color) ? stroke[s.color] : undefined),
+                  classNames?.segment,
+                )}
                 style={styles?.segment}
               />
             );
@@ -93,7 +96,7 @@ const RingProgress = forwardRef<HTMLDivElement, RingProgressProps>(
         </svg>
         {label && (
           <div
-            className={cx(
+            className={merge(
               "absolute inset-0 flex items-center justify-center text-center",
               classNames?.label,
             )}

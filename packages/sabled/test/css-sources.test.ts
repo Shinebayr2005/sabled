@@ -24,7 +24,8 @@ function classFiles(file: string, ownDir: string, seen = new Set<string>()): str
   const out: string[] = [];
   for (const m of src.matchAll(/from\s+"(\.[^"]+)"/g)) {
     const f = resolveImport(file, m[1]);
-    if (!f || seen.has(f)) continue;
+    // cx.ts names utilities to compare them; it puts none on an element
+    if (!f || seen.has(f) || /utils[\\/]cx\.ts$/.test(f)) continue;
     seen.add(f);
     if (dirname(f) === ownDir) {
       out.push(...classFiles(f, ownDir, seen));

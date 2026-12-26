@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useImperativeHandle, useRef } from "react";
-import { cx } from "./cx";
+import { cx, merge } from "./cx";
 import type {
   DropdownAction,
   DropdownDivider,
@@ -121,12 +121,14 @@ export const MenuList = React.forwardRef<
           if (!off(a) && document.activeElement !== e.currentTarget)
             e.currentTarget.focus({ preventScroll: true });
         }}
-        className={cx(
-          "sb-press group flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 outline-none select-none",
-          danger
-            ? "text-danger-600 focus:bg-danger-50 focus:text-danger-700"
-            : "text-foreground focus:bg-default-100",
-          off(a) && "pointer-events-none opacity-50",
+        className={merge(
+          cx(
+            "sb-press group flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 outline-none select-none",
+            danger
+              ? "text-danger-600 focus:bg-danger-50 focus:text-danger-700"
+              : "text-foreground focus:bg-default-100",
+            off(a) && "pointer-events-none opacity-50",
+          ),
           itemClassName,
         )}
       >
@@ -157,7 +159,7 @@ export const MenuList = React.forwardRef<
       role="menu"
       tabIndex={-1}
       onKeyDown={onKeyDown}
-      className={cx(
+      className={merge(
         "sb min-w-48 max-w-[min(20rem,calc(100vw-1rem))] rounded-xl border border-default-200 bg-content1 p-1 text-small shadow-lg outline-none",
         className,
       )}

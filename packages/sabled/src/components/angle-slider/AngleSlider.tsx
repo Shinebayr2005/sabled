@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { finite, stepOf } from "../../utils/finite";
 import { useControllable } from "../../hooks/useControllable";
 import { FormValue } from "../../utils/FormValue";
@@ -91,9 +91,8 @@ const AngleSlider = forwardRef<HTMLDivElement, AngleSliderProps>(
     return (
       <div
         ref={ref}
-        className={cx(
-          "sb inline-flex select-none",
-          disabled && "pointer-events-none opacity-50",
+        className={merge(
+          cx("sb inline-flex select-none", disabled && "pointer-events-none opacity-50"),
           className,
           classNames?.base,
         )}
@@ -143,7 +142,7 @@ const AngleSlider = forwardRef<HTMLDivElement, AngleSliderProps>(
             const next = set(d);
             onValueCommit?.(next);
           }}
-          className={cx(
+          className={merge(
             "relative cursor-pointer touch-none rounded-full border select-none border-default-200 bg-default-100 outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
             classNames?.dial,
           )}
@@ -154,11 +153,11 @@ const AngleSlider = forwardRef<HTMLDivElement, AngleSliderProps>(
               <span
                 key={i}
                 aria-hidden
-                className={cx("absolute inset-0", classNames?.tick)}
+                className={merge("absolute inset-0", classNames?.tick)}
                 style={{ transform: `rotate(${i * marks}deg)`, ...styles?.tick }}
               >
                 <span
-                  className={cx(
+                  className={merge(
                     "absolute top-1 left-1/2 h-1.5 w-px -translate-x-1/2 bg-default-400",
                     classNames?.tick,
                   )}
@@ -168,20 +167,22 @@ const AngleSlider = forwardRef<HTMLDivElement, AngleSliderProps>(
             ))}
           <span
             aria-hidden
-            className={cx("absolute inset-0", classNames?.hand)}
+            className={merge("absolute inset-0", classNames?.hand)}
             style={{ transform: `rotate(${deg}deg)`, ...styles?.hand }}
           >
             <span
-              className={cx(
+              className={merge(
                 "absolute top-[12%] bottom-1/2 left-1/2 w-0.5 -translate-x-1/2 rounded-full bg-default-300",
                 classNames?.thumb,
               )}
               style={styles?.thumb}
             />
             <span
-              className={cx(
-                "absolute top-[12%] left-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full shadow ring-2 ring-content1",
-                thumbColor[color],
+              className={merge(
+                cx(
+                  "absolute top-[12%] left-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full shadow ring-2 ring-content1",
+                  thumbColor[color],
+                ),
                 classNames?.value,
               )}
               style={styles?.value}
@@ -190,7 +191,7 @@ const AngleSlider = forwardRef<HTMLDivElement, AngleSliderProps>(
           {showValue && (
             <span
               aria-hidden
-              className={cx(
+              className={merge(
                 "absolute inset-0 flex items-center justify-center text-xs font-medium text-foreground tabular-nums",
                 classNames?.label,
               )}

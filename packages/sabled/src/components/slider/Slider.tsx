@@ -2,7 +2,7 @@ import "../../styles/base.css";
 import "../../styles/motion.css";
 import "./styles.css";
 import React, { forwardRef, useId, useRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { finite, stepOf } from "../../utils/finite";
 import { useControllable } from "../../hooks/useControllable";
 import { FormValue } from "../../utils/FormValue";
@@ -228,9 +228,8 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
   return (
     <div
       ref={ref}
-      className={cx(
-        "sb flex w-full flex-col gap-2",
-        isDisabled && "opacity-50",
+      className={merge(
+        cx("sb flex w-full flex-col gap-2", isDisabled && "opacity-50"),
         className,
         classNames?.base,
       )}
@@ -238,7 +237,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
     >
       {(label || showValue) && (
         <div
-          className={cx(
+          className={merge(
             "flex items-center justify-between gap-3 text-small",
             classNames?.labelWrapper,
           )}
@@ -247,7 +246,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
           {label && (
             <span
               id={labelId}
-              className={cx("min-w-0 font-medium text-default-700", classNames?.label)}
+              className={merge("min-w-0 font-medium text-default-700", classNames?.label)}
               style={styles?.label}
             >
               {label}
@@ -257,7 +256,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
             <output
               id={outputId}
               aria-live="off"
-              className={cx("ms-auto tabular-nums text-default-500", classNames?.value)}
+              className={merge("ms-auto tabular-nums text-default-500", classNames?.value)}
               style={styles?.value}
             >
               {valueText}
@@ -275,15 +274,17 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
       >
         <div
           ref={trackRef}
-          className={cx(
-            "relative w-full rounded-full bg-default-200",
-            trackSize[size],
+          className={merge(
+            cx("relative w-full rounded-full bg-default-200", trackSize[size]),
             classNames?.track,
           )}
           style={styles?.track}
         >
           <div
-            className={cx("absolute inset-y-0 rounded-full", fill[color], classNames?.filler)}
+            className={merge(
+              cx("absolute inset-y-0 rounded-full", fill[color]),
+              classNames?.filler,
+            )}
             style={{ insetInlineStart: `${lo}%`, width: `${hi - lo}%`, ...styles?.filler }}
           />
           {stepDots.map((v) => (
@@ -320,13 +321,15 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
                 onKeyDown={(e) => !isDisabled && onKeyDown(e, i)}
                 onFocus={() => setActive(i)}
                 onBlur={() => setActive(null)}
-                className={cx(
-                  "group absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2 rounded-full border-2 bg-content1 shadow-sm transition-[box-shadow] duration-150",
-                  !isDisabled && "sb-grow",
-                  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
-                  thumbSize[size],
-                  ring[color],
-                  active === i && "ring-4 ring-focus/20",
+                className={merge(
+                  cx(
+                    "group absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2 rounded-full border-2 bg-content1 shadow-sm transition-[box-shadow] duration-150",
+                    !isDisabled && "sb-grow",
+                    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+                    thumbSize[size],
+                    ring[color],
+                    active === i && "ring-4 ring-focus/20",
+                  ),
                   classNames?.thumb,
                 )}
                 data-dragging={drag === i || undefined}
@@ -354,7 +357,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
           {marks.map((m) => (
             <span
               key={m.value}
-              className={cx(
+              className={merge(
                 "absolute -translate-x-1/2 rtl:translate-x-1/2 whitespace-nowrap",
                 classNames?.mark,
               )}

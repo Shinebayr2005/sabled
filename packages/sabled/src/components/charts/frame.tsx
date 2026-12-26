@@ -1,4 +1,4 @@
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { useChartTip } from "../../utils/useChartTip";
 import { ChartSkeleton, type FrameShape } from "./ChartSkeleton";
 import "../../styles/base.css";
@@ -211,7 +211,10 @@ export function Frame({
               }}
               fill="currentColor"
             >
-              <g className={cx(animate && "sb-plot-in", classNames?.series)} style={styles?.series}>
+              <g
+                className={merge(cx(animate && "sb-plot-in"), classNames?.series)}
+                style={styles?.series}
+              >
                 {children(active)}
               </g>
             </svg>

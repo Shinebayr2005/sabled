@@ -2,7 +2,7 @@ import "../../styles/base.css";
 import "../../styles/motion.css";
 import "./styles.css";
 import React, { forwardRef, useId, useRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 
 export interface SortableHandleProps {
   onPointerDown: (e: React.PointerEvent) => void;
@@ -211,7 +211,7 @@ function SortableListInner<T>(
       <ul
         ref={ref}
         id={`${id}-list`}
-        className={cx("sb m-0 flex list-none flex-col p-0", className, classNames?.base)}
+        className={merge("sb m-0 flex list-none flex-col p-0", className, classNames?.base)}
         style={{ gap, ...styles?.base }}
         {...props}
       >
@@ -238,7 +238,10 @@ function SortableListInner<T>(
               onKeyDownCapture={() => (typed.current = true)}
               onKeyUp={() => setTimeout(() => (typed.current = false))}
               data-dragging={dragging || undefined}
-              className={cx("relative", dragging && "sb-drag z-10 rounded-lg", classNames?.item)}
+              className={merge(
+                cx("relative", dragging && "sb-drag z-10 rounded-lg"),
+                classNames?.item,
+              )}
               style={{
                 transform: drag ? `translateY(${shift(index)}px)` : undefined,
                 transition:
@@ -305,7 +308,7 @@ export const DragHandle = forwardRef<
 >(({ className, ...props }, ref) => (
   <span
     ref={ref}
-    className={cx(
+    className={merge(
       "inline-flex size-7 shrink-0 items-center justify-center rounded-md text-default-500 hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus aria-pressed:bg-primary/15 aria-pressed:text-primary-600",
       className,
     )}

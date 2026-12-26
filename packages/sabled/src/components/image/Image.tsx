@@ -10,7 +10,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { Lightbox, type LightboxImage } from "./Lightbox";
 
 export interface ImageProps extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, "placeholder"> {
@@ -115,7 +115,7 @@ const Image = forwardRef<HTMLImageElement, ImageProps>(
         ? null
         : (fallback ?? (
             <span
-              className={cx(
+              className={merge(
                 "flex size-full items-center justify-center text-default-400",
                 classNames?.fallback,
               )}
@@ -154,10 +154,12 @@ const Image = forwardRef<HTMLImageElement, ImageProps>(
           if (showSrc === src) setState("error");
           onError?.(e);
         }}
-        className={cx(
-          "block size-full transition-opacity duration-300",
-          fits[fit],
-          state === "loading" && placeholder ? "opacity-0" : "opacity-100",
+        className={merge(
+          cx(
+            "block size-full transition-opacity duration-300",
+            fits[fit],
+            state === "loading" && placeholder ? "opacity-0" : "opacity-100",
+          ),
           className,
           classNames?.image,
         )}
@@ -167,9 +169,11 @@ const Image = forwardRef<HTMLImageElement, ImageProps>(
     );
     return (
       <span
-        className={cx(
-          "sb relative inline-block max-w-full overflow-hidden bg-default-100 align-middle",
-          radii[radius],
+        className={merge(
+          cx(
+            "sb relative inline-block max-w-full overflow-hidden bg-default-100 align-middle",
+            radii[radius],
+          ),
           wrapperClassName,
           classNames?.base,
         )}
@@ -178,7 +182,7 @@ const Image = forwardRef<HTMLImageElement, ImageProps>(
         {state === "loading" && placeholder && (
           <span
             aria-hidden
-            className={cx("absolute inset-0 animate-pulse bg-default-200", classNames?.overlay)}
+            className={merge("absolute inset-0 animate-pulse bg-default-200", classNames?.overlay)}
             style={styles?.overlay}
           />
         )}
@@ -186,7 +190,7 @@ const Image = forwardRef<HTMLImageElement, ImageProps>(
           <span
             role="img"
             aria-label={alt}
-            className={cx("flex size-full min-h-16 min-w-16", classNames?.fallback)}
+            className={merge("flex size-full min-h-16 min-w-16", classNames?.fallback)}
             style={styles?.fallback}
           >
             {failedNode}
@@ -197,7 +201,7 @@ const Image = forwardRef<HTMLImageElement, ImageProps>(
             aria-label={alt ? `Open ${alt}` : "Open image"}
             aria-haspopup="dialog"
             onClick={() => (group ? group.open(id) : setOpen(true))}
-            className={cx(
+            className={merge(
               "block size-full cursor-zoom-in outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset",
               classNames?.trigger,
             )}

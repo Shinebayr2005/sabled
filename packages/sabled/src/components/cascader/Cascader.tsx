@@ -3,7 +3,7 @@ import "../field-base/styles.css";
 import "../picker-base/styles.css";
 import "./styles.css";
 import React, { forwardRef, useImperativeHandle, useRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
 import { useFieldError } from "../form/context";
@@ -149,7 +149,10 @@ const Cascader = forwardRef<HTMLDivElement, CascaderProps>(
     return (
       <div
         ref={root}
-        className={cx(field.fullWidth === false ? "inline-block" : "w-full", classNames?.wrapper)}
+        className={merge(
+          cx(field.fullWidth === false ? "inline-block" : "w-full"),
+          classNames?.wrapper,
+        )}
         style={styles?.wrapper}
       >
         <PickerField
@@ -175,7 +178,7 @@ const Cascader = forwardRef<HTMLDivElement, CascaderProps>(
         >
           <div
             ref={cols}
-            className={cx("flex max-w-[calc(100vw-2rem)] overflow-x-auto", classNames?.content)}
+            className={merge("flex max-w-[calc(100vw-2rem)] overflow-x-auto", classNames?.content)}
             style={styles?.content}
           >
             {columns.map((col, level) => (
@@ -183,7 +186,7 @@ const Cascader = forwardRef<HTMLDivElement, CascaderProps>(
                 key={level}
                 role="listbox"
                 aria-label={`Level ${level + 1}`}
-                className={cx(
+                className={merge(
                   "max-h-72 min-w-40 overflow-auto border-default-200 p-1 [&+&]:border-s",
                   classNames?.column,
                 )}
@@ -230,16 +233,18 @@ const Cascader = forwardRef<HTMLDivElement, CascaderProps>(
                         } else return;
                         e.preventDefault();
                       }}
-                      className={cx(
-                        "transition-colors flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 outline-none select-none hover:bg-default-100 focus-visible:bg-default-100 focus-visible:ring-2 focus-visible:ring-focus",
-                        on && "bg-primary/10 font-medium text-primary-700 hover:bg-primary/15",
-                        o.disabled && "cursor-not-allowed opacity-50",
+                      className={merge(
+                        cx(
+                          "transition-colors flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 outline-none select-none hover:bg-default-100 focus-visible:bg-default-100 focus-visible:ring-2 focus-visible:ring-focus",
+                          on && "bg-primary/10 font-medium text-primary-700 hover:bg-primary/15",
+                          o.disabled && "cursor-not-allowed opacity-50",
+                        ),
                         classNames?.option,
                       )}
                       style={styles?.option}
                     >
                       <span
-                        className={cx("flex-1 truncate", classNames?.label)}
+                        className={merge("flex-1 truncate", classNames?.label)}
                         style={styles?.label}
                       >
                         {o.label}

@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useId, useLayoutEffect, useRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 
 export interface SpoilerProps extends React.HTMLAttributes<HTMLDivElement> {
   classNames?: Partial<Record<"base" | "content" | "fade" | "toggle", string>>;
@@ -63,7 +63,7 @@ const Spoiler = forwardRef<HTMLDivElement, SpoilerProps>(
       >
         <div
           id={id}
-          className={cx(
+          className={merge(
             "relative overflow-hidden motion-reduce:!transition-none",
             classNames?.content,
           )}
@@ -77,7 +77,7 @@ const Spoiler = forwardRef<HTMLDivElement, SpoilerProps>(
           {overflow && !expanded && (
             <span
               aria-hidden
-              className={cx(
+              className={merge(
                 "pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-background to-transparent",
                 classNames?.fade,
               )}
@@ -94,7 +94,7 @@ const Spoiler = forwardRef<HTMLDivElement, SpoilerProps>(
               setExp(!expanded);
               onExpandedChange?.(!expanded);
             }}
-            className={cx(
+            className={merge(
               "mt-1 rounded text-sm font-medium text-primary-600 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
               classNames?.toggle,
             )}

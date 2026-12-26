@@ -1,3 +1,4 @@
+import { merge } from "../../utils/cx";
 import "../../styles/base.css";
 import "../../styles/motion.css";
 import "./styles.css";
@@ -162,14 +163,15 @@ const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
     return (
       <div
         ref={ref as React.Ref<HTMLDivElement>}
-        className={`relative inline-flex z-10 ${classNames?.base ?? ""}`}
+        className={merge("relative inline-flex z-10", classNames?.base)}
         style={styles?.base}
       >
         {children}
         {!hidden && (
           <span
             key={String(badgeContent)}
-            className={`sb ${pop}
+            className={merge(
+              `sb ${pop}
               absolute
               ${baseClasses}
               ${isOneChar && !isDot ? oneCharClasses[size] : sizeClasses[size]}
@@ -177,10 +179,10 @@ const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
               ${placementClasses[placement]}
               ${animationClasses}
               ${outlineClasses}
-              ${className}
-              ${classNames?.badge ?? ""}
-              z-10
-            `
+              z-10`,
+              className,
+              classNames?.badge,
+            )
               .replace(/\s+/g, " ")
               .trim()}
             style={styles?.badge}
@@ -198,15 +200,16 @@ const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
     <span
       key={String(badgeContent)}
       ref={ref as React.Ref<HTMLSpanElement>}
-      className={`sb ${pop}
+      className={merge(
+        `sb ${pop}
         ${baseClasses}
         ${isOneChar && !isDot ? oneCharClasses[size] : sizeClasses[size]}
         ${colorClasses[color][variant]}
         ${animationClasses}
-        ${outlineClasses}
-        ${className}
-        ${classNames?.badge ?? ""}
-      `
+        ${outlineClasses}`,
+        className,
+        classNames?.badge,
+      )
         .replace(/\s+/g, " ")
         .trim()}
       style={styles?.badge}

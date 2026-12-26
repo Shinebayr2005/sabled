@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { ButtonGroupContext } from "./context";
 import type { ButtonColor, ButtonRadius, ButtonSize, ButtonVariant } from "./Button";
 
@@ -53,13 +53,14 @@ const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(function Button
         ref={ref}
         role="group"
         aria-label={ariaLabel}
-        className={cx(
-          "sb inline-flex",
-          orientation === "vertical" ? "flex-col" : "flex-row",
-          // the focused button's ring sits above its neighbours
-          "[&>*]:relative [&>*:focus-visible]:z-10 [&>*:hover]:z-[1]",
-          isAttached ? attached[orientation] : "gap-2",
-          isAttached && (variant === "outlined" || variant === "faded") && overlap[orientation],
+        className={merge(
+          cx(
+            "sb inline-flex",
+            orientation === "vertical" ? "flex-col" : "flex-row",
+            "[&>*]:relative [&>*:focus-visible]:z-10 [&>*:hover]:z-[1]",
+            isAttached ? attached[orientation] : "gap-2",
+            isAttached && (variant === "outlined" || variant === "faded") && overlap[orientation],
+          ),
           className,
         )}
       >

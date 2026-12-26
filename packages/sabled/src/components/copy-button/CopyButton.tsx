@@ -2,7 +2,7 @@ import "../../styles/base.css";
 import "../../styles/motion.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import { useClipboard } from "../../hooks/useClipboard";
 import type { SbSize } from "../../utils/props";
@@ -76,11 +76,13 @@ const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(
           await copy(text);
           onCopy?.(text);
         }}
-        className={cx(
-          "sb-press sb inline-flex shrink-0 items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50",
-          showLabel || children ? padded : box,
-          variants[variant],
-          copied ? "text-success-600" : "text-default-600 hover:text-foreground",
+        className={merge(
+          cx(
+            "sb-press sb inline-flex shrink-0 items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50",
+            showLabel || children ? padded : box,
+            variants[variant],
+            copied ? "text-success-600" : "text-default-600 hover:text-foreground",
+          ),
           className,
           classNames?.base,
         )}

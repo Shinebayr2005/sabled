@@ -5,7 +5,7 @@ import "../../styles/field-focus.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useId, useRef, useState } from "react";
 import { useFieldError } from "../form/context";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { toLatinDigits } from "../../utils/digits";
 import { isMongolian } from "../../utils/isMongolian";
 import { numberFormatter } from "../../utils/number";
@@ -240,7 +240,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
         onPointerUp={stopHold}
         onPointerLeave={stopHold}
         onPointerCancel={stopHold}
-        className={cx(
+        className={merge(
           "sb sb-press sb-press-sm flex flex-1 items-center justify-center px-1.5 text-default-500 transition-colors hover:bg-default-200 hover:text-foreground disabled:pointer-events-none disabled:opacity-40",
           classNames?.stepper,
         )}
@@ -259,15 +259,17 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
     );
 
     return (
-      <div className={cx("sb flex flex-col", className, classNames?.base)} style={styles?.base}>
+      <div className={merge("sb flex flex-col", className, classNames?.base)} style={styles?.base}>
         {label && (
           <label
             htmlFor={inputId}
-            className={cx(
-              "mb-1.5 block font-medium",
-              s.label,
-              isInvalid ? "text-danger-600" : "text-default-700",
-              isRequired && "sb-required",
+            className={merge(
+              cx(
+                "mb-1.5 block font-medium",
+                s.label,
+                isInvalid ? "text-danger-600" : "text-default-700",
+                isRequired && "sb-required",
+              ),
               classNames?.label,
             )}
             style={styles?.label}
@@ -276,12 +278,14 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
           </label>
         )}
         <div
-          className={cx(
-            "sb-field-focus flex items-stretch overflow-hidden transition-colors",
-            s.box,
-            variant !== "underlined" && radiusClass[radius],
-            variantClass(variant, isInvalid),
-            isDisabled && "pointer-events-none opacity-50",
+          className={merge(
+            cx(
+              "sb-field-focus flex items-stretch overflow-hidden transition-colors",
+              s.box,
+              variant !== "underlined" && radiusClass[radius],
+              variantClass(variant, isInvalid),
+              isDisabled && "pointer-events-none opacity-50",
+            ),
             classNames?.inputWrapper,
           )}
           style={styles?.inputWrapper}
@@ -337,7 +341,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
               else return;
               e.preventDefault();
             }}
-            className={cx(
+            className={merge(
               "sb min-w-0 flex-1 bg-transparent px-3 tabular-nums text-foreground outline-none placeholder:text-default-500",
               classNames?.input,
             )}
@@ -367,9 +371,8 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
         {helper && (
           <p
             id={helperId}
-            className={cx(
-              s.text,
-              isInvalid && errorMessage ? "text-danger-600" : "text-default-500",
+            className={merge(
+              cx(s.text, isInvalid && errorMessage ? "text-danger-600" : "text-default-500"),
               classNames?.helper,
             )}
             style={styles?.helper}

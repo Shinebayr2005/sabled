@@ -2,7 +2,7 @@ import "../../styles/base.css";
 import "../../styles/motion.css";
 import "./styles.css";
 import React, { forwardRef, useId, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { finite } from "../../utils/finite";
 import { useControllable } from "../../hooks/useControllable";
 import { FormValue } from "../../utils/FormValue";
@@ -139,10 +139,12 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(
           setVal(next);
         }}
         onMouseLeave={() => setHover(null)}
-        className={cx(
-          "sb inline-flex items-center gap-0.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
-          disabled && "opacity-50",
-          interactive && "cursor-pointer",
+        className={merge(
+          cx(
+            "sb inline-flex items-center gap-0.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+            disabled && "opacity-50",
+            interactive && "cursor-pointer",
+          ),
           className,
           classNames?.base,
         )}
@@ -159,10 +161,12 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(
               onMouseEnter={interactive ? (e) => setHover(at(e, i)) : undefined}
               onMouseMove={interactive && allowHalf ? (e) => setHover(at(e, i)) : undefined}
               onClick={interactive ? (e) => pick(at(e, i)) : undefined}
-              className={cx(
-                "relative inline-flex text-default-200 dark:text-default-300",
-                interactive &&
-                  "sb-press sb-press-sm ease-[cubic-bezier(0.34,1.56,0.64,1)] [@media(hover:hover)]:hover:scale-125",
+              className={merge(
+                cx(
+                  "relative inline-flex text-default-200 dark:text-default-300",
+                  interactive &&
+                    "sb-press sb-press-sm ease-[cubic-bezier(0.34,1.56,0.64,1)] [@media(hover:hover)]:hover:scale-125",
+                ),
                 classNames?.symbol,
               )}
               style={{ width: s, height: s, ...styles?.symbol }}
@@ -170,10 +174,12 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(
               {icon ?? <Star size={s} />}
               <span
                 key={burst}
-                className={cx(
-                  "absolute inset-y-0 start-0 overflow-hidden",
-                  burst > 0 && part > 0 && "sb-pop",
-                  fill[color],
+                className={merge(
+                  cx(
+                    "absolute inset-y-0 start-0 overflow-hidden",
+                    burst > 0 && part > 0 && "sb-pop",
+                    fill[color],
+                  ),
                   classNames?.fill,
                 )}
                 style={{

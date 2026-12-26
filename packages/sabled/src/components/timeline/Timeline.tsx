@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 
 type Color = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 
@@ -77,7 +77,7 @@ const Timeline = forwardRef<HTMLOListElement, TimelineProps>(
     return (
       <ol
         ref={ref}
-        className={cx("sb m-0 list-none p-0 text-sm", className, classNames?.base)}
+        className={merge("sb m-0 list-none p-0 text-sm", className, classNames?.base)}
         {...props}
         style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
@@ -95,7 +95,7 @@ const Timeline = forwardRef<HTMLOListElement, TimelineProps>(
             >
               {it.time && mode !== "alternate" && (
                 <div
-                  className={cx("mb-0.5 text-xs text-default-600", classNames?.time)}
+                  className={merge("mb-0.5 text-xs text-default-600", classNames?.time)}
                   style={styles?.time}
                 >
                   {it.time}
@@ -103,7 +103,7 @@ const Timeline = forwardRef<HTMLOListElement, TimelineProps>(
               )}
               {it.title && (
                 <div
-                  className={cx("font-medium text-foreground", classNames?.title)}
+                  className={merge("font-medium text-foreground", classNames?.title)}
                   style={styles?.title}
                 >
                   {it.title}
@@ -111,7 +111,7 @@ const Timeline = forwardRef<HTMLOListElement, TimelineProps>(
               )}
               {it.children && (
                 <div
-                  className={cx("mt-0.5 text-default-600", classNames?.content)}
+                  className={merge("mt-0.5 text-default-600", classNames?.content)}
                   style={styles?.content}
                 >
                   {it.children}
@@ -121,9 +121,8 @@ const Timeline = forwardRef<HTMLOListElement, TimelineProps>(
           );
           const opposite = (
             <div
-              className={cx(
-                "min-w-0 flex-1 pt-px text-xs text-default-600",
-                side === "left" && "text-end",
+              className={merge(
+                cx("min-w-0 flex-1 pt-px text-xs text-default-600", side === "left" && "text-end"),
                 classNames?.time,
               )}
               style={styles?.time}
@@ -134,7 +133,7 @@ const Timeline = forwardRef<HTMLOListElement, TimelineProps>(
           return (
             <li
               key={it.key ?? i}
-              className={cx("relative flex gap-3", classNames?.item)}
+              className={merge("relative flex gap-3", classNames?.item)}
               style={styles?.item}
             >
               {mode === "alternate" && (side === "left" ? opposite : body)}
@@ -143,9 +142,11 @@ const Timeline = forwardRef<HTMLOListElement, TimelineProps>(
                 <span className="flex h-5 items-center">
                   {it.icon ? (
                     <span
-                      className={cx(
-                        "flex size-4 items-center justify-center [&>svg]:size-4",
-                        iconColor[color],
+                      className={merge(
+                        cx(
+                          "flex size-4 items-center justify-center [&>svg]:size-4",
+                          iconColor[color],
+                        ),
                         classNames?.dot,
                       )}
                       style={styles?.dot}
@@ -154,9 +155,11 @@ const Timeline = forwardRef<HTMLOListElement, TimelineProps>(
                     </span>
                   ) : it.pending ? (
                     <span
-                      className={cx(
-                        "relative size-2.5 rounded-full border-2 bg-background",
-                        ringColor[color],
+                      className={merge(
+                        cx(
+                          "relative size-2.5 rounded-full border-2 bg-background",
+                          ringColor[color],
+                        ),
                         classNames?.dot,
                       )}
                       style={styles?.dot}
@@ -170,9 +173,8 @@ const Timeline = forwardRef<HTMLOListElement, TimelineProps>(
                     </span>
                   ) : (
                     <span
-                      className={cx(
-                        "size-2.5 rounded-full ring-4 ring-background",
-                        dotColor[color],
+                      className={merge(
+                        cx("size-2.5 rounded-full ring-4 ring-background", dotColor[color]),
                         classNames?.dot,
                       )}
                       style={styles?.dot}
@@ -182,9 +184,8 @@ const Timeline = forwardRef<HTMLOListElement, TimelineProps>(
                 {!last && (
                   <span
                     aria-hidden
-                    className={cx(
-                      "w-0 flex-1 border-s-2 border-default-200",
-                      dashed && "border-dashed",
+                    className={merge(
+                      cx("w-0 flex-1 border-s-2 border-default-200", dashed && "border-dashed"),
                       classNames?.line,
                     )}
                     style={styles?.line}

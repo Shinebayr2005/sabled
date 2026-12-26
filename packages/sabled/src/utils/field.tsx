@@ -4,7 +4,7 @@
  * Input and Select (same heights, colours, label sizes).
  */
 import React from "react";
-import { cx, fullWidthClass } from "./cx";
+import { cx, merge } from "./cx";
 import { fieldClasses, type FieldColor, type FieldVariant } from "./fieldStyles";
 import type { SbSize } from "./props";
 
@@ -122,20 +122,20 @@ export function FieldFrame({
   children,
 }: FieldFrameProps) {
   const Root = group ? "fieldset" : "div";
-  const labelCls = cx(
-    "mb-1.5 block font-medium",
-    labelSize[size],
-    invalid ? "text-danger-600" : "text-default-700",
+  const labelCls = merge(
+    cx(
+      "mb-1.5 block font-medium",
+      labelSize[size],
+      invalid ? "text-danger-600" : "text-default-700",
+    ),
     classNames?.label,
   );
   const showError = invalid && errorMessage != null && errorMessage !== "";
   const helper = showError ? errorMessage : description;
   return (
     <Root
-      className={cx(
-        "sb",
-        group && "m-0 min-w-0 border-0 p-0",
-        fullWidth ? fullWidthClass(true, className, classNames?.base) : "inline-block",
+      className={merge(
+        cx("sb", group && "m-0 min-w-0 border-0 p-0", fullWidth ? "w-full" : "inline-block"),
         className,
         classNames?.base,
       )}
@@ -162,9 +162,8 @@ export function FieldFrame({
       {helper != null && helper !== "" && (
         <div
           id={helperId}
-          className={cx(
-            helperSize[size],
-            showError ? "text-danger-600" : "text-default-500",
+          className={merge(
+            cx(helperSize[size], showError ? "text-danger-600" : "text-default-500"),
             classNames?.helper,
           )}
           style={styles?.helper}

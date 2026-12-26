@@ -2,7 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { memo, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import Checkbox from "../checkbox/Checkbox";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import { useLatest } from "../../hooks/useLatest";
 
@@ -170,12 +170,14 @@ const TableRow = memo(function TableRow<T>({
         if (e.key === "Enter" && e.target === e.currentTarget) onAction(rowKey, row);
       }}
       tabIndex={actionable ? 0 : undefined}
-      className={cx(
-        "border-t border-default-100 transition-colors first:border-t-0",
-        "focus-visible:outline-2 focus-visible:outline-focus focus-visible:-outline-offset-2",
-        striped && "even:bg-default-50",
-        selected ? "bg-primary/10" : interactive && "cursor-pointer hover:bg-default-50",
-        disabled && "opacity-50",
+      className={merge(
+        cx(
+          "border-t border-default-100 transition-colors first:border-t-0",
+          "focus-visible:outline-2 focus-visible:outline-focus focus-visible:-outline-offset-2",
+          striped && "even:bg-default-50",
+          selected ? "bg-primary/10" : interactive && "cursor-pointer hover:bg-default-50",
+          disabled && "opacity-50",
+        ),
         classNames?.tr,
       )}
       style={styles?.tr}
@@ -215,10 +217,8 @@ const TableRow = memo(function TableRow<T>({
           key={col.key}
           data-column-label={typeof col.title === "string" ? col.title : undefined}
           style={cellStyles[column]}
-          className={cx(
-            "text-foreground",
-            cellPad,
-            alignClass[col.align ?? "start"],
+          className={merge(
+            cx("text-foreground", cellPad, alignClass[col.align ?? "start"]),
             classNames?.td,
           )}
         >
@@ -366,9 +366,11 @@ function Table<T extends object>({
 
   return (
     <div
-      className={cx(
-        "sb relative w-full",
-        !removeWrapper && "rounded-xl border border-default-200 bg-content1 shadow-sm",
+      className={merge(
+        cx(
+          "sb relative w-full",
+          !removeWrapper && "rounded-xl border border-default-200 bg-content1 shadow-sm",
+        ),
         className,
         classNames?.wrapper,
       )}
@@ -387,7 +389,7 @@ function Table<T extends object>({
         <table
           aria-label={hasCaption ? undefined : ariaLabel}
           aria-busy={isLoading || undefined}
-          className={cx("sb-table w-full border-collapse text-small", classNames?.table)}
+          className={merge("sb-table w-full border-collapse text-small", classNames?.table)}
           style={styles?.table}
         >
           {hasCaption && (
@@ -396,9 +398,8 @@ function Table<T extends object>({
             </caption>
           )}
           <thead
-            className={cx(
-              isHeaderSticky && "sticky top-0 z-[2]",
-              "[&_th]:bg-default-100",
+            className={merge(
+              cx(isHeaderSticky && "sticky top-0 z-[2]", "[&_th]:bg-default-100"),
               classNames?.thead,
             )}
             style={styles?.thead}
@@ -429,10 +430,12 @@ function Table<T extends object>({
                     scope="col"
                     aria-sort={canSort ? active : undefined}
                     style={{ ...columnStyle(col), ...styles?.th }}
-                    className={cx(
-                      "whitespace-nowrap text-tiny font-semibold uppercase tracking-wide text-default-600",
-                      cellPad,
-                      alignClass[col.align ?? "start"],
+                    className={merge(
+                      cx(
+                        "whitespace-nowrap text-tiny font-semibold uppercase tracking-wide text-default-600",
+                        cellPad,
+                        alignClass[col.align ?? "start"],
+                      ),
                       classNames?.th,
                     )}
                   >
@@ -458,9 +461,8 @@ function Table<T extends object>({
             </tr>
           </thead>
           <tbody
-            className={cx(
-              "transition-opacity",
-              isLoading && rows.length > 0 && "opacity-50",
+            className={merge(
+              cx("transition-opacity", isLoading && rows.length > 0 && "opacity-50"),
               classNames?.tbody,
             )}
             style={styles?.tbody}
@@ -469,7 +471,7 @@ function Table<T extends object>({
               <tr>
                 <td
                   colSpan={colCount}
-                  className={cx("px-4 py-10 text-center", classNames?.empty)}
+                  className={merge("px-4 py-10 text-center", classNames?.empty)}
                   style={styles?.empty}
                 >
                   {isLoading ? (

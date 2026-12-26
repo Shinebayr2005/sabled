@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { useLatest } from "../../hooks/useLatest";
 import Spinner from "../spinner/Spinner";
 
@@ -93,11 +93,11 @@ const InfiniteScroll = forwardRef<HTMLDivElement, InfiniteScrollProps>(
         <div
           ref={sentinel}
           aria-hidden
-          className={cx("h-px", classNames?.sentinel)}
+          className={merge("h-px", classNames?.sentinel)}
           style={styles?.sentinel}
         />
         <div
-          className={cx(
+          className={merge(
             "flex flex-col items-center gap-2 py-4 text-sm text-default-600",
             classNames?.status,
           )}
@@ -109,9 +109,11 @@ const InfiniteScroll = forwardRef<HTMLDivElement, InfiniteScrollProps>(
             <button
               type="button"
               onClick={() => load.current()}
-              className={cx(
-                "sb-press rounded-lg px-3 py-1.5 font-medium text-primary-600 hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-focus",
-                !failed && "sr-only focus:not-sr-only",
+              className={merge(
+                cx(
+                  "sb-press rounded-lg px-3 py-1.5 font-medium text-primary-600 hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-focus",
+                  !failed && "sr-only focus:not-sr-only",
+                ),
                 classNames?.retry,
               )}
               style={styles?.retry}

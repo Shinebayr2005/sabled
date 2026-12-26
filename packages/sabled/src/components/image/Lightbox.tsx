@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import Portal from "../../utils/Portal";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { finite } from "../../utils/finite";
 import { Icon } from "../../utils/icons";
 import { useFocusTrap } from "../../hooks/useFocusTrap";
@@ -132,7 +132,7 @@ export function Lightbox({
           if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
           touch.current = null;
         }}
-        className={cx(
+        className={merge(
           "sb sb-lightbox fixed inset-0 z-[1100] flex flex-col bg-overlay/90 outline-none",
           className,
           classNames?.base,
@@ -140,23 +140,26 @@ export function Lightbox({
         style={styles?.base}
       >
         <div
-          className={cx("flex items-center justify-between gap-2 p-3", classNames?.header)}
+          className={merge("flex items-center justify-between gap-2 p-3", classNames?.header)}
           style={styles?.header}
         >
           <span
             aria-live="polite"
-            className={cx("ps-2 text-sm opacity-80 tabular-nums", classNames?.counter)}
+            className={merge("ps-2 text-sm opacity-80 tabular-nums", classNames?.counter)}
             style={styles?.counter}
           >
             {n > 1 && `${i + 1} / ${n}`}
           </span>
-          <div className={cx("flex items-center gap-2", classNames?.tools)} style={styles?.tools}>
+          <div
+            className={merge("flex items-center gap-2", classNames?.tools)}
+            style={styles?.tools}
+          >
             <button
               type="button"
               aria-label="Zoom out"
               disabled={zoom <= 1}
               onClick={() => setZoom((z) => Math.max(1, z - 0.5))}
-              className={cx(tool, classNames?.tool)}
+              className={merge(cx(tool), classNames?.tool)}
               style={styles?.tool}
             >
               <Icon name="minus" size={18} />
@@ -166,7 +169,7 @@ export function Lightbox({
               aria-label="Zoom in"
               disabled={zoom >= 4}
               onClick={() => setZoom((z) => Math.min(4, z + 0.5))}
-              className={cx(tool, classNames?.tool)}
+              className={merge(cx(tool), classNames?.tool)}
               style={styles?.tool}
             >
               <Icon name="plus" size={18} />
@@ -175,7 +178,7 @@ export function Lightbox({
               type="button"
               aria-label="Rotate"
               onClick={() => setRot((r) => r + 90)}
-              className={cx(tool, classNames?.tool)}
+              className={merge(cx(tool), classNames?.tool)}
               style={styles?.tool}
             >
               <svg
@@ -198,7 +201,7 @@ export function Lightbox({
               aria-label="Close"
               data-autofocus
               onClick={() => onOpenChange(false)}
-              className={cx(tool, classNames?.tool)}
+              className={merge(cx(tool), classNames?.tool)}
               style={styles?.tool}
             >
               <Icon name="close" size={18} />
@@ -207,7 +210,7 @@ export function Lightbox({
         </div>
         {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
         <div
-          className={cx(
+          className={merge(
             "relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-14",
             classNames?.stage,
           )}
@@ -219,7 +222,7 @@ export function Lightbox({
             src={img.src}
             alt={img.alt ?? ""}
             draggable={false}
-            className={cx(
+            className={merge(
               "sb-lightbox-img max-h-full max-w-full object-contain transition-transform duration-200 select-none",
               classNames?.image,
             )}
@@ -232,9 +235,8 @@ export function Lightbox({
                 aria-label="Previous image"
                 disabled={!loop && i === 0}
                 onClick={() => go(-1)}
-                className={cx(
-                  tool,
-                  "absolute start-3 top-1/2 -translate-y-1/2",
+                className={merge(
+                  cx(tool, "absolute start-3 top-1/2 -translate-y-1/2"),
                   classNames?.previous,
                 )}
                 style={styles?.previous}
@@ -246,7 +248,10 @@ export function Lightbox({
                 aria-label="Next image"
                 disabled={!loop && i === n - 1}
                 onClick={() => go(1)}
-                className={cx(tool, "absolute end-3 top-1/2 -translate-y-1/2", classNames?.next)}
+                className={merge(
+                  cx(tool, "absolute end-3 top-1/2 -translate-y-1/2"),
+                  classNames?.next,
+                )}
                 style={styles?.next}
               >
                 <Icon name="chevronRight" size={20} className="rtl:rotate-180" />
@@ -255,7 +260,7 @@ export function Lightbox({
           )}
         </div>
         <div
-          className={cx("min-h-12 p-3 text-center text-sm opacity-85", classNames?.caption)}
+          className={merge("min-h-12 p-3 text-center text-sm opacity-85", classNames?.caption)}
           style={styles?.caption}
         >
           {img.caption ?? img.alt}

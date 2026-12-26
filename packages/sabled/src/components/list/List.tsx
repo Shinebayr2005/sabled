@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { createContext, forwardRef, useContext } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { space, type Space } from "../../utils/layout";
 
 export interface ListProps extends React.HTMLAttributes<HTMLUListElement | HTMLOListElement> {
@@ -47,10 +47,12 @@ const List = forwardRef<HTMLUListElement | HTMLOListElement, ListProps>(
         <Tag
           ref={ref as React.Ref<HTMLUListElement & HTMLOListElement>}
           start={ordered ? start : undefined}
-          className={cx(
-            "sb m-0 flex flex-col text-foreground marker:text-default-400",
-            markers[kind],
-            kind === "none" ? "ps-0" : "ps-5",
+          className={merge(
+            cx(
+              "sb m-0 flex flex-col text-foreground marker:text-default-400",
+              markers[kind],
+              kind === "none" ? "ps-0" : "ps-5",
+            ),
             className,
           )}
           style={{ gap: space(spacing), ...style }}
@@ -71,7 +73,7 @@ export const ListItem = forwardRef<HTMLLIElement, ListItemProps>(
       return (
         <li
           ref={ref}
-          className={cx("sb ps-1", className, classNames?.base)}
+          className={merge("sb ps-1", className, classNames?.base)}
           {...props}
           style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
         >
@@ -81,18 +83,18 @@ export const ListItem = forwardRef<HTMLLIElement, ListItemProps>(
     return (
       <li
         ref={ref}
-        className={cx("sb flex items-start gap-2", className, classNames?.base)}
+        className={merge("sb flex items-start gap-2", className, classNames?.base)}
         {...props}
         style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         <span
           aria-hidden
-          className={cx("mt-[0.2em] inline-flex shrink-0", classNames?.icon)}
+          className={merge("mt-[0.2em] inline-flex shrink-0", classNames?.icon)}
           style={styles?.icon}
         >
           {shown}
         </span>
-        <span className={cx("min-w-0", classNames?.content)} style={styles?.content}>
+        <span className={merge("min-w-0", classNames?.content)} style={styles?.content}>
           {children}
         </span>
       </li>

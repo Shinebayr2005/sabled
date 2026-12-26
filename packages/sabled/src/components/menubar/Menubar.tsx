@@ -3,7 +3,7 @@ import "../../styles/float.css";
 import "./styles.css";
 import React, { forwardRef, useImperativeHandle, useRef, useState } from "react";
 import Portal from "../../utils/Portal";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { MenuList } from "../../utils/menu";
 import { useDismiss } from "../../hooks/useDismiss";
 import { useFloating } from "../../hooks/useFloating";
@@ -79,7 +79,7 @@ const Menubar = forwardRef<HTMLDivElement, MenubarProps>(
         ref={bar}
         role="menubar"
         aria-label={ariaLabel}
-        className={cx(
+        className={merge(
           "sb inline-flex w-fit max-w-full flex-wrap items-center gap-0.5 rounded-xl border border-default-200 bg-content1 p-1",
           className,
           classNames?.base,
@@ -125,9 +125,11 @@ const Menubar = forwardRef<HTMLDivElement, MenubarProps>(
               else return;
               e.preventDefault();
             }}
-            className={cx(
-              "sb sb-press cursor-pointer rounded-lg px-3 py-2 text-sm text-foreground outline-none transition-colors hover:bg-default-100 focus-visible:ring-2 focus-visible:ring-focus aria-expanded:bg-default-100",
-              mn.disabled && "pointer-events-none opacity-50",
+            className={merge(
+              cx(
+                "sb sb-press cursor-pointer rounded-lg px-3 py-2 text-sm text-foreground outline-none transition-colors hover:bg-default-100 focus-visible:ring-2 focus-visible:ring-focus aria-expanded:bg-default-100",
+                mn.disabled && "pointer-events-none opacity-50",
+              ),
               classNames?.item,
             )}
             style={styles?.item}

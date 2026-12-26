@@ -2,7 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
 import { breakable } from "../../utils/breakable";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import { textSize, textWeight, type TextSize, type TextWeight } from "../../utils/typography";
 import type { SbColor } from "../../utils/props";
@@ -84,13 +84,15 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(
         }
         onClick?.(e);
       }}
-      className={cx(
-        "sb inline-flex max-w-full items-center gap-1 rounded-sm underline-offset-4 transition-[color,opacity] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
-        colors[color],
-        lines[underline],
-        size && textSize[size],
-        textWeight[weight],
-        disabled ? "pointer-events-none opacity-50" : "cursor-pointer hover:opacity-85",
+      className={merge(
+        cx(
+          "sb inline-flex max-w-full items-center gap-1 rounded-sm underline-offset-4 transition-[color,opacity] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+          colors[color],
+          lines[underline],
+          size && textSize[size],
+          textWeight[weight],
+          disabled ? "pointer-events-none opacity-50" : "cursor-pointer hover:opacity-85",
+        ),
         className,
         classNames?.base,
       )}

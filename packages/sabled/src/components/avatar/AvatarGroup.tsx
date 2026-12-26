@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import type { AvatarProps, AvatarRadius, AvatarSize } from "./Avatar";
 
 export interface AvatarGroupProps {
@@ -74,9 +74,8 @@ const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(function Avatar
       ref={ref}
       role="group"
       aria-label={ariaLabel}
-      className={cx(
-        "sb flex items-center",
-        isGrid ? "flex-wrap gap-2" : "",
+      className={merge(
+        cx("sb flex items-center", isGrid ? "flex-wrap gap-2" : ""),
         className,
         classNames?.base,
       )}
@@ -86,13 +85,14 @@ const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(function Avatar
         React.cloneElement(child, {
           size: child.props.size ?? size,
           radius: child.props.radius ?? radius,
-          className: cx(
+          className: merge(
+            cx(
+              gapRing,
+              !isGrid && i > 0 && (overlap[child.props.size as AvatarSize] ?? overlap[size]),
+              !isGrid &&
+                "relative [@media(hover:hover)]:hover:z-10 [@media(hover:hover)]:hover:-translate-y-1",
+            ),
             child.props.className,
-            gapRing,
-            !isGrid && i > 0 && (overlap[child.props.size as AvatarSize] ?? overlap[size]),
-            // a stacked avatar rises out of the pile under the pointer
-            !isGrid &&
-              "relative [@media(hover:hover)]:hover:z-10 [@media(hover:hover)]:hover:-translate-y-1",
           ),
         }),
       )}
@@ -103,12 +103,14 @@ const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(function Avatar
           <span
             role="img"
             aria-label={`${extra} more`}
-            className={cx(
-              "inline-flex shrink-0 items-center justify-center bg-default-100 font-medium text-default-700",
-              countSize[size],
-              radiusClass[radius],
-              gapRing,
-              !isGrid && overlap[size],
+            className={merge(
+              cx(
+                "inline-flex shrink-0 items-center justify-center bg-default-100 font-medium text-default-700",
+                countSize[size],
+                radiusClass[radius],
+                gapRing,
+                !isGrid && overlap[size],
+              ),
               classNames?.count,
             )}
             style={styles?.count}

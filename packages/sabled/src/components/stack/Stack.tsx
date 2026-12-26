@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import {
   alignValue,
   justifyValue,
@@ -52,10 +52,8 @@ const Stack = forwardRef<HTMLElement, StackProps>(
     return (
       <Comp
         ref={ref}
-        className={cx(
-          "sb flex",
-          direction === "horizontal" ? "flex-row" : "flex-col",
-          wrap && "flex-wrap",
+        className={merge(
+          cx("sb flex", direction === "horizontal" ? "flex-row" : "flex-col", wrap && "flex-wrap"),
           className,
         )}
         style={{

@@ -62,8 +62,8 @@ export default function Troubleshooting() {
           </p>
           <p>
             {tx(
-              'A utility that sets the same property as one sabled puts on the element, such as rounded-full against the default rounded-md, ties with it when your own Tailwind build also generates that class, and Tailwind\'s class order picks the winner. Use the prop for what it covers (radius="full", size, color), or mark the utility important: rounded-full!.',
-              'sabled-ийн элементэд тавьдаг класстай ижил property-г тохируулдаг utility (жишээ нь анхдагч rounded-md-ийн эсрэг rounded-full) нь таны Tailwind тэр классыг бас үүсгэсэн үед тэнцэж, Tailwind-ийн классын дараалал ялагчийг сонгоно. Prop хамардаг зүйлд prop-ийг ашиглана (radius="full", size, color), эсвэл utility-г important болгоно: rounded-full!.',
+              "A Tailwind utility of yours replaces sabled's class for the same property: rounded-full takes the place of the default rounded-md. A class sabled does not know, such as a custom p-gutter, or CSS outside Tailwind still follows the usual cascade; use the prop there, or mark the utility important: p-gutter!.",
+              "Таны Tailwind utility ижил property-ийн sabled-ийн классын оронд орно: rounded-full нь анхдагч rounded-md-г солино. sabled танихгүй класс (жишээ нь өөрийн p-gutter) болон Tailwind-аас гадуурх CSS ердийн cascade-аар шийдэгдэнэ; тэнд prop-ийг ашиглах эсвэл utility-г important болгоно: p-gutter!.",
             )}
           </p>
         </Problem>

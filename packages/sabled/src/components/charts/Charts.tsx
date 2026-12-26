@@ -14,7 +14,7 @@ import {
 import { ChartTable, type ChartColor } from "../../utils/chart";
 import { monotone } from "../../utils/monotone";
 import { useResizeObserver } from "../../hooks/useObservers";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 
 export interface ChartSeries {
   name: string;
@@ -400,7 +400,7 @@ function Plot({
               ),
           )}
           <g
-            className={cx(animate ? "sb-plot-in" : undefined, classNames?.series)}
+            className={merge(cx(animate ? "sb-plot-in" : undefined), classNames?.series)}
             style={styles?.series}
           >
             {["area", "bar", "line"].map((type) =>

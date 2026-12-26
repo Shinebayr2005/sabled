@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import Drawer from "../drawer/Drawer";
 
@@ -73,15 +73,17 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(
         aria-expanded={!collapsed}
         title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         onClick={() => setCollapsed(!collapsed)}
-        className={cx(
-          "group/toggle absolute top-1/2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-default-500 transition-[color,background-color,opacity,scale] duration-150 hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus sb-press sb-press-sm",
-          collapsed
-            ? // over the logo, shown on hover or keyboard focus
-              cx(
-                "start-(--sb-pad) bg-content1",
-                header && "opacity-0 group-hover/header:opacity-100 focus-visible:opacity-100",
-              )
-            : "end-3",
+        className={merge(
+          cx(
+            "group/toggle absolute top-1/2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-default-500 transition-[color,background-color,opacity,scale] duration-150 hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus sb-press sb-press-sm",
+            collapsed
+              ? // over the logo, shown on hover or keyboard focus
+                cx(
+                  "start-(--sb-pad) bg-content1",
+                  header && "opacity-0 group-hover/header:opacity-100 focus-visible:opacity-100",
+                )
+              : "end-3",
+          ),
           classNames?.toggle,
         )}
         style={styles?.toggle}
@@ -129,9 +131,11 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(
             // the header keeps one start padding in both states, so the logo
             // sits in the rail's centre column and never moves
             <div
-              className={cx(
-                "group/header relative flex min-h-14 shrink-0 items-center overflow-hidden py-3 ps-[var(--sb-pad,0.75rem)]",
-                showToggle && !narrow ? "pe-12" : "pe-3",
+              className={merge(
+                cx(
+                  "group/header relative flex min-h-14 shrink-0 items-center overflow-hidden py-3 ps-[var(--sb-pad,0.75rem)]",
+                  showToggle && !narrow ? "pe-12" : "pe-3",
+                ),
                 classNames?.header,
               )}
               style={styles?.header}
@@ -141,7 +145,7 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(
             </div>
           )}
           <div
-            className={cx(
+            className={merge(
               "min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-2 py-2",
               classNames?.content,
             )}
@@ -151,7 +155,7 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(
           </div>
           {footer && (
             <div
-              className={cx(
+              className={merge(
                 "flex shrink-0 flex-col items-start gap-2 overflow-hidden border-t border-default-200 py-2 ps-[var(--sb-pad,0.75rem)] pe-3",
                 classNames?.footer,
               )}
@@ -169,7 +173,7 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(
           ref={ref}
           aria-label={ariaLabel}
           data-collapsed={collapsed || undefined}
-          className={cx(
+          className={merge(
             "sb max-md:hidden h-full shrink-0 flex-col border-e border-default-200 bg-content1 transition-[width] duration-200 motion-reduce:transition-none md:flex",
             className,
             classNames?.base,

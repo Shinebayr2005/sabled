@@ -3,7 +3,7 @@ import "../../styles/base.css";
 import "../../styles/chart.css";
 import "./styles.css";
 import React, { forwardRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import {
   ChartTable,
   paletteColor,
@@ -131,9 +131,11 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
       <div
         ref={ref}
         data-motion={animate}
-        className={cx(
-          "sb sb-chart inline-flex max-w-full flex-wrap items-center justify-center gap-4",
-          legend === "bottom" && "flex-col",
+        className={merge(
+          cx(
+            "sb sb-chart inline-flex max-w-full flex-wrap items-center justify-center gap-4",
+            legend === "bottom" && "flex-col",
+          ),
           className,
           classNames?.base,
         )}
@@ -147,7 +149,7 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
             setActive(null);
             setOverSlice(false);
           }}
-          className={cx("relative shrink-0", classNames?.chart)}
+          className={merge("relative shrink-0", classNames?.chart)}
           style={{ width: size, height: h, ...styles?.chart }}
         >
           <svg width={size} height={h} viewBox={`0 0 ${size} ${h}`} aria-hidden>
@@ -166,8 +168,8 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
                   fill="none"
                   strokeWidth={t}
                   strokeDasharray={semi ? `${span} ${c}` : undefined}
-                  className={cx(
-                    total === 0 ? "stroke-default-200" : "stroke-default-100",
+                  className={merge(
+                    cx(total === 0 ? "stroke-default-200" : "stroke-default-100"),
                     classNames?.track,
                   )}
                   style={styles?.track}
@@ -189,7 +191,7 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
                     strokeDasharray={`${seg} ${c - seg}`}
                     strokeDashoffset={-offset}
                     opacity={active !== null && active !== i ? 0.4 : 1}
-                    className={cx("cursor-pointer", classNames?.segment)}
+                    className={merge("cursor-pointer", classNames?.segment)}
                     style={{
                       transition:
                         "stroke-dasharray 700ms cubic-bezier(0.65,0,0.35,1), stroke-dashoffset 700ms cubic-bezier(0.65,0,0.35,1), opacity 150ms, stroke-width 150ms",
@@ -219,15 +221,17 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
           {variant !== "pie" && (
             <div
               aria-hidden
-              className={cx(
-                "pointer-events-none absolute inset-x-0 flex flex-col items-center text-center",
-                semi ? "bottom-0" : "inset-y-0 justify-center",
+              className={merge(
+                cx(
+                  "pointer-events-none absolute inset-x-0 flex flex-col items-center text-center",
+                  semi ? "bottom-0" : "inset-y-0 justify-center",
+                ),
                 classNames?.center,
               )}
               style={styles?.center}
             >
               <span
-                className={cx(
+                className={merge(
                   "text-2xl leading-tight font-semibold tracking-tight text-foreground tabular-nums",
                   classNames?.value,
                 )}
@@ -236,7 +240,7 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
                 {a ? format(a.value) : (label ?? format(total))}
               </span>
               <span
-                className={cx(
+                className={merge(
                   "max-w-[70%] truncate text-xs font-medium text-default-500",
                   classNames?.label,
                 )}
@@ -250,11 +254,13 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
         {legend !== "none" && (
           <ul
             aria-hidden
-            className={cx(
-              "m-0 list-none p-0 text-sm",
-              legend === "bottom"
-                ? "flex flex-wrap justify-center gap-x-1 gap-y-1"
-                : "grid grid-cols-[auto_minmax(0,1fr)_auto_auto] gap-y-0.5",
+            className={merge(
+              cx(
+                "m-0 list-none p-0 text-sm",
+                legend === "bottom"
+                  ? "flex flex-wrap justify-center gap-x-1 gap-y-1"
+                  : "grid grid-cols-[auto_minmax(0,1fr)_auto_auto] gap-y-0.5",
+              ),
               classNames?.legend,
             )}
             style={styles?.legend}
@@ -262,11 +268,13 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
             {data.map((d, i) => (
               <li
                 key={d.name}
-                className={cx(
-                  "items-center gap-x-2.5 rounded-md px-2 py-1 transition-[opacity,background-color] duration-150",
-                  legend === "bottom" ? "flex" : "col-span-4 grid grid-cols-subgrid",
-                  active === i && "bg-default-100/70",
-                  active !== null && active !== i && "opacity-45",
+                className={merge(
+                  cx(
+                    "items-center gap-x-2.5 rounded-md px-2 py-1 transition-[opacity,background-color] duration-150",
+                    legend === "bottom" ? "flex" : "col-span-4 grid grid-cols-subgrid",
+                    active === i && "bg-default-100/70",
+                    active !== null && active !== i && "opacity-45",
+                  ),
                   classNames?.item,
                 )}
                 style={styles?.item}
@@ -277,18 +285,18 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
                 onPointerLeave={() => setActive(null)}
               >
                 <span
-                  className={cx("size-2.5 shrink-0 rounded-[3px]", classNames?.swatch)}
+                  className={merge("size-2.5 shrink-0 rounded-[3px]", classNames?.swatch)}
                   style={{ background: colour(d, i), ...styles?.swatch }}
                 />
                 <span
-                  className={cx("truncate text-default-700", classNames?.name)}
+                  className={merge("truncate text-default-700", classNames?.name)}
                   style={styles?.name}
                 >
                   {d.name}
                 </span>
                 {legend === "bottom" ? (
                   <span
-                    className={cx("text-default-500 tabular-nums", classNames?.amount)}
+                    className={merge("text-default-500 tabular-nums", classNames?.amount)}
                     style={styles?.amount}
                   >
                     {pct(d.value)}
@@ -296,7 +304,7 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
                 ) : (
                   <>
                     <span
-                      className={cx(
+                      className={merge(
                         "ps-4 text-end font-semibold text-foreground tabular-nums",
                         classNames?.detail,
                       )}
@@ -305,7 +313,7 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
                       {format(d.value)}
                     </span>
                     <span
-                      className={cx(
+                      className={merge(
                         "w-12 text-end text-xs text-default-500 tabular-nums",
                         classNames?.percent,
                       )}

@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useState } from "react";
-import { cx } from "../../utils/cx";
+import { merge } from "../../utils/cx";
 
 export interface CollapseProps extends React.HTMLAttributes<HTMLDivElement> {
   classNames?: Partial<Record<"base" | "content", string>>;
@@ -53,7 +53,7 @@ const Collapse = forwardRef<HTMLDivElement, CollapseProps>(
       <div
         ref={ref}
         data-state={open ? "open" : "closed"}
-        className={cx("sb grid", className, classNames?.base)}
+        className={merge("sb grid", className, classNames?.base)}
         style={{
           gridTemplateRows: open ? "1fr" : "0fr",
           opacity: fade && !open ? 0 : undefined,
@@ -71,7 +71,10 @@ const Collapse = forwardRef<HTMLDivElement, CollapseProps>(
         }}
         {...props}
       >
-        <div className={cx("min-h-0 overflow-hidden", classNames?.content)} style={styles?.content}>
+        <div
+          className={merge("min-h-0 overflow-hidden", classNames?.content)}
+          style={styles?.content}
+        >
           {rendered && children}
         </div>
       </div>

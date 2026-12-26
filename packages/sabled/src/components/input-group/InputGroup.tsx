@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import type { SbSize } from "../../utils/props";
 
 export interface InputGroupProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -19,7 +19,7 @@ const InputGroup = forwardRef<HTMLDivElement, InputGroupProps>(
       ref={ref}
       role={role}
       data-size={size}
-      className={cx("sb sb-input-group flex w-full items-stretch", className)}
+      className={merge("sb sb-input-group flex w-full items-stretch", className)}
       {...props}
     />
   ),
@@ -41,9 +41,11 @@ export const InputAddon = forwardRef<HTMLSpanElement, InputAddonProps>(
   ({ className, size = "md", ...props }, ref) => (
     <span
       ref={ref}
-      className={cx(
-        "sb sb-input-addon inline-flex shrink-0 items-center rounded-md border-2 border-default-200 bg-default-100 whitespace-nowrap text-default-600",
-        addonSize[size],
+      className={merge(
+        cx(
+          "sb sb-input-addon inline-flex shrink-0 items-center rounded-md border-2 border-default-200 bg-default-100 whitespace-nowrap text-default-600",
+          addonSize[size],
+        ),
         className,
       )}
       {...props}

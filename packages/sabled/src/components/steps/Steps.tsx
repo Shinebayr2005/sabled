@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 
 export type StepStatus = "wait" | "process" | "finish" | "error";
@@ -99,10 +99,12 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
       data-orientation={orientation}
       data-size={size}
       aria-label={ariaLabel}
-      className={cx(
-        "sb w-full",
-        !vertical && "@container/steps",
-        orientation === "horizontal" && "sb-steps-row",
+      className={merge(
+        cx(
+          "sb w-full",
+          !vertical && "@container/steps",
+          orientation === "horizontal" && "sb-steps-row",
+        ),
         className,
         classNames?.base,
       )}
@@ -124,12 +126,14 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
           return (
             <li
               key={i}
-              className={cx(
-                "relative flex",
-                vertical
-                  ? "flex-col"
-                  : "@max-[40rem]/steps:flex-col @[40rem]/steps:min-w-0 @[40rem]/steps:flex-row @[40rem]/steps:items-start @[40rem]/steps:gap-3",
-                !last && !vertical && "@[40rem]/steps:flex-1",
+              className={merge(
+                cx(
+                  "relative flex",
+                  vertical
+                    ? "flex-col"
+                    : "@max-[40rem]/steps:flex-col @[40rem]/steps:min-w-0 @[40rem]/steps:flex-row @[40rem]/steps:items-start @[40rem]/steps:gap-3",
+                  !last && !vertical && "@[40rem]/steps:flex-1",
+                ),
                 classNames?.item,
               )}
               style={styles?.item}
@@ -152,11 +156,13 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
                 )}
               >
                 <span
-                  className={cx(
-                    "flex shrink-0 items-center justify-center rounded-full border-2 font-semibold transition-colors",
-                    dot,
-                    indicatorTone[state],
-                    clickable && state === "wait" && "group-hover:border-primary",
+                  className={merge(
+                    cx(
+                      "flex shrink-0 items-center justify-center rounded-full border-2 font-semibold transition-colors",
+                      dot,
+                      indicatorTone[state],
+                      clickable && state === "wait" && "group-hover:border-primary",
+                    ),
                     classNames?.indicator,
                   )}
                   style={styles?.indicator}
@@ -165,15 +171,17 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
                 </span>
                 <span className={cx("flex min-w-0 flex-col", size === "sm" ? "pt-0.5" : "pt-1")}>
                   <span
-                    className={cx(
-                      "sb-step-title font-medium leading-5",
-                      size === "sm" ? "text-tiny" : "text-small",
-                      state === "error"
-                        ? "text-danger-600"
-                        : state === "wait"
-                          ? "text-default-500"
-                          : "text-foreground",
-                      clickable && "group-hover:text-primary-600",
+                    className={merge(
+                      cx(
+                        "sb-step-title font-medium leading-5",
+                        size === "sm" ? "text-tiny" : "text-small",
+                        state === "error"
+                          ? "text-danger-600"
+                          : state === "wait"
+                            ? "text-default-500"
+                            : "text-foreground",
+                        clickable && "group-hover:text-primary-600",
+                      ),
                       classNames?.title,
                     )}
                     style={styles?.title}
@@ -183,7 +191,7 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
                   </span>
                   {item.description && (
                     <span
-                      className={cx(
+                      className={merge(
                         "mt-0.5 text-tiny leading-4 text-default-500",
                         classNames?.description,
                       )}
@@ -197,19 +205,19 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
               {!last && (
                 <span
                   aria-hidden
-                  className={cx(
-                    "sb-step-line shrink-0 rounded-full transition-colors",
-                    i < current ? "bg-primary" : "bg-default-200",
-                    // vertical: a line under the circle; horizontal: fills the gap to the
-                    // next step, level with the circles' centres (from sm up)
-                    vertical
-                      ? cx("my-1 min-h-6 w-0.5", size === "sm" ? "ms-[11px]" : "ms-[15px]")
-                      : cx(
-                          "@max-[40rem]/steps:my-1 @max-[40rem]/steps:min-h-6 @max-[40rem]/steps:w-0.5 @[40rem]/steps:h-0.5 @[40rem]/steps:min-w-6 @[40rem]/steps:flex-1",
-                          size === "sm"
-                            ? "@max-[40rem]/steps:ms-[11px] @[40rem]/steps:mt-[11px]"
-                            : "@max-[40rem]/steps:ms-[15px] @[40rem]/steps:mt-[15px]",
-                        ),
+                  className={merge(
+                    cx(
+                      "sb-step-line shrink-0 rounded-full transition-colors",
+                      i < current ? "bg-primary" : "bg-default-200",
+                      vertical
+                        ? cx("my-1 min-h-6 w-0.5", size === "sm" ? "ms-[11px]" : "ms-[15px]")
+                        : cx(
+                            "@max-[40rem]/steps:my-1 @max-[40rem]/steps:min-h-6 @max-[40rem]/steps:w-0.5 @[40rem]/steps:h-0.5 @[40rem]/steps:min-w-6 @[40rem]/steps:flex-1",
+                            size === "sm"
+                              ? "@max-[40rem]/steps:ms-[11px] @[40rem]/steps:mt-[11px]"
+                              : "@max-[40rem]/steps:ms-[15px] @[40rem]/steps:mt-[15px]",
+                          ),
+                    ),
                     classNames?.connector,
                   )}
                   style={styles?.connector}

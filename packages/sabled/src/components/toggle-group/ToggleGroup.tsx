@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { createContext, forwardRef, useContext, useImperativeHandle, useRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import type { SbColor, SbSize } from "../../utils/props";
 import {
@@ -131,11 +131,13 @@ const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>((props, ref) =>
         ref={root}
         role="group"
         onKeyDown={onKey}
-        className={cx(
-          "sb sb-toggle-group inline-flex",
-          orientation === "vertical" && "flex-col",
-          !attached && "gap-1",
-          attached && "sb-toggle-group-attached",
+        className={merge(
+          cx(
+            "sb sb-toggle-group inline-flex",
+            orientation === "vertical" && "flex-col",
+            !attached && "gap-1",
+            attached && "sb-toggle-group-attached",
+          ),
           className,
         )}
         data-orientation={orientation}
@@ -174,13 +176,15 @@ export const ToggleGroupItem = forwardRef<HTMLButtonElement, ToggleGroupItemProp
           onClick?.(e);
           if (!e.defaultPrevented) g.toggle(value);
         }}
-        className={cx(
-          toggleBase,
-          toggleSize[g.size],
-          !iconOnly && togglePad[g.size],
-          toggleVariant[g.variant],
-          togglePressed[g.color],
-          g.attached && "[--sb-press:1] focus-visible:z-10",
+        className={merge(
+          cx(
+            toggleBase,
+            toggleSize[g.size],
+            !iconOnly && togglePad[g.size],
+            toggleVariant[g.variant],
+            togglePressed[g.color],
+            g.attached && "[--sb-press:1] focus-visible:z-10",
+          ),
           className,
         )}
         {...props}

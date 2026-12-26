@@ -4,7 +4,7 @@ import "../../styles/shake.css";
 import "../field-base/styles.css";
 import "./styles.css";
 import React, { forwardRef, useId, useImperativeHandle, useRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import { useFieldError } from "../form/context";
 import { useNativeInvalid } from "../../utils/nativeInvalid";
@@ -118,7 +118,7 @@ const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
               onChange?.(e);
               onValueChange?.(e.target.value);
             }}
-            className={cx(
+            className={merge(
               "sb w-full cursor-pointer appearance-none self-stretch bg-transparent ps-3 pe-9 text-foreground outline-none disabled:cursor-not-allowed",
               classNames?.select,
             )}

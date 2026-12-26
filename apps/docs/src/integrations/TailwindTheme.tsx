@@ -1,19 +1,18 @@
 import { Button, Card, Chip, Input } from "sabled";
 
-// Sabled's styles sit in cascade layers below Tailwind's utilities, so your
-// classes add to a component without tailwind-merge. For a property Sabled
-// already sets on that element (radius, padding, background), use the prop, or
-// mark the utility important with a trailing ! so class order cannot decide.
+// Your classes win. A utility for a property Sabled already sets on that element
+// (radius, padding, background) takes the place of Sabled's own class, so you
+// need neither tailwind-merge nor a trailing !.
 // A `dark` class on any ancestor switches the tokens for that subtree only.
 function Panel({ label }: { label: string }) {
   return (
     <Card className="grid gap-3 p-4 shadow-lg" aria-label={label}>
       <div className="flex flex-wrap items-center gap-2">
         <Button color="primary">Default</Button>
-        <Button color="primary" radius="full">
+        <Button color="primary" className="rounded-full">
           Pill
         </Button>
-        <Button className="bg-emerald-600! text-white! hover:bg-emerald-700!">Brand</Button>
+        <Button className="bg-emerald-600 text-white hover:bg-emerald-700">Brand</Button>
         <Chip className="uppercase tracking-wide">Beta</Chip>
       </div>
       <Input label="Search" placeholder="Type to filter" />

@@ -2,7 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useId, useImperativeHandle, useRef, useState } from "react";
 import Portal from "../../utils/Portal";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { lockScroll, unlockScroll } from "../../utils/scrollLock";
 import { topTrap, useFocusTrap } from "../../hooks/useFocusTrap";
 import { useLatest } from "../../hooks/useLatest";
@@ -145,12 +145,17 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(
     const shown = open && entered;
     return (
       <Portal>
-        <div className={cx("sb fixed inset-0 z-50", classNames?.overlay)} style={styles?.overlay}>
+        <div
+          className={merge("sb fixed inset-0 z-50", classNames?.overlay)}
+          style={styles?.overlay}
+        >
           {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- Escape closes; this is the pointer path */}
           <div
-            className={cx(
-              "absolute inset-0 bg-overlay/50 transition-opacity duration-250",
-              shown ? "opacity-100" : "opacity-0",
+            className={merge(
+              cx(
+                "absolute inset-0 bg-overlay/50 transition-opacity duration-250",
+                shown ? "opacity-100" : "opacity-0",
+              ),
               classNames?.backdrop,
             )}
             style={styles?.backdrop}
@@ -164,7 +169,7 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(
             aria-describedby={description ? `${id}-d` : undefined}
             aria-label={title ? undefined : (ariaLabel ?? "Sheet")}
             data-state={p.state}
-            className={cx(
+            className={merge(
               "sb-sheet absolute inset-x-0 motion-reduce:!transition-none bottom-0 mx-auto flex w-full max-w-xl flex-col rounded-t-2xl border-x border-t border-default-200 bg-content1 text-foreground shadow-2xl outline-none",
               className,
               classNames?.panel,
@@ -178,7 +183,7 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(
             {...props}
           >
             <div
-              className={cx(
+              className={merge(
                 "shrink-0 cursor-grab touch-none px-5 pt-3 pb-2 active:cursor-grabbing",
                 classNames?.header,
               )}
@@ -187,7 +192,7 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(
             >
               <div
                 aria-hidden
-                className={cx(
+                className={merge(
                   "mx-auto mb-3 h-1.5 w-10 rounded-full bg-default-300",
                   classNames?.handle,
                 )}
@@ -196,7 +201,7 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(
               {title && (
                 <h2
                   id={`${id}-t`}
-                  className={cx("m-0 text-lg font-semibold", classNames?.title)}
+                  className={merge("m-0 text-lg font-semibold", classNames?.title)}
                   style={styles?.title}
                 >
                   {title}
@@ -205,7 +210,7 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(
               {description && (
                 <p
                   id={`${id}-d`}
-                  className={cx("mt-1 mb-0 text-sm text-default-600", classNames?.description)}
+                  className={merge("mt-1 mb-0 text-sm text-default-600", classNames?.description)}
                   style={styles?.description}
                 >
                   {description}
@@ -213,7 +218,7 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(
               )}
             </div>
             <div
-              className={cx(
+              className={merge(
                 "min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5",
                 classNames?.body,
               )}
@@ -223,7 +228,7 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(
             </div>
             {footer && (
               <div
-                className={cx(
+                className={merge(
                   "flex shrink-0 justify-end gap-2 border-t border-default-200 px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]",
                   classNames?.footer,
                 )}

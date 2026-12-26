@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useId, useRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { finite } from "../../utils/finite";
 import Steps from "../steps/Steps";
 import Button from "../button/Button";
@@ -101,9 +101,8 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(
     return (
       <div
         ref={ref}
-        className={cx(
-          "sb flex gap-6",
-          vertical ? "max-sm:flex-col" : "flex-col",
+        className={merge(
+          cx("sb flex gap-6", vertical ? "max-sm:flex-col" : "flex-col"),
           className,
           classNames?.base,
         )}
@@ -111,7 +110,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(
         style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         <div
-          className={cx(vertical ? "shrink-0" : undefined, classNames?.steps)}
+          className={merge(cx(vertical ? "shrink-0" : undefined), classNames?.steps)}
           style={styles?.steps}
         >
           <Steps
@@ -128,7 +127,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(
           />
         </div>
         <div
-          className={cx("flex min-w-0 flex-1 flex-col gap-6", classNames?.content)}
+          className={merge("flex min-w-0 flex-1 flex-col gap-6", classNames?.content)}
           style={styles?.content}
         >
           <div
@@ -136,7 +135,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(
             tabIndex={-1}
             role="group"
             aria-labelledby={`${id}-t`}
-            className={cx(
+            className={merge(
               "rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus",
               classNames?.panel,
             )}
@@ -149,7 +148,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(
           </div>
           {!done && (
             <div
-              className={cx("flex justify-between gap-3", classNames?.actions)}
+              className={merge("flex justify-between gap-3", classNames?.actions)}
               style={styles?.actions}
             >
               <Button

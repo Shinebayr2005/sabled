@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import {
   clampStyle,
   textAlign,
@@ -76,7 +76,7 @@ const Text = forwardRef<HTMLElement, TextProps>(
       return (
         <Comp
           ref={ref}
-          className={cx(classes, className, classNames?.base)}
+          className={merge(cx(classes), className, classNames?.base)}
           style={{ ...clampStyle(lineClamp), ...style, ...styles?.base }}
           {...props}
         >
@@ -86,9 +86,8 @@ const Text = forwardRef<HTMLElement, TextProps>(
     return (
       <Comp
         ref={ref}
-        className={cx(
-          classes,
-          "inline-flex max-w-full items-center gap-1",
+        className={merge(
+          cx(classes, "inline-flex max-w-full items-center gap-1"),
           className,
           classNames?.base,
         )}
@@ -97,7 +96,7 @@ const Text = forwardRef<HTMLElement, TextProps>(
       >
         <span
           ref={content}
-          className={cx("min-w-0", truncate && "truncate", classNames?.content)}
+          className={merge(cx("min-w-0", truncate && "truncate"), classNames?.content)}
           style={{ ...clampStyle(lineClamp), ...styles?.content }}
         >
           {children}

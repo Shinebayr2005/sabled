@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import type { SbSize } from "../../utils/props";
 
 export interface KbdProps extends React.HTMLAttributes<HTMLElement> {
@@ -56,7 +56,7 @@ const Kbd = forwardRef<HTMLElement, KbdProps>(
       return (
         <kbd
           ref={ref}
-          className={cx(keyClass, sizes[size], className, classNames?.key)}
+          className={merge(cx(keyClass, sizes[size]), className, classNames?.key)}
           {...props}
           style={styles?.key ? { ...props.style, ...styles?.key } : props.style}
         >
@@ -67,7 +67,7 @@ const Kbd = forwardRef<HTMLElement, KbdProps>(
     return (
       <kbd
         ref={ref}
-        className={cx("sb inline-flex items-center gap-1", className, classNames?.base)}
+        className={merge("sb inline-flex items-center gap-1", className, classNames?.base)}
         {...props}
         style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
@@ -76,7 +76,7 @@ const Kbd = forwardRef<HTMLElement, KbdProps>(
           return (
             <kbd
               key={i}
-              className={cx(keyClass, sizes[size], classNames?.key)}
+              className={merge(cx(keyClass, sizes[size]), classNames?.key)}
               style={styles?.key}
               title={known?.[1]}
             >

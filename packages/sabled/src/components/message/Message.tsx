@@ -1,3 +1,4 @@
+import { merge } from "../../utils/cx";
 import "../../styles/base.css";
 import "../../styles/float.css";
 import "./styles.css";
@@ -358,7 +359,7 @@ export const MessageView: React.FC<MessageProps & { leaving?: boolean }> = ({
 
     return (
       <div className={iconStyles.container}>
-        <div className={`${iconStyles.icon} ${classNames?.icon ?? ""}`} style={styles?.icon}>
+        <div className={merge(`${iconStyles.icon}`, classNames?.icon)} style={styles?.icon}>
           {kind === "loading" ? (
             <span
               className="block h-4 w-4 animate-spin rounded-full border-2 border-x-current border-b-current border-t-transparent"
@@ -394,14 +395,15 @@ export const MessageView: React.FC<MessageProps & { leaving?: boolean }> = ({
       inert={inert(isExiting)}
       data-message-element
       data-message-id={id}
-      className={`sb sb-float wrap-anywhere
-        ${className}
-        ${classNames?.base ?? ""}
+      className={merge(
+        `sb sb-float wrap-anywhere
         ${getTypeStyle()}
         ${getSizeStyle()}
         ${getRoundedStyle()}
-        relative overflow-hidden
-      `}
+        relative overflow-hidden`,
+        className,
+        classNames?.base,
+      )}
       style={{ ...style, ...styles?.base }}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
@@ -437,7 +439,7 @@ export const MessageView: React.FC<MessageProps & { leaving?: boolean }> = ({
             {text && (
               <div
                 id={`message-title-${id}`}
-                className={`font-semibold leading-tight text-current ${classNames?.title ?? ""}`}
+                className={merge("font-semibold leading-tight text-current", classNames?.title)}
                 style={styles?.title}
               >
                 {text}
@@ -446,7 +448,10 @@ export const MessageView: React.FC<MessageProps & { leaving?: boolean }> = ({
             {description && (
               <div
                 id={`message-desc-${id}`}
-                className={`text-sm opacity-90 mt-1 leading-relaxed ${classNames?.description ?? ""}`}
+                className={merge(
+                  "text-sm opacity-90 mt-1 leading-relaxed",
+                  classNames?.description,
+                )}
                 style={styles?.description}
               >
                 {description}
@@ -459,11 +464,14 @@ export const MessageView: React.FC<MessageProps & { leaving?: boolean }> = ({
               <button
                 type="button"
                 onClick={action.onClick}
-                className={`sb-press sb inline-flex h-7 items-center rounded-md px-2.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${
-                  variant === "solid"
-                    ? "bg-current/20 hover:bg-current/30"
-                    : "bg-current/10 hover:bg-current/15"
-                } ${classNames?.action ?? ""}`}
+                className={merge(
+                  `sb-press sb inline-flex h-7 items-center rounded-md px-2.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${
+                    variant === "solid"
+                      ? "bg-current/20 hover:bg-current/30"
+                      : "bg-current/10 hover:bg-current/15"
+                  }`,
+                  classNames?.action,
+                )}
                 style={styles?.action}
               >
                 {action.label}
@@ -475,11 +483,14 @@ export const MessageView: React.FC<MessageProps & { leaving?: boolean }> = ({
         {closable && (
           <button
             type="button"
-            className={`sb-press sb-press-sm sb ms-4 transition-opacity flex-shrink-0 w-6 h-6 flex items-center justify-center rounded focus:outline-none focus:ring-2 focus:ring-current focus:ring-opacity-50 ${
-              variant === "solid"
-                ? "text-current opacity-80 hover:opacity-100 hover:bg-content1/20"
-                : "text-current opacity-60 hover:opacity-100 hover:bg-overlay/10"
-            } ${classNames?.closeButton ?? ""}`}
+            className={merge(
+              `sb-press sb-press-sm sb ms-4 transition-opacity flex-shrink-0 w-6 h-6 flex items-center justify-center rounded focus:outline-none focus:ring-2 focus:ring-current focus:ring-opacity-50 ${
+                variant === "solid"
+                  ? "text-current opacity-80 hover:opacity-100 hover:bg-content1/20"
+                  : "text-current opacity-60 hover:opacity-100 hover:bg-overlay/10"
+              }`,
+              classNames?.closeButton,
+            )}
             style={styles?.closeButton}
             onClick={(e) => {
               e.stopPropagation();

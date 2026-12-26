@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import type { SbSize } from "../../utils/props";
 
@@ -24,9 +24,11 @@ const CloseButton = forwardRef<HTMLButtonElement, CloseButtonProps>(
       ref={ref}
       type={type}
       aria-label={props["aria-label"] ?? "Close"}
-      className={cx(
-        "sb-press sb-press-sm sb inline-flex shrink-0 items-center justify-center rounded-md text-default-500 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:bg-default-200 disabled:pointer-events-none disabled:opacity-50",
-        sizes[size][0],
+      className={merge(
+        cx(
+          "sb-press sb-press-sm sb inline-flex shrink-0 items-center justify-center rounded-md text-default-500 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:bg-default-200 disabled:pointer-events-none disabled:opacity-50",
+          sizes[size][0],
+        ),
         className,
       )}
       {...props}

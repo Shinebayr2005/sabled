@@ -1,4 +1,4 @@
-import { cx } from "../../utils/cx";
+import { merge } from "../../utils/cx";
 import "../../styles/base.css";
 import "./styles.css";
 import React, { useState } from "react";
@@ -86,14 +86,14 @@ const Popconfirm: React.FC<PopconfirmProps> = ({
             )}
             <div className="flex flex-col gap-1">
               <div
-                className={cx("text-sm font-semibold text-foreground", classNames?.title)}
+                className={merge("text-sm font-semibold text-foreground", classNames?.title)}
                 style={styles?.title}
               >
                 {title}
               </div>
               {description && (
                 <div
-                  className={cx("text-sm text-default-600", classNames?.description)}
+                  className={merge("text-sm text-default-600", classNames?.description)}
                   style={styles?.description}
                 >
                   {description}
@@ -102,7 +102,7 @@ const Popconfirm: React.FC<PopconfirmProps> = ({
             </div>
           </div>
           <div
-            className={cx("flex justify-end gap-2", classNames?.actions)}
+            className={merge("flex justify-end gap-2", classNames?.actions)}
             style={styles?.actions}
           >
             <Button

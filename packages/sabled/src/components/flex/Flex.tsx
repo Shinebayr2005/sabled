@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import {
   alignValue,
   justifyValue,
@@ -53,17 +53,19 @@ const Flex = forwardRef<HTMLElement, FlexProps>(
   ) => (
     <Comp
       ref={ref}
-      className={cx(
-        "sb",
-        inline ? "inline-flex" : "flex",
-        vertical
-          ? reverse
-            ? "flex-col-reverse"
-            : "flex-col"
-          : reverse
-            ? "flex-row-reverse"
-            : "flex-row",
-        wrap === "reverse" ? "flex-wrap-reverse" : wrap && "flex-wrap",
+      className={merge(
+        cx(
+          "sb",
+          inline ? "inline-flex" : "flex",
+          vertical
+            ? reverse
+              ? "flex-col-reverse"
+              : "flex-col"
+            : reverse
+              ? "flex-row-reverse"
+              : "flex-row",
+          wrap === "reverse" ? "flex-wrap-reverse" : wrap && "flex-wrap",
+        ),
         className,
       )}
       style={{

@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
 import type { SbColor, SbSize } from "../../utils/props";
@@ -96,7 +96,7 @@ const ChipGroup = forwardRef<HTMLDivElement, ChipGroupProps>((props, ref) => {
     <div
       ref={ref}
       role="group"
-      className={cx("sb flex flex-wrap gap-2", className, classNames?.base)}
+      className={merge("sb flex flex-wrap gap-2", className, classNames?.base)}
       {...rest}
       style={styles?.base ? { ...rest.style, ...styles?.base } : rest.style}
     >
@@ -109,11 +109,13 @@ const ChipGroup = forwardRef<HTMLDivElement, ChipGroupProps>((props, ref) => {
             aria-pressed={pressed}
             disabled={disabled || it.disabled}
             onClick={() => toggle(it.value)}
-            className={cx(
-              "sb sb-press inline-flex items-center rounded-full border font-medium transition-[background-color,color,border-color,scale] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50",
-              sizes[size],
-              idle[variant],
-              on[color],
+            className={merge(
+              cx(
+                "sb sb-press inline-flex items-center rounded-full border font-medium transition-[background-color,color,border-color,scale] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50",
+                sizes[size],
+                idle[variant],
+                on[color],
+              ),
               classNames?.item,
             )}
             style={styles?.item}

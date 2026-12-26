@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useState } from "react";
-import { cx } from "../../utils/cx";
+import { merge } from "../../utils/cx";
 
 export interface WatermarkProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
@@ -96,7 +96,7 @@ const Watermark = forwardRef<HTMLDivElement, WatermarkProps>(
     return (
       <div
         ref={ref}
-        className={cx("sb relative", className, classNames?.base)}
+        className={merge("sb relative", className, classNames?.base)}
         {...props}
         style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
@@ -104,7 +104,7 @@ const Watermark = forwardRef<HTMLDivElement, WatermarkProps>(
         {tile && (
           <div
             aria-hidden
-            className={cx("pointer-events-none absolute inset-0 bg-repeat", classNames?.overlay)}
+            className={merge("pointer-events-none absolute inset-0 bg-repeat", classNames?.overlay)}
             style={{
               zIndex,
               opacity,

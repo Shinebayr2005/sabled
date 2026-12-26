@@ -3,7 +3,7 @@ import "../../styles/float.css";
 import "./styles.css";
 import React, { forwardRef, useImperativeHandle, useRef, useState } from "react";
 import Portal from "../../utils/Portal";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { MenuList } from "../../utils/menu";
 import { useDismiss } from "../../hooks/useDismiss";
 import { useFloating } from "../../hooks/useFloating";
@@ -111,7 +111,7 @@ const ContextMenu = forwardRef<HTMLDivElement, ContextMenuProps>(
             <span
               ref={point}
               aria-hidden
-              className={cx("pointer-events-none fixed size-0", classNames?.anchor)}
+              className={merge("pointer-events-none fixed size-0", classNames?.anchor)}
               style={{ left: at.x, top: at.y, ...styles?.anchor }}
             />
             <MenuList
@@ -122,7 +122,7 @@ const ContextMenu = forwardRef<HTMLDivElement, ContextMenuProps>(
               onClose={close}
               data-state={presence.state}
               data-side={side}
-              className={cx("sb-float z-[1050]", menuClassName)}
+              className={merge("sb-float z-[1050]", menuClassName)}
               style={style}
             />
           </Portal>

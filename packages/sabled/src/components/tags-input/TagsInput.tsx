@@ -3,7 +3,7 @@ import "../../styles/base.css";
 import "../field-base/styles.css";
 import "./styles.css";
 import React, { forwardRef, useId, useImperativeHandle, useRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { FormValue } from "../../utils/FormValue";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
@@ -146,9 +146,11 @@ const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
         {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
         <div
           onClick={() => input.current?.focus()}
-          className={cx(
-            fieldBox({ size, variant, color, radius, focused, invalid, disabled }),
-            "h-auto cursor-text flex-wrap gap-1.5 py-1.5",
+          className={merge(
+            cx(
+              fieldBox({ size, variant, color, radius, focused, invalid, disabled }),
+              "h-auto cursor-text flex-wrap gap-1.5 py-1.5",
+            ),
             classNames?.field,
           )}
           style={styles?.field}
@@ -156,7 +158,7 @@ const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
           {tags.map((t, i) => (
             <span
               key={allowDuplicates ? `${t}-${i}` : t}
-              className={cx(
+              className={merge(
                 "sb-pop-in inline-flex h-6 pointer-coarse:h-8! max-w-full items-center gap-1 rounded-md border border-default-200 bg-content1 ps-2 pe-0.5 text-xs font-medium text-default-800 shadow-xs",
                 classNames?.tag,
               )}
@@ -225,7 +227,7 @@ const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
                 setText("");
               }
             }}
-            className={cx(
+            className={merge(
               "sb min-w-[6ch] flex-1 bg-transparent text-foreground outline-none placeholder:text-default-500",
               classNames?.input,
             )}

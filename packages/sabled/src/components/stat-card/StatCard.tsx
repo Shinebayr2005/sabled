@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import Sparkline from "../sparkline/Sparkline";
 
 export interface StatCardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
@@ -81,7 +81,7 @@ const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
     return (
       <div
         ref={ref}
-        className={cx(
+        className={merge(
           "sb flex flex-col gap-3 rounded-xl border border-default-200 bg-content1 p-5 text-foreground shadow-xs",
           className,
           classNames?.base,
@@ -90,18 +90,18 @@ const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
         style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         <div
-          className={cx("flex items-start justify-between gap-3", classNames?.header)}
+          className={merge("flex items-start justify-between gap-3", classNames?.header)}
           style={styles?.header}
         >
           <span
-            className={cx("min-w-0 text-sm font-medium text-default-600", classNames?.title)}
+            className={merge("min-w-0 text-sm font-medium text-default-600", classNames?.title)}
             style={styles?.title}
           >
             {label}
           </span>
           {icon && (
             <span
-              className={cx(
+              className={merge(
                 "flex size-9 shrink-0 items-center justify-center rounded-lg bg-default-100 text-default-700 ring-1 ring-default-200/70 ring-inset [&>svg]:size-[18px]",
                 classNames?.icon,
               )}
@@ -112,11 +112,11 @@ const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
           )}
         </div>
         <div
-          className={cx("flex flex-wrap items-end justify-between gap-2", classNames?.body)}
+          className={merge("flex flex-wrap items-end justify-between gap-2", classNames?.body)}
           style={styles?.body}
         >
           <span
-            className={cx(
+            className={merge(
               "min-w-0 [overflow-wrap:anywhere] text-3xl leading-none font-semibold tracking-tight tabular-nums",
               classNames?.value,
             )}
@@ -138,17 +138,19 @@ const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
         </div>
         {delta !== undefined && Number.isFinite(delta) && (
           <span
-            className={cx("flex flex-wrap items-center gap-1.5 text-sm", classNames?.detail)}
+            className={merge("flex flex-wrap items-center gap-1.5 text-sm", classNames?.detail)}
             style={styles?.detail}
           >
             <span
-              className={cx(
-                "inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums",
-                good === null
-                  ? "bg-default-100 text-default-700"
-                  : good
-                    ? "bg-success/15 text-success-700"
-                    : "bg-danger/15 text-danger-700",
+              className={merge(
+                cx(
+                  "inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums",
+                  good === null
+                    ? "bg-default-100 text-default-700"
+                    : good
+                      ? "bg-success/15 text-success-700"
+                      : "bg-danger/15 text-danger-700",
+                ),
                 classNames?.trend,
               )}
               style={styles?.trend}
@@ -164,7 +166,7 @@ const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   aria-hidden
-                  className={cx(up ? undefined : "rotate-180", classNames?.arrow)}
+                  className={merge(cx(up ? undefined : "rotate-180"), classNames?.arrow)}
                   style={styles?.arrow}
                 >
                   <path d="M12 19V5M5 12l7-7 7 7" />
@@ -175,7 +177,7 @@ const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
             </span>
             {deltaLabel && (
               <span
-                className={cx("min-w-0 text-default-600", classNames?.description)}
+                className={merge("min-w-0 text-default-600", classNames?.description)}
                 style={styles?.description}
               >
                 {deltaLabel}
@@ -185,7 +187,7 @@ const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
         )}
         {footer && (
           <div
-            className={cx("border-t border-default-200 pt-3 text-sm", classNames?.footer)}
+            className={merge("border-t border-default-200 pt-3 text-sm", classNames?.footer)}
             style={styles?.footer}
           >
             {footer}

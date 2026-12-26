@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 
 export interface DescriptionsItem {
   key?: string;
@@ -65,7 +65,7 @@ const Descriptions = forwardRef<HTMLDivElement, DescriptionsProps>(
   ) => (
     <div
       ref={ref}
-      className={cx("sb text-sm", className, classNames?.base)}
+      className={merge("sb text-sm", className, classNames?.base)}
       {...props}
       style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
     >
@@ -73,7 +73,7 @@ const Descriptions = forwardRef<HTMLDivElement, DescriptionsProps>(
         <div className="mb-3 flex items-center justify-between gap-4">
           {title && (
             <div
-              className={cx("text-base font-semibold text-foreground", classNames?.title)}
+              className={merge("text-base font-semibold text-foreground", classNames?.title)}
               style={styles?.title}
             >
               {title}
@@ -102,10 +102,12 @@ const Descriptions = forwardRef<HTMLDivElement, DescriptionsProps>(
             )}
           >
             <dt
-              className={cx(
-                "shrink-0 text-default-600",
-                layout === "horizontal" && "w-32",
-                bordered && layout === "horizontal" && cx("bg-default-50", pad[size]),
+              className={merge(
+                cx(
+                  "shrink-0 text-default-600",
+                  layout === "horizontal" && "w-32",
+                  bordered && layout === "horizontal" && cx("bg-default-50", pad[size]),
+                ),
                 classNames?.label,
               )}
               style={styles?.label}
@@ -113,9 +115,11 @@ const Descriptions = forwardRef<HTMLDivElement, DescriptionsProps>(
               {it.label}
             </dt>
             <dd
-              className={cx(
-                "m-0 min-w-0 break-words text-foreground",
-                bordered && layout === "horizontal" && pad[size],
+              className={merge(
+                cx(
+                  "m-0 min-w-0 break-words text-foreground",
+                  bordered && layout === "horizontal" && pad[size],
+                ),
                 classNames?.value,
               )}
               style={styles?.value}

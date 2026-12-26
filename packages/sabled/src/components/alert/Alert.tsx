@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import type { SbColor } from "../../utils/props";
 
 export type AlertColor = SbColor;
@@ -153,10 +153,12 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
         ref={ref}
         // urgent colors interrupt, the rest wait their turn
         role={role ?? (color === "danger" || color === "warning" ? "alert" : "status")}
-        className={cx(
-          "sb flex w-full items-start gap-3 px-4 py-3 text-small",
-          variantClass[variant][color],
-          radiusClass[radius],
+        className={merge(
+          cx(
+            "sb flex w-full items-start gap-3 px-4 py-3 text-small",
+            variantClass[variant][color],
+            radiusClass[radius],
+          ),
           className,
           classNames?.base,
         )}
@@ -164,22 +166,23 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
         style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         {!hideIcon && (
-          <span className={cx("mt-px flex shrink-0", classNames?.icon)} style={styles?.icon}>
+          <span className={merge("mt-px flex shrink-0", classNames?.icon)} style={styles?.icon}>
             {icon ?? icons[color]}
           </span>
         )}
         <div className="min-w-0 flex-1">
           {title && (
-            <div className={cx("font-semibold leading-5", classNames?.title)} style={styles?.title}>
+            <div
+              className={merge("font-semibold leading-5", classNames?.title)}
+              style={styles?.title}
+            >
               {title}
             </div>
           )}
           {body && (
             <div
-              className={cx(
-                "leading-5",
-                title && "mt-0.5",
-                variant !== "solid" && title && "opacity-85",
+              className={merge(
+                cx("leading-5", title && "mt-0.5", variant !== "solid" && title && "opacity-85"),
                 classNames?.description,
               )}
               style={styles?.description}
@@ -189,7 +192,7 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
           )}
         </div>
         {action && (
-          <div className={cx("shrink-0 self-center", classNames?.action)} style={styles?.action}>
+          <div className={merge("shrink-0 self-center", classNames?.action)} style={styles?.action}>
             {action}
           </div>
         )}
@@ -198,7 +201,7 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
             type="button"
             aria-label={closeLabel}
             onClick={close}
-            className={cx(
+            className={merge(
               "sb -me-1 inline-flex size-6 shrink-0 items-center justify-center rounded-md opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-focus",
               classNames?.closeButton,
             )}

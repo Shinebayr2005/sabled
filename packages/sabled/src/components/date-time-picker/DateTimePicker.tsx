@@ -3,7 +3,7 @@ import "../field-base/styles.css";
 import "../picker-base/styles.css";
 import "./styles.css";
 import React, { forwardRef, useImperativeHandle, useRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { say } from "../../utils/words";
 import { dateFormatter, formatDate, type DateFormat } from "../../utils/date";
 import { Icon } from "../../utils/icons";
@@ -135,7 +135,10 @@ const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
     return (
       <div
         ref={root}
-        className={cx(field.fullWidth === false ? "inline-block" : "w-full", classNames?.wrapper)}
+        className={merge(
+          cx(field.fullWidth === false ? "inline-block" : "w-full"),
+          classNames?.wrapper,
+        )}
         style={styles?.wrapper}
       >
         <PickerField
@@ -158,8 +161,11 @@ const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
           classNames={classNames}
           styles={styles}
         >
-          <div className={cx("flex max-sm:flex-col", classNames?.content)} style={styles?.content}>
-            <div className={cx("p-3", classNames?.calendar)} style={styles?.calendar}>
+          <div
+            className={merge("flex max-sm:flex-col", classNames?.content)}
+            style={styles?.content}
+          >
+            <div className={merge("p-3", classNames?.calendar)} style={styles?.calendar}>
               <Calendar
                 value={val}
                 onChange={(d) => {
@@ -182,7 +188,7 @@ const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
               />
             </div>
             <div
-              className={cx(
+              className={merge(
                 "flex flex-col border-default-200 max-sm:border-t sm:border-s",
                 classNames?.time,
               )}
@@ -217,7 +223,7 @@ const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
                 minuteStep={minuteStep}
               />
               <div
-                className={cx(
+                className={merge(
                   "mt-auto flex justify-end border-t border-default-200 p-2",
                   classNames?.actions,
                 )}
@@ -226,7 +232,7 @@ const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className={cx(
+                  className={merge(
                     "sb rounded-md bg-primary px-3 py-1 text-sm font-medium text-primary-foreground hover:opacity-90",
                     classNames?.confirm,
                   )}

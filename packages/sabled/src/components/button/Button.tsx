@@ -1,3 +1,4 @@
+import { cx, merge } from "../../utils/cx";
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useRef } from "react";
@@ -236,18 +237,18 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     };
 
     const inactive = disabled || loading;
-    const classes = [
-      "sb sb-button relative inline-flex items-center justify-center font-medium overflow-hidden",
-      inactive && "opacity-50 pointer-events-none",
-      fullWidth && "w-full",
-      !disableAnimation && "sb-press",
-      sizeClasses[size],
-      colorClasses[color][variant],
-      radiusClasses[radius],
+    const classes = merge(
+      cx(
+        "sb sb-button relative inline-flex items-center justify-center font-medium overflow-hidden",
+        inactive && "opacity-50 pointer-events-none",
+        fullWidth && "w-full",
+        !disableAnimation && "sb-press",
+        sizeClasses[size],
+        colorClasses[color][variant],
+        radiusClasses[radius],
+      ),
       className,
-    ]
-      .filter(Boolean)
-      .join(" ");
+    );
 
     const content = (
       <>
@@ -263,7 +264,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {/* Loading Spinner */}
         {loading && (
           <span
-            className={`${isIconOnly ? "" : "me-2"} ${classNames?.spinner ?? ""}`}
+            className={merge(`${isIconOnly ? "" : "me-2"}`, classNames?.spinner)}
             style={styles?.spinner}
             aria-hidden="true"
           >
@@ -274,7 +275,10 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {/* Start Content */}
         {!(isIconOnly && loading) && startContent && (
           <span
-            className={`${children ? "me-2" : ""} flex items-center ${classNames?.startContent ?? ""}`}
+            className={merge(
+              `${children ? "me-2" : ""} flex items-center`,
+              classNames?.startContent,
+            )}
             style={styles?.startContent}
           >
             {startContent}
@@ -287,7 +291,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {/* End Content */}
         {endContent && (
           <span
-            className={`${children ? "ms-2" : ""} flex items-center ${classNames?.endContent ?? ""}`}
+            className={merge(`${children ? "ms-2" : ""} flex items-center`, classNames?.endContent)}
             style={styles?.endContent}
           >
             {endContent}

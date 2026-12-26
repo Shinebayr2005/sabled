@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 
 export interface TruncateProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, "children"> {
   classNames?: Partial<Record<"base" | "text" | "suffix" | "tooltip", string>>;
@@ -45,18 +45,18 @@ const Truncate = forwardRef<HTMLSpanElement, TruncateProps>(
         <span
           ref={ref}
           title={title}
-          className={cx("sb inline-flex max-w-full min-w-0", className, classNames?.base)}
+          className={merge("sb inline-flex max-w-full min-w-0", className, classNames?.base)}
           style={{ ...style, ...styles?.base }}
           {...props}
         >
           <span
-            className={cx("overflow-hidden text-ellipsis whitespace-pre", classNames?.text)}
+            className={merge("overflow-hidden text-ellipsis whitespace-pre", classNames?.text)}
             style={styles?.text}
           >
             {children.slice(0, -endChars)}
           </span>
           <span
-            className={cx("shrink-0 whitespace-pre", classNames?.suffix)}
+            className={merge("shrink-0 whitespace-pre", classNames?.suffix)}
             style={styles?.suffix}
           >
             {children.slice(-endChars)}
@@ -69,7 +69,7 @@ const Truncate = forwardRef<HTMLSpanElement, TruncateProps>(
         <span
           ref={ref}
           title={title}
-          className={cx("sb block max-w-full truncate", className, classNames?.base)}
+          className={merge("sb block max-w-full truncate", className, classNames?.base)}
           style={{ direction: "rtl", textAlign: "left", ...style, ...styles?.base }}
           {...props}
         >
@@ -82,9 +82,8 @@ const Truncate = forwardRef<HTMLSpanElement, TruncateProps>(
       <span
         ref={ref}
         title={title}
-        className={cx(
-          "sb max-w-full",
-          lines > 1 ? "block overflow-hidden" : "block truncate",
+        className={merge(
+          cx("sb max-w-full", lines > 1 ? "block overflow-hidden" : "block truncate"),
           className,
           classNames?.tooltip,
         )}

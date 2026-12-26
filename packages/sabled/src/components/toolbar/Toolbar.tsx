@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 
 export interface ToolbarProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Required name, e.g. "Text formatting". */
@@ -47,11 +47,13 @@ const Toolbar = forwardRef<HTMLDivElement, ToolbarProps>(
         ref={box}
         role="toolbar"
         aria-orientation={orientation}
-        className={cx(
-          "sb flex gap-1",
-          orientation === "vertical"
-            ? "flex flex-col items-stretch"
-            : "inline-flex flex-wrap items-center",
+        className={merge(
+          cx(
+            "sb flex gap-1",
+            orientation === "vertical"
+              ? "flex flex-col items-stretch"
+              : "inline-flex flex-wrap items-center",
+          ),
           className,
         )}
         onFocus={(e) => {
@@ -100,9 +102,11 @@ export const ToolbarSeparator = ({ className }: { className?: string }) => {
     <span
       role="separator"
       aria-orientation={horizontal ? "horizontal" : "vertical"}
-      className={cx(
-        "shrink-0 bg-default-200",
-        horizontal ? "mx-1 my-1 h-px self-stretch" : "mx-1 h-5 w-px self-center",
+      className={merge(
+        cx(
+          "shrink-0 bg-default-200",
+          horizontal ? "mx-1 my-1 h-px self-stretch" : "mx-1 h-5 w-px self-center",
+        ),
         className,
       )}
     />

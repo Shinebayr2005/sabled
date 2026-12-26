@@ -3,7 +3,7 @@ import "../../styles/base.css";
 import "../field-base/styles.css";
 import "./styles.css";
 import React, { forwardRef, useId, useImperativeHandle, useRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { FormValue } from "../../utils/FormValue";
 import { useFieldError } from "../form/context";
 import { useControllable } from "../../hooks/useControllable";
@@ -137,7 +137,7 @@ const PinInput = forwardRef<HTMLDivElement, PinInputProps>(
         labelId={`${id}-l`}
         helperId={`${id}-h`}
         fullWidth={false}
-        className={cx("min-w-0 max-w-full", className)}
+        className={merge("min-w-0 max-w-full", className)}
         classNames={classNames}
         styles={styles}
       >
@@ -145,7 +145,7 @@ const PinInput = forwardRef<HTMLDivElement, PinInputProps>(
           ref={root}
           role="group"
           aria-labelledby={label ? `${id}-l` : undefined}
-          className={cx("flex items-center gap-2", classNames?.group)}
+          className={merge("flex items-center gap-2", classNames?.group)}
           {...props}
           aria-describedby={describedBy(
             props["aria-describedby"],
@@ -158,7 +158,7 @@ const PinInput = forwardRef<HTMLDivElement, PinInputProps>(
               {groupSize && i > 0 && i % groupSize === 0 && (
                 <span
                   aria-hidden
-                  className={cx("text-default-400", classNames?.separator)}
+                  className={merge("text-default-400", classNames?.separator)}
                   style={styles?.separator}
                 >
                   –
@@ -213,12 +213,14 @@ const PinInput = forwardRef<HTMLDivElement, PinInputProps>(
                     focus(length - 1);
                   }
                 }}
-                className={cx(
-                  "sb min-w-0 text-center font-semibold tabular-nums transition-[background-color,border-color,box-shadow,scale] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] outline-none focus:scale-[1.06] motion-reduce:focus:scale-100 placeholder:text-default-300 disabled:cursor-not-allowed disabled:opacity-50",
-                  box[size],
-                  fieldClasses(tone, variant, !!c),
-                  variant !== "underlined" && fieldRadius[radius],
-                  "sb-field-focus",
+                className={merge(
+                  cx(
+                    "sb min-w-0 text-center font-semibold tabular-nums transition-[background-color,border-color,box-shadow,scale] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] outline-none focus:scale-[1.06] motion-reduce:focus:scale-100 placeholder:text-default-300 disabled:cursor-not-allowed disabled:opacity-50",
+                    box[size],
+                    fieldClasses(tone, variant, !!c),
+                    variant !== "underlined" && fieldRadius[radius],
+                    "sb-field-focus",
+                  ),
                   classNames?.input,
                 )}
                 style={styles?.input}

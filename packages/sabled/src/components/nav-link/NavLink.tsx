@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useId, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import Collapse from "../collapse/Collapse";
 import { Icon } from "../../utils/icons";
 
@@ -93,51 +93,54 @@ const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(
     const open = openProp ?? inner;
     const id = useId();
     const nested = children != null && children !== false;
-    const row = cx(
-      "sb group flex w-full items-center gap-3 rounded-lg py-2 text-start text-sm transition-[padding,background-color,color,scale] duration-200 outline-none active:scale-[0.985] motion-reduce:active:scale-100 focus-visible:ring-2 focus-visible:ring-focus",
-      active
-        ? variant === "filled"
-          ? filled[color]
-          : variant === "subtle"
-            ? "font-semibold text-foreground"
-            : light[color]
-        : "text-default-700 hover:bg-default-100 hover:text-foreground",
-      // compact keeps the icon left-aligned but pads it to the middle, so a
-      // collapsing sidebar glides it there instead of snapping
-      // a Sidebar sets --sb-navlink-ps so open and collapsed share one column
-      compact
-        ? "overflow-hidden ps-[var(--sb-navlink-ps,calc(50%-9px))] pe-0"
-        : "ps-[var(--sb-navlink-ps,0.75rem)] pe-3",
-      active && "font-medium",
-      disabled && "pointer-events-none opacity-50",
+    const row = merge(
+      cx(
+        "sb group flex w-full items-center gap-3 rounded-lg py-2 text-start text-sm transition-[padding,background-color,color,scale] duration-200 outline-none active:scale-[0.985] motion-reduce:active:scale-100 focus-visible:ring-2 focus-visible:ring-focus",
+        active
+          ? variant === "filled"
+            ? filled[color]
+            : variant === "subtle"
+              ? "font-semibold text-foreground"
+              : light[color]
+          : "text-default-700 hover:bg-default-100 hover:text-foreground",
+        compact
+          ? "overflow-hidden ps-[var(--sb-navlink-ps,calc(50%-9px))] pe-0"
+          : "ps-[var(--sb-navlink-ps,0.75rem)] pe-3",
+        active && "font-medium",
+        disabled && "pointer-events-none opacity-50",
+      ),
       className,
     );
     const inside = (
       <>
         {icon && (
           <span
-            className={cx("flex shrink-0 [&>svg]:size-[18px]", classNames?.icon)}
+            className={merge("flex shrink-0 [&>svg]:size-[18px]", classNames?.icon)}
             style={styles?.icon}
           >
             {icon}
           </span>
         )}
         <span
-          className={cx(
-            "flex min-w-0 flex-1 flex-col transition-opacity duration-150",
-            compact && "opacity-0",
+          className={merge(
+            cx(
+              "flex min-w-0 flex-1 flex-col transition-opacity duration-150",
+              compact && "opacity-0",
+            ),
             classNames?.content,
           )}
           style={styles?.content}
         >
-          <span className={cx("truncate", classNames?.label)} style={styles?.label}>
+          <span className={merge("truncate", classNames?.label)} style={styles?.label}>
             {label}
           </span>
           {description && (
             <span
-              className={cx(
-                "truncate text-xs",
-                active && variant === "filled" ? "opacity-80" : "text-default-600",
+              className={merge(
+                cx(
+                  "truncate text-xs",
+                  active && variant === "filled" ? "opacity-80" : "text-default-600",
+                ),
                 classNames?.description,
               )}
               style={styles?.description}
@@ -171,14 +174,14 @@ const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(
               setInner(!open);
               onOpenChange?.(!open);
             }}
-            className={cx(row, classNames?.toggle)}
+            className={merge(cx(row), classNames?.toggle)}
             style={styles?.toggle}
           >
             {inside}
           </button>
           <Collapse open={!!open} id={id} keepMounted={false}>
             <div
-              className={cx(
+              className={merge(
                 "ms-5 mt-0.5 flex flex-col gap-0.5 border-s border-default-200 ps-2",
                 classNames?.children,
               )}

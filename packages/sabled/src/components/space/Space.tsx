@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { alignValue, space, type FlexAlign, type Space as SpaceValue } from "../../utils/layout";
 
 export interface SpaceProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -44,10 +44,12 @@ const Space = forwardRef<HTMLDivElement, SpaceProps>(
     return (
       <div
         ref={ref}
-        className={cx(
-          "sb",
-          vertical ? "flex flex-col" : "inline-flex flex-row",
-          !vertical && wrap && "flex-wrap",
+        className={merge(
+          cx(
+            "sb",
+            vertical ? "flex flex-col" : "inline-flex flex-row",
+            !vertical && wrap && "flex-wrap",
+          ),
           className,
           classNames?.base,
         )}
@@ -64,7 +66,7 @@ const Space = forwardRef<HTMLDivElement, SpaceProps>(
             {i > 0 && split != null && (
               <span
                 aria-hidden
-                className={cx("text-default-400", classNames?.separator)}
+                className={merge("text-default-400", classNames?.separator)}
                 style={styles?.separator}
               >
                 {split}

@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import NavLink from "../nav-link/NavLink";
 
@@ -120,7 +120,7 @@ const Menu = forwardRef<HTMLElement, MenuProps>(
           >
             {nested && !collapsed ? (
               <ul
-                className={cx("m-0 flex list-none flex-col gap-0.5 p-0", classNames?.list)}
+                className={merge("m-0 flex list-none flex-col gap-0.5 p-0", classNames?.list)}
                 style={styles?.list}
               >
                 {it.children!.map((c) => item(c, depth + 1))}
@@ -134,12 +134,16 @@ const Menu = forwardRef<HTMLElement, MenuProps>(
       <nav
         ref={ref}
         aria-label={ariaLabel}
-        className={cx("sb text-sm", collapsed ? "w-14" : "w-full", className, classNames?.base)}
+        className={merge(
+          cx("sb text-sm", collapsed ? "w-14" : "w-full"),
+          className,
+          classNames?.base,
+        )}
         {...props}
         style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         <ul
-          className={cx("m-0 flex list-none flex-col gap-0.5 p-0", classNames?.list)}
+          className={merge("m-0 flex list-none flex-col gap-0.5 p-0", classNames?.list)}
           style={styles?.list}
         >
           {items.map((e, i) => {
@@ -148,7 +152,7 @@ const Menu = forwardRef<HTMLElement, MenuProps>(
                 <li
                   key={e.key ?? `d${i}`}
                   aria-hidden
-                  className={cx("my-2 border-t border-default-200", classNames?.divider)}
+                  className={merge("my-2 border-t border-default-200", classNames?.divider)}
                   style={styles?.divider}
                 />
               );
@@ -156,19 +160,19 @@ const Menu = forwardRef<HTMLElement, MenuProps>(
               return (
                 <li
                   key={e.key}
-                  className={cx(i > 0 && "mt-3", classNames?.item)}
+                  className={merge(cx(i > 0 && "mt-3"), classNames?.item)}
                   style={styles?.item}
                 >
                   {collapsed ? (
                     <div
                       role="presentation"
-                      className={cx("mx-3 my-2 border-t border-default-200", classNames?.title)}
+                      className={merge("mx-3 my-2 border-t border-default-200", classNames?.title)}
                       style={styles?.title}
                     />
                   ) : (
                     <div
                       id={`menu-g-${e.key}`}
-                      className={cx(
+                      className={merge(
                         "px-3 pb-1 text-xs font-semibold tracking-wide text-default-600 uppercase",
                         classNames?.group,
                       )}
@@ -179,7 +183,7 @@ const Menu = forwardRef<HTMLElement, MenuProps>(
                   )}
                   <ul
                     aria-labelledby={collapsed ? undefined : `menu-g-${e.key}`}
-                    className={cx("m-0 flex list-none flex-col gap-0.5 p-0", classNames?.list)}
+                    className={merge("m-0 flex list-none flex-col gap-0.5 p-0", classNames?.list)}
                     style={styles?.list}
                   >
                     {e.items.map((it) => item(it, 0))}

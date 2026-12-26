@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 
 type Color = "warning" | "primary" | "secondary" | "success" | "danger";
 
@@ -78,9 +78,8 @@ const Highlight = forwardRef<HTMLSpanElement, HighlightProps>(
         p.match ? (
           <mark
             key={i}
-            className={cx(
-              "rounded-sm px-0.5 text-inherit",
-              marks[color],
+            className={merge(
+              cx("rounded-sm px-0.5 text-inherit", marks[color]),
               markClassName,
               classNames?.mark,
             )}

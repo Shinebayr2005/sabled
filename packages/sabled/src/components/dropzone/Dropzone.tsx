@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useId, useImperativeHandle, useRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { useLatest } from "../../hooks/useLatest";
 import Portal from "../../utils/Portal";
 
@@ -180,12 +180,14 @@ const Dropzone = forwardRef<HTMLDivElement, DropzoneProps>(
             setPage(false);
             take.current(Array.from(e.dataTransfer.files));
           }}
-          className={cx(
-            "sb relative flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-6 py-10 text-center text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
-            over
-              ? "border-primary bg-primary/10"
-              : "border-default-300 hover:border-default-400 hover:bg-default-50",
-            off && "pointer-events-none opacity-60",
+          className={merge(
+            cx(
+              "sb relative flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-6 py-10 text-center text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+              over
+                ? "border-primary bg-primary/10"
+                : "border-default-300 hover:border-default-400 hover:bg-default-50",
+              off && "pointer-events-none opacity-60",
+            ),
             className,
             classNames?.base,
           )}
@@ -207,20 +209,20 @@ const Dropzone = forwardRef<HTMLDivElement, DropzoneProps>(
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   aria-hidden
-                  className={cx("text-default-500", classNames?.icon)}
+                  className={merge("text-default-500", classNames?.icon)}
                   style={styles?.icon}
                 >
                   <path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
                 </svg>
                 <span
-                  className={cx("font-medium text-foreground", classNames?.title)}
+                  className={merge("font-medium text-foreground", classNames?.title)}
                   style={styles?.title}
                 >
                   Drop files here or click to choose
                 </span>
                 {(accept || maxSize) && (
                   <span
-                    className={cx("text-default-600", classNames?.description)}
+                    className={merge("text-default-600", classNames?.description)}
                     style={styles?.description}
                   >
                     {[accept, maxSize && `up to ${Math.round(maxSize / 1048576) || "<1"} MB`]
@@ -234,7 +236,7 @@ const Dropzone = forwardRef<HTMLDivElement, DropzoneProps>(
           {loading && (
             <span
               aria-hidden
-              className={cx(
+              className={merge(
                 "absolute inset-0 rounded-xl ring-2 ring-primary/40 motion-safe:animate-pulse",
                 classNames?.overlay,
               )}
@@ -260,14 +262,14 @@ const Dropzone = forwardRef<HTMLDivElement, DropzoneProps>(
           <Portal>
             <div
               aria-hidden
-              className={cx(
+              className={merge(
                 "sb fixed inset-0 z-[60] flex items-center justify-center bg-background/80 p-6 backdrop-blur-sm",
                 classNames?.backdrop,
               )}
               style={styles?.backdrop}
             >
               <div
-                className={cx(
+                className={merge(
                   "flex h-full w-full items-center justify-center rounded-2xl border-2 border-dashed border-primary bg-primary/10 text-lg font-semibold text-foreground",
                   classNames?.panel,
                 )}

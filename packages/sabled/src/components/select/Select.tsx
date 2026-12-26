@@ -1,3 +1,4 @@
+import { merge } from "../../utils/cx";
 import { describedBy } from "../../utils/describedBy";
 import "../../styles/base.css";
 import "../field-base/styles.css";
@@ -479,7 +480,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
 
   return (
     <div
-      className={`sb relative ${fullWidth ? "w-full" : ""} ${classNames?.base ?? ""}`}
+      className={merge(`sb relative ${fullWidth ? "w-full" : ""}`, classNames?.base)}
       style={styles?.base}
       ref={selectRef}
     >
@@ -488,7 +489,10 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
         // named through aria-labelledby instead.
         <span
           id={labelId}
-          className={`block ${labelSize[size]} font-medium mb-1.5 ${labelColor} ${classNames?.label ?? ""}`}
+          className={merge(
+            `block ${labelSize[size]} font-medium mb-1.5 ${labelColor}`,
+            classNames?.label,
+          )}
           style={styles?.label}
         >
           {label}
@@ -504,8 +508,8 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
           inline input when searchable (comboProps); a click only opens and focuses */}
       {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
       <div
-        className={`
-          ${sizeClasses[size]}
+        className={merge(
+          `${sizeClasses[size]}
           ${searchable ? "cursor-text" : ""}
           ${fieldClasses(error ? "danger" : color, variant, focused || isOpen)}
           sb-field-focus ${variant === "underlined" ? "rounded-none" : "rounded-md"}
@@ -513,10 +517,10 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
           ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}
           ${fullWidth ? "w-full" : ""}
           flex items-center justify-between
-          outline-none
-          ${className}
-          ${classNames?.trigger ?? ""}
-        `}
+          outline-none`,
+          className,
+          classNames?.trigger,
+        )}
         style={{ ...getSelectStyles(), ...styles?.trigger }}
         onClick={handleToggle}
         onFocus={() => setFocused(true)}
@@ -525,7 +529,10 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
         {...(searchable ? {} : { ...comboProps, tabIndex: disabled ? -1 : 0 })}
       >
         <span
-          className={`flex-1 truncate ${displayValue ? "text-default-900" : "text-default-600"} ${classNames?.value ?? ""}`}
+          className={merge(
+            `flex-1 truncate ${displayValue ? "text-default-900" : "text-default-600"}`,
+            classNames?.value,
+          )}
           style={styles?.value}
         >
           {loading ? (
@@ -648,7 +655,11 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
             data-state={presence.state}
             inert={inert(!isOpen)}
             data-side={side}
-            className={`sb sb-float z-[1050] flex flex-col bg-content1 border border-default-200 rounded-lg shadow-xl overflow-hidden ${dropdownClassName} ${classNames?.listbox ?? ""}`}
+            className={merge(
+              "sb sb-float z-[1050] flex flex-col bg-content1 border border-default-200 rounded-lg shadow-xl overflow-hidden",
+              dropdownClassName,
+              classNames?.listbox,
+            )}
             style={{ ...getDropdownStyles(), ...styles?.listbox }}
             id={listboxId}
             role="listbox"
@@ -691,8 +702,8 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
                       id={optionId(index)}
                       {...rows.position(index)}
                       data-active={isHighlighted || undefined}
-                      className={`
-                      sb-press relative px-4 py-3 cursor-pointer flex items-start gap-3 group
+                      className={merge(
+                        `sb-press relative px-4 py-3 cursor-pointer flex items-start gap-3 group
                       ${
                         option.disabled
                           ? "opacity-50 cursor-not-allowed"
@@ -700,9 +711,9 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
                       }
                       ${isSelected ? "bg-primary-50 text-primary-700" : "text-default-900"}
                       ${isHighlighted ? "bg-default-100" : ""}
-                      ${isSelected ? "border-s-4 border-primary-500" : "border-s-4 border-transparent"}
-                      ${classNames?.option ?? ""}
-                    `}
+                      ${isSelected ? "border-s-4 border-primary-500" : "border-s-4 border-transparent"}`,
+                        classNames?.option,
+                      )}
                       style={styles?.option}
                       onClick={() => !option.disabled && handleSelect(option.value)}
                       // keep focus (and the caret) in the field
@@ -788,7 +799,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
       {helper && (
         <p
           id={helperId}
-          className={`sb mt-1 text-sm ${helperColor} ${classNames?.helper ?? ""}`}
+          className={merge(`sb mt-1 text-sm ${helperColor}`, classNames?.helper)}
           style={styles?.helper}
         >
           {helper}

@@ -1,3 +1,4 @@
+import { merge } from "../../utils/cx";
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useState } from "react";
@@ -111,7 +112,8 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
   return (
     <div
       ref={ref}
-      className={`sb 
+      className={merge(
+        `sb
         relative inline-flex items-center justify-center
         font-medium select-none overflow-hidden
         ${sizeClasses[size]}
@@ -120,10 +122,10 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
         ${isBordered ? `ring-2 ring-offset-2 ${ringClasses[color]}` : ""}
         ${onClick && !isDisabled ? "cursor-pointer sb-press sb-press-sm" : ""}
         ${isDisabled ? "opacity-50 cursor-not-allowed" : ""}
-        transition-transform duration-200 ease-out
-        ${className}
-        ${classNames?.base ?? ""}
-      `
+        transition-transform duration-200 ease-out`,
+        className,
+        classNames?.base,
+      )
         .replace(/\s+/g, " ")
         .trim()}
       style={styles?.base}
@@ -149,7 +151,7 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
         <img
           src={src}
           alt={alt}
-          className={`w-full h-full object-cover ${radiusClasses[radius]} ${classNames?.img ?? ""}`}
+          className={merge(`w-full h-full object-cover ${radiusClasses[radius]}`, classNames?.img)}
           onError={handleImageError}
           {...imgProps}
           style={styles?.img ? { ...imgProps?.style, ...styles?.img } : imgProps?.style}
@@ -162,7 +164,7 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
             (name && (
               <span
                 aria-hidden
-                className={`font-semibold ${classNames?.fallback ?? ""}`}
+                className={merge("font-semibold", classNames?.fallback)}
                 style={styles?.fallback}
               >
                 {getInitials(name)}

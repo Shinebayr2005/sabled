@@ -1,3 +1,4 @@
+import { merge } from "../../utils/cx";
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useState, useId } from "react";
@@ -136,7 +137,7 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGro
     <RadioGroupContext.Provider value={contextValue}>
       <div
         ref={ref}
-        className={`sb w-full ${className} ${classNames?.base ?? ""}`}
+        className={merge("sb w-full", className, classNames?.base)}
         style={styles?.base}
       >
         {/* Group Label */}
@@ -145,9 +146,10 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGro
             {/* Not a <label>: a group has no single control to point at */}
             <span
               id={`${groupName}-label`}
-              className={`block text-sm font-semibold transition-colors duration-200 ${
-                isInvalid ? "text-danger-600" : "text-default-800"
-              } ${classNames?.label ?? ""}`}
+              className={merge(
+                `block text-sm font-semibold transition-colors duration-200 ${isInvalid ? "text-danger-600" : "text-default-800"}`,
+                classNames?.label,
+              )}
               style={styles?.label}
             >
               {label}
@@ -160,7 +162,10 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGro
             {description && (
               <p
                 id={`${groupName}-description`}
-                className={`sb text-xs text-default-600 mt-1 leading-relaxed ${classNames?.description ?? ""}`}
+                className={merge(
+                  "sb text-xs text-default-600 mt-1 leading-relaxed",
+                  classNames?.description,
+                )}
                 style={styles?.description}
               >
                 {description}
@@ -171,11 +176,11 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGro
 
         {/* Radio Options */}
         <div
-          className={`
-    ${orientationClasses[orientation]} 
-    ${orientation === "vertical" ? variantSpacing[variant] : "gap-4"}
-    ${classNames?.wrapper ?? ""}
-  `}
+          className={merge(
+            `${orientationClasses[orientation]}
+    ${orientation === "vertical" ? variantSpacing[variant] : "gap-4"}`,
+            classNames?.wrapper,
+          )}
           style={styles?.wrapper}
           role="radiogroup"
           aria-labelledby={label ? `${groupName}-label` : undefined}
@@ -210,7 +215,10 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGro
         {isInvalid && errorMessage && (
           <p
             id={`${groupName}-error`}
-            className={`sb mt-3 text-xs text-danger-600 transition-colors duration-200 flex items-center gap-1 ${classNames?.errorMessage ?? ""}`}
+            className={merge(
+              "sb mt-3 text-xs text-danger-600 transition-colors duration-200 flex items-center gap-1",
+              classNames?.errorMessage,
+            )}
             style={styles?.errorMessage}
           >
             <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">

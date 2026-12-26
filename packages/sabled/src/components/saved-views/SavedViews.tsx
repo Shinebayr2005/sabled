@@ -1,4 +1,4 @@
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import "../../styles/base.css";
 import "../business/styles.css";
 import React, { useState } from "react";
@@ -37,7 +37,7 @@ export function SavedViews({
   const key = name.trim();
   return (
     <div
-      className={cx("sb sb-business " + (className ?? ""), classNames?.base)}
+      className={merge(cx("sb sb-business " + (className ?? "")), classNames?.base)}
       style={styles?.base}
     >
       <div

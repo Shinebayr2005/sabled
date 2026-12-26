@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { useLatest } from "../../hooks/useLatest";
 
 export interface AnchorItem {
@@ -114,7 +114,7 @@ const Anchor = forwardRef<HTMLElement, AnchorProps>(
     };
 
     const list = (its: AnchorItem[], depth: number): React.ReactNode => (
-      <ul className={cx("m-0 list-none p-0", classNames?.list)} style={styles?.list}>
+      <ul className={merge("m-0 list-none p-0", classNames?.list)} style={styles?.list}>
         {its.map((it) => {
           const on = it.href === active;
           return (
@@ -123,14 +123,16 @@ const Anchor = forwardRef<HTMLElement, AnchorProps>(
                 href={it.href}
                 aria-current={on ? "location" : undefined}
                 onClick={(e) => go(e, it.href)}
-                className={cx(
-                  "-ms-px block border-s-2 py-1 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset",
-                  depth ? "ps-6" : "ps-3",
-                  on
-                    ? color === "primary"
-                      ? "border-primary font-medium text-primary-700"
-                      : "border-foreground font-medium text-foreground"
-                    : "border-transparent text-default-600 hover:text-foreground",
+                className={merge(
+                  cx(
+                    "-ms-px block border-s-2 py-1 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset",
+                    depth ? "ps-6" : "ps-3",
+                    on
+                      ? color === "primary"
+                        ? "border-primary font-medium text-primary-700"
+                        : "border-foreground font-medium text-foreground"
+                      : "border-transparent text-default-600 hover:text-foreground",
+                  ),
                   classNames?.link,
                 )}
                 style={styles?.link}
@@ -147,7 +149,7 @@ const Anchor = forwardRef<HTMLElement, AnchorProps>(
       <nav
         ref={ref}
         aria-label={ariaLabel}
-        className={cx("sb border-s border-default-200", className, classNames?.base)}
+        className={merge("sb border-s border-default-200", className, classNames?.base)}
         {...props}
         style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >

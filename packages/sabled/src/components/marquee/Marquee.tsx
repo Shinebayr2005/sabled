@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 
 export interface MarqueeProps extends React.HTMLAttributes<HTMLDivElement> {
   classNames?: Partial<Record<"base" | "track", string>>;
@@ -49,11 +49,13 @@ const Marquee = forwardRef<HTMLDivElement, MarqueeProps>(
   ) => (
     <div
       ref={ref}
-      className={cx(
-        "sb sb-marquee flex overflow-hidden",
-        vertical ? "flex-col" : "flex-row",
-        pauseOnHover && "sb-marquee-pause",
-        fade && (vertical ? "sb-marquee-fade-y" : "sb-marquee-fade-x"),
+      className={merge(
+        cx(
+          "sb sb-marquee flex overflow-hidden",
+          vertical ? "flex-col" : "flex-row",
+          pauseOnHover && "sb-marquee-pause",
+          fade && (vertical ? "sb-marquee-fade-y" : "sb-marquee-fade-x"),
+        ),
         className,
         classNames?.base,
       )}
@@ -72,10 +74,12 @@ const Marquee = forwardRef<HTMLDivElement, MarqueeProps>(
         <div
           key={i}
           aria-hidden={i > 0 || undefined}
-          className={cx(
-            "sb-marquee-track flex shrink-0 justify-around",
-            vertical ? "flex-col sb-marquee-y" : "flex-row sb-marquee-x",
-            reverse && "sb-marquee-reverse",
+          className={merge(
+            cx(
+              "sb-marquee-track flex shrink-0 justify-around",
+              vertical ? "flex-col sb-marquee-y" : "flex-row sb-marquee-x",
+              reverse && "sb-marquee-reverse",
+            ),
             classNames?.track,
           )}
           style={{ gap, ...styles?.track }}

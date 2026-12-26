@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 
 export type UploadStatus = "uploading" | "done" | "error";
@@ -319,7 +319,7 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
   return (
     <div
       ref={ref}
-      className={cx("sb flex w-full flex-col gap-3", className, classNames?.base)}
+      className={merge("sb flex w-full flex-col gap-3", className, classNames?.base)}
       style={styles?.base}
     >
       <input
@@ -344,13 +344,15 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
             onClick={browse}
             disabled={isDisabled}
             aria-describedby={description ? hintId : undefined}
-            className={cx(
-              "sb sb-press group flex w-full flex-col items-center gap-2 rounded-xl border-2 border-dashed px-6 py-8 text-center [--sb-press:0.99]",
-              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
-              dragging
-                ? "scale-[1.015] border-primary bg-primary-50"
-                : "border-default-300 hover:border-default-400 hover:bg-default-50",
-              isDisabled && "cursor-not-allowed opacity-50",
+            className={merge(
+              cx(
+                "sb sb-press group flex w-full flex-col items-center gap-2 rounded-xl border-2 border-dashed px-6 py-8 text-center [--sb-press:0.99]",
+                "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+                dragging
+                  ? "scale-[1.015] border-primary bg-primary-50"
+                  : "border-default-300 hover:border-default-400 hover:bg-default-50",
+                isDisabled && "cursor-not-allowed opacity-50",
+              ),
               classNames?.trigger,
             )}
             style={styles?.trigger}
@@ -386,11 +388,13 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
             onClick={browse}
             disabled={isDisabled}
             aria-describedby={description ? hintId : undefined}
-            className={cx(
-              "sb sb-press inline-flex h-9 items-center gap-2 rounded-lg border-2 border-default-200 px-3 text-small font-medium text-foreground hover:bg-default-100",
-              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
-              dragging && "border-primary bg-primary-50",
-              isDisabled && "cursor-not-allowed opacity-50",
+            className={merge(
+              cx(
+                "sb sb-press inline-flex h-9 items-center gap-2 rounded-lg border-2 border-default-200 px-3 text-small font-medium text-foreground hover:bg-default-100",
+                "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+                dragging && "border-primary bg-primary-50",
+                isDisabled && "cursor-not-allowed opacity-50",
+              ),
               classNames?.trigger,
             )}
             style={styles?.trigger}
@@ -404,7 +408,7 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
 
       {!hideList && files.length > 0 && (
         <ul
-          className={cx("m-0 flex list-none flex-col gap-2 p-0", classNames?.list)}
+          className={merge("m-0 flex list-none flex-col gap-2 p-0", classNames?.list)}
           style={styles?.list}
         >
           {files.map((f) => {
@@ -413,9 +417,11 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
             return (
               <li
                 key={f.id}
-                className={cx(
-                  "flex items-center gap-3 rounded-lg border px-3 py-2 text-small",
-                  failed ? "border-danger-200 bg-danger-50" : "border-default-200 bg-content1",
+                className={merge(
+                  cx(
+                    "flex items-center gap-3 rounded-lg border px-3 py-2 text-small",
+                    failed ? "border-danger-200 bg-danger-50" : "border-default-200 bg-content1",
+                  ),
                   classNames?.item,
                 )}
                 style={styles?.item}

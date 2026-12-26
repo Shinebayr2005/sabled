@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useMemo, useRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 
 export interface TreeNode {
@@ -346,7 +346,7 @@ const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
       aria-labelledby={ariaLabelledby}
       aria-multiselectable={selectionMode === "multiple" || undefined}
       data-ready={ready || undefined}
-      className={cx("sb sb-tree flex flex-col text-small", className, classNames?.base)}
+      className={merge("sb sb-tree flex flex-col text-small", className, classNames?.base)}
       style={styles?.base}
     >
       {drawn.map((row) => {
@@ -409,13 +409,15 @@ const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
               paddingInlineStart: `${(level - 1) * 1.25 + 0.25}rem`,
               ...styles?.item,
             }}
-            className={cx(
-              "sb-tree-row flex cursor-pointer select-none items-center gap-1.5 rounded-md pe-2 outline-none",
-              "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus",
-              isSelected
-                ? "bg-primary/10 text-primary-700"
-                : "text-foreground hover:bg-default-100",
-              !!node.disabled && "cursor-not-allowed opacity-50 hover:bg-transparent",
+            className={merge(
+              cx(
+                "sb-tree-row flex cursor-pointer select-none items-center gap-1.5 rounded-md pe-2 outline-none",
+                "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus",
+                isSelected
+                  ? "bg-primary/10 text-primary-700"
+                  : "text-foreground hover:bg-default-100",
+                !!node.disabled && "cursor-not-allowed opacity-50 hover:bg-transparent",
+              ),
               classNames?.item,
             )}
           >
@@ -442,11 +444,13 @@ const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
                   setFocusKey(node.key);
                   if (!node.disabled) toggleCheck(node);
                 }}
-                className={cx(
-                  "flex size-4 shrink-0 items-center justify-center rounded border-2 transition-colors",
-                  state === false
-                    ? "border-default-400 bg-content1"
-                    : "border-primary bg-primary text-primary-foreground",
+                className={merge(
+                  cx(
+                    "flex size-4 shrink-0 items-center justify-center rounded border-2 transition-colors",
+                    state === false
+                      ? "border-default-400 bg-content1"
+                      : "border-primary bg-primary text-primary-foreground",
+                  ),
                   classNames?.checkbox,
                 )}
                 style={styles?.checkbox}
@@ -470,7 +474,7 @@ const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
                 {node.icon}
               </span>
             )}
-            <span className={cx("truncate", classNames?.label)} style={styles?.label}>
+            <span className={merge("truncate", classNames?.label)} style={styles?.label}>
               {node.label}
             </span>
           </div>

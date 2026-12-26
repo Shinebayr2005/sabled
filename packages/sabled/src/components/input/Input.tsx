@@ -1,10 +1,10 @@
+import { merge } from "../../utils/cx";
 import { describedBy } from "../../utils/describedBy";
 import "../../styles/base.css";
 import "../../styles/required.css";
 import "../../styles/shake.css";
 import "../field-base/styles.css";
 import "./styles.css";
-import { fullWidthClass } from "../../utils/cx";
 import React, { forwardRef, useId, useImperativeHandle, useRef, useState } from "react";
 import { useFieldError } from "../form/context";
 import { useNativeInvalid } from "../../utils/nativeInvalid";
@@ -224,13 +224,13 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 
     return (
       <div
-        className={`sb ${fullWidthClass(fullWidth, className, classNames?.base)} ${className} ${classNames?.base ?? ""}`}
+        className={merge(`sb ${fullWidth ? "w-full" : ""}`, className, classNames?.base)}
         style={styles?.base}
       >
         {label && (
           <label
             htmlFor={inputId}
-            className={`${labelClasses} ${classNames?.label ?? ""}`}
+            className={merge(labelClasses, classNames?.label)}
             style={styles?.label}
           >
             {label}
@@ -238,13 +238,16 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         )}
 
         <div
-          className={`relative flex items-center ${classNames?.inputWrapper ?? ""}`}
+          className={merge("relative flex items-center", classNames?.inputWrapper)}
           style={styles?.inputWrapper}
         >
           {startContent && (
             <div
               ref={startRef}
-              className={`absolute start-3 flex items-center justify-center ${sizeClasses[size].content} text-default-600 pointer-events-none z-10 ${classNames?.startContent ?? ""}`}
+              className={merge(
+                `absolute start-3 flex items-center justify-center ${sizeClasses[size].content} text-default-600 pointer-events-none z-10`,
+                classNames?.startContent,
+              )}
               style={styles?.startContent}
             >
               {startContent}
@@ -263,12 +266,13 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             disabled={isDisabled}
             readOnly={isReadOnly}
             required={isRequired}
-            className={`sb [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none
+            className={merge(
+              `sb [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none
             ${inputClasses}
             ${startContent ? sizeClasses[size].startPadding : sizeClasses[size].startEdge}
-            ${endContent || canClear || passwordToggle ? sizeClasses[size].endPadding : sizeClasses[size].endEdge}
-            ${classNames?.input ?? ""}
-          `
+            ${endContent || canClear || passwordToggle ? sizeClasses[size].endPadding : sizeClasses[size].endEdge}`,
+              classNames?.input,
+            )
               .replace(/\s+/g, " ")
               .trim()}
             {...props}
@@ -297,7 +301,10 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
                   type="button"
                   aria-label="Clear"
                   onClick={handleClear}
-                  className={`${action} ${sizeClasses[size].content} ${classNames?.clearButton ?? ""}`}
+                  className={merge(
+                    `${action} ${sizeClasses[size].content}`,
+                    classNames?.clearButton,
+                  )}
                   style={styles?.clearButton}
                 >
                   <svg
@@ -320,7 +327,10 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
                   aria-pressed={revealed}
                   aria-controls={inputId}
                   onClick={() => setRevealed((r) => !r)}
-                  className={`${action} ${sizeClasses[size].content} ${classNames?.passwordToggle ?? ""}`}
+                  className={merge(
+                    `${action} ${sizeClasses[size].content}`,
+                    classNames?.passwordToggle,
+                  )}
                   style={styles?.passwordToggle}
                 >
                   <svg
@@ -341,7 +351,10 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
               )}
               {endContent && (
                 <div
-                  className={`${sizeClasses[size].content} text-default-600 flex items-center justify-center ${classNames?.endContent ?? ""}`}
+                  className={merge(
+                    `${sizeClasses[size].content} text-default-600 flex items-center justify-center`,
+                    classNames?.endContent,
+                  )}
                   style={styles?.endContent}
                 >
                   {endContent}
@@ -355,14 +368,20 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           <div className={`flex justify-between gap-2 ${sizeClasses[size].description}`}>
             <div
               id={helperId}
-              className={`min-w-0 ${showError ? "text-danger-600" : "text-default-500"} ${classNames?.helper ?? ""}`}
+              className={merge(
+                `min-w-0 ${showError ? "text-danger-600" : "text-default-500"}`,
+                classNames?.helper,
+              )}
               style={styles?.helper}
             >
               {showError ? errorMessage : description}
             </div>
             {showCounter && (
               <div
-                className={`shrink-0 tabular-nums ${charCount >= maxLength ? "text-danger-600" : "text-default-500"} ${classNames?.counter ?? ""}`}
+                className={merge(
+                  `shrink-0 tabular-nums ${charCount >= maxLength ? "text-danger-600" : "text-default-500"}`,
+                  classNames?.counter,
+                )}
                 style={styles?.counter}
               >
                 {charCount}/{maxLength}

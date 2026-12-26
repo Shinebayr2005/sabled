@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useId } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
 import { useCheckboxGroup } from "../checkbox/context";
@@ -65,9 +65,11 @@ const CheckboxCard = forwardRef<HTMLInputElement, CheckboxCardProps>(
     const box = (
       <span
         aria-hidden
-        className={cx(
-          "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md border-2 transition-colors",
-          on ? indicatorOn[color] : "border-default-300 bg-content1",
+        className={merge(
+          cx(
+            "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md border-2 transition-colors",
+            on ? indicatorOn[color] : "border-default-300 bg-content1",
+          ),
           classNames?.indicator,
         )}
         style={styles?.indicator}
@@ -80,10 +82,8 @@ const CheckboxCard = forwardRef<HTMLInputElement, CheckboxCardProps>(
         htmlFor={id}
         data-checked={on || undefined}
         data-disabled={disabled || undefined}
-        className={cx(
-          cardBase,
-          on ? cardOn[color] : cardIdle,
-          disabled && "cursor-not-allowed opacity-50",
+        className={merge(
+          cx(cardBase, on ? cardOn[color] : cardIdle, disabled && "cursor-not-allowed opacity-50"),
           className,
           classNames?.base,
         )}
@@ -110,14 +110,14 @@ const CheckboxCard = forwardRef<HTMLInputElement, CheckboxCardProps>(
         {icon && <span className="flex shrink-0 items-start text-default-600">{icon}</span>}
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span
-            className={cx("font-medium text-foreground", classNames?.title)}
+            className={merge("font-medium text-foreground", classNames?.title)}
             style={styles?.title}
           >
             {title}
           </span>
           {description && (
             <span
-              className={cx("text-sm text-default-500", classNames?.description)}
+              className={merge("text-sm text-default-500", classNames?.description)}
               style={styles?.description}
             >
               {description}

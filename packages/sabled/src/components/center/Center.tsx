@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 
 export interface CenterProps extends React.HTMLAttributes<HTMLElement> {
   /** `inline-flex` in a `<span>`, to centre an icon or badge inside text. */
@@ -17,7 +17,10 @@ const Center = forwardRef<HTMLElement, CenterProps>(
     return (
       <Comp
         ref={ref}
-        className={cx("sb items-center justify-center", inline ? "inline-flex" : "flex", className)}
+        className={merge(
+          cx("sb items-center justify-center", inline ? "inline-flex" : "flex"),
+          className,
+        )}
         {...props}
       />
     );

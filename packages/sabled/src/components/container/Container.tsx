@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 
 export type ContainerSize = "sm" | "md" | "lg" | "xl" | "full";
 
@@ -26,10 +26,8 @@ const Container = forwardRef<HTMLElement, ContainerProps>(
   ({ size = "xl", padded = true, as: Comp = "div", className, ...props }, ref) => (
     <Comp
       ref={ref}
-      className={cx(
-        "sb mx-auto w-full",
-        maxWidth[size],
-        padded && "max-sm:px-4 sm:max-lg:px-6 lg:px-8",
+      className={merge(
+        cx("sb mx-auto w-full", maxWidth[size], padded && "max-sm:px-4 sm:max-lg:px-6 lg:px-8"),
         className,
       )}
       {...props}

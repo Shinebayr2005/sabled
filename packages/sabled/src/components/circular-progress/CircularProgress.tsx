@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { finite, fractionOf } from "../../utils/finite";
 
 export type Color = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
@@ -86,21 +86,27 @@ const CircularProgress = forwardRef<HTMLDivElement, CircularProgressProps>(
         aria-valuemax={indeterminate ? undefined : max}
         aria-valuenow={indeterminate ? undefined : now}
         aria-valuetext={indeterminate ? undefined : text}
-        className={cx("sb inline-flex flex-col items-center gap-1.5", className, classNames?.base)}
+        className={merge(
+          "sb inline-flex flex-col items-center gap-1.5",
+          className,
+          classNames?.base,
+        )}
         {...props}
         style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         <span
-          className={cx("relative inline-flex", classNames?.wrapper)}
+          className={merge("relative inline-flex", classNames?.wrapper)}
           style={{ width: size, height: size, ...styles?.wrapper }}
         >
           <svg
             width={size}
             height={size}
             viewBox={`0 0 ${size} ${size}`}
-            className={cx(
-              "-rotate-90",
-              indeterminate && "animate-spin motion-reduce:animate-[spin_3s_linear_infinite]",
+            className={merge(
+              cx(
+                "-rotate-90",
+                indeterminate && "animate-spin motion-reduce:animate-[spin_3s_linear_infinite]",
+              ),
               classNames?.svg,
             )}
             style={styles?.svg}
@@ -112,7 +118,7 @@ const CircularProgress = forwardRef<HTMLDivElement, CircularProgressProps>(
               r={r}
               fill="none"
               strokeWidth={t}
-              className={cx("stroke-default-200", classNames?.track)}
+              className={merge("stroke-default-200", classNames?.track)}
               style={styles?.track}
             />
             <circle
@@ -125,9 +131,11 @@ const CircularProgress = forwardRef<HTMLDivElement, CircularProgressProps>(
               stroke="currentColor"
               strokeDasharray={c}
               strokeDashoffset={indeterminate ? c * 0.75 : c * (1 - pct)}
-              className={cx(
-                "transition-[stroke-dashoffset] duration-500 motion-reduce:transition-none",
-                stroke[color],
+              className={merge(
+                cx(
+                  "transition-[stroke-dashoffset] duration-500 motion-reduce:transition-none",
+                  stroke[color],
+                ),
                 classNames?.fill,
               )}
               style={styles?.fill}
@@ -136,7 +144,7 @@ const CircularProgress = forwardRef<HTMLDivElement, CircularProgressProps>(
           {(children ?? (showValue && !indeterminate)) && (
             <span
               aria-hidden
-              className={cx(
+              className={merge(
                 "absolute inset-0 flex items-center justify-center font-semibold text-foreground tabular-nums",
                 classNames?.value,
               )}
@@ -147,7 +155,10 @@ const CircularProgress = forwardRef<HTMLDivElement, CircularProgressProps>(
           )}
         </span>
         {label && (
-          <span className={cx("text-sm text-default-600", classNames?.label)} style={styles?.label}>
+          <span
+            className={merge("text-sm text-default-600", classNames?.label)}
+            style={styles?.label}
+          >
             {label}
           </span>
         )}

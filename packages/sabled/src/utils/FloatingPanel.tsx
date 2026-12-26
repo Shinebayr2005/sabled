@@ -1,7 +1,7 @@
 import "../styles/float.css";
 import React, { forwardRef, useImperativeHandle, useRef } from "react";
 import Portal from "./Portal";
-import { cx } from "./cx";
+import { merge } from "./cx";
 import { useDismiss } from "../hooks/useDismiss";
 import { useFloating, type FloatingPlacement } from "../hooks/useFloating";
 import { usePresence } from "../hooks/usePresence";
@@ -64,7 +64,7 @@ export const FloatingPanel = forwardRef<HTMLDivElement, FloatingPanelProps>(
           data-state={presence.state}
           inert={inert(presence.state === "closed")}
           data-side={side}
-          className={cx(
+          className={merge(
             "sb sb-float z-[1000] overflow-hidden rounded-xl border border-default-200 bg-content1 text-small text-foreground shadow-large",
             className,
           )}

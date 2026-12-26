@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useId } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { finite, fractionOf } from "../../utils/finite";
 
 export interface MeterProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -91,19 +91,22 @@ const Meter = forwardRef<HTMLDivElement, MeterProps>(
     return (
       <div
         ref={ref}
-        className={cx("sb flex w-full flex-col gap-1.5", className, classNames?.base)}
+        className={merge("sb flex w-full flex-col gap-1.5", className, classNames?.base)}
         {...props}
         style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         {(label || showValue) && (
           <div
-            className={cx("flex items-baseline justify-between gap-3 text-sm", classNames?.header)}
+            className={merge(
+              "flex items-baseline justify-between gap-3 text-sm",
+              classNames?.header,
+            )}
             style={styles?.header}
           >
             {label && (
               <span
                 id={`${id}-l`}
-                className={cx("min-w-0 font-medium text-foreground", classNames?.label)}
+                className={merge("min-w-0 font-medium text-foreground", classNames?.label)}
                 style={styles?.label}
               >
                 {label}
@@ -111,7 +114,7 @@ const Meter = forwardRef<HTMLDivElement, MeterProps>(
             )}
             {showValue && (
               <span
-                className={cx("text-default-600 tabular-nums", classNames?.value)}
+                className={merge("text-default-600 tabular-nums", classNames?.value)}
                 style={styles?.value}
               >
                 {text}
@@ -127,17 +130,18 @@ const Meter = forwardRef<HTMLDivElement, MeterProps>(
           aria-valuemax={maxValue}
           aria-valuenow={value}
           aria-valuetext={typeof text === "string" ? text : undefined}
-          className={cx(
-            "w-full overflow-hidden rounded-full bg-default-200",
-            heights[size],
+          className={merge(
+            cx("w-full overflow-hidden rounded-full bg-default-200", heights[size]),
             classNames?.track,
           )}
           style={styles?.track}
         >
           <div
-            className={cx(
-              "h-full rounded-full transition-[width] duration-500 motion-reduce:transition-none",
-              fill[color ?? auto],
+            className={merge(
+              cx(
+                "h-full rounded-full transition-[width] duration-500 motion-reduce:transition-none",
+                fill[color ?? auto],
+              ),
               classNames?.fill,
             )}
             style={{ width: `${pct * 100}%`, ...styles?.fill }}

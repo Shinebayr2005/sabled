@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 
 type Color = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 
@@ -54,19 +54,21 @@ const Pill = forwardRef<HTMLSpanElement, PillProps>(
     <span
       ref={ref}
       aria-disabled={disabled || undefined}
-      className={cx(
-        "sb inline-flex max-w-full items-center rounded-full font-medium whitespace-nowrap",
-        tones[color],
-        sizes[size],
-        onRemove ? "pe-1" : ends[size],
-        disabled && "opacity-50",
+      className={merge(
+        cx(
+          "sb inline-flex max-w-full items-center rounded-full font-medium whitespace-nowrap",
+          tones[color],
+          sizes[size],
+          onRemove ? "pe-1" : ends[size],
+          disabled && "opacity-50",
+        ),
         className,
         classNames?.base,
       )}
       {...props}
       style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
     >
-      <span className={cx("truncate", classNames?.label)} style={styles?.label}>
+      <span className={merge("truncate", classNames?.label)} style={styles?.label}>
         {children}
       </span>
       {onRemove && (
@@ -77,7 +79,7 @@ const Pill = forwardRef<HTMLSpanElement, PillProps>(
             removeLabel ?? `Remove ${typeof children === "string" ? children : ""}`.trim()
           }
           onClick={onRemove}
-          className={cx(
+          className={merge(
             "sb sb-press sb-press-sm transition-colors inline-flex size-4 shrink-0 items-center justify-center rounded-full opacity-70 hover:bg-current/15 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-focus disabled:pointer-events-none",
             classNames?.closeButton,
           )}
@@ -114,7 +116,7 @@ export const PillGroup = forwardRef<HTMLDivElement, PillGroupProps>(
   ({ children, gap = "sm", className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cx("sb flex flex-wrap items-center", gaps[gap], className)}
+      className={merge(cx("sb flex flex-wrap items-center", gaps[gap]), className)}
       {...props}
     >
       {children}

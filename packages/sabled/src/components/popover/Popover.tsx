@@ -3,7 +3,7 @@ import "../../styles/float.css";
 import "./styles.css";
 import React, { useEffect, useId, useRef } from "react";
 import Portal from "../../utils/Portal";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import { useDismiss } from "../../hooks/useDismiss";
 import { useFloating, type FloatingPlacement } from "../../hooks/useFloating";
@@ -148,7 +148,7 @@ const Popover: React.FC<PopoverProps> = ({
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events
     <span
       ref={triggerRef}
-      className={cx("inline-flex max-w-max", classNames?.trigger)}
+      className={merge("inline-flex max-w-max", classNames?.trigger)}
       style={styles?.trigger}
       onClick={
         hover || isDisabled
@@ -180,9 +180,11 @@ const Popover: React.FC<PopoverProps> = ({
             onMouseEnter={hover ? enter : undefined}
             onMouseLeave={hover ? leave : undefined}
             onBlur={onBlur}
-            className={cx(
-              "sb sb-float z-[1050] max-w-[min(22rem,calc(100vw-1rem))] border border-default-200 bg-content1 text-small text-foreground shadow-lg outline-none",
-              radiusClass[radius],
+            className={merge(
+              cx(
+                "sb sb-float z-[1050] max-w-[min(22rem,calc(100vw-1rem))] border border-default-200 bg-content1 text-small text-foreground shadow-lg outline-none",
+                radiusClass[radius],
+              ),
               className,
               classNames?.base,
             )}
@@ -197,11 +199,14 @@ const Popover: React.FC<PopoverProps> = ({
                 )}
               />
             )}
-            <div className={cx("relative px-4 py-3", classNames?.content)} style={styles?.content}>
+            <div
+              className={merge("relative px-4 py-3", classNames?.content)}
+              style={styles?.content}
+            >
               {title && (
                 <div
                   id={titleId}
-                  className={cx("mb-1 font-semibold", classNames?.title)}
+                  className={merge("mb-1 font-semibold", classNames?.title)}
                   style={styles?.title}
                 >
                   {title}

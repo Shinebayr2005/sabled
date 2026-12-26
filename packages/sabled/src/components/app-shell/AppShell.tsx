@@ -5,7 +5,7 @@ import { usePresence } from "../../hooks/usePresence";
 import React, { forwardRef, useEffect, useId } from "react";
 import { useDismiss } from "../../hooks/useDismiss";
 import type { MenuItem } from "../menu/Menu";
-import { cx } from "../../utils/cx";
+import { merge } from "../../utils/cx";
 
 export type AppShellSlot = "base" | "header" | "sidebar" | "main" | "aside" | "footer" | "backdrop";
 
@@ -193,7 +193,7 @@ const AppShell = forwardRef<HTMLDivElement, AppShellProps>(
         data-bottom-nav={!!mobileNav?.items.length || undefined}
         data-sidebar-open={sidebarOpen || undefined}
         data-collapsed={sidebarCollapsed || undefined}
-        className={cx(
+        className={merge(
           "sb sb-app-shell min-h-(--sb-shell-h) bg-background text-foreground",
           className,
           classNames?.base,
@@ -213,7 +213,7 @@ const AppShell = forwardRef<HTMLDivElement, AppShellProps>(
       >
         {header && (
           <header
-            className={cx(
+            className={merge(
               "sticky top-0 z-30 flex h-(--sb-header-h) items-center border-b border-divider bg-background/85 backdrop-blur-md",
               classNames?.header,
             )}
@@ -228,7 +228,7 @@ const AppShell = forwardRef<HTMLDivElement, AppShellProps>(
               <div
                 aria-hidden
                 onClick={() => onSidebarOpenChange?.(false)}
-                className={cx("sb-app-shell-backdrop bg-overlay/50", classNames?.backdrop)}
+                className={merge("sb-app-shell-backdrop bg-overlay/50", classNames?.backdrop)}
                 style={styles?.backdrop}
               />
               {/* an aside, not a nav: the sidebar usually holds a Menu, which is
@@ -236,7 +236,7 @@ const AppShell = forwardRef<HTMLDivElement, AppShellProps>(
               <aside
                 id={sidebarId}
                 aria-label={sidebarLabel}
-                className={cx(
+                className={merge(
                   "sb-app-shell-sidebar overflow-x-hidden overflow-y-auto overscroll-contain border-e border-divider bg-background",
                   classNames?.sidebar,
                 )}
@@ -247,12 +247,12 @@ const AppShell = forwardRef<HTMLDivElement, AppShellProps>(
             </>
           )}
           <div className="sb-app-shell-body flex min-h-[calc(var(--sb-shell-h)-var(--sb-header-h))] min-w-0 flex-1 flex-col">
-            <Main className={cx("min-w-0 flex-1", classNames?.main)} style={styles?.main}>
+            <Main className={merge("min-w-0 flex-1", classNames?.main)} style={styles?.main}>
               {children}
             </Main>
             {footer && (
               <footer
-                className={cx("border-t border-divider", classNames?.footer)}
+                className={merge("border-t border-divider", classNames?.footer)}
                 style={styles?.footer}
               >
                 {footer}
@@ -261,7 +261,7 @@ const AppShell = forwardRef<HTMLDivElement, AppShellProps>(
           </div>
           {aside && (
             <aside
-              className={cx(
+              className={merge(
                 "sb-app-shell-aside overflow-y-auto border-s border-divider bg-background",
                 classNames?.aside,
               )}

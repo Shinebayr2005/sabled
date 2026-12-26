@@ -2,7 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useState } from "react";
 import { breakable } from "../../utils/breakable";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 
 export interface BreadcrumbItem {
@@ -72,13 +72,13 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
       <li
         role="presentation"
         aria-hidden
-        className={cx("flex text-default-400", classNames?.separator)}
+        className={merge("flex text-default-400", classNames?.separator)}
         style={styles?.separator}
       >
         {separator ?? <Icon name="chevronRight" size={14} className="rtl:rotate-180" />}
       </li>
     );
-    const linkCls = cx(
+    const linkCls = merge(
       "inline-flex max-w-full items-center gap-1 rounded-sm text-default-600 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
       classNames?.link,
     );
@@ -91,9 +91,8 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
         style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         <ol
-          className={cx(
-            "m-0 flex list-none flex-wrap items-center p-0",
-            sizes[size],
+          className={merge(
+            cx("m-0 flex list-none flex-wrap items-center p-0", sizes[size]),
             classNames?.list,
           )}
           style={styles?.list}
@@ -103,7 +102,7 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
             if (r === "ellipsis")
               return (
                 <React.Fragment key="ellipsis">
-                  <li className={cx("flex", classNames?.item)} style={styles?.item}>
+                  <li className={merge("flex", classNames?.item)} style={styles?.item}>
                     <button
                       type="button"
                       aria-label="Show all breadcrumbs"
@@ -131,15 +130,17 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
             return (
               <React.Fragment key={r.key ?? i}>
                 <li
-                  className={cx("flex min-w-0 items-center", classNames?.item)}
+                  className={merge("flex min-w-0 items-center", classNames?.item)}
                   style={styles?.item}
                 >
                   {last ? (
                     <span
                       aria-current="page"
-                      className={cx(
-                        "truncate font-medium text-foreground",
-                        r.icon && "inline-flex items-center gap-1",
+                      className={merge(
+                        cx(
+                          "truncate font-medium text-foreground",
+                          r.icon && "inline-flex items-center gap-1",
+                        ),
                         classNames?.current,
                       )}
                       style={styles?.current}

@@ -165,7 +165,7 @@ test.describe("Blocks", () => {
 });
 
 test.describe("Tailwind CSS", () => {
-  test("props and important utilities restyle; a dark ancestor switches tokens", async ({
+  test("plain utilities restyle, hover included; a dark ancestor switches tokens", async ({
     page,
   }) => {
     await page.emulateMedia({ colorScheme: "light" });
@@ -184,6 +184,14 @@ test.describe("Tailwind CSS", () => {
       "background-color",
       /^(rgb\(0, 150, 105\)|oklch\(0\.596 0\.145 163)/,
     );
+    // our hover:bg-primary/90 is gone too, so the app's hover colour shows
+    if (await page.evaluate(() => matchMedia("(hover: hover)").matches)) {
+      await light.getByRole("button", { name: "Brand" }).hover();
+      await expect(light.getByRole("button", { name: "Brand" })).toHaveCSS(
+        "background-color",
+        /^(rgb\(0, 122, 85\)|oklch\(0\.508 0\.118 165)/,
+      );
+    }
     await expect(light.getByText("Beta")).toHaveCSS("text-transform", "uppercase");
     const background = (panel: typeof light) =>
       panel.evaluate((el) => getComputedStyle(el).backgroundColor);

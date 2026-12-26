@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { merge } from "../../utils/cx";
 
 export interface AspectRatioProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Width divided by height: `16 / 9` (default), `1`, `4 / 3`... */
@@ -16,7 +16,7 @@ const AspectRatio = forwardRef<HTMLDivElement, AspectRatioProps>(
   ({ ratio = 16 / 9, className, style, ...props }, ref) => (
     <div
       ref={ref}
-      className={cx(
+      className={merge(
         "sb relative w-full overflow-hidden [&>*]:absolute [&>*]:inset-0 [&>*]:size-full [&>img]:object-cover [&>video]:object-cover",
         className,
       )}

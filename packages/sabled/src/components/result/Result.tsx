@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 
 export type ResultStatus = "success" | "error" | "info" | "warning" | "404" | "403" | "500";
 
@@ -68,7 +68,7 @@ const Result = forwardRef<HTMLDivElement, ResultProps>(
     return (
       <div
         ref={ref}
-        className={cx(
+        className={merge(
           "sb flex flex-col items-center px-6 py-12 text-center",
           className,
           classNames?.base,
@@ -76,7 +76,7 @@ const Result = forwardRef<HTMLDivElement, ResultProps>(
         {...props}
         style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
-        <div className={cx("mb-6", classNames?.icon)} style={styles?.icon}>
+        <div className={merge("mb-6", classNames?.icon)} style={styles?.icon}>
           {icon ??
             (isCode ? (
               <span
@@ -109,7 +109,7 @@ const Result = forwardRef<HTMLDivElement, ResultProps>(
             ))}
         </div>
         <h2
-          className={cx(
+          className={merge(
             "m-0 max-w-full text-xl font-semibold text-foreground sm:text-2xl",
             classNames?.title,
           )}
@@ -119,7 +119,7 @@ const Result = forwardRef<HTMLDivElement, ResultProps>(
         </h2>
         {(description ?? (isCode && code[status].text)) && (
           <p
-            className={cx(
+            className={merge(
               "mt-2 mb-0 max-w-[min(28rem,100%)] text-default-600",
               classNames?.description,
             )}
@@ -130,7 +130,7 @@ const Result = forwardRef<HTMLDivElement, ResultProps>(
         )}
         {extra && (
           <div
-            className={cx("mt-6 flex flex-wrap justify-center gap-3", classNames?.extra)}
+            className={merge("mt-6 flex flex-wrap justify-center gap-3", classNames?.extra)}
             style={styles?.extra}
           >
             {extra}

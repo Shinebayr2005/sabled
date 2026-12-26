@@ -3,7 +3,7 @@ import "../field-base/styles.css";
 import "../picker-base/styles.css";
 import "./styles.css";
 import React, { forwardRef, useImperativeHandle, useMemo, useRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
 import { useFieldError } from "../form/context";
@@ -167,7 +167,10 @@ const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>((props, ref) => {
   return (
     <div
       ref={root}
-      className={cx(field.fullWidth === false ? "inline-block" : "w-full", classNames?.wrapper)}
+      className={merge(
+        cx(field.fullWidth === false ? "inline-block" : "w-full"),
+        classNames?.wrapper,
+      )}
       style={styles?.wrapper}
     >
       <PickerField
@@ -192,11 +195,11 @@ const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>((props, ref) => {
       >
         {searchable && (
           <div
-            className={cx("border-b border-default-200 p-2", classNames?.search)}
+            className={merge("border-b border-default-200 p-2", classNames?.search)}
             style={styles?.search}
           >
             <label
-              className={cx(
+              className={merge(
                 "flex items-center gap-2 rounded-lg bg-default-100 px-2.5",
                 classNames?.label,
               )}
@@ -208,7 +211,7 @@ const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>((props, ref) => {
                 aria-label="Search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className={cx(
+                className={merge(
                   "sb h-8 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-default-500",
                   classNames?.input,
                 )}
@@ -218,10 +221,10 @@ const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>((props, ref) => {
             </label>
           </div>
         )}
-        <div className={cx("max-h-72 overflow-auto p-1", classNames?.tree)} style={styles?.tree}>
+        <div className={merge("max-h-72 overflow-auto p-1", classNames?.tree)} style={styles?.tree}>
           {tree.length === 0 ? (
             <p
-              className={cx("px-3 py-2 text-default-500", classNames?.empty)}
+              className={merge("px-3 py-2 text-default-500", classNames?.empty)}
               style={styles?.empty}
             >
               {emptyText}

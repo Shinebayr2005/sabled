@@ -3,7 +3,7 @@ import "../../styles/float.css";
 import "./styles.css";
 import React, { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import Portal from "../../utils/Portal";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { computePosition, type FloatingPlacement } from "../../hooks/useFloating";
 import { topTrap, useFocusTrap } from "../../hooks/useFocusTrap";
 import { useLatest } from "../../hooks/useLatest";
@@ -233,20 +233,20 @@ function Tour({
     <Portal>
       <div
         data-state={state}
-        className={cx("sb sb-tour fixed inset-0 z-[70]", classNames?.overlay)}
+        className={merge("sb sb-tour fixed inset-0 z-[70]", classNames?.overlay)}
         style={{ pointerEvents: "none", ...styles?.overlay }}
       >
         <svg
           width={frame?.w ?? 0}
           height={frame?.h ?? 0}
-          className={cx("absolute inset-0", classNames?.mask)}
+          className={merge("absolute inset-0", classNames?.mask)}
           style={styles?.mask}
           aria-hidden
         >
           <path
             d={holePath(frame?.w ?? 0, frame?.h ?? 0, frame?.rect ?? null, padding)}
             fillRule="evenodd"
-            className={cx("fill-overlay/55", classNames?.cutout)}
+            className={merge("fill-overlay/55", classNames?.cutout)}
             style={{
               // a leaving tour lets clicks through at once
               pointerEvents: !open ? "none" : interactive ? "visiblePainted" : "all",
@@ -263,7 +263,7 @@ function Tour({
           aria-modal="true"
           aria-labelledby={`${id}-t`}
           aria-describedby={step.description ? `${id}-d` : undefined}
-          className={cx(
+          className={merge(
             "sb-float sb-tour-card w-[min(22rem,calc(100vw-2rem))] rounded-xl border border-default-200 bg-content1 p-4 text-foreground shadow-xl outline-none",
             className,
             classNames?.panel,
@@ -280,18 +280,18 @@ function Tour({
         >
           <div key={i} data-dir={dir} className="sb-tour-step">
             <div
-              className={cx("mb-1 flex items-start justify-between gap-3", classNames?.header)}
+              className={merge("mb-1 flex items-start justify-between gap-3", classNames?.header)}
               style={styles?.header}
             >
               <h2
                 id={`${id}-t`}
-                className={cx("m-0 text-base font-semibold", classNames?.title)}
+                className={merge("m-0 text-base font-semibold", classNames?.title)}
                 style={styles?.title}
               >
                 {step.title}
               </h2>
               <span
-                className={cx(
+                className={merge(
                   "shrink-0 text-xs text-default-600 tabular-nums",
                   classNames?.counter,
                 )}
@@ -303,7 +303,7 @@ function Tour({
             {step.description && (
               <div
                 id={`${id}-d`}
-                className={cx("text-sm text-default-700", classNames?.content)}
+                className={merge("text-sm text-default-700", classNames?.content)}
                 style={styles?.content}
               >
                 {step.description}
@@ -312,15 +312,17 @@ function Tour({
           </div>
           <div
             aria-hidden
-            className={cx("mt-3 flex gap-1", classNames?.indicators)}
+            className={merge("mt-3 flex gap-1", classNames?.indicators)}
             style={styles?.indicators}
           >
             {steps.map((_, k) => (
               <span
                 key={k}
-                className={cx(
-                  "h-1 flex-1 rounded-full motion-safe:transition-colors motion-safe:duration-300",
-                  k <= i ? "bg-primary" : "bg-default-200",
+                className={merge(
+                  cx(
+                    "h-1 flex-1 rounded-full motion-safe:transition-colors motion-safe:duration-300",
+                    k <= i ? "bg-primary" : "bg-default-200",
+                  ),
                   classNames?.indicator,
                 )}
                 style={styles?.indicator}
@@ -328,14 +330,14 @@ function Tour({
             ))}
           </div>
           <div
-            className={cx("mt-4 flex items-center gap-2", classNames?.footer)}
+            className={merge("mt-4 flex items-center gap-2", classNames?.footer)}
             style={styles?.footer}
           >
             {!last && (
               <button
                 type="button"
                 onClick={() => close.current()}
-                className={cx(
+                className={merge(
                   "me-auto rounded-md px-1 text-sm text-default-600 hover:text-foreground motion-safe:transition-[color,scale] motion-safe:active:scale-95 focus-visible:outline-2 focus-visible:outline-focus",
                   classNames?.skip,
                 )}

@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useId, useMemo, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
 import { FormValue } from "../../utils/FormValue";
@@ -212,7 +212,7 @@ const Transfer = forwardRef<HTMLDivElement, TransferProps>(
     return (
       <div
         ref={ref}
-        className={cx(
+        className={merge(
           "sb sb-transfer flex w-full flex-wrap items-stretch gap-3",
           className,
           classNames?.base,
@@ -233,7 +233,7 @@ const Transfer = forwardRef<HTMLDivElement, TransferProps>(
           onMoveOne={(v) => toRight([v])}
         />
         <div
-          className={cx(
+          className={merge(
             "sb-transfer-actions flex flex-col items-center justify-center gap-2",
             classNames?.actions,
           )}
@@ -241,7 +241,7 @@ const Transfer = forwardRef<HTMLDivElement, TransferProps>(
         >
           <button
             type="button"
-            className={cx(btn, classNames?.action)}
+            className={merge(cx(btn), classNames?.action)}
             style={styles?.action}
             aria-label={`Move ${leftPick.length || ""} to ${typeof titles[1] === "string" ? titles[1] : "selected"}`.replace(
               "  ",
@@ -254,7 +254,7 @@ const Transfer = forwardRef<HTMLDivElement, TransferProps>(
           </button>
           <button
             type="button"
-            className={cx(btn, classNames?.action)}
+            className={merge(cx(btn), classNames?.action)}
             style={styles?.action}
             aria-label={`Move ${rightPick.length || ""} to ${typeof titles[0] === "string" ? titles[0] : "available"}`.replace(
               "  ",

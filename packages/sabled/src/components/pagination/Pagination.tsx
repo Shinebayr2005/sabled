@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { finite } from "../../utils/finite";
 import { useControllable } from "../../hooks/useControllable";
 import type { SbColor, SbSize } from "../../utils/props";
@@ -223,12 +223,14 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
           <li
             aria-hidden
             role="presentation"
-            className={cx(
-              "pointer-events-none absolute z-[1]",
-              animate &&
-                "transition-[left,top,width] duration-300 ease-out motion-reduce:transition-none",
-              isCompact ? "rounded-none" : radiusClass[radius],
-              cursorClass[color],
+            className={merge(
+              cx(
+                "pointer-events-none absolute z-[1]",
+                animate &&
+                  "transition-[left,top,width] duration-300 ease-out motion-reduce:transition-none",
+                isCompact ? "rounded-none" : radiusClass[radius],
+                cursorClass[color],
+              ),
               classNames?.cursor,
             )}
             style={{ ...cursor, ...styles?.cursor }}
@@ -241,7 +243,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
               aria-label="Previous page"
               disabled={isDisabled || page <= 1}
               onClick={() => go(page - 1)}
-              className={cx(base, idle, classNames?.prev)}
+              className={merge(cx(base, idle), classNames?.prev)}
               style={styles?.prev}
             >
               <Icon d="M10 4L6 8l4 4" />
@@ -258,10 +260,8 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
                   aria-label={forward ? `Next ${jump} pages` : `Previous ${jump} pages`}
                   disabled={isDisabled}
                   onClick={() => go(forward ? page + jump : page - jump)}
-                  className={cx(
-                    base,
-                    "group text-default-500",
-                    variantClass.light,
+                  className={merge(
+                    cx(base, "group text-default-500", variantClass.light),
                     classNames?.dots,
                   )}
                   style={styles?.dots}
@@ -288,10 +288,8 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
                 aria-current={current ? "page" : undefined}
                 disabled={isDisabled}
                 onClick={() => go(it)}
-                className={cx(
-                  base,
-                  // the cursor slides over the other pages; the current number sits above it
-                  current ? cx("relative z-[2]", activeText[color]) : idle,
+                className={merge(
+                  cx(base, current ? cx("relative z-[2]", activeText[color]) : idle),
                   classNames?.item,
                 )}
                 style={styles?.item}
@@ -308,7 +306,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
               aria-label="Next page"
               disabled={isDisabled || page >= pages}
               onClick={() => go(page + 1)}
-              className={cx(base, idle, classNames?.next)}
+              className={merge(cx(base, idle), classNames?.next)}
               style={styles?.next}
             >
               <Icon d="M6 4l4 4-4 4" />

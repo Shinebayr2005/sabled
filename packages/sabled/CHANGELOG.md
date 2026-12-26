@@ -1,5 +1,11 @@
 # sabled
 
+## 0.9.38
+
+### Patch Changes
+
+- Your `className` always wins. A Tailwind utility in `className` or `classNames` now replaces sabled's own class for the same property, on every component and every inner part: `rounded-full` takes the place of the default `rounded-md`, `p-4` of `px-3 py-2`, and `bg-red-500` also of our `hover:` and `lg:` backgrounds. Before, when your own Tailwind build had both classes, Tailwind's class order picked the winner. You need neither `tailwind-merge` nor a trailing `!`. `createComponent` defaults give way to local classes in the same way.
+
 ## 0.9.37
 
 ### Patch Changes

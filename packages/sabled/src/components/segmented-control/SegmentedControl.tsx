@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useId, useImperativeHandle, useLayoutEffect, useRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import { FormValue } from "../../utils/FormValue";
 import type { SbColor, SbSize } from "../../utils/props";
@@ -148,11 +148,13 @@ const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
         role="radiogroup"
         aria-disabled={disabled || undefined}
         onKeyDown={onKey}
-        className={cx(
-          "sb relative isolate min-w-0 max-w-full items-center bg-default-100 p-1",
-          fullWidth ? "flex w-full" : "inline-flex",
-          round,
-          disabled && "opacity-50",
+        className={merge(
+          cx(
+            "sb relative isolate min-w-0 max-w-full items-center bg-default-100 p-1",
+            fullWidth ? "flex w-full" : "inline-flex",
+            round,
+            disabled && "opacity-50",
+          ),
           className,
           classNames?.base,
         )}
@@ -162,10 +164,12 @@ const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
         <span
           ref={thumbRef}
           aria-hidden
-          className={cx(
-            "pointer-events-none absolute inset-y-1 start-0 -z-10 transition-[transform,width] duration-300 ease-[cubic-bezier(0.34,1.2,0.64,1)] motion-reduce:transition-none",
-            radius === "full" ? "rounded-full" : "rounded-md",
-            thumb[color],
+          className={merge(
+            cx(
+              "pointer-events-none absolute inset-y-1 start-0 -z-10 transition-[transform,width] duration-300 ease-[cubic-bezier(0.34,1.2,0.64,1)] motion-reduce:transition-none",
+              radius === "full" ? "rounded-full" : "rounded-md",
+              thumb[color],
+            ),
             classNames?.cursor,
           )}
           style={styles?.cursor}
@@ -184,12 +188,14 @@ const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
               tabIndex={on || (!current && it === items[0]) ? 0 : -1}
               disabled={off}
               onClick={() => pick(it.value)}
-              className={cx(
-                "sb sb-press inline-flex min-w-0 items-center justify-center font-medium whitespace-nowrap text-default-600 transition-colors duration-200 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50",
-                sizes[size],
-                radius === "full" ? "rounded-full" : "rounded-md",
-                fullWidth && "flex-1",
-                onText[color],
+              className={merge(
+                cx(
+                  "sb sb-press inline-flex min-w-0 items-center justify-center font-medium whitespace-nowrap text-default-600 transition-colors duration-200 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50",
+                  sizes[size],
+                  radius === "full" ? "rounded-full" : "rounded-md",
+                  fullWidth && "flex-1",
+                  onText[color],
+                ),
                 classNames?.item,
               )}
               style={styles?.item}

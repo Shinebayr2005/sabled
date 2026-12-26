@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import type { SbColor, SbSize } from "../../utils/props";
 import {
@@ -56,12 +56,14 @@ const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(
           onClick?.(e);
           if (!e.defaultPrevented) setOn(!on);
         }}
-        className={cx(
-          toggleBase,
-          toggleSize[size],
-          !iconOnly && togglePad[size],
-          toggleVariant[variant],
-          togglePressed[color],
+        className={merge(
+          cx(
+            toggleBase,
+            toggleSize[size],
+            !iconOnly && togglePad[size],
+            toggleVariant[variant],
+            togglePressed[color],
+          ),
           className,
         )}
         {...props}

@@ -7,7 +7,7 @@ import { useFieldError } from "../form/context";
 import Portal from "../../utils/Portal";
 import { FormValue } from "../../utils/FormValue";
 import { announce } from "../../utils/announce";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { dateFormatter, formatDate, type DateFormat } from "../../utils/date";
 import { isMongolian } from "../../utils/isMongolian";
 import { parseDate } from "../../utils/parseDate";
@@ -275,18 +275,20 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
   return (
     <div
       ref={ref}
-      className={cx("sb flex flex-col", className, classNames?.base)}
+      className={merge("sb flex flex-col", className, classNames?.base)}
       style={styles?.base}
     >
       {label && (
         <Label
           id={labelId}
           htmlFor={isEditable ? inputId : undefined}
-          className={cx(
-            "mb-1.5 block font-medium",
-            s.label,
-            isInvalid ? "text-danger-600" : "text-default-700",
-            isRequired && "sb-required",
+          className={merge(
+            cx(
+              "mb-1.5 block font-medium",
+              s.label,
+              isInvalid ? "text-danger-600" : "text-default-700",
+              isRequired && "sb-required",
+            ),
             classNames?.label,
           )}
           style={styles?.label}
@@ -296,13 +298,15 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
       )}
       <div
         ref={wrapperRef}
-        className={cx(
-          "relative flex items-center transition-colors",
-          variant !== "underlined" && "rounded-md",
-          s.box,
-          variantClass(variant, isInvalid, open),
-          isDisabled && "pointer-events-none opacity-50",
-          isEditable && "has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-focus",
+        className={merge(
+          cx(
+            "relative flex items-center transition-colors",
+            variant !== "underlined" && "rounded-md",
+            s.box,
+            variantClass(variant, isInvalid, open),
+            isDisabled && "pointer-events-none opacity-50",
+            isEditable && "has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-focus",
+          ),
           classNames?.inputWrapper,
         )}
         style={styles?.inputWrapper}
@@ -415,9 +419,11 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
       {helper && (
         <p
           id={helperId}
-          className={cx(
-            "mt-1.5 text-sm",
-            isInvalid && errorMessage ? "text-danger-600" : "text-default-500",
+          className={merge(
+            cx(
+              "mt-1.5 text-sm",
+              isInvalid && errorMessage ? "text-danger-600" : "text-default-500",
+            ),
             classNames?.helper,
           )}
           style={styles?.helper}
@@ -447,7 +453,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
               if (to && !panelRef.current?.contains(to) && !wrapperRef.current?.contains(to))
                 close(false);
             }}
-            className={cx(
+            className={merge(
               "sb sb-float z-[1050] rounded-xl border border-default-200 bg-content1 p-3 text-foreground shadow-lg",
               classNames?.popover,
             )}

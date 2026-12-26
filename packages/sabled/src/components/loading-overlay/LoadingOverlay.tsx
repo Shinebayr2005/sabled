@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { usePresence } from "../../hooks/usePresence";
 import Spinner from "../spinner/Spinner";
 
@@ -51,10 +51,12 @@ const LoadingOverlay = forwardRef<HTMLDivElement, LoadingOverlayProps>(
       <div
         ref={ref}
         data-state={p.state}
-        className={cx(
-          "sb sb-loading-overlay inset-0 flex flex-col items-center justify-center gap-3 bg-background/60",
-          fixed ? "fixed" : "absolute rounded-[inherit]",
-          blur && "backdrop-blur-[2px]",
+        className={merge(
+          cx(
+            "sb sb-loading-overlay inset-0 flex flex-col items-center justify-center gap-3 bg-background/60",
+            fixed ? "fixed" : "absolute rounded-[inherit]",
+            blur && "backdrop-blur-[2px]",
+          ),
           className,
           classNames?.base,
         )}
@@ -66,8 +68,8 @@ const LoadingOverlay = forwardRef<HTMLDivElement, LoadingOverlayProps>(
             {loader}
             <span
               role="status"
-              className={cx(
-                showLabel ? "text-sm font-medium text-default-700" : "sr-only",
+              className={merge(
+                cx(showLabel ? "text-sm font-medium text-default-700" : "sr-only"),
                 classNames?.label,
               )}
               style={styles?.label}

@@ -8,7 +8,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { cx } from "../../utils/cx";
+import { merge } from "../../utils/cx";
 
 export interface MasonryProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
@@ -76,7 +76,7 @@ const Masonry = forwardRef<HTMLDivElement, MasonryProps>(
     return (
       <div
         ref={box}
-        className={cx("sb relative w-full", className)}
+        className={merge("sb relative w-full", className)}
         style={{ height: measured ? total : undefined, ...style }}
         {...props}
       >

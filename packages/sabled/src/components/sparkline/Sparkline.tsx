@@ -3,7 +3,7 @@ import "../../styles/base.css";
 import "../../styles/chart.css";
 import "./styles.css";
 import React, { forwardRef, useId, useState } from "react";
-import { cx } from "../../utils/cx";
+import { merge } from "../../utils/cx";
 import { resolveColor, useDrawIn, type ChartColor } from "../../utils/chart";
 
 export interface SparklineProps extends Omit<
@@ -88,7 +88,7 @@ const Sparkline = forwardRef<SVGSVGElement, SparklineProps>(
         width={width}
         height={height}
         viewBox={`0 0 ${width} ${height}`}
-        className={cx(
+        className={merge(
           "sb sb-chart inline-block overflow-visible align-middle",
           className,
           classNames?.base,
@@ -176,7 +176,7 @@ const Sparkline = forwardRef<SVGSVGElement, SparklineProps>(
                 x2={x(h)}
                 y1={0}
                 y2={height}
-                className={cx("stroke-default-300", classNames?.guide)}
+                className={merge("stroke-default-300", classNames?.guide)}
                 style={styles?.guide}
                 strokeWidth="1"
               />
@@ -200,7 +200,7 @@ const Sparkline = forwardRef<SVGSVGElement, SparklineProps>(
               cy={y(data[h])}
               r="3.5"
               fill={c}
-              className={cx("stroke-background", classNames?.point)}
+              className={merge("stroke-background", classNames?.point)}
               strokeWidth="2"
             />
           </g>
@@ -211,7 +211,7 @@ const Sparkline = forwardRef<SVGSVGElement, SparklineProps>(
             x={Math.min(Math.max(x(h), 16), width - 16)}
             y={-6}
             textAnchor="middle"
-            className={cx(
+            className={merge(
               "fill-foreground text-[10px] font-semibold tabular-nums",
               classNames?.label,
             )}

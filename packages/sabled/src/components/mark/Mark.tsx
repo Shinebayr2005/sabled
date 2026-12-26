@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import type { SbColor } from "../../utils/props";
 
 export interface MarkProps extends Omit<React.HTMLAttributes<HTMLElement>, "color"> {
@@ -23,7 +23,10 @@ const Mark = forwardRef<HTMLElement, MarkProps>(
   ({ color = "warning", className, ...props }, ref) => (
     <mark
       ref={ref}
-      className={cx("sb rounded-sm px-0.5 [box-decoration-break:clone]", tones[color], className)}
+      className={merge(
+        cx("sb rounded-sm px-0.5 [box-decoration-break:clone]", tones[color]),
+        className,
+      )}
       {...props}
     />
   ),

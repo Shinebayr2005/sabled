@@ -1,11 +1,12 @@
 import React from "react";
-import { cx } from "../utils/cx";
+import { merge as mergeClasses } from "../utils/cx";
 
 type Props = Record<string, unknown>;
 
 function merge(base: Props, next: Props): Props {
   const result = { ...base, ...next };
-  if (base.className || next.className) result.className = cx(base.className, next.className);
+  if (base.className || next.className)
+    result.className = mergeClasses(String(base.className ?? ""), next.className);
   if (base.style || next.style)
     result.style = { ...(base.style as object), ...(next.style as object) };
   for (const key of ["classNames", "styles"]) {
@@ -14,7 +15,7 @@ function merge(base: Props, next: Props): Props {
     for (const [slot, value] of Object.entries(next[key] as Props)) {
       slots[slot] =
         key === "classNames"
-          ? cx(slots[slot], value)
+          ? mergeClasses(String(slots[slot] ?? ""), value)
           : { ...(slots[slot] as object), ...(value as object) };
     }
     result[key] = slots;

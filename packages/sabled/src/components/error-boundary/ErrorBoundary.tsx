@@ -1,4 +1,4 @@
-import { cx } from "../../utils/cx";
+import { merge } from "../../utils/cx";
 import "../../styles/base.css";
 import "./styles.css";
 import React from "react";
@@ -33,17 +33,17 @@ export function ErrorFallback({ error, reset, classNames, styles }: ErrorFallbac
   return (
     <div
       role="alert"
-      className={cx(
+      className={merge(
         "sb flex flex-col items-start gap-2 rounded-xl border border-danger/30 bg-danger-50 p-4 text-sm text-danger-800",
         classNames?.base,
       )}
       style={styles?.base}
     >
-      <strong className={cx("font-semibold", classNames?.title)} style={styles?.title}>
+      <strong className={merge("font-semibold", classNames?.title)} style={styles?.title}>
         Something went wrong
       </strong>
       <code
-        className={cx("max-w-full overflow-auto text-xs opacity-80", classNames?.message)}
+        className={merge("max-w-full overflow-auto text-xs opacity-80", classNames?.message)}
         style={styles?.message}
       >
         {error.message}
@@ -51,7 +51,7 @@ export function ErrorFallback({ error, reset, classNames, styles }: ErrorFallbac
       <button
         type="button"
         onClick={reset}
-        className={cx(
+        className={merge(
           "sb sb-press mt-1 rounded-lg bg-danger px-3 py-1.5 text-xs font-semibold text-danger-foreground hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
           classNames?.retry,
         )}

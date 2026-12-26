@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useId, useRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 
 export type AccordionVariant = "light" | "outlined" | "splitted" | "shadow";
@@ -153,10 +153,8 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
   return (
     <div
       ref={ref}
-      className={cx(
-        "sb w-full",
-        baseVariant[variant],
-        divided && "divide-y divide-divider",
+      className={merge(
+        cx("sb w-full", baseVariant[variant], divided && "divide-y divide-divider"),
         className,
         classNames?.base,
       )}
@@ -171,10 +169,10 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
           <div
             key={it.id}
             data-open={isOpen || undefined}
-            className={cx(itemVariant[variant], classNames?.item)}
+            className={merge(cx(itemVariant[variant]), classNames?.item)}
             style={styles?.item}
           >
-            <H className={cx("sb m-0", classNames?.heading)} style={styles?.heading}>
+            <H className={merge("sb m-0", classNames?.heading)} style={styles?.heading}>
               <button
                 ref={(el) => {
                   if (el) triggers.current.set(it.id, el);
@@ -187,11 +185,13 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
                 disabled={disabled}
                 onClick={() => toggle(it.id)}
                 onKeyDown={(e) => onKeyDown(e, i)}
-                className={cx(
-                  "sb sb-press flex w-full items-center gap-3 text-start enabled:hover:bg-default-100",
-                  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus rounded-md",
-                  isCompact ? "py-2" : "py-4",
-                  disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
+                className={merge(
+                  cx(
+                    "sb sb-press flex w-full items-center gap-3 text-start enabled:hover:bg-default-100",
+                    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus rounded-md",
+                    isCompact ? "py-2" : "py-4",
+                    disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
+                  ),
                   classNames?.trigger,
                 )}
                 style={styles?.trigger}
@@ -199,9 +199,8 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
                 {it.startContent && <span className="flex shrink-0">{it.startContent}</span>}
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span
-                    className={cx(
-                      "font-medium text-foreground",
-                      isCompact ? "text-small" : "text-medium",
+                    className={merge(
+                      cx("font-medium text-foreground", isCompact ? "text-small" : "text-medium"),
                       classNames?.title,
                     )}
                     style={styles?.title}
@@ -210,7 +209,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
                   </span>
                   {it.subtitle && (
                     <span
-                      className={cx("text-small text-default-500", classNames?.subtitle)}
+                      className={merge("text-small text-default-500", classNames?.subtitle)}
                       style={styles?.subtitle}
                     >
                       {it.subtitle}
@@ -219,9 +218,11 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
                 </span>
                 {!hideIndicator && (
                   <Chevron
-                    className={cx(
-                      "shrink-0 text-default-400 transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none",
-                      isOpen && "rotate-90",
+                    className={merge(
+                      cx(
+                        "shrink-0 text-default-400 transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none",
+                        isOpen && "rotate-90",
+                      ),
                       classNames?.indicator,
                     )}
                     style={styles?.indicator}
@@ -241,9 +242,8 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
               <div className="min-h-0 overflow-hidden">
                 {(isOpen || keepContentMounted || seen.includes(it.id)) && (
                   <div
-                    className={cx(
-                      "text-small text-default-600",
-                      isCompact ? "pb-2" : "pb-4",
+                    className={merge(
+                      cx("text-small text-default-600", isCompact ? "pb-2" : "pb-4"),
                       classNames?.content,
                     )}
                     style={styles?.content}

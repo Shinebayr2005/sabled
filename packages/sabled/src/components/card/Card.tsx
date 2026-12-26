@@ -1,3 +1,4 @@
+import { merge } from "../../utils/cx";
 import "../../styles/base.css";
 import "./styles.css";
 import { setPressDepth } from "../../utils/press";
@@ -115,7 +116,8 @@ const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
       ref={ref}
       aria-busy={isLoading || undefined}
       aria-disabled={isDisabled || undefined}
-      className={`sb 
+      className={merge(
+        `sb
         overflow-hidden
         ${fullWidth ? "w-full" : ""}
         ${radiusClasses[radius]}
@@ -124,10 +126,10 @@ const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
         ${hoverClasses}
         ${pressableClasses}
         ${blurClasses}
-        ${isDisabled ? "opacity-50 pointer-events-none" : ""}
-        ${className}
-        ${classNames?.base ?? ""}
-      `
+        ${isDisabled ? "opacity-50 pointer-events-none" : ""}`,
+        className,
+        classNames?.base,
+      )
         .replace(/\s+/g, " ")
         .trim()}
       role={isPressable ? "button" : rest.role}
@@ -148,25 +150,28 @@ const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
       style={styles?.base ? { ...rest.style, ...styles?.base } : rest.style}
     >
       {cover && (
-        <div className={`overflow-hidden ${classNames?.cover ?? ""}`} style={styles?.cover}>
+        <div className={merge("overflow-hidden", classNames?.cover)} style={styles?.cover}>
           {cover}
         </div>
       )}
       {!header && (title || extra) && (
         <div
-          className={`flex items-center justify-between gap-3 border-b border-default-200/80 px-4 py-3 bg-default-50/50 ${classNames?.header ?? ""}`}
+          className={merge(
+            "flex items-center justify-between gap-3 border-b border-default-200/80 px-4 py-3 bg-default-50/50",
+            classNames?.header,
+          )}
           style={styles?.header}
         >
           {title && (
             <div
-              className={`min-w-0 truncate font-semibold text-foreground ${classNames?.title ?? ""}`}
+              className={merge("min-w-0 truncate font-semibold text-foreground", classNames?.title)}
               style={styles?.title}
             >
               {title}
             </div>
           )}
           {extra && (
-            <div className={`shrink-0 text-sm ${classNames?.extra ?? ""}`} style={styles?.extra}>
+            <div className={merge("shrink-0 text-sm", classNames?.extra)} style={styles?.extra}>
               {extra}
             </div>
           )}
@@ -174,14 +179,17 @@ const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
       )}
       {header && (
         <div
-          className={`border-b border-default-200/80 px-4 py-3 ${isFooterBlurred ? "backdrop-blur-md bg-content1/70" : "bg-default-50/50"} ${classNames?.header ?? ""}`}
+          className={merge(
+            `border-b border-default-200/80 px-4 py-3 ${isFooterBlurred ? "backdrop-blur-md bg-content1/70" : "bg-default-50/50"}`,
+            classNames?.header,
+          )}
           style={styles?.header}
         >
           {header}
         </div>
       )}
 
-      <div className={`${sizeClasses[size]} ${classNames?.body ?? ""}`} style={styles?.body}>
+      <div className={merge(`${sizeClasses[size]}`, classNames?.body)} style={styles?.body}>
         {isLoading ? (
           <div className="flex flex-col gap-2.5" aria-hidden="true">
             <div className="h-3 w-2/5 rounded-full bg-default-200 motion-safe:animate-pulse" />
@@ -195,7 +203,10 @@ const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
 
       {footer && (
         <div
-          className={`border-t border-default-200/80 px-4 py-3 ${isFooterBlurred ? "backdrop-blur-md bg-content1/70" : "bg-default-50/50"} ${classNames?.footer ?? ""}`}
+          className={merge(
+            `border-t border-default-200/80 px-4 py-3 ${isFooterBlurred ? "backdrop-blur-md bg-content1/70" : "bg-default-50/50"}`,
+            classNames?.footer,
+          )}
           style={styles?.footer}
         >
           {footer}

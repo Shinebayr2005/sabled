@@ -6,7 +6,7 @@ import { fieldHint } from "./describedBy";
  * Internal.
  */
 import React, { useEffect, useId, useRef } from "react";
-import { cx } from "./cx";
+import { cx, merge } from "./cx";
 import { Icon } from "./icons";
 import { FieldFrame, fieldBox, type FieldBaseProps } from "./field";
 import { FloatingPanel } from "./FloatingPanel";
@@ -164,7 +164,7 @@ export function PickerField({
               onOpenChange(true);
             }
           }}
-          className={cx(
+          className={merge(
             "sb flex h-full min-h-[inherit] w-full min-w-0 items-center gap-2 bg-transparent ps-3 pe-16 text-start outline-none disabled:cursor-not-allowed",
             classNames?.trigger,
           )}
@@ -218,7 +218,7 @@ export function PickerField({
         placement={placement}
         matchWidth={matchWidth}
         onDismiss={() => onOpenChange(false)}
-        className={cx("outline-none", panelClassName, classNames?.panel)}
+        className={merge("outline-none", panelClassName, classNames?.panel)}
         style={styles?.panel}
       >
         {children}

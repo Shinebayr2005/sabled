@@ -3,7 +3,7 @@ import "../field-base/styles.css";
 import "../picker-base/styles.css";
 import "./styles.css";
 import React, { forwardRef, useImperativeHandle, useRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { say } from "../../utils/words";
 import { dateFormatter, formatDate, type DateFormat } from "../../utils/date";
 import { Icon } from "../../utils/icons";
@@ -191,7 +191,10 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
     return (
       <div
         ref={root}
-        className={cx(field.fullWidth === false ? "inline-block" : "w-full", classNames?.wrapper)}
+        className={merge(
+          cx(field.fullWidth === false ? "inline-block" : "w-full"),
+          classNames?.wrapper,
+        )}
         style={styles?.wrapper}
       >
         <PickerField
@@ -214,11 +217,14 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
           classNames={classNames}
           styles={styles}
         >
-          <div className={cx("flex max-sm:flex-col", classNames?.content)} style={styles?.content}>
+          <div
+            className={merge("flex max-sm:flex-col", classNames?.content)}
+            style={styles?.content}
+          >
             {presets && presets.length > 0 && (
               <ul
                 aria-label={say(locale, "Presets")}
-                className={cx(
+                className={merge(
                   "flex shrink-0 flex-wrap gap-0.5 border-default-200 p-2 max-sm:border-b sm:w-36 sm:flex-col sm:border-e",
                   classNames?.presets,
                 )}
@@ -232,7 +238,7 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
                         commit(typeof p.value === "function" ? p.value() : p.value);
                         setOpen(false);
                       }}
-                      className={cx(
+                      className={merge(
                         "sb w-full rounded-md px-2.5 py-1.5 text-start text-sm text-default-700 hover:bg-default-100 hover:text-foreground",
                         classNames?.preset,
                       )}
@@ -244,7 +250,7 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
                 ))}
               </ul>
             )}
-            <div className={cx("p-3", classNames?.calendar)} style={styles?.calendar}>
+            <div className={merge("p-3", classNames?.calendar)} style={styles?.calendar}>
               <Calendar
                 range={range}
                 onChange={pick}
@@ -258,7 +264,7 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
               />
               <p
                 aria-live="polite"
-                className={cx("mt-2 text-xs text-default-500", classNames?.hint)}
+                className={merge("mt-2 text-xs text-default-500", classNames?.hint)}
                 style={styles?.hint}
               >
                 {say(locale, anchor ? "Now pick the end date" : "Pick the start date")}

@@ -1,3 +1,4 @@
+import { merge } from "../../utils/cx";
 import "../../styles/base.css";
 import "../../styles/motion.css";
 import "./styles.css";
@@ -255,9 +256,10 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
       <div
         ref={ref}
         {...a11y}
-        className={`sb inline-flex items-center justify-center ${className} ${
-          isDisabled ? "opacity-50" : ""
-        }`}
+        className={merge(
+          `sb inline-flex items-center justify-center  ${isDisabled ? "opacity-50" : ""}`,
+          className,
+        )}
       >
         <div className="relative">
           <svg width={sizePx} height={sizePx} className="transform -rotate-90">
@@ -329,9 +331,11 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
     <div
       ref={ref}
       {...a11y}
-      className={`sb ${isVertical ? "h-full w-fit" : "w-full"} ${className} ${
-        isDisabled ? "opacity-50" : ""
-      } ${classNames?.base ?? ""}`}
+      className={merge(
+        `sb ${isVertical ? "h-full w-fit" : "w-full"}  ${isDisabled ? "opacity-50" : ""}`,
+        className,
+        classNames?.base,
+      )}
       style={styles?.base}
     >
       {(label || showValueLabel || valueLabel) && (
@@ -342,14 +346,14 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
         >
           {/* empty span keeps the value right-aligned when there is no label */}
           <span
-            className={`min-w-0 text-sm font-medium text-default-700 ${classNames?.label ?? ""}`}
+            className={merge("min-w-0 text-sm font-medium text-default-700", classNames?.label)}
             style={styles?.label}
           >
             {label}
           </span>
           {(showValueLabel || valueLabel) && (
             <span
-              className={`text-sm text-default-500 ${classNames?.value ?? ""}`}
+              className={merge("text-sm text-default-500", classNames?.value)}
               style={styles?.value}
             >
               {valueLabel || `${Math.round(percentage)}%`}
@@ -359,22 +363,22 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
       )}
 
       <div
-        className={`
-        ${
-          isVertical
-            ? `w-2 h-full ${getRadiusClasses()}`
-            : `w-full ${heightClasses} ${getRadiusClasses()}`
-        }
+        className={merge(
+          `${
+            isVertical
+              ? `w-2 h-full ${getRadiusClasses()}`
+              : `w-full ${heightClasses} ${getRadiusClasses()}`
+          }
         ${getTrackClasses()}
         overflow-hidden relative
-        ${variant === "flat" ? "bg-opacity-20" : ""}
-        ${classNames?.track ?? ""}
-      `}
+        ${variant === "flat" ? "bg-opacity-20" : ""}`,
+          classNames?.track,
+        )}
         style={styles?.track}
       >
         <div
-          className={`
-            ${getColorClasses()}
+          className={merge(
+            `${getColorClasses()}
             ${
               isVertical
                 ? `w-full ${variant !== "outlined" && getRadiusClasses()}`
@@ -385,11 +389,11 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
             ${isIndeterminate ? "animate-pulse" : ""}
             ${isStriped ? "bg-striped" : ""}
             relative overflow-hidden
-            ${classNames?.indicator ?? ""}
             ${variant === "solid" ? "shadow-sm" : ""}
             ${variant === "flat" ? "opacity-70" : ""}
-            ${variant === "light" ? "opacity-85" : ""}
-          `}
+            ${variant === "light" ? "opacity-85" : ""}`,
+            classNames?.indicator,
+          )}
           style={{
             [isVertical ? "height" : "width"]: isIndeterminate ? "100%" : `${percentage}%`,
             animation: isIndeterminate

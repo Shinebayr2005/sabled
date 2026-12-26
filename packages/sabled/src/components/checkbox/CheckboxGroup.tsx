@@ -3,7 +3,7 @@ import "../../styles/required.css";
 import "./styles.css";
 import React, { forwardRef, useId } from "react";
 import { useFieldError } from "../form/context";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import { CheckboxGroupContext } from "./context";
 import Checkbox from "./Checkbox";
@@ -103,16 +103,18 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function Ch
         role="group"
         aria-labelledby={label ? labelId : undefined}
         aria-describedby={describedBy}
-        className={cx("sb flex flex-col gap-1", className, classNames?.base)}
+        className={merge("sb flex flex-col gap-1", className, classNames?.base)}
         style={styles?.base}
       >
         {label && (
           <span
             id={labelId}
-            className={cx(
-              "text-sm font-medium",
-              isInvalid ? "text-danger-600" : "text-default-700",
-              isRequired && "sb-required",
+            className={merge(
+              cx(
+                "text-sm font-medium",
+                isInvalid ? "text-danger-600" : "text-default-700",
+                isRequired && "sb-required",
+              ),
               classNames?.label,
             )}
             style={styles?.label}
@@ -123,16 +125,20 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function Ch
         {description && (
           <span
             id={descriptionId}
-            className={cx("text-tiny text-default-500", classNames?.description)}
+            className={merge("text-tiny text-default-500", classNames?.description)}
             style={styles?.description}
           >
             {description}
           </span>
         )}
         <div
-          className={cx(
-            "mt-1.5 flex",
-            orientation === "horizontal" ? "flex-row flex-wrap gap-x-6 gap-y-2" : "flex-col gap-2",
+          className={merge(
+            cx(
+              "mt-1.5 flex",
+              orientation === "horizontal"
+                ? "flex-row flex-wrap gap-x-6 gap-y-2"
+                : "flex-col gap-2",
+            ),
             classNames?.wrapper,
           )}
           style={styles?.wrapper}
@@ -150,7 +156,7 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function Ch
         {showError && (
           <span
             id={errorId}
-            className={cx("mt-1 text-tiny text-danger-600", classNames?.errorMessage)}
+            className={merge("mt-1 text-tiny text-danger-600", classNames?.errorMessage)}
             style={styles?.errorMessage}
           >
             {errorMessage}

@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { EmptyArt, type EmptyPreset } from "./illustrations";
 
 export type EmptySize = "sm" | "md";
@@ -64,9 +64,11 @@ const Empty = forwardRef<HTMLDivElement, EmptyProps>(
     return (
       <div
         ref={ref}
-        className={cx(
-          "sb flex flex-col items-center text-center",
-          sm ? "gap-1.5 px-4 py-4" : "gap-2 px-6 py-10",
+        className={merge(
+          cx(
+            "sb flex flex-col items-center text-center",
+            sm ? "gap-1.5 px-4 py-4" : "gap-2 px-6 py-10",
+          ),
           className,
           classNames?.base,
         )}
@@ -75,7 +77,7 @@ const Empty = forwardRef<HTMLDivElement, EmptyProps>(
       >
         {image !== null && (
           <div
-            className={cx("mb-1 flex text-default-400", classNames?.image)}
+            className={merge("mb-1 flex text-default-400", classNames?.image)}
             style={styles?.image}
           >
             {image ??
@@ -88,9 +90,8 @@ const Empty = forwardRef<HTMLDivElement, EmptyProps>(
         )}
         {title && (
           <p
-            className={cx(
-              "max-w-full font-semibold text-foreground",
-              sm ? "text-small" : "text-medium",
+            className={merge(
+              cx("max-w-full font-semibold text-foreground", sm ? "text-small" : "text-medium"),
               classNames?.title,
             )}
             style={styles?.title}
@@ -100,9 +101,8 @@ const Empty = forwardRef<HTMLDivElement, EmptyProps>(
         )}
         {description && (
           <p
-            className={cx(
-              "max-w-[min(24rem,100%)] text-default-500",
-              sm ? "text-tiny" : "text-small",
+            className={merge(
+              cx("max-w-[min(24rem,100%)] text-default-500", sm ? "text-tiny" : "text-small"),
               classNames?.description,
             )}
             style={styles?.description}
@@ -112,9 +112,8 @@ const Empty = forwardRef<HTMLDivElement, EmptyProps>(
         )}
         {children && (
           <div
-            className={cx(
-              "flex flex-wrap items-center justify-center gap-2",
-              sm ? "mt-1" : "mt-3",
+            className={merge(
+              cx("flex flex-wrap items-center justify-center gap-2", sm ? "mt-1" : "mt-3"),
               classNames?.footer,
             )}
             style={styles?.footer}

@@ -9,7 +9,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 
 type Point = [number, number];
 
@@ -235,12 +235,12 @@ const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
       "sb-press rounded-md px-2 py-1 text-xs font-medium text-default-700 hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50";
     return (
       <div
-        className={cx("sb flex flex-col gap-2", className, classNames?.base)}
+        className={merge("sb flex flex-col gap-2", className, classNames?.base)}
         {...props}
         style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         <div
-          className={cx(
+          className={merge(
             "relative overflow-hidden rounded-xl border border-default-300 bg-content1 text-foreground",
             classNames?.frame,
           )}
@@ -251,9 +251,8 @@ const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
             role="img"
             aria-label={empty ? `${label}, empty` : `${label}, signed`}
             onPointerDown={down}
-            className={cx(
-              "block w-full touch-none",
-              disabled ? "cursor-not-allowed" : "cursor-crosshair",
+            className={merge(
+              cx("block w-full touch-none", disabled ? "cursor-not-allowed" : "cursor-crosshair"),
               classNames?.canvas,
             )}
             style={{ height, ...styles?.canvas }}
@@ -261,13 +260,13 @@ const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
           {empty && (
             <span
               aria-hidden
-              className={cx(
+              className={merge(
                 "pointer-events-none absolute inset-x-6 bottom-6 flex items-end gap-2 border-b border-dashed border-default-300 pb-1 text-sm text-default-500",
                 classNames?.placeholder,
               )}
               style={styles?.placeholder}
             >
-              <span className={cx("text-base", classNames?.text)} style={styles?.text}>
+              <span className={merge("text-base", classNames?.text)} style={styles?.text}>
                 ×
               </span>
               {placeholder}
@@ -276,10 +275,13 @@ const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
         </div>
         {typing && (
           <label
-            className={cx("flex flex-col gap-1 text-sm", classNames?.label)}
+            className={merge("flex flex-col gap-1 text-sm", classNames?.label)}
             style={styles?.label}
           >
-            <span className={cx("text-default-700", classNames?.caption)} style={styles?.caption}>
+            <span
+              className={merge("text-default-700", classNames?.caption)}
+              style={styles?.caption}
+            >
               Type your full name
             </span>
             <input
@@ -293,7 +295,7 @@ const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
                 redraw();
                 changed();
               }}
-              className={cx(
+              className={merge(
                 "sb h-9 rounded-lg border border-default-300 bg-transparent px-3 text-foreground outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30",
                 classNames?.input,
               )}
@@ -303,13 +305,13 @@ const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
         )}
         {showControls && (
           <div
-            className={cx("flex items-center justify-end gap-1", classNames?.actions)}
+            className={merge("flex items-center justify-end gap-1", classNames?.actions)}
             style={styles?.actions}
           >
             {allowTyping && (
               <button
                 type="button"
-                className={cx(btn, "me-auto", classNames?.action)}
+                className={merge(cx(btn, "me-auto"), classNames?.action)}
                 style={styles?.action}
                 disabled={disabled}
                 aria-expanded={typing}
@@ -320,7 +322,7 @@ const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
             )}
             <button
               type="button"
-              className={cx(btn, classNames?.action)}
+              className={merge(cx(btn), classNames?.action)}
               style={styles?.action}
               disabled={disabled || empty}
               onClick={() => {
@@ -336,7 +338,7 @@ const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
             </button>
             <button
               type="button"
-              className={cx(btn, classNames?.action)}
+              className={merge(cx(btn), classNames?.action)}
               style={styles?.action}
               disabled={disabled || empty}
               onClick={clear}

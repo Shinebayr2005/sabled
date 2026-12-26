@@ -10,7 +10,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
 import { useLatest } from "../../hooks/useLatest";
@@ -800,9 +800,8 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
         ref={(el) => {
           if (el) el.inert = true;
         }}
-        className={cx(
-          "min-w-0 shrink-0",
-          !freeMode && (centered ? "snap-center" : "snap-start"),
+        className={merge(
+          cx("min-w-0 shrink-0", !freeMode && (centered ? "snap-center" : "snap-start")),
           classNames?.slide,
         )}
         style={{ ...slideSize, ...styles?.slide }}
@@ -819,9 +818,8 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
         aria-label={ariaLabel}
         data-effect={effect}
         // vertical: give the carousel a height (e.g. className="h-72"); the slides fill what the controls leave
-        className={cx(
-          "sb group/carousel relative",
-          vertical && "flex flex-col",
+        className={merge(
+          cx("sb group/carousel relative", vertical && "flex flex-col"),
           className,
           classNames?.base,
         )}
@@ -848,22 +846,24 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
             onPointerCancel={endDrag}
             data-dragging={drag !== 0 || mouseDragging || undefined}
             onDragStart={(e) => !stacked && e.preventDefault()}
-            className={cx(
-              "sb-carousel-track rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-              stacked
-                ? cx(
-                    "isolate grid select-none",
-                    vertical ? "h-full touch-pan-x [&>*]:min-h-0" : "touch-pan-y",
-                    effect === "coverflow" ? "overflow-hidden py-2 [perspective:1200px]" : "",
-                    effect === "cards" && (vertical ? "pb-12" : "pe-12"),
-                  )
-                : cx(
-                    // a 4px inset (pulled back with margins) so slide borders and shadows aren't cut
-                    "sb-carousel flex overflow-auto overscroll-contain -m-1 scroll-p-1 p-1",
-                    !freeMode && "snap-mandatory",
-                    vertical ? "h-[calc(100%+0.5rem)] flex-col snap-y" : "snap-x",
-                    "[@media(pointer:fine)]:cursor-grab data-[dragging]:cursor-grabbing data-[dragging]:select-none",
-                  ),
+            className={merge(
+              cx(
+                "sb-carousel-track rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                stacked
+                  ? cx(
+                      "isolate grid select-none",
+                      vertical ? "h-full touch-pan-x [&>*]:min-h-0" : "touch-pan-y",
+                      effect === "coverflow" ? "overflow-hidden py-2 [perspective:1200px]" : "",
+                      effect === "cards" && (vertical ? "pb-12" : "pe-12"),
+                    )
+                  : cx(
+                      // a 4px inset (pulled back with margins) so slide borders and shadows aren't cut
+                      "sb-carousel flex overflow-auto overscroll-contain -m-1 scroll-p-1 p-1",
+                      !freeMode && "snap-mandatory",
+                      vertical ? "h-[calc(100%+0.5rem)] flex-col snap-y" : "snap-x",
+                      "[@media(pointer:fine)]:cursor-grab data-[dragging]:cursor-grabbing data-[dragging]:select-none",
+                    ),
+              ),
               classNames?.viewport,
             )}
             // inline, so an app-wide scrollbar style cannot bring the bar back
@@ -893,15 +893,17 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                   role="group"
                   aria-roledescription="slide"
                   aria-label={`${i + 1} of ${count}`}
-                  className={cx(
-                    "min-w-0",
-                    stacked
-                      ? cx(
-                          "sb-carousel-stacked [grid-area:1/1]",
-                          effect === "coverflow" && "justify-self-center",
-                          effect === "coverflow" && i !== cur && "cursor-pointer",
-                        )
-                      : cx("shrink-0", !freeMode && (centered ? "snap-center" : "snap-start")),
+                  className={merge(
+                    cx(
+                      "min-w-0",
+                      stacked
+                        ? cx(
+                            "sb-carousel-stacked [grid-area:1/1]",
+                            effect === "coverflow" && "justify-self-center",
+                            effect === "coverflow" && i !== cur && "cursor-pointer",
+                          )
+                        : cx("shrink-0", !freeMode && (centered ? "snap-center" : "snap-start")),
+                    ),
                     classNames?.slide,
                   )}
                   style={{
@@ -961,13 +963,15 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                 aria-controls={`${id}-track`}
                 disabled={!canPrev}
                 onClick={() => go(cur - 1)}
-                className={cx(
-                  arrowBase,
-                  hoverArrows &&
-                    "opacity-0 group-hover/carousel:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100",
-                  vertical
-                    ? "start-1/2 top-3 -translate-x-1/2 rtl:translate-x-1/2"
-                    : "start-3 top-1/2 -translate-y-1/2",
+                className={merge(
+                  cx(
+                    arrowBase,
+                    hoverArrows &&
+                      "opacity-0 group-hover/carousel:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100",
+                    vertical
+                      ? "start-1/2 top-3 -translate-x-1/2 rtl:translate-x-1/2"
+                      : "start-3 top-1/2 -translate-y-1/2",
+                  ),
                   classNames?.arrow,
                 )}
                 style={styles?.arrow}
@@ -984,13 +988,15 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                 aria-controls={`${id}-track`}
                 disabled={!canNext}
                 onClick={() => go(cur + 1)}
-                className={cx(
-                  arrowBase,
-                  hoverArrows &&
-                    "opacity-0 group-hover/carousel:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100",
-                  vertical
-                    ? "start-1/2 bottom-3 -translate-x-1/2 rtl:translate-x-1/2"
-                    : "end-3 top-1/2 -translate-y-1/2",
+                className={merge(
+                  cx(
+                    arrowBase,
+                    hoverArrows &&
+                      "opacity-0 group-hover/carousel:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100",
+                    vertical
+                      ? "start-1/2 bottom-3 -translate-x-1/2 rtl:translate-x-1/2"
+                      : "end-3 top-1/2 -translate-y-1/2",
+                  ),
                   classNames?.arrow,
                 )}
                 style={styles?.arrow}
@@ -1007,7 +1013,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 
         {(pagination !== "none" || autoplay) && total > 1 && (
           <div
-            className={cx("mt-3 flex items-center justify-center gap-3", classNames?.controls)}
+            className={merge("mt-3 flex items-center justify-center gap-3", classNames?.controls)}
             style={styles?.controls}
           >
             {autoplay && (
@@ -1067,7 +1073,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                 aria-label="Choose slide"
                 // 8px dots 24px apart: WCAG 2.5.8 target spacing
                 data-kind="dots"
-                className={cx(
+                className={merge(
                   "flex items-center gap-4 data-[live]:[&_*]:!transition-none",
                   classNames?.dots,
                 )}
@@ -1095,7 +1101,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                 role="group"
                 aria-label="Choose slide"
                 data-kind="dynamic"
-                className={cx(
+                className={merge(
                   "relative h-3 w-[4.375rem] overflow-hidden data-[live]:[&_*]:!transition-none",
                   classNames?.dots,
                 )}
@@ -1142,7 +1148,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 
             {pagination === "fraction" && (
               <span
-                className={cx(
+                className={merge(
                   "min-w-12 text-center text-sm font-medium tabular-nums text-default-600",
                   classNames?.dots,
                 )}
@@ -1161,7 +1167,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                 aria-valuemin={1}
                 aria-valuemax={total}
                 aria-valuenow={cur + 1}
-                className={cx(
+                className={merge(
                   "h-1 flex-1 overflow-hidden rounded-full bg-default-200 data-[live]:[&_*]:!transition-none",
                   classNames?.dots,
                 )}
@@ -1182,7 +1188,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
             style={{ scrollbarWidth: "none", ...styles?.thumbnails }}
             role="group"
             aria-label="Choose slide"
-            className={cx(
+            className={merge(
               "sb-carousel mt-3 flex gap-2 overflow-x-auto p-0.5",
               classNames?.thumbnails,
             )}
@@ -1194,9 +1200,11 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                 aria-label={`Go to slide ${i + 1}`}
                 aria-current={i === cur || undefined}
                 onClick={() => go(Math.min(i, last))}
-                className={cx(
-                  "sb sb-press relative h-14 w-20 shrink-0 overflow-hidden rounded-lg opacity-55 ring-2 ring-transparent ring-offset-2 ring-offset-background hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
-                  i === cur && "opacity-100 ring-primary",
+                className={merge(
+                  cx(
+                    "sb sb-press relative h-14 w-20 shrink-0 overflow-hidden rounded-lg opacity-55 ring-2 ring-transparent ring-offset-2 ring-offset-background hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+                    i === cur && "opacity-100 ring-primary",
+                  ),
                   classNames?.thumbnail,
                 )}
                 style={styles?.thumbnail}

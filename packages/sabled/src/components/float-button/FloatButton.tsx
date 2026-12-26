@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { createContext, forwardRef, useContext, useEffect, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import type { SbColor } from "../../utils/props";
 
@@ -71,19 +71,21 @@ const FloatButton = forwardRef<HTMLButtonElement, FloatButtonProps>(
     ref,
   ) => {
     const grouped = useContext(InGroup);
-    const cls = cx(
-      "sb sb-press relative inline-flex shrink-0 items-center justify-center font-medium shadow-large focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
-      !grouped && "fixed z-[900]",
-      !grouped && place[position],
-      extended
-        ? "h-12 gap-2 rounded-full px-5 text-sm"
-        : shape === "circle"
-          ? "size-12 gap-2 rounded-full"
-          : cx(
-              "min-h-12 w-12 rounded-xl text-[10px]",
-              description ? "flex-col gap-0.5 py-1.5" : "gap-2",
-            ),
-      tone[color],
+    const cls = merge(
+      cx(
+        "sb sb-press relative inline-flex shrink-0 items-center justify-center font-medium shadow-large focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+        !grouped && "fixed z-[900]",
+        !grouped && place[position],
+        extended
+          ? "h-12 gap-2 rounded-full px-5 text-sm"
+          : shape === "circle"
+            ? "size-12 gap-2 rounded-full"
+            : cx(
+                "min-h-12 w-12 rounded-xl text-[10px]",
+                description ? "flex-col gap-0.5 py-1.5" : "gap-2",
+              ),
+        tone[color],
+      ),
       className,
     );
     const st = {
@@ -98,7 +100,7 @@ const FloatButton = forwardRef<HTMLButtonElement, FloatButtonProps>(
         {badge != null && badge !== false && (
           <span
             aria-hidden
-            className={cx(
+            className={merge(
               "absolute -end-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-danger px-1 text-[10px] font-semibold text-danger-foreground ring-2 ring-background",
               classNames?.badge,
             )}
@@ -113,7 +115,7 @@ const FloatButton = forwardRef<HTMLButtonElement, FloatButtonProps>(
       return (
         <a
           href={href}
-          className={cx(cls, classNames?.base)}
+          className={merge(cx(cls), classNames?.base)}
           style={{ ...st, ...styles?.base }}
           {...(props as React.AnchorHTMLAttributes<HTMLAnchorElement>)}
         >
@@ -124,7 +126,7 @@ const FloatButton = forwardRef<HTMLButtonElement, FloatButtonProps>(
       <button
         ref={ref}
         type={type}
-        className={cx(cls, classNames?.base)}
+        className={merge(cx(cls), classNames?.base)}
         style={{ ...st, ...styles?.base }}
         {...props}
       >
@@ -193,10 +195,12 @@ export const FloatButtonGroup = forwardRef<HTMLDivElement, FloatButtonGroupProps
       <InGroup.Provider value={true}>
         <div
           ref={ref}
-          className={cx(
-            "sb fixed z-[900] flex items-center gap-3",
-            top ? "flex-col" : "flex-col-reverse",
-            place[position],
+          className={merge(
+            cx(
+              "sb fixed z-[900] flex items-center gap-3",
+              top ? "flex-col" : "flex-col-reverse",
+              place[position],
+            ),
             className,
             classNames?.base,
           )}
@@ -219,9 +223,8 @@ export const FloatButtonGroup = forwardRef<HTMLDivElement, FloatButtonGroupProps
               icon={
                 triggerIcon ?? (
                   <span
-                    className={cx(
-                      "transition-transform duration-200",
-                      open && "rotate-45",
+                    className={merge(
+                      cx("transition-transform duration-200", open && "rotate-45"),
                       classNames?.icon,
                     )}
                     style={styles?.icon}
@@ -234,10 +237,12 @@ export const FloatButtonGroup = forwardRef<HTMLDivElement, FloatButtonGroupProps
           )}
           {(!trigger || open) && (
             <div
-              className={cx(
-                "flex items-center gap-3",
-                top ? "flex-col" : "flex-col-reverse",
-                trigger && "sb-fb-menu",
+              className={merge(
+                cx(
+                  "flex items-center gap-3",
+                  top ? "flex-col" : "flex-col-reverse",
+                  trigger && "sb-fb-menu",
+                ),
                 classNames?.items,
               )}
               style={styles?.items}

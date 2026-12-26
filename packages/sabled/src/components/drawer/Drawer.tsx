@@ -2,7 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useImperativeHandle, useId, useRef } from "react";
 import Portal from "../../utils/Portal";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { useDialog } from "../../hooks/useDialog";
 import { useLatest } from "../../hooks/useLatest";
 
@@ -112,10 +112,12 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
         {/* the backdrop is a mouse convenience; keyboard users have Escape and the close button */}
         {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
         <div
-          className={cx(
-            "absolute inset-0 transition-opacity motion-reduce:transition-none",
-            backdropClass[backdrop],
-            shown ? "opacity-100" : "opacity-0",
+          className={merge(
+            cx(
+              "absolute inset-0 transition-opacity motion-reduce:transition-none",
+              backdropClass[backdrop],
+              shown ? "opacity-100" : "opacity-0",
+            ),
             classNames?.backdrop,
           )}
           style={{ transitionDuration: `${DURATION}ms`, ...styles?.backdrop }}
@@ -127,14 +129,15 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
           aria-modal="true"
           aria-labelledby={title ? titleId : undefined}
           aria-label={title ? undefined : ariaLabel}
-          className={cx(
-            "absolute flex flex-col border-divider bg-content1 text-foreground shadow-xl outline-none",
-            "transition-transform ease-out motion-reduce:transition-none",
-            position[placement],
-            horizontal ? sideSize[size] : edgeSize[size],
-            // on a phone a side panel leaves a 3rem strip of page to tap away
-            horizontal && (size === "full" ? "max-w-full" : "max-w-[calc(100vw-3rem)]"),
-            !shown && hiddenPose[placement],
+          className={merge(
+            cx(
+              "absolute flex flex-col border-divider bg-content1 text-foreground shadow-xl outline-none",
+              "transition-transform ease-out motion-reduce:transition-none",
+              position[placement],
+              horizontal ? sideSize[size] : edgeSize[size],
+              horizontal && (size === "full" ? "max-w-full" : "max-w-[calc(100vw-3rem)]"),
+              !shown && hiddenPose[placement],
+            ),
             className,
             classNames?.base,
           )}
@@ -142,13 +145,16 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
         >
           {(title || showCloseButton) && (
             <div
-              className={cx("flex shrink-0 items-center gap-3 px-6 pb-2 pt-5", classNames?.header)}
+              className={merge(
+                "flex shrink-0 items-center gap-3 px-6 pb-2 pt-5",
+                classNames?.header,
+              )}
               style={styles?.header}
             >
               {title && (
                 <h2
                   id={titleId}
-                  className={cx("m-0 min-w-0 flex-1 text-lg font-semibold", classNames?.title)}
+                  className={merge("m-0 min-w-0 flex-1 text-lg font-semibold", classNames?.title)}
                   style={styles?.title}
                 >
                   {title}
@@ -159,7 +165,7 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
                   type="button"
                   aria-label="Close"
                   onClick={() => onCloseRef.current()}
-                  className={cx(
+                  className={merge(
                     "sb sb-press sb-press-sm -me-2 ms-auto inline-flex size-8 items-center justify-center rounded-lg text-default-500 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus",
                     classNames?.closeButton,
                   )}
@@ -178,7 +184,7 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
             </div>
           )}
           <div
-            className={cx(
+            className={merge(
               "min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-3 text-small",
               classNames?.body,
             )}
@@ -188,7 +194,7 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
           </div>
           {footer && (
             <div
-              className={cx(
+              className={merge(
                 "flex shrink-0 items-center justify-end gap-2 border-t border-divider px-6 py-4",
                 classNames?.footer,
               )}

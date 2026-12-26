@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 
 export interface AffixProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> {
   classNames?: Partial<Record<"placeholder" | "base", string>>;
@@ -60,7 +60,7 @@ const Affix = forwardRef<HTMLDivElement, AffixProps>(
       <span
         ref={sentinel}
         aria-hidden
-        className={cx("block h-px", bottom ? "-mt-px" : "-mb-px", classNames?.placeholder)}
+        className={merge(cx("block h-px", bottom ? "-mt-px" : "-mb-px"), classNames?.placeholder)}
         style={styles?.placeholder}
       />
     );
@@ -70,7 +70,7 @@ const Affix = forwardRef<HTMLDivElement, AffixProps>(
         <div
           ref={ref}
           data-stuck={stuck || undefined}
-          className={cx("sb sticky z-10 transition-shadow", className, classNames?.base)}
+          className={merge("sb sticky z-10 transition-shadow", className, classNames?.base)}
           style={{
             ...(bottom ? { bottom: offset, ...style } : { top: offset, ...style }),
             ...styles?.base,

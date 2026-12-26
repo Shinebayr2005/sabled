@@ -3,7 +3,7 @@ import "../field-base/styles.css";
 import "../picker-base/styles.css";
 import "./styles.css";
 import React, { forwardRef, useImperativeHandle, useRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { stepOf } from "../../utils/finite";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
@@ -99,7 +99,10 @@ const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
     return (
       <div
         ref={root}
-        className={cx(field.fullWidth === false ? "inline-block" : "w-full", classNames?.wrapper)}
+        className={merge(
+          cx(field.fullWidth === false ? "inline-block" : "w-full"),
+          classNames?.wrapper,
+        )}
         style={styles?.wrapper}
       >
         <PickerField
@@ -130,7 +133,7 @@ const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
             isTimeUnavailable={unavailable}
           />
           <div
-            className={cx(
+            className={merge(
               "flex items-center justify-between gap-2 border-t border-default-200 p-2",
               classNames?.content,
             )}
@@ -149,7 +152,7 @@ const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
                     seconds: withSeconds ? d.getSeconds() : 0,
                   });
                 }}
-                className={cx(
+                className={merge(
                   "transition-colors sb rounded-md px-2 py-1 text-sm font-medium text-primary-600 hover:bg-primary/10",
                   classNames?.action,
                 )}
@@ -163,7 +166,7 @@ const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className={cx(
+              className={merge(
                 "transition-colors sb rounded-md bg-primary px-3 py-1 text-sm font-medium text-primary-foreground hover:opacity-90",
                 classNames?.action,
               )}

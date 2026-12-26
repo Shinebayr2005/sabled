@@ -66,8 +66,8 @@ export default function Integrations() {
       <Section title="Tailwind CSS">
         <p>
           {tx(
-            "Sabled's styles sit in cascade layers below Tailwind's utilities, so a className adds to them without tailwind-merge. A utility for a property Sabled already sets on that element (radius, padding, background) can tie with Sabled's own class: use the prop, or mark it important with a trailing !. Add the dark class to any element to switch that subtree.",
-            "Sabled-ийн style-ууд Tailwind-ийн utility-ээс доогуур cascade layer-т байдаг тул className-ийг tailwind-merge-гүйгээр нэмж болно. Sabled тухайн элементэд аль хэдийн тавьсан property-ийн (radius, padding, background) utility нь Sabled-ийн классаар тэнцэж болно: prop-ийг ашиглах эсвэл төгсгөлд нь ! тавьж important болгоно. Аль ч элементэд dark класс нэмж тухайн хэсгийг харанхуй болгоно.",
+            "Your classes win without tailwind-merge: a utility for a property Sabled already sets on that element (radius, padding, background) takes the place of Sabled's own class, hover and screen-size versions included. Add the dark class to any element to switch that subtree.",
+            "tailwind-merge-гүйгээр таны класс ялна: Sabled тухайн элементэд аль хэдийн тавьсан property-ийн (radius, padding, background) utility нь Sabled-ийн классын оронд орно; hover болон дэлгэцийн хэмжээний хувилбарууд ч мөн адил. Аль ч элементэд dark класс нэмж тухайн хэсгийг харанхуй болгоно.",
           )}
         </p>
         <Example code={tailwindThemeCode}>

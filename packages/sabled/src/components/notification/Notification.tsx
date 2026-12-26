@@ -3,7 +3,7 @@ import "../../styles/motion.css";
 import "./styles.css";
 import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { announce, toastText } from "../../utils/announce";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { mountInHost } from "../../utils/host";
 
 export type NotificationType = "info" | "success" | "warning" | "error";
@@ -258,7 +258,7 @@ const Card = ({ item }: { item: Item }) => {
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className={cx(
+      className={merge(
         "sb-notification pointer-events-auto flex w-[min(24rem,calc(100vw-2rem))] items-start gap-3 rounded-xl border border-default-200 bg-content1 p-4 text-small text-foreground shadow-lg",
         item.className,
         item.classNames?.base,
@@ -267,11 +267,8 @@ const Card = ({ item }: { item: Item }) => {
     >
       {item.icon !== null && (
         <span
-          className={cx(
-            "mt-px flex shrink-0",
-            // the icon arrives with the card: a tick pops, anything else swings like a bell
-            type === "success" ? "sb-pop" : "sb-ring",
-            iconColor[type],
+          className={merge(
+            cx("mt-px flex shrink-0", type === "success" ? "sb-pop" : "sb-ring", iconColor[type]),
             item.classNames?.icon,
           )}
           style={item.styles?.icon}
@@ -285,18 +282,18 @@ const Card = ({ item }: { item: Item }) => {
       )}
       <div
         ref={content}
-        className={cx("min-w-0 flex-1", item.classNames?.content)}
+        className={merge("min-w-0 flex-1", item.classNames?.content)}
         style={item.styles?.content}
       >
         <div
-          className={cx("font-semibold leading-5", item.classNames?.title)}
+          className={merge("font-semibold leading-5", item.classNames?.title)}
           style={item.styles?.title}
         >
           {item.title}
         </div>
         {item.description && (
           <div
-            className={cx("mt-1 leading-5 text-default-600", item.classNames?.description)}
+            className={merge("mt-1 leading-5 text-default-600", item.classNames?.description)}
             style={item.styles?.description}
           >
             {item.description}
@@ -304,7 +301,7 @@ const Card = ({ item }: { item: Item }) => {
         )}
         {item.action && (
           <div
-            className={cx("mt-3 flex flex-wrap justify-end gap-2", item.classNames?.actions)}
+            className={merge("mt-3 flex flex-wrap justify-end gap-2", item.classNames?.actions)}
             style={item.styles?.actions}
           >
             {item.action}
@@ -316,7 +313,7 @@ const Card = ({ item }: { item: Item }) => {
           type="button"
           aria-label="Close notification"
           onClick={() => startExit(item.key)}
-          className={cx(
+          className={merge(
             "sb sb-press sb-press-sm -me-1 -mt-1 inline-flex size-7 shrink-0 items-center justify-center rounded-md text-default-500 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus",
             item.classNames?.closeButton,
           )}

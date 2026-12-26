@@ -3,7 +3,7 @@ import "../field-base/styles.css";
 import "../picker-base/styles.css";
 import "./styles.css";
 import React, { forwardRef, useRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import { clamp, fromHex, toHex, type HSVA } from "./color";
 
@@ -160,9 +160,8 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
     return (
       <div
         ref={ref}
-        className={cx(
-          "sb flex w-60 flex-col gap-3",
-          disabled && "pointer-events-none opacity-50",
+        className={merge(
+          cx("sb flex w-60 flex-col gap-3", disabled && "pointer-events-none opacity-50"),
           className,
           classNames?.base,
         )}
@@ -193,7 +192,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
             }
           }}
           onKeyUp={commit}
-          className={cx(
+          className={merge(
             "relative h-40 w-full cursor-crosshair touch-none rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-content1",
             classNames?.plane,
           )}
@@ -203,7 +202,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
           }}
         >
           <span
-            className={cx(thumb, classNames?.thumb)}
+            className={merge(cx(thumb), classNames?.thumb)}
             style={{
               left: `${hsva.s * 100}%`,
               top: `${(1 - hsva.v) * 100}%`,
@@ -214,7 +213,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
         </div>
 
         <div
-          className={cx("flex items-center gap-3", classNames?.controls)}
+          className={merge("flex items-center gap-3", classNames?.controls)}
           style={styles?.controls}
         >
           {hasDropper && (
@@ -236,7 +235,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
                   /* cancelled */
                 }
               }}
-              className={cx(
+              className={merge(
                 "sb inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-default-600 hover:bg-default-100 hover:text-foreground",
                 classNames?.eyedropper,
               )}
@@ -258,7 +257,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
             </button>
           )}
           <div
-            className={cx("flex flex-1 flex-col gap-2.5", classNames?.sliders)}
+            className={merge("flex flex-1 flex-col gap-2.5", classNames?.sliders)}
             style={styles?.sliders}
           >
             <div
@@ -287,7 +286,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
                 update({ h: clamp(next, 0, 360) });
               }}
               onKeyUp={commit}
-              className={cx(track, classNames?.hue)}
+              className={merge(cx(track), classNames?.hue)}
               style={{
                 background:
                   "linear-gradient(to right,#f00,#ff0 17%,#0f0 33%,#0ff 50%,#00f 67%,#f0f 83%,#f00)",
@@ -295,7 +294,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
               }}
             >
               <span
-                className={cx(thumb, "top-1/2", classNames?.thumb)}
+                className={merge(cx(thumb, "top-1/2"), classNames?.thumb)}
                 style={{
                   left: `${(hsva.h / 360) * 100}%`,
                   background: pure,
@@ -330,19 +329,19 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
                   update({ a: clamp(next) });
                 }}
                 onKeyUp={commit}
-                className={cx(track, checker, classNames?.alpha)}
+                className={merge(cx(track, checker), classNames?.alpha)}
                 style={styles?.alpha}
               >
                 <span
                   aria-hidden
-                  className={cx("absolute inset-0 rounded-full", classNames?.preview)}
+                  className={merge("absolute inset-0 rounded-full", classNames?.preview)}
                   style={{
                     background: `linear-gradient(to right, transparent, ${solid})`,
                     ...styles?.preview,
                   }}
                 />
                 <span
-                  className={cx(thumb, "top-1/2", classNames?.thumb)}
+                  className={merge(cx(thumb, "top-1/2"), classNames?.thumb)}
                   style={{
                     left: `${hsva.a * 100}%`,
                     background: toHex(hsva, true),
@@ -354,15 +353,17 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
           </div>
           <span
             aria-hidden
-            className={cx(
-              "relative size-8 shrink-0 overflow-hidden rounded-lg border border-default-200",
-              checker,
+            className={merge(
+              cx(
+                "relative size-8 shrink-0 overflow-hidden rounded-lg border border-default-200",
+                checker,
+              ),
               classNames?.swatch,
             )}
             style={styles?.swatch}
           >
             <span
-              className={cx("absolute inset-0", classNames?.preview)}
+              className={merge("absolute inset-0", classNames?.preview)}
               style={{ background: toHex(hsva, alpha), ...styles?.preview }}
             />
           </span>
@@ -370,14 +371,14 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
 
         {showInput && (
           <label
-            className={cx(
+            className={merge(
               "flex items-center gap-2 rounded-lg bg-default-100 px-2.5 has-focus-visible:outline-2 has-focus-visible:outline-focus",
               classNames?.field,
             )}
             style={styles?.field}
           >
             <span
-              className={cx("text-xs font-medium text-default-600", classNames?.label)}
+              className={merge("text-xs font-medium text-default-600", classNames?.label)}
               style={styles?.label}
             >
               HEX
@@ -401,7 +402,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
                 setText(toHex(hsva, alpha));
                 commit();
               }}
-              className={cx(
+              className={merge(
                 "sb h-8 min-w-0 flex-1 bg-transparent font-mono text-sm text-foreground uppercase outline-none",
                 classNames?.input,
               )}
@@ -414,7 +415,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
           <div
             role="group"
             aria-label="Swatches"
-            className={cx("flex flex-wrap gap-1.5", classNames?.swatches)}
+            className={merge("flex flex-wrap gap-1.5", classNames?.swatches)}
             style={styles?.swatches}
           >
             {swatches.map((c) => {
@@ -431,9 +432,11 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
                     if (next) update(alpha ? next : { ...next, a: 1 });
                     onValueCommit?.(c);
                   }}
-                  className={cx(
-                    "size-6 rounded-md border border-foreground/15 transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
-                    on && "ring-2 ring-foreground ring-offset-2 ring-offset-content1",
+                  className={merge(
+                    cx(
+                      "size-6 rounded-md border border-foreground/15 transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+                      on && "ring-2 ring-foreground ring-offset-2 ring-offset-content1",
+                    ),
                     classNames?.option,
                   )}
                   style={{ background: c, ...styles?.option }}

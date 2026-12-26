@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import type { SbColor, SbSize } from "../../utils/props";
 
@@ -225,25 +225,25 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
     if (keyboardActivation === "automatic") setSelected(key);
   };
 
-  const listClass = cx(
-    "relative flex",
-    vertical ? "flex-col" : "flex-row",
-    // without fullWidth the list hugs its tabs (it would stretch in the column otherwise)
-    !vertical && (fullWidth ? "w-full" : "self-start"),
-    variant === "solid" && cx("bg-default-100 p-1", listRadius[radius]),
-    variant === "outlined" && cx("border-2 border-default-200 p-1", listRadius[radius]),
-    underlined && (vertical ? "border-s border-divider" : "border-b border-divider"),
-    !underlined && "gap-1",
-    !vertical && "max-w-full overflow-x-auto sb-tabs-scroll",
+  const listClass = merge(
+    cx(
+      "relative flex",
+      vertical ? "flex-col" : "flex-row",
+      !vertical && (fullWidth ? "w-full" : "self-start"),
+      variant === "solid" && cx("bg-default-100 p-1", listRadius[radius]),
+      variant === "outlined" && cx("border-2 border-default-200 p-1", listRadius[radius]),
+      underlined && (vertical ? "border-s border-divider" : "border-b border-divider"),
+      !underlined && "gap-1",
+      !vertical && "max-w-full overflow-x-auto sb-tabs-scroll",
+    ),
     classNames?.tabList,
   );
 
   return (
     <div
       ref={ref}
-      className={cx(
-        "sb flex",
-        vertical ? "flex-row items-start gap-4" : "flex-col gap-3",
+      className={merge(
+        cx("sb flex", vertical ? "flex-row items-start gap-4" : "flex-col gap-3"),
         className,
         classNames?.base,
       )}
@@ -260,16 +260,18 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
         {cursor && (
           <span
             aria-hidden
-            className={cx(
-              "pointer-events-none absolute",
-              animate &&
-                "transition-[left,top,width,height,background-color] duration-300 ease-[cubic-bezier(0.34,1.2,0.64,1)] motion-reduce:transition-none",
-              underlined
-                ? lineColor[color]
-                : cx(
-                    radiusClass[radius],
-                    variant === "light" ? "bg-default-100" : cursorColor[color],
-                  ),
+            className={merge(
+              cx(
+                "pointer-events-none absolute",
+                animate &&
+                  "transition-[left,top,width,height,background-color] duration-300 ease-[cubic-bezier(0.34,1.2,0.64,1)] motion-reduce:transition-none",
+                underlined
+                  ? lineColor[color]
+                  : cx(
+                      radiusClass[radius],
+                      variant === "light" ? "bg-default-100" : cursorColor[color],
+                    ),
+              ),
               classNames?.cursor,
             )}
             style={{ ...cursor, ...styles?.cursor }}
@@ -295,22 +297,24 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
               disabled={!usable}
               onClick={() => setSelected(t.id)}
               onKeyDown={(e) => onKeyDown(e, i)}
-              className={cx(
-                "sb sb-press relative z-10 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-medium transition-colors",
-                "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
-                sizeClass[size],
-                underlined && vertical ? `ps-4 ${padEnd[size]}` : padClass[size],
-                underlined ? "rounded-none" : radiusClass[radius],
-                fullWidth && !vertical && "flex-1",
-                vertical ? "justify-start" : "justify-center",
-                isSel
-                  ? underlined
-                    ? lineText[color]
-                    : variant === "light"
-                      ? "text-foreground"
-                      : selectedText[color]
-                  : "text-default-600 hover:text-foreground",
-                !usable && "cursor-not-allowed opacity-50",
+              className={merge(
+                cx(
+                  "sb sb-press relative z-10 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-medium transition-colors",
+                  "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
+                  sizeClass[size],
+                  underlined && vertical ? `ps-4 ${padEnd[size]}` : padClass[size],
+                  underlined ? "rounded-none" : radiusClass[radius],
+                  fullWidth && !vertical && "flex-1",
+                  vertical ? "justify-start" : "justify-center",
+                  isSel
+                    ? underlined
+                      ? lineText[color]
+                      : variant === "light"
+                        ? "text-foreground"
+                        : selectedText[color]
+                    : "text-default-600 hover:text-foreground",
+                  !usable && "cursor-not-allowed opacity-50",
+                ),
                 classNames?.tab,
               )}
               style={styles?.tab}
@@ -332,7 +336,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
             hidden={!isSel}
             // an empty panel (tabs used as a switch) would be an invisible tab stop
             tabIndex={t.children == null ? undefined : 0}
-            className={cx(
+            className={merge(
               "min-w-0 flex-1 rounded-md focus-visible:outline-2 focus-visible:outline-focus",
               classNames?.panel,
             )}

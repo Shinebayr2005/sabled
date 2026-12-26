@@ -1,10 +1,10 @@
+import { merge } from "../../utils/cx";
 import { describedBy } from "../../utils/describedBy";
 import "../../styles/base.css";
 import "../../styles/required.css";
 import "../../styles/shake.css";
 import "../field-base/styles.css";
 import "./styles.css";
-import { fullWidthClass } from "../../utils/cx";
 import React, {
   forwardRef,
   useEffect,
@@ -226,13 +226,13 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
 
     return (
       <div
-        className={`sb ${fullWidthClass(fullWidth, className, classNames?.base)} ${className} ${classNames?.base ?? ""}`}
+        className={merge(`sb ${fullWidth ? "w-full" : ""}`, className, classNames?.base)}
         style={styles?.base}
       >
         {label && (
           <label
             htmlFor={textareaId}
-            className={`${labelClasses} ${classNames?.label ?? ""}`}
+            className={merge(labelClasses, classNames?.label)}
             style={styles?.label}
           >
             {label}
@@ -252,7 +252,10 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
             required={isRequired}
             rows={minRows}
             maxLength={maxLength}
-            className={`sb ${textareaClasses} ${showClear || isClearable ? "pe-9" : sizeClasses[size].endEdge} ${classNames?.textarea ?? ""}`}
+            className={merge(
+              `sb ${textareaClasses} ${showClear || isClearable ? "pe-9" : sizeClasses[size].endEdge}`,
+              classNames?.textarea,
+            )}
             {...props}
             aria-describedby={describedBy(
               props["aria-describedby"],
@@ -273,7 +276,10 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
               type="button"
               aria-label="Clear"
               onClick={clear}
-              className={`sb absolute end-2 top-2 inline-flex h-6 w-6 items-center justify-center rounded-full text-default-500 hover:bg-default-100 hover:text-default-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${classNames?.clearButton ?? ""}`}
+              className={merge(
+                "sb absolute end-2 top-2 inline-flex h-6 w-6 items-center justify-center rounded-full text-default-500 hover:bg-default-100 hover:text-default-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                classNames?.clearButton,
+              )}
               style={styles?.clearButton}
             >
               <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4" aria-hidden="true">
@@ -286,14 +292,20 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         <div className="flex justify-between items-start mt-1.5">
           <div
             id={helperId}
-            className={`min-w-0 ${sizeClasses[size].description} ${showError ? "text-danger-600" : "text-default-500"} ${classNames?.helper ?? ""}`}
+            className={merge(
+              `min-w-0 ${sizeClasses[size].description} ${showError ? "text-danger-600" : "text-default-500"}`,
+              classNames?.helper,
+            )}
             style={styles?.helper}
           >
             {showError ? errorMessage : description}
           </div>
           {showCharCount && maxLength && (
             <div
-              className={`text-sm ${charCount > maxLength * 0.9 ? "text-danger-500" : "text-default-500"} ${classNames?.counter ?? ""}`}
+              className={merge(
+                `text-sm ${charCount > maxLength * 0.9 ? "text-danger-500" : "text-default-500"}`,
+                classNames?.counter,
+              )}
               style={styles?.counter}
             >
               {charCount}/{maxLength}

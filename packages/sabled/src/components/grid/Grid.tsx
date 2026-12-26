@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import {
   alignValue,
   BREAKPOINTS,
@@ -58,7 +58,7 @@ const Grid = forwardRef<HTMLElement, GridProps>(
     return (
       <Comp
         ref={ref}
-        className={cx("sb", min ? "sb-grid-auto" : "sb-grid", className)}
+        className={merge(cx("sb", min ? "sb-grid-auto" : "sb-grid"), className)}
         style={{
           ...(min ? { "--sb-min": min } : responsiveVars("cols", cols)),
           ...gapStyle(gap, rowGap, columnGap),
@@ -107,7 +107,7 @@ export const GridItem = forwardRef<HTMLElement, GridItemProps>(
   ({ span, offset, as: Comp = "div", className, style, ...props }, ref) => (
     <Comp
       ref={ref}
-      className={cx("sb sb-grid-item min-w-0", className)}
+      className={merge("sb sb-grid-item min-w-0", className)}
       style={{ ...itemVars(span, offset), ...style }}
       {...props}
     />

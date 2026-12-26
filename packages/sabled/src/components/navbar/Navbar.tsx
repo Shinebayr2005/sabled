@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useId, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import Burger from "../burger/Burger";
 
 /** Inner parts of Navbar that `classNames` can style. */
@@ -93,12 +93,14 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
     return (
       <header
         ref={ref}
-        className={cx(
-          "sb @container/navbar z-40 w-full transition-transform duration-200 motion-reduce:transition-none",
-          sticky && "sticky top-0",
-          blurred ? "bg-background/75 backdrop-blur-lg backdrop-saturate-150" : "bg-background",
-          bordered && "border-b border-default-200",
-          hidden && !open && "-translate-y-full",
+        className={merge(
+          cx(
+            "sb @container/navbar z-40 w-full transition-transform duration-200 motion-reduce:transition-none",
+            sticky && "sticky top-0",
+            blurred ? "bg-background/75 backdrop-blur-lg backdrop-saturate-150" : "bg-background",
+            bordered && "border-b border-default-200",
+            hidden && !open && "-translate-y-full",
+          ),
           className,
           classNames?.base,
         )}
@@ -106,9 +108,11 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
         style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         <div
-          className={cx(
-            "mx-auto flex h-16 items-center gap-2 px-2 @[24rem]/navbar:gap-4 @[24rem]/navbar:px-4",
-            widths[maxWidth],
+          className={merge(
+            cx(
+              "mx-auto flex h-16 items-center gap-2 px-2 @[24rem]/navbar:gap-4 @[24rem]/navbar:px-4",
+              widths[maxWidth],
+            ),
             classNames?.inner,
           )}
           style={styles?.inner}
@@ -123,7 +127,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
           )}
           {brand && (
             <div
-              className={cx(
+              className={merge(
                 "flex shrink-0 items-center gap-2 font-semibold text-foreground",
                 classNames?.brand,
               )}
@@ -135,7 +139,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
           {children && (
             <nav
               aria-label="Main"
-              className={cx(
+              className={merge(
                 "@max-[48rem]/navbar:hidden flex-1 items-center justify-center gap-1 @[48rem]/navbar:flex",
                 classNames?.content,
               )}
@@ -146,7 +150,10 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
           )}
           {end && (
             <div
-              className={cx("ms-auto flex items-center gap-2 whitespace-nowrap", classNames?.end)}
+              className={merge(
+                "ms-auto flex items-center gap-2 whitespace-nowrap",
+                classNames?.end,
+              )}
               style={styles?.end}
             >
               {end}
@@ -157,7 +164,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
           <nav
             id={id}
             aria-label="Main"
-            className={cx(
+            className={merge(
               "sb-navbar-menu flex flex-col gap-1 border-t border-default-200 px-4 py-3 @[48rem]/navbar:hidden [&_a]:rounded-lg [&_a]:px-3 [&_a]:py-2",
               classNames?.menu,
             )}
@@ -182,9 +189,11 @@ export const NavbarLink = forwardRef<HTMLAnchorElement, NavbarLinkProps>(
     <a
       ref={ref}
       aria-current={active ? "page" : undefined}
-      className={cx(
-        "sb sb-press rounded-md px-3 py-1.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-focus",
-        active ? "font-medium text-foreground" : "text-default-600 hover:text-foreground",
+      className={merge(
+        cx(
+          "sb sb-press rounded-md px-3 py-1.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-focus",
+          active ? "font-medium text-foreground" : "text-default-600 hover:text-foreground",
+        ),
         className,
       )}
       {...props}

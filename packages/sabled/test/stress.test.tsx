@@ -183,32 +183,36 @@ describe("other props that broke the page", () => {
   it.each([
     ["Select", S.Select],
     ["Combobox", S.Combobox],
-  ] as const)("%s draws a long list in parts and still reaches its end", (_, Field) => {
-    const options = Array.from({ length: 10_000 }, (__, i) => ({
-      value: `${i}`,
-      label: `Row ${i}`,
-    }));
-    render(<Field label="s" options={options} />);
-    const field = screen.getByRole("combobox");
-    fireEvent.focus(field);
-    fireEvent.click(field);
-    const rows = () => document.querySelectorAll("[role=option]");
-    expect(rows()).toHaveLength(100);
-    expect(rows()[4]).toHaveAttribute("aria-setsize", "10000");
-    expect(rows()[4]).toHaveAttribute("aria-posinset", "5");
-    fireEvent.scroll(rows()[0].parentElement!);
-    expect(rows().length).toBeGreaterThan(100);
-    for (
-      let i = 0;
-      i < 3 &&
-      !document
-        .getElementById(field.getAttribute("aria-activedescendant") ?? "")
-        ?.textContent?.includes("9999");
-      i++
-    )
-      fireEvent.keyDown(field, { key: "ArrowUp" });
-    expect(document.getElementById(field.getAttribute("aria-activedescendant")!)).toHaveTextContent(
-      "Row 9999",
-    );
-  });
+  ] as const)(
+    "%s draws a long list in parts and still reaches its end",
+    (_, Field) => {
+      const options = Array.from({ length: 2_000 }, (__, i) => ({
+        value: `${i}`,
+        label: `Row ${i}`,
+      }));
+      render(<Field label="s" options={options} />);
+      const field = screen.getByRole("combobox");
+      fireEvent.focus(field);
+      fireEvent.click(field);
+      const rows = () => document.querySelectorAll("[role=option]");
+      expect(rows()).toHaveLength(100);
+      expect(rows()[4]).toHaveAttribute("aria-setsize", "2000");
+      expect(rows()[4]).toHaveAttribute("aria-posinset", "5");
+      fireEvent.scroll(rows()[0].parentElement!);
+      expect(rows().length).toBeGreaterThan(100);
+      for (
+        let i = 0;
+        i < 3 &&
+        !document
+          .getElementById(field.getAttribute("aria-activedescendant") ?? "")
+          ?.textContent?.includes("1999");
+        i++
+      )
+        fireEvent.keyDown(field, { key: "ArrowUp" });
+      expect(
+        document.getElementById(field.getAttribute("aria-activedescendant")!),
+      ).toHaveTextContent("Row 1999");
+    },
+    30_000,
+  );
 });

@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useImperativeHandle, useRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
 import type { SbSize } from "../../utils/props";
@@ -131,9 +131,8 @@ const Editable = forwardRef<HTMLDivElement, EditableProps>(
     return (
       <div
         ref={root}
-        className={cx(
-          "sb group inline-flex max-w-full items-start gap-1",
-          text[size],
+        className={merge(
+          cx("sb group inline-flex max-w-full items-start gap-1", text[size]),
           className,
           classNames?.base,
         )}
@@ -173,9 +172,11 @@ const Editable = forwardRef<HTMLDivElement, EditableProps>(
                   finish(true);
                 }
               }}
-              className={cx(
-                "sb min-w-[8ch] flex-1 rounded-md bg-content1 px-1.5 py-0.5 text-inherit outline-2 outline-primary [font:inherit] [field-sizing:content]",
-                multiline && "resize-y",
+              className={merge(
+                cx(
+                  "sb min-w-[8ch] flex-1 rounded-md bg-content1 px-1.5 py-0.5 text-inherit outline-2 outline-primary [font:inherit] [field-sizing:content]",
+                  multiline && "resize-y",
+                ),
                 classNames?.input,
               )}
               style={styles?.input}
@@ -183,7 +184,7 @@ const Editable = forwardRef<HTMLDivElement, EditableProps>(
             {failed && (
               <span
                 role="alert"
-                className={cx("text-xs text-danger-700", classNames?.message)}
+                className={merge("text-xs text-danger-700", classNames?.message)}
                 style={styles?.message}
               >
                 {saveErrorLabel}
@@ -191,7 +192,7 @@ const Editable = forwardRef<HTMLDivElement, EditableProps>(
             )}
             {controls && (
               <span
-                className={cx("flex shrink-0 gap-1 self-center", classNames?.actions)}
+                className={merge("flex shrink-0 gap-1 self-center", classNames?.actions)}
                 style={styles?.actions}
               >
                 <button
@@ -199,7 +200,7 @@ const Editable = forwardRef<HTMLDivElement, EditableProps>(
                   disabled={pending}
                   aria-label="Save"
                   onClick={() => finish(true)}
-                  className={cx(
+                  className={merge(
                     "sb inline-flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground hover:opacity-90",
                     classNames?.save,
                   )}
@@ -212,7 +213,7 @@ const Editable = forwardRef<HTMLDivElement, EditableProps>(
                   disabled={pending}
                   aria-label="Cancel"
                   onClick={() => finish(false)}
-                  className={cx(
+                  className={merge(
                     "sb inline-flex size-7 items-center justify-center rounded-md bg-default-100 text-default-700 hover:bg-default-200",
                     classNames?.cancel,
                   )}
@@ -230,9 +231,11 @@ const Editable = forwardRef<HTMLDivElement, EditableProps>(
             disabled={disabled}
             onClick={start}
             aria-label={`${ariaLabel}: ${saved || placeholder}`}
-            className={cx(
-              "sb sb-press -mx-1.5 max-w-[calc(100%+0.75rem)] [--sb-press:0.99] rounded-md px-1.5 py-0.5 text-start break-words whitespace-pre-wrap transition-colors hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:hover:bg-transparent",
-              !saved && "text-default-400",
+            className={merge(
+              cx(
+                "sb sb-press -mx-1.5 max-w-[calc(100%+0.75rem)] [--sb-press:0.99] rounded-md px-1.5 py-0.5 text-start break-words whitespace-pre-wrap transition-colors hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:hover:bg-transparent",
+                !saved && "text-default-400",
+              ),
               classNames?.preview,
             )}
             style={styles?.preview}

@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useId } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 
 export interface FieldsetProps extends Omit<
   React.FieldsetHTMLAttributes<HTMLFieldSetElement>,
@@ -48,9 +48,8 @@ const Fieldset = forwardRef<HTMLFieldSetElement, FieldsetProps>(
       <fieldset
         ref={ref}
         aria-describedby={description ? `${id}-d` : undefined}
-        className={cx(
-          "sb m-0 min-w-0 disabled:opacity-60",
-          looks[variant],
+        className={merge(
+          cx("sb m-0 min-w-0 disabled:opacity-60", looks[variant]),
           className,
           classNames?.base,
         )}
@@ -59,9 +58,8 @@ const Fieldset = forwardRef<HTMLFieldSetElement, FieldsetProps>(
       >
         {legend && (
           <legend
-            className={cx(
-              "p-0 text-base font-semibold text-foreground",
-              "float-start w-full",
+            className={merge(
+              cx("p-0 text-base font-semibold text-foreground", "float-start w-full"),
               classNames?.legend,
             )}
             style={styles?.legend}
@@ -72,17 +70,15 @@ const Fieldset = forwardRef<HTMLFieldSetElement, FieldsetProps>(
         {description && (
           <p
             id={`${id}-d`}
-            className={cx("clear-both pt-1 text-sm text-default-500", classNames?.description)}
+            className={merge("clear-both pt-1 text-sm text-default-500", classNames?.description)}
             style={styles?.description}
           >
             {description}
           </p>
         )}
         <div
-          className={cx(
-            "clear-both flex flex-col",
-            (legend || description) && "pt-4",
-            gaps[gap],
+          className={merge(
+            cx("clear-both flex flex-col", (legend || description) && "pt-4", gaps[gap]),
             classNames?.content,
           )}
           style={styles?.content}

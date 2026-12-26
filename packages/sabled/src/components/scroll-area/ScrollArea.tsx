@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 
 export type ScrollAreaSlot = "base" | "viewport";
 
@@ -86,9 +86,11 @@ const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(
         data-scrollbar={scrollbar}
         data-fade={fade || undefined}
         data-orientation={orientation}
-        className={cx(
-          "sb sb-scroll-area relative overscroll-contain focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
-          overflow[orientation],
+        className={merge(
+          cx(
+            "sb sb-scroll-area relative overscroll-contain focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+            overflow[orientation],
+          ),
           className,
           classNames?.base,
           classNames?.viewport,

@@ -12,7 +12,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { FormValue } from "../../utils/FormValue";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
@@ -221,9 +221,19 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
       >
         <div
           ref={box}
-          className={cx(
-            fieldBox({ size, variant, color, radius, focused: focused || open, invalid, disabled }),
-            "gap-2",
+          className={merge(
+            cx(
+              fieldBox({
+                size,
+                variant,
+                color,
+                radius,
+                focused: focused || open,
+                invalid,
+                disabled,
+              }),
+              "gap-2",
+            ),
             classNames?.field,
           )}
           style={styles?.field}
@@ -296,7 +306,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
                 setOpen(false);
               }
             }}
-            className={cx(
+            className={merge(
               "sb min-w-0 flex-1 bg-transparent text-foreground outline-none placeholder:text-default-500 disabled:cursor-not-allowed",
               classNames?.input,
             )}

@@ -2,7 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useRef, useState } from "react";
 import { useResizeObserver } from "../../hooks/useObservers";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { say } from "../../utils/words";
 import { dateFormatter } from "../../utils/date";
 import { isMongolian } from "../../utils/isMongolian";
@@ -166,7 +166,7 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
       <div
         ref={ref}
         data-compact={compact || undefined}
-        className={cx(
+        className={merge(
           "sb sb-event-calendar flex min-w-0 flex-col gap-3 text-sm",
           className,
           classNames?.base,
@@ -174,7 +174,10 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
         {...props}
         style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
-        <div className={cx("flex items-center gap-2", classNames?.header)} style={styles?.header}>
+        <div
+          className={merge("flex items-center gap-2", classNames?.header)}
+          style={styles?.header}
+        >
           <h2
             aria-live="polite"
             className={cx(
@@ -212,7 +215,7 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
           ref={gridRef}
           role="grid"
           aria-label={title}
-          className={cx(
+          className={merge(
             "w-full table-fixed border-collapse overflow-hidden rounded-xl",
             classNames?.grid,
           )}
@@ -275,12 +278,14 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
                         else return;
                         e.preventDefault();
                       }}
-                      className={cx(
-                        "h-28 cursor-pointer border border-default-200 p-1 align-top outline-none transition-colors focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset",
-                        inMonth
-                          ? "bg-content1 hover:bg-default-50"
-                          : "bg-default-50 text-default-400",
-                        isSel && "bg-primary/5",
+                      className={merge(
+                        cx(
+                          "h-28 cursor-pointer border border-default-200 p-1 align-top outline-none transition-colors focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-inset",
+                          inMonth
+                            ? "bg-content1 hover:bg-default-50"
+                            : "bg-default-50 text-default-400",
+                          isSel && "bg-primary/5",
+                        ),
                         classNames?.cell,
                       )}
                       style={styles?.cell}
@@ -321,9 +326,11 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
                       ) : (
                         <span className="flex flex-col gap-0.5">
                           {evs.slice(0, maxEvents).map((ev, i) => {
-                            const cls = cx(
-                              "relative block w-full truncate rounded-md py-0.5 ps-2.5 pe-1 text-start text-xs font-medium before:absolute before:inset-y-1 before:start-1 before:w-0.5 before:rounded-full",
-                              chip[ev.color ?? "primary"],
+                            const cls = merge(
+                              cx(
+                                "relative block w-full truncate rounded-md py-0.5 ps-2.5 pe-1 text-start text-xs font-medium before:absolute before:inset-y-1 before:start-1 before:w-0.5 before:rounded-full",
+                                chip[ev.color ?? "primary"],
+                              ),
                               classNames?.event,
                             );
                             return onEventClick ? (
@@ -367,9 +374,11 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
           <div aria-live="polite" className="flex min-w-0 flex-col gap-1.5">
             <strong className="text-xs font-medium text-default-600">{full.format(sel)}</strong>
             {selectedEvents.map((ev, i) => {
-              const cls = cx(
-                "relative w-full rounded-lg px-3 py-2 text-start text-sm font-medium [overflow-wrap:anywhere] before:absolute before:inset-y-2 before:start-1 before:w-0.5 before:rounded-full",
-                chip[ev.color ?? "primary"],
+              const cls = merge(
+                cx(
+                  "relative w-full rounded-lg px-3 py-2 text-start text-sm font-medium [overflow-wrap:anywhere] before:absolute before:inset-y-2 before:start-1 before:w-0.5 before:rounded-full",
+                  chip[ev.color ?? "primary"],
+                ),
                 classNames?.event,
               );
               return onEventClick ? (

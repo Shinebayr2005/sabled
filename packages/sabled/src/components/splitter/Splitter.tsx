@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useCallback, useRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { finite } from "../../utils/finite";
 
 export type SplitterSlot = "base" | "panel" | "handle";
@@ -155,11 +155,13 @@ const Splitter = forwardRef<HTMLDivElement, SplitterProps>(
           else if (ref) ref.current = el;
         }}
         data-orientation={orientation}
-        className={cx(
-          "sb flex size-full min-h-0 min-w-0",
-          vertical ? "flex-col" : "flex-row",
-          dragging !== null && (vertical ? "cursor-row-resize" : "cursor-col-resize"),
-          dragging !== null && "select-none",
+        className={merge(
+          cx(
+            "sb flex size-full min-h-0 min-w-0",
+            vertical ? "flex-col" : "flex-row",
+            dragging !== null && (vertical ? "cursor-row-resize" : "cursor-col-resize"),
+            dragging !== null && "select-none",
+          ),
           className,
           classNames?.base,
         )}
@@ -179,7 +181,7 @@ const Splitter = forwardRef<HTMLDivElement, SplitterProps>(
             <React.Fragment key={panel.key ?? i}>
               <div
                 {...rest}
-                className={cx("min-h-0 min-w-0 overflow-auto", classNames?.panel, pc)}
+                className={merge(cx("min-h-0 min-w-0 overflow-auto", pc), classNames?.panel)}
                 style={{ flexBasis: 0, flexGrow: sizes[i], ...style, ...styles?.panel }}
               />
               {i < panels.length - 1 && (
@@ -197,14 +199,16 @@ const Splitter = forwardRef<HTMLDivElement, SplitterProps>(
                   data-dragging={dragging === i || undefined}
                   onPointerDown={startDrag(i)}
                   onKeyDown={onKey(i)}
-                  className={cx(
-                    "sb-splitter-handle group relative shrink-0 touch-none bg-divider outline-none",
-                    vertical ? "h-px w-full" : "h-full w-px",
-                    disabled
-                      ? "cursor-default"
-                      : vertical
-                        ? "cursor-row-resize"
-                        : "cursor-col-resize",
+                  className={merge(
+                    cx(
+                      "sb-splitter-handle group relative shrink-0 touch-none bg-divider outline-none",
+                      vertical ? "h-px w-full" : "h-full w-px",
+                      disabled
+                        ? "cursor-default"
+                        : vertical
+                          ? "cursor-row-resize"
+                          : "cursor-col-resize",
+                    ),
                     classNames?.handle,
                   )}
                   style={styles?.handle}

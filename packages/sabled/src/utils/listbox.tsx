@@ -5,7 +5,7 @@
  */
 import React, { useEffect, useRef } from "react";
 import { showRow, useRows } from "./useRows";
-import { cx } from "./cx";
+import { cx, merge } from "./cx";
 import { Icon } from "./icons";
 
 import { fold, type ListOption } from "./options";
@@ -93,9 +93,8 @@ export function OptionList({
       aria-busy={loading || undefined}
       style={style}
       onScroll={rows.onScroll}
-      className={cx(
-        "relative overflow-auto outline-none",
-        fill ? "min-h-0 flex-1 p-2" : "max-h-72 p-1",
+      className={merge(
+        cx("relative overflow-auto outline-none", fill ? "min-h-0 flex-1 p-2" : "max-h-72 p-1"),
         className,
       )}
     >

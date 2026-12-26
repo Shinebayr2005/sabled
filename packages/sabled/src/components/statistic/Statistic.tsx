@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { numberFormatter } from "../../utils/number";
 import { useLatest } from "../../hooks/useLatest";
 
@@ -99,19 +99,24 @@ const Statistic = forwardRef<HTMLDivElement, StatisticProps>(
     return (
       <div
         ref={ref}
-        className={cx("sb flex flex-col gap-1", className, classNames?.base)}
+        className={merge("sb flex flex-col gap-1", className, classNames?.base)}
         {...props}
         style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
         {label && (
-          <div className={cx("text-sm text-default-600", classNames?.label)} style={styles?.label}>
+          <div
+            className={merge("text-sm text-default-600", classNames?.label)}
+            style={styles?.label}
+          >
             {label}
           </div>
         )}
         <div
-          className={cx(
-            "flex items-baseline gap-1 font-semibold tracking-tight text-foreground tabular-nums",
-            valueSize[size],
+          className={merge(
+            cx(
+              "flex items-baseline gap-1 font-semibold tracking-tight text-foreground tabular-nums",
+              valueSize[size],
+            ),
             classNames?.value,
           )}
           style={styles?.value}
@@ -141,7 +146,7 @@ const Statistic = forwardRef<HTMLDivElement, StatisticProps>(
         </div>
         {hasTrend && !loading && (
           <div
-            className={cx("flex items-center gap-1.5 text-sm", classNames?.trend)}
+            className={merge("flex items-center gap-1.5 text-sm", classNames?.trend)}
             style={styles?.trend}
           >
             <span

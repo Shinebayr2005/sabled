@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 
 export interface BurgerProps extends Omit<
   React.ButtonHTMLAttributes<HTMLButtonElement>,
@@ -46,9 +46,11 @@ const Burger = forwardRef<HTMLButtonElement, BurgerProps>(
         onClick?.(e);
         if (!e.defaultPrevented) onOpenChange?.(!open);
       }}
-      className={cx(
-        "sb-press sb-press-sm sb relative inline-flex shrink-0 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
-        box[size],
+      className={merge(
+        cx(
+          "sb-press sb-press-sm sb relative inline-flex shrink-0 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-default-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+          box[size],
+        ),
         className,
         classNames?.base,
       )}
@@ -59,12 +61,14 @@ const Burger = forwardRef<HTMLButtonElement, BurgerProps>(
         <span
           key={i}
           aria-hidden
-          className={cx(
-            "absolute h-0.5 rounded-full bg-current transition-[opacity,translate,rotate,scale] duration-200 motion-reduce:transition-none",
-            bar[size],
-            i === 0 && (open ? "translate-y-0 rotate-45" : "-translate-y-1.5"),
-            i === 1 && (open ? "scale-x-0 opacity-0" : "opacity-100"),
-            i === 2 && (open ? "translate-y-0 -rotate-45" : "translate-y-1.5"),
+          className={merge(
+            cx(
+              "absolute h-0.5 rounded-full bg-current transition-[opacity,translate,rotate,scale] duration-200 motion-reduce:transition-none",
+              bar[size],
+              i === 0 && (open ? "translate-y-0 rotate-45" : "-translate-y-1.5"),
+              i === 1 && (open ? "scale-x-0 opacity-0" : "opacity-100"),
+              i === 2 && (open ? "translate-y-0 -rotate-45" : "translate-y-1.5"),
+            ),
             classNames?.line,
           )}
           style={styles?.line}

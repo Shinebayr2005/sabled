@@ -4,7 +4,7 @@ import "../field-base/styles.css";
 import "../listbox-base/styles.css";
 import "./styles.css";
 import React, { forwardRef, useId, useImperativeHandle, useMemo, useRef, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import { useFormReset } from "../../hooks/useFormReset";
 import { useFieldError } from "../form/context";
@@ -166,9 +166,11 @@ const Mentions = forwardRef<HTMLTextAreaElement, MentionsProps>(
       >
         <div
           ref={box}
-          className={cx(
-            fieldBox({ size, variant, color, radius, focused, invalid, disabled }),
-            "h-auto py-2",
+          className={merge(
+            cx(
+              fieldBox({ size, variant, color, radius, focused, invalid, disabled }),
+              "h-auto py-2",
+            ),
             classNames?.field,
           )}
           style={styles?.field}
@@ -223,7 +225,7 @@ const Mentions = forwardRef<HTMLTextAreaElement, MentionsProps>(
                 setMatch(null);
               }
             }}
-            className={cx(
+            className={merge(
               "sb min-w-0 flex-1 resize-y bg-transparent text-foreground outline-none placeholder:text-default-500 disabled:cursor-not-allowed",
               classNames?.textarea,
             )}

@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 
 export type SkeletonAnimation = "pulse" | "wave" | "none";
 export type SkeletonRadius = "none" | "sm" | "md" | "lg" | "full";
@@ -74,7 +74,7 @@ const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
         <div
           ref={ref}
           {...live}
-          className={cx("sb flex w-full flex-col gap-2.5", className, classNames?.base)}
+          className={merge("sb flex w-full flex-col gap-2.5", className, classNames?.base)}
           {...props}
           style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
         >
@@ -82,11 +82,13 @@ const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
             <div
               key={i}
               aria-hidden
-              className={cx(
-                block,
-                radiusClass[radius ?? "md"],
-                "h-3",
-                i === lines - 1 && lines > 1 ? "w-3/5" : "w-full",
+              className={merge(
+                cx(
+                  block,
+                  radiusClass[radius ?? "md"],
+                  "h-3",
+                  i === lines - 1 && lines > 1 ? "w-3/5" : "w-full",
+                ),
                 classNames?.line,
               )}
               style={styles?.line}
@@ -100,7 +102,7 @@ const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
       <div
         ref={ref}
         {...live}
-        className={cx(block, radiusClass[radius ?? "lg"], className, classNames?.base)}
+        className={merge(cx(block, radiusClass[radius ?? "lg"]), className, classNames?.base)}
         {...props}
         style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >

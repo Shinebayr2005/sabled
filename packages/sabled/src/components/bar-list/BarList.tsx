@@ -2,7 +2,7 @@ import "../../styles/base.css";
 import "../../styles/chart.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { paletteColor, useDrawIn, type ChartColor, type ChartPalette } from "../../utils/chart";
 
 export interface BarListItem {
@@ -114,9 +114,11 @@ const BarList = forwardRef<HTMLUListElement, BarListProps>(
       <ul
         ref={ref}
         data-motion={animate}
-        className={cx(
-          "sb sb-chart m-0 grid list-none content-start grid-cols-[minmax(0,1fr)_auto] p-0",
-          "gap-1",
+        className={merge(
+          cx(
+            "sb sb-chart m-0 grid list-none content-start grid-cols-[minmax(0,1fr)_auto] p-0",
+            "gap-1",
+          ),
           className,
           classNames?.base,
         )}
@@ -133,7 +135,7 @@ const BarList = forwardRef<HTMLUListElement, BarListProps>(
           const interactive = !!(r.href || onItemClick);
           const value = (
             <span
-              className={cx(
+              className={merge(
                 "flex shrink-0 items-baseline justify-end gap-2 text-sm font-semibold text-foreground tabular-nums",
                 classNames?.icon,
               )}
@@ -142,7 +144,7 @@ const BarList = forwardRef<HTMLUListElement, BarListProps>(
               {format(r.value)}
               {showPercent && (
                 <span
-                  className={cx(
+                  className={merge(
                     "w-9 text-end text-xs font-medium text-default-500",
                     classNames?.rank,
                   )}
@@ -155,7 +157,7 @@ const BarList = forwardRef<HTMLUListElement, BarListProps>(
           );
           const label = (
             <span
-              className={cx(
+              className={merge(
                 "relative flex min-w-0 items-center gap-2 text-sm font-medium text-foreground",
                 classNames?.bar,
               )}
@@ -163,20 +165,23 @@ const BarList = forwardRef<HTMLUListElement, BarListProps>(
             >
               {r.icon && (
                 <span
-                  className={cx("flex shrink-0 text-default-600 [&>svg]:size-4", classNames?.icon)}
+                  className={merge(
+                    "flex shrink-0 text-default-600 [&>svg]:size-4",
+                    classNames?.icon,
+                  )}
                   style={styles?.icon}
                 >
                   {r.icon}
                 </span>
               )}
-              <span className={cx("truncate", classNames?.label)} style={styles?.label}>
+              <span className={merge("truncate", classNames?.label)} style={styles?.label}>
                 {r.name}
               </span>
               {r.href && (
                 <svg
                   aria-hidden
                   viewBox="0 0 16 16"
-                  className={cx(
+                  className={merge(
                     "size-3.5 shrink-0 -translate-x-1 text-default-500 opacity-0 transition-[opacity,translate] duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100",
                     classNames?.linkIcon,
                   )}
@@ -197,28 +202,28 @@ const BarList = forwardRef<HTMLUListElement, BarListProps>(
           const inner =
             variant === "line" ? (
               <span
-                className={cx("col-span-2 flex w-full flex-col gap-2", classNames?.value)}
+                className={merge("col-span-2 flex w-full flex-col gap-2", classNames?.value)}
                 style={styles?.value}
               >
                 <span
-                  className={cx("flex items-center gap-4", classNames?.content)}
+                  className={merge("flex items-center gap-4", classNames?.content)}
                   style={styles?.content}
                 >
-                  <span className={cx("min-w-0 flex-1", classNames?.name)} style={styles?.name}>
+                  <span className={merge("min-w-0 flex-1", classNames?.name)} style={styles?.name}>
                     {label}
                   </span>
                   {value}
                 </span>
                 <span
                   aria-hidden
-                  className={cx(
+                  className={merge(
                     "h-2 w-full overflow-hidden rounded-full bg-default-100",
                     classNames?.track,
                   )}
                   style={styles?.track}
                 >
                   <span
-                    className={cx("block h-full rounded-full", classNames?.fill)}
+                    className={merge("block h-full rounded-full", classNames?.fill)}
                     style={{
                       ...grow,
                       background: `linear-gradient(90deg, color-mix(in oklab, ${c} 55%, transparent), ${c})`,
@@ -230,7 +235,7 @@ const BarList = forwardRef<HTMLUListElement, BarListProps>(
             ) : (
               <>
                 <span
-                  className={cx(
+                  className={merge(
                     "relative flex h-9 min-w-0 flex-1 items-center overflow-hidden rounded-lg bg-default-100/60 px-3",
                     classNames?.bar,
                   )}
@@ -238,7 +243,7 @@ const BarList = forwardRef<HTMLUListElement, BarListProps>(
                 >
                   <span
                     aria-hidden
-                    className={cx(
+                    className={merge(
                       "absolute inset-y-0 start-0 rounded-lg transition-[filter] duration-200 group-hover:saturate-[1.8] group-focus-visible:saturate-[1.8]",
                       classNames?.fill,
                     )}
@@ -263,13 +268,13 @@ const BarList = forwardRef<HTMLUListElement, BarListProps>(
           return (
             <li
               key={r.name}
-              className={cx("col-span-2 grid grid-cols-subgrid", classNames?.item)}
+              className={merge("col-span-2 grid grid-cols-subgrid", classNames?.item)}
               style={styles?.item}
             >
               {r.href ? (
                 <a
                   href={r.href}
-                  className={cx(cls, "no-underline", classNames?.action)}
+                  className={merge(cx(cls, "no-underline"), classNames?.action)}
                   style={styles?.action}
                 >
                   {inner}
@@ -278,13 +283,13 @@ const BarList = forwardRef<HTMLUListElement, BarListProps>(
                 <button
                   type="button"
                   onClick={() => onItemClick(r)}
-                  className={cx(cls, classNames?.action)}
+                  className={merge(cx(cls), classNames?.action)}
                   style={styles?.action}
                 >
                   {inner}
                 </button>
               ) : (
-                <div className={cx(cls, classNames?.action)} style={styles?.action}>
+                <div className={merge(cx(cls), classNames?.action)} style={styles?.action}>
                   {inner}
                 </div>
               )}

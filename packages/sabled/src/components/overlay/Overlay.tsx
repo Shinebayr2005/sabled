@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 
 export interface OverlayProps extends React.HTMLAttributes<HTMLDivElement> {
   classNames?: Partial<Record<"base" | "backdrop" | "content", string>>;
@@ -45,10 +45,12 @@ const Overlay = forwardRef<HTMLDivElement, OverlayProps>(
   ) => (
     <div
       ref={ref}
-      className={cx(
-        "sb inset-0",
-        fixed ? "fixed" : "absolute",
-        center && "flex items-center justify-center",
+      className={merge(
+        cx(
+          "sb inset-0",
+          fixed ? "fixed" : "absolute",
+          center && "flex items-center justify-center",
+        ),
         className,
         classNames?.base,
       )}
@@ -62,15 +64,14 @@ const Overlay = forwardRef<HTMLDivElement, OverlayProps>(
     >
       <span
         aria-hidden
-        className={cx(
-          "absolute inset-0",
-          !color && !gradient && "bg-overlay",
+        className={merge(
+          cx("absolute inset-0", !color && !gradient && "bg-overlay"),
           classNames?.backdrop,
         )}
         style={{ opacity, background: gradient ?? color, ...styles?.backdrop }}
       />
       {children && (
-        <div className={cx("relative", classNames?.content)} style={styles?.content}>
+        <div className={merge("relative", classNames?.content)} style={styles?.content}>
           {children}
         </div>
       )}

@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useMemo } from "react";
-import { cx } from "../../utils/cx";
+import { merge } from "../../utils/cx";
 import { encodeQr, type QrLevel } from "./qr";
 
 export interface QRCodeProps extends Omit<React.SVGAttributes<SVGSVGElement>, "children"> {
@@ -77,7 +77,7 @@ const QRCode = forwardRef<SVGSVGElement, QRCodeProps>(
         width={size}
         height={size}
         shapeRendering="crispEdges"
-        className={cx("sb block rounded-md", className)}
+        className={merge("sb block rounded-md", className)}
         {...props}
       >
         <rect width={n} height={n} fill={bgColor} />

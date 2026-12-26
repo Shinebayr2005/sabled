@@ -1,3 +1,4 @@
+import { merge } from "../../utils/cx";
 import { describedBy } from "../../utils/describedBy";
 import "../../styles/base.css";
 import "./styles.css";
@@ -122,20 +123,22 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     const helperColor = error ? "text-danger-600" : "text-default-500";
 
     return (
-      <div className={`sb flex flex-col ${classNames?.base ?? ""}`} style={styles?.base}>
+      <div className={merge("sb flex flex-col", classNames?.base)} style={styles?.base}>
         <div className="flex items-center gap-2">
           <span className="sb-checkbox relative inline-flex shrink-0">
             <input
               ref={innerRef}
               id={inputId}
               type="checkbox"
-              className={`sb peer m-0 appearance-none border-2 bg-transparent transition-[background-color,border-color,box-shadow,scale] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sb-press sb-press-sm
+              className={merge(
+                `sb peer m-0 appearance-none border-2 bg-transparent transition-[background-color,border-color,box-shadow,scale] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sb-press sb-press-sm
               ${box}
               ${error ? "border-danger" : "border-default-300 hover:border-default-400"}
               ${fill[tone]}
-              ${disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"}
-              ${className} ${classNames?.input ?? ""}
-            `}
+              ${disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`,
+                className,
+                classNames?.input,
+              )}
               disabled={disabled}
               checked={checked}
               aria-invalid={error || undefined}
@@ -182,12 +185,12 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           {label && (
             <label
               htmlFor={inputId}
-              className={`
-                min-w-0 ${text} font-medium select-none
+              className={merge(
+                `min-w-0 ${text} font-medium select-none
                 ${disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"}
-                ${error ? "text-danger-600" : "text-default-700"}
-                ${classNames?.label ?? ""}
-              `}
+                ${error ? "text-danger-600" : "text-default-700"}`,
+                classNames?.label,
+              )}
               style={styles?.label}
             >
               {label}
@@ -198,7 +201,10 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
         {helper && (
           <p
             id={helperId}
-            className={`sb mt-1 text-sm ${helperColor} ${label ? indent : ""} ${classNames?.helper ?? ""}`}
+            className={merge(
+              `sb mt-1 text-sm ${helperColor} ${label ? indent : ""}`,
+              classNames?.helper,
+            )}
             style={styles?.helper}
           >
             {helper}

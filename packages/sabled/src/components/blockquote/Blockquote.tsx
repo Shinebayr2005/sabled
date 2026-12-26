@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import type { SbColor } from "../../utils/props";
 
@@ -57,16 +57,18 @@ const Blockquote = forwardRef<HTMLElement, BlockquoteProps>(
   ) => (
     <figure
       ref={ref}
-      className={cx("sb m-0", className, classNames?.base)}
+      className={merge("sb m-0", className, classNames?.base)}
       {...props}
       style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
     >
       <blockquote
         cite={source}
-        className={cx(
-          "relative m-0 rounded-e-lg border-s-4 bg-default-50 py-3 ps-5 text-foreground",
-          bar[color],
-          icon ? "pe-12" : "pe-4",
+        className={merge(
+          cx(
+            "relative m-0 rounded-e-lg border-s-4 bg-default-50 py-3 ps-5 text-foreground",
+            bar[color],
+            icon ? "pe-12" : "pe-4",
+          ),
           classNames?.quote,
         )}
         style={styles?.quote}
@@ -74,7 +76,7 @@ const Blockquote = forwardRef<HTMLElement, BlockquoteProps>(
         {icon && (
           <span
             aria-hidden
-            className={cx("absolute end-3 top-3", ink[color], classNames?.icon)}
+            className={merge(cx("absolute end-3 top-3", ink[color]), classNames?.icon)}
             style={styles?.icon}
           >
             {icon === true ? <Icon name="quote" size={22} /> : icon}
@@ -84,7 +86,7 @@ const Blockquote = forwardRef<HTMLElement, BlockquoteProps>(
       </blockquote>
       {cite && (
         <figcaption
-          className={cx("mt-2 ps-5 text-small text-default-500", classNames?.caption)}
+          className={merge("mt-2 ps-5 text-small text-default-500", classNames?.caption)}
           style={styles?.caption}
         >
           {cite}

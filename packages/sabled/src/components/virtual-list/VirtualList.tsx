@@ -9,7 +9,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { cx } from "../../utils/cx";
+import { merge } from "../../utils/cx";
 
 export interface VirtualListHandle {
   /** Scroll so the item at `index` is visible. */
@@ -181,7 +181,7 @@ const VirtualList = forwardRef<VirtualListHandle, VirtualListProps>(
         // a scrollable region must be reachable by keyboard
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
         tabIndex={0}
-        className={cx(
+        className={merge(
           "sb relative overflow-auto overscroll-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
           className,
           classNames?.base,

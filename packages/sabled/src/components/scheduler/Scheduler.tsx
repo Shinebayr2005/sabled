@@ -1,4 +1,4 @@
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { say } from "../../utils/words";
 import { dateFormatter } from "../../utils/date";
 import "../../styles/base.css";
@@ -50,7 +50,7 @@ export function Scheduler({
     .sort((a, b) => +a.start - +b.start);
   return (
     <section
-      className={cx("sb sb-business " + (className ?? ""), classNames?.base)}
+      className={merge(cx("sb sb-business " + (className ?? "")), classNames?.base)}
       style={styles?.base}
     >
       <div className={cx("sb-business-row", classNames?.header)} style={styles?.header}>

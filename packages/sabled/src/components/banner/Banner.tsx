@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 
 type Color = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 
@@ -65,10 +65,12 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(
       ref={ref}
       role="region"
       aria-label={typeof title === "string" ? title : "Announcement"}
-      className={cx(
-        "sb z-30 flex w-full items-center gap-3 px-4 py-2.5 text-sm",
-        variant === "solid" ? solid[color] : flat[color],
-        sticky && "sticky top-0",
+      className={merge(
+        cx(
+          "sb z-30 flex w-full items-center gap-3 px-4 py-2.5 text-sm",
+          variant === "solid" ? solid[color] : flat[color],
+          sticky && "sticky top-0",
+        ),
         className,
         classNames?.base,
       )}
@@ -78,13 +80,13 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(
       <div className="mx-auto flex min-w-0 flex-1 flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
         {icon && (
           <span
-            className={cx("flex shrink-0 [&>svg]:size-4", classNames?.icon)}
+            className={merge("flex shrink-0 [&>svg]:size-4", classNames?.icon)}
             style={styles?.icon}
           >
             {icon}
           </span>
         )}
-        <p className={cx("m-0 min-w-0", classNames?.content)} style={styles?.content}>
+        <p className={merge("m-0 min-w-0", classNames?.content)} style={styles?.content}>
           {title && <strong className="font-semibold">{title}</strong>}
           {title && children && (
             <span aria-hidden className="mx-2 opacity-50">
@@ -95,7 +97,7 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(
         </p>
         {action && (
           <span
-            className={cx(
+            className={merge(
               "shrink-0 font-semibold [&_a]:underline [&_a]:underline-offset-2",
               classNames?.action,
             )}

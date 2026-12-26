@@ -1,3 +1,4 @@
+import { merge } from "../../utils/cx";
 import "../../styles/base.css";
 import "../../styles/shake.css";
 import "./styles.css";
@@ -160,7 +161,7 @@ const Form = forwardRef<HTMLFormElement, FormProps>(
             setServer({});
             onReset?.(e);
           }}
-          className={"sb flex flex-col gap-4" + (className ? " " + className : "")}
+          className={merge("sb flex flex-col gap-4", className)}
           {...props}
           onChangeCapture={(event) => {
             invalidate();

@@ -2,7 +2,7 @@ import { describedBy } from "../../utils/describedBy";
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useId, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import type { SbColor, SbSize } from "../../utils/props";
 
 export type SwitchColor = SbColor;
@@ -146,9 +146,11 @@ const Switch = forwardRef<HTMLInputElement, SwitchProps>(
 
     return (
       <label
-        className={cx(
-          "sb group inline-flex max-w-full items-start gap-2.5",
-          off ? "cursor-not-allowed opacity-50" : isLoading ? "cursor-wait" : "cursor-pointer",
+        className={merge(
+          cx(
+            "sb group inline-flex max-w-full items-start gap-2.5",
+            off ? "cursor-not-allowed opacity-50" : isLoading ? "cursor-wait" : "cursor-pointer",
+          ),
           className,
           classNames?.base,
         )}
@@ -174,11 +176,13 @@ const Switch = forwardRef<HTMLInputElement, SwitchProps>(
         />
         <span
           aria-hidden
-          className={cx(
-            "relative inline-flex shrink-0 items-center rounded-full transition-colors duration-200",
-            "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus",
-            track[size],
-            selected ? on[color] : "bg-default-300 text-default-600",
+          className={merge(
+            cx(
+              "relative inline-flex shrink-0 items-center rounded-full transition-colors duration-200",
+              "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus",
+              track[size],
+              selected ? on[color] : "bg-default-300 text-default-600",
+            ),
             classNames?.track,
           )}
           style={styles?.track}
@@ -211,19 +215,20 @@ const Switch = forwardRef<HTMLInputElement, SwitchProps>(
             </span>
           )}
           <span
-            className={cx(
-              "absolute top-0.5 flex items-center justify-center rounded-full shadow-sm transition-[inset-inline-start,color,scale] duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] motion-reduce:transition-none",
-              // pressing stretches the thumb toward where it will travel, like a slide-to-confirm
-              !off &&
-                !isLoading &&
-                "group-active:scale-x-[1.22] motion-reduce:group-active:scale-x-100",
-              selected
-                ? "origin-[100%_50%] rtl:origin-[0%_50%]"
-                : "origin-[0%_50%] rtl:origin-[100%_50%]",
-              thumb[size],
-              selected
-                ? cx(thumbOn[size], thumbFill[color], thumbInk[color])
-                : "start-0.5 bg-[#fff] text-[#71717a]",
+            className={merge(
+              cx(
+                "absolute top-0.5 flex items-center justify-center rounded-full shadow-sm transition-[inset-inline-start,color,scale] duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)] motion-reduce:transition-none",
+                !off &&
+                  !isLoading &&
+                  "group-active:scale-x-[1.22] motion-reduce:group-active:scale-x-100",
+                selected
+                  ? "origin-[100%_50%] rtl:origin-[0%_50%]"
+                  : "origin-[0%_50%] rtl:origin-[100%_50%]",
+                thumb[size],
+                selected
+                  ? cx(thumbOn[size], thumbFill[color], thumbInk[color])
+                  : "start-0.5 bg-[#fff] text-[#71717a]",
+              ),
               classNames?.thumb,
             )}
             style={styles?.thumb}
@@ -240,12 +245,7 @@ const Switch = forwardRef<HTMLInputElement, SwitchProps>(
           <span className="flex min-w-0 flex-col">
             {children && (
               <span
-                className={cx(
-                  "font-medium text-foreground",
-                  label[size],
-
-                  classNames?.label,
-                )}
+                className={merge(cx("font-medium text-foreground", label[size]), classNames?.label)}
                 style={styles?.label}
               >
                 {children}
@@ -255,7 +255,7 @@ const Switch = forwardRef<HTMLInputElement, SwitchProps>(
               <span
                 aria-hidden
                 id={descId}
-                className={cx("text-tiny text-default-500", classNames?.description)}
+                className={merge("text-tiny text-default-500", classNames?.description)}
                 style={styles?.description}
               >
                 {description}

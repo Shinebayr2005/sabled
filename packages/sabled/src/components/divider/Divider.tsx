@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 
 export type DividerOrientation = "horizontal" | "vertical";
 export type DividerVariant = "solid" | "dashed" | "dotted";
@@ -51,10 +51,14 @@ const Divider = forwardRef<HTMLDivElement, DividerProps>(
           ref={ref}
           role="separator"
           aria-orientation={orientation}
-          className={cx(
-            "sb shrink-0 border-divider",
-            borderStyle[variant],
-            vertical ? "mx-2 inline-block h-auto min-h-4 self-stretch border-s" : "w-full border-t",
+          className={merge(
+            cx(
+              "sb shrink-0 border-divider",
+              borderStyle[variant],
+              vertical
+                ? "mx-2 inline-block h-auto min-h-4 self-stretch border-s"
+                : "w-full border-t",
+            ),
             className,
             classNames?.base,
           )}
@@ -64,12 +68,15 @@ const Divider = forwardRef<HTMLDivElement, DividerProps>(
       );
     }
 
-    const line = cx("flex-1 border-t border-divider", borderStyle[variant], classNames?.line);
+    const line = merge(
+      cx("flex-1 border-t border-divider", borderStyle[variant]),
+      classNames?.line,
+    );
     return (
       <div
         ref={ref}
         // separators hide their content from screen readers; the label must stay readable
-        className={cx("sb flex w-full items-center gap-3", className, classNames?.base)}
+        className={merge("sb flex w-full items-center gap-3", className, classNames?.base)}
         {...props}
         style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
       >
@@ -79,7 +86,7 @@ const Divider = forwardRef<HTMLDivElement, DividerProps>(
           style={styles?.line}
         />
         <span
-          className={cx("shrink-0 text-small font-medium text-default-500", classNames?.label)}
+          className={merge("shrink-0 text-small font-medium text-default-500", classNames?.label)}
           style={styles?.label}
         >
           {children}

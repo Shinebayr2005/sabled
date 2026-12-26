@@ -4,13 +4,13 @@ import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Avatar, AvatarGroup, DateRangePicker, Input, Menu, Textarea } from "../src";
-import { fullWidthClass } from "../src/utils/cx";
+import { merge } from "../src/utils/cx";
 
 describe("real-app findings", () => {
   it("a width class from the caller replaces w-full instead of fighting it", () => {
-    expect(fullWidthClass(true, "w-72")).toBe("");
-    expect(fullWidthClass(true, "max-w-xs sm:w-80")).toBe("w-full");
-    expect(fullWidthClass(false)).toBe("");
+    expect(merge("w-full", "w-72")).toBe("w-72");
+    expect(merge("w-full", "max-w-xs sm:w-80")).toBe("w-full max-w-xs sm:w-80");
+    expect(merge("w-full")).toBe("w-full");
     const { container } = render(
       <>
         <DateRangePicker aria-label="Period" className="w-72" />

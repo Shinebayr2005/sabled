@@ -1,3 +1,4 @@
+import { merge } from "../../utils/cx";
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useRef, useState } from "react";
@@ -170,7 +171,7 @@ const Spinner = forwardRef<HTMLDivElement, SpinnerProps>(function Spinner(
       ref={children === undefined ? ref : undefined}
       role="status"
       aria-label={label ? undefined : ariaLabel}
-      className={`sb inline-flex flex-col items-center ${className} ${classNames?.base ?? ""}`}
+      className={merge("sb inline-flex flex-col items-center", className, classNames?.base)}
       style={styles?.base}
     >
       <span aria-hidden="true" className="contents">
@@ -178,7 +179,7 @@ const Spinner = forwardRef<HTMLDivElement, SpinnerProps>(function Spinner(
       </span>
       {label && (
         <span
-          className={`mt-2 text-sm ${colorClasses[color]} font-medium ${classNames?.label ?? ""}`}
+          className={merge(`mt-2 text-sm ${colorClasses[color]} font-medium`, classNames?.label)}
           style={styles?.label}
         >
           {label}
@@ -193,12 +194,15 @@ const Spinner = forwardRef<HTMLDivElement, SpinnerProps>(function Spinner(
   return (
     <div
       ref={ref}
-      className={`sb relative ${classNames?.wrapper ?? ""}`}
+      className={merge("sb relative", classNames?.wrapper)}
       style={styles?.wrapper}
       aria-busy={active || undefined}
     >
       <div
-        className={`transition-opacity duration-200 ${active ? "opacity-50 pointer-events-none select-none" : ""} ${classNames?.content ?? ""}`}
+        className={merge(
+          `transition-opacity duration-200 ${active ? "opacity-50 pointer-events-none select-none" : ""}`,
+          classNames?.content,
+        )}
         style={styles?.content}
         ref={contentRef}
       >
@@ -206,7 +210,10 @@ const Spinner = forwardRef<HTMLDivElement, SpinnerProps>(function Spinner(
       </div>
       {active && (
         <div
-          className={`absolute inset-0 flex items-center justify-center ${classNames?.overlay ?? ""}`}
+          className={merge(
+            "absolute inset-0 flex items-center justify-center",
+            classNames?.overlay,
+          )}
           style={styles?.overlay}
         >
           {indicator}

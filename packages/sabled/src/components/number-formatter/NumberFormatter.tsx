@@ -1,6 +1,6 @@
 import "../../styles/base.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { merge } from "../../utils/cx";
 import { numberFormatter } from "../../utils/number";
 
 export interface NumberFormatterProps extends Omit<
@@ -65,7 +65,7 @@ const NumberFormatter = forwardRef<HTMLSpanElement, NumberFormatterProps>(
           ...formatOptions,
         }).format(value as number);
     return (
-      <span ref={ref} className={cx("sb tabular-nums", className)} {...props}>
+      <span ref={ref} className={merge("sb tabular-nums", className)} {...props}>
         {prefix}
         {text}
         {suffix}

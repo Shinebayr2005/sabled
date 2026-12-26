@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import type { SbColor, SbSize } from "../../utils/props";
 
 export type ChipVariant = "solid" | "flat" | "outlined" | "dot";
@@ -122,14 +122,16 @@ const Chip = forwardRef<HTMLSpanElement, ChipProps>(
       <span
         ref={ref}
         aria-disabled={isDisabled || undefined}
-        className={cx(
-          "sb inline-flex max-w-full shrink-0 items-center whitespace-nowrap font-medium",
-          sizeClass[size],
-          radiusClass[radius],
-          variant === "dot"
-            ? "border-2 border-default-200 text-foreground"
-            : variantClass[variant][color],
-          isDisabled && "pointer-events-none opacity-50",
+        className={merge(
+          cx(
+            "sb inline-flex max-w-full shrink-0 items-center whitespace-nowrap font-medium",
+            sizeClass[size],
+            radiusClass[radius],
+            variant === "dot"
+              ? "border-2 border-default-200 text-foreground"
+              : variantClass[variant][color],
+            isDisabled && "pointer-events-none opacity-50",
+          ),
           className,
           classNames?.base,
         )}
@@ -140,12 +142,12 @@ const Chip = forwardRef<HTMLSpanElement, ChipProps>(
         {variant === "dot" && (
           <span
             aria-hidden
-            className={cx("size-2 shrink-0 rounded-full", dotClass[color], classNames?.dot)}
+            className={merge(cx("size-2 shrink-0 rounded-full", dotClass[color]), classNames?.dot)}
             style={styles?.dot}
           />
         )}
         {startContent}
-        <span className={cx("truncate", classNames?.content)} style={styles?.content}>
+        <span className={merge("truncate", classNames?.content)} style={styles?.content}>
           {children}
         </span>
         {endContent}
@@ -155,7 +157,7 @@ const Chip = forwardRef<HTMLSpanElement, ChipProps>(
             aria-label={closeLabel}
             disabled={isDisabled}
             onClick={onClose}
-            className={cx(
+            className={merge(
               "sb sb-press sb-press-sm -me-1 inline-flex shrink-0 items-center justify-center rounded-full p-0.5 opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-focus",
               classNames?.closeButton,
             )}

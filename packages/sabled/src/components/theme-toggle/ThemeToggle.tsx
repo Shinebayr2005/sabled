@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useState } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { setTheme } from "../../theme/setTheme";
 
 export type ThemeToggleMode = "light" | "dark";
@@ -109,9 +109,11 @@ const ThemeToggle = forwardRef<HTMLButtonElement, ThemeToggleProps>(
             )
             .catch(() => {});
         }}
-        className={cx(
-          "sb sb-press relative inline-flex items-center justify-center overflow-hidden rounded-lg text-default-700 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
-          box[size],
+        className={merge(
+          cx(
+            "sb sb-press relative inline-flex items-center justify-center overflow-hidden rounded-lg text-default-700 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+            box[size],
+          ),
           className,
           classNames?.base,
         )}
@@ -128,9 +130,11 @@ const ThemeToggle = forwardRef<HTMLButtonElement, ThemeToggleProps>(
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden
-          className={cx(
-            "absolute transition-[opacity,scale,rotate] duration-300 motion-reduce:transition-none",
-            mode === "dark" ? "scale-50 -rotate-90 opacity-0" : "scale-100 rotate-0 opacity-100",
+          className={merge(
+            cx(
+              "absolute transition-[opacity,scale,rotate] duration-300 motion-reduce:transition-none",
+              mode === "dark" ? "scale-50 -rotate-90 opacity-0" : "scale-100 rotate-0 opacity-100",
+            ),
             classNames?.sun,
           )}
           style={styles?.sun}
@@ -148,9 +152,11 @@ const ThemeToggle = forwardRef<HTMLButtonElement, ThemeToggleProps>(
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden
-          className={cx(
-            "absolute transition-[opacity,scale,rotate] duration-300 motion-reduce:transition-none",
-            mode === "dark" ? "scale-100 rotate-0 opacity-100" : "scale-50 rotate-90 opacity-0",
+          className={merge(
+            cx(
+              "absolute transition-[opacity,scale,rotate] duration-300 motion-reduce:transition-none",
+              mode === "dark" ? "scale-100 rotate-0 opacity-100" : "scale-50 rotate-90 opacity-0",
+            ),
             classNames?.moon,
           )}
           style={styles?.moon}

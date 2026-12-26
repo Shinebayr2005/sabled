@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import {
   clampStyle,
   textAlign,
@@ -56,14 +56,16 @@ const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(
     return (
       <Tag
         ref={ref}
-        className={cx(
-          "sb",
-          !truncate && "text-balance",
-          sizes[size ?? level],
-          textWeight[weight],
-          textColor[color],
-          align && textAlign[align],
-          truncate && "truncate",
+        className={merge(
+          cx(
+            "sb",
+            !truncate && "text-balance",
+            sizes[size ?? level],
+            textWeight[weight],
+            textColor[color],
+            align && textAlign[align],
+            truncate && "truncate",
+          ),
           className,
         )}
         style={{ ...clampStyle(lineClamp), ...style }}

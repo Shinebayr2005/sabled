@@ -11,7 +11,7 @@ import React, {
   useState,
 } from "react";
 import Portal from "../../utils/Portal";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import {
   Highlight,
@@ -225,7 +225,7 @@ const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
       <Portal>
         <div
           data-state={presence.state}
-          className={cx(
+          className={merge(
             "sb sb-cmdk fixed inset-0 z-[1100] flex items-start justify-center px-4 pt-[12vh] pb-4",
             classNames?.base,
           )}
@@ -233,7 +233,10 @@ const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
         >
           {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
           <div
-            className={cx("absolute inset-0 bg-overlay/50 backdrop-blur-sm", classNames?.backdrop)}
+            className={merge(
+              "absolute inset-0 bg-overlay/50 backdrop-blur-sm",
+              classNames?.backdrop,
+            )}
             style={styles?.backdrop}
             onClick={() => setOpen(false)}
           />
@@ -242,7 +245,7 @@ const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
             role="dialog"
             aria-modal="true"
             aria-label="Command palette"
-            className={cx(
+            className={merge(
               "sb-cmdk-panel relative flex max-h-[min(32rem,76vh)] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-default-200 bg-content1 text-sm shadow-2xl",
               className,
               classNames?.panel,
@@ -250,7 +253,7 @@ const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
             style={styles?.panel}
           >
             <div
-              className={cx(
+              className={merge(
                 "flex items-center gap-2 border-b border-default-200 px-4",
                 classNames?.header,
               )}
@@ -281,14 +284,14 @@ const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
                   else return;
                   e.preventDefault();
                 }}
-                className={cx(
+                className={merge(
                   "sb h-14 min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-default-500",
                   classNames?.input,
                 )}
                 style={styles?.input}
               />
               <kbd
-                className={cx(
+                className={merge(
                   "hidden rounded-md border border-default-200 px-1.5 py-0.5 font-sans text-xs text-default-600 sm:block",
                   classNames?.shortcut,
                 )}
@@ -313,9 +316,8 @@ const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
                   <>
                     {c.icon && (
                       <span
-                        className={cx(
-                          "flex shrink-0",
-                          on ? "text-foreground" : "text-default-500",
+                        className={merge(
+                          cx("flex shrink-0", on ? "text-foreground" : "text-default-500"),
                           classNames?.icon,
                         )}
                         style={styles?.icon}
@@ -324,15 +326,15 @@ const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
                       </span>
                     )}
                     <span
-                      className={cx("flex min-w-0 flex-1 flex-col", classNames?.content)}
+                      className={merge("flex min-w-0 flex-1 flex-col", classNames?.content)}
                       style={styles?.content}
                     >
-                      <span className={cx("truncate", classNames?.label)} style={styles?.label}>
+                      <span className={merge("truncate", classNames?.label)} style={styles?.label}>
                         <Highlight text={c.label} query={query} />
                       </span>
                       {c.description && (
                         <span
-                          className={cx(
+                          className={merge(
                             "truncate text-xs text-default-600",
                             classNames?.description,
                           )}
@@ -344,7 +346,7 @@ const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
                     </span>
                     {c.shortcut && (
                       <kbd
-                        className={cx(
+                        className={merge(
                           "shrink-0 rounded-md border border-default-200 bg-default-100 px-1.5 py-0.5 font-sans text-xs text-default-600",
                           classNames?.shortcut,
                         )}
@@ -359,7 +361,7 @@ const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
             />
             {footer !== null && (
               <div
-                className={cx(
+                className={merge(
                   "flex items-center gap-4 border-t border-default-200 px-4 py-2 text-xs text-default-600",
                   classNames?.footer,
                 )}

@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useRef } from "react";
-import { cx } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import { stepOf } from "../../utils/finite";
 
 export interface TimeValue {
@@ -131,7 +131,7 @@ export function TimePanel({
       return { value: v, text: pad(v), disabled: off({ [key]: v }) };
     });
   return (
-    <div className={cx("flex gap-1 p-1", className)}>
+    <div className={merge("flex gap-1 p-1", className)}>
       <Column
         label={translate("Hours")}
         items={hours}

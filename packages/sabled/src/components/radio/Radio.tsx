@@ -1,3 +1,4 @@
+import { merge } from "../../utils/cx";
 import { describedBy } from "../../utils/describedBy";
 import "../../styles/base.css";
 import "./styles.css";
@@ -109,7 +110,11 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
 
     return (
       <div
-        className={`sb inline-flex items-start ${sizeClasses.container} ${className} ${classNames?.base ?? ""}`}
+        className={merge(
+          `sb inline-flex items-start ${sizeClasses.container}`,
+          className,
+          classNames?.base,
+        )}
         style={styles?.base}
       >
         <div className="relative flex items-center flex-shrink-0">
@@ -134,8 +139,8 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
 
           {/* Custom radio circle */}
           <div
-            className={`
-              ${sizeClasses.radio}
+            className={merge(
+              `${sizeClasses.radio}
               sb-radio-control
               ${finalDisabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}
               rounded-full
@@ -144,9 +149,9 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
               transition-[scale,opacity,border-color,background-color] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]
               transform-gpu
               ${isChecked ? "scale-105" : "scale-100"}
-              ${!finalDisabled ? "sb-press sb-press-sm" : ""}
-              ${classNames?.control ?? ""}
-            `}
+              ${!finalDisabled ? "sb-press sb-press-sm" : ""}`,
+              classNames?.control,
+            )}
             data-variant={finalVariant}
             style={{
               ...({ "--sb-radio-accent": accent } as React.CSSProperties),
@@ -157,15 +162,15 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
           >
             {/* Inner dot with smooth animation */}
             <div
-              className={`
-                ${sizeClasses.dot}
+              className={merge(
+                `${sizeClasses.dot}
                 sb-radio-dot
                 rounded-full
                 transition-[scale,opacity,background-color] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]
                 transform-gpu
-                ${isChecked ? "scale-100 opacity-100" : "scale-0 opacity-0"}
-                ${classNames?.dot ?? ""}
-              `}
+                ${isChecked ? "scale-100 opacity-100" : "scale-0 opacity-0"}`,
+                classNames?.dot,
+              )}
               style={styles?.dot}
             />
           </div>
@@ -177,18 +182,18 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             {children && (
               <label
                 htmlFor={inputId}
-                className={`
-                ${sizeClasses.text} 
-                font-medium 
+                className={merge(
+                  `${sizeClasses.text}
+                font-medium
                 cursor-pointer
                 ${finalDisabled ? "opacity-50 cursor-not-allowed" : ""}
                 ${finalInvalid ? "text-danger-600" : "text-default-900"}
                 transition-colors duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]
-                block 
+                block
                 select-none
-                leading-tight
-                ${classNames?.label ?? ""}
-              `}
+                leading-tight`,
+                  classNames?.label,
+                )}
                 style={styles?.label}
               >
                 {children}
@@ -197,14 +202,15 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(
             {description && (
               <p
                 id={descriptionId}
-                className={`sb 
-                  text-xs 
-                  ${finalInvalid ? "text-danger-500" : "text-default-500"} 
-                  mt-1 
+                className={merge(
+                  `sb
+                  text-xs
+                  ${finalInvalid ? "text-danger-500" : "text-default-500"}
+                  mt-1
                   leading-relaxed
-                  ${finalDisabled ? "opacity-50" : ""}
-                  ${classNames?.description ?? ""}
-                `}
+                  ${finalDisabled ? "opacity-50" : ""}`,
+                  classNames?.description,
+                )}
                 style={styles?.description}
               >
                 {description}

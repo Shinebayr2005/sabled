@@ -1,3 +1,4 @@
+import { merge } from "../../utils/cx";
 import "../../styles/base.css";
 import "./styles.css";
 import React, { useState, useRef, useEffect, useId } from "react";
@@ -230,7 +231,10 @@ const Tooltip: React.FC<TooltipProps> = ({
 
     return (
       <div
-        className={`absolute z-20 rotate-45 ${sizeMap[size]} ${bg} ${borderColor} ${edgeMap[actualPlacement]} ${placementMap[actualPlacement]} ${classNames?.arrow ?? ""}`}
+        className={merge(
+          `absolute z-20 rotate-45 ${sizeMap[size]} ${bg} ${borderColor} ${edgeMap[actualPlacement]} ${placementMap[actualPlacement]}`,
+          classNames?.arrow,
+        )}
         style={{ clipPath: clipMap[actualPlacement], ...styles?.arrow }}
         aria-hidden="true"
       />
@@ -382,14 +386,14 @@ const Tooltip: React.FC<TooltipProps> = ({
           <div
             id={tooltipId}
             role="tooltip"
-            className={`
-            sb z-[1060] pointer-events-none
+            className={merge(
+              `sb z-[1060] pointer-events-none
             min-w-max
             ${getAnimationClasses()}
-            ${getTransformOrigin()}
-            ${className}
-            ${classNames?.base ?? ""}
-          `}
+            ${getTransformOrigin()}`,
+              className,
+              classNames?.base,
+            )}
             data-state={presence.state}
             data-side={side}
             style={{
@@ -405,12 +409,12 @@ const Tooltip: React.FC<TooltipProps> = ({
             <div className="relative z-10">
               {renderArrow()}
               <div
-                className={`
-                rounded-lg backdrop-blur-sm ${variant === "outlined" ? "border-2" : "border"} break-words relative z-10
+                className={merge(
+                  `rounded-lg backdrop-blur-sm ${variant === "outlined" ? "border-2" : "border"} break-words relative z-10
                 ${getColorClasses()}
-                ${getSizeClasses()}
-                ${classNames?.content ?? ""}
-              `}
+                ${getSizeClasses()}`,
+                  classNames?.content,
+                )}
                 style={styles?.content}
               >
                 {content}
