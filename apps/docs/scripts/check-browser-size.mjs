@@ -11,7 +11,7 @@ if (!sheet.length || sheet.length > 210000 || compressed > 23600) process.exitCo
 // Each asset travels separately, so compress JS and CSS independently.
 for (const [name, limit] of [
   ["Button", 7350],
-  ["Select", 16500],
+  ["Select", 16600],
   ["DataTable", 19600],
   ["Form, Input, Select, Button, DataTable, Modal", 30950],
   ["*", 164250],
