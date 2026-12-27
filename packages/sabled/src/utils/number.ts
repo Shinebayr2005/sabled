@@ -1,3 +1,4 @@
+import { numberFormat } from "./intl";
 import { isMongolian } from "./isMongolian";
 
 const powers: Record<string, string> = {
@@ -13,14 +14,14 @@ const powers: Record<string, string> = {
 
 const build = (locale?: string, options: Intl.NumberFormatOptions = {}) => {
   try {
-    return new Intl.NumberFormat(locale, options);
+    return numberFormat(locale, options);
   } catch {
     // A currency code or number of decimals Intl refuses must not take the page down.
     const { style, currency, minimumFractionDigits: lo, maximumFractionDigits: hi } = options;
     const known = /^[a-z]{3}$/i.test(currency ?? "");
     const digits = (n?: number) =>
       n === undefined ? n : Math.min(20, Math.max(0, Math.floor(n) || 0));
-    return new Intl.NumberFormat(locale, {
+    return numberFormat(locale, {
       ...options,
       style: style === "currency" && !known ? "decimal" : style,
       currency: known ? currency : undefined,

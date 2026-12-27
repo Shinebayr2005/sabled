@@ -1,3 +1,4 @@
+import { numberFormat } from "../../utils/intl";
 import { describedBy } from "../../utils/describedBy";
 import "../../styles/base.css";
 import "../../styles/required.css";
@@ -97,7 +98,7 @@ const round = (n: number, p: number) => Number(n.toFixed(p));
 
 /** Characters the locale uses for grouping and decimals, to parse what people type. */
 const separators = (locale?: string) => {
-  const parts = new Intl.NumberFormat(isMongolian(locale) ? "en" : locale).formatToParts(12345.6);
+  const parts = numberFormat(isMongolian(locale) ? "en" : locale).formatToParts(12345.6);
   return {
     group: parts.find((p) => p.type === "group")?.value ?? ",",
     decimal: parts.find((p) => p.type === "decimal")?.value ?? ".",

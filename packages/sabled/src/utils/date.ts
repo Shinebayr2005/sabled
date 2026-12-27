@@ -1,4 +1,5 @@
 import { isMongolian } from "./isMongolian";
+import { dateTimeFormat } from "./intl";
 
 /**
  * Dates as text. Everything goes through Intl except Mongolian: Chrome and Edge
@@ -74,7 +75,7 @@ const mongolian = (d: Date, options: Intl.DateTimeFormatOptions) => {
 /** Like Intl.DateTimeFormat, right in Mongolian too; an invalid date is "". */
 export const dateFormatter = (locale?: string, options: Intl.DateTimeFormatOptions = {}) => {
   const own = isMongolian(locale) && Object.keys(options).every((key) => written.has(key));
-  const intl = own ? null : new Intl.DateTimeFormat(locale, options);
+  const intl = own ? null : dateTimeFormat(locale, options);
   return {
     format: (d: Date) =>
       Number.isNaN(d.getTime()) ? "" : intl ? intl.format(d) : mongolian(d, options),

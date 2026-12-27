@@ -2,6 +2,7 @@ import "../../styles/base.css";
 import "../../styles/motion.css";
 import "./styles.css";
 import React, { forwardRef, useId, useRef, useState } from "react";
+import { numberFormat } from "../../utils/intl";
 import { cx, merge } from "../../utils/cx";
 import { finite, stepOf } from "../../utils/finite";
 import { useControllable } from "../../hooks/useControllable";
@@ -129,7 +130,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
   const outputId = useId();
   const span = max - min || 1;
   const pct = (v: number) => ((v - min) / span) * 100;
-  const fmt = new Intl.NumberFormat(undefined, {
+  const fmt = numberFormat(undefined, {
     maximumFractionDigits: decimals(step),
     ...formatOptions,
   });

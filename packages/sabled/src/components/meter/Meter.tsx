@@ -1,6 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useId } from "react";
+import { numberFormat } from "../../utils/intl";
 import { cx, merge } from "../../utils/cx";
 import { finite, fractionOf } from "../../utils/finite";
 
@@ -87,7 +88,7 @@ const Meter = forwardRef<HTMLDivElement, MeterProps>(
             : zone === "middle"
               ? "warning"
               : "danger";
-    const text = valueLabel ?? new Intl.NumberFormat(undefined, formatOptions).format(pct);
+    const text = valueLabel ?? numberFormat(undefined, formatOptions).format(pct);
     return (
       <div
         ref={ref}

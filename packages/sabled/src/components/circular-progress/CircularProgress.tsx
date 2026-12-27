@@ -1,6 +1,7 @@
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
+import { numberFormat } from "../../utils/intl";
 import { cx, merge } from "../../utils/cx";
 import { finite, fractionOf } from "../../utils/finite";
 
@@ -76,7 +77,7 @@ const CircularProgress = forwardRef<HTMLDivElement, CircularProgressProps>(
     const max = finite(maxValue, 100);
     const now = finite(value, min);
     const pct = fractionOf(now, min, max);
-    const text = new Intl.NumberFormat(undefined, formatOptions).format(pct);
+    const text = numberFormat(undefined, formatOptions).format(pct);
     return (
       <div
         ref={ref}

@@ -1,5 +1,6 @@
 import { toLatinDigits } from "./digits";
 import { dateFormatter, type DateFormat } from "./date";
+import { dateTimeFormat } from "./intl";
 import { isMongolian } from "./isMongolian";
 
 type Order = ("y" | "m" | "d")[];
@@ -15,7 +16,7 @@ const orderOf = (format: DateFormat | undefined, locale: string | undefined): Or
         .map((c) => c.toLowerCase()) as Order;
   }
   if (isMongolian(locale)) return ["y", "m", "d"];
-  return new Intl.DateTimeFormat(locale, { year: "numeric", month: "numeric", day: "numeric" })
+  return dateTimeFormat(locale, { year: "numeric", month: "numeric", day: "numeric" })
     .formatToParts(new Date(2026, 0, 1))
     .filter((p) => /^(year|month|day)$/.test(p.type))
     .map((p) => p.type[0]) as Order;
@@ -28,7 +29,7 @@ const monthNames = (locale?: string) =>
       (["long", "short"] as const).flatMap((month) => {
         const alone = dateFormatter(l, { month });
         // the form beside a day: "мая", where the month alone is "май"
-        const beside = new Intl.DateTimeFormat(l, { month, day: "numeric" });
+        const beside = dateTimeFormat(l, { month, day: "numeric" });
         return Array.from({ length: 12 }, (_, m) => {
           const first = new Date(2026, m, 1);
           return [
