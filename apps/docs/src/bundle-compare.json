@@ -1,8 +1,8 @@
 {
-  "measured": "2026-12-18",
+  "measured": "2026-12-27",
   "method": "Vite production build, React external, JS and CSS each Brotli-compressed, each library set up as its docs say.",
   "versions": {
-    "sabled": "0.9.22",
+    "sabled": "0.9.39",
     "antd": "6.7.4",
     "mantine": "9.9.1",
     "heroui": "3.2.9",
@@ -12,9 +12,9 @@
     {
       "set": "Button",
       "lib": "sabled",
-      "js": 1984,
-      "css": 3427,
-      "total": 5411
+      "js": 3639,
+      "css": 3635,
+      "total": 7274
     },
     {
       "set": "Button",
@@ -47,9 +47,9 @@
     {
       "set": "Select",
       "lib": "sabled",
-      "js": 9306,
-      "css": 4078,
-      "total": 13384
+      "js": 12258,
+      "css": 4274,
+      "total": 16532
     },
     {
       "set": "Select",
@@ -82,9 +82,9 @@
     {
       "set": "Modal",
       "lib": "sabled",
-      "js": 2488,
-      "css": 3289,
-      "total": 5777
+      "js": 4282,
+      "css": 3517,
+      "total": 7799
     },
     {
       "set": "Modal",
@@ -117,9 +117,9 @@
     {
       "set": "Form page",
       "lib": "sabled",
-      "js": 19271,
-      "css": 7909,
-      "total": 27180
+      "js": 22631,
+      "css": 8212,
+      "total": 30843
     },
     {
       "set": "Form page",
@@ -152,9 +152,9 @@
     {
       "set": "Whole library",
       "lib": "sabled",
-      "js": 123230,
-      "css": 31299,
-      "total": 154529
+      "js": 131907,
+      "css": 31851,
+      "total": 163758
     },
     {
       "set": "Whole library",

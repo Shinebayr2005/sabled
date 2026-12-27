@@ -1,5 +1,12 @@
 # sabled
 
+## 0.9.40
+
+### Patch Changes
+
+- 38b9f95: Dates and numbers are written faster. Each `Intl` formatter is made once and used again, also after the computer moves to another time zone. DatePicker had become slower to draw again in 0.9.35; NumberFormatter, Statistic, Calendar and the other date and number components are faster than before.
+- b7c7ba9: Select keeps your place. It opens at the chosen option, also far down a list of 10,000, and the arrow keys go on from there. The highlighted option stays highlighted when `onLoadMore` adds options, when the parent renders again with `options` written inline, and after each choice of a `multiple` Select. It used to jump back to the top.
+
 ## 0.9.39
 
 ### Patch Changes

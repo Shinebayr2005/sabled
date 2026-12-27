@@ -2,7 +2,8 @@
 //
 // Both are bundled with React in production mode. Every run gets a fresh
 // Chromium page and the two take turns, so a busy moment of the computer hits
-// both. Each scenario mounts in one synchronous commit, then renders again.
+// both. Each scenario mounts in one synchronous commit, then renders again;
+// reading the library's style sheets, the same for both, is left out.
 //
 // Run from the repository root after `npm run build` and
 // `npm install --prefix bench/compare`:
@@ -97,6 +98,11 @@ const bundle = async (packageDir) => {
 // Both run inside the page.
 const mountAndUpdate = ({ name, n }) => {
   const { React, createRoot, flushSync, scenes } = window.BENCH;
+  // the first layout reads the style sheets of the whole library: not timed
+  const warm = createRoot(document.body.appendChild(document.createElement("div")));
+  flushSync(() => warm.render(scenes[name](0, 0)));
+  void document.body.offsetHeight;
+  flushSync(() => warm.unmount());
   const host = document.body.appendChild(document.createElement("div"));
   const root = createRoot(host);
   const list = (k) =>

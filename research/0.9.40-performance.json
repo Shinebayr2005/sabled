@@ -1,0 +1,119 @@
+{
+  "measured": "2026-12-27",
+  "before": "0.9.34",
+  "runs": 11,
+  "rows": [
+    {
+      "scenario": "Button",
+      "copies": 1000,
+      "mount": [48.4, 48],
+      "update": [11.3, 12.3],
+      "nodes": [2000, 2000]
+    },
+    {
+      "scenario": "Button, own class",
+      "copies": 1000,
+      "mount": [52.5, 49.1],
+      "update": [12.6, 13.5],
+      "nodes": [2000, 2000]
+    },
+    {
+      "scenario": "Button, a class per copy",
+      "copies": 1000,
+      "mount": [47.5, 52.8],
+      "update": [9.1, 13.7],
+      "nodes": [2000, 2000]
+    },
+    {
+      "scenario": "Input",
+      "copies": 500,
+      "mount": [27, 27.3],
+      "update": [9.8, 10.6],
+      "nodes": [1500, 1500]
+    },
+    {
+      "scenario": "Checkbox",
+      "copies": 500,
+      "mount": [62, 66.5],
+      "update": [9.7, 9.9],
+      "nodes": [4500, 4500]
+    },
+    {
+      "scenario": "Radio group",
+      "copies": 100,
+      "mount": [40.9, 40.9],
+      "update": [5.8, 5.9],
+      "nodes": [3900, 3900]
+    },
+    {
+      "scenario": "Select",
+      "copies": 200,
+      "mount": [17.2, 18.1],
+      "update": [4.2, 3.6],
+      "nodes": [1600, 1600]
+    },
+    {
+      "scenario": "Chip",
+      "copies": 1000,
+      "mount": [56.2, 56.2],
+      "update": [9.9, 9.5],
+      "nodes": [5000, 5000]
+    },
+    {
+      "scenario": "Card",
+      "copies": 500,
+      "mount": [11.2, 11.4],
+      "update": [5.1, 4.6],
+      "nodes": [1000, 1000]
+    },
+    {
+      "scenario": "DatePicker",
+      "copies": 200,
+      "mount": [38.1, 30.6],
+      "update": [5, 5.3],
+      "nodes": [2000, 2000]
+    },
+    {
+      "scenario": "NumberFormatter",
+      "copies": 1000,
+      "mount": [16.8, 10.8],
+      "update": [12.9, 5.3],
+      "nodes": [1000, 1000]
+    },
+    {
+      "scenario": "Calendar, en",
+      "copies": 20,
+      "mount": [43.9, 33],
+      "update": [42.1, 30.8],
+      "nodes": [1900, 1900]
+    },
+    {
+      "scenario": "Calendar, mn",
+      "copies": 20,
+      "mount": [45.8, 30.8],
+      "update": [42.8, 28.3],
+      "nodes": [1900, 1900]
+    },
+    {
+      "scenario": "Table, 500 rows",
+      "copies": 1,
+      "mount": [24.2, 25.7],
+      "update": [1.4, 1.4],
+      "nodes": [2510, 2510]
+    },
+    {
+      "scenario": "Tree, 1,000 items",
+      "copies": 1,
+      "mount": [34.8, 34.6],
+      "update": [4, 3.9],
+      "nodes": [3001, 3001]
+    },
+    {
+      "scenario": "Open Select, 2,000 options",
+      "copies": 1,
+      "mount": [113.6, 23.7],
+      "update": [0, 0],
+      "nodes": [0, 0]
+    }
+  ]
+}
