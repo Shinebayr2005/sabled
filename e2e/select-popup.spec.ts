@@ -127,3 +127,32 @@ test("own icons show only when checked", async ({ page }) => {
   await expect(group.locator(".sb-radio-icon").first()).toHaveCSS("opacity", "1");
   await expect(group.locator(".sb-radio-icon").last()).toHaveCSS("opacity", "0");
 });
+
+for (const reducedMotion of ["no-preference", "reduce"] as const)
+  test(`10,000 options: opens at the chosen one, and the arrows go on from it (${reducedMotion})`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto("/plain.html?stress=many");
+    const field = page.getByRole("combobox", { name: "Plain" });
+    const option = (n: number) => page.locator(`[role=option][aria-posinset='${n}']`);
+    await field.click();
+    await page.keyboard.press("End");
+    await page.keyboard.press("ArrowUp");
+    await expect(option(9999)).toHaveAttribute("data-active", "true");
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("listbox")).toHaveCount(0);
+    const before = await page.evaluate(() => scrollY);
+    await field.click();
+    await expect(option(9999)).toHaveAttribute("aria-selected", "true");
+    await expect(option(9999)).toBeInViewport({ ratio: 0.9 });
+    expect(await page.getByRole("option").count()).toBeLessThan(400);
+    expect(await page.evaluate(() => scrollY)).toBe(before);
+    // closed and opened again before the leave animation ends
+    await page.keyboard.press("Escape");
+    await field.click();
+    await expect(option(9999)).toBeInViewport({ ratio: 0.9 });
+    await page.keyboard.press("ArrowUp");
+    await expect(option(9998)).toHaveAttribute("data-active", "true");
+    await expect(option(9998)).toBeInViewport({ ratio: 0.9 });
+  });

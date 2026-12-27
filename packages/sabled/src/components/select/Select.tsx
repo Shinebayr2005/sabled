@@ -365,7 +365,6 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
       }
 
       setSearchTerm("");
-      setHighlightedIndex(-1);
       commit(newValue);
     },
     [currentValue, multiple, commit, loading, setIsOpen],
@@ -408,7 +407,14 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
         renderValue(chosen, remove)
       : null;
 
-  const rows = useRows(filteredOptions.length, highlightedIndex, listRef);
+  // The list opens at the chosen option, and the arrow keys go on from it.
+  const chosenIndex = useMemo(
+    () =>
+      multiple || searchTerm ? -1 : filteredOptions.findIndex((o) => o.value === currentValue),
+    [multiple, searchTerm, filteredOptions, currentValue],
+  );
+  const from = highlightedIndex < 0 ? chosenIndex : highlightedIndex;
+  const rows = useRows(filteredOptions.length, presence.mounted ? from : -1, listRef);
   if (!presence.mounted) rows.reset();
 
   // Only scroll the list, keeping the page and the combobox stationary.
@@ -417,6 +423,11 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
     const row = list?.querySelector<HTMLElement>("[data-active]");
     if (isOpen && list && row) showRow(list, row);
   }, [highlightedIndex, isOpen]);
+  useEffect(() => {
+    const list = listRef.current;
+    const row = list?.querySelector<HTMLElement>("[aria-selected=true]");
+    if (isOpen && !multiple && list && row) showRow(list, row);
+  }, [isOpen, multiple]);
 
   const [loadingMore, setLoadingMore] = useState(false);
   const asked = useRef({ length: -1, failed: false });
@@ -466,7 +477,10 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
           e.preventDefault();
           const step = e.key === "ArrowDown" ? 1 : -1;
           if (!isOpen) setIsOpen(true);
-          else setHighlightedIndex((prev) => nextEnabled(filteredOptions, prev, step));
+          else
+            setHighlightedIndex((prev) =>
+              nextEnabled(filteredOptions, prev < 0 ? chosenIndex : prev, step),
+            );
           break;
         }
         case "Enter":
@@ -515,6 +529,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
       searchable,
       isOpen,
       highlightedIndex,
+      chosenIndex,
       filteredOptions,
       handleSelect,
       canClear,
@@ -564,12 +579,15 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [setIsOpen]);
 
-  // Reset the highlighted option when the visible options change (search,
-  // new options), adjusting state during render rather than in an effect.
-  const [prevFiltered, setPrevFiltered] = useState(filteredOptions);
-  if (prevFiltered !== filteredOptions) {
-    setPrevFiltered(filteredOptions);
-    setHighlightedIndex(-1);
+  // A search starts from the top. When the options themselves change (more
+  // arrive, or the parent writes them in a new array), the same one stays
+  // highlighted. Adjusted during render rather than in an effect.
+  const [prevList, setPrevList] = useState({ filteredOptions, searchTerm });
+  if (prevList.filteredOptions !== filteredOptions) {
+    setPrevList({ filteredOptions, searchTerm });
+    const kept =
+      prevList.searchTerm === searchTerm ? prevList.filteredOptions[highlightedIndex] : undefined;
+    setHighlightedIndex(kept ? filteredOptions.findIndex((o) => o.value === kept.value) : -1);
   }
 
   const handleToggle = useCallback(
