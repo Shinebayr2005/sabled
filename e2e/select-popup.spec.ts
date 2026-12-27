@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { openDocs, settled } from "./helpers";
 
 const box = (page: Page, title: string) =>
   page
@@ -15,7 +16,7 @@ const openField = async (page: Page, title: string) => {
 test("chips: removing one keeps the list closed and the field grows and shrinks", async ({
   page,
 }) => {
-  await page.goto("/components/select");
+  await openDocs(page, "select");
   const field = box(page, "Chosen values").getByRole("combobox");
   await field.getByRole("button").first().click();
   await expect(field.getByRole("button")).toHaveCount(1);
@@ -38,7 +39,7 @@ test("chips: removing one keeps the list closed and the field grows and shrinks"
 });
 
 test("footer: Tab reaches it, Escape returns, a button in it adds and closes", async ({ page }) => {
-  await page.goto("/components/select");
+  await openDocs(page, "select");
   const field = await openField(page, "Popup header and footer");
   const add = page.getByRole("button", { name: "Add a team" });
   await expect(add).toBeInViewport({ ratio: 1 });
@@ -59,7 +60,7 @@ test("footer: Tab reaches it, Escape returns, a button in it adds and closes", a
 for (const reducedMotion of ["no-preference", "reduce"] as const)
   test(`load more: appends at the end and keeps the place (${reducedMotion})`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion });
-    await page.goto("/components/select");
+    await openDocs(page, "select");
     await openField(page, "Load more");
     const rows = page.getByRole("listbox").getByRole("option");
     await expect(rows).toHaveCount(20);
@@ -91,6 +92,7 @@ test("10,000 options: End is quick, and scrolling up keeps the rows in place", a
     const last = page.locator("[role=option][aria-posinset='10000']");
     await expect(last).toBeInViewport({ ratio: 0.9 });
     expect(await rows.count()).toBeLessThan(400);
+    await settled(page); // the opening panel moves its rows by a few pixels
     // scroll up in steps: rows join above, those in view move only by the step
     const drift = await page.evaluate(async () => {
       const list = document.querySelector<HTMLElement>("[role=option]")!.parentElement!;
@@ -113,13 +115,13 @@ test("10,000 options: End is quick, and scrolling up keeps the rows in place", a
 });
 
 test("own icons show only when checked", async ({ page }) => {
-  await page.goto("/components/checkbox");
+  await openDocs(page, "checkbox");
   const tea = box(page, "Custom icon").getByRole("checkbox", { name: "Tea" });
   const icon = tea.locator("~ .sb-checkbox-icon");
   await expect(icon).toHaveCSS("opacity", "1");
   await tea.uncheck();
   await expect(icon).toHaveCSS("opacity", "0");
-  await page.goto("/components/radio");
+  await openDocs(page, "radio");
   const group = box(page, "Custom icon");
   await group.locator("label", { hasText: "Solo" }).click();
   await expect(group.locator(".sb-radio-icon").first()).toHaveCSS("opacity", "1");
