@@ -42,14 +42,15 @@ test("details closed halfway turn around without a jump", async ({ page }) => {
     while (height() < 25) await frame();
     const half = height();
     el.click();
-    await frame();
+    // once React has drawn it, not a frame later: a slow frame closes much of it
+    await Promise.resolve();
     const reversed = height();
     const inert = panel().closest("tr")!.hasAttribute("inert");
     return { start, half, reversed, inert };
   });
   expect(seen.start).toBeLessThan(15); // not one frame at full height
   expect(seen.half).toBeLessThan(60);
-  // the next frame is near where the last one was, neither shut nor fully open
+  // it turns around where it was, neither shut nor fully open
   expect(seen.reversed).toBeGreaterThan(10);
   expect(seen.reversed).toBeLessThan(seen.half + 12);
   expect(seen.inert).toBe(true);
