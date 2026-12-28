@@ -92,10 +92,61 @@ const ProgressDocs = () => {
       </Section>
 
       <Section title="Striped">
-        <Example className="space-y-4" code={`<Progress value={60} striped />`}>
+        <Example
+          className="space-y-4"
+          code={`<Progress value={60} striped />
+<Progress value={60} animated />`}
+        >
           <Progress value={60} striped />
           <Progress value={60} striped color="primary" />
           <Progress value={60} striped color="success" />
+          <Progress value={60} animated aria-label="Moving stripes" />
+        </Example>
+      </Section>
+
+      <Section title="Steps">
+        <p className="leading-relaxed text-ink-muted">
+          <Tx
+            mn={
+              <>
+                <code>steps</code> зураас эсвэл цагиргийг тэнцүү хэсгүүдэд хуваана.
+              </>
+            }
+          >
+            <code>steps</code> splits the bar or ring into equal parts.
+          </Tx>
+        </p>
+
+        <Example
+          className="space-y-4"
+          code={`<Progress value={3} maxValue={5} steps={5} label="Setup" valueLabel="3 of 5" />
+<Progress type="circular" size="lg" value={3} maxValue={5} steps={5} valueLabel="3/5" />`}
+        >
+          <Progress value={3} maxValue={5} steps={5} label="Setup" valueLabel="3 of 5" />
+          <Progress type="circular" size="lg" value={3} maxValue={5} steps={5} valueLabel="3/5" />
+        </Example>
+      </Section>
+
+      <Section title="Buffer">
+        <p className="leading-relaxed text-ink-muted">
+          <Tx
+            mn={
+              <>
+                <code>valueBuffer</code> үндсэн утгын ард бүдэг хоёр дахь утга зурна, ж.нь татагдсан
+                видео.
+              </>
+            }
+          >
+            <code>valueBuffer</code> draws a second, paler value behind the first, e.g. how much of
+            a video is loaded.
+          </Tx>
+        </p>
+
+        <Example
+          className="space-y-4"
+          code={`<Progress value={35} valueBuffer={70} label="Playing" />`}
+        >
+          <Progress value={35} valueBuffer={70} label="Playing" />
         </Example>
       </Section>
 
@@ -154,52 +205,7 @@ const ProgressDocs = () => {
       </Section>
 
       <Section title="API Reference">
-        <PropTable
-          of="Progress"
-          props={[
-            { name: "value", type: "number", default: "0", description: "Current progress value" },
-            { name: "minValue", type: "number", default: "0", description: "Minimum value" },
-            { name: "maxValue", type: "number", default: "100", description: "Maximum value" },
-            {
-              name: "color",
-              type: '"default" | "primary" | "secondary" | "success" | "warning" | "danger"',
-              default: '"primary"',
-              description: "Progress bar color",
-            },
-            {
-              name: "size",
-              type: '"sm" | "md" | "lg"',
-              default: '"md"',
-              description: "Progress bar height",
-            },
-            { name: "label", type: "string", default: "-", description: "Label text" },
-            {
-              name: "showValueLabel",
-              type: "boolean",
-              default: "false",
-              description: "Show percentage label",
-            },
-            { name: "valueLabel", type: "string", default: "-", description: "Custom value label" },
-            {
-              name: "striped",
-              type: "boolean",
-              default: "false",
-              description: "Show striped pattern",
-            },
-            {
-              name: "indeterminate",
-              type: "boolean",
-              default: "false",
-              description: "Show indeterminate animation",
-            },
-            {
-              name: "radius",
-              type: '"none" | "sm" | "md" | "lg" | "full"',
-              default: '"full"',
-              description: "Border radius",
-            },
-          ]}
-        />
+        <PropTable of="Progress" />
       </Section>
     </div>
   );

@@ -2301,6 +2301,14 @@
       "id": "striped"
     },
     {
+      "title": "Steps",
+      "id": "steps"
+    },
+    {
+      "title": "Buffer",
+      "id": "buffer"
+    },
+    {
       "title": "Indeterminate",
       "id": "indeterminate"
     },
@@ -2419,6 +2427,14 @@
     {
       "title": "Custom symbol",
       "id": "custom-symbol"
+    },
+    {
+      "title": "Fractions and hover",
+      "id": "fractions-and-hover"
+    },
+    {
+      "title": "An icon for each value",
+      "id": "an-icon-for-each-value"
     },
     {
       "title": "API Reference",
@@ -2682,6 +2698,18 @@
     {
       "title": "Marks and steps",
       "id": "marks-and-steps"
+    },
+    {
+      "title": "Vertical",
+      "id": "vertical"
+    },
+    {
+      "title": "Fill from a point",
+      "id": "fill-from-a-point"
+    },
+    {
+      "title": "Only the marks",
+      "id": "only-the-marks"
     },
     {
       "title": "Controlled",

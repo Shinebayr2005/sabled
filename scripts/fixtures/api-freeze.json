@@ -21,7 +21,9 @@
       "TabProps",
       "TabsSlot",
       "AccordionProps",
-      "AccordionItemProps"
+      "AccordionItemProps",
+      "RatingProps",
+      "ProgressSlot"
     ],
     "props": [
       "Calendar.onValueChange",
@@ -81,10 +83,22 @@
       "Tab.closable",
       "Accordion.expandIcon",
       "Accordion.expandIconPlacement",
-      "AccordionItem.endContent"
+      "AccordionItem.endContent",
+      "Slider.orientation",
+      "Slider.reverse",
+      "Slider.startPoint",
+      "Slider.track",
+      "Slider.restrictToMarks",
+      "Rating.fractions",
+      "Rating.onHoverChange",
+      "Rating.highlightSelectedOnly",
+      "Rating.emptyIcon",
+      "Progress.steps",
+      "Progress.valueBuffer",
+      "Progress.animated"
     ]
   },
-  "sha256": "4e559c8b638e3f297654236663a7af3b7de8c03ec896477adf0063961de609f1",
+  "sha256": "3537d035d076ee8c2a6f6dcbfa04c634e51e96970abba9c162109ba2c68325cf",
   "entrypoints": {
     "name": "sabled",
     "main": "dist/index.cjs.js",

@@ -3,3 +3,68 @@
 @reference "../../styles/theme.css";
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "./";
+
+/* indeterminate: a short piece runs along the bar, over and over */
+.sb-progress-run {
+  width: 40%;
+}
+.sb-progress-run-y {
+  width: 100%;
+  height: 40%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sb-progress-run {
+    animation: sb-progress-run 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  .sb-progress-run:dir(rtl) {
+    animation-name: sb-progress-run-rtl;
+  }
+  .sb-progress-run-y.sb-progress-run-y {
+    animation-name: sb-progress-run-y;
+  }
+  .sb-progress-stripes {
+    animation: sb-progress-stripes 1s linear infinite;
+  }
+}
+/* less motion: the whole bar fades in and out in place */
+@media (prefers-reduced-motion: reduce) {
+  .sb .sb-progress-run.sb-progress-run.sb-progress-run {
+    width: 100%;
+    height: 100%;
+    animation: sb-progress-fade 2s ease-in-out infinite !important;
+  }
+}
+@keyframes sb-progress-run {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+@keyframes sb-progress-run-rtl {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-250%);
+  }
+}
+@keyframes sb-progress-run-y {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(250%);
+  }
+}
+@keyframes sb-progress-stripes {
+  to {
+    background-position-x: 28.28px;
+  }
+}
+@keyframes sb-progress-fade {
+  50% {
+    opacity: 0.45;
+  }
+}

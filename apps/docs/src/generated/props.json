@@ -10090,6 +10090,12 @@
   ],
   "Progress": [
     {
+      "name": "animated",
+      "type": "boolean",
+      "required": false,
+      "description": "Stripes that move along the bar."
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false,
@@ -10123,7 +10129,7 @@
       "name": "formatOptions",
       "type": "NumberFormatOptions",
       "required": false,
-      "description": ""
+      "description": "How the value is written, e.g. currency. With `style: \"percent\"`, the share that is done."
     },
     {
       "name": "indeterminate",
@@ -10174,6 +10180,12 @@
       "description": ""
     },
     {
+      "name": "steps",
+      "type": "number",
+      "required": false,
+      "description": "Split the bar or ring into this many equal parts, e.g. 4 for a task of 4 steps."
+    },
+    {
       "name": "striped",
       "type": "boolean",
       "required": false,
@@ -10208,6 +10220,12 @@
       "type": "number",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "valueBuffer",
+      "type": "number",
+      "required": false,
+      "description": "A second, paler value behind the first, e.g. how much of a video is loaded."
     },
     {
       "name": "valueLabel",
@@ -10590,10 +10608,29 @@
       "description": ""
     },
     {
+      "name": "emptyIcon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Symbol for the part that isn't filled (default the same as `icon`)."
+    },
+    {
+      "name": "fractions",
+      "type": "number",
+      "required": false,
+      "description": "Parts each symbol can be filled in: 4 allows 3.25. `allowHalf` is the same as 2."
+    },
+    {
+      "name": "highlightSelectedOnly",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Fill only the picked symbol, not the ones before it (for faces)."
+    },
+    {
       "name": "icon",
       "type": "ReactNode",
       "required": false,
-      "description": "Custom symbol (default a star). Gets filled with the colour."
+      "description": "Custom symbol (default a star). Gets filled with the colour. A function gives each value (from 1) its own."
     },
     {
       "name": "labels",
@@ -10606,6 +10643,12 @@
       "type": "string",
       "required": false,
       "description": "Form field name."
+    },
+    {
+      "name": "onHoverChange",
+      "type": "(value: number | null) => void",
+      "required": false,
+      "description": "Called with the value under the pointer, and with `null` when it leaves."
     },
     {
       "name": "onValueChange",
@@ -11816,6 +11859,27 @@
       "description": "Same as `onChange`; matches the other form components."
     },
     {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "default": "\"horizontal\"",
+      "required": false,
+      "description": "`\"vertical\"` stands up, with the smallest value at the bottom. It is 14rem high; change that with `className` (\"h-80\")."
+    },
+    {
+      "name": "restrictToMarks",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Only the values in `marks` can be picked."
+    },
+    {
+      "name": "reverse",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Turn the track around: the smallest value at the end (vertical: at the top)."
+    },
+    {
       "name": "showSteps",
       "type": "boolean",
       "default": "false",
@@ -11844,6 +11908,12 @@
       "description": ""
     },
     {
+      "name": "startPoint",
+      "type": "number",
+      "required": false,
+      "description": "Fill from this value instead of from `min`, e.g. 0 between -50 and 50. For a single value."
+    },
+    {
       "name": "step",
       "type": "number",
       "default": "1",
@@ -11862,6 +11932,13 @@
       "default": "[\"Minimum\", \"Maximum\"]",
       "required": false,
       "description": "Accessible names of the thumbs for a range (defaults to \"Minimum\" and \"Maximum\")."
+    },
+    {
+      "name": "track",
+      "type": "false | \"normal\" | \"inverted\"",
+      "default": "\"normal\"",
+      "required": false,
+      "description": "What is filled: up to the value, everything else (\"inverted\"), or nothing (`false`)."
     },
     {
       "name": "value",

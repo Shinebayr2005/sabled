@@ -100,6 +100,116 @@ const SliderDocs = () => (
       </Example>
     </Section>
 
+    <Section title="Vertical">
+      <p className="leading-relaxed text-ink-muted">
+        <Tx
+          mn={
+            <>
+              <code>orientation="vertical"</code> босоо болгоно: хамгийн бага утга доор. Өндрийг{" "}
+              <code>className</code>-аар өөрчилнө. <code>reverse</code> чиглэлийг эргүүлнэ.
+            </>
+          }
+        >
+          <code>orientation="vertical"</code> stands the slider up, with the smallest value at the
+          bottom. Change its height with <code>className</code>. <code>reverse</code> turns the
+          direction around.
+        </Tx>
+      </p>
+      <Example
+        className="flex flex-wrap gap-10"
+        code={`<Slider orientation="vertical" label="Bass" defaultValue={60} />
+        <Slider orientation="vertical" label="Mid" defaultValue={[20, 70]} showTooltip />
+        <Slider
+          orientation="vertical"
+          label="Depth"
+          reverse
+          defaultValue={40}
+          marks={[{ value: 0, label: "0 m" }, { value: 50, label: "50 m" }, { value: 100, label: "100 m" }]}
+        />`}
+      >
+        <Slider orientation="vertical" label="Bass" defaultValue={60} />
+        <Slider orientation="vertical" label="Mid" defaultValue={[20, 70]} showTooltip />
+        <Slider
+          orientation="vertical"
+          label="Depth"
+          reverse
+          defaultValue={40}
+          marks={[
+            { value: 0, label: "0 m" },
+            { value: 50, label: "50 m" },
+            { value: 100, label: "100 m" },
+          ]}
+        />
+      </Example>
+    </Section>
+
+    <Section title="Fill from a point">
+      <p className="leading-relaxed text-ink-muted">
+        <Tx
+          mn={
+            <>
+              <code>startPoint</code> дүүргэлтийг дундаас эхлүүлнэ. <code>track="inverted"</code>{" "}
+              үлдсэн хэсгийг дүүргэнэ, <code>track={"{false}"}</code> юу ч дүүргэхгүй.
+            </>
+          }
+        >
+          <code>startPoint</code> starts the fill in the middle. <code>track="inverted"</code> fills
+          the rest instead, and <code>track={"{false}"}</code> fills nothing.
+        </Tx>
+      </p>
+      <Example
+        className="flex max-w-md flex-col gap-6"
+        code={`<Slider label="Balance" min={-50} max={50} startPoint={0} defaultValue={20} />
+        <Slider label="At least" track="inverted" defaultValue={30} />
+        <Slider label="Position" track={false} defaultValue={50} />`}
+      >
+        <Slider label="Balance" min={-50} max={50} startPoint={0} defaultValue={20} />
+        <Slider label="At least" track="inverted" defaultValue={30} />
+        <Slider label="Position" track={false} defaultValue={50} />
+      </Example>
+    </Section>
+
+    <Section title="Only the marks">
+      <p className="leading-relaxed text-ink-muted">
+        <Tx
+          mn={
+            <>
+              <code>restrictToMarks</code> зөвхөн <code>marks</code> дахь утгыг сонгуулна; зай нь
+              тэгш байх албагүй.
+            </>
+          }
+        >
+          <code>restrictToMarks</code> allows only the values in <code>marks</code>, which can be
+          any distance apart.
+        </Tx>
+      </p>
+      <Example
+        className="max-w-md pb-2"
+        code={`<Slider
+          label="Storage"
+          restrictToMarks
+          defaultValue={128}
+          max={512}
+          formatOptions={{ style: "unit", unit: "gigabyte" }}
+          marks={[{ value: 0, label: "0" }, { value: 128, label: "128" }, { value: 256, label: "256" }, { value: 512, label: "512" }]}
+        />`}
+      >
+        <Slider
+          label="Storage"
+          restrictToMarks
+          defaultValue={128}
+          max={512}
+          formatOptions={{ style: "unit", unit: "gigabyte" }}
+          marks={[
+            { value: 0, label: "0" },
+            { value: 128, label: "128" },
+            { value: 256, label: "256" },
+            { value: 512, label: "512" },
+          ]}
+        />
+      </Example>
+    </Section>
+
     <Section title="Controlled">
       <p className="leading-relaxed text-ink-muted">
         <Tx

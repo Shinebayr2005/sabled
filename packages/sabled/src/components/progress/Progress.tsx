@@ -1,9 +1,10 @@
-import { merge } from "../../utils/cx";
 import "../../styles/base.css";
 import "../../styles/motion.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
+import { cx, merge } from "../../utils/cx";
 import { finite, fractionOf } from "../../utils/finite";
+import { numberFormat } from "../../utils/intl";
 
 type ProgressVariant = "solid" | "outlined" | "light" | "flat";
 type ProgressSize = "sm" | "md" | "lg";
@@ -11,7 +12,7 @@ type ProgressColor = "default" | "primary" | "secondary" | "success" | "warning"
 type ProgressRadius = "none" | "sm" | "md" | "lg" | "full";
 
 /** Inner parts of Progress that `classNames` can style. */
-export type ProgressSlot = "base" | "label" | "value" | "track" | "indicator";
+export type ProgressSlot = "base" | "label" | "value" | "track" | "indicator" | "buffer";
 
 interface BaseProgressProps {
   /** Extra classes for inner parts. */
@@ -29,13 +30,20 @@ interface BaseProgressProps {
   disabled?: boolean;
   label?: string;
   showValueLabel?: boolean;
+  /** How the value is written, e.g. currency. With `style: "percent"`, the share that is done. */
   formatOptions?: Intl.NumberFormatOptions;
   valueLabel?: string;
+  /** Split the bar or ring into this many equal parts, e.g. 4 for a task of 4 steps. */
+  steps?: number;
+  /** A second, paler value behind the first, e.g. how much of a video is loaded. */
+  valueBuffer?: number;
 }
 
 interface LinearProgressProps extends BaseProgressProps {
   orientation?: "horizontal" | "vertical";
   striped?: boolean;
+  /** Stripes that move along the bar. */
+  animated?: boolean;
   disableAnimation?: boolean;
 }
 
@@ -63,7 +71,10 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
     disabled = false,
     label,
     showValueLabel = false,
-    valueLabel,
+    valueLabel: ownLabel,
+    formatOptions,
+    steps: stepsProp,
+    valueBuffer,
     type = "linear",
   } = props;
   const isIndeterminate = indeterminate;
@@ -73,6 +84,17 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
   const maxValue = finite(maxProp, 100);
   const clampedValue = Math.min(maxValue, Math.max(minValue, finite(value, minValue)));
   const percentage = fractionOf(clampedValue, minValue, maxValue) * 100;
+  const steps = Math.floor(finite(stepsProp));
+  const buffer =
+    valueBuffer === undefined || isIndeterminate
+      ? undefined
+      : fractionOf(finite(valueBuffer, minValue), minValue, maxValue) * 100;
+  const formatted =
+    formatOptions &&
+    numberFormat(undefined, formatOptions).format(
+      formatOptions.style === "percent" ? percentage / 100 : clampedValue,
+    );
+  const valueLabel = ownLabel ?? (showValueLabel ? formatted : undefined);
   // exposed as a WAI-ARIA progressbar; no value while indeterminate
   const a11y = {
     role: "progressbar",
@@ -81,7 +103,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
     "aria-valuemin": minValue,
     "aria-valuemax": maxValue,
     "aria-valuenow": isIndeterminate ? undefined : clampedValue,
-    "aria-valuetext": isIndeterminate ? undefined : valueLabel,
+    "aria-valuetext": isIndeterminate ? undefined : (ownLabel ?? formatted),
     "aria-busy": isIndeterminate || undefined,
     "aria-disabled": isDisabled || undefined,
   } as const;
@@ -250,7 +272,14 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
     const sizePx = getSizeClasses() as number;
     const radius = (sizePx - strokeWidth) / 2;
     const circumference = 2 * Math.PI * radius;
-    const strokeDashoffset = circumference - (percentage / 100) * circumference;
+    const dashoffset = (percent: number) => circumference - (percent / 100) * circumference;
+    // the gaps are centred on the borders between parts, so a finished part ends in one.
+    // The ring is turned a quarter back: its start is at three o'clock.
+    const gap = (3 / radius) * (180 / Math.PI);
+    const mask =
+      steps > 1
+        ? `repeating-conic-gradient(from 90deg, transparent 0 ${gap / 2}deg, #000 0 ${360 / steps - gap / 2}deg, transparent 0 ${360 / steps}deg)`
+        : undefined;
 
     return (
       <div
@@ -259,10 +288,17 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
         className={merge(
           `sb inline-flex items-center justify-center  ${isDisabled ? "opacity-50" : ""}`,
           className,
+          classNames?.base,
         )}
+        style={styles?.base}
       >
         <div className="relative">
-          <svg width={sizePx} height={sizePx} className="transform -rotate-90">
+          <svg
+            width={sizePx}
+            height={sizePx}
+            className="transform -rotate-90"
+            style={{ maskImage: mask, WebkitMaskImage: mask }}
+          >
             {/* Background track */}
             <circle
               cx={sizePx / 2}
@@ -271,9 +307,32 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
               stroke={trackStroke || "currentColor"}
               strokeWidth={strokeWidth}
               fill="none"
-              className={variant === "outlined" ? "text-default-300" : "text-default-200"}
+              className={merge(
+                variant === "outlined" ? "text-default-300" : "text-default-200",
+                classNames?.track,
+              )}
               opacity={variant === "light" ? "0.3" : "1"}
+              style={styles?.track}
             />
+            {buffer !== undefined && (
+              <circle
+                cx={sizePx / 2}
+                cy={sizePx / 2}
+                r={radius}
+                stroke="currentColor"
+                strokeWidth={strokeWidth}
+                fill="none"
+                className={merge(
+                  cx(getCircularColorClasses(), "opacity-30 transition-[stroke-dashoffset]"),
+                  classNames?.buffer,
+                )}
+                style={{
+                  strokeDasharray: circumference,
+                  strokeDashoffset: dashoffset(buffer),
+                  ...styles?.buffer,
+                }}
+              />
+            )}
 
             {/* Progress circle */}
             <circle
@@ -283,18 +342,22 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
               stroke="currentColor"
               strokeWidth={strokeWidth}
               fill="none"
-              strokeLinecap="round"
-              className={getCircularColorClasses()}
+              strokeLinecap={mask ? "butt" : "round"}
+              className={merge(
+                cx(
+                  getCircularColorClasses(),
+                  isIndeterminate &&
+                    "origin-center animate-spin motion-reduce:animate-[spin_3s_linear_infinite]",
+                ),
+                classNames?.indicator,
+              )}
               style={{
                 strokeDasharray: isIndeterminate
                   ? `${circumference * 0.25} ${circumference * 0.75}`
                   : circumference,
-                strokeDashoffset: isIndeterminate ? 0 : strokeDashoffset,
+                strokeDashoffset: isIndeterminate ? 0 : dashoffset(percentage),
                 transition: isIndeterminate ? "none" : "stroke-dashoffset 0.5s ease-in-out",
-                animation: isIndeterminate
-                  ? "circularProgress 1.4s ease-in-out infinite"
-                  : undefined,
-                transformOrigin: "center",
+                ...styles?.indicator,
               }}
             />
           </svg>
@@ -304,11 +367,21 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="text-center">
                 {(showValueLabel || valueLabel) && (
-                  <span className="text-xs font-medium text-default-700">
+                  <span
+                    className={merge("text-xs font-medium text-default-700", classNames?.value)}
+                    style={styles?.value}
+                  >
                     {valueLabel || `${Math.round(percentage)}%`}
                   </span>
                 )}
-                {label && <div className="text-xs text-default-500 mt-1">{label}</div>}
+                {label && (
+                  <div
+                    className={merge("text-xs text-default-500 mt-1", classNames?.label)}
+                    style={styles?.label}
+                  >
+                    {label}
+                  </div>
+                )}
               </div>
             </div>
           )}
@@ -321,11 +394,20 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
   const {
     orientation = "horizontal",
     striped = false,
+    animated = false,
     disableAnimation = false,
   } = props as LinearProgressProps;
-  const isStriped = striped;
+  const isStriped = striped || animated;
   const heightClasses = getSizeClasses() as string;
   const isVertical = orientation === "vertical";
+  const length = isVertical ? "height" : "width";
+  // cut the gaps out of the whole bar. The value stays a share of the full length,
+  // and a finished part always ends inside a gap.
+  const part = `calc((100% - ${(steps - 1) * 4}px) / ${steps})`;
+  const mask =
+    steps > 1
+      ? `repeating-linear-gradient(${isVertical ? "to bottom" : "to right"}, #000 0 ${part}, transparent 0 calc(${part} + 4px))`
+      : undefined;
 
   return (
     <div
@@ -374,8 +456,23 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
         ${variant === "flat" ? "bg-opacity-20" : ""}`,
           classNames?.track,
         )}
-        style={styles?.track}
+        style={{ maskImage: mask, WebkitMaskImage: mask, ...styles?.track }}
       >
+        {buffer !== undefined && (
+          <div
+            className={merge(
+              cx(
+                "absolute start-0 top-0 opacity-30",
+                isVertical ? "w-full" : "h-full",
+                getColorClasses(),
+                variant !== "outlined" && getRadiusClasses(),
+                !disableAnimation && "transition-[width,height] duration-700",
+              ),
+              classNames?.buffer,
+            )}
+            style={{ [length]: `${buffer}%`, ...styles?.buffer }}
+          />
+        )}
         <div
           className={merge(
             `${getColorClasses()}
@@ -386,8 +483,8 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
             }
             ${!disableAnimation ? "transition-[width,height,background-color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]" : ""}
             ${!disableAnimation && !isIndeterminate && !isStriped && percentage > 0 && percentage < 100 ? "sb-sheen" : ""}
-            ${isIndeterminate ? "animate-pulse" : ""}
-            ${isStriped ? "bg-striped" : ""}
+            ${isIndeterminate ? `sb-progress-run ${isVertical ? "sb-progress-run-y" : ""}` : ""}
+            ${animated ? "sb-progress-stripes" : ""}
             relative overflow-hidden
             ${variant === "solid" ? "shadow-sm" : ""}
             ${variant === "flat" ? "opacity-70" : ""}
@@ -395,20 +492,12 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
             classNames?.indicator,
           )}
           style={{
-            [isVertical ? "height" : "width"]: isIndeterminate ? "100%" : `${percentage}%`,
-            animation: isIndeterminate
-              ? "progressIndeterminate 2s ease-in-out infinite"
-              : isStriped
-                ? "stripes 1s linear infinite"
-                : undefined,
+            [length]: isIndeterminate ? undefined : `${percentage}%`,
             ...(isStriped && {
-              backgroundImage: `repeating-linear-gradient(
-                45deg,
-                rgba(255, 255, 255, 0.1),
-                rgba(255, 255, 255, 0.1) 10px,
-                transparent 10px,
-                transparent 20px
-              )`,
+              // one tile holds two stripes, 10px wide each, so they can move without a seam
+              backgroundImage:
+                "linear-gradient(45deg, rgb(255 255 255 / 10%) 25%, transparent 0 50%, rgb(255 255 255 / 10%) 0 75%, transparent 0)",
+              backgroundSize: "28.28px 28.28px",
             }),
             ...styles?.indicator,
           }}

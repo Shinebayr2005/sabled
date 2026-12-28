@@ -66,7 +66,7 @@ describe("Progress", () => {
     expect(container.querySelector("circle")!.getAttribute("stroke")).toBe("#eee");
     rerender(<Progress type="circular" indeterminate variant="light" size="sm" valueLabel="…" />);
     const ring = container.querySelectorAll("circle")[1] as SVGCircleElement;
-    expect(ring.style.animation).toContain("circularProgress");
+    expect(ring).toHaveClass("animate-spin");
     expect(screen.getByText("…")).toBeInTheDocument();
     rerender(<Progress type="circular" value={10} />);
     expect(container.querySelector(".absolute.inset-0")).toBeNull();

@@ -244,7 +244,6 @@
   "Custom header content. Overrides `title` / `extra`.": "Гарчгийн өөрийн агуулга. `title` / `extra`-г дарна.",
   "Custom initials from `name` (default: first letters of the first two words).": "`name`-ээс гаргах өөрийн эхний үсгүүд (анхдагч: эхний хоёр үгийн эхний үсэг).",
   "Custom matcher, or `false` to show every option (when the server filters).": "Өөрийн тааруулагч, эсвэл бүх сонголтыг харуулахын тулд `false` (сервер шүүдэг үед).",
-  "Custom symbol (default a star). Gets filled with the colour.": "Өөрийн тэмдэг (анхдагч од). Өнгөөр дүүргэгдэнэ.",
   "Custom value label": "Өөрийн утгын шошго",
   "Cut to one line with an ellipsis.": "Олон цэгтэйгээр нэг мөрөнд тайрна.",
   "Dashed line.": "Тасархай шугам.",
@@ -1020,5 +1019,19 @@
   "Shows an add button after the tabs. Add a tab to your list when it is\ncalled; without `selectedKey` the new tab is selected.": "Табуудын ард нэмэх товч харуулна. Дуудагдахад жагсаалтдаа таб нэмнэ; `selectedKey` өгөөгүй бол шинэ таб сонгогдоно.",
   "Gives every tab a close button; Delete closes the focused one. Called with\nthe tab's id: remove it from your list. A neighbor is selected in its place.": "Таб бүрт хаах товч өгнө; Delete товч фокустай табыг хаана. Табын id-тай дуудагдах тул түүнийг жагсаалтаасаа хасна. Оронд нь хажуугийн таб сонгогдоно.",
   "Tabs that don't fit: scroll sideways, or also list them in a menu at the end.": "Багтаагүй табууд: хажуу тийш гүйлгэх, эсвэл мөн төгсгөл дэх цэсэд жагсаах.",
-  "Shown before the tab list.": "Табын жагсаалтын өмнө харагдана."
+  "Shown before the tab list.": "Табын жагсаалтын өмнө харагдана.",
+  "`\"vertical\"` stands up, with the smallest value at the bottom. It is 14rem high; change that with `className` (\"h-80\").": "`\"vertical\"` босоо болгоно, хамгийн бага утга доор. Өндөр нь 14rem; `className`-аар өөрчилнө (\"h-80\").",
+  "Turn the track around: the smallest value at the end (vertical: at the top).": "Замыг эргүүлнэ: хамгийн бага утга төгсгөлд (босоо үед дээр).",
+  "Fill from this value instead of from `min`, e.g. 0 between -50 and 50. For a single value.": "`min`-ээс биш энэ утгаас эхэлж дүүргэнэ, ж.нь -50-аас 50-ийн хооронд 0. Нэг утгатай үед.",
+  "What is filled: up to the value, everything else (\"inverted\"), or nothing (`false`).": "Юуг дүүргэх: утга хүртэл, үлдсэн хэсгийг (\"inverted\"), эсвэл юуг ч үгүй (`false`).",
+  "Only the values in `marks` can be picked.": "Зөвхөн `marks` дахь утгыг сонгож болно.",
+  "Parts each symbol can be filled in: 4 allows 3.25. `allowHalf` is the same as 2.": "Тэмдэг бүр хэдэн хэсгээр дүүрэхийг заана: 4 бол 3.25 болно. `allowHalf` нь 2-той адил.",
+  "Called with the value under the pointer, and with `null` when it leaves.": "Заагчийн доорх утгаар, заагч гарахад `null`-ээр дуудагдана.",
+  "Fill only the picked symbol, not the ones before it (for faces).": "Өмнөхийг нь биш, зөвхөн сонгосон тэмдгийг дүүргэнэ (царайн зурагт).",
+  "Custom symbol (default a star). Gets filled with the colour. A function gives each value (from 1) its own.": "Өөрийн тэмдэг (анхдагч нь од). Өнгөөр дүүрнэ. Функц бол утга бүрд (1-ээс) өөрийн тэмдэг өгнө.",
+  "Symbol for the part that isn't filled (default the same as `icon`).": "Дүүрээгүй хэсгийн тэмдэг (анхдагч нь `icon`-той адил).",
+  "How the value is written, e.g. currency. With `style: \"percent\"`, the share that is done.": "Утгыг хэрхэн бичих, ж.нь мөнгөн дүн. `style: \"percent\"` бол гүйцэтгэсэн хувь.",
+  "Split the bar or ring into this many equal parts, e.g. 4 for a task of 4 steps.": "Зураас эсвэл цагиргийг ийм тооны тэнцүү хэсэгт хуваана, ж.нь 4 алхамтай ажилд 4.",
+  "A second, paler value behind the first, e.g. how much of a video is loaded.": "Үндсэн утгын ард байх бүдэг хоёр дахь утга, ж.нь видеоны хэд нь татагдсан.",
+  "Stripes that move along the bar.": "Зураасны дагуу хөдлөх судал."
 }

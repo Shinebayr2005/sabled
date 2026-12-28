@@ -1,5 +1,13 @@
 # sabled
 
+## 0.9.44
+
+### Patch Changes
+
+- Slider can stand up (`orientation="vertical"`), run the other way (`reverse`), fill from any value (`startPoint`), fill the rest or nothing (`track`), and pick only its marks (`restrictToMarks`). Rating takes `fractions`, `onHoverChange`, `highlightSelectedOnly`, `emptyIcon`, and an icon for each value. Progress splits into `steps`, shows a second value with `valueBuffer`, and moves its stripes with `animated`.
+
+  Fixed: an indeterminate Progress stood still as a full bar, `formatOptions` of Progress did nothing, and `classNames` did not reach the parts of a circular one. A Slider dragged back to where it started kept another value, and one with a fractional `min` rounded its values.
+
 ## 0.9.43
 
 ### Patch Changes

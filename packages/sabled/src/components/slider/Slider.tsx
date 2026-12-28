@@ -1,7 +1,7 @@
 import "../../styles/base.css";
 import "../../styles/motion.css";
 import "./styles.css";
-import React, { forwardRef, useId, useRef, useState } from "react";
+import React, { forwardRef, useEffect, useId, useRef, useState } from "react";
 import { numberFormat } from "../../utils/intl";
 import { cx, merge } from "../../utils/cx";
 import { finite, stepOf } from "../../utils/finite";
@@ -47,6 +47,16 @@ export interface SliderProps {
   showSteps?: boolean;
   /** Show the value above the thumb while it's dragged or focused. */
   showTooltip?: boolean;
+  /** `"vertical"` stands up, with the smallest value at the bottom. It is 14rem high; change that with `className` ("h-80"). */
+  orientation?: "horizontal" | "vertical";
+  /** Turn the track around: the smallest value at the end (vertical: at the top). */
+  reverse?: boolean;
+  /** Fill from this value instead of from `min`, e.g. 0 between -50 and 50. For a single value. */
+  startPoint?: number;
+  /** What is filled: up to the value, everything else ("inverted"), or nothing (`false`). */
+  track?: "normal" | "inverted" | false;
+  /** Only the values in `marks` can be picked. */
+  restrictToMarks?: boolean;
   color?: SliderColor;
   size?: SliderSize;
   disabled?: boolean;
@@ -63,6 +73,7 @@ export interface SliderProps {
 }
 
 const trackSize: Record<SliderSize, string> = { sm: "h-1", md: "h-1.5", lg: "h-2" };
+const trackWidth: Record<SliderSize, string> = { sm: "w-1", md: "w-1.5", lg: "w-2" };
 const thumbSize: Record<SliderSize, string> = { sm: "size-4", md: "size-5", lg: "size-6" };
 const fill: Record<SliderColor, string> = {
   default: "bg-default-600",
@@ -81,7 +92,11 @@ const ring: Record<SliderColor, string> = {
   danger: "border-danger",
 };
 
-const decimals = (n: number) => (String(n).split(".")[1] ?? "").length;
+/** Digits after the point: 2 for 0.25, 7 for 1e-7. */
+const decimals = (n: number) => {
+  const [digits, power = "0"] = String(n).split("e");
+  return Math.min(20, Math.max(0, (digits.split(".")[1] ?? "").length - Number(power)));
+};
 
 /** Pick a number, or a range, by dragging along a track. */
 const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
@@ -100,6 +115,11 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
     marks,
     showSteps = false,
     showTooltip = false,
+    orientation = "horizontal",
+    reverse = false,
+    startPoint,
+    track = "normal",
+    restrictToMarks = false,
     color = "primary",
     size = "md",
     disabled: isDisabled = false,
@@ -130,14 +150,21 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
   const outputId = useId();
   const span = max - min || 1;
   const pct = (v: number) => ((v - min) / span) * 100;
-  const fmt = numberFormat(undefined, {
-    maximumFractionDigits: decimals(step),
-    ...formatOptions,
-  });
+  const isVertical = orientation === "vertical";
+  const stops = restrictToMarks
+    ? (marks ?? [])
+        .map((m) => m.value)
+        .filter((v) => v >= min && v <= max)
+        .sort((a, b) => a - b)
+    : [];
+  const digits = Math.max(...[step, min, max, ...stops].map(decimals));
+  const fmt = numberFormat(undefined, { maximumFractionDigits: digits, ...formatOptions });
 
   const snap = (v: number) => {
+    if (stops.length)
+      return stops.reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a), stops[0]);
     const snapped = Math.round((v - min) / step) * step + min;
-    return Number(Math.min(max, Math.max(min, snapped)).toFixed(decimals(step)));
+    return Number(Math.min(max, Math.max(min, snapped)).toFixed(digits));
   };
   const make = (i: number, v: number): SliderValue => {
     if (!range) return v;
@@ -145,46 +172,65 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
     // thumbs can meet but not cross
     return i === 0 ? [Math.min(v, b), b] : [a, Math.max(v, a)];
   };
-  const set = (i: number, v: number) => {
+  const same = (a: SliderValue, b: SliderValue) => String(a) === String(b);
+  // `from` is the value before this change: while dragging, the last one reported
+  const set = (i: number, v: number, from: SliderValue = raw) => {
     const next = make(i, snap(v));
-    const same = Array.isArray(next)
-      ? next[0] === values[0] && next[1] === values[1]
-      : next === values[0];
-    if (!same) setCurrent(next);
+    if (!same(next, from)) setCurrent(next);
     return next;
   };
 
-  // right-to-left: the track starts at the right edge
   const isRtl = () => !!trackRef.current && getComputedStyle(trackRef.current).direction === "rtl";
 
-  const valueAt = (clientX: number) => {
+  const valueAt = (e: { clientX: number; clientY: number }) => {
     const r = trackRef.current!.getBoundingClientRect();
-    const from = isRtl() ? r.right - clientX : clientX - r.left;
-    return min + Math.min(1, Math.max(0, from / r.width)) * span;
+    const [size, from] = isVertical
+      ? [r.height, reverse ? e.clientY - r.top : r.bottom - e.clientY]
+      : // right-to-left: the track starts at the right edge
+        [r.width, isRtl() !== reverse ? r.right - e.clientX : e.clientX - r.left];
+    return min + Math.min(1, Math.max(0, from / size)) * span;
   };
+
+  // a drag listens on the window: let go if the slider goes away halfway
+  const stopDrag = useRef<() => void>(undefined);
+  useEffect(() => () => stopDrag.current?.(), []);
 
   // press anywhere on the track: the nearest thumb jumps there and follows the pointer
   const onPointerDown = (e: React.PointerEvent) => {
-    if (isDisabled || e.button !== 0) return;
+    if (isDisabled || e.button !== 0 || drag !== null) return;
     e.preventDefault();
-    const v = valueAt(e.clientX);
-    const i = range ? (Math.abs(v - values[0]) <= Math.abs(v - values[1]) ? 0 : 1) : 0;
-    // two thumbs at the same spot: move the one in the drag direction
-    let index = i;
-    let last = set(index, v);
-    setActive(index);
-    setDrag(index);
-    thumbRefs.current[index]?.focus({ preventScroll: true });
-    const move = (ev: PointerEvent) => {
-      const nv = valueAt(ev.clientX);
-      if (range && values[0] === values[1]) index = nv < values[0] ? 0 : 1;
+    const { pointerId } = e;
+    const v = valueAt(e);
+    let index = range ? (Math.abs(v - values[0]) <= Math.abs(v - values[1]) ? 0 : 1) : 0;
+    const hold = () => {
+      setActive(index);
       setDrag(index);
-      last = set(index, nv);
+      thumbRefs.current[index]?.focus({ preventScroll: true });
     };
-    const up = () => {
+    // two thumbs at the same spot: move the one in the drag direction
+    const met = range && values[0] === values[1];
+    if (met && v > values[0]) index = 1;
+    let last = set(index, v);
+    hold();
+    const move = (ev: PointerEvent) => {
+      if (ev.pointerId !== pointerId) return; // another finger
+      const nv = valueAt(ev);
+      const side = nv < values[0] ? 0 : 1;
+      if (met && side !== index) {
+        index = side;
+        hold();
+      }
+      last = set(index, nv, last);
+    };
+    const stop = () => {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
       window.removeEventListener("pointercancel", up);
+      stopDrag.current = undefined;
+    };
+    const up = (ev: PointerEvent) => {
+      if (ev.pointerId !== pointerId) return;
+      stop();
       setActive(null);
       setDrag(null);
       onChangeEnd?.(last);
@@ -192,29 +238,31 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
     window.addEventListener("pointercancel", up);
+    stopDrag.current = stop;
   };
 
   const onKeyDown = (e: React.KeyboardEvent, i: number) => {
     const big = Math.max(step, (max - min) / 10);
     const v = values[i];
-    // in right-to-left the value grows leftward, like a native range input
-    const [up, down] = isRtl() ? ["ArrowLeft", "ArrowRight"] : ["ArrowRight", "ArrowLeft"];
-    const target =
-      e.key === up || e.key === "ArrowUp"
-        ? v + step
-        : e.key === down || e.key === "ArrowDown"
-          ? v - step
-          : e.key === "PageUp"
-            ? v + big
-            : e.key === "PageDown"
-              ? v - big
-              : e.key === "Home"
-                ? min
-                : e.key === "End"
-                  ? max
-                  : undefined;
-    if (target === undefined) return;
+    // the thumb goes where the arrow points; along the other axis, up and right raise the value
+    const flipX = isRtl() !== (reverse && !isVertical);
+    const flipY = reverse && isVertical;
+    const ways: Record<string, number> = {
+      ArrowRight: flipX ? -step : step,
+      ArrowLeft: flipX ? step : -step,
+      ArrowUp: flipY ? -step : step,
+      ArrowDown: flipY ? step : -step,
+      PageUp: big,
+      PageDown: -big,
+      Home: -Infinity,
+      End: Infinity,
+    };
+    const by = ways[e.key];
+    if (!by) return;
     e.preventDefault();
+    let target = Math.min(max, Math.max(min, v + by));
+    if (stops.length && Number.isFinite(by))
+      target = (by > 0 ? stops.find((x) => x > v) : stops.filter((x) => x < v).pop()) ?? v;
     const next = set(i, target); // not inside onChangeEnd?.(…): that skips it when unset
     onChangeEnd?.(next);
   };
@@ -223,14 +271,187 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
     ? Array.from({ length: Math.floor(span / step) + 1 }, (_, k) => min + k * step)
     : [];
   const valueText = values.map((v) => fmt.format(v)).join(" – ");
-  const lo = range ? pct(values[0]) : 0;
-  const hi = pct(values[range ? 1 : 0]);
+  const from = range ? values[0] : Math.min(max, Math.max(min, finite(startPoint, min)));
+  const to = values[range ? 1 : 0];
+  const lo = pct(Math.min(from, to));
+  const hi = pct(Math.max(from, to));
+  const filled =
+    track === false
+      ? []
+      : track === "inverted"
+        ? [
+            [0, lo],
+            [hi, 100],
+          ].filter(([a, b]) => b > a)
+        : [[lo, hi]];
+
+  // from the edge where the smallest value is, and centred on that point
+  const side = isVertical
+    ? reverse
+      ? "top"
+      : "bottom"
+    : reverse
+      ? "insetInlineEnd"
+      : "insetInlineStart";
+  const at = (percent: number) => ({ [side]: `${percent}%` });
+  const center = isVertical
+    ? reverse
+      ? "-translate-y-1/2"
+      : "translate-y-1/2"
+    : reverse
+      ? "translate-x-1/2 rtl:-translate-x-1/2"
+      : "-translate-x-1/2 rtl:translate-x-1/2";
+  const onLine = cx(
+    "absolute",
+    center,
+    isVertical ? "left-1/2 -translate-x-1/2" : "top-1/2 -translate-y-1/2",
+  );
+
+  // the thumbs are the keyboard controls; pressing the track is a pointer shortcut
+  const rail = (
+    <div
+      className={cx(
+        "relative flex touch-none select-none",
+        isVertical ? "justify-center px-2" : "items-center py-2",
+        isDisabled ? "cursor-not-allowed" : "cursor-pointer",
+      )}
+      onPointerDown={onPointerDown}
+    >
+      <div
+        ref={trackRef}
+        className={merge(
+          cx(
+            "relative rounded-full",
+            isVertical ? cx("h-full", trackWidth[size]) : cx("w-full", trackSize[size]),
+            "bg-default-200",
+          ),
+          classNames?.track,
+        )}
+        style={styles?.track}
+      >
+        {filled.map(([a, b]) => (
+          <div
+            key={a === 0 ? "start" : "end"}
+            className={merge(
+              cx("absolute rounded-full", isVertical ? "inset-x-0" : "inset-y-0", fill[color]),
+              classNames?.filler,
+            )}
+            style={{
+              ...at(a),
+              [isVertical ? "height" : "width"]: `${b - a}%`,
+              ...styles?.filler,
+            }}
+          />
+        ))}
+        {stepDots.map((v) => (
+          <span
+            key={v}
+            aria-hidden
+            className={cx(
+              onLine,
+              "size-1 rounded-full",
+              filled.some(([a, b]) => pct(v) >= a && pct(v) <= b)
+                ? "bg-content1/70"
+                : "bg-default-400",
+            )}
+            style={at(pct(v))}
+          />
+        ))}
+        {values.map((v, i) => {
+          const show = showTooltip && active === i;
+          return (
+            <div
+              key={i}
+              ref={(el) => {
+                thumbRefs.current[i] = el;
+              }}
+              role="slider"
+              tabIndex={isDisabled ? -1 : 0}
+              aria-valuemin={min}
+              aria-valuemax={max}
+              aria-valuenow={v}
+              aria-valuetext={fmt.format(v)}
+              aria-orientation={orientation}
+              aria-disabled={isDisabled || undefined}
+              aria-label={range ? thumbLabels[i] : label ? undefined : ariaLabel}
+              aria-labelledby={!range && label ? labelId : undefined}
+              onKeyDown={(e) => !isDisabled && onKeyDown(e, i)}
+              onFocus={() => setActive(i)}
+              onBlur={() => setActive(null)}
+              className={merge(
+                cx(
+                  onLine,
+                  "group rounded-full border-2 bg-content1 shadow-sm transition-[box-shadow] duration-150",
+                  !isDisabled && "sb-grow",
+                  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+                  thumbSize[size],
+                  ring[color],
+                  active === i && "ring-4 ring-focus/20",
+                ),
+                classNames?.thumb,
+              )}
+              data-dragging={drag === i || undefined}
+              style={{
+                ...at(pct(v)),
+                zIndex: active === i ? 2 : 1,
+                ...styles?.thumb,
+              }}
+            >
+              {show && (
+                <span
+                  aria-hidden
+                  className={cx(
+                    "sb-pop-in pointer-events-none absolute whitespace-nowrap rounded-md bg-foreground px-2 py-0.5 text-tiny font-medium text-background shadow-md",
+                    isVertical
+                      ? "right-[calc(100%+0.5rem)] top-1/2 origin-right -translate-y-1/2"
+                      : "bottom-full left-1/2 mb-2 origin-bottom -translate-x-1/2",
+                  )}
+                >
+                  {fmt.format(v)}
+                </span>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+  const scale = marks && marks.length > 0 && (
+    <div
+      className={cx("text-tiny text-default-500", isVertical ? "grid" : "relative -mt-1 h-5")}
+      aria-hidden
+    >
+      {marks.map((m) => (
+        <span
+          key={m.value}
+          className={merge(
+            cx(
+              "whitespace-nowrap",
+              center,
+              // all in one cell, so the column is as wide as the longest label
+              isVertical
+                ? cx("relative [grid-area:1/1]", reverse ? "self-start" : "self-end")
+                : "absolute",
+            ),
+            classNames?.mark,
+          )}
+          style={{ ...at(pct(m.value)), ...styles?.mark }}
+        >
+          {m.label ?? fmt.format(m.value)}
+        </span>
+      ))}
+    </div>
+  );
 
   return (
     <div
       ref={ref}
       className={merge(
-        cx("sb flex w-full flex-col gap-2", isDisabled && "opacity-50"),
+        cx(
+          "sb flex flex-col gap-2",
+          isVertical ? "h-56 w-fit items-center" : "w-full",
+          isDisabled && "opacity-50",
+        ),
         className,
         classNames?.base,
       )}
@@ -239,7 +460,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
       {(label || showValue) && (
         <div
           className={merge(
-            "flex items-center justify-between gap-3 text-small",
+            cx("flex items-center text-small", isVertical ? "flex-col" : "justify-between gap-3"),
             classNames?.labelWrapper,
           )}
           style={styles?.labelWrapper}
@@ -257,7 +478,10 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
             <output
               id={outputId}
               aria-live="off"
-              className={merge("ms-auto tabular-nums text-default-500", classNames?.value)}
+              className={merge(
+                cx("tabular-nums text-default-500", !isVertical && "ms-auto"),
+                classNames?.value,
+              )}
               style={styles?.value}
             >
               {valueText}
@@ -265,109 +489,16 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
           )}
         </div>
       )}
-      {/* the thumbs are the keyboard controls; pressing the track is a pointer shortcut */}
-      <div
-        className={cx(
-          "relative flex touch-none select-none items-center py-2",
-          isDisabled ? "cursor-not-allowed" : "cursor-pointer",
-        )}
-        onPointerDown={onPointerDown}
-      >
-        <div
-          ref={trackRef}
-          className={merge(
-            cx("relative w-full rounded-full bg-default-200", trackSize[size]),
-            classNames?.track,
-          )}
-          style={styles?.track}
-        >
-          <div
-            className={merge(
-              cx("absolute inset-y-0 rounded-full", fill[color]),
-              classNames?.filler,
-            )}
-            style={{ insetInlineStart: `${lo}%`, width: `${hi - lo}%`, ...styles?.filler }}
-          />
-          {stepDots.map((v) => (
-            <span
-              key={v}
-              aria-hidden
-              className={cx(
-                "absolute top-1/2 size-1 -translate-x-1/2 -translate-y-1/2 rounded-full",
-                v >= (range ? values[0] : min) && v <= values[range ? 1 : 0]
-                  ? "bg-content1/70"
-                  : "bg-default-400",
-              )}
-              style={{ insetInlineStart: `${pct(v)}%` }}
-            />
-          ))}
-          {values.map((v, i) => {
-            const show = showTooltip && active === i;
-            return (
-              <div
-                key={i}
-                ref={(el) => {
-                  thumbRefs.current[i] = el;
-                }}
-                role="slider"
-                tabIndex={isDisabled ? -1 : 0}
-                aria-valuemin={min}
-                aria-valuemax={max}
-                aria-valuenow={v}
-                aria-valuetext={fmt.format(v)}
-                aria-orientation="horizontal"
-                aria-disabled={isDisabled || undefined}
-                aria-label={range ? thumbLabels[i] : label ? undefined : ariaLabel}
-                aria-labelledby={!range && label ? labelId : undefined}
-                onKeyDown={(e) => !isDisabled && onKeyDown(e, i)}
-                onFocus={() => setActive(i)}
-                onBlur={() => setActive(null)}
-                className={merge(
-                  cx(
-                    "group absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2 rounded-full border-2 bg-content1 shadow-sm transition-[box-shadow] duration-150",
-                    !isDisabled && "sb-grow",
-                    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
-                    thumbSize[size],
-                    ring[color],
-                    active === i && "ring-4 ring-focus/20",
-                  ),
-                  classNames?.thumb,
-                )}
-                data-dragging={drag === i || undefined}
-                style={{
-                  insetInlineStart: `${pct(v)}%`,
-                  zIndex: active === i ? 2 : 1,
-                  ...styles?.thumb,
-                }}
-              >
-                {show && (
-                  <span
-                    aria-hidden
-                    className="sb-pop-in pointer-events-none absolute bottom-full left-1/2 mb-2 origin-bottom -translate-x-1/2 whitespace-nowrap rounded-md bg-foreground px-2 py-0.5 text-tiny font-medium text-background shadow-md"
-                  >
-                    {fmt.format(v)}
-                  </span>
-                )}
-              </div>
-            );
-          })}
+      {isVertical ? (
+        <div className="flex min-h-0 flex-1 gap-1">
+          {rail}
+          {scale}
         </div>
-      </div>
-      {marks && marks.length > 0 && (
-        <div className="relative -mt-1 h-5 text-tiny text-default-500" aria-hidden>
-          {marks.map((m) => (
-            <span
-              key={m.value}
-              className={merge(
-                "absolute -translate-x-1/2 rtl:translate-x-1/2 whitespace-nowrap",
-                classNames?.mark,
-              )}
-              style={{ insetInlineStart: `${pct(m.value)}%`, ...styles?.mark }}
-            >
-              {m.label ?? fmt.format(m.value)}
-            </span>
-          ))}
-        </div>
+      ) : (
+        <>
+          {rail}
+          {scale}
+        </>
       )}
       <FormValue
         name={name}

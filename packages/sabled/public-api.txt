@@ -1492,6 +1492,7 @@ Popover.title?: ReactNode
 Popover.trigger?: "hover" | "click" = "click"
 Portal.disabled?: boolean = false
 Portal.target?: null | string | HTMLElement
+Progress.animated?: boolean
 Progress.className?: string
 Progress.classNames?: Partial<Record<ProgressSlot, string>>
 Progress.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
@@ -1506,12 +1507,14 @@ Progress.orientation?: "horizontal" | "vertical"
 Progress.radius?: "none" | "sm" | "md" | "lg" | "full"
 Progress.showValueLabel?: boolean
 Progress.size?: "sm" | "md" | "lg"
+Progress.steps?: number
 Progress.striped?: boolean
 Progress.strokeWidth?: number
 Progress.styles?: Partial<Record<ProgressSlot, CSSProperties>>
 Progress.trackStroke?: string
 Progress.type?: "linear" | "circular"
 Progress.value?: number
+Progress.valueBuffer?: number
 Progress.valueLabel?: string
 Progress.variant?: "flat" | "light" | "outlined" | "solid"
 QRCode.aria-label?: string
@@ -1587,9 +1590,13 @@ Rating.color?: "default" | "primary" | "secondary" | "success" | "warning" | "da
 Rating.count?: number = 5
 Rating.defaultValue?: number = 0
 Rating.disabled?: boolean = false
+Rating.emptyIcon?: ReactNode
+Rating.fractions?: number
+Rating.highlightSelectedOnly?: boolean = false
 Rating.icon?: ReactNode
 Rating.labels?: string[]
 Rating.name?: string
+Rating.onHoverChange?: (value: number | null) => void
 Rating.onValueChange?: (value: number) => void
 Rating.readOnly?: boolean = false
 Rating.size?: "sm" | "md" | "lg" = "md"
@@ -1801,13 +1808,18 @@ Slider.name?: string
 Slider.onChange?: (value: SliderValue) => void
 Slider.onChangeEnd?: (value: SliderValue) => void
 Slider.onValueChange?: (value: SliderValue) => void
+Slider.orientation?: "horizontal" | "vertical" = "horizontal"
+Slider.restrictToMarks?: boolean = false
+Slider.reverse?: boolean = false
 Slider.showSteps?: boolean = false
 Slider.showTooltip?: boolean = false
 Slider.showValue?: boolean = true
 Slider.size?: "sm" | "md" | "lg" = "md"
+Slider.startPoint?: number
 Slider.step?: number = 1
 Slider.styles?: Partial<Record<SliderSlot, CSSProperties>>
 Slider.thumbLabels?: [string, string] = ["Minimum", "Maximum"]
+Slider.track?: false | "normal" | "inverted" = "normal"
 Slider.value?: number | [number, number]
 SortableList.classNames?: Partial<Record<"base" | "item", string>>
 SortableList.disabled?: boolean
@@ -2730,7 +2742,7 @@ export interface QRCodeProps extends Omit<React.SVGAttributes<SVGSVGElement>, "c
 export interface RadarChartProps extends ChartOptions { labels: readonly string[]; series: readonly { name: string; color?: ChartColor; values: readonly number[] }[]; max?: number; legend?: boolean; }
 export interface RadioCardProps extends Omit< React.InputHTMLAttributes<HTMLInputElement>, "type" | "size" | "color" | "title" > { value: string; title: React.ReactNode; description?: React.ReactNode; icon?: React.ReactNode; addon?: React.ReactNode; color?: SbColor; indicator?: "start" | "end" | "none"; classNames?: Partial<Record<"base" | "title" | "description" | "indicator", string>>; styles?: Partial<Record<"base" | "title" | "description" | "indicator", React.CSSProperties>>; }
 export interface RadioGroupOption { value: string; label: React.ReactNode; description?: string; disabled?: boolean; }
-export interface RatingProps extends Omit< React.HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue" | "color" > { classNames?: Partial<Record<"base" | "symbol" | "fill", string>>; styles?: Partial<Record<"base" | "symbol" | "fill", React.CSSProperties>>; value?: number; defaultValue?: number; onValueChange?: (value: number) => void; count?: number; allowHalf?: boolean; allowClear?: boolean; readOnly?: boolean; disabled?: boolean; size?: SbSize; color?: SbColor | "warning"; icon?: React.ReactNode; labels?: string[]; name?: string; "aria-label"?: string; }
+export interface RatingProps extends Omit< React.HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue" | "color" > { classNames?: Partial<Record<"base" | "symbol" | "fill", string>>; styles?: Partial<Record<"base" | "symbol" | "fill", React.CSSProperties>>; value?: number; defaultValue?: number; onValueChange?: (value: number) => void; count?: number; allowHalf?: boolean; fractions?: number; onHoverChange?: (value: number | null) => void; highlightSelectedOnly?: boolean; allowClear?: boolean; readOnly?: boolean; disabled?: boolean; size?: SbSize; color?: SbColor | "warning"; icon?: React.ReactNode | ((value: number) => React.ReactNode); emptyIcon?: React.ReactNode | ((value: number) => React.ReactNode); labels?: string[]; name?: string; "aria-label"?: string; }
 export interface RelativeTimeProps extends Omit< React.TimeHTMLAttributes<HTMLTimeElement>, "dateTime" | "style" > { date: Date | number | string; locale?: string; format?: "long" | "short" | "narrow"; style?: React.CSSProperties; numeric?: "auto" | "always"; live?: boolean; showTitle?: boolean; }
 export interface ResultProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> { status?: ResultStatus; title?: React.ReactNode; description?: React.ReactNode; icon?: React.ReactNode; extra?: React.ReactNode; children?: React.ReactNode; classNames?: Partial<Record<ResultSlot, string>>; styles?: Partial<Record<ResultSlot, React.CSSProperties>>; }
 export interface RingProgressProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> { classNames?: Partial<Record<"base" | "svg" | "track" | "segment" | "label", string>>; styles?: Partial<Record<"base" | "svg" | "track" | "segment" | "label", React.CSSProperties>>; sections: RingSection[]; size?: number; thickness?: number; label?: React.ReactNode; "aria-label"?: string; }
@@ -2752,7 +2764,7 @@ export interface SignaturePadHandle { clear: () => void; undo: () => void; isEmp
 export interface SignaturePadProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> { classNames?: Partial< Record< | "base" | "frame" | "canvas" | "placeholder" | "text" | "label" | "caption" | "input" | "actions" | "action", string > >; styles?: Partial< Record< | "base" | "frame" | "canvas" | "placeholder" | "text" | "label" | "caption" | "input" | "actions" | "action", React.CSSProperties > >; onChange?: (dataUrl: string | null) => void; height?: number; lineWidth?: number; penColor?: string; background?: string; placeholder?: string; showControls?: boolean; allowTyping?: boolean; disabled?: boolean; label?: string; }
 export interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> { loaded?: boolean; lines?: number; animation?: SkeletonAnimation; radius?: SkeletonRadius; label?: string; classNames?: Partial<Record<SkeletonSlot, string>>; styles?: Partial<Record<SkeletonSlot, React.CSSProperties>>; }
 export interface SliderMark { value: number; label?: React.ReactNode; }
-export interface SliderProps { value?: SliderValue; defaultValue?: SliderValue; onChange?: (value: SliderValue) => void; onValueChange?: (value: SliderValue) => void; onChangeEnd?: (value: SliderValue) => void; min?: number; max?: number; step?: number; label?: React.ReactNode; showValue?: boolean; formatOptions?: Intl.NumberFormatOptions; marks?: SliderMark[]; showSteps?: boolean; showTooltip?: boolean; color?: SliderColor; size?: SliderSize; disabled?: boolean; thumbLabels?: [string, string]; "aria-label"?: string; name?: string; className?: string; classNames?: Partial<Record<SliderSlot, string>>; styles?: Partial<Record<SliderSlot, React.CSSProperties>>; }
+export interface SliderProps { value?: SliderValue; defaultValue?: SliderValue; onChange?: (value: SliderValue) => void; onValueChange?: (value: SliderValue) => void; onChangeEnd?: (value: SliderValue) => void; min?: number; max?: number; step?: number; label?: React.ReactNode; showValue?: boolean; formatOptions?: Intl.NumberFormatOptions; marks?: SliderMark[]; showSteps?: boolean; showTooltip?: boolean; orientation?: "horizontal" | "vertical"; reverse?: boolean; startPoint?: number; track?: "normal" | "inverted" | false; restrictToMarks?: boolean; color?: SliderColor; size?: SliderSize; disabled?: boolean; thumbLabels?: [string, string]; "aria-label"?: string; name?: string; className?: string; classNames?: Partial<Record<SliderSlot, string>>; styles?: Partial<Record<SliderSlot, React.CSSProperties>>; }
 export interface SortDescriptor { column: string; direction: SortDirection; }
 export interface SortableHandleProps { onPointerDown: (e: React.PointerEvent) => void; onKeyDown: (e: React.KeyboardEvent) => void; "aria-describedby": string; "aria-pressed": boolean; "aria-label": string; role: "button"; tabIndex: 0; style: React.CSSProperties; "data-sortable-handle": number; }
 export interface SortableItemState { index: number; dragging: boolean; handleProps: SortableHandleProps; }
@@ -2917,7 +2929,7 @@ export type PopoverPlacement = FloatingPlacement;
 export type PopoverRadius = "none" | "sm" | "md" | "lg";
 export type PopoverSlot = "base" | "trigger" | "title" | "content";
 export type PopoverTrigger = "click" | "hover";
-export type ProgressSlot = "base" | "label" | "value" | "track" | "indicator";
+export type ProgressSlot = "base" | "label" | "value" | "track" | "indicator" | "buffer";
 export type RadioColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 export type RadioGroupSlot = "base" | "label" | "wrapper" | "description" | "errorMessage";
 export type RadioSize = "sm" | "md" | "lg";

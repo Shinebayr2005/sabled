@@ -1,5 +1,5 @@
 {
-  "version": "0.9.43",
+  "version": "0.9.44",
   "rows": [
     {
       "name": "Accordion",
@@ -878,10 +878,10 @@
     },
     {
       "name": "Progress",
-      "js": 3582,
-      "css": 3793,
-      "total": 7375,
-      "budget": 7700
+      "js": 4065,
+      "css": 4117,
+      "total": 8182,
+      "budget": 8550
     },
     {
       "name": "QRCode",
@@ -920,9 +920,9 @@
     },
     {
       "name": "Rating",
-      "js": 3570,
+      "js": 3736,
       "css": 2970,
-      "total": 6540,
+      "total": 6706,
       "budget": 6850
     },
     {
@@ -1032,10 +1032,10 @@
     },
     {
       "name": "Slider",
-      "js": 4418,
-      "css": 3723,
-      "total": 8141,
-      "budget": 8450
+      "js": 5056,
+      "css": 3861,
+      "total": 8917,
+      "budget": 9300
     },
     {
       "name": "SortableList",

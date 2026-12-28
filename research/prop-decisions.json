@@ -150,7 +150,11 @@
       "ariaLabelForHandle": "thumbLabels",
       "thumbLabel": "thumbLabels",
       "ariaValueTextFormatterForHandle": "formatOptions",
-      "thumbValueText": "formatOptions"
+      "thumbValueText": "formatOptions",
+      "vertical": "orientation=\"vertical\"",
+      "included": "track={false}",
+      "inverted": "track=\"inverted\"",
+      "startPointValue": "startPoint"
     },
     "always": "keyboard largeStep precision showLabelOnHover",
     "styling": "labelTransitionProps labelAlwaysOn thumbChildren thumbSize thumbProps",
@@ -159,16 +163,6 @@
       "domain": "min and max",
       "ariaLabelledByForHandle": "label or thumbLabels",
       "ariaDescribedByForHandle": "Describe the group next to the slider"
-    },
-    "later": {
-      "orientation": "Horizontal only",
-      "vertical": "Horizontal only",
-      "reverse": "Direction follows the page's dir",
-      "inverted": "The fill always starts at min",
-      "included": "The fill always starts at min",
-      "startPoint": "The fill always starts at min",
-      "startPointValue": "The fill always starts at min",
-      "restrictToMarks": "Marks do not limit the value; use step"
     },
     "no": {
       "ariaRequired": "A slider always has a value"
@@ -180,16 +174,11 @@
       "getSymbolLabel": "labels",
       "character": "icon",
       "fullSymbol": "icon",
-      "emptySymbol": "icon"
+      "emptySymbol": "emptyIcon",
+      "characterRender": "icon as a function",
+      "onHover": "onHoverChange"
     },
-    "always": "keyboard",
-    "later": {
-      "fractions": "Halves only",
-      "characterRender": "One icon for every position",
-      "onHoverChange": "The previewed value is not reported",
-      "onHover": "The previewed value is not reported",
-      "highlightSelectedOnly": "Every symbol up to the value is filled"
-    }
+    "always": "keyboard"
   },
   "Tabs": {
     "renamed": {
@@ -364,18 +353,14 @@
       "showInfo": "showValueLabel",
       "status": "color",
       "railColor": "trackStroke",
-      "strokeColor": "color"
+      "strokeColor": "color",
+      "success": "valueBuffer"
     },
     "styling": "strokeLinecap transitionDuration percentPosition",
     "recipe": {
       "gapDegree": "GaugeChart",
       "gapPlacement": "GaugeChart",
       "rounding": "formatOptions"
-    },
-    "later": {
-      "steps": "No bar split into steps",
-      "success": "One value per bar",
-      "animated": "The stripes do not move"
     }
   },
   "Avatar": {
