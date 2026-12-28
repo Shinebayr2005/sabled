@@ -1,5 +1,11 @@
 # sabled
 
+## 0.9.42
+
+### Patch Changes
+
+- `Table` and `DataTable` take `virtual`: only the rows in view are drawn, so 100,000 rows open, scroll, sort and select without delay. Rows and their open details can have different heights, screen readers still hear the full row count, and `Select all` covers rows that aren't drawn.
+
 ## 0.9.41
 
 ### Patch Changes

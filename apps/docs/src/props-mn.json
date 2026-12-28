@@ -1004,6 +1004,7 @@
   "Details shown under a row. Each row gets a button that opens and closes them.": "Мөрийн доор гарах дэлгэрэнгүй. Мөр бүр түүнийг нээх, хаах товчтой болно.",
   "Which rows have details (all of them by default).": "Аль мөр дэлгэрэнгүйтэй байх (өгөхгүй бол бүгд).",
   "Keys of the rows whose details are open.": "Дэлгэрэнгүй нь нээлттэй мөрүүдийн түлхүүр.",
+  "Draw only the rows in view, for thousands of rows in one table. The rows\nscroll under the header in a box up to 480px high: set your own with a max\nheight on the table. Columns share the width evenly unless they have a `width`.": "Зөвхөн харагдаж буй мөрүүдийг зурна: нэг хүснэгтэд хэдэн мянган мөр байхад. Мөрүүд 480px хүртэл өндөр хайрцаг дотор гарчгийн доогуур гүйнэ: өөр өндөр хэрэгтэй бол хүснэгтэд max height өг. `width` өгөөгүй багануудын өргөн тэнцүү.",
   "Totals under the columns: gets the rows shown and returns a cell for each\ncolumn key, or an array of those for several lines. With `stickyHeader`\nthey stay visible too.": "Багануудын доорх дүн: харагдаж буй мөрүүдийг аваад баганын `key` бүрд нүд, эсвэл хэд хэдэн мөр бол массив буцаана. `stickyHeader`-тэй үед дүн нь ч харагдсаар байна.",
   "Content below the table, inside its card.": "Хүснэгтийн доор, картан дотор нь байрлах агуулга.",
   "Set to `false` to hide the column titles. Screen readers still read them.": "`false` бол баганын гарчгийг нууна. Дэлгэц уншигч уншсаар байна.",

@@ -163,3 +163,58 @@ describe.each(Object.entries(LISTS))("%s", (_, make) => {
     15_000,
   );
 });
+
+/** The virtual table with 100,000 rows, through everything that touches them all. */
+describe("virtual Table with 100,000 rows", () => {
+  const data = list(100_000, (id) => ({ id, n: `Row ${(id * 7919) % 100_000}` }));
+  const columns = [
+    { key: "id", title: "Id", sortable: true },
+    { key: "n", title: "N", sortable: true },
+  ];
+
+  it("sorts, selects, expands, scrolls at random and swaps its data", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(noop);
+    const table = (rows: typeof data) => (
+      <S.Table
+        aria-label="t"
+        virtual
+        columns={columns}
+        data={rows}
+        selectionMode="multiple"
+        expandedRowRender={(row) => row.n}
+        summary={(all) => ({ id: all.length })}
+      />
+    );
+    const view = render(table(data));
+    const box = document.querySelector("table")!.parentElement!;
+    let seed = 42;
+    const random = (n: number) => (seed = (seed * 48271) % 2147483647) % n;
+    const check = (total: number) => {
+      const rows = [...document.querySelectorAll("tbody > tr[aria-rowindex]")];
+      const at = rows.map((row) => Number(row.getAttribute("aria-rowindex")));
+      expect(rows.length).toBeGreaterThan(0);
+      expect(rows.length).toBeLessThan(80);
+      expect(at).toEqual(at.map((_, i) => at[0] + i));
+      expect(at[at.length - 1]).toBeLessThanOrEqual(total + 1);
+      expect(document.body.innerHTML).not.toMatch(/NaN|Infinity|undefined/);
+    };
+    check(data.length);
+    for (let step = 0; step < 60; step++) {
+      box.scrollTop = random(100_000 * 45);
+      fireEvent.scroll(box);
+      check(data.length);
+      const buttons = document.querySelectorAll<HTMLElement>("tbody button, tbody input");
+      fireEvent.click(buttons[random(buttons.length)]);
+      if (step % 20 === 10) fireEvent.click(document.querySelectorAll("th button")[random(2)]);
+      if (step % 20 === 15) fireEvent.click(document.querySelector("th input")!);
+      check(data.length);
+    }
+    for (const total of [99_999, 12, 1, 50_000, 100_000]) {
+      view.rerender(table(data.slice(0, total)));
+      check(total);
+    }
+    view.unmount();
+    expect(error.mock.calls).toEqual([]);
+    error.mockRestore();
+  }, 30_000);
+});

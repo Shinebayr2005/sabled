@@ -410,6 +410,7 @@ const headings: Record<string, string> = {
   "Load more": "Цааш ачаалах",
   "Custom icon": "Өөрийн icon",
   "Expandable rows": "Дэлгэгддэг мөр",
+  "Thousands of rows": "Хэдэн мянган мөр",
   "Totals and footer": "Дүнгийн мөр, доод хэсэг",
   "Rows, header and sort order": "Мөр, гарчиг, эрэмбэлэх чиглэл",
   Navigable: "Шилжих боломжтой",

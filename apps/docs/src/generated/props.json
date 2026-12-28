@@ -5072,6 +5072,12 @@
       "type": "(rows: readonly T[]) => Record<string, ReactNode> | Record<string, ReactNode>[]",
       "required": false,
       "description": "Totals under the columns: gets the rows shown and returns a cell for each\ncolumn key, or an array of those for several lines. With `stickyHeader`\nthey stay visible too."
+    },
+    {
+      "name": "virtual",
+      "type": "boolean",
+      "required": false,
+      "description": "Draw only the rows in view, for thousands of rows in one table. The rows\nscroll under the header in a box up to 480px high: set your own with a max\nheight on the table. Columns share the width evenly unless they have a `width`."
     }
   ],
   "Calendar": [
@@ -13067,6 +13073,13 @@
       "type": "(rows: readonly T[]) => Record<string, ReactNode> | Record<string, ReactNode>[]",
       "required": false,
       "description": "Totals under the columns: gets the rows shown and returns a cell for each\ncolumn key, or an array of those for several lines. With `stickyHeader`\nthey stay visible too."
+    },
+    {
+      "name": "virtual",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Draw only the rows in view, for thousands of rows in one table. The rows\nscroll under the header in a box up to 480px high: set your own with a max\nheight on the table. Columns share the width evenly unless they have a `width`."
     }
   ],
   "Tab": [

@@ -1,5 +1,5 @@
 {
-  "version": "0.9.41",
+  "version": "0.9.42",
   "rows": [
     {
       "name": "Accordion",
@@ -353,10 +353,10 @@
     },
     {
       "name": "DataTable",
-      "js": 14507,
-      "css": 6756,
-      "total": 21263,
-      "budget": 21950
+      "js": 15907,
+      "css": 6822,
+      "total": 22729,
+      "budget": 23550
     },
     {
       "name": "DatePicker",
@@ -1144,10 +1144,10 @@
     },
     {
       "name": "Table",
-      "js": 7057,
-      "css": 4443,
-      "total": 11500,
-      "budget": 11900
+      "js": 8467,
+      "css": 4497,
+      "total": 12964,
+      "budget": 13500
     },
     {
       "name": "Tabs",

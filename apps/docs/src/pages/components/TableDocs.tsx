@@ -8,6 +8,38 @@ import OrderQueue from "../../components/OrderQueue";
 import orderSource from "../../components/OrderQueue.tsx?raw";
 import { useLang } from "../../i18n";
 
+const people = ["Ada Lovelace", "Alan Turing", "Grace Hopper", "Linus Torvalds"];
+const visitColumns: TableColumn<Visit>[] = [
+  { key: "id", title: "Visit", width: 110, sortable: true },
+  { key: "name", title: "Visitor", sortable: true },
+  { key: "minutes", title: "Minutes", width: 120, align: "end", sortable: true },
+];
+interface Visit {
+  id: number;
+  name: string;
+  minutes: number;
+}
+const makeVisits = (): Visit[] =>
+  Array.from({ length: 100_000 }, (_, i) => ({
+    id: i + 1,
+    name: people[(i * 7) % 4],
+    minutes: (i * 37) % 120,
+  }));
+
+function Visits() {
+  const [visits] = useState(makeVisits);
+  return (
+    <Table
+      aria-label="Visits"
+      virtual
+      className="max-h-80"
+      columns={visitColumns}
+      data={visits}
+      selectionMode="multiple"
+    />
+  );
+}
+
 interface Member {
   id: string;
   name: string;
@@ -470,6 +502,43 @@ const TableDocs = () => (
           Don't rely on color alone: also write the state in a cell. <code>sortDirections</code> can
           be set on one column too. With the header hidden, screen readers still read the column
           names.
+        </Tx>
+      </p>
+    </Section>
+
+    <Section title="Thousands of rows">
+      <Example
+        code={`// 100,000 rows
+<Table
+  aria-label="Visits"
+  virtual
+  className="max-h-80"
+  columns={[
+    { key: "id", title: "Visit", width: 110, sortable: true },
+    { key: "name", title: "Visitor", sortable: true },
+    { key: "minutes", title: "Minutes", width: 120, align: "end", sortable: true },
+  ]}
+  data={visits}
+  selectionMode="multiple"
+/>`}
+      >
+        <Visits />
+      </Example>
+      <p className="leading-relaxed text-ink-muted">
+        <Tx
+          mn={
+            <>
+              <code>virtual</code> зөвхөн харагдаж буй мөрүүдийг зурдаг тул 100,000 мөр ч шууд
+              нээгдэнэ. Эрэмбэлэх, сонгох, дэлгэх нь бүх мөрд үйлчилнэ. Мөрийн өндөр өөр өөр байж
+              болно. Хөтчийн хуудаснаас хайх (Ctrl+F) зөвхөн зурагдсан мөрийг олдог тул хэдэн зуун
+              мөрд энгийн хүснэгт нь дээр.
+            </>
+          }
+        >
+          <code>virtual</code> draws only the rows in view, so even 100,000 open at once. Sorting,
+          selection and details still work on all of them, and rows can have different heights. The
+          browser&apos;s own search (Ctrl+F) finds only the rows that are drawn, so keep an ordinary
+          table for a few hundred.
         </Tx>
       </p>
     </Section>

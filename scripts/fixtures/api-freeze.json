@@ -39,6 +39,7 @@
       "Radio.icon",
       "RadioGroup.icon",
       "Table.sortDirections",
+      "Table.virtual",
       "Table.expandedRowRender",
       "Table.rowExpandable",
       "Table.expandedKeys",
@@ -50,6 +51,7 @@
       "Table.rowClassName",
       "Table.onHeaderRow",
       "DataTable.sortDirections",
+      "DataTable.virtual",
       "DataTable.expandedRowRender",
       "DataTable.rowExpandable",
       "DataTable.expandedKeys",
@@ -62,7 +64,7 @@
       "DataTable.onHeaderRow"
     ]
   },
-  "sha256": "0e0cc01cdc0e9047b80e3a209bb463b03179afedfb5669b52d92bd028583678e",
+  "sha256": "9b19d2d54b8ae518934215c53c2398ee22e94b3490db6de3fd4cf086400d7157",
   "entrypoints": {
     "name": "sabled",
     "main": "dist/index.cjs.js",

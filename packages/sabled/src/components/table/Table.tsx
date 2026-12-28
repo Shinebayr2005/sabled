@@ -16,6 +16,7 @@ import { useControllable } from "../../hooks/useControllable";
 import { useLatest } from "../../hooks/useLatest";
 import { usePresence } from "../../hooks/usePresence";
 import { inert } from "../../utils/inert";
+import { useVirtualRows } from "./useVirtualRows";
 
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
@@ -122,6 +123,12 @@ export interface TableProps<T> {
   compact?: boolean;
   /** Keep the header visible while the rows scroll (give the table a max height). */
   stickyHeader?: boolean;
+  /**
+   * Draw only the rows in view, for thousands of rows in one table. The rows
+   * scroll under the header in a box up to 480px high: set your own with a max
+   * height on the table. Columns share the width evenly unless they have a `width`.
+   */
+  virtual?: boolean;
   /** Drop the card around the table. */
   removeWrapper?: boolean;
   className?: string;
@@ -129,6 +136,8 @@ export interface TableProps<T> {
   classNames?: Partial<Record<TableSlot, string>>;
   styles?: Partial<Record<TableSlot, React.CSSProperties>>;
 }
+
+const NONE: string[] = [];
 
 const alignClass = { start: "text-start", center: "text-center", end: "text-end" };
 
@@ -245,6 +254,13 @@ function DetailsRow({
   );
 }
 
+/** The room that rows out of view take up. */
+const Spacer = ({ height }: { height: number }) => (
+  <tr aria-hidden data-spacer="">
+    <td className="p-0" style={{ height }} />
+  </tr>
+);
+
 interface TableRowProps<T> {
   row: T;
   index: number;
@@ -270,6 +286,8 @@ interface TableRowProps<T> {
   expanded: boolean;
   /** Whether the table has a column of expand buttons. */
   expandColumn: boolean;
+  /** Place among all rows (the header is 1), when only some are drawn. */
+  position?: number;
   onToggle: (key: string) => void;
   onExpand: (key: string) => void;
   onAction: (key: string, row: T) => void;
@@ -300,12 +318,14 @@ const TableRow = memo(function TableRow<T>({
   detailsId,
   expanded,
   expandColumn,
+  position,
   onToggle,
   onExpand,
   onAction,
 }: TableRowProps<T>) {
   return (
     <tr
+      aria-rowindex={position}
       aria-selected={selectionMode !== "none" ? selected : undefined}
       aria-disabled={disabled || undefined}
       onClick={(e) => {
@@ -333,7 +353,7 @@ const TableRow = memo(function TableRow<T>({
       style={styles?.tr}
     >
       {selectionMode !== "none" && (
-        <td className={cx("w-10", cellPad)}>
+        <td className={cx(position ? "w-12" : "w-10", cellPad)}>
           {selectionMode === "single" ? (
             <input
               type="radio"
@@ -363,7 +383,7 @@ const TableRow = memo(function TableRow<T>({
         </td>
       )}
       {expandColumn && (
-        <td className={cx("w-10", cellPad)}>
+        <td className={cx(position ? "w-14" : "w-10", cellPad)}>
           {detailsId && (
             <button
               type="button"
@@ -416,14 +436,14 @@ function Table<T extends object>({
   sortDirections,
   selectionMode = "none",
   selectedKeys,
-  defaultSelectedKeys = [],
+  defaultSelectedKeys = NONE,
   onSelectionChange,
-  disabledKeys = [],
+  disabledKeys = NONE,
   onRowAction,
   expandedRowRender,
   rowExpandable,
   expandedKeys,
-  defaultExpandedKeys = [],
+  defaultExpandedKeys = NONE,
   onExpandedChange,
   summary,
   footer,
@@ -434,7 +454,8 @@ function Table<T extends object>({
   emptyContent = "No data",
   striped: isStriped = false,
   compact: isCompact = false,
-  stickyHeader: isHeaderSticky = false,
+  stickyHeader = false,
+  virtual = false,
   removeWrapper = false,
   className,
   classNames,
@@ -455,6 +476,7 @@ function Table<T extends object>({
     defaultExpandedKeys,
     onExpandedChange,
   );
+  const isHeaderSticky = stickyHeader || virtual;
   const scrollRef = useRef<HTMLDivElement>(null);
   const [scrollable, setScrollable] = useState(false);
   const groupName = useId();
@@ -491,12 +513,26 @@ function Table<T extends object>({
   }, [data, sort, manualSort, columns]);
 
   const selectable = selectionMode !== "none";
-  const disabled = new Set(disabledKeys);
-  const keys = rows.map(keyOf);
-  const enabledKeys = selectionMode === "multiple" ? keys.filter((k) => !disabled.has(k)) : [];
-  const selectedSet = new Set(selected);
-  const allSelected = enabledKeys.length > 0 && enabledKeys.every((k) => selectedSet.has(k));
-  const someSelected = !allSelected && enabledKeys.some((k) => selectedSet.has(k));
+  // A virtual table renders as it scrolls, so it keeps these between renders. Others
+  // work them out anew each time, also for data that was changed in place.
+  const fresh = virtual ? null : {};
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const disabled = useMemo(() => new Set(disabledKeys), [disabledKeys, fresh]);
+  // keyOf only reads rowKey
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const keys = useMemo(() => rows.map(keyOf), [rows, rowKey, fresh]);
+  const enabledKeys = useMemo(
+    () => (selectionMode === "multiple" ? keys.filter((k) => !disabled.has(k)) : NONE),
+    [keys, disabled, selectionMode],
+  );
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const selectedSet = useMemo(() => new Set(selected), [selected, fresh]);
+  const [allSelected, someSelected] = useMemo(() => {
+    const all = enabledKeys.length > 0 && enabledKeys.every((k) => selectedSet.has(k));
+    return [all, !all && enabledKeys.some((k) => selectedSet.has(k))];
+  }, [enabledKeys, selectedSet]);
+  const drawn = useVirtualRows(virtual, keys, scrollRef, isCompact);
+  const scrolls = scrollable || drawn.above + drawn.below > 0;
 
   const toggleRow = (key: string) => {
     if (disabled.has(key)) return;
@@ -553,7 +589,21 @@ function Table<T extends object>({
   const cellPad = isCompact ? "px-3 py-1.5" : "px-4 py-3";
   const expandColumn = !!expandedRowRender;
   const colCount = columns.length + (selectable ? 1 : 0) + (expandColumn ? 1 : 0);
-  const totals = summary && rows.length > 0 ? [summary(rows)].flat() : [];
+  const totals = useMemo(
+    () => (summary && rows.length > 0 ? [summary(rows)].flat() : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [summary, rows, fresh],
+  );
+  // Fixed columns: they would jump as rows with longer text come into view.
+  const tableStyle = virtual
+    ? {
+        minWidth: columns.reduce(
+          (sum, col) => sum + (typeof col.width === "number" ? col.width : 120),
+          (selectable ? 48 : 0) + (expandColumn ? 56 : 0),
+        ),
+        ...styles?.table,
+      }
+    : styles?.table;
   const hasFooter = footer != null && typeof footer !== "boolean" && footer !== "";
   const rowLabel = (row: T, key: string) => {
     const first = columns[0] && valueOf(row, columns[0]);
@@ -567,7 +617,8 @@ function Table<T extends object>({
           "sb relative w-full",
           !removeWrapper && "rounded-xl border border-default-200 bg-content1 shadow-sm",
           // the rows scroll in what the footer leaves of the max height
-          isHeaderSticky && hasFooter && "flex flex-col",
+          (virtual || (stickyHeader && hasFooter)) && "flex flex-col",
+          virtual && "max-h-[480px]",
         ),
         className,
         classNames?.wrapper,
@@ -576,19 +627,25 @@ function Table<T extends object>({
     >
       <div
         ref={scrollRef}
-        role={scrollable ? "region" : undefined}
-        aria-label={scrollable ? (ariaLabel ?? "Table") : undefined}
-        tabIndex={scrollable ? 0 : undefined}
+        role={scrolls ? "region" : undefined}
+        aria-label={scrolls ? (ariaLabel ?? "Table") : undefined}
+        tabIndex={scrolls ? 0 : undefined}
         className={cx(
           "w-full overflow-auto rounded-[inherit] focus-visible:outline-2 focus-visible:outline-focus focus-visible:-outline-offset-2",
-          isHeaderSticky && (hasFooter ? "min-h-0" : "max-h-[inherit]"),
+          isHeaderSticky && (virtual || hasFooter ? "min-h-0" : "max-h-[inherit]"),
+          virtual && "[overflow-anchor:none]",
         )}
+        onScroll={drawn.onScroll}
       >
         <table
           aria-label={hasCaption ? undefined : ariaLabel}
           aria-busy={isLoading || undefined}
-          className={merge("sb-table w-full border-collapse text-small", classNames?.table)}
-          style={styles?.table}
+          aria-rowcount={virtual ? rows.length + 1 + totals.length : undefined}
+          className={merge(
+            cx("sb-table w-full border-collapse text-small", virtual && "table-fixed"),
+            classNames?.table,
+          )}
+          style={tableStyle}
         >
           {hasCaption && (
             <caption className="px-4 pb-1 pt-3 text-start font-semibold text-foreground">
@@ -603,9 +660,12 @@ function Table<T extends object>({
             style={styles?.thead}
           >
             {showHeader ? (
-              <tr {...onHeaderRow?.(columns)}>
+              <tr aria-rowindex={virtual ? 1 : undefined} {...onHeaderRow?.(columns)}>
                 {selectable && (
-                  <th scope="col" className={cx("w-10 first:rounded-s-lg", cellPad)}>
+                  <th
+                    scope="col"
+                    className={cx(virtual ? "w-12" : "w-10", "first:rounded-s-lg", cellPad)}
+                  >
                     {selectionMode === "multiple" ? (
                       <Checkbox
                         size="sm"
@@ -621,7 +681,7 @@ function Table<T extends object>({
                   </th>
                 )}
                 {expandColumn && (
-                  <th scope="col" className={cx("w-10", cellPad)}>
+                  <th scope="col" className={cx(virtual ? "w-14" : "w-10", cellPad)}>
                     <span className="sr-only">Details</span>
                   </th>
                 )}
@@ -665,14 +725,14 @@ function Table<T extends object>({
               </tr>
             ) : (
               // no height, but the cells keep their widths and their names
-              <tr {...onHeaderRow?.(columns)}>
+              <tr aria-rowindex={virtual ? 1 : undefined} {...onHeaderRow?.(columns)}>
                 {selectable && (
-                  <th scope="col" className="w-10 p-0">
+                  <th scope="col" className={cx(virtual ? "w-12" : "w-10", "p-0")}>
                     <span className="sr-only">Selected</span>
                   </th>
                 )}
                 {expandColumn && (
-                  <th scope="col" className="w-10 p-0">
+                  <th scope="col" className={cx(virtual ? "w-14" : "w-10", "p-0")}>
                     <span className="sr-only">Details</span>
                   </th>
                 )}
@@ -697,6 +757,7 @@ function Table<T extends object>({
             )}
             style={styles?.tbody}
           >
+            {drawn.above > 0 && <Spacer height={drawn.above} />}
             {rows.length === 0 ? (
               <tr>
                 <td
@@ -737,7 +798,8 @@ function Table<T extends object>({
                 </td>
               </tr>
             ) : (
-              rows.map((row, i) => {
+              rows.slice(drawn.from, drawn.to).map((row, at) => {
+                const i = drawn.from + at;
                 const key = keys[i];
                 const isDisabled = disabled.has(key);
                 const hasDetails = expandColumn && (rowExpandable?.(row) ?? true);
@@ -769,6 +831,7 @@ function Table<T extends object>({
                     detailsId={detailsId}
                     expanded={isExpanded}
                     expandColumn={expandColumn}
+                    position={virtual ? i + 2 : undefined}
                     onToggle={onToggle}
                     onExpand={onExpand}
                     onAction={onAction}
@@ -791,6 +854,7 @@ function Table<T extends object>({
                 );
               })
             )}
+            {drawn.below > 0 && <Spacer height={drawn.below} />}
           </tbody>
           {totals.length > 0 && (
             <tfoot
@@ -807,7 +871,7 @@ function Table<T extends object>({
                 // the first cell with something in it names the line
                 const heading = columns.find((col) => cells[col.key] != null)?.key;
                 return (
-                  <tr key={line}>
+                  <tr key={line} aria-rowindex={virtual ? rows.length + 2 + line : undefined}>
                     {selectable && <td className="w-10" />}
                     {expandColumn && <td className="w-10" />}
                     {columns.map((col) => {

@@ -1,6 +1,6 @@
 {
   "name": "sabled",
-  "version": "0.9.41",
+  "version": "0.9.42",
   "description": "Sabled UI: a zero-setup React UI library with 150+ TypeScript components, accessible controls, charts and dark mode. No provider or manual CSS import required.",
   "main": "dist/index.cjs.js",
   "module": "dist/esm/index.js",
@@ -106,7 +106,7 @@
       "name": "whole library (esm)",
       "path": "dist/esm/index.js",
       "import": "*",
-      "limit": "164.6 kB"
+      "limit": "165.7 kB"
     },
     {
       "name": "LineChart only",
@@ -274,7 +274,7 @@
       "name": "Table only",
       "path": "dist/esm/index.js",
       "import": "{ Table }",
-      "limit": "11.45 kB"
+      "limit": "12.95 kB"
     },
     {
       "name": "DatePicker only",
@@ -345,7 +345,7 @@
     {
       "name": "cjs bundle",
       "path": "dist/index.cjs.js",
-      "limit": "164.1 kB"
+      "limit": "165.5 kB"
     },
     {
       "name": "sabled/hooks (all)",

@@ -422,8 +422,7 @@
     "recipe": {
       "pagination": "DataTable, or Pagination under the table",
       "column": "Map the columns",
-      "scroll": "maxHeight in styles; wide tables scroll by themselves",
-      "virtual": "VirtualList for long lists"
+      "scroll": "maxHeight in styles; wide tables scroll by themselves"
     },
     "styling": "tableLayout layout borderColor withColumnBorders withRowBorders horizontalSpacing verticalSpacing stripedColor highlightOnHover highlightOnHoverColor rowHoverable stickyHeaderOffset tabularNums captionSide",
     "no": {
