@@ -1,5 +1,11 @@
 # sabled
 
+## 0.9.50
+
+### Patch Changes
+
+- A checked release of everything since 0.9.40: Table and DataTable props and 100,000 virtual rows, Tabs, Accordion, Slider, Rating, Progress, overlays, Pagination, Upload, Avatar, new Button and Card looks, larger touch areas, and `setLocale`. The API only grew. Compared with 0.9.40, components mount and update as fast as before within a few percent (`research/0.9.50-performance.md`).
+
 ## 0.9.49
 
 ### Patch Changes
