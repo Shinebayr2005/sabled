@@ -36,6 +36,7 @@ For multi-step flows (approval, editable rows, filters, dialogs) read [reference
 - `npm i sabled`. No provider, no CSS import, no Tailwind config. Use named imports: `import { Button, Select, confirm } from "sabled"`.
 - The bundle has `"use client"`. In Next.js App Router, put state and event handlers in a client component and pass only serializable props across the boundary.
 - Theme with `setTheme({ primary: "#7c3aed", radius: "lg", mode: "dark" })`. Style parts with `className` and `classNames={{ slot: "..." }}`. Use semantic colors (`primary`, `secondary`, `success`, `warning`, `danger`, `info`) instead of hex values.
+- Built-in texts, dates and numbers in Mongolian: `import { mn } from "sabled/locales"; setLocale(mn);` once at the root. Other languages: `setLocale({ code: "de", words: { "Next page": "Nächste Seite" } })`.
 - Imperative APIs need no mounted component: `await confirm({...})` returns a boolean, `message.success("Saved")`, `notification.error(title, description)`.
 
 ## 3. API conventions (the usual mistakes)

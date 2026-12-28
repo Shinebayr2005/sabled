@@ -2,6 +2,7 @@ import React from "react";
 import { Frame, num, short, type ChartOptions } from "./frame";
 import { fraction, useLegend } from "./shared";
 import { resolveColor, type ChartColor } from "../../utils/chart";
+import { t, useWords } from "../../utils/locale";
 export interface RadarChartProps extends ChartOptions {
   labels: readonly string[];
   series: readonly { name: string; color?: ChartColor; values: readonly number[] }[];
@@ -9,6 +10,7 @@ export interface RadarChartProps extends ChartOptions {
   legend?: boolean;
 }
 export function RadarChart(props: RadarChartProps) {
+  useWords();
   const { labels, series, format = num } = props;
   const { items, key, dim } = useLegend(series, props.legend !== false);
   const n = labels.length;
@@ -37,7 +39,7 @@ export function RadarChart(props: RadarChartProps) {
       options={props}
       legend={key}
       viewHeight={320}
-      head={["Axis", ...items.map((s) => s.name)]}
+      head={[t("Axis"), ...items.map((s) => s.name)]}
       rows={valid ? labels.map((t, i) => [t, ...items.map((s) => format(s.values[i]))]) : []}
     >
       {(active) => (
@@ -111,6 +113,7 @@ export interface GaugeChartProps extends ChartOptions {
   color?: ChartColor;
 }
 export function GaugeChart(props: GaugeChartProps) {
+  useWords();
   const { value, min = 0, max = 100, target, color, format = num } = props;
   const valid = [min, max, value].every(Number.isFinite) && max > min;
   const ratio = (v: number) => Math.min(1, Math.max(0, fraction(v, min, max)));
@@ -121,7 +124,7 @@ export function GaugeChart(props: GaugeChartProps) {
       shape="gauge"
       options={props}
       viewHeight={270}
-      head={["Metric", "Value", "Min", "Max", "Target"]}
+      head={[t("Metric"), t("Value"), t("Min"), t("Max"), t("Target")]}
       rows={
         valid
           ? [
@@ -163,7 +166,7 @@ export function GaugeChart(props: GaugeChartProps) {
           </text>
           {marker && (
             <text x="250" y="222">
-              Target {format(target)}
+              {t("Target")} {format(target)}
             </text>
           )}
           <text x="75" y="252">

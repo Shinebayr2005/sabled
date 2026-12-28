@@ -6,6 +6,7 @@ import { say } from "../../utils/words";
 import { dateFormatter } from "../../utils/date";
 import { isMongolian } from "../../utils/isMongolian";
 import { useControllable } from "../../hooks/useControllable";
+import { pageLocale, useWords } from "../../utils/locale";
 
 /* ---------- date helpers (local dates, time ignored) ---------- */
 
@@ -143,7 +144,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
     minValue,
     maxValue,
     isDateUnavailable,
-    locale,
+    locale = pageLocale(),
     firstDayOfWeek,
     defaultMonth,
     autoFocus = false,
@@ -155,6 +156,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
   },
   ref,
 ) {
+  useWords();
   const onChange =
     onValueChange && onValueChange !== onChangeOwn
       ? (d: Date) => {

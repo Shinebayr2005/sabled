@@ -19,6 +19,7 @@ import { usePresence } from "../../hooks/usePresence";
 import Calendar, { sameDay, startOfDay, type CalendarProps } from "./Calendar";
 import type { SbSize } from "../../utils/props";
 import { inert } from "../../utils/inert";
+import { pageLocale, t, useWords } from "../../utils/locale";
 
 export type DatePickerVariant = "filled" | "faded" | "outlined" | "underlined" | "borderless";
 
@@ -162,7 +163,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
     minValue,
     maxValue,
     isDateUnavailable,
-    locale,
+    locale = pageLocale(),
     firstDayOfWeek,
     defaultMonth,
     className,
@@ -171,6 +172,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
   },
   ref,
 ) {
+  useWords();
   const field = useFieldError(name, errorMessageProp);
   // what is being typed; null shows the date itself
   const [draft, setDraft] = useState<string | null>(null);
@@ -444,7 +446,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
                 ? say(locale, "Choose date")
                 : isMongolian(locale)
                   ? `${label} сонгох`
-                  : `Choose ${label.toLowerCase()}`
+                  : t("Choose {1}", label.toLowerCase())
             }
             style={{ ...style, ...styles?.popover }}
             // Tab past the last button: focus left the calendar, so close it

@@ -4,6 +4,7 @@ import React, { forwardRef } from "react";
 import { cx, merge } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import NavLink from "../nav-link/NavLink";
+import { t, useWords } from "../../utils/locale";
 
 export interface MenuItem {
   key: string;
@@ -76,12 +77,13 @@ const Menu = forwardRef<HTMLElement, MenuProps>(
       color = "primary",
       variant = "light",
       renderLink,
-      "aria-label": ariaLabel = "Main",
+      "aria-label": ariaLabel = t("Main"),
       className,
       ...props
     },
     ref,
   ) => {
+    useWords();
     const [sel, setSel] = useControllable(
       selectedKey,
       defaultSelectedKey ?? "",

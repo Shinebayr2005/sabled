@@ -4,6 +4,7 @@ import React, { forwardRef, useEffect, useRef, useState } from "react";
 import { cx, merge } from "../../utils/cx";
 import { numberFormatter } from "../../utils/number";
 import { useLatest } from "../../hooks/useLatest";
+import { pageLocale, t, useWords } from "../../utils/locale";
 
 /** Inner parts of Statistic that `classNames` can style. */
 export type StatisticSlot = "base" | "label" | "value" | "trend";
@@ -48,7 +49,7 @@ const Statistic = forwardRef<HTMLDivElement, StatisticProps>(
       prefix,
       suffix,
       precision,
-      locale,
+      locale = pageLocale(),
       formatOptions,
       trend,
       trendLabel,
@@ -63,6 +64,7 @@ const Statistic = forwardRef<HTMLDivElement, StatisticProps>(
     },
     ref,
   ) => {
+    useWords();
     const num = typeof value === "number" ? value : null;
     const [shown, setShown] = useState(animate && num !== null ? 0 : num);
     useEffect(() => {
@@ -160,7 +162,9 @@ const Statistic = forwardRef<HTMLDivElement, StatisticProps>(
               )}
             >
               <span aria-hidden>{trend > 0 ? "↑" : trend < 0 ? "↓" : "→"}</span>
-              <span className="sr-only">{trend > 0 ? "Up" : trend < 0 ? "Down" : "No change"}</span>
+              <span className="sr-only">
+                {trend > 0 ? t("Up") : trend < 0 ? t("Down") : t("No change")}
+              </span>
               {Math.abs(trend)}%
             </span>
             {trendLabel && <span className="min-w-0 text-default-600">{trendLabel}</span>}

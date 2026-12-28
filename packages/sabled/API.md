@@ -22,13 +22,18 @@ Sabled 1.x preserves documented imports, types, props, callbacks, defaults, slot
     "import": "./dist/esm/hooks/index.js",
     "require": "./dist/hooks.cjs.js"
   },
+  "./locales": {
+    "types": "./dist/esm/locales/index.d.ts",
+    "import": "./dist/esm/locales/index.js",
+    "require": "./dist/locales.cjs.js"
+  },
   "./package.json": "./package.json",
   "./styles.css": "./dist/styles.css",
   "./scales.css": "./src/styles/scales.css"
 }
 ```
 
-## sabled runtime (219)
+## sabled runtime (220)
 
 ```text
 Accordion
@@ -226,6 +231,7 @@ notification
 paginationRange
 rangePresets
 resetTheme
+setLocale
 setTheme
 sortFiles
 themeVariables
@@ -252,7 +258,7 @@ useResizeObserver
 useThrottledCallback
 ```
 
-## sabled TypeScript types (399)
+## sabled TypeScript types (401)
 
 ```text
 AccordionItemProps
@@ -458,6 +464,8 @@ LinkProps
 ListItemProps
 ListProps
 LoadingOverlayProps
+Locale
+LocaleWord
 MarkProps
 MarqueeProps
 MasonryProps
@@ -690,6 +698,12 @@ FloatingPlacement
 FloatingSide
 Hotkey
 PageItem
+```
+
+## sabled/locales runtime (1)
+
+```text
+mn
 ```
 
 ## Public CSS variables (19)

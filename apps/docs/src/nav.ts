@@ -68,6 +68,14 @@ export const groups: DocGroup[] = [
         Page: lazy(() => import("./pages/Theming")),
       },
       {
+        id: "languages",
+        title: "Languages",
+        path: "/languages",
+        description:
+          "Put every built-in text of Sabled UI, and its dates and numbers, in your language with one call.",
+        Page: lazy(() => import("./pages/Languages")),
+      },
+      {
         id: "bundle-size",
         title: "Bundle size",
         path: "/bundle-size",

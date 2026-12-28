@@ -2,12 +2,14 @@ import { fraction } from "./shared";
 import React from "react";
 import { Frame, num, short, type ChartOptions } from "./frame";
 import { resolveColor, type ChartColor } from "../../utils/chart";
+import { t, useWords } from "../../utils/locale";
 export interface HeatmapProps extends ChartOptions {
   columns: readonly string[];
   rows: readonly { name: string; values: readonly (number | null)[] }[];
   color?: ChartColor;
 }
 export function Heatmap(props: HeatmapProps) {
+  useWords();
   const { columns, rows, color, format = num } = props;
   const n = columns.length;
   const width = 400 / n;
@@ -28,7 +30,7 @@ export function Heatmap(props: HeatmapProps) {
       options={props}
       columns={n}
       viewHeight={44 + rows.length * 42}
-      head={["Row", "Column", "Value"]}
+      head={[t("Row"), t("Column"), t("Value")]}
       rows={min === Infinity ? [] : cells.map((c) => [c.row, c.column, show(c.value)])}
     >
       {(active) => (

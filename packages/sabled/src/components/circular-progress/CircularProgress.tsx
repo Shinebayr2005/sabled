@@ -4,6 +4,7 @@ import React, { forwardRef } from "react";
 import { numberFormat } from "../../utils/intl";
 import { cx, merge } from "../../utils/cx";
 import { finite, fractionOf } from "../../utils/finite";
+import { t as word, useWords } from "../../utils/locale";
 
 export type Color = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 
@@ -70,6 +71,7 @@ const CircularProgress = forwardRef<HTMLDivElement, CircularProgressProps>(
     },
     ref,
   ) => {
+    useWords();
     const t = thickness ?? Math.max(3, size / 10);
     const r = (size - t) / 2;
     const c = 2 * Math.PI * r;
@@ -82,7 +84,9 @@ const CircularProgress = forwardRef<HTMLDivElement, CircularProgressProps>(
       <div
         ref={ref}
         role="progressbar"
-        aria-label={ariaLabel ?? (typeof label === "string" ? label : undefined) ?? "Progress"}
+        aria-label={
+          ariaLabel ?? (typeof label === "string" ? label : undefined) ?? word("Progress")
+        }
         aria-valuemin={indeterminate ? undefined : min}
         aria-valuemax={indeterminate ? undefined : max}
         aria-valuenow={indeterminate ? undefined : now}

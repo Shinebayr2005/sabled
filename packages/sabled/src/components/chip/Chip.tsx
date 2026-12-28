@@ -3,6 +3,7 @@ import "./styles.css";
 import React, { forwardRef } from "react";
 import { cx, merge } from "../../utils/cx";
 import type { SbColor, SbSize } from "../../utils/props";
+import { t, useWords } from "../../utils/locale";
 
 export type ChipVariant = "solid" | "flat" | "outlined" | "dot";
 export type ChipColor = SbColor;
@@ -109,7 +110,7 @@ const Chip = forwardRef<HTMLSpanElement, ChipProps>(
       endContent,
       avatar,
       onClose,
-      closeLabel = "Remove",
+      closeLabel = t("Remove"),
       disabled: isDisabled = false,
       className,
       classNames,
@@ -118,6 +119,7 @@ const Chip = forwardRef<HTMLSpanElement, ChipProps>(
     },
     ref,
   ) => {
+    useWords();
     return (
       <span
         ref={ref}

@@ -9,6 +9,7 @@ import { useDismiss } from "../../hooks/useDismiss";
 import { useFloating } from "../../hooks/useFloating";
 import { usePresence } from "../../hooks/usePresence";
 import type { DropdownItem } from "../dropdown/Dropdown";
+import { t, useWords } from "../../utils/locale";
 
 export interface MenubarMenu {
   key: string;
@@ -34,9 +35,18 @@ export interface MenubarProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
  */
 const Menubar = forwardRef<HTMLDivElement, MenubarProps>(
   (
-    { classNames, styles, menus, onAction, "aria-label": ariaLabel = "Menu", className, ...props },
+    {
+      classNames,
+      styles,
+      menus,
+      onAction,
+      "aria-label": ariaLabel = t("Menu"),
+      className,
+      ...props
+    },
     ref,
   ) => {
+    useWords();
     const [openIdx, setOpenIdx] = useState<number | null>(null);
     const [focusIdx, setFocusIdx] = useState(() =>
       Math.max(

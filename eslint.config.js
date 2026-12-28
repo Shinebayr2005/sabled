@@ -83,6 +83,24 @@ export default defineConfig([
     files: ["packages/sabled/test/**"],
     rules: { "sabled/no-raw-colors": "off" },
   },
+  // check:release wants every browser test to pass the first time: none skipped, none timed
+  {
+    files: ["e2e/**"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            "CallExpression[callee.property.name=/^(skip|fixme|only)$/][callee.object.name=/^(test|describe)$/], CallExpression[callee.property.name=/^(skip|only)$/][callee.object.property.name='describe']",
+          message: "check:release accepts no skipped test: write a variant for that browser.",
+        },
+        {
+          selector: "CallExpression[callee.property.name='waitForTimeout']",
+          message: "Wait for what should happen (settled(), expect.poll), not for a time.",
+        },
+      ],
+    },
+  },
   // Docs site
   {
     files: ["apps/docs/src/**/*.{ts,tsx}"],

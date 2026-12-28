@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { resolveColor, type ChartColor } from "../../utils/chart";
+import { t, useWords } from "../../utils/locale";
 
 export interface PlotOptions {
   "aria-label": string;
@@ -18,6 +19,7 @@ export interface RangeOptions {
   onRangeChange?: (range: [number, number]) => void;
 }
 export function useWindowedRange(count: number, { range, zoomable, onRangeChange }: RangeOptions) {
+  useWords();
   const [local, set] = useState<[number, number]>();
   const clamp = (n: number) =>
     Number.isFinite(n) ? Math.max(0, Math.min(count - 1, Math.floor(n))) : 0;
@@ -31,7 +33,7 @@ export function useWindowedRange(count: number, { range, zoomable, onRangeChange
   const controls = zoomable && count > 1 && (
     <div className="sb-plot-range">
       <input
-        aria-label="Range start"
+        aria-label={t("Range start")}
         type="range"
         min={0}
         max={count - 1}
@@ -39,7 +41,7 @@ export function useWindowedRange(count: number, { range, zoomable, onRangeChange
         onChange={(e) => change(Math.min(+e.target.value, last), last)}
       />
       <input
-        aria-label="Range end"
+        aria-label={t("Range end")}
         type="range"
         min={0}
         max={count - 1}
@@ -47,7 +49,7 @@ export function useWindowedRange(count: number, { range, zoomable, onRangeChange
         onChange={(e) => change(first, Math.max(first, +e.target.value))}
       />
       <button type="button" className="sb-press" onClick={() => change(0, count - 1)}>
-        Reset
+        {t("Reset")}
       </button>
     </div>
   );

@@ -52,7 +52,13 @@ const typeOf = (t) => {
 const defaultOf = (p) => {
   const v = p.defaultValue?.value;
   if (v == null) return undefined;
-  const s = String(v);
+  // texts are kept in English here: t("Close") is "Close", in the page's language
+  const s = String(v)
+    .replace(/\b(?:t|word)\(\s*("[^"]*"),?\s*\)/g, (all, text) =>
+      all === v ? JSON.parse(text) : text,
+    )
+    .replace(/^pageLocale\(\)( \?\? "?([^"]*)"?)?$/, "$2");
+  if (!s && v) return undefined; // the page's language, which has no value here
   const literalUnion = p.type.name === "enum" && p.type.value?.some((x) => /^"/.test(x.value));
   return literalUnion && !/^["'`]/.test(s) ? `"${s}"` : s;
 };

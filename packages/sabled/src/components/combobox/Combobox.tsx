@@ -28,6 +28,7 @@ import {
   type ListOption,
   type ListOptionInput,
 } from "../../utils/listbox";
+import { t, useWords } from "../../utils/locale";
 
 export type { ListOption as ComboboxOption } from "../../utils/listbox";
 
@@ -115,6 +116,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
     },
     ref,
   ) => {
+    useWords();
     const options = useMemo(() => rawOptions.map(toOption), [rawOptions]);
     const filter = filterProp === undefined ? defaultFilter : filterProp;
     const [val, setVal] = useControllable(value, defaultValue, onValueChange);
@@ -321,7 +323,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
             <button
               type="button"
               tabIndex={-1}
-              aria-label="Clear"
+              aria-label={t("Clear")}
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => {
                 setTextState("");
@@ -338,7 +340,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
             <button
               type="button"
               tabIndex={-1}
-              aria-label={open ? "Close options" : "Show options"}
+              aria-label={open ? t("Close options") : t("Show options")}
               disabled={disabled || readOnly}
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => {

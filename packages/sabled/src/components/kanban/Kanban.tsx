@@ -3,6 +3,7 @@ import "../../styles/base.css";
 import "../business/styles.css";
 import React, { useState } from "react";
 import { Select } from "../select";
+import { t, useWords } from "../../utils/locale";
 export interface KanbanCard {
   id: string;
   column: string;
@@ -28,9 +29,10 @@ export function Kanban({
   cards,
   onMove,
   className,
-  moveLabel = "Move",
+  moveLabel = t("Move"),
   renderCard,
 }: KanbanProps) {
+  useWords();
   const [drag, setDrag] = useState<string>(),
     [over, setOver] = useState<string>();
   const [notice, setNotice] = useState("");

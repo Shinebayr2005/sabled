@@ -5,9 +5,9 @@ import { useResizeObserver } from "../../hooks/useObservers";
 import { cx, merge } from "../../utils/cx";
 import { say } from "../../utils/words";
 import { dateFormatter } from "../../utils/date";
-import { isMongolian } from "../../utils/isMongolian";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
+import { pageLocale, useWords } from "../../utils/locale";
 
 type Color = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 
@@ -77,7 +77,7 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
       onEventClick,
       maxEvents = 3,
       renderCell,
-      locale,
+      locale = pageLocale(),
       firstDayOfWeek = 1,
       className,
       classNames,
@@ -86,6 +86,7 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
     },
     ref,
   ) => {
+    useWords();
     const [today] = useState(() => day(new Date()));
     const [shown, setShown] = useControllable(
       month && new Date(month.getFullYear(), month.getMonth(), 1),
@@ -355,9 +356,7 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
                           })}
                           {evs.length > maxEvents && (
                             <span className="ps-1 text-xs font-medium text-default-600">
-                              {isMongolian(locale)
-                                ? `Өөр ${evs.length - maxEvents}`
-                                : `+${evs.length - maxEvents} more`}
+                              {say(locale, "+{1} more", evs.length - maxEvents)}
                             </span>
                           )}
                         </span>

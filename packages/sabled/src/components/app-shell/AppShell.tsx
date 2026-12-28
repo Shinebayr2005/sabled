@@ -6,6 +6,7 @@ import React, { forwardRef, useEffect, useId } from "react";
 import { useDismiss } from "../../hooks/useDismiss";
 import type { MenuItem } from "../menu/Menu";
 import { merge } from "../../utils/cx";
+import { t, useWords } from "../../utils/locale";
 
 export type AppShellSlot = "base" | "header" | "sidebar" | "main" | "aside" | "footer" | "backdrop";
 
@@ -20,9 +21,10 @@ function BottomNav({
   items,
   selectedKey,
   onSelectedKeyChange,
-  moreLabel = "More",
+  moreLabel = t("More"),
   label,
 }: { label: string } & AppShellMobileNav) {
+  useWords();
   const [expanded, setExpanded] = React.useState(false);
   const presence = usePresence(expanded);
   const nav = React.useRef<HTMLElement>(null);
@@ -165,7 +167,7 @@ const AppShell = forwardRef<HTMLDivElement, AppShellProps>(
       height = "100dvh",
       sidebarOpen = false,
       onSidebarOpenChange,
-      sidebarLabel = "Sidebar",
+      sidebarLabel = t("Sidebar"),
       mainAs: Main = "main",
       className,
       classNames,
@@ -176,6 +178,7 @@ const AppShell = forwardRef<HTMLDivElement, AppShellProps>(
     },
     ref,
   ) => {
+    useWords();
     const sidebarId = useId();
 
     useEffect(() => {

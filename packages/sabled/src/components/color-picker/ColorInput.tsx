@@ -5,6 +5,7 @@ import { useFieldError } from "../form/context";
 import { PickerField } from "../../utils/picker";
 import type { FieldBaseProps } from "../../utils/field";
 import ColorPicker from "./ColorPicker";
+import { t, useWords } from "../../utils/locale";
 
 export interface ColorInputProps extends FieldBaseProps {
   classNames?: Partial<
@@ -45,7 +46,7 @@ const ColorInput = forwardRef<HTMLDivElement, ColorInputProps>(
       onValueChange,
       alpha = false,
       swatches,
-      placeholder = "Pick a colour",
+      placeholder = t("Pick a colour"),
       clearable = false,
       open: openProp,
       onOpenChange,
@@ -54,6 +55,7 @@ const ColorInput = forwardRef<HTMLDivElement, ColorInputProps>(
     },
     ref,
   ) => {
+    useWords();
     const [val, setVal] = useControllable(value, defaultValue, onValueChange);
     const [innerOpen, setInnerOpen] = useState(false);
     const open = openProp ?? innerOpen;
@@ -100,7 +102,7 @@ const ColorInput = forwardRef<HTMLDivElement, ColorInputProps>(
           onClear={clearable ? () => setVal(null) : undefined}
           name={name}
           formValue={val ?? undefined}
-          panelLabel="Choose colour"
+          panelLabel={t("Choose colour")}
           panelClassName="p-3"
           classNames={classNames}
           styles={styles}

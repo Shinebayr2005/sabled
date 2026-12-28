@@ -2,6 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useId, useLayoutEffect, useRef, useState } from "react";
 import { cx, merge } from "../../utils/cx";
+import { t, useWords } from "../../utils/locale";
 
 export interface SpoilerProps extends React.HTMLAttributes<HTMLDivElement> {
   classNames?: Partial<Record<"base" | "content" | "fade" | "toggle", string>>;
@@ -27,8 +28,8 @@ const Spoiler = forwardRef<HTMLDivElement, SpoilerProps>(
       styles,
       children,
       maxHeight = 120,
-      showLabel = "Show more",
-      hideLabel = "Show less",
+      showLabel = t("Show more"),
+      hideLabel = t("Show less"),
       expanded: expProp,
       defaultExpanded = false,
       onExpandedChange,
@@ -38,6 +39,7 @@ const Spoiler = forwardRef<HTMLDivElement, SpoilerProps>(
     },
     ref,
   ) => {
+    useWords();
     const id = useId();
     const inner = useRef<HTMLDivElement>(null);
     const [exp, setExp] = useState(defaultExpanded);

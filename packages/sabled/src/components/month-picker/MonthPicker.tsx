@@ -11,6 +11,7 @@ import { useControllable } from "../../hooks/useControllable";
 import { useFieldError } from "../form/context";
 import { PickerField } from "../../utils/picker";
 import type { FieldBaseProps } from "../../utils/field";
+import { pageLocale, useWords } from "../../utils/locale";
 
 interface Common extends FieldBaseProps {
   classNames?: Partial<Record<"base" | "label" | "helper" | "trigger" | "panel", string>>;
@@ -49,7 +50,8 @@ interface GridProps {
 }
 
 /** 3×4 grid of months (with a year switcher) or 12 years; arrow keys move. */
-function PeriodGrid({ mode, value, onPick, minValue, maxValue, locale }: GridProps) {
+function PeriodGrid({ mode, value, onPick, minValue, maxValue, locale = pageLocale() }: GridProps) {
+  useWords();
   const now = new Date();
   const [year, setYear] = useState((value ?? now).getFullYear());
   const decade = Math.floor(year / 12) * 12;
@@ -197,7 +199,7 @@ function makePicker(mode: "month" | "year") {
         onValueChange,
         minValue,
         maxValue,
-        locale,
+        locale = pageLocale(),
         format,
         placeholder = mode === "month" ? "Pick a month" : "Pick a year",
         clearable = true,
@@ -208,6 +210,7 @@ function makePicker(mode: "month" | "year") {
       },
       ref,
     ) => {
+      useWords();
       const [val, setVal] = useControllable(value, defaultValue, onValueChange);
       const [innerOpen, setInnerOpen] = useState(false);
       const open = openProp ?? innerOpen;

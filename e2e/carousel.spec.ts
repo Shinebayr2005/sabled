@@ -210,6 +210,7 @@ test("autoplay advances, pauses on request and hands control back", async ({ pag
   await expect(c.getByRole("button", { name: "Play slides" })).toBeVisible();
   await expect(track(c)).toHaveAttribute("aria-live", "polite");
   // longer than the autoplay interval: proves no slide change, so a fixed wait
+  // eslint-disable-next-line no-restricted-syntax -- autoplay must not have moved in this time
   await page.waitForTimeout(4000);
   await expect(bar).toHaveAttribute("aria-valuenow", at!);
 });

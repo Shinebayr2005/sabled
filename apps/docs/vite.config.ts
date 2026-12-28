@@ -17,6 +17,12 @@ export default defineConfig(({ command }) => ({
                 new URL("../../packages/sabled/src/index.ts", import.meta.url),
               ),
             },
+            {
+              find: /^sabled\/locales$/,
+              replacement: fileURLToPath(
+                new URL("../../packages/sabled/src/locales/index.ts", import.meta.url),
+              ),
+            },
           ]
         : [],
   },

@@ -5,6 +5,7 @@ import { cx, merge } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
 import type { SbSize } from "../../utils/props";
+import { t, useWords } from "../../utils/locale";
 
 export interface EditableProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
@@ -63,22 +64,23 @@ const Editable = forwardRef<HTMLDivElement, EditableProps>(
       defaultValue = "",
       onValueChange,
       onSave,
-      saveErrorLabel = "Could not save. Try again.",
+      saveErrorLabel = t("Could not save. Try again."),
       onCancel,
       onEditingChange,
-      placeholder = "Click to edit",
+      placeholder = t("Click to edit"),
       multiline = false,
       submitOnBlur = true,
       controls = false,
       defaultEditing = false,
       disabled = false,
       size = "md",
-      "aria-label": ariaLabel = "Edit text",
+      "aria-label": ariaLabel = t("Edit text"),
       className,
       ...props
     },
     ref,
   ) => {
+    useWords();
     const [saved, setSaved] = useControllable(value, defaultValue, onValueChange);
     const [editing, setEditingState] = useState(defaultEditing);
     const [draft, setDraft] = useState(saved);
@@ -198,7 +200,7 @@ const Editable = forwardRef<HTMLDivElement, EditableProps>(
                 <button
                   type="button"
                   disabled={pending}
-                  aria-label="Save"
+                  aria-label={t("Save")}
                   onClick={() => finish(true)}
                   className={merge(
                     "sb inline-flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground hover:opacity-90",
@@ -211,7 +213,7 @@ const Editable = forwardRef<HTMLDivElement, EditableProps>(
                 <button
                   type="button"
                   disabled={pending}
-                  aria-label="Cancel"
+                  aria-label={t("Cancel")}
                   onClick={() => finish(false)}
                   className={merge(
                     "sb inline-flex size-7 items-center justify-center rounded-md bg-default-100 text-default-700 hover:bg-default-200",

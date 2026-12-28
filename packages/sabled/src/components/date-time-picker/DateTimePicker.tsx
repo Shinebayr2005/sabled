@@ -13,6 +13,7 @@ import { PickerField } from "../../utils/picker";
 import type { FieldBaseProps } from "../../utils/field";
 import Calendar from "../date-picker/Calendar";
 import { TimePanel } from "../time-picker/TimePanel";
+import { pageLocale, useWords } from "../../utils/locale";
 
 export interface DateTimePickerProps extends FieldBaseProps {
   classNames?: Partial<
@@ -93,7 +94,7 @@ const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
       minValue,
       maxValue,
       isDateUnavailable,
-      locale,
+      locale = pageLocale(),
       format,
       formatOptions,
       placeholder = "Pick date and time",
@@ -105,6 +106,7 @@ const DateTimePicker = forwardRef<HTMLDivElement, DateTimePickerProps>(
     },
     ref,
   ) => {
+    useWords();
     const [val, setVal] = useControllable(value, defaultValue, onValueChange);
     const [innerOpen, setInnerOpen] = useState(false);
     const open = openProp ?? innerOpen;

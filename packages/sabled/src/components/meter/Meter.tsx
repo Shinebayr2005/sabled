@@ -4,6 +4,7 @@ import React, { forwardRef, useId } from "react";
 import { numberFormat } from "../../utils/intl";
 import { cx, merge } from "../../utils/cx";
 import { finite, fractionOf } from "../../utils/finite";
+import { t, useWords } from "../../utils/locale";
 
 export interface MeterProps extends React.HTMLAttributes<HTMLDivElement> {
   classNames?: Partial<Record<"base" | "header" | "label" | "value" | "track" | "fill", string>>;
@@ -67,6 +68,7 @@ const Meter = forwardRef<HTMLDivElement, MeterProps>(
     },
     ref,
   ) => {
+    useWords();
     const id = useId();
     const minValue = finite(minProp);
     const maxValue = finite(maxProp, 100);
@@ -126,7 +128,7 @@ const Meter = forwardRef<HTMLDivElement, MeterProps>(
         <div
           role="meter"
           aria-labelledby={label ? `${id}-l` : undefined}
-          aria-label={label ? undefined : "Meter"}
+          aria-label={label ? undefined : t("Meter")}
           aria-valuemin={minValue}
           aria-valuemax={maxValue}
           aria-valuenow={value}

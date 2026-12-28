@@ -1,4 +1,5 @@
 import React from "react";
+import { t, useWords } from "../../utils/locale";
 
 export type FrameShape = "radar" | "gauge" | "scatter" | "heatmap" | "funnel";
 type Shape = FrameShape | "line" | "area" | "bar" | "stack" | "mixed";
@@ -73,6 +74,7 @@ export function ChartSkeleton({
   animate: boolean;
   label: string;
 }) {
+  useWords();
   return (
     <div {...props} role="status" aria-busy="true" aria-label={label}>
       <span
@@ -85,7 +87,7 @@ export function ChartSkeleton({
           clipPath: "inset(50%)",
         }}
       >
-        Loading…
+        {t("Loading…")}
       </span>
       <svg
         aria-hidden="true"

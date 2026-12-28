@@ -11,6 +11,7 @@ import { PickerField } from "../../utils/picker";
 import type { FieldBaseProps } from "../../utils/field";
 import Tree, { type TreeNode } from "../tree/Tree";
 import { fold } from "../../utils/options";
+import { t, useWords } from "../../utils/locale";
 
 interface Common extends FieldBaseProps {
   classNames?: Partial<
@@ -110,6 +111,7 @@ function prune(nodes: TreeNode[], q: string): TreeNode[] {
 
 /** A select whose options are a tree (categories, folders, org units). */
 const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>((props, ref) => {
+  useWords();
   const {
     classNames,
     styles,
@@ -127,7 +129,7 @@ const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>((props, ref) => {
     open: openProp,
     onOpenChange,
     name,
-    emptyText = "No results",
+    emptyText = t("No results"),
     ...field
   } = props as TreeSelectSingleProps & { multiple?: boolean };
   const initial = (defaultValue ?? (multiple ? [] : null)) as string | string[] | null;
@@ -208,7 +210,7 @@ const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>((props, ref) => {
               <Icon name="search" size={14} className="text-default-500" />
               <input
                 ref={search}
-                aria-label="Search"
+                aria-label={t("Search")}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 className={merge(
@@ -216,7 +218,7 @@ const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>((props, ref) => {
                   classNames?.input,
                 )}
                 style={styles?.input}
-                placeholder="Search…"
+                placeholder={t("Search…")}
               />
             </label>
           </div>
@@ -231,7 +233,7 @@ const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>((props, ref) => {
             </p>
           ) : (
             <Tree
-              aria-label={typeof field.label === "string" ? field.label : "Options"}
+              aria-label={typeof field.label === "string" ? field.label : t("Options")}
               data={tree}
               expandedKeys={q ? branchKeys(tree) : expanded}
               onExpandedChange={q ? undefined : setExpanded}

@@ -10,6 +10,7 @@ import { Select } from "../select";
 import { NumberInput } from "../number-input";
 import { DateRangePicker } from "../date-range-picker";
 import { Sheet } from "../sheet";
+import { t, useWords } from "../../utils/locale";
 export type FilterField = { key: string; label: string } & (
   | { type: "select"; options: { label: string; value: string }[] }
   | { type: "number" }
@@ -41,14 +42,15 @@ export function FilterBar({
   labels,
   className,
 }: FilterBarProps) {
+  useWords();
   const { ref, width } = useResizeObserver<HTMLDivElement>();
   const [draft, setDraft] = useState<DataFilters | null>(null);
   const mobile = width > 0 && width < 480;
   const text = {
-    filters: "Filters",
-    apply: "Apply",
-    cancel: "Cancel",
-    clear: "Clear all",
+    filters: t("Filters"),
+    apply: t("Apply"),
+    cancel: t("Cancel"),
+    clear: t("Clear all"),
     ...labels,
   };
   function controls(v: DataFilters, update: (x: DataFilters) => void) {

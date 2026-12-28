@@ -5,6 +5,7 @@ import { cx, merge } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import type { SbColor, SbSize } from "../../utils/props";
 import Dropdown from "../dropdown/Dropdown";
+import { t, useWords } from "../../utils/locale";
 
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
@@ -203,9 +204,9 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
     closeIcon,
     addIcon,
     moreIcon,
-    closeLabel = "Close",
-    addLabel = "Add tab",
-    moreLabel = "More tabs",
+    closeLabel = t("Close"),
+    addLabel = t("Add tab"),
+    moreLabel = t("More tabs"),
     keepMounted = false,
     "aria-label": ariaLabel,
     className,
@@ -214,6 +215,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
   },
   ref,
 ) {
+  useWords();
   const tabs = React.Children.toArray(children).filter(
     (c): c is React.ReactElement<TabProps> => React.isValidElement(c) && c.type === Tab,
   );

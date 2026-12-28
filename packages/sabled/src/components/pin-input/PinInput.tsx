@@ -10,6 +10,7 @@ import { useControllable } from "../../hooks/useControllable";
 import { FieldFrame, fieldRadius, type FieldRadius } from "../../utils/field";
 import { fieldClasses, type FieldColor, type FieldVariant } from "../../utils/fieldStyles";
 import type { SbSize } from "../../utils/props";
+import { t, useWords } from "../../utils/locale";
 
 export interface PinInputProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
@@ -93,6 +94,7 @@ const PinInput = forwardRef<HTMLDivElement, PinInputProps>(
     },
     ref,
   ) => {
+    useWords();
     const [val, setVal] = useControllable(value, defaultValue, onValueChange);
     const field = useFieldError(name, errorMessage);
     const invalid = invalidProp || !!field.error;
@@ -175,7 +177,7 @@ const PinInput = forwardRef<HTMLDivElement, PinInputProps>(
                 // eslint-disable-next-line jsx-a11y/no-autofocus
                 autoFocus={autoFocus && i === 0}
                 disabled={disabled}
-                aria-label={`Character ${i + 1} of ${length}`}
+                aria-label={t("Character {1} of {2}", i + 1, length)}
                 aria-invalid={invalid || undefined}
                 placeholder={placeholder}
                 maxLength={length}

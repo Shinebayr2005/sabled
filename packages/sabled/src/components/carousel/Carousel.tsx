@@ -14,6 +14,7 @@ import { cx, merge } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
 import { useLatest } from "../../hooks/useLatest";
+import { t as word, useWords } from "../../utils/locale";
 
 /** Inner parts of Carousel that `classNames` can style. */
 export type CarouselSlot =
@@ -180,6 +181,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
     },
     ref,
   ) => {
+    useWords();
     const slides = React.Children.toArray(children);
     const count = slides.length;
     const root = useRef<HTMLDivElement>(null);
@@ -892,7 +894,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                   aria-hidden={(stacked && i !== cur) || undefined}
                   role="group"
                   aria-roledescription="slide"
-                  aria-label={`${i + 1} of ${count}`}
+                  aria-label={word("{1} of {2}", i + 1, count)}
                   className={merge(
                     cx(
                       "min-w-0",
@@ -959,7 +961,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
             <>
               <button
                 type="button"
-                aria-label="Previous slide"
+                aria-label={word("Previous slide")}
                 aria-controls={`${id}-track`}
                 disabled={!canPrev}
                 onClick={() => go(cur - 1)}
@@ -984,7 +986,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
               </button>
               <button
                 type="button"
-                aria-label="Next slide"
+                aria-label={word("Next slide")}
                 aria-controls={`${id}-track`}
                 disabled={!canNext}
                 onClick={() => go(cur + 1)}
@@ -1019,7 +1021,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
             {autoplay && (
               <button
                 type="button"
-                aria-label={paused ? "Play slides" : "Pause slides"}
+                aria-label={paused ? word("Play slides") : word("Pause slides")}
                 onClick={() => setPaused(!paused)}
                 className="sb sb-press sb-press-sm relative inline-flex size-8 shrink-0 items-center justify-center rounded-full text-default-600 hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"
               >
@@ -1070,7 +1072,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
               <div
                 ref={pagerRef}
                 role="group"
-                aria-label="Choose slide"
+                aria-label={word("Choose slide")}
                 // 8px dots 24px apart: WCAG 2.5.8 target spacing
                 data-kind="dots"
                 className={merge(
@@ -1083,7 +1085,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                   <button
                     key={i}
                     type="button"
-                    aria-label={`Go to slide ${i + 1}`}
+                    aria-label={word("Go to slide {1}", i + 1)}
                     aria-current={i === cur || undefined}
                     onClick={() => go(i)}
                     className={cx(
@@ -1099,7 +1101,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
               <div
                 ref={pagerRef}
                 role="group"
-                aria-label="Choose slide"
+                aria-label={word("Choose slide")}
                 data-kind="dynamic"
                 className={merge(
                   "relative h-3 w-[4.375rem] overflow-hidden data-[live]:[&_*]:!transition-none",
@@ -1123,7 +1125,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                       <button
                         key={i}
                         type="button"
-                        aria-label={`Go to slide ${i + 1}`}
+                        aria-label={word("Go to slide {1}", i + 1)}
                         aria-current={i === cur || undefined}
                         tabIndex={d > 2 ? -1 : undefined}
                         onClick={() => go(i)}
@@ -1163,7 +1165,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                 ref={pagerRef}
                 data-kind="progress"
                 role="progressbar"
-                aria-label="Slide"
+                aria-label={word("Slide")}
                 aria-valuemin={1}
                 aria-valuemax={total}
                 aria-valuenow={cur + 1}
@@ -1187,7 +1189,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
             ref={thumbsRef}
             style={{ scrollbarWidth: "none", ...styles?.thumbnails }}
             role="group"
-            aria-label="Choose slide"
+            aria-label={word("Choose slide")}
             className={merge(
               "sb-carousel mt-3 flex gap-2 overflow-x-auto p-0.5",
               classNames?.thumbnails,
@@ -1197,7 +1199,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
               <button
                 key={i}
                 type="button"
-                aria-label={`Go to slide ${i + 1}`}
+                aria-label={word("Go to slide {1}", i + 1)}
                 aria-current={i === cur || undefined}
                 onClick={() => go(Math.min(i, last))}
                 className={merge(

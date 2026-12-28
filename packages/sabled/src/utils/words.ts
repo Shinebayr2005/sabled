@@ -1,6 +1,8 @@
 import { isMongolian } from "./isMongolian";
+import { pageLocale, t, type LocaleWord } from "./locale";
 
-const mn: Record<string, string> = {
+/** Mongolian for the words of date components: `locale="mn"` is enough for them. */
+export const dateWords = {
   "Previous month": "Өмнөх сар",
   "Next month": "Дараагийн сар",
   "Previous year": "Өмнөх жил",
@@ -38,11 +40,17 @@ const mn: Record<string, string> = {
   "AM/PM": "Үдээс өмнө, хойш",
   event: "үйл явдал",
   events: "үйл явдал",
+  "+{1} more": "Өөр {1}",
   "No events": "Үйл явдал алга",
   "Enter a date like": "Огноог ингэж бичнэ үү:",
   "This date can't be picked": "Энэ огноог сонгох боломжгүй",
 };
 
-/** A date component's own words, in Mongolian when its `locale` is. */
-export const say = (locale: string | undefined, text: string) =>
-  (isMongolian(locale) && mn[text]) || text;
+/** A date component's own words: in the page's language, or in Mongolian when its `locale` is. */
+export const say = (locale: string | undefined, text: string, value: string | number = "") =>
+  locale === pageLocale()
+    ? t(text as LocaleWord, value)
+    : ((isMongolian(locale) && dateWords[text as keyof typeof dateWords]) || text).replace(
+        "{1}",
+        `${value}`,
+      );

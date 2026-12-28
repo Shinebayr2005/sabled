@@ -15,6 +15,7 @@ import { ChartTable, type ChartColor } from "../../utils/chart";
 import { monotone } from "../../utils/monotone";
 import { useResizeObserver } from "../../hooks/useObservers";
 import { cx, merge } from "../../utils/cx";
+import { t, useWords } from "../../utils/locale";
 
 export interface ChartSeries {
   name: string;
@@ -73,12 +74,13 @@ function Plot({
   animate = true,
   interactive = true,
   format = decimal.format,
-  emptyContent = "No data",
+  emptyContent = t("No data"),
   onSelect,
   className,
   "aria-label": label,
   ...props
 }: CartesianChartProps & { kind: Kind }) {
+  useWords();
   const { ref, width } = useResizeObserver<HTMLDivElement>();
   const id = useId();
   const [focus, setFocus] = useState<number | null>(null);
@@ -95,7 +97,7 @@ function Plot({
     () => (
       <ChartTable
         caption={label}
-        head={["Category", ...visible.map((s) => s.name)]}
+        head={[t("Category"), ...visible.map((s) => s.name)]}
         rows={labels.map((t, i) => [t, ...visible.map((s) => value(s, first + i) ?? "-")])}
       />
     ),

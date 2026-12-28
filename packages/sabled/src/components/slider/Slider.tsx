@@ -8,6 +8,7 @@ import { finite, stepOf } from "../../utils/finite";
 import { useControllable } from "../../hooks/useControllable";
 import { FormValue } from "../../utils/FormValue";
 import type { SbColor, SbSize } from "../../utils/props";
+import { t, useWords } from "../../utils/locale";
 
 export type SliderValue = number | [number, number];
 export type SliderColor = SbColor;
@@ -123,7 +124,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
     color = "primary",
     size = "md",
     disabled: isDisabled = false,
-    thumbLabels = ["Minimum", "Maximum"],
+    thumbLabels = [t("Minimum"), t("Maximum")],
     "aria-label": ariaLabel,
     name,
     className,
@@ -132,6 +133,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
   },
   ref,
 ) {
+  useWords();
   const min = finite(minProp);
   const max = finite(maxProp, 100);
   const step = stepOf(stepProp);

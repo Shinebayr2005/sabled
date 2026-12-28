@@ -14,6 +14,7 @@ import { toLegacySize } from "../../utils/props";
 import { useAfterOpenChange } from "../../hooks/useAfterOpenChange";
 import { useDialog } from "../../hooks/useDialog";
 import { useLatest } from "../../hooks/useLatest";
+import { t, useWords } from "../../utils/locale";
 
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
@@ -76,6 +77,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
   },
   ref,
 ) {
+  useWords();
   const size = toLegacySize<"small" | "medium" | "large" | "xlarge">(sizeProp);
   const modalRef = useRef<HTMLDivElement>(null);
   useImperativeHandle(ref, () => modalRef.current as HTMLDivElement);
@@ -177,7 +179,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
               {showCloseButton && (
                 <button
                   type="button"
-                  aria-label="Close"
+                  aria-label={t("Close")}
                   onClick={() => requestClose()}
                   className={merge(
                     `sb-press sb-press-sm sb shrink-0 text-default-400 hover:text-default-600 transition-[opacity,translate,color,background-color,scale] duration-200 ease-out p-1 rounded-full hover:bg-default-100 ${!isAnimating ? "opacity-100 scale-100" : "opacity-0 scale-75"}`,

@@ -9,6 +9,7 @@ import { useControllable } from "../../hooks/useControllable";
 import { useFieldError } from "../form/context";
 import { PickerField } from "../../utils/picker";
 import type { FieldBaseProps } from "../../utils/field";
+import { t, useWords } from "../../utils/locale";
 
 export interface CascaderOption {
   value: string;
@@ -101,6 +102,7 @@ const Cascader = forwardRef<HTMLDivElement, CascaderProps>(
     },
     ref,
   ) => {
+    useWords();
     const [val, setValState] = useControllable(value, defaultValue, (v: string[]) =>
       onValueChange?.(v, walk(options, v)),
     );
@@ -185,7 +187,7 @@ const Cascader = forwardRef<HTMLDivElement, CascaderProps>(
               <ul
                 key={level}
                 role="listbox"
-                aria-label={`Level ${level + 1}`}
+                aria-label={t("Level {1}", level + 1)}
                 className={merge(
                   "max-h-72 min-w-40 overflow-auto border-default-200 p-1 [&+&]:border-s",
                   classNames?.column,

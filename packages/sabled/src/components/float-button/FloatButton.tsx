@@ -4,6 +4,7 @@ import React, { createContext, forwardRef, useContext, useEffect, useState } fro
 import { cx, merge } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import type { SbColor } from "../../utils/props";
+import { t, useWords } from "../../utils/locale";
 
 export type FloatPosition = "bottom-end" | "bottom-start" | "top-end" | "top-start";
 
@@ -170,7 +171,7 @@ export const FloatButtonGroup = forwardRef<HTMLDivElement, FloatButtonGroupProps
       defaultOpen = false,
       onOpenChange,
       color,
-      triggerLabel = "Actions",
+      triggerLabel = t("Actions"),
       className,
       style,
       children,
@@ -178,6 +179,7 @@ export const FloatButtonGroup = forwardRef<HTMLDivElement, FloatButtonGroupProps
     },
     ref,
   ) => {
+    useWords();
     const [inner, setInner] = useState(defaultOpen);
     const open = openProp ?? inner;
     const setOpen = (v: boolean) => {
@@ -268,6 +270,7 @@ export interface BackTopProps extends Omit<FloatButtonProps, "onClick"> {
 /** "Back to top" FloatButton that appears once the page is scrolled down. */
 export const BackTop = forwardRef<HTMLButtonElement, BackTopProps>(
   ({ visibilityHeight = 400, target, onClick, ...props }, ref) => {
+    useWords();
     const [show, setShow] = useState(false);
     useEffect(() => {
       const t = target?.() ?? window;
@@ -282,7 +285,7 @@ export const BackTop = forwardRef<HTMLButtonElement, BackTopProps>(
       <FloatButton
         ref={ref}
         color={props.color ?? "default"}
-        aria-label="Back to top"
+        aria-label={t("Back to top")}
         icon={<Icon name="arrowUp" size={20} />}
         className="sb-fb-menu"
         onClick={() => {

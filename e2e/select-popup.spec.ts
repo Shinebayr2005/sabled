@@ -67,6 +67,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const)
     await rows.last().scrollIntoViewIfNeeded();
     await expect(rows).toHaveCount(40);
     await expect(page.getByRole("option", { name: "Order 20", exact: true })).toBeInViewport();
+    // eslint-disable-next-line no-restricted-syntax -- nothing more may load in this time
     await page.waitForTimeout(800);
     await expect(rows).toHaveCount(40);
   });

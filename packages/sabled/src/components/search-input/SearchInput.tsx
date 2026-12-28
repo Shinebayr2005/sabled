@@ -4,6 +4,7 @@ import React, { forwardRef, useImperativeHandle, useRef } from "react";
 import Input, { type InputProps } from "../input/Input";
 import { Icon } from "../../utils/icons";
 import { cx } from "../../utils/cx";
+import { t, useWords } from "../../utils/locale";
 
 export interface SearchInputProps extends Omit<InputProps, "type" | "startContent"> {
   /** Called on Enter, on the search button and when cleared (with ""). */
@@ -28,11 +29,12 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
       onKeyDown,
       onClear,
       endContent,
-      placeholder = "Search…",
+      placeholder = t("Search…"),
       ...props
     },
     ref,
   ) => {
+    useWords();
     const input = useRef<HTMLInputElement>(null);
     useImperativeHandle(ref, () => input.current!, []);
     const run = () => onSearch?.(input.current?.value ?? "");
@@ -68,7 +70,7 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
               type="button"
               disabled={props.disabled}
               onClick={run}
-              aria-label={typeof searchButton === "string" ? undefined : "Search"}
+              aria-label={typeof searchButton === "string" ? undefined : t("Search")}
               className={cx(
                 "sb-press sb -me-1.5 inline-flex h-7 pointer-coarse:h-8! items-center justify-center rounded-md bg-primary px-2.5 text-xs font-medium text-primary-foreground enabled:hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus",
               )}

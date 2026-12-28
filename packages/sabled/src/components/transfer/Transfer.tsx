@@ -12,6 +12,7 @@ import {
   type ListOption,
   type ListOptionInput,
 } from "../../utils/options";
+import { t, useWords } from "../../utils/locale";
 
 export interface TransferProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
@@ -64,6 +65,7 @@ function Pane({
   renderItem,
   onMoveOne,
 }: PaneProps) {
+  useWords();
   const [q, setQ] = useState("");
   const id = useId();
   const shown = q ? items.filter((o) => filter(o, q)) : items;
@@ -78,7 +80,7 @@ function Pane({
       <header className="flex items-center gap-2 border-b border-default-200 px-3 py-2">
         <Checkbox
           size="sm"
-          aria-label="Select all"
+          aria-label={t("Select all")}
           checked={all}
           indeterminate={n > 0 && !all}
           disabled={disabled || pickable.length === 0}
@@ -105,11 +107,11 @@ function Pane({
             <Icon name="search" size={14} className="text-default-500" />
             <input
               type="search"
-              aria-label={`Search ${typeof title === "string" ? title : "list"}`}
+              aria-label={t("Search {1}", typeof title === "string" ? title : t("list"))}
               value={q}
               disabled={disabled}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Search…"
+              placeholder={t("Search…")}
               className="sb h-8 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-default-500"
             />
           </label>
@@ -121,7 +123,7 @@ function Pane({
       >
         {shown.length === 0 && (
           <li className="flex h-full items-center justify-center text-sm text-default-400">
-            {q ? "No results" : "Empty"}
+            {q ? t("No results") : t("Empty")}
           </li>
         )}
         {shown.map((o) => (
@@ -172,7 +174,7 @@ const Transfer = forwardRef<HTMLDivElement, TransferProps>(
       value,
       defaultValue = [],
       onValueChange,
-      titles = ["Available", "Selected"],
+      titles = [t("Available"), t("Selected")],
       searchable = false,
       filter,
       height = 240,
@@ -184,6 +186,7 @@ const Transfer = forwardRef<HTMLDivElement, TransferProps>(
     },
     ref,
   ) => {
+    useWords();
     const options = useMemo(() => raw.map(toOption), [raw]);
     const [chosen, setChosen] = useControllable(value, defaultValue, onValueChange);
     const [left, setLeft] = useState<Set<string>>(new Set());
@@ -243,10 +246,11 @@ const Transfer = forwardRef<HTMLDivElement, TransferProps>(
             type="button"
             className={merge(cx(btn), classNames?.action)}
             style={styles?.action}
-            aria-label={`Move ${leftPick.length || ""} to ${typeof titles[1] === "string" ? titles[1] : "selected"}`.replace(
-              "  ",
-              " ",
-            )}
+            aria-label={t(
+              "Move {1} to {2}",
+              leftPick.length || "",
+              typeof titles[1] === "string" ? titles[1] : t("selected"),
+            ).replace("  ", " ")}
             disabled={disabled || leftPick.length === 0}
             onClick={() => toRight(leftPick)}
           >
@@ -256,10 +260,11 @@ const Transfer = forwardRef<HTMLDivElement, TransferProps>(
             type="button"
             className={merge(cx(btn), classNames?.action)}
             style={styles?.action}
-            aria-label={`Move ${rightPick.length || ""} to ${typeof titles[0] === "string" ? titles[0] : "available"}`.replace(
-              "  ",
-              " ",
-            )}
+            aria-label={t(
+              "Move {1} to {2}",
+              rightPick.length || "",
+              typeof titles[0] === "string" ? titles[0] : t("available"),
+            ).replace("  ", " ")}
             disabled={disabled || rightPick.length === 0}
             onClick={() => toLeft(rightPick)}
           >

@@ -6,6 +6,7 @@ import { Drawer, type DrawerProps } from "../drawer";
 import { Form, type FormValues, type FormErrors } from "../form";
 import { Button } from "../button";
 import { openConfirm } from "../confirm/api";
+import { t, useWords } from "../../utils/locale";
 export interface DrawerFormProps extends Pick<
   DrawerProps,
   "open" | "title" | "size" | "placement" | "className"
@@ -28,6 +29,7 @@ export function DrawerForm({
   labels,
   ...rest
 }: DrawerFormProps) {
+  useWords();
   const [dirty, setDirty] = useState(false),
     [busy, setBusy] = useState(false),
     [errors, setErrors] = useState<FormErrors>(),
@@ -37,10 +39,10 @@ export function DrawerForm({
   const asking = useRef<() => void>(undefined);
   useEffect(() => () => asking.current?.(), []);
   const text = {
-    save: "Save",
-    cancel: "Cancel",
-    discard: "Discard changes?",
-    error: "Could not save. Try again.",
+    save: t("Save"),
+    cancel: t("Cancel"),
+    discard: t("Discard changes?"),
+    error: t("Could not save. Try again."),
     ...labels,
   };
   function close() {

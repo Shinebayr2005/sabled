@@ -4,6 +4,7 @@ import React, { forwardRef } from "react";
 import { cx, merge } from "../../utils/cx";
 import type { SbColor } from "../../utils/props";
 import { InlineCopy } from "../text/CopyButton";
+import { t, useWords } from "../../utils/locale";
 
 export type CodeBlockSlot = "base" | "header" | "pre" | "line" | "copy";
 
@@ -85,6 +86,7 @@ export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(
     },
     ref,
   ) => {
+    useWords();
     const text = (code ?? children ?? "").replace(/\n$/, "");
     const lines = text.split("\n");
     const marked = new Set(highlightLines);
@@ -163,7 +165,7 @@ export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(
         {copyable && (
           <InlineCopy
             value={() => text}
-            label="Copy code"
+            label={t("Copy code")}
             size="md"
             className={merge(
               cx("absolute end-2 bg-default-50", header ? "top-1" : "top-2"),

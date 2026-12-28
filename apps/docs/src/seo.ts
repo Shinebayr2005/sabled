@@ -20,6 +20,10 @@ const searchTitles: Record<string, [string, string]> = {
     "Sabled UI-г React Hook Form, Zod, TanStack Query, Tailwind-тай хэрэглэх",
   ],
   theming: ["React themes, colors and dark mode", "React загвар, өнгө ба бараан горим"],
+  languages: [
+    "Translate React components without a provider",
+    "React компонентуудыг provider-гүйгээр орчуулах",
+  ],
   "bundle-size": [
     "React component bundle size per component",
     "React компонент бүрийн багцын хэмжээ",

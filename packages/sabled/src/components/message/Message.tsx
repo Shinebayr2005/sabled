@@ -7,6 +7,7 @@ import { usePresence } from "../../hooks/usePresence";
 import React, { useEffect, useState, useRef } from "react";
 import { toLegacySize } from "../../utils/props";
 import { inert } from "../../utils/inert";
+import { t, useWords } from "../../utils/locale";
 
 /** Inner parts of Message that `classNames` can style. */
 export type MessageSlot = "base" | "icon" | "title" | "description" | "action" | "closeButton";
@@ -67,6 +68,7 @@ export const MessageView: React.FC<MessageProps & { leaving?: boolean }> = ({
   action,
   persistent: persistentProp = false,
 }) => {
+  useWords();
   const size = toLegacySize<"small" | "medium" | "large">(sizeProp);
   // "loading" looks like info, shows a spinner and stays until updated/closed.
   const type = kind === "loading" ? "info" : kind;
@@ -498,7 +500,7 @@ export const MessageView: React.FC<MessageProps & { leaving?: boolean }> = ({
               if (!isExiting) onDismiss?.();
               handleClose();
             }}
-            aria-label="Close message"
+            aria-label={t("Close message")}
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path

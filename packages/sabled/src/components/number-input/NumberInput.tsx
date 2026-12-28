@@ -14,6 +14,7 @@ import { useControllable } from "../../hooks/useControllable";
 import { FormValue } from "../../utils/FormValue";
 import { useLatest } from "../../hooks/useLatest";
 import type { SbSize } from "../../utils/props";
+import { pageLocale, t, useWords } from "../../utils/locale";
 
 export type NumberInputVariant = "filled" | "faded" | "outlined" | "underlined" | "borderless";
 export type NumberInputSize = SbSize;
@@ -117,7 +118,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
       step = 1,
       precision: precisionProp,
       formatOptions,
-      locale,
+      locale = pageLocale(),
       label,
       description,
       errorMessage: errorMessageProp,
@@ -144,6 +145,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
     },
     ref,
   ) => {
+    useWords();
     const field = useFieldError(name, errorMessageProp);
     const isInvalid = isInvalidProp || !!field.error;
     const errorMessage = field.error ?? errorMessageProp;
@@ -229,7 +231,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
       <button
         type="button"
         tabIndex={-1}
-        aria-label={dir > 0 ? "Increase" : "Decrease"}
+        aria-label={dir > 0 ? t("Increase") : t("Decrease")}
         aria-controls={inputId}
         disabled={isDisabled || isReadOnly || (dir > 0 ? atMax : atMin)}
         onPointerDown={(e) => {

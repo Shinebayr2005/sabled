@@ -17,6 +17,7 @@ import { useLatest } from "../../hooks/useLatest";
 import { usePresence } from "../../hooks/usePresence";
 import { inert } from "../../utils/inert";
 import { useVirtualRows } from "./useVirtualRows";
+import { t, useWords } from "../../utils/locale";
 
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
@@ -323,6 +324,7 @@ const TableRow = memo(function TableRow<T>({
   onExpand,
   onAction,
 }: TableRowProps<T>) {
+  useWords();
   return (
     <tr
       aria-rowindex={position}
@@ -358,7 +360,7 @@ const TableRow = memo(function TableRow<T>({
             <input
               type="radio"
               name={groupName}
-              aria-label={`Select ${label}`}
+              aria-label={t("Select {1}", label)}
               checked={selected}
               disabled={disabled}
               onChange={() => onToggle(rowKey)}
@@ -374,7 +376,7 @@ const TableRow = memo(function TableRow<T>({
           ) : (
             <Checkbox
               size="sm"
-              aria-label={`Select ${label}`}
+              aria-label={t("Select {1}", label)}
               checked={selected}
               disabled={disabled}
               onChange={() => onToggle(rowKey)}
@@ -387,7 +389,7 @@ const TableRow = memo(function TableRow<T>({
           {detailsId && (
             <button
               type="button"
-              aria-label={`Details of ${label}`}
+              aria-label={t("Details of {1}", label)}
               aria-expanded={expanded}
               aria-controls={expanded ? detailsId : undefined}
               onClick={() => onExpand(rowKey)}
@@ -451,7 +453,7 @@ function Table<T extends object>({
   rowClassName,
   onHeaderRow,
   loading: isLoading = false,
-  emptyContent = "No data",
+  emptyContent = t("No data"),
   striped: isStriped = false,
   compact: isCompact = false,
   stickyHeader = false,
@@ -461,6 +463,7 @@ function Table<T extends object>({
   classNames,
   styles,
 }: TableProps<T>) {
+  useWords();
   const [sort, setSort] = useControllable<SortDescriptor | null>(
     sortDescriptor,
     defaultSortDescriptor,
@@ -628,7 +631,7 @@ function Table<T extends object>({
       <div
         ref={scrollRef}
         role={scrolls ? "region" : undefined}
-        aria-label={scrolls ? (ariaLabel ?? "Table") : undefined}
+        aria-label={scrolls ? (ariaLabel ?? t("Table")) : undefined}
         tabIndex={scrolls ? 0 : undefined}
         className={cx(
           "w-full overflow-auto rounded-[inherit] focus-visible:outline-2 focus-visible:outline-focus focus-visible:-outline-offset-2",
@@ -669,20 +672,20 @@ function Table<T extends object>({
                     {selectionMode === "multiple" ? (
                       <Checkbox
                         size="sm"
-                        aria-label="Select all rows"
+                        aria-label={t("Select all rows")}
                         checked={allSelected}
                         indeterminate={someSelected}
                         disabled={enabledKeys.length === 0}
                         onChange={toggleAll}
                       />
                     ) : (
-                      <span className="sr-only">Selected</span>
+                      <span className="sr-only">{t("Selected")}</span>
                     )}
                   </th>
                 )}
                 {expandColumn && (
                   <th scope="col" className={cx(virtual ? "w-14" : "w-10", cellPad)}>
-                    <span className="sr-only">Details</span>
+                    <span className="sr-only">{t("Details")}</span>
                   </th>
                 )}
                 {columns.map((col) => {
@@ -728,12 +731,12 @@ function Table<T extends object>({
               <tr aria-rowindex={virtual ? 1 : undefined} {...onHeaderRow?.(columns)}>
                 {selectable && (
                   <th scope="col" className={cx(virtual ? "w-12" : "w-10", "p-0")}>
-                    <span className="sr-only">Selected</span>
+                    <span className="sr-only">{t("Selected")}</span>
                   </th>
                 )}
                 {expandColumn && (
                   <th scope="col" className={cx(virtual ? "w-14" : "w-10", "p-0")}>
-                    <span className="sr-only">Details</span>
+                    <span className="sr-only">{t("Details")}</span>
                   </th>
                 )}
                 {columns.map((col) => (
@@ -790,7 +793,7 @@ function Table<T extends object>({
                           strokeLinecap="round"
                         />
                       </svg>
-                      Loading…
+                      {t("Loading…")}
                     </span>
                   ) : (
                     <span className="text-default-500">{emptyContent}</span>

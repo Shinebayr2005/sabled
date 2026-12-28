@@ -11,6 +11,7 @@ import { useFieldError } from "../form/context";
 import { PickerField } from "../../utils/picker";
 import type { FieldBaseProps } from "../../utils/field";
 import { TimePanel, formatTime, parseTime, timeString, type TimeValue } from "./TimePanel";
+import { t as word, useWords } from "../../utils/locale";
 
 export interface TimePickerProps extends FieldBaseProps {
   classNames?: Partial<
@@ -76,6 +77,7 @@ const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
     },
     ref,
   ) => {
+    useWords();
     const [val, setVal] = useControllable(value, defaultValue, onValueChange);
     const [innerOpen, setInnerOpen] = useState(false);
     const open = openProp ?? innerOpen;
@@ -120,7 +122,7 @@ const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
           onClear={clearable ? () => commit(null) : undefined}
           name={name}
           formValue={val ?? undefined}
-          panelLabel="Choose time"
+          panelLabel={word("Choose time")}
           classNames={classNames}
           styles={styles}
         >
@@ -158,7 +160,7 @@ const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
                 )}
                 style={styles?.action}
               >
-                Now
+                {word("Now")}
               </button>
             ) : (
               <span />

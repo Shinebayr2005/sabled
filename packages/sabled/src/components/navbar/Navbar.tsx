@@ -3,6 +3,7 @@ import "./styles.css";
 import React, { forwardRef, useEffect, useId, useState } from "react";
 import { cx, merge } from "../../utils/cx";
 import Burger from "../burger/Burger";
+import { t, useWords } from "../../utils/locale";
 
 /** Inner parts of Navbar that `classNames` can style. */
 export type NavbarSlot = "base" | "inner" | "brand" | "content" | "end" | "menu";
@@ -64,6 +65,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
     },
     ref,
   ) => {
+    useWords();
     const [inner, setInner] = useState(false);
     const open = menuOpen ?? inner;
     const setOpen = (o: boolean) => {
@@ -138,7 +140,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
           )}
           {children && (
             <nav
-              aria-label="Main"
+              aria-label={t("Main")}
               className={merge(
                 "@max-[48rem]/navbar:hidden flex-1 items-center justify-center gap-1 @[48rem]/navbar:flex",
                 classNames?.content,
@@ -163,7 +165,7 @@ const Navbar = forwardRef<HTMLElement, NavbarProps>(
         {mobile && open && (
           <nav
             id={id}
-            aria-label="Main"
+            aria-label={t("Main")}
             className={merge(
               "sb-navbar-menu flex flex-col gap-1 border-t border-default-200 px-4 py-3 @[48rem]/navbar:hidden [&_a]:rounded-lg [&_a]:px-3 [&_a]:py-2",
               classNames?.menu,

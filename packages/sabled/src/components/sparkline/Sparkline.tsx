@@ -5,6 +5,7 @@ import "./styles.css";
 import React, { forwardRef, useId, useState } from "react";
 import { merge } from "../../utils/cx";
 import { resolveColor, useDrawIn, type ChartColor } from "../../utils/chart";
+import { t, useWords } from "../../utils/locale";
 
 export interface SparklineProps extends Omit<
   React.SVGAttributes<SVGSVGElement>,
@@ -57,6 +58,7 @@ const Sparkline = forwardRef<SVGSVGElement, SparklineProps>(
     },
     ref,
   ) => {
+    useWords();
     const id = useId();
     const variant = variantProp ?? "area";
     const drawn = useDrawIn() || !animate;
@@ -76,8 +78,8 @@ const Sparkline = forwardRef<SVGSVGElement, SparklineProps>(
         ? monotone(pts)
         : pts.map(([px, py], i) => `${i ? "L" : "M"}${px.toFixed(1)},${py.toFixed(1)}`).join("");
     const summary = n
-      ? `${label}. ${n} values from ${format(data[0])} to ${format(data[n - 1])}, low ${format(min)}, high ${format(max)}.`
-      : `${label}. No data.`;
+      ? `${label}. ${t("{1} values from {2} to {3}, low {4}, high {5}.", n, format(data[0]), format(data[n - 1]), format(min), format(max))}`
+      : `${label}. ${t("No data")}.`;
     const h = hover !== null && hover < n ? hover : showLast ? n - 1 : null;
     return (
       <svg

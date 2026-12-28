@@ -2,6 +2,7 @@ import React from "react";
 import { mountInHost } from "../../utils/host";
 import { lockScroll, unlockScroll } from "../../utils/scrollLock";
 import Confirm, { ConfirmProps } from "./Confirm";
+import { t } from "../../utils/locale";
 
 /** Options for confirm(): every Confirm prop except afterClose. */
 export type ConfirmOptions = Omit<ConfirmProps, "afterClose">;
@@ -24,8 +25,8 @@ export function openConfirm(options: ConfirmOptions): {
   close: () => void;
 } {
   const {
-    confirmText = "Confirm",
-    cancelText = "Cancel",
+    confirmText = t("Confirm"),
+    cancelText = t("Cancel"),
     confirmColor = "primary",
     confirmVariant = "solid",
     cancelColor = "default",

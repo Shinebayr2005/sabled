@@ -8,6 +8,7 @@ import { useAfterOpenChange } from "../../hooks/useAfterOpenChange";
 import { useDialog } from "../../hooks/useDialog";
 import { useIsomorphicLayoutEffect } from "../../hooks/useFloating";
 import { useLatest } from "../../hooks/useLatest";
+import { t, useWords } from "../../utils/locale";
 
 export type DrawerPlacement = "left" | "right" | "top" | "bottom";
 export type DrawerSize = "sm" | "md" | "lg" | "xl" | "full";
@@ -137,6 +138,7 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
   },
   ref,
 ) {
+  useWords();
   const panelRef = useRef<HTMLDivElement>(null);
   useImperativeHandle(ref, () => panelRef.current as HTMLDivElement);
   const titleId = useId();
@@ -284,7 +286,7 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
               {showCloseButton && (
                 <button
                   type="button"
-                  aria-label="Close"
+                  aria-label={t("Close")}
                   onClick={() => onCloseRef.current()}
                   className={merge(
                     "sb sb-press sb-press-sm -me-2 ms-auto inline-flex size-8 items-center justify-center rounded-lg text-default-500 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus",
@@ -335,7 +337,7 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
               role="separator"
               // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
               tabIndex={0}
-              aria-label="Resize"
+              aria-label={t("Resize")}
               aria-orientation={horizontal ? "vertical" : "horizontal"}
               aria-valuenow={0}
               data-dragging={dragging || undefined}

@@ -1,6 +1,6 @@
 {
   "name": "sabled",
-  "version": "0.9.48",
+  "version": "0.9.49",
   "description": "Sabled UI: a zero-setup React UI library with 150+ TypeScript components, accessible controls, charts and dark mode. No provider or manual CSS import required.",
   "main": "dist/index.cjs.js",
   "module": "dist/esm/index.js",
@@ -17,6 +17,11 @@
       "types": "./dist/esm/hooks/index.d.ts",
       "import": "./dist/esm/hooks/index.js",
       "require": "./dist/hooks.cjs.js"
+    },
+    "./locales": {
+      "types": "./dist/esm/locales/index.d.ts",
+      "import": "./dist/esm/locales/index.js",
+      "require": "./dist/locales.cjs.js"
     },
     "./package.json": "./package.json",
     "./styles.css": "./dist/styles.css",
@@ -106,19 +111,19 @@
       "name": "whole library (esm)",
       "path": "dist/esm/index.js",
       "import": "*",
-      "limit": "171.05 kB"
+      "limit": "171.7 kB"
     },
     {
       "name": "LineChart only",
       "path": "dist/esm/index.js",
       "import": "{ LineChart }",
-      "limit": "9.75 kB"
+      "limit": "9.85 kB"
     },
     {
       "name": "StackedBarChart only",
       "path": "dist/esm/index.js",
       "import": "{ StackedBarChart }",
-      "limit": "9.75 kB"
+      "limit": "9.8 kB"
     },
     {
       "name": "ScatterChart only",
@@ -136,7 +141,7 @@
       "name": "Heatmap only",
       "path": "dist/esm/index.js",
       "import": "{ Heatmap }",
-      "limit": "8.2 kB"
+      "limit": "8.3 kB"
     },
     {
       "name": "FunnelChart only",
@@ -166,7 +171,7 @@
       "name": "message() only",
       "path": "dist/esm/index.js",
       "import": "{ message }",
-      "limit": "11.45 kB"
+      "limit": "11.5 kB"
     },
     {
       "name": "Switch only",
@@ -178,13 +183,13 @@
       "name": "Chip only",
       "path": "dist/esm/index.js",
       "import": "{ Chip }",
-      "limit": "5.85 kB"
+      "limit": "5.95 kB"
     },
     {
       "name": "Alert only",
       "path": "dist/esm/index.js",
       "import": "{ Alert }",
-      "limit": "5.95 kB"
+      "limit": "6 kB"
     },
     {
       "name": "Divider only",
@@ -196,13 +201,13 @@
       "name": "Skeleton only",
       "path": "dist/esm/index.js",
       "import": "{ Skeleton }",
-      "limit": "4.95 kB"
+      "limit": "5 kB"
     },
     {
       "name": "Empty only",
       "path": "dist/esm/index.js",
       "import": "{ Empty }",
-      "limit": "6.1 kB"
+      "limit": "6.15 kB"
     },
     {
       "name": "Tabs only",
@@ -220,7 +225,7 @@
       "name": "Pagination only",
       "path": "dist/esm/index.js",
       "import": "{ Pagination }",
-      "limit": "7.35 kB"
+      "limit": "7.4 kB"
     },
     {
       "name": "Popover only",
@@ -256,31 +261,31 @@
       "name": "Slider only",
       "path": "dist/esm/index.js",
       "import": "{ Slider }",
-      "limit": "9.1 kB"
+      "limit": "9.15 kB"
     },
     {
       "name": "Upload only",
       "path": "dist/esm/index.js",
       "import": "{ Upload }",
-      "limit": "9 kB"
+      "limit": "9.1 kB"
     },
     {
       "name": "Form only",
       "path": "dist/esm/index.js",
       "import": "{ Form }",
-      "limit": "6.8 kB"
+      "limit": "6.85 kB"
     },
     {
       "name": "Table only",
       "path": "dist/esm/index.js",
       "import": "{ Table }",
-      "limit": "12.95 kB"
+      "limit": "13.05 kB"
     },
     {
       "name": "DatePicker only",
       "path": "dist/esm/index.js",
       "import": "{ DatePicker }",
-      "limit": "14.6 kB"
+      "limit": "14.7 kB"
     },
     {
       "name": "Steps only",
@@ -304,7 +309,7 @@
       "name": "AvatarGroup only",
       "path": "dist/esm/index.js",
       "import": "{ AvatarGroup }",
-      "limit": "5.8 kB"
+      "limit": "5.85 kB"
     },
     {
       "name": "ButtonGroup only",
@@ -334,7 +339,7 @@
       "name": "Splitter only",
       "path": "dist/esm/index.js",
       "import": "{ Splitter }",
-      "limit": "5.8 kB"
+      "limit": "5.85 kB"
     },
     {
       "name": "CodeBlock only",
@@ -345,7 +350,7 @@
     {
       "name": "cjs bundle",
       "path": "dist/index.cjs.js",
-      "limit": "170.8 kB"
+      "limit": "171.5 kB"
     },
     {
       "name": "sabled/hooks (all)",

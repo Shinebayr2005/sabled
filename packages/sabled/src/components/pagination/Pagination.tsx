@@ -5,6 +5,7 @@ import { cx, merge } from "../../utils/cx";
 import { finite } from "../../utils/finite";
 import { useControllable } from "../../hooks/useControllable";
 import type { SbColor, SbSize } from "../../utils/props";
+import { t, useWords } from "../../utils/locale";
 
 export type PaginationVariant = "flat" | "outlined" | "light";
 export type PaginationColor = SbColor;
@@ -169,13 +170,14 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
     size = "md",
     radius = "md",
     disabled: isDisabled = false,
-    "aria-label": ariaLabel = "Pagination",
+    "aria-label": ariaLabel = t("Pagination"),
     className,
     classNames,
     styles,
   },
   ref,
 ) {
+  useWords();
   const pages = Math.max(1, Math.floor(finite(total, 1)));
   const [raw, setPage] = useControllable(pageProp, defaultPage, onChange);
   const page = Math.min(Math.max(1, finite(raw, 1)), pages);
@@ -319,7 +321,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
           <li>
             {control(
               page - 1,
-              "Previous page",
+              t("Previous page"),
               isDisabled || page <= 1,
               {
                 className: merge(cx(base, idle), classNames?.prev),
@@ -340,7 +342,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
             style={{ minWidth: `calc(${String(pages).length * 2 + 3}ch + 1rem)` }}
           >
             <span role="status" className="sr-only">
-              {`Page ${page} of ${pages}`}
+              {t("Page {1} of {2}", page, pages)}
             </span>
             <span aria-hidden>
               <span key={page} className="sb-fade-in inline-block font-medium text-foreground">
@@ -360,7 +362,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
                 <li key={it}>
                   {control(
                     forward ? page + jump : page - jump,
-                    forward ? `Next ${jump} pages` : `Previous ${jump} pages`,
+                    forward ? t("Next {1} pages", jump) : t("Previous {1} pages", jump),
                     isDisabled,
                     {
                       className: merge(
@@ -391,7 +393,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
               <li key={it}>
                 {control(
                   it,
-                  `Page ${it}`,
+                  t("Page {1}", it),
                   isDisabled,
                   {
                     className: merge(
@@ -410,7 +412,7 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
           <li>
             {control(
               page + 1,
-              "Next page",
+              t("Next page"),
               isDisabled || page >= pages,
               {
                 className: merge(cx(base, idle), classNames?.next),

@@ -4,6 +4,7 @@ import React, { forwardRef, useState } from "react";
 import { breakable } from "../../utils/breakable";
 import { cx, merge } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
+import { t, useWords } from "../../utils/locale";
 
 export interface BreadcrumbItem {
   key?: string;
@@ -50,7 +51,7 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
       itemsAfterCollapse = 1,
       size = "md",
       renderLink,
-      "aria-label": ariaLabel = "Breadcrumb",
+      "aria-label": ariaLabel = t("Breadcrumb"),
       className,
       classNames,
       styles,
@@ -58,6 +59,7 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
     },
     ref,
   ) => {
+    useWords();
     const [expanded, setExpanded] = useState(false);
     const collapse = !expanded && !!maxItems && items.length > maxItems;
     type Row = BreadcrumbItem | "ellipsis";
@@ -105,7 +107,7 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
                   <li className={merge("flex", classNames?.item)} style={styles?.item}>
                     <button
                       type="button"
-                      aria-label="Show all breadcrumbs"
+                      aria-label={t("Show all breadcrumbs")}
                       onClick={() => setExpanded(true)}
                       className={cx(linkCls, "px-1")}
                     >

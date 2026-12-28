@@ -6,6 +6,7 @@ import React, { forwardRef, useRef, useState } from "react";
 import { cx, merge } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import { clamp, fromHex, toHex, type HSVA } from "./color";
+import { t, useWords } from "../../utils/locale";
 
 export interface ColorPickerProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
@@ -122,6 +123,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
     },
     ref,
   ) => {
+    useWords();
     const [hex, setHex] = useControllable(value, defaultValue, onValueChange);
     const [hsva, setHsva] = useState<HSVA>(() => fromHex(hex) ?? { h: 0, s: 0, v: 0, a: 1 });
     const [text, setText] = useState(hex);
@@ -172,12 +174,16 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
           {...area}
           role="slider"
           tabIndex={disabled ? -1 : 0}
-          aria-label="Saturation and brightness"
+          aria-label={t("Saturation and brightness")}
           aria-roledescription="2D slider"
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(hsva.s * 100)}
-          aria-valuetext={`Saturation ${Math.round(hsva.s * 100)}%, brightness ${Math.round(hsva.v * 100)}%`}
+          aria-valuetext={t(
+            "Saturation {1}%, brightness {2}%",
+            Math.round(hsva.s * 100),
+            Math.round(hsva.v * 100),
+          )}
           onKeyDown={(e) => {
             const d = keyStep(e, 0.01, 0.1);
             const m: Record<string, Partial<HSVA>> = {
@@ -219,7 +225,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
           {hasDropper && (
             <button
               type="button"
-              aria-label="Pick a colour from the screen"
+              aria-label={t("Pick a colour from the screen")}
               onClick={async () => {
                 try {
                   const Dropper = (
@@ -264,7 +270,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
               {...hue}
               role="slider"
               tabIndex={disabled ? -1 : 0}
-              aria-label="Hue"
+              aria-label={t("Hue")}
               aria-valuemin={0}
               aria-valuemax={360}
               aria-valuenow={Math.round(hsva.h)}
@@ -307,7 +313,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
                 {...opacity}
                 role="slider"
                 tabIndex={disabled ? -1 : 0}
-                aria-label="Opacity"
+                aria-label={t("Opacity")}
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-valuenow={Math.round(hsva.a * 100)}
@@ -387,7 +393,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
               value={text}
               disabled={disabled}
               spellCheck={false}
-              aria-label="Hex colour"
+              aria-label={t("Hex colour")}
               onChange={(e) => {
                 setText(e.target.value);
                 const v = e.target.value.startsWith("#") ? e.target.value : `#${e.target.value}`;
@@ -414,7 +420,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
         {swatches && swatches.length > 0 && (
           <div
             role="group"
-            aria-label="Swatches"
+            aria-label={t("Swatches")}
             className={merge("flex flex-wrap gap-1.5", classNames?.swatches)}
             style={styles?.swatches}
           >

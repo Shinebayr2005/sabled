@@ -4,6 +4,7 @@ import React, { forwardRef } from "react";
 import { cx, merge } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import Drawer from "../drawer/Drawer";
+import { t, useWords } from "../../utils/locale";
 
 /** Inner parts of Sidebar that `classNames` can style. */
 export type SidebarSlot = "base" | "header" | "content" | "footer" | "toggle";
@@ -52,7 +53,7 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(
       collapsedWidth = "4.5rem",
       mobileOpen = false,
       onMobileOpenChange,
-      "aria-label": ariaLabel = "Sidebar",
+      "aria-label": ariaLabel = t("Sidebar"),
       className,
       classNames,
       styles,
@@ -61,6 +62,7 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(
     },
     ref,
   ) => {
+    useWords();
     const [collapsed, setCollapsed] = useControllable(
       collapsedProp,
       defaultCollapsed,
@@ -69,9 +71,9 @@ const Sidebar = forwardRef<HTMLElement, SidebarProps>(
     const toggle = (
       <button
         type="button"
-        aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+        aria-label={collapsed ? t("Expand sidebar") : t("Collapse sidebar")}
         aria-expanded={!collapsed}
-        title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+        title={collapsed ? t("Expand sidebar") : t("Collapse sidebar")}
         onClick={() => setCollapsed(!collapsed)}
         className={merge(
           cx(

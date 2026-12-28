@@ -9,6 +9,7 @@ import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
 import { useFieldError } from "../form/context";
 import { FieldFrame, fieldBox, type FieldBaseProps } from "../../utils/field";
+import { t as word, useWords } from "../../utils/locale";
 
 export interface TagsInputProps
   extends
@@ -75,6 +76,7 @@ const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
     },
     ref,
   ) => {
+    useWords();
     const [tags, setTags] = useControllable(value, defaultValue, onValueChange);
     const [text, setText] = useState("");
     const [reason, setReason] = useState<string | null>(null);
@@ -93,22 +95,22 @@ const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
       const next = [...tags];
       let why: string | null = null;
       for (const r of raw) {
-        const t = r.trim();
-        if (!t) continue;
+        const tag = r.trim();
+        if (!tag) continue;
         if (max !== undefined && next.length >= max) {
-          why = `At most ${max}`;
+          why = word("At most {1}", max);
           break;
         }
-        if (!allowDuplicates && next.includes(t)) {
-          why = `"${t}" is already added`;
+        if (!allowDuplicates && next.includes(tag)) {
+          why = word('"{1}" is already added', tag);
           continue;
         }
-        const ok = validate?.(t, next) ?? true;
+        const ok = validate?.(tag, next) ?? true;
         if (ok !== true) {
-          why = typeof ok === "string" ? ok : `"${t}" is not allowed`;
+          why = typeof ok === "string" ? ok : word('"{1}" is not allowed', tag);
           continue;
         }
-        next.push(t);
+        next.push(tag);
       }
       setReason(why);
       if (next.length !== tags.length) {
@@ -168,7 +170,7 @@ const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
               {!disabled && (
                 <button
                   type="button"
-                  aria-label={`Remove ${t}`}
+                  aria-label={word("Remove {1}", t)}
                   onClick={(e) => {
                     e.stopPropagation();
                     remove(i);
@@ -241,7 +243,7 @@ const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
           {clearable && tags.length > 0 && !disabled && (
             <button
               type="button"
-              aria-label="Remove all"
+              aria-label={word("Remove all")}
               onClick={(e) => {
                 e.stopPropagation();
                 setTags([]);

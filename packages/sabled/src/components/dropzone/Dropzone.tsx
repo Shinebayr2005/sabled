@@ -4,6 +4,7 @@ import React, { forwardRef, useEffect, useId, useImperativeHandle, useRef, useSt
 import { cx, merge } from "../../utils/cx";
 import { useLatest } from "../../hooks/useLatest";
 import Portal from "../../utils/Portal";
+import { t, useWords } from "../../utils/locale";
 
 export interface FileRejection {
   file: File;
@@ -93,7 +94,7 @@ const Dropzone = forwardRef<HTMLDivElement, DropzoneProps>(
       maxFiles,
       disabled,
       fullScreen = false,
-      fullScreenText = "Drop files to upload",
+      fullScreenText = t("Drop files to upload"),
       loading = false,
       children,
       className,
@@ -101,6 +102,7 @@ const Dropzone = forwardRef<HTMLDivElement, DropzoneProps>(
     },
     ref,
   ) => {
+    useWords();
     const id = useId();
     const box = useRef<HTMLDivElement>(null);
     useImperativeHandle(ref, () => box.current!, []);
@@ -115,7 +117,8 @@ const Dropzone = forwardRef<HTMLDivElement, DropzoneProps>(
       if (ok.length) onDrop(ok);
       if (bad.length) onReject?.(bad);
       setStatus(
-        `${ok.length} file${ok.length === 1 ? "" : "s"} added${bad.length ? `, ${bad.length} rejected` : ""}.`,
+        (ok.length === 1 ? t("1 file added") : t("{1} files added", ok.length)) +
+          (bad.length ? `, ${t("{1} rejected", bad.length)}.` : "."),
       );
     });
 
@@ -218,14 +221,14 @@ const Dropzone = forwardRef<HTMLDivElement, DropzoneProps>(
                   className={merge("font-medium text-foreground", classNames?.title)}
                   style={styles?.title}
                 >
-                  Drop files here or click to choose
+                  {t("Drop files here or click to choose")}
                 </span>
                 {(accept || maxSize) && (
                   <span
                     className={merge("text-default-600", classNames?.description)}
                     style={styles?.description}
                   >
-                    {[accept, maxSize && `up to ${Math.round(maxSize / 1048576) || "<1"} MB`]
+                    {[accept, maxSize && t("up to {1} MB", Math.round(maxSize / 1048576) || "<1")]
                       .filter(Boolean)
                       .join(" · ")}
                   </span>

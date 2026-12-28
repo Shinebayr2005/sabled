@@ -4,6 +4,7 @@ import React, { forwardRef } from "react";
 import { cx, merge } from "../../utils/cx";
 import { usePresence } from "../../hooks/usePresence";
 import Spinner from "../spinner/Spinner";
+import { t, useWords } from "../../utils/locale";
 
 export interface LoadingOverlayProps extends React.HTMLAttributes<HTMLDivElement> {
   classNames?: Partial<Record<"base" | "label", string>>;
@@ -33,7 +34,7 @@ const LoadingOverlay = forwardRef<HTMLDivElement, LoadingOverlayProps>(
       classNames,
       styles,
       visible,
-      label = "Loading",
+      label = t("Loading"),
       showLabel = false,
       blur = true,
       fixed = false,
@@ -45,6 +46,7 @@ const LoadingOverlay = forwardRef<HTMLDivElement, LoadingOverlayProps>(
     },
     ref,
   ) => {
+    useWords();
     const p = usePresence(visible, 150);
     if (!p.mounted) return null;
     return (

@@ -10,6 +10,7 @@ import React, {
   useState,
 } from "react";
 import { cx, merge } from "../../utils/cx";
+import { t, useWords } from "../../utils/locale";
 
 type Point = [number, number];
 
@@ -89,16 +90,17 @@ const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
       lineWidth = 2.5,
       penColor,
       background,
-      placeholder = "Sign here",
+      placeholder = t("Sign here"),
       showControls = true,
       allowTyping = true,
       disabled = false,
-      label = "Signature",
+      label = t("Signature"),
       className,
       ...props
     },
     ref,
   ) => {
+    useWords();
     const id = useId();
     const canvas = useRef<HTMLCanvasElement>(null);
     const strokes = useRef<Point[][]>([]);
@@ -249,7 +251,7 @@ const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
           <canvas
             ref={canvas}
             role="img"
-            aria-label={empty ? `${label}, empty` : `${label}, signed`}
+            aria-label={`${label}, ${empty ? t("empty") : t("signed")}`}
             onPointerDown={down}
             className={merge(
               cx("block w-full touch-none", disabled ? "cursor-not-allowed" : "cursor-crosshair"),
@@ -282,7 +284,7 @@ const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
               className={merge("text-default-700", classNames?.caption)}
               style={styles?.caption}
             >
-              Type your full name
+              {t("Type your full name")}
             </span>
             <input
               id={`${id}-typed`}
@@ -317,7 +319,7 @@ const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
                 aria-expanded={typing}
                 onClick={() => setTyping((t) => !t)}
               >
-                {typing ? "Draw instead" : "Type instead"}
+                {typing ? t("Draw instead") : t("Type instead")}
               </button>
             )}
             <button
@@ -334,7 +336,7 @@ const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
                 changed();
               }}
             >
-              Undo
+              {t("Undo")}
             </button>
             <button
               type="button"
@@ -343,7 +345,7 @@ const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(
               disabled={disabled || empty}
               onClick={clear}
             >
-              Clear
+              {t("Clear")}
             </button>
           </div>
         )}

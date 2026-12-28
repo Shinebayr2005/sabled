@@ -3,6 +3,7 @@ import "./styles.css";
 import React, { forwardRef, useEffect, useState } from "react";
 import { cx, merge } from "../../utils/cx";
 import { useLatest } from "../../hooks/useLatest";
+import { t, useWords } from "../../utils/locale";
 
 export interface AnchorItem {
   /** "#section-id" */
@@ -46,12 +47,13 @@ const Anchor = forwardRef<HTMLElement, AnchorProps>(
       active: activeProp,
       onActiveChange,
       color = "primary",
-      "aria-label": ariaLabel = "On this page",
+      "aria-label": ariaLabel = t("On this page"),
       className,
       ...props
     },
     ref,
   ) => {
+    useWords();
     const [inner, setInner] = useState<string>("");
     const active = activeProp ?? inner;
     const notify = useLatest(onActiveChange);

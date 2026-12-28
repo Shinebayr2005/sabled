@@ -7,6 +7,7 @@ import "./styles.css";
 import React, { useState } from "react";
 import { ChartTable } from "../../utils/chart";
 import type { PlotOptions } from "./shared";
+import { t, useWords } from "../../utils/locale";
 export interface ChartOptions extends PlotOptions {
   classNames?: Partial<Record<"base" | "plot" | "svg" | "series" | "tooltip" | "row", string>>;
   styles?: Partial<
@@ -45,12 +46,13 @@ export function Frame({
   columns?: number;
   viewHeight?: number;
 }) {
+  useWords();
   const { classNames, styles } = options;
   const [focus, set] = useState(-1);
   const {
     loading,
     error,
-    emptyContent = "No data",
+    emptyContent = t("No data"),
     interactive = true,
     animate = true,
     "aria-label": label,

@@ -6,6 +6,7 @@ import { cx, merge } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import { useClipboard } from "../../hooks/useClipboard";
 import type { SbSize } from "../../utils/props";
+import { t, useWords } from "../../utils/locale";
 
 export interface CopyButtonProps extends Omit<
   React.ButtonHTMLAttributes<HTMLButtonElement>,
@@ -50,8 +51,8 @@ const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(
       size = "md",
       variant = "ghost",
       showLabel = false,
-      label = "Copy",
-      copiedLabel = "Copied",
+      label = t("Copy"),
+      copiedLabel = t("Copied"),
       timeout = 1500,
       onCopy,
       className,
@@ -62,6 +63,7 @@ const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(
     },
     ref,
   ) => {
+    useWords();
     const { copy, copied } = useClipboard({ timeout });
     const [box, padded, icon] = sizes[size];
     return (

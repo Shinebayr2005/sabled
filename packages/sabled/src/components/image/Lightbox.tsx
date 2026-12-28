@@ -7,6 +7,7 @@ import { useFocusTrap } from "../../hooks/useFocusTrap";
 import { usePresence } from "../../hooks/usePresence";
 import { useControllable } from "../../hooks/useControllable";
 import { lockScroll, unlockScroll } from "../../utils/scrollLock";
+import { t, useWords } from "../../utils/locale";
 
 export interface LightboxImage {
   src: string;
@@ -78,6 +79,7 @@ export function Lightbox({
   loop = true,
   className,
 }: LightboxProps) {
+  useWords();
   const [raw, setI] = useControllable(index, defaultIndex, onIndexChange);
   const [zoom, setZoom] = useState(1);
   const [rot, setRot] = useState(0);
@@ -111,7 +113,7 @@ export function Lightbox({
         ref={box}
         role="dialog"
         aria-modal="true"
-        aria-label={img.alt ? `Image viewer: ${img.alt}` : "Image viewer"}
+        aria-label={img.alt ? t("Image viewer: {1}", img.alt) : t("Image viewer")}
         tabIndex={-1}
         data-state={presence.state}
         onKeyDown={(e) => {
@@ -156,7 +158,7 @@ export function Lightbox({
           >
             <button
               type="button"
-              aria-label="Zoom out"
+              aria-label={t("Zoom out")}
               disabled={zoom <= 1}
               onClick={() => setZoom((z) => Math.max(1, z - 0.5))}
               className={merge(cx(tool), classNames?.tool)}
@@ -166,7 +168,7 @@ export function Lightbox({
             </button>
             <button
               type="button"
-              aria-label="Zoom in"
+              aria-label={t("Zoom in")}
               disabled={zoom >= 4}
               onClick={() => setZoom((z) => Math.min(4, z + 0.5))}
               className={merge(cx(tool), classNames?.tool)}
@@ -176,7 +178,7 @@ export function Lightbox({
             </button>
             <button
               type="button"
-              aria-label="Rotate"
+              aria-label={t("Rotate")}
               onClick={() => setRot((r) => r + 90)}
               className={merge(cx(tool), classNames?.tool)}
               style={styles?.tool}
@@ -198,7 +200,7 @@ export function Lightbox({
             </button>
             <button
               type="button"
-              aria-label="Close"
+              aria-label={t("Close")}
               data-autofocus
               onClick={() => onOpenChange(false)}
               className={merge(cx(tool), classNames?.tool)}
@@ -232,7 +234,7 @@ export function Lightbox({
             <>
               <button
                 type="button"
-                aria-label="Previous image"
+                aria-label={t("Previous image")}
                 disabled={!loop && i === 0}
                 onClick={() => go(-1)}
                 className={merge(
@@ -245,7 +247,7 @@ export function Lightbox({
               </button>
               <button
                 type="button"
-                aria-label="Next image"
+                aria-label={t("Next image")}
                 disabled={!loop && i === n - 1}
                 onClick={() => go(1)}
                 className={merge(

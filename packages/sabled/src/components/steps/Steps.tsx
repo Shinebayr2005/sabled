@@ -3,6 +3,7 @@ import "./styles.css";
 import React, { forwardRef } from "react";
 import { cx, merge } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
+import { t, useWords } from "../../utils/locale";
 
 export type StepStatus = "wait" | "process" | "finish" | "error";
 
@@ -79,13 +80,14 @@ const Steps = forwardRef<HTMLElement, StepsProps>(function Steps(
     status = "process",
     orientation,
     size = "md",
-    "aria-label": ariaLabel = "Progress",
+    "aria-label": ariaLabel = t("Progress"),
     className,
     classNames,
     styles,
   },
   ref,
 ) {
+  useWords();
   const [current, setCurrent] = useControllable(currentProp, defaultCurrent, onChange);
   const vertical = orientation === "vertical";
   const dot = size === "sm" ? "size-6 text-tiny" : "size-8 text-small";

@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useRef } from "react";
 import { cx, merge } from "../../utils/cx";
 import { stepOf } from "../../utils/finite";
+import { t, useWords, type LocaleWord } from "../../utils/locale";
 
 export interface TimeValue {
   hours: number;
@@ -106,9 +107,10 @@ export function TimePanel({
   hour12 = false,
   minuteStep: stepProp = 1,
   isTimeUnavailable,
-  translate = (text) => text,
+  translate = (text) => t(text as LocaleWord),
   className,
 }: TimePanelProps) {
+  useWords();
   const minuteStep = Math.ceil(stepOf(stepProp));
   const t = value ?? { hours: 0, minutes: 0, seconds: 0 };
   const set = (patch: Partial<TimeValue>) => onChange({ ...t, ...patch });

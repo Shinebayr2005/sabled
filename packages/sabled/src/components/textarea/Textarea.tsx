@@ -17,6 +17,7 @@ import React, {
 import { useFieldError } from "../form/context";
 import { useNativeInvalid } from "../../utils/nativeInvalid";
 import { fieldClasses } from "../../utils/fieldStyles";
+import { t, useWords } from "../../utils/locale";
 
 export type TextareaVariant = "filled" | "faded" | "outlined" | "underlined" | "borderless";
 export type TextareaSize = "sm" | "md" | "lg";
@@ -97,6 +98,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     },
     ref,
   ) => {
+    useWords();
     // inside a <Form>, the form can mark this field invalid by its name
     const innerRef = useRef<HTMLTextAreaElement>(null);
     const native = useNativeInvalid(innerRef);
@@ -274,7 +276,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           {showClear && (
             <button
               type="button"
-              aria-label="Clear"
+              aria-label={t("Clear")}
               onClick={clear}
               className={merge(
                 "sb sb-touch absolute end-2 top-2 inline-flex h-6 w-6 items-center justify-center rounded-full text-default-500 hover:bg-default-100 hover:text-default-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary",

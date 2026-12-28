@@ -1,5 +1,11 @@
 # sabled
 
+## 0.9.49
+
+### Patch Changes
+
+- Every built-in text in your language, with one call. `setLocale(mn)` puts the names of icon buttons, empty and error states, the texts of Upload, Transfer, Pagination, charts and the rest, form messages, and dates and numbers in Mongolian; `mn` comes from the new `sabled/locales` entry. Another language is an object of its own texts, listed by the `Locale` type; what it leaves out stays English. Texts change on the page at once, no provider is needed, and a `locale` or label prop on a component still wins. Without `setLocale` nothing changes.
+
 ## 0.9.48
 
 ### Patch Changes

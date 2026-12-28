@@ -3,6 +3,7 @@ import "./styles.css";
 import React, { forwardRef, useCallback, useRef, useState } from "react";
 import { cx, merge } from "../../utils/cx";
 import { finite } from "../../utils/finite";
+import { t, useWords } from "../../utils/locale";
 
 export type SplitterSlot = "base" | "panel" | "handle";
 
@@ -58,6 +59,7 @@ const Splitter = forwardRef<HTMLDivElement, SplitterProps>(
     },
     ref,
   ) => {
+    useWords();
     const panels = React.Children.toArray(children).filter(
       React.isValidElement,
     ) as React.ReactElement<SplitterPanelProps>[];
@@ -194,7 +196,7 @@ const Splitter = forwardRef<HTMLDivElement, SplitterProps>(
                   aria-valuenow={Math.round(sizes[i])}
                   aria-valuemin={limits[i].min}
                   aria-valuemax={limits[i].max}
-                  aria-label={`Resize panel ${i + 1}`}
+                  aria-label={t("Resize panel {1}", i + 1)}
                   aria-disabled={disabled || undefined}
                   data-dragging={dragging === i || undefined}
                   onPointerDown={startDrag(i)}

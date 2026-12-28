@@ -4,6 +4,7 @@ import "./styles.css";
 import React, { useState, useEffect, useId, useRef } from "react";
 import Button, { ButtonColor, ButtonVariant } from "../button/Button";
 import { topTrap, useFocusTrap } from "../../hooks/useFocusTrap";
+import { t, useWords } from "../../utils/locale";
 
 /** Inner parts of the confirm dialog that `classNames` can style. */
 export type ConfirmSlot =
@@ -48,8 +49,8 @@ const Confirm: React.FC<ConfirmProps> = ({
   content,
   onConfirm,
   onCancel,
-  confirmText = "Confirm",
-  cancelText = "Cancel",
+  confirmText = t("Confirm"),
+  cancelText = t("Cancel"),
   confirmColor = "primary",
   confirmVariant = "solid",
   cancelColor = "default",
@@ -67,6 +68,7 @@ const Confirm: React.FC<ConfirmProps> = ({
   showCancel = true,
   afterClose,
 }) => {
+  useWords();
   const [visible, setVisible] = useState(false);
   const [loading, setLoading] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -244,7 +246,7 @@ const Confirm: React.FC<ConfirmProps> = ({
         {closable && (
           <button
             type="button"
-            aria-label="Close"
+            aria-label={t("Close")}
             onClick={() => cancel()}
             className={merge(
               "sb absolute top-4 end-4 text-default-400 hover:text-default-600 text-xl leading-none",

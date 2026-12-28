@@ -6,6 +6,7 @@ import { Input } from "../input";
 import { Button } from "../button";
 import { Chip } from "../chip";
 import type { ColumnLayout, DataFilters } from "../data-table";
+import { t, useWords } from "../../utils/locale";
 export interface TableView {
   filters: DataFilters;
   layout?: ColumnLayout;
@@ -29,10 +30,11 @@ export function SavedViews({
   current,
   onApply,
   onChange,
-  label = "View name",
-  saveLabel = "Save view",
+  label = t("View name"),
+  saveLabel = t("Save view"),
   className,
 }: SavedViewsProps) {
+  useWords();
   const [name, setName] = useState("");
   const key = name.trim();
   return (

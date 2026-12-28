@@ -12,6 +12,7 @@ import React, {
 } from "react";
 import { cx, merge } from "../../utils/cx";
 import { Lightbox, type LightboxImage } from "./Lightbox";
+import { t, useWords } from "../../utils/locale";
 
 export interface ImageProps extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, "placeholder"> {
   classNames?: Partial<Record<"fallback" | "image" | "base" | "overlay" | "trigger", string>>;
@@ -91,6 +92,7 @@ const Image = forwardRef<HTMLImageElement, ImageProps>(
     },
     ref,
   ) => {
+    useWords();
     const [state, setState] = useState<"loading" | "loaded" | "error">("loading");
     const [seen, setSeen] = useState(src);
     if (seen !== src) {
@@ -198,7 +200,7 @@ const Image = forwardRef<HTMLImageElement, ImageProps>(
         ) : canPreview ? (
           <button
             type="button"
-            aria-label={alt ? `Open ${alt}` : "Open image"}
+            aria-label={alt ? t("Open {1}", alt) : t("Open image")}
             aria-haspopup="dialog"
             onClick={() => (group ? group.open(id) : setOpen(true))}
             className={merge(

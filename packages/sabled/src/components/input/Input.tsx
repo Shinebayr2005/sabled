@@ -10,6 +10,7 @@ import { useFieldError } from "../form/context";
 import { useNativeInvalid } from "../../utils/nativeInvalid";
 import { fieldClasses } from "../../utils/fieldStyles";
 import { useAdornmentPadding } from "../../hooks/useAdornmentPadding";
+import { t, useWords } from "../../utils/locale";
 
 export type InputVariant = "filled" | "faded" | "outlined" | "underlined" | "borderless";
 export type InputSize = "sm" | "md" | "lg";
@@ -95,6 +96,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     },
     ref,
   ) => {
+    useWords();
     // inside a <Form>, the form can mark this field invalid by its name
     const inputRef = useRef<HTMLInputElement>(null);
     const native = useNativeInvalid(inputRef);
@@ -299,7 +301,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
               {canClear && (
                 <button
                   type="button"
-                  aria-label="Clear"
+                  aria-label={t("Clear")}
                   onClick={handleClear}
                   className={merge(
                     `${action} ${sizeClasses[size].content}`,
@@ -323,7 +325,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
               {passwordToggle && (
                 <button
                   type="button"
-                  aria-label={revealed ? "Hide password" : "Show password"}
+                  aria-label={revealed ? t("Hide password") : t("Show password")}
                   aria-pressed={revealed}
                   aria-controls={inputId}
                   onClick={() => setRevealed((r) => !r)}

@@ -5,6 +5,7 @@ import Table, { type TableProps, type SortDescriptor } from "../table/Table";
 import Pagination, { type PaginationProps } from "../pagination/Pagination";
 import Input from "../input/Input";
 import Button from "../button/Button";
+import { t, useWords } from "../../utils/locale";
 
 export type DataFilters = Record<string, string | number | boolean>;
 export interface DataQuery {
@@ -75,9 +76,9 @@ export default function DataTable<T extends object>({
   pageSize = 10,
   filters,
   debounceMs = 250,
-  searchLabel = "Search",
-  errorLabel = "Could not load data",
-  retryLabel = "Retry",
+  searchLabel = t("Search"),
+  errorLabel = t("Could not load data"),
+  retryLabel = t("Retry"),
   paginationProps,
   defaultSortDescriptor = null,
   columnLayout,
@@ -92,6 +93,7 @@ export default function DataTable<T extends object>({
   columns,
   ...table
 }: DataTableProps<T>) {
+  useWords();
   const [layout, update] = useControllable(columnLayout, defaultColumnLayout, onColumnLayoutChange);
   const [selected, select] = useControllable(selectedKeys, defaultSelectedKeys, onSelectionChange);
   // A stable array lets Table skip rows whose data did not change.

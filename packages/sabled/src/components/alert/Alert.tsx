@@ -3,6 +3,7 @@ import "./styles.css";
 import React, { forwardRef, useState } from "react";
 import { cx, merge } from "../../utils/cx";
 import type { SbColor } from "../../utils/props";
+import { t, useWords } from "../../utils/locale";
 
 export type AlertColor = SbColor;
 export type AlertVariant = "flat" | "solid" | "outlined";
@@ -130,7 +131,7 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
       closable: isClosable = false,
       onClose,
       visible: isVisible,
-      closeLabel = "Close",
+      closeLabel = t("Close"),
       className,
       classNames,
       styles,
@@ -139,6 +140,7 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
     },
     ref,
   ) => {
+    useWords();
     const [open, setOpen] = useState(true);
     if (!(isVisible ?? open)) return null;
 

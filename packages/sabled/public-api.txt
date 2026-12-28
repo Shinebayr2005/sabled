@@ -1676,7 +1676,7 @@ ScatterChart.series: readonly { name: string; color?: ChartColor | undefined; po
 ScatterChart.styles?: Partial<Record<"base" | "row" | "tooltip" | "svg" | "plot" | "series", CSSProperties>>
 ScatterChart.zoomable?: boolean
 Scheduler.className?: string
-Scheduler.classNames?: Partial<Record<"base" | "grid" | "header" | "event", string>>
+Scheduler.classNames?: Partial<Record<"base" | "grid" | "event" | "header", string>>
 Scheduler.date: Date
 Scheduler.emptyContent?: ReactNode = No events
 Scheduler.events: readonly ScheduleEvent[]
@@ -1684,7 +1684,7 @@ Scheduler.labels?: Partial<Record<"next" | "previous" | "today", string>>
 Scheduler.locale?: string = en
 Scheduler.onDateChange: (date: Date) => void
 Scheduler.onEventClick?: (event: ScheduleEvent) => void
-Scheduler.styles?: Partial<Record<"base" | "grid" | "header" | "event", CSSProperties>>
+Scheduler.styles?: Partial<Record<"base" | "grid" | "event" | "header", CSSProperties>>
 ScrollArea.aria-label?: string
 ScrollArea.classNames?: Partial<Record<ScrollAreaSlot, string>>
 ScrollArea.fade?: boolean = true
@@ -2262,7 +2262,7 @@ Tree.selectedKeys?: string[]
 Tree.selectionMode?: "single" | "multiple" | "none" = "single"
 Tree.styles?: Partial<Record<TreeSlot, CSSProperties>>
 TreeSelect.className?: string
-TreeSelect.classNames?: Partial<Record<"base" | "trigger" | "search" | "tree" | "label" | "input" | "wrapper" | "helper" | "panel" | "empty", string>>
+TreeSelect.classNames?: Partial<Record<"base" | "trigger" | "search" | "tree" | "empty" | "label" | "input" | "wrapper" | "helper" | "panel", string>>
 TreeSelect.clearable?: boolean
 TreeSelect.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
 TreeSelect.data: TreeNode[]
@@ -2288,7 +2288,7 @@ TreeSelect.required?: boolean
 TreeSelect.searchable?: boolean
 TreeSelect.selectableParents?: boolean
 TreeSelect.size?: "sm" | "md" | "lg"
-TreeSelect.styles?: Partial<Record<"base" | "trigger" | "search" | "tree" | "label" | "input" | "wrapper" | "helper" | "panel" | "empty", CSSProperties>>
+TreeSelect.styles?: Partial<Record<"base" | "trigger" | "search" | "tree" | "empty" | "label" | "input" | "wrapper" | "helper" | "panel", CSSProperties>>
 TreeSelect.value?: null | string | string[]
 TreeSelect.variant?: "outlined" | "faded" | "filled" | "underlined" | "borderless"
 Truncate.classNames?: Partial<Record<"base" | "tooltip" | "text" | "suffix", string>>
@@ -2405,6 +2405,7 @@ call rangePresets.lastDays(n: number, label?: string): DateRangePreset
 call rangePresets.lastMonth(label?: string): DateRangePreset
 call rangePresets.thisMonth(label?: string): DateRangePreset
 call resetTheme(target?: HTMLElement): void
+call setLocale(locale?: Locale): void
 call setTheme(options: ThemeOptions): void
 call sortFiles(files: File[], o: Pick<DropzoneProps, "accept" | "maxSize" | "maxFiles" | "multiple">): { ok: File[]; bad: FileRejection[]; }
 call themeVariables(options: Omit<ThemeOptions, "target">): Record<string, string>
@@ -2738,6 +2739,7 @@ export interface ListItemProps extends React.LiHTMLAttributes<HTMLLIElement> { c
 export interface ListOption { value: string; label: string; description?: string; icon?: React.ReactNode; disabled?: boolean; group?: string; }
 export interface ListProps extends React.HTMLAttributes<HTMLUListElement | HTMLOListElement> { ordered?: boolean; marker?: "disc" | "circle" | "square" | "decimal" | "alpha" | "roman" | "none"; icon?: React.ReactNode; spacing?: Space; start?: number; }
 export interface LoadingOverlayProps extends React.HTMLAttributes<HTMLDivElement> { classNames?: Partial<Record<"base" | "label", string>>; styles?: Partial<Record<"base" | "label", React.CSSProperties>>; visible: boolean; label?: string; showLabel?: boolean; blur?: boolean; fixed?: boolean; loader?: React.ReactNode; zIndex?: number; }
+export interface Locale { code: string; words?: Partial<Record<LocaleWord, string>>; }
 export interface MarkProps extends Omit<React.HTMLAttributes<HTMLElement>, "color"> { color?: SbColor; }
 export interface MarqueeProps extends React.HTMLAttributes<HTMLDivElement> { classNames?: Partial<Record<"base" | "track", string>>; styles?: Partial<Record<"base" | "track", React.CSSProperties>>; children: React.ReactNode; duration?: number; reverse?: boolean; vertical?: boolean; pauseOnHover?: boolean; fade?: boolean; gap?: string; repeat?: number; }
 export interface MasonryProps extends React.HTMLAttributes<HTMLDivElement> { children: React.ReactNode; columns?: number | Record<number, number>; gap?: number; }
@@ -2850,6 +2852,7 @@ export notification
 export paginationRange
 export rangePresets
 export resetTheme
+export setLocale
 export setTheme
 export sortFiles
 export themeVariables
@@ -2935,6 +2938,7 @@ export type InputRadius = "none" | "sm" | "md" | "lg" | "full";
 export type InputSize = "sm" | "md" | "lg";
 export type InputSlot = | "base" | "label" | "inputWrapper" | "input" | "startContent" | "endContent" | "clearButton" | "passwordToggle" | "helper" | "counter";
 export type InputVariant = "filled" | "faded" | "outlined" | "underlined" | "borderless";
+export type LocaleWord = keyof (typeof mn)["words"];
 export type MenuEntry = MenuItem | MenuGroup | { type: "divider"; key?: string };
 export type MessageSlot = "base" | "icon" | "title" | "description" | "action" | "closeButton";
 export type ModalSlot = "backdrop" | "base" | "header" | "title" | "closeButton" | "body" | "footer";

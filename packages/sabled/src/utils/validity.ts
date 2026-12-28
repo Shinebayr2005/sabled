@@ -1,4 +1,5 @@
-/**
+import { isMongolian } from "./isMongolian";
+import { pageLocale, t } from "./locale"; /**
  * Built-in validation, said the sabled way: a clear message under the field
  * instead of the browser's bubble, and a short shake on the field's box.
  */
@@ -43,6 +44,11 @@ const lowerFirst = (s: string) => (/^.[a-z]/.test(s) ? s[0].toLowerCase() + s.sl
 
 /** "mn", "en" or null (any other language: the browser's own message, already localized). */
 function languageOf(el: Element) {
+  const page = pageLocale();
+  if (isMongolian(page)) return "mn";
+  // another language: its own words if it brings them, else the browser's message
+  if (page)
+    return /^en/i.test(page) || t("Fill in this field") !== "Fill in this field" ? "en" : null;
   const lang = (
     el.closest("[lang]")?.getAttribute("lang") ||
     (typeof navigator === "undefined" ? "" : navigator.language) ||
@@ -87,11 +93,11 @@ export function validityMessage(el: Element): string {
       return label
         ? mn
           ? `“${label}” сонголтыг чагтална уу`
-          : `Check “${label}” to continue`
+          : t("Check “{1}” to continue", label)
         : mn
           ? "Энэ сонголтыг чагтална уу"
-          : "Check this box to continue";
-    if (type === "file") return mn ? "Файл сонгоно уу" : "Choose a file";
+          : t("Check this box to continue");
+    if (type === "file") return mn ? "Файл сонгоно уу" : t("Choose a file");
     // a custom picker (select, date, time…) is chosen from, not typed into
     const root = isStandIn(el) ? fieldRoot(el) : null;
     const choose =
@@ -102,68 +108,68 @@ export function validityMessage(el: Element): string {
       return choose
         ? mn
           ? "Нэгийг сонгоно уу"
-          : "Choose an option"
+          : t("Choose an option")
         : mn
           ? "Энэ талбарыг бөглөнө үү"
-          : "Fill in this field";
+          : t("Fill in this field");
     if (mn) return `${label} ${choose ? "сонгоно" : "оруулна"} уу`;
-    return `${choose ? "Choose" : "Enter"} ${lowerFirst(label)}`;
+    return t(choose ? "Choose {1}" : "Enter {1}", lowerFirst(label));
   }
   if (v.typeMismatch) {
     if (type === "email") {
       const example = mn ? "жишээ: name@example.com" : "e.g. name@example.com";
       if (!value.includes("@"))
-        return mn ? `“@” тэмдэг дутуу байна (${example})` : `Add an “@” (${example})`;
+        return mn ? `“@” тэмдэг дутуу байна (${example})` : t("Add an “@” ({1})", example);
       return mn
         ? `Зөв и-мэйл хаяг оруулна уу (${example})`
-        : `Enter a valid email address (${example})`;
+        : t("Enter a valid email address ({1})", example);
     }
     if (type === "url")
       return mn
         ? "Зөв холбоос оруулна уу (жишээ: https://example.com)"
-        : "Enter a valid URL (e.g. https://example.com)";
+        : t("Enter a valid URL (e.g. https://example.com)");
   }
   if (v.badInput) {
-    if (type === "number") return mn ? "Тоо оруулна уу" : "Enter a number";
-    if (DATE_TYPES.test(type)) return mn ? "Огноог бүрэн оруулна уу" : "Enter a complete date";
+    if (type === "number") return mn ? "Тоо оруулна уу" : t("Enter a number");
+    if (DATE_TYPES.test(type)) return mn ? "Огноог бүрэн оруулна уу" : t("Enter a complete date");
   }
   if (v.tooShort)
     return mn
       ? `Дор хаяж ${input.minLength} тэмдэгт байх ёстой (одоо ${length})`
-      : `Use at least ${input.minLength} characters (now ${length})`;
+      : t("Use at least {1} characters (now {2})", input.minLength, length);
   if (v.tooLong)
     return mn
       ? `Хамгийн ихдээ ${input.maxLength} тэмдэгт байна (одоо ${length})`
-      : `Use at most ${input.maxLength} characters (now ${length})`;
+      : t("Use at most {1} characters (now {2})", input.maxLength, length);
   if (v.rangeUnderflow)
     return DATE_TYPES.test(type)
       ? mn
         ? `Хамгийн эрт нь ${input.min}`
-        : `Choose ${input.min} or later`
+        : t("Choose {1} or later", input.min)
       : mn
         ? `Хамгийн багадаа ${input.min} байна`
-        : `Must be ${input.min} or more`;
+        : t("Must be {1} or more", input.min);
   if (v.rangeOverflow)
     return DATE_TYPES.test(type)
       ? mn
         ? `Хамгийн хожуу нь ${input.max}`
-        : `Choose ${input.max} or earlier`
+        : t("Choose {1} or earlier", input.max)
       : mn
         ? `Хамгийн ихдээ ${input.max} байна`
-        : `Must be ${input.max} or less`;
+        : t("Must be {1} or less", input.max);
   if (v.stepMismatch) {
     const near = DATE_TYPES.test(type) ? null : nearestSteps(input);
     if (near)
       return mn
         ? `Зөв утга оруулна уу, жишээ нь ${near[0]} эсвэл ${near[1]}`
-        : `Enter a valid value, such as ${near[0]} or ${near[1]}`;
-    return mn ? "Зөв утга оруулна уу" : "Enter a valid value";
+        : t("Enter a valid value, such as {1} or {2}", near[0], near[1]);
+    return mn ? "Зөв утга оруулна уу" : t("Enter a valid value");
   }
   if (v.patternMismatch) {
     // `title` describes the pattern, as in plain HTML
     const hint = el.getAttribute("title");
-    if (hint) return mn ? `Шаардлагатай хэлбэр: ${hint}` : `Use the format: ${hint}`;
-    return mn ? "Хэлбэр нь таарахгүй байна" : "Use the requested format";
+    if (hint) return mn ? `Шаардлагатай хэлбэр: ${hint}` : t("Use the format: {1}", hint);
+    return mn ? "Хэлбэр нь таарахгүй байна" : t("Use the requested format");
   }
   return control.validationMessage;
 }

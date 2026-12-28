@@ -89,6 +89,7 @@ const pageTitles: Record<string, string> = {
   installation: "Суулгах",
   theming: "Theme тохируулах",
   "bundle-size": "Багцын хэмжээ",
+  languages: "Хэл солих",
   blocks: "Бэлэн загварууд",
   integrations: "Холболтууд",
   migration: "Шилжих заавар",
@@ -258,6 +259,8 @@ const pageDescriptions: Record<string, string> = {
     "Sabled UI санг суулгаад React төсөлдөө товч нэмж туршаарай. CSS файл тусад нь оруулах шаардлагагүй.",
   theming:
     "Өнгө, булангийн дугуйралт, цайвар болон бараан горимыг шууд туршиж, тохиргоогоо хуулж аваарай.",
+  languages:
+    "Sabled UI-ийн бүх дотоод текст, огноо, тоог нэг дуудлагаар монгол эсвэл өөр хэл рүү шилжүүлэх.",
   "bundle-size":
     "Sabled UI-ийн компонент бүрийн Brotli-гийн дараах хэмжээ, JS ба CSS тусдаа, commit бүрийн шалгадаг төсөвтэй нь.",
   button:
@@ -602,6 +605,9 @@ const headings: Record<string, string> = {
   "Run it yourself": "Өөрөө ажиллуулах",
   Theme: "Theme",
   Theming: "Theme тохируулах",
+  Languages: "Хэл",
+  Mongolian: "Монгол",
+  "Another language": "Өөр хэл",
   Behaviour: "Ажиллагаа",
   "Still stuck": "Шийдэгдээгүй бол",
   Forms: "Форм",

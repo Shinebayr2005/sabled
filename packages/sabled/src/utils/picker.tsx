@@ -13,6 +13,7 @@ import { FloatingPanel } from "./FloatingPanel";
 import { FormValue } from "./FormValue";
 import { useLatest } from "../hooks/useLatest";
 import type { FloatingPlacement } from "../hooks/useFloating";
+import { t, useWords } from "./locale";
 
 export interface PickerFieldProps extends FieldBaseProps {
   open: boolean;
@@ -53,7 +54,7 @@ export function PickerField({
   open,
   onOpenChange,
   display,
-  placeholder = "Select…",
+  placeholder = t("Select…"),
   onClear,
   hasValue = false,
   popup = "dialog",
@@ -63,7 +64,7 @@ export function PickerField({
   initialFocus,
   panelClassName,
   panelLabel,
-  clearLabel = "Clear",
+  clearLabel = t("Clear"),
   label,
   description,
   errorMessage,
@@ -84,6 +85,7 @@ export function PickerField({
   styles,
   children,
 }: PickerFieldProps) {
+  useWords();
   const auto = useId();
   const id = idProp ?? auto;
   const box = useRef<HTMLDivElement>(null);

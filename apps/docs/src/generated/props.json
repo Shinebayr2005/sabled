@@ -11019,7 +11019,7 @@
     },
     {
       "name": "classNames",
-      "type": "Partial<Record<\"base\" | \"grid\" | \"header\" | \"event\", string>>",
+      "type": "Partial<Record<\"base\" | \"grid\" | \"event\" | \"header\", string>>",
       "required": false,
       "description": ""
     },
@@ -11051,7 +11051,7 @@
     },
     {
       "name": "styles",
-      "type": "Partial<Record<\"base\" | \"grid\" | \"header\" | \"event\", CSSProperties>>",
+      "type": "Partial<Record<\"base\" | \"grid\" | \"event\" | \"header\", CSSProperties>>",
       "required": false,
       "description": ""
     }
@@ -14035,7 +14035,7 @@
     {
       "name": "translate",
       "type": "(text: string) => string",
-      "default": "(text) => text",
+      "default": "(text) => t(text as LocaleWord)",
       "required": false,
       "description": "Translates the column names."
     },
@@ -14916,7 +14916,7 @@
     },
     {
       "name": "classNames",
-      "type": "Partial<Record<\"base\" | \"trigger\" | \"search\" | \"tree\" | \"label\" | \"input\" | \"wrapper\" | \"helper\" | \"panel\" | \"empty\", string>>",
+      "type": "Partial<Record<\"base\" | \"trigger\" | \"search\" | \"tree\" | \"empty\" | \"label\" | \"input\" | \"wrapper\" | \"helper\" | \"panel\", string>>",
       "required": false,
       "description": ""
     },
@@ -15066,7 +15066,7 @@
     },
     {
       "name": "styles",
-      "type": "Partial<Record<\"base\" | \"trigger\" | \"search\" | \"tree\" | \"label\" | \"input\" | \"wrapper\" | \"helper\" | \"panel\" | \"empty\", CSSProperties>>",
+      "type": "Partial<Record<\"base\" | \"trigger\" | \"search\" | \"tree\" | \"empty\" | \"label\" | \"input\" | \"wrapper\" | \"helper\" | \"panel\", CSSProperties>>",
       "required": false,
       "description": ""
     },

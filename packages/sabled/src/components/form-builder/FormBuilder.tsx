@@ -6,6 +6,7 @@ import { Button } from "../button";
 import { Form, type FormErrors } from "../form";
 import { Input } from "../input";
 import { Steps } from "../steps";
+import { t, useWords } from "../../utils/locale";
 export interface BuilderField {
   name: string;
   label: string;
@@ -36,6 +37,7 @@ export function FormBuilder({
   className,
   labels,
 }: FormBuilderProps) {
+  useWords();
   const [index, setIndex] = useState(0),
     [values, setValues] = useState(defaultValues),
     [errors, setErrors] = useState<FormErrors>(),
@@ -102,15 +104,15 @@ export function FormBuilder({
             }}
           />
         ))}
-        {failed && <span role="alert">{labels?.error ?? "Could not save. Try again."}</span>}
+        {failed && <span role="alert">{labels?.error ?? t("Could not save. Try again.")}</span>}
         <div className={cx("sb-business-row", classNames?.actions)} style={styles?.actions}>
           {current > 0 && (
             <Button type="button" disabled={busy} onClick={() => setIndex(current - 1)}>
-              {labels?.back ?? "Back"}
+              {labels?.back ?? t("Back")}
             </Button>
           )}
           <Button type="submit" color="primary" loading={busy}>
-            {last ? (labels?.submit ?? "Submit") : (labels?.next ?? "Next")}
+            {last ? (labels?.submit ?? t("Submit")) : (labels?.next ?? t("Next"))}
           </Button>
         </div>
       </Form>

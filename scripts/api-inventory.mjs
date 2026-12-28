@@ -3,7 +3,11 @@ import ts from "typescript";
 
 const root = "packages/sabled/";
 const pkg = JSON.parse(readFileSync(root + "package.json", "utf8"));
-const entries = { sabled: "index.ts", "sabled/hooks": "hooks/index.ts" };
+const entries = {
+  sabled: "index.ts",
+  "sabled/hooks": "hooks/index.ts",
+  "sabled/locales": "locales/index.ts",
+};
 const program = ts.createProgram(
   Object.values(entries).map((f) => root + "src/" + f),
   {
@@ -30,6 +34,7 @@ const doc = [
   "```",
 ];
 function list(title, names) {
+  if (!names.length) return;
   doc.push("", "## " + title + " (" + names.length + ")", "", "```text", ...names.sort(), "```");
 }
 for (const [name, file] of Object.entries(entries)) {

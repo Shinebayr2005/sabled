@@ -9,6 +9,7 @@ import { useDismiss } from "../../hooks/useDismiss";
 import { useFloating } from "../../hooks/useFloating";
 import { usePresence } from "../../hooks/usePresence";
 import type { DropdownItem } from "../dropdown/Dropdown";
+import { t, useWords } from "../../utils/locale";
 
 export interface ContextMenuProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
@@ -42,13 +43,14 @@ const ContextMenu = forwardRef<HTMLDivElement, ContextMenuProps>(
       onAction,
       onOpenChange,
       disabled = false,
-      menuLabel = "Context menu",
+      menuLabel = t("Context menu"),
       className,
       menuClassName,
       ...props
     },
     ref,
   ) => {
+    useWords();
     // the point stays after closing so the menu leaves from where it was
     const [at, setAt] = useState({ x: 0, y: 0 });
     const [open, setOpen] = useState(false);

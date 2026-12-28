@@ -26,6 +26,7 @@ import { usePresence } from "../../hooks/usePresence";
 import { fieldClasses } from "../../utils/fieldStyles";
 import NativeSelect, { type NativeSelectProps } from "../native-select/NativeSelect";
 import { inert } from "../../utils/inert";
+import { t, useWords } from "../../utils/locale";
 
 export interface SelectOption {
   value: string | number;
@@ -170,7 +171,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
     value,
     defaultValue,
     onChange,
-    placeholder = "Select an option...",
+    placeholder = t("Select an option..."),
     disabled: disabledProp = false,
     invalid: isInvalidProp = false,
     size: sizeProp = "md",
@@ -190,7 +191,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
     dropdownWidth = "auto",
     placement = "auto",
     renderOption,
-    noOptionsText = "No options found",
+    noOptionsText = t("No options found"),
     className = "",
     dropdownClassName = "",
     classNames,
@@ -212,6 +213,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
   },
   ref,
 ) {
+  useWords();
   const helperText = description;
   const size = toLegacySize<SbLegacySize>(sizeProp);
   const disabled = disabledProp;
@@ -320,7 +322,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
       if (selectedOption.length === 1) return selectedOption[0].label;
       if (selectedOption.length === 2)
         return `${selectedOption[0].label}, ${selectedOption[1].label}`;
-      return `${selectedOption[0].label} and ${selectedOption.length - 1} others`;
+      return t("{1} and {2} others", selectedOption[0].label, selectedOption.length - 1);
     }
     return selectedOption ? (selectedOption as SelectOption).label : "";
   }, [selectedOption, multiple, maxTagCount]);
@@ -743,7 +745,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
           {loading ? (
             <div className="flex items-center gap-2">
               <Spin />
-              <span className="truncate">Loading...</span>
+              <span className="truncate">{t("Loading...")}</span>
             </div>
           ) : searchable ? (
             <>
@@ -785,7 +787,7 @@ const CustomSelect = forwardRef<HTMLDivElement, SelectProps>(function CustomSele
               onClick={handleClear}
               className="sb sb-press sb-press-sm text-default-600 hover:text-foreground p-1 pointer-coarse:p-2! rounded hover:bg-default-100"
               tabIndex={-1}
-              aria-label="Clear selection"
+              aria-label={t("Clear selection")}
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path

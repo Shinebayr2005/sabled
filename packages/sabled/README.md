@@ -145,6 +145,17 @@ resetTheme();
 
 sabled only styles its own elements: the stylesheet does not reset your page.
 
+## Languages
+
+```tsx
+import { setLocale } from "sabled";
+import { mn } from "sabled/locales";
+
+setLocale(mn); // built-in texts, form messages, dates and numbers in Mongolian
+```
+
+For another language pass `{ code: "de", words: { "Next page": "Nächste Seite" } }`; the `Locale` type lists every text. A `locale` or label prop on a component still wins.
+
 ## Async confirm and messages
 
 ```tsx

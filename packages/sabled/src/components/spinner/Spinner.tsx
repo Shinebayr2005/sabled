@@ -2,6 +2,7 @@ import { merge } from "../../utils/cx";
 import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef, useEffect, useRef, useState } from "react";
+import { t, useWords } from "../../utils/locale";
 
 type SpinnerSize = "xs" | "sm" | "md" | "lg" | "xl";
 type SpinnerVariant = "dots" | "spinner" | "pulse" | "bars";
@@ -39,12 +40,13 @@ const Spinner = forwardRef<HTMLDivElement, SpinnerProps>(function Spinner(
     children,
     spinning = true,
     delay = 0,
-    "aria-label": ariaLabel = "Loading",
+    "aria-label": ariaLabel = t("Loading"),
     classNames,
     styles,
   },
   ref,
 ) {
+  useWords();
   // `delay`: only start showing once spinning has lasted this long.
   const [delayed, setDelayed] = useState(delay > 0);
   useEffect(() => {

@@ -2,6 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
 import { cx, merge } from "../../utils/cx";
+import { t, type LocaleWord, useWords } from "../../utils/locale";
 
 export type ResultStatus = "success" | "error" | "info" | "warning" | "404" | "403" | "500";
 
@@ -35,7 +36,7 @@ const glyph: Record<string, React.ReactNode> = {
   info: <path d="M12 11v6M12 7.5v.5" />,
   warning: <path d="M12 7v6M12 16.5v.5" />,
 };
-const code: Record<string, { title: string; text: string }> = {
+const code: Record<string, { title: LocaleWord; text: LocaleWord }> = {
   "404": {
     title: "Page not found",
     text: "The page you are looking for doesn't exist or has moved.",
@@ -64,6 +65,7 @@ const Result = forwardRef<HTMLDivElement, ResultProps>(
     },
     ref,
   ) => {
+    useWords();
     const isCode = status in code;
     return (
       <div
@@ -115,9 +117,9 @@ const Result = forwardRef<HTMLDivElement, ResultProps>(
           )}
           style={styles?.title}
         >
-          {title ?? (isCode ? code[status].title : null)}
+          {title ?? (isCode ? t(code[status].title) : null)}
         </h2>
-        {(description ?? (isCode && code[status].text)) && (
+        {(description ?? isCode) && (
           <p
             className={merge(
               "mt-2 mb-0 max-w-[min(28rem,100%)] text-default-600",
@@ -125,7 +127,7 @@ const Result = forwardRef<HTMLDivElement, ResultProps>(
             )}
             style={styles?.description}
           >
-            {description ?? code[status].text}
+            {description ?? t(code[status].text)}
           </p>
         )}
         {extra && (

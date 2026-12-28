@@ -7,6 +7,7 @@ import { finite } from "../../utils/finite";
 import { useControllable } from "../../hooks/useControllable";
 import { FormValue } from "../../utils/FormValue";
 import type { SbColor, SbSize } from "../../utils/props";
+import { t, useWords } from "../../utils/locale";
 
 export interface RatingProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
@@ -89,11 +90,12 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(
       name,
       className,
       onKeyDown,
-      "aria-label": ariaLabel = "Rating",
+      "aria-label": ariaLabel = t("Rating"),
       ...props
     },
     ref,
   ) => {
+    useWords();
     const count = finite(countProp, 5);
     const [raw, setVal] = useControllable(value, defaultValue, onValueChange);
     const val = finite(raw);
@@ -113,7 +115,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(
     const interactive = !readOnly && !disabled;
     const shown = interactive ? (hover ?? val) : val;
     const s = px[size];
-    const label = (v: number) => labels?.[Math.ceil(v) - 1] ?? `${round(v)} of ${count}`;
+    const label = (v: number) => labels?.[Math.ceil(v) - 1] ?? t("{1} of {2}", round(v), count);
     const symbol = (own: RatingProps["icon"], i: number) =>
       (typeof own === "function" ? own(i + 1) : own) ?? <Star size={s} />;
 

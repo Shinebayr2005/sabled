@@ -3,6 +3,7 @@ import "./styles.css";
 import React, { forwardRef, useEffect, useState } from "react";
 import { cx, merge } from "../../utils/cx";
 import { setTheme } from "../../theme/setTheme";
+import { t, useWords } from "../../utils/locale";
 
 export type ThemeToggleMode = "light" | "dark";
 
@@ -55,6 +56,7 @@ const ThemeToggle = forwardRef<HTMLButtonElement, ThemeToggleProps>(
     },
     ref,
   ) => {
+    useWords();
     const [inner, setInner] = useState<ThemeToggleMode>("light");
     const mode = modeProp ?? inner;
     useEffect(() => {
@@ -74,7 +76,7 @@ const ThemeToggle = forwardRef<HTMLButtonElement, ThemeToggleProps>(
       <button
         ref={ref}
         type="button"
-        aria-label={next === "dark" ? "Switch to dark mode" : "Switch to light mode"}
+        aria-label={next === "dark" ? t("Switch to dark mode") : t("Switch to light mode")}
         onClick={(e) => {
           onClick?.(e);
           if (e.defaultPrevented) return;

@@ -5,6 +5,7 @@ import { cx, merge } from "../../utils/cx";
 import { finite, stepOf } from "../../utils/finite";
 import { useControllable } from "../../hooks/useControllable";
 import { FormValue } from "../../utils/FormValue";
+import { t, useWords } from "../../utils/locale";
 
 export interface AngleSliderProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
@@ -63,13 +64,14 @@ const AngleSlider = forwardRef<HTMLDivElement, AngleSliderProps>(
       marks,
       disabled = false,
       name,
-      "aria-label": ariaLabel = "Angle",
+      "aria-label": ariaLabel = t("Angle"),
       className,
       style,
       ...props
     },
     ref,
   ) => {
+    useWords();
     const [raw, setDeg] = useControllable(value, defaultValue, onValueChange);
     const deg = finite(raw);
     const step = stepOf(stepProp);

@@ -6,6 +6,7 @@ import { cx, merge } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import { textSize, textWeight, type TextSize, type TextWeight } from "../../utils/typography";
 import type { SbColor } from "../../utils/props";
+import { t, useWords } from "../../utils/locale";
 
 export interface LinkProps extends Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "color"> {
   classNames?: Partial<Record<"base", string>>;
@@ -68,46 +69,49 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(
       ...props
     },
     ref,
-  ) => (
-    <Comp
-      ref={ref}
-      href={disabled ? undefined : href}
-      target={external ? "_blank" : target}
-      rel={external ? cx("noopener noreferrer", rel) || undefined : rel}
-      role={disabled ? "link" : undefined}
-      aria-disabled={disabled || undefined}
-      tabIndex={disabled ? -1 : undefined}
-      onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
-        if (disabled) {
-          e.preventDefault();
-          return;
-        }
-        onClick?.(e);
-      }}
-      className={merge(
-        cx(
-          "sb inline-flex max-w-full items-center gap-1 rounded-sm underline-offset-4 transition-[color,opacity] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
-          colors[color],
-          lines[underline],
-          size && textSize[size],
-          textWeight[weight],
-          disabled ? "pointer-events-none opacity-50" : "cursor-pointer hover:opacity-85",
-        ),
-        className,
-        classNames?.base,
-      )}
-      {...props}
-      style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
-    >
-      {breakable(children)}
-      {external && (
-        <>
-          {!hideExternalIcon && <Icon name="external" size={13} className="shrink-0" />}
-          <span className="sr-only"> (opens in a new tab)</span>
-        </>
-      )}
-    </Comp>
-  ),
+  ) => {
+    useWords();
+    return (
+      <Comp
+        ref={ref}
+        href={disabled ? undefined : href}
+        target={external ? "_blank" : target}
+        rel={external ? cx("noopener noreferrer", rel) || undefined : rel}
+        role={disabled ? "link" : undefined}
+        aria-disabled={disabled || undefined}
+        tabIndex={disabled ? -1 : undefined}
+        onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
+          if (disabled) {
+            e.preventDefault();
+            return;
+          }
+          onClick?.(e);
+        }}
+        className={merge(
+          cx(
+            "sb inline-flex max-w-full items-center gap-1 rounded-sm underline-offset-4 transition-[color,opacity] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+            colors[color],
+            lines[underline],
+            size && textSize[size],
+            textWeight[weight],
+            disabled ? "pointer-events-none opacity-50" : "cursor-pointer hover:opacity-85",
+          ),
+          className,
+          classNames?.base,
+        )}
+        {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
+      >
+        {breakable(children)}
+        {external && (
+          <>
+            {!hideExternalIcon && <Icon name="external" size={13} className="shrink-0" />}
+            <span className="sr-only">{` (${t("opens in a new tab")})`}</span>
+          </>
+        )}
+      </Comp>
+    );
+  },
 );
 Link.displayName = "Link";
 export default Link;

@@ -4,6 +4,7 @@ import "./styles.css";
 import React, { useState } from "react";
 import Popover, { type PopoverPlacement } from "../popover/Popover";
 import Button, { type ButtonColor } from "../button/Button";
+import { t, useWords } from "../../utils/locale";
 
 export interface PopconfirmProps {
   classNames?: Partial<
@@ -44,7 +45,7 @@ const Popconfirm: React.FC<PopconfirmProps> = ({
   onConfirm,
   onCancel,
   confirmText = "OK",
-  cancelText = "Cancel",
+  cancelText = t("Cancel"),
   confirmColor = "primary",
   showIcon = true,
   placement = "top",
@@ -52,6 +53,7 @@ const Popconfirm: React.FC<PopconfirmProps> = ({
   open: openProp,
   onOpenChange,
 }) => {
+  useWords();
   const [inner, setInner] = useState(false);
   const open = openProp ?? inner;
   const [busy, setBusy] = useState(false);
@@ -68,7 +70,7 @@ const Popconfirm: React.FC<PopconfirmProps> = ({
       placement={placement}
       disabled={disabled}
       showArrow
-      aria-label={typeof title === "string" ? title : "Confirm"}
+      aria-label={typeof title === "string" ? title : t("Confirm")}
       content={
         <div className="flex max-w-72 flex-col gap-3 p-1">
           <div className="flex gap-2.5">

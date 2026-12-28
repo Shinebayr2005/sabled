@@ -2,13 +2,14 @@ import React from "react";
 import { cx, merge } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import { useClipboard } from "../../hooks/useClipboard";
+import { t, useWords } from "../../utils/locale";
 
 /** The small copy icon button Text and CodeBlock show (internal). */
 export const InlineCopy = ({
   value,
   className,
   style,
-  label = "Copy",
+  label = t("Copy"),
   size = "sm",
 }: {
   value: () => string;
@@ -17,12 +18,13 @@ export const InlineCopy = ({
   label?: string;
   size?: "sm" | "md";
 }) => {
+  useWords();
   const { copy, copied } = useClipboard();
   return (
     <button
       type="button"
       onClick={() => copy(value())}
-      aria-label={copied ? "Copied" : label}
+      aria-label={copied ? t("Copied") : label}
       style={style}
       className={merge(
         cx(
@@ -37,7 +39,7 @@ export const InlineCopy = ({
     >
       <Icon name={copied ? "check" : "copy"} size={14} />
       <span aria-live="polite" className="sr-only">
-        {copied ? "Copied" : ""}
+        {copied ? t("Copied") : ""}
       </span>
     </button>
   );

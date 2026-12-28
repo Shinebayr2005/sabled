@@ -2,6 +2,7 @@ import React from "react";
 import { Frame, num, type ChartOptions } from "./frame";
 import { fraction, useLegend, useWindowedRange, type RangeOptions } from "./shared";
 import type { ChartColor } from "../../utils/chart";
+import { t, useWords } from "../../utils/locale";
 export interface ScatterPoint {
   x: number;
   y: number;
@@ -12,6 +13,7 @@ export interface ScatterChartProps extends ChartOptions, RangeOptions {
   legend?: boolean;
 }
 export function ScatterChart(props: ScatterChartProps) {
+  useWords();
   const { series, format = num } = props;
   const { items, key, dim } = useLegend(series, props.legend !== false);
   const sorted = items
@@ -49,7 +51,7 @@ export function ScatterChart(props: ScatterChartProps) {
       legend={key}
       controls={controls}
       indices={points.map((_, i) => first + i)}
-      head={["Series", "X", "Y"]}
+      head={[t("Series"), "X", "Y"]}
       rows={points.map((p) => [
         p.label ? p.name + " " + p.label : p.name,
         format(p.x),

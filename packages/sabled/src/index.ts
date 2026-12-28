@@ -153,6 +153,8 @@ export * from "./hooks";
 
 // Theming
 export { setTheme, resetTheme, themeVariables } from "./theme/setTheme";
+export { setLocale } from "./utils/locale";
+export type { Locale, LocaleWord } from "./utils/locale";
 export type {
   ThemeDensity,
   ThemeOptions,

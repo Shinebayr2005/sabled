@@ -9,6 +9,7 @@ import { topTrap, useFocusTrap } from "../../hooks/useFocusTrap";
 import { useLatest } from "../../hooks/useLatest";
 import { usePresence } from "../../hooks/usePresence";
 import Button from "../button/Button";
+import { t, useWords } from "../../utils/locale";
 
 export interface TourStep {
   /** What to point at: a CSS selector, a ref, or a function. Leave out for a centred step. */
@@ -115,12 +116,13 @@ function Tour({
   onFinish,
   padding = 6,
   interactive = false,
-  nextText = "Next",
-  backText = "Back",
-  finishText = "Done",
-  skipText = "Skip tour",
+  nextText = t("Next"),
+  backText = t("Back"),
+  finishText = t("Done"),
+  skipText = t("Skip tour"),
   className,
 }: TourProps) {
+  useWords();
   const id = useId();
   const [inner, setInner] = useState(defaultCurrent);
   const i = Math.min(currentProp ?? inner, steps.length - 1);

@@ -5,6 +5,7 @@ import React, { forwardRef } from "react";
 import { cx, merge } from "../../utils/cx";
 import { finite, fractionOf } from "../../utils/finite";
 import { numberFormat } from "../../utils/intl";
+import { t, useWords } from "../../utils/locale";
 
 type ProgressVariant = "solid" | "outlined" | "light" | "flat";
 type ProgressSize = "sm" | "md" | "lg";
@@ -56,6 +57,7 @@ type ProgressProps =
   (LinearProgressProps & { type?: "linear" }) | (CircularProgressProps & { type: "circular" });
 
 const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(props, ref) {
+  useWords();
   const {
     value = 0,
     minValue: minProp = 0,
@@ -99,7 +101,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(pro
   const a11y = {
     role: "progressbar",
     // JSX lets aria-* through without a declared prop, so honour one if given
-    "aria-label": (props as { "aria-label"?: string })["aria-label"] ?? label ?? "Progress",
+    "aria-label": (props as { "aria-label"?: string })["aria-label"] ?? label ?? t("Progress"),
     "aria-valuemin": minValue,
     "aria-valuemax": maxValue,
     "aria-valuenow": isIndeterminate ? undefined : clampedValue,

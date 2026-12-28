@@ -12,6 +12,7 @@ import { useFieldError } from "../form/context";
 import { PickerField } from "../../utils/picker";
 import type { FieldBaseProps } from "../../utils/field";
 import Calendar, { sameDay, startOfDay } from "../date-picker/Calendar";
+import { pageLocale, t, useWords } from "../../utils/locale";
 
 export type DateRange = { start: Date; end: Date };
 
@@ -88,14 +89,14 @@ const DAY = 86400000;
 
 /** Helpers for common presets: `rangePresets.lastDays(7)`, `rangePresets.thisMonth()`. */
 export const rangePresets = {
-  lastDays: (n: number, label = `Last ${n} days`): DateRangePreset => ({
+  lastDays: (n: number, label = t("Last {1} days", n)): DateRangePreset => ({
     label,
     value: () => {
       const end = startOfDay(new Date());
       return { start: new Date(end.getTime() - (n - 1) * DAY), end };
     },
   }),
-  thisMonth: (label = "This month"): DateRangePreset => ({
+  thisMonth: (label = t("This month")): DateRangePreset => ({
     label,
     value: () => {
       const d = new Date();
@@ -105,7 +106,7 @@ export const rangePresets = {
       };
     },
   }),
-  lastMonth: (label = "Last month"): DateRangePreset => ({
+  lastMonth: (label = t("Last month")): DateRangePreset => ({
     label,
     value: () => {
       const d = new Date();
@@ -134,7 +135,7 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
       maxValue,
       isDateUnavailable,
       maxDays,
-      locale,
+      locale = pageLocale(),
       format,
       formatOptions = { year: "numeric", month: "short", day: "numeric" },
       placeholder = "Start date – End date",
@@ -146,6 +147,7 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
     },
     ref,
   ) => {
+    useWords();
     const [val, setVal] = useControllable(value, defaultValue, onValueChange);
     const [innerOpen, setInnerOpen] = useState(false);
     const open = openProp ?? innerOpen;

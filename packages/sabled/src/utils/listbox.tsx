@@ -9,6 +9,7 @@ import { cx, merge } from "./cx";
 import { Icon } from "./icons";
 
 import { fold, type ListOption } from "./options";
+import { t, useWords } from "./locale";
 export { fold, defaultFilter, toOption, type ListOption, type ListOptionInput } from "./options";
 
 /** Wrap the first match of `q` in <mark>. */
@@ -59,7 +60,7 @@ export function OptionList({
   query = "",
   onPick,
   onHover,
-  emptyText = "No results",
+  emptyText = t("No results"),
   loading = false,
   renderOption,
   label,
@@ -68,6 +69,7 @@ export function OptionList({
   footer,
   fill = false,
 }: OptionListProps) {
+  useWords();
   const list = useRef<HTMLUListElement>(null);
   const rows = useRows(options.length, active, list);
   const hovered = useRef(-1);
@@ -107,7 +109,7 @@ export function OptionList({
             aria-hidden
             className="size-3.5 animate-spin rounded-full border-2 border-x-current border-b-current border-t-transparent"
           />
-          Loading…
+          {t("Loading…")}
         </li>
       )}
       {!loading && options.length === 0 && !footer && (

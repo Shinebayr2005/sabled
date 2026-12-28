@@ -59,7 +59,7 @@ export default [
   // ESM, one file per module: bundlers keep only the components you import,
   // and each component injects only its own CSS (plus the shared base once).
   {
-    input: ["src/index.ts", "src/hooks/index.ts"],
+    input: ["src/index.ts", "src/hooks/index.ts", "src/locales/index.ts"],
     output: {
       dir: "dist/esm",
       format: "esm",
@@ -84,6 +84,12 @@ export default [
   {
     input: "src/hooks/index.ts",
     output: { file: "dist/hooks.cjs.js", format: "cjs" },
+    plugins: plugins({ tsconfig: "./tsconfig.build.json", declaration: false, outDir: "dist" }),
+    external: externals,
+  },
+  {
+    input: "src/locales/index.ts",
+    output: { file: "dist/locales.cjs.js", format: "cjs" },
     plugins: plugins({ tsconfig: "./tsconfig.build.json", declaration: false, outDir: "dist" }),
     external: externals,
   },

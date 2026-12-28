@@ -5,6 +5,7 @@ import "../../styles/base.css";
 import "../business/styles.css";
 import React from "react";
 import { Button } from "../button";
+import { pageLocale, useWords } from "../../utils/locale";
 export interface ScheduleEvent {
   id: string;
   title: string;
@@ -32,11 +33,12 @@ export function Scheduler({
   onDateChange,
   events,
   onEventClick,
-  locale = "en",
+  locale = pageLocale() ?? "en",
   className,
   emptyContent = "No events",
   labels,
 }: SchedulerProps) {
+  useWords();
   const fmt = dateFormatter(locale, { hour: "2-digit", minute: "2-digit" });
   const start = new Date(date.getFullYear(), date.getMonth(), date.getDate());
   function shift(n: number) {

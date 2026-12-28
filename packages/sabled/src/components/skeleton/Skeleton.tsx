@@ -2,6 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
 import { cx, merge } from "../../utils/cx";
+import { t, useWords } from "../../utils/locale";
 
 export type SkeletonAnimation = "pulse" | "wave" | "none";
 export type SkeletonRadius = "none" | "sm" | "md" | "lg" | "full";
@@ -51,7 +52,7 @@ const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
       lines,
       animation = "pulse",
       radius,
-      label = "Loading",
+      label = t("Loading"),
       className,
       classNames,
       styles,
@@ -60,6 +61,7 @@ const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
     },
     ref,
   ) => {
+    useWords();
     if (isLoaded) return <>{children}</>;
 
     // One announcement is enough: extra blocks can pass label="" to stay silent.

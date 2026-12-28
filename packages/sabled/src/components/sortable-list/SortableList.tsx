@@ -3,6 +3,7 @@ import "../../styles/motion.css";
 import "./styles.css";
 import React, { forwardRef, useId, useRef, useState } from "react";
 import { cx, merge } from "../../utils/cx";
+import { t, useWords } from "../../utils/locale";
 
 export interface SortableHandleProps {
   onPointerDown: (e: React.PointerEvent) => void;
@@ -72,6 +73,7 @@ function SortableListInner<T>(
   }: SortableListProps<T>,
   ref: React.ForwardedRef<HTMLUListElement>,
 ) {
+  useWords();
   const id = useId();
   const [announce, setAnnounce] = useState("");
   // keyboard: index of the grabbed item and its current position
@@ -122,7 +124,7 @@ function SortableListInner<T>(
       setDrag(null);
       if (dropAt !== index) {
         onReorder(move(items, index, dropAt));
-        setAnnounce(`${label(index)} moved to position ${dropAt + 1} of ${items.length}.`);
+        setAnnounce(t("{1} moved to position {2} of {3}.", label(index), dropAt + 1, items.length));
       }
     };
     target.addEventListener("pointermove", onMove);
@@ -136,7 +138,12 @@ function SortableListInner<T>(
   const pickUp = (index: number, reading = false) => {
     setKb({ from: index, at: index, reading });
     setAnnounce(
-      `Picked up ${label(index)}. Position ${index + 1} of ${items.length}. Use the arrow keys to move, Space to drop, Escape to cancel.`,
+      t(
+        "Picked up {1}. Position {2} of {3}. Use the arrow keys to move, Space to drop, Escape to cancel.",
+        label(index),
+        index + 1,
+        items.length,
+      ),
     );
   };
 
@@ -173,24 +180,24 @@ function SortableListInner<T>(
       e.preventDefault();
       const at = Math.max(0, Math.min(n - 1, kb.at + step));
       setKb({ ...kb, at });
-      setAnnounce(`${label(kb.from)}, position ${at + 1} of ${n}.`);
+      setAnnounce(t("{1}, position {2} of {3}.", label(kb.from), at + 1, n));
       if (!kb.reading) requestAnimationFrame(() => focusHandle(kb.from));
     } else if (e.key === "Home" || e.key === "End") {
       e.preventDefault();
       const at = e.key === "Home" ? 0 : n - 1;
       setKb({ ...kb, at });
-      setAnnounce(`${label(kb.from)}, position ${at + 1} of ${n}.`);
+      setAnnounce(t("{1}, position {2} of {3}.", label(kb.from), at + 1, n));
       if (!kb.reading) requestAnimationFrame(() => focusHandle(kb.from));
     } else if (e.key === " " || e.key === "Enter") {
       e.preventDefault();
       if (kb.at !== kb.from) onReorder(move(items, kb.from, kb.at));
-      setAnnounce(`${label(kb.from)} dropped at position ${kb.at + 1} of ${n}.`);
+      setAnnounce(t("{1} dropped at position {2} of {3}.", label(kb.from), kb.at + 1, n));
       setKb(null);
       // after the reorder the item lives at its new index
       requestAnimationFrame(() => focusHandle(kb.at));
     } else if (e.key === "Escape" || e.key === "Tab") {
       if (e.key === "Escape") e.preventDefault();
-      setAnnounce(`Move cancelled. ${label(kb.from)} is back at position ${kb.from + 1}.`);
+      setAnnounce(t("Move cancelled. {1} is back at position {2}.", label(kb.from), kb.from + 1));
       setKb(null);
       if (kb.reading && e.key === "Escape") requestAnimationFrame(() => focusHandle(kb.from));
     }
@@ -257,7 +264,7 @@ function SortableListInner<T>(
                 handleProps: {
                   role: "button",
                   tabIndex: 0,
-                  "aria-label": `Move ${label(index)}`,
+                  "aria-label": t("Move {1}", label(index)),
                   "aria-pressed": kb?.from === index,
                   "aria-describedby": `${id}-help`,
                   onPointerDown: startPointer(index),
@@ -287,7 +294,7 @@ function SortableListInner<T>(
         />
       )}
       <span id={`${id}-help`} className="sr-only">
-        Press Space to pick up, arrow keys to move, Space to drop, Escape to cancel.
+        {t("Press Space to pick up, arrow keys to move, Space to drop, Escape to cancel.")}
       </span>
       <span role="status" aria-live="assertive" className="sr-only">
         {announce}

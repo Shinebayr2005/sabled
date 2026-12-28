@@ -3,6 +3,7 @@ import "./styles.css";
 import React, { forwardRef } from "react";
 import { cx, merge } from "../../utils/cx";
 import Sparkline from "../sparkline/Sparkline";
+import { t, useWords } from "../../utils/locale";
 
 export interface StatCardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
   classNames?: Partial<
@@ -74,10 +75,11 @@ const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
     },
     ref,
   ) => {
+    useWords();
     const up = (delta ?? 0) > 0;
     const flat = !delta;
     const good = flat ? null : up !== invertDelta;
-    const name = typeof label === "string" ? label : "Trend";
+    const name = typeof label === "string" ? label : t("Trend");
     return (
       <div
         ref={ref}
@@ -131,7 +133,7 @@ const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
               height={40}
               className="shrink-0"
               curve="smooth"
-              aria-label={`${name} trend`}
+              aria-label={t("{1} trend", name)}
               color={good === false ? 8 : 1}
             />
           )}
@@ -172,7 +174,7 @@ const StatCard = forwardRef<HTMLDivElement, StatCardProps>(
                   <path d="M12 19V5M5 12l7-7 7 7" />
                 </svg>
               )}
-              <span className="sr-only">{flat ? "No change" : up ? "Up" : "Down"}</span>
+              <span className="sr-only">{flat ? t("No change") : up ? t("Up") : t("Down")}</span>
               {Math.abs(delta)}%
             </span>
             {deltaLabel && (

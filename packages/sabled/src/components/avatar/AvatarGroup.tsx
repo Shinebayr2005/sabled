@@ -3,6 +3,7 @@ import "./styles.css";
 import React, { forwardRef } from "react";
 import { cx, merge } from "../../utils/cx";
 import type { AvatarProps, AvatarRadius, AvatarSize } from "./Avatar";
+import { t, useWords } from "../../utils/locale";
 
 export interface AvatarGroupProps {
   classNames?: Partial<Record<"base" | "count", string>>;
@@ -58,6 +59,7 @@ const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(function Avatar
   },
   ref,
 ) {
+  useWords();
   const items = React.Children.toArray(children).filter(
     React.isValidElement,
   ) as React.ReactElement<AvatarProps>[];
@@ -102,7 +104,7 @@ const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(function Avatar
         ) : (
           <span
             role="img"
-            aria-label={`${extra} more`}
+            aria-label={t("{1} more", extra)}
             className={merge(
               cx(
                 "inline-flex shrink-0 items-center justify-center bg-default-100 font-medium text-default-700",

@@ -2,6 +2,7 @@ import "../../styles/base.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
 import { cx, merge } from "../../utils/cx";
+import { t, useWords } from "../../utils/locale";
 
 type Color = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 
@@ -50,57 +51,60 @@ const Pill = forwardRef<HTMLSpanElement, PillProps>(
       ...props
     },
     ref,
-  ) => (
-    <span
-      ref={ref}
-      aria-disabled={disabled || undefined}
-      className={merge(
-        cx(
-          "sb inline-flex max-w-full items-center rounded-full font-medium whitespace-nowrap",
-          tones[color],
-          sizes[size],
-          onRemove ? "pe-1" : ends[size],
-          disabled && "opacity-50",
-        ),
-        className,
-        classNames?.base,
-      )}
-      {...props}
-      style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
-    >
-      <span className={merge("truncate", classNames?.label)} style={styles?.label}>
-        {children}
-      </span>
-      {onRemove && (
-        <button
-          type="button"
-          disabled={disabled}
-          aria-label={
-            removeLabel ?? `Remove ${typeof children === "string" ? children : ""}`.trim()
-          }
-          onClick={onRemove}
-          className={merge(
-            "sb sb-press sb-press-sm [--sb-touch:32px] transition-colors inline-flex size-4 shrink-0 items-center justify-center rounded-full opacity-70 hover:bg-current/15 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-focus disabled:pointer-events-none",
-            classNames?.closeButton,
-          )}
-          style={styles?.closeButton}
-        >
-          <svg
-            width="10"
-            height="10"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="3"
-            strokeLinecap="round"
-            aria-hidden
+  ) => {
+    useWords();
+    return (
+      <span
+        ref={ref}
+        aria-disabled={disabled || undefined}
+        className={merge(
+          cx(
+            "sb inline-flex max-w-full items-center rounded-full font-medium whitespace-nowrap",
+            tones[color],
+            sizes[size],
+            onRemove ? "pe-1" : ends[size],
+            disabled && "opacity-50",
+          ),
+          className,
+          classNames?.base,
+        )}
+        {...props}
+        style={styles?.base ? { ...props.style, ...styles?.base } : props.style}
+      >
+        <span className={merge("truncate", classNames?.label)} style={styles?.label}>
+          {children}
+        </span>
+        {onRemove && (
+          <button
+            type="button"
+            disabled={disabled}
+            aria-label={
+              removeLabel ?? t("Remove {1}", typeof children === "string" ? children : "").trim()
+            }
+            onClick={onRemove}
+            className={merge(
+              "sb sb-press sb-press-sm [--sb-touch:32px] transition-colors inline-flex size-4 shrink-0 items-center justify-center rounded-full opacity-70 hover:bg-current/15 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-focus disabled:pointer-events-none",
+              classNames?.closeButton,
+            )}
+            style={styles?.closeButton}
           >
-            <path d="M6 6l12 12M18 6 6 18" />
-          </svg>
-        </button>
-      )}
-    </span>
-  ),
+            <svg
+              width="10"
+              height="10"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3"
+              strokeLinecap="round"
+              aria-hidden
+            >
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        )}
+      </span>
+    );
+  },
 );
 Pill.displayName = "Pill";
 

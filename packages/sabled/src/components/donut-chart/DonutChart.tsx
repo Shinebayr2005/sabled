@@ -11,6 +11,7 @@ import {
   type ChartColor,
   type ChartPalette,
 } from "../../utils/chart";
+import { t as word, useWords } from "../../utils/locale";
 
 export interface DonutSlice {
   name: string;
@@ -92,7 +93,7 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
       size = 160,
       thickness,
       label,
-      sublabel = "Total",
+      sublabel = word("Total"),
       legend = "right",
       format = (v) => v.toLocaleString(),
       "aria-label": ariaLabel,
@@ -104,6 +105,7 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
     },
     ref,
   ) => {
+    useWords();
     const [active, setActive] = useState<number | null>(null);
     const tip = useChartTip(active ?? -1);
     const [overSlice, setOverSlice] = useState(false);
@@ -329,7 +331,7 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
         )}
         <ChartTable
           caption={ariaLabel}
-          head={["Name", "Value", "Share"]}
+          head={[word("Name"), word("Value"), word("Share")]}
           rows={data.map((d) => [d.name, format(d.value), pct(d.value)])}
         />
       </div>

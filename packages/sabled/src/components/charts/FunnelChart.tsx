@@ -1,10 +1,12 @@
 import React from "react";
 import { Frame, num, short, type ChartOptions } from "./frame";
 import { resolveColor, type ChartColor } from "../../utils/chart";
+import { t, useWords } from "../../utils/locale";
 export interface FunnelChartProps extends ChartOptions {
   stages: readonly { name: string; value: number; color?: ChartColor }[];
 }
 export function FunnelChart(props: FunnelChartProps) {
+  useWords();
   const { stages, format = num } = props;
   const valid = stages.every((s) => Number.isFinite(s.value) && s.value >= 0);
   const largest = stages.reduce((m, s) => Math.max(m, s.value), 0) || 1;
@@ -16,7 +18,7 @@ export function FunnelChart(props: FunnelChartProps) {
       shape="funnel"
       options={props}
       viewHeight={60 * stages.length + 10}
-      head={["Stage", "Count", "Conversion"]}
+      head={[t("Stage"), t("Count"), t("Conversion")]}
       rows={valid ? stages.map((s, i) => [s.name, format(s.value), rate(i)]) : []}
     >
       {(active) =>

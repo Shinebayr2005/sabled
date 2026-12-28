@@ -3,6 +3,7 @@ import "./styles.css";
 import React, { forwardRef } from "react";
 import { cx, merge } from "../../utils/cx";
 import { EmptyArt, type EmptyPreset } from "./illustrations";
+import { t, useWords } from "../../utils/locale";
 
 export type EmptySize = "sm" | "md";
 
@@ -50,7 +51,7 @@ const Empty = forwardRef<HTMLDivElement, EmptyProps>(
       image,
       preset = "default",
       title,
-      description = "No data",
+      description = t("No data"),
       children,
       size = "md",
       className,
@@ -60,6 +61,7 @@ const Empty = forwardRef<HTMLDivElement, EmptyProps>(
     },
     ref,
   ) => {
+    useWords();
     const sm = size === "sm";
     return (
       <div

@@ -3,6 +3,7 @@ import React, { forwardRef, useEffect, useState } from "react";
 import { cx } from "../../utils/cx";
 import { dateFormatter } from "../../utils/date";
 import { isMongolian } from "../../utils/isMongolian";
+import { pageLocale, useWords } from "../../utils/locale";
 
 export interface RelativeTimeProps extends Omit<
   React.TimeHTMLAttributes<HTMLTimeElement>,
@@ -61,7 +62,7 @@ export function formatRelative(
   now = Date.now(),
   opts: Intl.RelativeTimeFormatOptions & { locale?: string } = {},
 ) {
-  const { locale, ...rest } = opts;
+  const { locale = pageLocale(), ...rest } = opts;
   const diff = (date.getTime() - now) / 1000;
   const abs = Math.abs(diff);
   const fmt = isMongolian(locale)
@@ -81,7 +82,7 @@ const RelativeTime = forwardRef<HTMLTimeElement, RelativeTimeProps>(
   (
     {
       date,
-      locale,
+      locale = pageLocale(),
       format = "long",
       style,
       numeric = "auto",
@@ -92,6 +93,7 @@ const RelativeTime = forwardRef<HTMLTimeElement, RelativeTimeProps>(
     },
     ref,
   ) => {
+    useWords();
     const d = date instanceof Date ? date : new Date(date);
     const [now, setNow] = useState<number | null>(null);
     useEffect(() => {

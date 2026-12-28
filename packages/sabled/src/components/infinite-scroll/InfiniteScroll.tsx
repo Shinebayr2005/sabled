@@ -4,6 +4,7 @@ import React, { forwardRef, useEffect, useRef, useState } from "react";
 import { cx, merge } from "../../utils/cx";
 import { useLatest } from "../../hooks/useLatest";
 import Spinner from "../spinner/Spinner";
+import { t, useWords } from "../../utils/locale";
 
 export interface InfiniteScrollProps extends React.HTMLAttributes<HTMLDivElement> {
   classNames?: Partial<Record<"base" | "sentinel" | "status" | "retry", string>>;
@@ -45,13 +46,14 @@ const InfiniteScroll = forwardRef<HTMLDivElement, InfiniteScrollProps>(
       root,
       loader,
       endMessage,
-      loadMoreText = "Load more",
+      loadMoreText = t("Load more"),
       errorMessage = "Couldn't load more.",
       className,
       ...props
     },
     ref,
   ) => {
+    useWords();
     const sentinel = useRef<HTMLDivElement>(null);
     const [loading, setLoading] = useState(false);
     const [failed, setFailed] = useState(false);
@@ -103,7 +105,7 @@ const InfiniteScroll = forwardRef<HTMLDivElement, InfiniteScrollProps>(
           )}
           style={styles?.status}
         >
-          {loading && (loader ?? <Spinner size="sm" aria-label="Loading more" />)}
+          {loading && (loader ?? <Spinner size="sm" aria-label={t("Loading more")} />)}
           {failed && <span role="alert">{errorMessage}</span>}
           {hasMore && !loading && (
             <button

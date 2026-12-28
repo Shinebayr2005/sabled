@@ -3,6 +3,7 @@ import "./styles.css";
 import React, { forwardRef, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { cx, merge } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
+import { t, useWords } from "../../utils/locale";
 
 export type UploadStatus = "uploading" | "done" | "error";
 
@@ -219,6 +220,7 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
   },
   ref,
 ) {
+  useWords();
   const [files, setFiles] = useControllable(fileList, defaultFileList, onChange);
   // the newest list, also written by handlers between renders (async uploads patch it)
   const latest = useRef(files);
@@ -261,20 +263,21 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
       .then((url) => {
         if (ctrl.signal.aborted) return;
         patch(item.id, { status: "done", progress: 100, ...(url ? { url } : {}) });
-        setAnnouncement(`${item.name} uploaded`);
+        setAnnouncement(t("{1} uploaded", item.name));
       })
       .catch((err: unknown) => {
         if (ctrl.signal.aborted) return;
-        const error = err instanceof Error && err.message ? err.message : "Upload failed";
+        const error = err instanceof Error && err.message ? err.message : t("Upload failed");
         patch(item.id, { status: "error", error });
-        setAnnouncement(`${item.name} failed to upload: ${error}`);
+        setAnnouncement(t("{1} failed to upload: {2}", item.name, error));
       })
       .finally(() => controllers.current.delete(item.id));
   };
 
   const reason = (file: File): string | undefined => {
-    if (!matchesAccept(file, accept)) return "This file type isn't allowed";
-    if (maxSize !== undefined && file.size > maxSize) return `Larger than ${formatBytes(maxSize)}`;
+    if (!matchesAccept(file, accept)) return t("This file type isn't allowed");
+    if (maxSize !== undefined && file.size > maxSize)
+      return t("Larger than {1}", formatBytes(maxSize));
     return validate?.(file) ?? undefined;
   };
 
@@ -306,7 +309,7 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
         ? Infinity
         : maxCount - list.filter((f) => f.status !== "error").length;
     const items: UploadFile[] = chosen.map(({ file, path }) => {
-      const why = reason(file) ?? (room <= 0 ? `Only ${maxCount} files allowed` : undefined);
+      const why = reason(file) ?? (room <= 0 ? t("Only {1} files allowed", maxCount!) : undefined);
       if (!why) room--;
       return {
         id: newId(),
@@ -458,12 +461,14 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
               {label ?? (
                 <>
                   {dragging
-                    ? "Drop to upload"
+                    ? t("Drop to upload")
                     : isDirectory
-                      ? "Drop a folder here or "
-                      : "Drop files here or "}
+                      ? t("Drop a folder here or ")
+                      : t("Drop files here or ")}
                   {!dragging && (
-                    <span className="text-primary-600 underline underline-offset-4">browse</span>
+                    <span className="text-primary-600 underline underline-offset-4">
+                      {t("browse")}
+                    </span>
                   )}
                 </>
               )}
@@ -490,7 +495,7 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
             style={styles?.trigger}
           >
             <Svg d={icon.upload} />
-            {label ?? (isDirectory ? "Choose folder" : "Choose file")}
+            {label ?? (isDirectory ? t("Choose folder") : t("Choose file"))}
           </button>
           {hint}
         </div>
@@ -568,7 +573,7 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
                   {f.status === "uploading" && (
                     <div
                       role="progressbar"
-                      aria-label={`Uploading ${f.name}`}
+                      aria-label={t("Uploading {1}", f.name)}
                       aria-valuemin={0}
                       aria-valuemax={100}
                       aria-valuenow={Math.round(f.progress ?? 0)}
@@ -585,14 +590,14 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
                   )}
                 </div>
                 {f.status === "done" && (
-                  <span className="shrink-0 text-success-600" aria-label="Uploaded" role="img">
+                  <span className="shrink-0 text-success-600" aria-label={t("Uploaded")} role="img">
                     <Svg d={icon.done} />
                   </span>
                 )}
                 {failed && upload && f.file && !reason(f.file) && (
                   <button
                     type="button"
-                    aria-label={`Retry ${f.name}`}
+                    aria-label={t("Retry {1}", f.name)}
                     onClick={() => retry(f)}
                     className="sb sb-touch [--sb-touch:36px] inline-flex size-7 shrink-0 items-center justify-center rounded-md text-danger-700 transition-colors hover:bg-danger-100 focus-visible:outline-2 focus-visible:outline-focus"
                   >
@@ -601,7 +606,7 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
                 )}
                 <button
                   type="button"
-                  aria-label={`Remove ${f.name}`}
+                  aria-label={t("Remove {1}", f.name)}
                   disabled={isDisabled}
                   onClick={() => remove(f.id)}
                   className="sb sb-touch [--sb-touch:36px] inline-flex size-7 shrink-0 items-center justify-center rounded-md text-default-500 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus disabled:opacity-50"

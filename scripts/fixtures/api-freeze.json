@@ -155,7 +155,7 @@
       "Tabs.variant": "\"light\" | \"outlined\" | \"solid\" | \"underlined\""
     }
   },
-  "sha256": "1003c237b96c8f63b414b27c0f605c953201c04f10efa413dd1da3d3041b414f",
+  "sha256": "56d22e8f9d6b50b45fb43caa7cb7f1851ba0fa8471bf644dbe7332a3a1fc94af",
   "entrypoints": {
     "name": "sabled",
     "main": "dist/index.cjs.js",
@@ -173,6 +173,11 @@
         "types": "./dist/esm/hooks/index.d.ts",
         "import": "./dist/esm/hooks/index.js",
         "require": "./dist/hooks.cjs.js"
+      },
+      "./locales": {
+        "types": "./dist/esm/locales/index.d.ts",
+        "import": "./dist/esm/locales/index.js",
+        "require": "./dist/locales.cjs.js"
       },
       "./package.json": "./package.json",
       "./styles.css": "./dist/styles.css",

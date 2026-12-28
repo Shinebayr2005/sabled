@@ -2,6 +2,7 @@ import { merge } from "../../utils/cx";
 import "../../styles/base.css";
 import "./styles.css";
 import React from "react";
+import { t, useWords } from "../../utils/locale";
 
 export interface ErrorFallbackProps {
   classNames?: Partial<Record<"base" | "title" | "message" | "retry", string>>;
@@ -30,6 +31,7 @@ interface State {
 
 /** The default fallback card. */
 export function ErrorFallback({ error, reset, classNames, styles }: ErrorFallbackProps) {
+  useWords();
   return (
     <div
       role="alert"
@@ -40,7 +42,7 @@ export function ErrorFallback({ error, reset, classNames, styles }: ErrorFallbac
       style={styles?.base}
     >
       <strong className={merge("font-semibold", classNames?.title)} style={styles?.title}>
-        Something went wrong
+        {t("Something went wrong")}
       </strong>
       <code
         className={merge("max-w-full overflow-auto text-xs opacity-80", classNames?.message)}
@@ -57,7 +59,7 @@ export function ErrorFallback({ error, reset, classNames, styles }: ErrorFallbac
         )}
         style={styles?.retry}
       >
-        Try again
+        {t("Try again")}
       </button>
     </div>
   );

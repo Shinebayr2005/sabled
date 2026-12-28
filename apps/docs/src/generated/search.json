@@ -152,6 +152,16 @@
       "id": "components"
     }
   ],
+  "languages": [
+    {
+      "title": "Mongolian",
+      "id": "mongolian"
+    },
+    {
+      "title": "Another language",
+      "id": "another-language"
+    }
+  ],
   "migration": [
     {
       "title": "From Ant Design",

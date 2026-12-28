@@ -27,6 +27,7 @@ import { useLatest } from "../../hooks/useLatest";
 import { usePresence } from "../../hooks/usePresence";
 import { lockScroll, unlockScroll } from "../../utils/scrollLock";
 import { formatHotkey, hasModifier, isTyping, matchHotkey, parseHotkey } from "../../utils/hotkey";
+import { t, useWords } from "../../utils/locale";
 
 export interface Command {
   key: string;
@@ -123,14 +124,15 @@ const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
       hotkey = "mod+k",
       commandShortcuts = true,
       shortcutScope,
-      placeholder = "Type a command or search…",
-      emptyText = "No results",
+      placeholder = t("Type a command or search…"),
+      emptyText = t("No results"),
       keepQuery = false,
       footer,
       className,
     },
     ref,
   ) => {
+    useWords();
     const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange);
     const [query, setQuery] = useState("");
     const [active, setActive] = useState(0);
@@ -244,7 +246,7 @@ const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
             ref={box}
             role="dialog"
             aria-modal="true"
-            aria-label="Command palette"
+            aria-label={t("Command palette")}
             className={merge(
               "sb-cmdk-panel relative flex max-h-[min(32rem,76vh)] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-default-200 bg-content1 text-sm shadow-2xl",
               className,
@@ -267,7 +269,7 @@ const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
                 aria-controls={id}
                 aria-autocomplete="list"
                 aria-activedescendant={idx >= 0 ? optionId(id, idx) : undefined}
-                aria-label="Search commands"
+                aria-label={t("Search commands")}
                 placeholder={placeholder}
                 value={query}
                 onChange={(e) => {
@@ -302,7 +304,7 @@ const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
             </div>
             <OptionList
               id={id}
-              label="Commands"
+              label={t("Commands")}
               options={options}
               active={idx}
               query={query}
@@ -369,9 +371,9 @@ const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
               >
                 {footer ?? (
                   <>
-                    <span>↑↓ to move</span>
-                    <span>↵ to run</span>
-                    <span>Esc to close</span>
+                    <span>{t("↑↓ to move")}</span>
+                    <span>{t("↵ to run")}</span>
+                    <span>{t("Esc to close")}</span>
                   </>
                 )}
               </div>

@@ -7,6 +7,7 @@ import { lockScroll, unlockScroll } from "../../utils/scrollLock";
 import { topTrap, useFocusTrap } from "../../hooks/useFocusTrap";
 import { useLatest } from "../../hooks/useLatest";
 import { usePresence } from "../../hooks/usePresence";
+import { t, useWords } from "../../utils/locale";
 
 export interface SheetProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
   classNames?: Partial<
@@ -80,6 +81,7 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(
     },
     ref,
   ) => {
+    useWords();
     const id = useId();
     const panel = useRef<HTMLDivElement>(null);
     useImperativeHandle(ref, () => panel.current!, []);
@@ -167,7 +169,7 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(
             aria-modal="true"
             aria-labelledby={title ? `${id}-t` : undefined}
             aria-describedby={description ? `${id}-d` : undefined}
-            aria-label={title ? undefined : (ariaLabel ?? "Sheet")}
+            aria-label={title ? undefined : (ariaLabel ?? t("Sheet"))}
             data-state={p.state}
             className={merge(
               "sb-sheet absolute inset-x-0 motion-reduce:!transition-none bottom-0 mx-auto flex w-full max-w-xl flex-col rounded-t-2xl border-x border-t border-default-200 bg-content1 text-foreground shadow-2xl outline-none",

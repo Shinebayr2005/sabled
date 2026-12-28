@@ -2,6 +2,7 @@ import { toLatinDigits } from "./digits";
 import { dateFormatter, type DateFormat } from "./date";
 import { dateTimeFormat } from "./intl";
 import { isMongolian } from "./isMongolian";
+import { pageLocale } from "./locale";
 
 type Order = ("y" | "m" | "d")[];
 
@@ -51,7 +52,11 @@ const letter = /[\p{L}\p{M}]/u;
  */
 export function parseDate(
   text: string,
-  { format, locale, now = new Date() }: { format?: DateFormat; locale?: string; now?: Date } = {},
+  {
+    format,
+    locale = pageLocale(),
+    now = new Date(),
+  }: { format?: DateFormat; locale?: string; now?: Date } = {},
 ): Date | null {
   let rest = toLatinDigits(text.normalize("NFKC")).trim().toLowerCase();
   let month: number | undefined;

@@ -5,6 +5,7 @@ import { cx, merge } from "../../utils/cx";
 import { finite } from "../../utils/finite";
 import Steps from "../steps/Steps";
 import Button from "../button/Button";
+import { t, useWords } from "../../utils/locale";
 
 export interface StepperStep {
   title: React.ReactNode;
@@ -58,14 +59,15 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(
       completed,
       orientation = "horizontal",
       allowStepSelect = true,
-      backText = "Back",
-      nextText = "Next",
-      finishText = "Finish",
+      backText = t("Back"),
+      nextText = t("Next"),
+      finishText = t("Finish"),
       className,
       ...props
     },
     ref,
   ) => {
+    useWords();
     const id = useId();
     const [inner, setInner] = useState(defaultActive);
     // a saved step can be past the end once the list gets shorter
@@ -114,7 +116,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(
           style={styles?.steps}
         >
           <Steps
-            aria-label="Progress"
+            aria-label={t("Progress")}
             orientation={orientation}
             current={done ? steps.length : active}
             status={done ? "finish" : "process"}
@@ -142,7 +144,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(
             style={styles?.panel}
           >
             <span id={`${id}-t`} className="sr-only">
-              {done ? "Completed" : `Step ${active + 1} of ${steps.length}`}
+              {done ? t("Completed") : t("Step {1} of {2}", active + 1, steps.length)}
             </span>
             {done ? completed : steps[active]?.content}
           </div>

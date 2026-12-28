@@ -5,6 +5,7 @@ import React, { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { announce, toastText } from "../../utils/announce";
 import { cx, merge } from "../../utils/cx";
 import { mountInHost } from "../../utils/host";
+import { t, useWords } from "../../utils/locale";
 
 export type NotificationType = "info" | "success" | "warning" | "error";
 export type NotificationPlacement =
@@ -204,6 +205,7 @@ const iconColor: Record<NotificationType, string> = {
 };
 
 const Card = ({ item }: { item: Item }) => {
+  useWords();
   const [paused, setPaused] = useState(false);
   const remaining = useRef(item.duration ?? 0);
   const ref = useRef<HTMLDivElement>(null);
@@ -311,7 +313,7 @@ const Card = ({ item }: { item: Item }) => {
       {item.closable && (
         <button
           type="button"
-          aria-label="Close notification"
+          aria-label={t("Close notification")}
           onClick={() => startExit(item.key)}
           className={merge(
             "sb sb-press sb-press-sm -me-1 -mt-1 inline-flex size-7 shrink-0 items-center justify-center rounded-md text-default-500 transition-colors hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus",
@@ -338,11 +340,12 @@ const stackPosition: Record<NotificationPlacement, string> = {
 };
 
 function Viewport() {
+  useWords();
   const all = useSyncExternalStore(subscribe, getItems, getItems);
   const placements = [...new Set(all.map((i) => i.placement!))];
   if (!placements.length) return null;
   return (
-    <section aria-label="Notifications" className="sb">
+    <section aria-label={t("Notifications")} className="sb">
       {placements.map((p) => (
         <div
           key={p}
