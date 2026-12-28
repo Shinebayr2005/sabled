@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Button, DatePicker, Form, type DatePickerProps } from "../src";
 import { dateFormatter, formatDate } from "../src/utils/date";
@@ -201,6 +201,7 @@ describe("DatePicker editable", () => {
     expect(onSubmit).toHaveBeenCalledTimes(1);
     expect(new FormData(form).get("due")).toBe("2026-12-05");
     await act(async () => form.reset());
-    expect(input.value).toBe("");
+    // the field clears just after the browser has reset the form
+    await waitFor(() => expect(input.value).toBe(""));
   });
 });
