@@ -200,21 +200,19 @@
       "orientation": "placement=\"start\"",
       "type": "variant",
       "activateTabWithKeyboard": "keyboardActivation",
-      "onTabClick": "onSelectionChange"
+      "onTabClick": "onSelectionChange",
+      "onEdit": "onAdd / onClose",
+      "removeIcon": "closeIcon",
+      "more": "overflow=\"menu\"",
+      "tabBarExtraContent": "startContent / endContent"
     },
     "recipe": {
-      "items": "Map the data to <Tab>"
+      "items": "Map the data to <Tab>",
+      "hideAdd": "Leave out onAdd"
     },
     "styling": "centered tabBarGutter tabBarStyle indicator animated inverted",
     "later": {
-      "onEdit": "No add and close buttons in the list",
-      "addIcon": "No add and close buttons in the list",
-      "removeIcon": "No add and close buttons in the list",
-      "hideAdd": "No add and close buttons in the list",
-      "more": "Many tabs scroll; there is no overflow menu",
-      "moreIcon": "Many tabs scroll; there is no overflow menu",
       "onTabScroll": "Many tabs scroll without an event",
-      "tabBarExtraContent": "Nothing can sit beside the list",
       "renderTabBar": "The list cannot be replaced"
     },
     "no": {
@@ -232,20 +230,16 @@
       "order": "headingLevel",
       "ghost": "variant",
       "keepMounted": "keepContentMounted",
-      "keepMountedMode": "keepContentMounted"
+      "keepMountedMode": "keepContentMounted",
+      "chevron": "expandIcon",
+      "chevronPosition": "expandIconPlacement"
     },
     "recipe": {
       "items": "Map the data to <AccordionItem>",
       "disableCollapse": "Control expandedKeys and ignore an empty list",
       "collapsible": "disabled on the item"
     },
-    "styling": "chevronSize chevronIconSize disableChevronRotation transitionDuration",
-    "later": {
-      "expandIcon": "The chevron can be hidden, not replaced",
-      "chevron": "The chevron can be hidden, not replaced",
-      "expandIconPlacement": "The chevron is always at the end",
-      "chevronPosition": "The chevron is always at the end"
-    }
+    "styling": "chevronSize chevronIconSize disableChevronRotation transitionDuration"
   },
   "Modal": {
     "renamed": {

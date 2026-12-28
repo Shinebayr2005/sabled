@@ -16,7 +16,12 @@
       "RadioGroupProps",
       "TableProps",
       "TableColumn",
-      "TableSlot"
+      "TableSlot",
+      "TabsProps",
+      "TabProps",
+      "TabsSlot",
+      "AccordionProps",
+      "AccordionItemProps"
     ],
     "props": [
       "Calendar.onValueChange",
@@ -61,10 +66,25 @@
       "DataTable.footer",
       "DataTable.showHeader",
       "DataTable.rowClassName",
-      "DataTable.onHeaderRow"
+      "DataTable.onHeaderRow",
+      "Tabs.onClose",
+      "Tabs.onAdd",
+      "Tabs.overflow",
+      "Tabs.startContent",
+      "Tabs.endContent",
+      "Tabs.closeIcon",
+      "Tabs.addIcon",
+      "Tabs.moreIcon",
+      "Tabs.closeLabel",
+      "Tabs.addLabel",
+      "Tabs.moreLabel",
+      "Tab.closable",
+      "Accordion.expandIcon",
+      "Accordion.expandIconPlacement",
+      "AccordionItem.endContent"
     ]
   },
-  "sha256": "9b19d2d54b8ae518934215c53c2398ee22e94b3490db6de3fd4cf086400d7157",
+  "sha256": "4e559c8b638e3f297654236663a7af3b7de8c03ec896477adf0063961de609f1",
   "entrypoints": {
     "name": "sabled",
     "main": "dist/index.cjs.js",

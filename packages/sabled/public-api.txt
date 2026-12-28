@@ -4,6 +4,8 @@ Accordion.classNames?: Partial<Record<AccordionSlot, string>>
 Accordion.compact?: boolean = false
 Accordion.defaultExpandedKeys?: string[] = []
 Accordion.disabled?: boolean = false
+Accordion.expandIcon?: ReactNode
+Accordion.expandIconPlacement?: "start" | "end" = "end"
 Accordion.expandedKeys?: string[]
 Accordion.headingLevel?: 2 | 3 | 4 | 5 | 6 = 3
 Accordion.hideIndicator?: boolean = false
@@ -14,6 +16,7 @@ Accordion.styles?: Partial<Record<AccordionSlot, CSSProperties>>
 Accordion.variant?: "light" | "outlined" | "splitted" | "shadow" = "light"
 AccordionItem.children?: ReactNode
 AccordionItem.disabled?: boolean = false
+AccordionItem.endContent?: ReactNode
 AccordionItem.id: string
 AccordionItem.startContent?: ReactNode
 AccordionItem.subtitle?: ReactNode
@@ -413,7 +416,7 @@ CheckboxCard.classNames?: Partial<Record<"base" | "title" | "indicator" | "descr
 CheckboxCard.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
 CheckboxCard.description?: ReactNode
 CheckboxCard.icon?: ReactNode
-CheckboxCard.indicator?: "none" | "start" | "end" = "end"
+CheckboxCard.indicator?: "start" | "end" | "none" = "end"
 CheckboxCard.onCheckedChange?: (checked: boolean) => void
 CheckboxCard.styles?: Partial<Record<"base" | "title" | "indicator" | "description", CSSProperties>>
 CheckboxCard.title: ReactNode
@@ -808,7 +811,7 @@ Descriptions.styles?: Partial<Record<DescriptionsSlot, CSSProperties>>
 Descriptions.title?: ReactNode
 Divider.children?: ReactNode
 Divider.classNames?: Partial<Record<DividerSlot, string>>
-Divider.labelPlacement?: "center" | "start" | "end" = "center"
+Divider.labelPlacement?: "start" | "end" | "center" = "center"
 Divider.orientation?: "horizontal" | "vertical" = "horizontal"
 Divider.styles?: Partial<Record<DividerSlot, CSSProperties>>
 Divider.variant?: "solid" | "dashed" | "dotted" = "solid"
@@ -959,12 +962,12 @@ FilterBar.labels?: Partial<Record<"cancel" | "filters" | "apply" | "clear", stri
 FilterBar.onChange: (next: DataFilters) => void
 FilterBar.styles?: Partial<Record<"base" | "actions" | "field" | "filters", CSSProperties>>
 FilterBar.value: DataFilters
-Flex.align?: "center" | "start" | "end" | "stretch" | "baseline"
+Flex.align?: "start" | "end" | "center" | "stretch" | "baseline"
 Flex.as?: ElementType = "div"
 Flex.columnGap?: string | number
 Flex.gap?: string | number
 Flex.inline?: boolean = false
-Flex.justify?: "center" | "start" | "end" | "between" | "around" | "evenly"
+Flex.justify?: "start" | "end" | "center" | "between" | "around" | "evenly"
 Flex.reverse?: boolean = false
 Flex.rowGap?: string | number
 Flex.vertical?: boolean = false
@@ -1035,7 +1038,7 @@ GaugeChart.renderTooltip?: (index: number, summary: string) => ReactNode
 GaugeChart.styles?: Partial<Record<"base" | "row" | "tooltip" | "svg" | "plot" | "series", CSSProperties>>
 GaugeChart.target?: number
 GaugeChart.value: number
-Grid.align?: "center" | "start" | "end" | "stretch" | "baseline"
+Grid.align?: "start" | "end" | "center" | "stretch" | "baseline"
 Grid.as?: ElementType = "div"
 Grid.cols?: number | Partial<Record<"base" | "sm" | "md" | "lg" | "xl", number>> = 12
 Grid.columnGap?: string | number
@@ -1045,7 +1048,7 @@ Grid.rowGap?: string | number
 GridItem.as?: ElementType = "div"
 GridItem.offset?: number | Partial<Record<"base" | "sm" | "md" | "lg" | "xl", number>>
 GridItem.span?: number | "full" | Partial<Record<"base" | "sm" | "md" | "lg" | "xl", number | "full">>
-Heading.align?: "center" | "start" | "end" | "justify"
+Heading.align?: "start" | "end" | "center" | "justify"
 Heading.color?: "inherit" | "default" | "primary" | "secondary" | "success" | "warning" | "danger" | "foreground" | "muted" = "foreground"
 Heading.level?: 2 | 3 | 4 | 5 | 6 | 1 = 2
 Heading.lineClamp?: number
@@ -1552,7 +1555,7 @@ RadioCard.classNames?: Partial<Record<"base" | "title" | "indicator" | "descript
 RadioCard.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
 RadioCard.description?: ReactNode
 RadioCard.icon?: ReactNode
-RadioCard.indicator?: "none" | "start" | "end" = "end"
+RadioCard.indicator?: "start" | "end" | "none" = "end"
 RadioCard.styles?: Partial<Record<"base" | "title" | "indicator" | "description", CSSProperties>>
 RadioCard.title: ReactNode
 RadioCard.value: string
@@ -1814,7 +1817,7 @@ SortableList.getLabel?: (item: T) => string
 SortableList.items: T[]
 SortableList.onReorder: (items: T[]) => void
 SortableList.styles?: Partial<Record<"base" | "item", CSSProperties>>
-Space.align?: "center" | "start" | "end" | "stretch" | "baseline"
+Space.align?: "start" | "end" | "center" | "stretch" | "baseline"
 Space.classNames?: Partial<Record<"base" | "separator", string>>
 Space.direction?: "horizontal" | "vertical" = "horizontal"
 Space.size?: string | number = sm
@@ -1864,12 +1867,12 @@ Spoiler.maxHeight?: number = 120
 Spoiler.onExpandedChange?: (expanded: boolean) => void
 Spoiler.showLabel?: ReactNode = Show more
 Spoiler.styles?: Partial<Record<"base" | "content" | "toggle" | "fade", CSSProperties>>
-Stack.align?: "center" | "start" | "end" | "stretch" | "baseline"
+Stack.align?: "start" | "end" | "center" | "stretch" | "baseline"
 Stack.as?: ElementType = "div"
 Stack.direction?: "horizontal" | "vertical" = "vertical"
 Stack.divider?: ReactNode
 Stack.gap?: string | number = md
-Stack.justify?: "center" | "start" | "end" | "between" | "around" | "evenly"
+Stack.justify?: "start" | "end" | "center" | "between" | "around" | "evenly"
 Stack.wrap?: boolean = false
 StackedBarChart.animate?: boolean
 StackedBarChart.aria-label: string
@@ -1958,6 +1961,7 @@ Switch.styles?: Partial<Record<SwitchSlot, CSSProperties>>
 Switch.thumbIcon?: ReactNode
 Tab.aria-label?: string
 Tab.children?: ReactNode
+Tab.closable?: boolean
 Tab.disabled?: boolean = false
 Tab.id: string
 Tab.title: ReactNode
@@ -1997,21 +2001,32 @@ Table.striped?: boolean = false
 Table.styles?: Partial<Record<TableSlot, CSSProperties>>
 Table.summary?: (rows: readonly T[]) => Record<string, ReactNode> | Record<string, ReactNode>[]
 Table.virtual?: boolean = false
+Tabs.addIcon?: ReactNode
+Tabs.addLabel?: string = Add tab
 Tabs.aria-label?: string
 Tabs.children: ReactNode
 Tabs.className?: string
 Tabs.classNames?: Partial<Record<TabsSlot, string>>
+Tabs.closeIcon?: ReactNode
+Tabs.closeLabel?: string = Close
 Tabs.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
 Tabs.defaultSelectedKey?: string
 Tabs.disabled?: boolean = false
+Tabs.endContent?: ReactNode
 Tabs.fullWidth?: boolean = false
 Tabs.keepMounted?: boolean = false
 Tabs.keyboardActivation?: "manual" | "automatic" = "automatic"
+Tabs.moreIcon?: ReactNode
+Tabs.moreLabel?: string = More tabs
+Tabs.onAdd?: () => void
+Tabs.onClose?: (key: string) => void
 Tabs.onSelectionChange?: (key: string) => void
+Tabs.overflow?: "menu" | "scroll" = "scroll"
 Tabs.placement?: "start" | "top" = "top"
 Tabs.radius?: "none" | "sm" | "md" | "lg" | "full" = "md"
 Tabs.selectedKey?: string
 Tabs.size?: "sm" | "md" | "lg" = "md"
+Tabs.startContent?: ReactNode
 Tabs.styles?: Partial<Record<TabsSlot, CSSProperties>>
 Tabs.variant?: "light" | "outlined" | "solid" | "underlined" = "solid"
 TagsInput.addOnBlur?: boolean = true
@@ -2034,7 +2049,7 @@ TagsInput.styles?: Partial<Record<"base" | "label" | "input" | "helper" | "field
 TagsInput.validate?: (tag: string, tags: string[]) => string | boolean
 TagsInput.value?: string[]
 TagsInput.variant?: "outlined" | "faded" | "filled" | "underlined" | "borderless" = "filled"
-Text.align?: "center" | "start" | "end" | "justify"
+Text.align?: "start" | "end" | "center" | "justify"
 Text.as?: ElementType = "p"
 Text.classNames?: Partial<Record<"base" | "content", string>>
 Text.color?: "inherit" | "default" | "primary" | "secondary" | "success" | "warning" | "danger" | "foreground" | "muted" = "foreground"
@@ -2563,8 +2578,8 @@ export exportCSV
 export exportChart
 export formatRelative
 export highlightParts
-export interface AccordionItemProps { id: string; title: React.ReactNode; subtitle?: React.ReactNode; startContent?: React.ReactNode; children?: React.ReactNode; disabled?: boolean; }
-export interface AccordionProps { children: React.ReactNode; selectionMode?: AccordionSelectionMode; expandedKeys?: string[]; defaultExpandedKeys?: string[]; onExpandedChange?: (keys: string[]) => void; variant?: AccordionVariant; compact?: boolean; disabled?: boolean; keepContentMounted?: boolean; headingLevel?: 2 | 3 | 4 | 5 | 6; hideIndicator?: boolean; className?: string; classNames?: Partial<Record<AccordionSlot, string>>; styles?: Partial<Record<AccordionSlot, React.CSSProperties>>; }
+export interface AccordionItemProps { id: string; title: React.ReactNode; subtitle?: React.ReactNode; startContent?: React.ReactNode; endContent?: React.ReactNode; children?: React.ReactNode; disabled?: boolean; }
+export interface AccordionProps { children: React.ReactNode; selectionMode?: AccordionSelectionMode; expandedKeys?: string[]; defaultExpandedKeys?: string[]; onExpandedChange?: (keys: string[]) => void; variant?: AccordionVariant; compact?: boolean; disabled?: boolean; keepContentMounted?: boolean; headingLevel?: 2 | 3 | 4 | 5 | 6; hideIndicator?: boolean; expandIcon?: React.ReactNode | ((expanded: boolean) => React.ReactNode); expandIconPlacement?: "start" | "end"; className?: string; classNames?: Partial<Record<AccordionSlot, string>>; styles?: Partial<Record<AccordionSlot, React.CSSProperties>>; }
 export interface AffixProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> { classNames?: Partial<Record<"placeholder" | "base", string>>; styles?: Partial<Record<"placeholder" | "base", React.CSSProperties>>; offsetTop?: number; offsetBottom?: number; onChange?: (stuck: boolean) => void; }
 export interface AlertDialogProps extends Omit<ConfirmProps, "afterClose"> { open: boolean; onOpenChange: (open: boolean) => void; }
 export interface AlertProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title" | "color"> { title?: React.ReactNode; description?: React.ReactNode; children?: React.ReactNode; color?: AlertColor; variant?: AlertVariant; radius?: AlertRadius; icon?: React.ReactNode; hideIcon?: boolean; action?: React.ReactNode; closable?: boolean; onClose?: () => void; visible?: boolean; closeLabel?: string; classNames?: Partial<Record<AlertSlot, string>>; styles?: Partial<Record<AlertSlot, React.CSSProperties>>; }
@@ -2755,11 +2770,11 @@ export interface StepperProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
 export interface StepperStep { title: React.ReactNode; description?: React.ReactNode; content: React.ReactNode; }
 export interface StepsProps { items: StepItem[]; current?: number; defaultCurrent?: number; onChange?: (index: number) => void; status?: "process" | "error" | "finish"; orientation?: "horizontal" | "vertical"; size?: "sm" | "md"; "aria-label"?: string; className?: string; classNames?: Partial<Record<StepsSlot, string>>; styles?: Partial<Record<StepsSlot, React.CSSProperties>>; }
 export interface SwitchProps extends Omit< React.InputHTMLAttributes<HTMLInputElement>, "size" | "type" | "color" | "children" > { children?: React.ReactNode; description?: React.ReactNode; checked?: boolean; defaultChecked?: boolean; onValueChange?: (selected: boolean) => void; color?: SwitchColor; size?: SwitchSize; disabled?: boolean; loading?: boolean; thumbIcon?: React.ReactNode | ((selected: boolean) => React.ReactNode); startContent?: React.ReactNode; endContent?: React.ReactNode; classNames?: Partial<Record<SwitchSlot, string>>; styles?: Partial<Record<SwitchSlot, React.CSSProperties>>; }
-export interface TabProps { id: string; title: React.ReactNode; children?: React.ReactNode; disabled?: boolean; "aria-label"?: string; }
+export interface TabProps { id: string; title: React.ReactNode; children?: React.ReactNode; disabled?: boolean; closable?: boolean; "aria-label"?: string; }
 export interface TableColumn<T> { key: string; title: React.ReactNode; dataIndex?: keyof T; render?: (row: T, index: number) => React.ReactNode; sortable?: boolean; sorter?: (a: T, b: T) => number; sortDirections?: SortDirection[]; align?: "start" | "center" | "end"; width?: number | string; pinned?: boolean; }
 export interface TableProps<T> { columns: TableColumn<T>[]; data: T[]; rowKey?: keyof T | ((row: T) => string); "aria-label"?: string; caption?: React.ReactNode; sortDescriptor?: SortDescriptor | null; defaultSortDescriptor?: SortDescriptor | null; onSortChange?: (sort: SortDescriptor) => void; manualSort?: boolean; sortDirections?: SortDirection[]; selectionMode?: "none" | "single" | "multiple"; selectedKeys?: string[]; defaultSelectedKeys?: string[]; onSelectionChange?: (keys: string[]) => void; disabledKeys?: string[]; onRowAction?: (key: string, row: T) => void; expandedRowRender?: (row: T, index: number) => React.ReactNode; rowExpandable?: (row: T) => boolean; expandedKeys?: string[]; defaultExpandedKeys?: string[]; onExpandedChange?: (keys: string[]) => void; summary?: ( rows: readonly T[], ) => Record<string, React.ReactNode> | Record<string, React.ReactNode>[]; footer?: React.ReactNode; showHeader?: boolean; rowClassName?: string | ((row: T, index: number) => string | undefined); onHeaderRow?: (columns: TableColumn<T>[]) => React.HTMLAttributes<HTMLTableRowElement>; loading?: boolean; emptyContent?: React.ReactNode; striped?: boolean; compact?: boolean; stickyHeader?: boolean; virtual?: boolean; removeWrapper?: boolean; className?: string; classNames?: Partial<Record<TableSlot, string>>; styles?: Partial<Record<TableSlot, React.CSSProperties>>; }
 export interface TableView { filters: DataFilters; layout?: ColumnLayout; }
-export interface TabsProps { children: React.ReactNode; selectedKey?: string; defaultSelectedKey?: string; onSelectionChange?: (key: string) => void; variant?: TabsVariant; color?: TabsColor; size?: TabsSize; radius?: TabsRadius; placement?: TabsPlacement; fullWidth?: boolean; disabled?: boolean; keyboardActivation?: "automatic" | "manual"; keepMounted?: boolean; "aria-label"?: string; className?: string; classNames?: Partial<Record<TabsSlot, string>>; styles?: Partial<Record<TabsSlot, React.CSSProperties>>; }
+export interface TabsProps { children: React.ReactNode; selectedKey?: string; defaultSelectedKey?: string; onSelectionChange?: (key: string) => void; variant?: TabsVariant; color?: TabsColor; size?: TabsSize; radius?: TabsRadius; placement?: TabsPlacement; fullWidth?: boolean; disabled?: boolean; keyboardActivation?: "automatic" | "manual"; onClose?: (key: string) => void; onAdd?: () => void; overflow?: "scroll" | "menu"; startContent?: React.ReactNode; endContent?: React.ReactNode; closeIcon?: React.ReactNode; addIcon?: React.ReactNode; moreIcon?: React.ReactNode; closeLabel?: string; addLabel?: string; moreLabel?: string; keepMounted?: boolean; "aria-label"?: string; className?: string; classNames?: Partial<Record<TabsSlot, string>>; styles?: Partial<Record<TabsSlot, React.CSSProperties>>; }
 export interface TagsInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "color" | "value" | "defaultValue">, FieldBaseProps { value?: string[]; defaultValue?: string[]; onValueChange?: (value: string[]) => void; max?: number; separators?: string[]; allowDuplicates?: boolean; validate?: (tag: string, tags: string[]) => boolean | string; addOnBlur?: boolean; clearable?: boolean; classNames?: Partial<Record<"base" | "label" | "field" | "tag" | "input" | "helper", string>>; styles?: Partial< Record<"base" | "label" | "field" | "tag" | "input" | "helper", React.CSSProperties> >; }
 export interface TextProps extends Omit<React.HTMLAttributes<HTMLElement>, "color"> { classNames?: Partial<Record<"base" | "content", string>>; styles?: Partial<Record<"base" | "content", React.CSSProperties>>; as?: React.ElementType; size?: TextSize; weight?: TextWeight; color?: TextColor; align?: TextAlign; truncate?: boolean; lineClamp?: number; copyable?: boolean | string; italic?: boolean; mono?: boolean; }
 export interface TextareaProps extends Omit< React.TextareaHTMLAttributes<HTMLTextAreaElement>, "size" > { variant?: TextareaVariant; size?: TextareaSize; color?: TextareaColor; radius?: TextareaRadius; label?: React.ReactNode; description?: React.ReactNode; errorMessage?: React.ReactNode; clearable?: boolean; onClear?: () => void; invalid?: boolean; required?: boolean; disabled?: boolean; readOnly?: boolean; fullWidth?: boolean; resize?: "none" | "vertical" | "horizontal" | "both"; maxLength?: number; showCharCount?: boolean; minRows?: number; maxRows?: number; onValueChange?: (value: string) => void; classNames?: Partial<Record<TextareaSlot, string>>; styles?: Partial<Record<TextareaSlot, React.CSSProperties>>; }
@@ -2937,7 +2952,7 @@ export type TabsColor = SbColor;
 export type TabsPlacement = "top" | "start";
 export type TabsRadius = "none" | "sm" | "md" | "lg" | "full";
 export type TabsSize = SbSize;
-export type TabsSlot = "base" | "tabList" | "tab" | "cursor" | "panel";
+export type TabsSlot = | "base" | "bar" | "tabList" | "tab" | "cursor" | "panel" | "closeButton" | "addButton" | "moreButton";
 export type TabsVariant = "solid" | "underlined" | "outlined" | "light";
 export type TextAlign = keyof typeof textAlign;
 export type TextColor = SbColor | "foreground" | "muted" | "inherit";

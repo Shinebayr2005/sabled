@@ -19,6 +19,8 @@ export interface AccordionItemProps {
   subtitle?: React.ReactNode;
   /** Shown before the title, e.g. an icon or avatar. */
   startContent?: React.ReactNode;
+  /** Shown at the end of the title's row, outside the button, so it can hold buttons or links. */
+  endContent?: React.ReactNode;
   /** Panel content. */
   children?: React.ReactNode;
   disabled?: boolean;
@@ -48,6 +50,13 @@ export interface AccordionProps {
   headingLevel?: 2 | 3 | 4 | 5 | 6;
   /** Hide the chevron. */
   hideIndicator?: boolean;
+  /**
+   * Replaces the chevron. An element turns half a circle when its item opens; a
+   * function gets whether it is open and returns the icon to show.
+   */
+  expandIcon?: React.ReactNode | ((expanded: boolean) => React.ReactNode);
+  /** Which side of the title the icon is on. */
+  expandIconPlacement?: "start" | "end";
   className?: string;
   /** Extra classes for inner parts (`className` styles the outer element). */
   classNames?: Partial<Record<AccordionSlot, string>>;
@@ -101,6 +110,8 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
     keepContentMounted = false,
     headingLevel = 3,
     hideIndicator = false,
+    expandIcon,
+    expandIconPlacement = "end",
     className,
     classNames,
     styles,
@@ -148,6 +159,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
     triggers.current.get(items[target].id)?.focus();
   };
 
+  const swaps = typeof expandIcon === "function";
   const divided = variant === "light" || variant === "outlined" || variant === "shadow";
 
   return (
@@ -162,9 +174,81 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
     >
       {items.map((it, i) => {
         const isOpen = open.includes(it.id);
+        const hasEnd = it.endContent != null && it.endContent !== false;
         const disabled = isDisabled || !!it.disabled;
         const triggerId = `${baseId}-trigger-${it.id}`;
         const panelId = `${baseId}-panel-${it.id}`;
+        const turn = cx(
+          "shrink-0 text-default-400 transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none",
+          isOpen && (expandIcon === undefined ? "rotate-90" : !swaps && "rotate-180"),
+        );
+        const indicator = hideIndicator ? null : expandIcon === undefined ? (
+          <Chevron className={merge(turn, classNames?.indicator)} style={styles?.indicator} />
+        ) : (
+          <span
+            aria-hidden
+            className={merge(
+              cx("inline-flex", turn, swaps && "sb-accordion-swap"),
+              classNames?.indicator,
+            )}
+            style={styles?.indicator}
+          >
+            {swaps ? expandIcon(isOpen) : expandIcon}
+          </span>
+        );
+        const heading = (
+          <H
+            className={merge(cx("sb m-0", hasEnd && "min-w-0 flex-1"), classNames?.heading)}
+            style={styles?.heading}
+          >
+            <button
+              ref={(el) => {
+                if (el) triggers.current.set(it.id, el);
+                else triggers.current.delete(it.id);
+              }}
+              type="button"
+              id={triggerId}
+              aria-expanded={isOpen}
+              aria-controls={panelId}
+              disabled={disabled}
+              onClick={() => toggle(it.id)}
+              onKeyDown={(e) => onKeyDown(e, i)}
+              className={merge(
+                cx(
+                  "sb sb-press flex w-full items-center gap-3 text-start enabled:hover:bg-default-100",
+                  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus rounded-md",
+                  isCompact ? "py-2" : "py-4",
+                  disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
+                ),
+                classNames?.trigger,
+              )}
+              style={styles?.trigger}
+            >
+              {expandIconPlacement === "start" && indicator}
+              {it.startContent && <span className="flex shrink-0">{it.startContent}</span>}
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span
+                  className={merge(
+                    cx("font-medium text-foreground", isCompact ? "text-small" : "text-medium"),
+                    classNames?.title,
+                  )}
+                  style={styles?.title}
+                >
+                  {it.title}
+                </span>
+                {it.subtitle && (
+                  <span
+                    className={merge("text-small text-default-500", classNames?.subtitle)}
+                    style={styles?.subtitle}
+                  >
+                    {it.subtitle}
+                  </span>
+                )}
+              </span>
+              {expandIconPlacement === "end" && indicator}
+            </button>
+          </H>
+        );
         return (
           <div
             key={it.id}
@@ -172,64 +256,14 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
             className={merge(cx(itemVariant[variant]), classNames?.item)}
             style={styles?.item}
           >
-            <H className={merge("sb m-0", classNames?.heading)} style={styles?.heading}>
-              <button
-                ref={(el) => {
-                  if (el) triggers.current.set(it.id, el);
-                  else triggers.current.delete(it.id);
-                }}
-                type="button"
-                id={triggerId}
-                aria-expanded={isOpen}
-                aria-controls={panelId}
-                disabled={disabled}
-                onClick={() => toggle(it.id)}
-                onKeyDown={(e) => onKeyDown(e, i)}
-                className={merge(
-                  cx(
-                    "sb sb-press flex w-full items-center gap-3 text-start enabled:hover:bg-default-100",
-                    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus rounded-md",
-                    isCompact ? "py-2" : "py-4",
-                    disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
-                  ),
-                  classNames?.trigger,
-                )}
-                style={styles?.trigger}
-              >
-                {it.startContent && <span className="flex shrink-0">{it.startContent}</span>}
-                <span className="flex min-w-0 flex-1 flex-col">
-                  <span
-                    className={merge(
-                      cx("font-medium text-foreground", isCompact ? "text-small" : "text-medium"),
-                      classNames?.title,
-                    )}
-                    style={styles?.title}
-                  >
-                    {it.title}
-                  </span>
-                  {it.subtitle && (
-                    <span
-                      className={merge("text-small text-default-500", classNames?.subtitle)}
-                      style={styles?.subtitle}
-                    >
-                      {it.subtitle}
-                    </span>
-                  )}
-                </span>
-                {!hideIndicator && (
-                  <Chevron
-                    className={merge(
-                      cx(
-                        "shrink-0 text-default-400 transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none",
-                        isOpen && "rotate-90",
-                      ),
-                      classNames?.indicator,
-                    )}
-                    style={styles?.indicator}
-                  />
-                )}
-              </button>
-            </H>
+            {hasEnd ? (
+              <div className="flex items-center gap-2">
+                {heading}
+                <div className="shrink-0">{it.endContent}</div>
+              </div>
+            ) : (
+              heading
+            )}
             <div
               id={panelId}
               role="region"

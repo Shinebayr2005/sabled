@@ -26,6 +26,12 @@
       "description": ""
     },
     {
+      "name": "endContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown at the end of the title's row, outside the button, so it can hold buttons or links."
+    },
+    {
       "name": "startContent",
       "type": "ReactNode",
       "required": false,
@@ -83,6 +89,19 @@
       "type": "string[]",
       "required": false,
       "description": "Controlled open item ids."
+    },
+    {
+      "name": "expandIcon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Replaces the chevron. An element turns half a circle when its item opens; a\nfunction gets whether it is open and returns the icon to show."
+    },
+    {
+      "name": "expandIconPlacement",
+      "type": "\"start\" | \"end\"",
+      "default": "\"end\"",
+      "required": false,
+      "description": "Which side of the title the icon is on."
     },
     {
       "name": "headingLevel",
@@ -3328,7 +3347,7 @@
     },
     {
       "name": "indicator",
-      "type": "\"none\" | \"start\" | \"end\"",
+      "type": "\"start\" | \"end\" | \"none\"",
       "default": "\"end\"",
       "required": false,
       "description": "Where the check box sits. `none` hides it (the border alone shows the state)."
@@ -5846,7 +5865,7 @@
     },
     {
       "name": "labelPlacement",
-      "type": "\"center\" | \"start\" | \"end\"",
+      "type": "\"start\" | \"end\" | \"center\"",
       "default": "\"center\"",
       "required": false,
       "description": "Where the label sits along the line."
@@ -6767,7 +6786,7 @@
   "Flex": [
     {
       "name": "align",
-      "type": "\"center\" | \"start\" | \"end\" | \"stretch\" | \"baseline\"",
+      "type": "\"start\" | \"end\" | \"center\" | \"stretch\" | \"baseline\"",
       "required": false,
       "description": ""
     },
@@ -6799,7 +6818,7 @@
     },
     {
       "name": "justify",
-      "type": "\"center\" | \"start\" | \"end\" | \"between\" | \"around\" | \"evenly\"",
+      "type": "\"start\" | \"end\" | \"center\" | \"between\" | \"around\" | \"evenly\"",
       "required": false,
       "description": ""
     },
@@ -7174,7 +7193,7 @@
   "Grid": [
     {
       "name": "align",
-      "type": "\"center\" | \"start\" | \"end\" | \"stretch\" | \"baseline\"",
+      "type": "\"start\" | \"end\" | \"center\" | \"stretch\" | \"baseline\"",
       "required": false,
       "description": "Vertical alignment of the items in their row."
     },
@@ -7221,7 +7240,7 @@
   "Heading": [
     {
       "name": "align",
-      "type": "\"center\" | \"start\" | \"end\" | \"justify\"",
+      "type": "\"start\" | \"end\" | \"center\" | \"justify\"",
       "required": false,
       "description": ""
     },
@@ -10502,7 +10521,7 @@
     },
     {
       "name": "indicator",
-      "type": "\"none\" | \"start\" | \"end\"",
+      "type": "\"start\" | \"end\" | \"none\"",
       "default": "\"end\"",
       "required": false,
       "description": ""
@@ -11966,7 +11985,7 @@
   "Space": [
     {
       "name": "align",
-      "type": "\"center\" | \"start\" | \"end\" | \"stretch\" | \"baseline\"",
+      "type": "\"start\" | \"end\" | \"center\" | \"stretch\" | \"baseline\"",
       "required": false,
       "description": ""
     },
@@ -12302,7 +12321,7 @@
   "Stack": [
     {
       "name": "align",
-      "type": "\"center\" | \"start\" | \"end\" | \"stretch\" | \"baseline\"",
+      "type": "\"start\" | \"end\" | \"center\" | \"stretch\" | \"baseline\"",
       "required": false,
       "description": ""
     },
@@ -12335,7 +12354,7 @@
     },
     {
       "name": "justify",
-      "type": "\"center\" | \"start\" | \"end\" | \"between\" | \"around\" | \"evenly\"",
+      "type": "\"start\" | \"end\" | \"center\" | \"between\" | \"around\" | \"evenly\"",
       "required": false,
       "description": ""
     },
@@ -13108,6 +13127,12 @@
       "description": "Panel content."
     },
     {
+      "name": "closable",
+      "type": "boolean",
+      "required": false,
+      "description": "`false` keeps this tab when `Tabs` has `onClose`."
+    },
+    {
       "name": "disabled",
       "type": "boolean",
       "default": "false",
@@ -13121,6 +13146,19 @@
       "type": "ReactNode",
       "required": true,
       "description": "`<Tab>` elements."
+    },
+    {
+      "name": "addIcon",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "addLabel",
+      "type": "string",
+      "default": "Add tab",
+      "required": false,
+      "description": ""
     },
     {
       "name": "aria-label",
@@ -13141,6 +13179,19 @@
       "description": "Extra classes for inner parts (`className` styles the outer element)."
     },
     {
+      "name": "closeIcon",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "default": "Close",
+      "required": false,
+      "description": "Name of the close buttons, read before the tab's title."
+    },
+    {
       "name": "color",
       "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
       "default": "\"default\"",
@@ -13159,6 +13210,12 @@
       "default": "false",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "endContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown at the far end, beside the tab list."
     },
     {
       "name": "fullWidth",
@@ -13182,10 +13239,42 @@
       "description": "`automatic`: arrow keys select as they move (best when panels are cheap).\n`manual`: arrow keys move focus, Enter or Space selects."
     },
     {
+      "name": "moreIcon",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "moreLabel",
+      "type": "string",
+      "default": "More tabs",
+      "required": false,
+      "description": "Name of the button that lists the tabs that don't fit."
+    },
+    {
+      "name": "onAdd",
+      "type": "() => void",
+      "required": false,
+      "description": "Shows an add button after the tabs. Add a tab to your list when it is\ncalled; without `selectedKey` the new tab is selected."
+    },
+    {
+      "name": "onClose",
+      "type": "(key: string) => void",
+      "required": false,
+      "description": "Gives every tab a close button; Delete closes the focused one. Called with\nthe tab's id: remove it from your list. A neighbor is selected in its place."
+    },
+    {
       "name": "onSelectionChange",
       "type": "(key: string) => void",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "overflow",
+      "type": "\"menu\" | \"scroll\"",
+      "default": "\"scroll\"",
+      "required": false,
+      "description": "Tabs that don't fit: scroll sideways, or also list them in a menu at the end."
     },
     {
       "name": "placement",
@@ -13213,6 +13302,12 @@
       "default": "\"md\"",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "startContent",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Shown before the tab list."
     },
     {
       "name": "styles",
@@ -13398,7 +13493,7 @@
   "Text": [
     {
       "name": "align",
-      "type": "\"center\" | \"start\" | \"end\" | \"justify\"",
+      "type": "\"start\" | \"end\" | \"center\" | \"justify\"",
       "required": false,
       "description": ""
     },

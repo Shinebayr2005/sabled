@@ -33,3 +33,25 @@
     translate: 0 -6px;
   }
 }
+
+/* An icon that is swapped (not turned) fades in; two names, so each change plays it. */
+@media (prefers-reduced-motion: no-preference) {
+  .sb-accordion-swap {
+    animation: sb-accordion-swap 180ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  [aria-expanded="true"] > .sb-accordion-swap {
+    animation-name: sb-accordion-swap-open;
+  }
+}
+@keyframes sb-accordion-swap {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+@keyframes sb-accordion-swap-open {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+}

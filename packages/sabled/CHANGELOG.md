@@ -1,5 +1,11 @@
 # sabled
 
+## 0.9.43
+
+### Patch Changes
+
+- Tabs can be closed (`onClose`, `closable`, the Delete key) and added (`onAdd`), and tabs that don't fit are listed in a menu with `overflow="menu"`. `startContent` and `endContent` sit beside the list, and a selected tab out of view scrolls in. Accordion takes your own `expandIcon`, `expandIconPlacement="start"`, and `endContent` on an item for buttons beside its title.
+
 ## 0.9.42
 
 ### Patch Changes

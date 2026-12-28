@@ -1,4 +1,4 @@
-import { Accordion, AccordionItem, Avatar } from "sabled";
+import { Accordion, AccordionItem, Avatar, Button } from "sabled";
 import { Example, PropTable, Section } from "../../components/DocComponents";
 import { Playground } from "../../components/Playground";
 import { Tx } from "../../Tx";
@@ -26,6 +26,12 @@ const items = faq.map((f) => (
     {f.body}
   </AccordionItem>
 ));
+
+const Line = ({ d }: { d: string }) => (
+  <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden>
+    <path d={d} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+  </svg>
+);
 
 const AccordionDocs = () => (
   <div>
@@ -134,6 +140,52 @@ const AccordionDocs = () => (
           </AccordionItem>
           <AccordionItem id="c" title="Sessions">
             Devices that are signed in.
+          </AccordionItem>
+        </Accordion>
+      </Example>
+    </Section>
+
+    <Section title="Your own icon">
+      <Example
+        className="flex flex-col gap-8"
+        code={`<Accordion expandIcon={(open) => (open ? <Minus /> : <Plus />)}>…</Accordion>
+<Accordion expandIcon={<ArrowDown />} expandIconPlacement="start">…</Accordion>`}
+      >
+        <Accordion expandIcon={(open) => <Line d={open ? "M3.5 8h9" : "M8 3.5v9M3.5 8h9"} />}>
+          {items}
+        </Accordion>
+        <Accordion expandIcon={<Line d="M4 6l4 4 4-4" />} expandIconPlacement="start">
+          {items}
+        </Accordion>
+      </Example>
+    </Section>
+
+    <Section title="Buttons in the title row">
+      <Example
+        code={`<Accordion>
+  <AccordionItem
+    id="billing"
+    title="Billing"
+    endContent={<Button size="sm" variant="ghost">Edit</Button>}
+  >
+    …
+  </AccordionItem>
+</Accordion>`}
+      >
+        <Accordion>
+          <AccordionItem
+            id="billing"
+            title="Billing"
+            endContent={
+              <Button size="sm" variant="ghost">
+                Edit
+              </Button>
+            }
+          >
+            Your plan renews on 1 January.
+          </AccordionItem>
+          <AccordionItem id="team" title="Team">
+            Eight people can edit this project.
           </AccordionItem>
         </Accordion>
       </Example>

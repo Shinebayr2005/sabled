@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from "react";
-import { Tab, Tabs } from "sabled";
+import { useRef, useState, type ReactNode } from "react";
+import { Button, Tab, Tabs } from "sabled";
 import { Callout, Example, PropTable, Section } from "../../components/DocComponents";
 import { Playground } from "../../components/Playground";
 import { Tx } from "../../Tx";
@@ -35,6 +35,29 @@ const Controlled = () => {
     </div>
   );
 };
+
+const Editable = () => {
+  const [files, setFiles] = useState(["index.html", "styles.css", "app.js"]);
+  const count = useRef(0);
+  return (
+    <Tabs
+      aria-label="Open files"
+      onClose={(key) => setFiles(files.filter((f) => f !== key))}
+      onAdd={() => setFiles([...files, `untitled-${++count.current}.js`])}
+    >
+      {files.map((f) => (
+        <Tab key={f} id={f} title={f} closable={f !== "index.html"}>
+          <Panel>Contents of {f}</Panel>
+        </Tab>
+      ))}
+    </Tabs>
+  );
+};
+
+const months =
+  "January February March April May June July August September October November December".split(
+    " ",
+  );
 
 const TabsDocs = () => (
   <div>
@@ -185,6 +208,88 @@ const TabsDocs = () => (
             <Tab id="c" title="Sessions" />
           </Tabs>
         ))}
+      </Example>
+    </Section>
+
+    <Section title="Add and close tabs">
+      <Example
+        code={`const [files, setFiles] = useState(["index.html", "styles.css", "app.js"]);
+
+<Tabs
+  aria-label="Open files"
+  onClose={(key) => setFiles(files.filter((f) => f !== key))}
+  onAdd={() => setFiles([...files, newFile()])}
+>
+  {files.map((f) => (
+    <Tab key={f} id={f} title={f} closable={f !== "index.html"}>
+      Contents of {f}
+    </Tab>
+  ))}
+</Tabs>`}
+      >
+        <Editable />
+      </Example>
+      <p className="mt-3 leading-relaxed text-ink-muted">
+        <Tx
+          mn={
+            <>
+              Жагсаалт таных хэвээр: <code className="prose-code">onClose</code> дээр табыг хасаж,{" "}
+              <code className="prose-code">onAdd</code> дээр нэмнэ. Сонгосон таб хаагдвал хажуугийнх
+              нь сонгогдоно. Гараас Delete товч, хулганаар дунд товч мөн хаана.
+            </>
+          }
+        >
+          The list stays yours: remove the tab in <code className="prose-code">onClose</code> and
+          add one in <code className="prose-code">onAdd</code>. When the selected tab closes, its
+          neighbor is selected. The Delete key and the middle mouse button close a tab too.
+        </Tx>
+      </p>
+    </Section>
+
+    <Section title="Many tabs">
+      <Example
+        code={`<Tabs aria-label="Month" overflow="menu">
+  <Tab id="January" title="January">…</Tab>
+  …
+</Tabs>`}
+      >
+        <div className="w-full max-w-md">
+          <Tabs aria-label="Month" overflow="menu">
+            {months.map((m) => (
+              <Tab key={m} id={m} title={m}>
+                <Panel>Report for {m}</Panel>
+              </Tab>
+            ))}
+          </Tabs>
+        </div>
+      </Example>
+    </Section>
+
+    <Section title="Content beside the tabs">
+      <Example
+        code={`<Tabs
+  aria-label="Team"
+  variant="underlined"
+  startContent={<strong>Team</strong>}
+  endContent={<Button size="sm">Invite</Button>}
+>
+  <Tab id="members" title="Members">…</Tab>
+  <Tab id="roles" title="Roles">…</Tab>
+</Tabs>`}
+      >
+        <Tabs
+          aria-label="Team"
+          variant="underlined"
+          startContent={<strong className="text-small">Team</strong>}
+          endContent={<Button size="sm">Invite</Button>}
+        >
+          <Tab id="members" title="Members">
+            <Panel>Eight people can edit this project.</Panel>
+          </Tab>
+          <Tab id="roles" title="Roles">
+            <Panel>Owner, editor and viewer.</Panel>
+          </Tab>
+        </Tabs>
       </Example>
     </Section>
 

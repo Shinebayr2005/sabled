@@ -55,7 +55,7 @@ export default defineConfig({
     ).map(([name, device]) => ({
       name,
       use: { ...devices[device] },
-      testMatch: /(mobile|responsive-nav|table-virtual)\.spec\.ts$/,
+      testMatch: /(mobile|responsive-nav|table-virtual|tabs-accordion)\.spec\.ts$/,
     })),
   ],
   webServer: {

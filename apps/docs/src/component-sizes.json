@@ -1,18 +1,18 @@
 {
-  "version": "0.9.42",
+  "version": "0.9.43",
   "rows": [
     {
       "name": "Accordion",
-      "js": 3279,
-      "css": 3182,
-      "total": 6461,
+      "js": 3446,
+      "css": 3242,
+      "total": 6688,
       "budget": 6800
     },
     {
       "name": "AccordionItem",
-      "js": 3289,
-      "css": 3182,
-      "total": 6471,
+      "js": 3450,
+      "css": 3242,
+      "total": 6692,
       "budget": 6800
     },
     {
@@ -353,9 +353,9 @@
     },
     {
       "name": "DataTable",
-      "js": 15907,
+      "js": 15914,
       "css": 6822,
-      "total": 22729,
+      "total": 22736,
       "budget": 23550
     },
     {
@@ -1137,24 +1137,24 @@
     },
     {
       "name": "Tab",
-      "js": 3786,
-      "css": 3246,
-      "total": 7032,
-      "budget": 7350
+      "js": 7899,
+      "css": 4102,
+      "total": 12001,
+      "budget": 12500
     },
     {
       "name": "Table",
-      "js": 8467,
+      "js": 8492,
       "css": 4497,
-      "total": 12964,
+      "total": 12989,
       "budget": 13500
     },
     {
       "name": "Tabs",
-      "js": 3790,
-      "css": 3246,
-      "total": 7036,
-      "budget": 7350
+      "js": 7880,
+      "css": 4102,
+      "total": 11982,
+      "budget": 12450
     },
     {
       "name": "TagsInput",

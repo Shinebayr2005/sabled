@@ -244,6 +244,14 @@
       "id": "compact-and-disabled"
     },
     {
+      "title": "Your own icon",
+      "id": "your-own-icon"
+    },
+    {
+      "title": "Buttons in the title row",
+      "id": "buttons-in-the-title-row"
+    },
+    {
       "title": "Accessibility",
       "id": "accessibility"
     },
@@ -3042,6 +3050,18 @@
     {
       "title": "Sizes",
       "id": "sizes"
+    },
+    {
+      "title": "Add and close tabs",
+      "id": "add-and-close-tabs"
+    },
+    {
+      "title": "Many tabs",
+      "id": "many-tabs"
+    },
+    {
+      "title": "Content beside the tabs",
+      "id": "content-beside-the-tabs"
     },
     {
       "title": "API Reference",

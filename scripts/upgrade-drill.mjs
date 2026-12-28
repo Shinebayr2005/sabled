@@ -45,8 +45,19 @@ const stable = (types) =>
   types
     .filter((type) => !intentional.has(declared(type)))
     .map((type) => type.replace(/\/\*\*[\s\S]*?\*\/\s*/g, ""));
+// TypeScript lists a union's strings in the order it first met them, so a new
+// prop elsewhere can reorder them; the set of strings is what counts
+const literals = /^"[^"]*"(?: \| "[^"]*")+$/;
 const undocumented = (value) =>
-  JSON.parse(JSON.stringify(value, (key, v) => (key === "description" ? undefined : v)));
+  JSON.parse(
+    JSON.stringify(value, (key, v) =>
+      key === "description"
+        ? undefined
+        : key === "type" && literals.test(v)
+          ? v.split(" | ").sort().join(" | ")
+          : v,
+    ),
+  );
 
 async function exercise(browser, dir) {
   const page = await browser.newPage();

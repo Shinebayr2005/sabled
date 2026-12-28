@@ -1009,5 +1009,16 @@
   "Content below the table, inside its card.": "Хүснэгтийн доор, картан дотор нь байрлах агуулга.",
   "Set to `false` to hide the column titles. Screen readers still read them.": "`false` бол баганын гарчгийг нууна. Дэлгэц уншигч уншсаар байна.",
   "Extra classes for every row, or for each by its data.": "Бүх мөрт, эсвэл өгөгдлөөс нь хамаарч мөр тус бүрд нэмэх class.",
-  "Attributes for the header row, such as `onContextMenu`.": "Гарчгийн мөрийн attribute, жишээ нь `onContextMenu`."
+  "Attributes for the header row, such as `onContextMenu`.": "Гарчгийн мөрийн attribute, жишээ нь `onContextMenu`.",
+  "Shown at the end of the title's row, outside the button, so it can hold buttons or links.": "Гарчгийн мөрийн төгсгөлд, гарчгийн товчны гадна харагдана; тиймээс товч, холбоос байрлуулж болно.",
+  "Replaces the chevron. An element turns half a circle when its item opens; a\nfunction gets whether it is open and returns the icon to show.": "Сумыг солино. Элемент өгвөл хэсэг нээгдэхэд хагас эргэнэ; функц өгвөл нээлттэй эсэхийг аваад харуулах icon-оо буцаана.",
+  "Which side of the title the icon is on.": "Icon гарчгийн аль талд байх.",
+  "`false` keeps this tab when `Tabs` has `onClose`.": "`Tabs` нь `onClose`-той үед `false` бол энэ таб хаагдахгүй.",
+  "Name of the close buttons, read before the tab's title.": "Хаах товчны нэр; табын гарчгийн өмнө уншигдана.",
+  "Shown at the far end, beside the tab list.": "Табын жагсаалтын хажууд, хамгийн төгсгөлд харагдана.",
+  "Name of the button that lists the tabs that don't fit.": "Багтаагүй табуудыг жагсаадаг товчны нэр.",
+  "Shows an add button after the tabs. Add a tab to your list when it is\ncalled; without `selectedKey` the new tab is selected.": "Табуудын ард нэмэх товч харуулна. Дуудагдахад жагсаалтдаа таб нэмнэ; `selectedKey` өгөөгүй бол шинэ таб сонгогдоно.",
+  "Gives every tab a close button; Delete closes the focused one. Called with\nthe tab's id: remove it from your list. A neighbor is selected in its place.": "Таб бүрт хаах товч өгнө; Delete товч фокустай табыг хаана. Табын id-тай дуудагдах тул түүнийг жагсаалтаасаа хасна. Оронд нь хажуугийн таб сонгогдоно.",
+  "Tabs that don't fit: scroll sideways, or also list them in a menu at the end.": "Багтаагүй табууд: хажуу тийш гүйлгэх, эсвэл мөн төгсгөл дэх цэсэд жагсаах.",
+  "Shown before the tab list.": "Табын жагсаалтын өмнө харагдана."
 }
