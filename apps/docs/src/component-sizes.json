@@ -1,473 +1,473 @@
 {
-  "version": "0.9.47",
+  "version": "0.9.48",
   "rows": [
     {
       "name": "Accordion",
-      "js": 3446,
-      "css": 3242,
-      "total": 6688,
+      "js": 3450,
+      "css": 3335,
+      "total": 6785,
       "budget": 6800
     },
     {
       "name": "AccordionItem",
-      "js": 3450,
-      "css": 3242,
-      "total": 6692,
+      "js": 3448,
+      "css": 3335,
+      "total": 6783,
       "budget": 6800
     },
     {
       "name": "Affix",
-      "js": 2259,
-      "css": 2488,
-      "total": 4747,
+      "js": 2261,
+      "css": 2558,
+      "total": 4819,
       "budget": 5000
     },
     {
       "name": "Alert",
-      "js": 2894,
-      "css": 2847,
-      "total": 5741,
+      "js": 2899,
+      "css": 2930,
+      "total": 5829,
       "budget": 6050
     },
     {
       "name": "AlertDialog",
-      "js": 5747,
-      "css": 4526,
-      "total": 10273,
+      "js": 5743,
+      "css": 4603,
+      "total": 10346,
       "budget": 10400
     },
     {
       "name": "Anchor",
       "js": 2844,
-      "css": 2741,
-      "total": 5585,
+      "css": 2809,
+      "total": 5653,
       "budget": 5900
     },
     {
       "name": "AngleSlider",
-      "js": 3402,
-      "css": 3026,
-      "total": 6428,
+      "js": 3394,
+      "css": 3104,
+      "total": 6498,
       "budget": 6750
     },
     {
       "name": "AppShell",
-      "js": 3357,
-      "css": 3619,
-      "total": 6976,
+      "js": 3354,
+      "css": 3683,
+      "total": 7037,
       "budget": 7300
     },
     {
       "name": "AreaChart",
       "js": 6490,
-      "css": 3214,
-      "total": 9704,
+      "css": 3298,
+      "total": 9788,
       "budget": 10100
     },
     {
       "name": "AspectRatio",
-      "js": 1891,
-      "css": 2287,
-      "total": 4178,
+      "js": 1879,
+      "css": 2382,
+      "total": 4261,
       "budget": 4450
     },
     {
       "name": "Autocomplete",
       "js": 8310,
-      "css": 4064,
-      "total": 12374,
+      "css": 4148,
+      "total": 12458,
       "budget": 12650
     },
     {
       "name": "Avatar",
-      "js": 2917,
-      "css": 3214,
-      "total": 6131,
+      "js": 2920,
+      "css": 3268,
+      "total": 6188,
       "budget": 6300
     },
     {
       "name": "AvatarGroup",
-      "js": 2325,
-      "css": 3214,
-      "total": 5539,
+      "js": 2329,
+      "css": 3268,
+      "total": 5597,
       "budget": 5850
     },
     {
       "name": "BackTop",
-      "js": 3760,
-      "css": 3040,
-      "total": 6800,
+      "js": 3730,
+      "css": 3144,
+      "total": 6874,
       "budget": 7150
     },
     {
       "name": "Badge",
-      "js": 2947,
-      "css": 3926,
-      "total": 6873,
+      "js": 2940,
+      "css": 3989,
+      "total": 6929,
       "budget": 6950
     },
     {
       "name": "Banner",
-      "js": 2523,
-      "css": 2899,
-      "total": 5422,
+      "js": 2522,
+      "css": 2967,
+      "total": 5489,
       "budget": 5700
     },
     {
       "name": "BarChart",
       "js": 6481,
-      "css": 3214,
-      "total": 9695,
+      "css": 3298,
+      "total": 9779,
       "budget": 10100
     },
     {
       "name": "BarList",
-      "js": 3444,
-      "css": 3944,
-      "total": 7388,
+      "js": 3451,
+      "css": 4027,
+      "total": 7478,
       "budget": 7750
     },
     {
       "name": "Blockquote",
-      "js": 2784,
-      "css": 2487,
-      "total": 5271,
+      "js": 2787,
+      "css": 2563,
+      "total": 5350,
       "budget": 5550
     },
     {
       "name": "Breadcrumbs",
-      "js": 3229,
-      "css": 2688,
-      "total": 5917,
+      "js": 3242,
+      "css": 2775,
+      "total": 6017,
       "budget": 6200
     },
     {
       "name": "Burger",
       "js": 2209,
-      "css": 2727,
-      "total": 4936,
+      "css": 2802,
+      "total": 5011,
       "budget": 5200
     },
     {
       "name": "Button",
-      "js": 3752,
-      "css": 3812,
-      "total": 7564,
+      "js": 3753,
+      "css": 3881,
+      "total": 7634,
       "budget": 7650
     },
     {
       "name": "ButtonGroup",
       "js": 2080,
-      "css": 3812,
-      "total": 5892,
+      "css": 3881,
+      "total": 5961,
       "budget": 6050
     },
     {
       "name": "Calendar",
-      "js": 6162,
-      "css": 3718,
-      "total": 9880,
+      "js": 6179,
+      "css": 3801,
+      "total": 9980,
       "budget": 10200
     },
     {
       "name": "Card",
-      "js": 2805,
-      "css": 3213,
-      "total": 6018,
+      "js": 2793,
+      "css": 3291,
+      "total": 6084,
       "budget": 6300
     },
     {
       "name": "Carousel",
-      "js": 8909,
-      "css": 4501,
-      "total": 13410,
+      "js": 8946,
+      "css": 4620,
+      "total": 13566,
       "budget": 13950
     },
     {
       "name": "Cascader",
-      "js": 7386,
-      "css": 4098,
-      "total": 11484,
+      "js": 7382,
+      "css": 4165,
+      "total": 11547,
       "budget": 11950
     },
     {
       "name": "Center",
-      "js": 1847,
-      "css": 2205,
-      "total": 4052,
+      "js": 1848,
+      "css": 2301,
+      "total": 4149,
       "budget": 4300
     },
     {
       "name": "Checkbox",
-      "js": 3276,
-      "css": 3241,
-      "total": 6517,
+      "js": 3299,
+      "css": 3328,
+      "total": 6627,
       "budget": 6650
     },
     {
       "name": "CheckboxCard",
-      "js": 3448,
-      "css": 2917,
-      "total": 6365,
+      "js": 3456,
+      "css": 2993,
+      "total": 6449,
       "budget": 6700
     },
     {
       "name": "CheckboxGroup",
-      "js": 3924,
-      "css": 3271,
-      "total": 7195,
+      "js": 3937,
+      "css": 3387,
+      "total": 7324,
       "budget": 7350
     },
     {
       "name": "Chip",
-      "js": 2684,
-      "css": 2958,
-      "total": 5642,
+      "js": 2683,
+      "css": 3040,
+      "total": 5723,
       "budget": 5850
     },
     {
       "name": "ChipGroup",
       "js": 3261,
-      "css": 2819,
-      "total": 6080,
+      "css": 2896,
+      "total": 6157,
       "budget": 6400
     },
     {
       "name": "CircularProgress",
-      "js": 2704,
-      "css": 2812,
-      "total": 5516,
+      "js": 2692,
+      "css": 2887,
+      "total": 5579,
       "budget": 5700
     },
     {
       "name": "ClickOutside",
       "js": 422,
-      "css": 2177,
-      "total": 2599,
+      "css": 2247,
+      "total": 2669,
       "budget": 2750
     },
     {
       "name": "CloseButton",
       "js": 2651,
-      "css": 2510,
-      "total": 5161,
+      "css": 2604,
+      "total": 5255,
       "budget": 5450
     },
     {
       "name": "Code",
-      "js": 3743,
-      "css": 3384,
-      "total": 7127,
+      "js": 3739,
+      "css": 3475,
+      "total": 7214,
       "budget": 7450
     },
     {
       "name": "CodeBlock",
-      "js": 3742,
-      "css": 3384,
-      "total": 7126,
+      "js": 3757,
+      "css": 3475,
+      "total": 7232,
       "budget": 7450
     },
     {
       "name": "Collapse",
       "js": 2181,
-      "css": 2377,
-      "total": 4558,
+      "css": 2457,
+      "total": 4638,
       "budget": 4800
     },
     {
       "name": "ColorInput",
-      "js": 8955,
-      "css": 4549,
-      "total": 13504,
+      "js": 8972,
+      "css": 4630,
+      "total": 13602,
       "budget": 14050
     },
     {
       "name": "ColorPicker",
-      "js": 4566,
-      "css": 4263,
-      "total": 8829,
+      "js": 4613,
+      "css": 4390,
+      "total": 9003,
       "budget": 9200
     },
     {
       "name": "Combobox",
       "js": 8328,
-      "css": 4064,
-      "total": 12392,
+      "css": 4148,
+      "total": 12476,
       "budget": 12600
     },
     {
       "name": "CommandPalette",
       "js": 7129,
-      "css": 3534,
-      "total": 10663,
+      "css": 3618,
+      "total": 10747,
       "budget": 10800
     },
     {
       "name": "CompositeChart",
       "js": 6492,
-      "css": 3214,
-      "total": 9706,
+      "css": 3298,
+      "total": 9790,
       "budget": 10100
     },
     {
       "name": "confirm",
-      "js": 6359,
-      "css": 4506,
-      "total": 10865,
+      "js": 6371,
+      "css": 4593,
+      "total": 10964,
       "budget": 11050
     },
     {
       "name": "Confirm",
       "js": 5704,
-      "css": 4506,
-      "total": 10210,
+      "css": 4593,
+      "total": 10297,
       "budget": 10350
     },
     {
       "name": "Container",
-      "js": 1907,
-      "css": 2309,
-      "total": 4216,
+      "js": 1906,
+      "css": 2389,
+      "total": 4295,
       "budget": 4450
     },
     {
       "name": "ContextMenu",
       "js": 4630,
-      "css": 3212,
-      "total": 7842,
+      "css": 3260,
+      "total": 7890,
       "budget": 8150
     },
     {
       "name": "CopyButton",
-      "js": 3334,
-      "css": 3096,
-      "total": 6430,
+      "js": 3321,
+      "css": 3177,
+      "total": 6498,
       "budget": 6750
     },
     {
       "name": "Countdown",
-      "js": 3609,
-      "css": 2778,
-      "total": 6387,
+      "js": 3593,
+      "css": 2854,
+      "total": 6447,
       "budget": 6650
     },
     {
       "name": "DataTable",
-      "js": 16389,
-      "css": 7000,
-      "total": 23389,
+      "js": 16410,
+      "css": 7080,
+      "total": 23490,
       "budget": 23550
     },
     {
       "name": "DatePicker",
-      "js": 10786,
-      "css": 3995,
-      "total": 14781,
+      "js": 10764,
+      "css": 4065,
+      "total": 14829,
       "budget": 15300
     },
     {
       "name": "DateRangePicker",
       "js": 11341,
-      "css": 4781,
-      "total": 16122,
+      "css": 4827,
+      "total": 16168,
       "budget": 16600
     },
     {
       "name": "DateTimePicker",
-      "js": 12018,
-      "css": 4898,
-      "total": 16916,
+      "js": 12057,
+      "css": 4985,
+      "total": 17042,
       "budget": 17450
     },
     {
       "name": "Descriptions",
-      "js": 2322,
-      "css": 2754,
-      "total": 5076,
+      "js": 2314,
+      "css": 2812,
+      "total": 5126,
       "budget": 5350
     },
     {
       "name": "Divider",
-      "js": 2153,
-      "css": 2488,
-      "total": 4641,
+      "js": 2154,
+      "css": 2542,
+      "total": 4696,
       "budget": 4900
     },
     {
       "name": "DonutChart",
       "js": 4226,
-      "css": 3675,
-      "total": 7901,
+      "css": 3745,
+      "total": 7971,
       "budget": 8250
     },
     {
       "name": "DragHandle",
-      "js": 3664,
-      "css": 3079,
-      "total": 6743,
+      "js": 3675,
+      "css": 3137,
+      "total": 6812,
       "budget": 7050
     },
     {
       "name": "Drawer",
       "js": 5406,
-      "css": 3854,
-      "total": 9260,
+      "css": 3927,
+      "total": 9333,
       "budget": 9650
     },
     {
       "name": "DrawerForm",
       "js": 11571,
-      "css": 6026,
-      "total": 17597,
+      "css": 6111,
+      "total": 17682,
       "budget": 17950
     },
     {
       "name": "Dropdown",
-      "js": 4847,
-      "css": 3226,
-      "total": 8073,
+      "js": 4825,
+      "css": 3296,
+      "total": 8121,
       "budget": 8400
     },
     {
       "name": "Dropzone",
-      "js": 3540,
-      "css": 3170,
-      "total": 6710,
+      "js": 3539,
+      "css": 3252,
+      "total": 6791,
       "budget": 7050
     },
     {
       "name": "Editable",
-      "js": 3754,
-      "css": 2983,
-      "total": 6737,
+      "js": 3753,
+      "css": 3058,
+      "total": 6811,
       "budget": 7050
     },
     {
       "name": "Empty",
-      "js": 3062,
-      "css": 2787,
-      "total": 5849,
+      "js": 3071,
+      "css": 2867,
+      "total": 5938,
       "budget": 6150
     },
     {
       "name": "ErrorBoundary",
       "js": 2332,
-      "css": 2558,
-      "total": 4890,
+      "css": 2647,
+      "total": 4979,
       "budget": 5150
     },
     {
       "name": "ErrorFallback",
       "js": 2345,
-      "css": 2558,
-      "total": 4903,
+      "css": 2647,
+      "total": 4992,
       "budget": 5200
     },
     {
       "name": "EventCalendar",
-      "js": 6447,
-      "css": 3815,
-      "total": 10262,
+      "js": 6465,
+      "css": 3902,
+      "total": 10367,
       "budget": 10600
     },
     {
@@ -486,177 +486,177 @@
     },
     {
       "name": "Fieldset",
-      "js": 2175,
-      "css": 2532,
-      "total": 4707,
+      "js": 2174,
+      "css": 2610,
+      "total": 4784,
       "budget": 4950
     },
     {
       "name": "FileButton",
       "js": 352,
-      "css": 2190,
-      "total": 2542,
+      "css": 2265,
+      "total": 2617,
       "budget": 2700
     },
     {
       "name": "FilterBar",
-      "js": 25088,
-      "css": 7949,
-      "total": 33037,
+      "js": 25129,
+      "css": 8053,
+      "total": 33182,
       "budget": 33650
     },
     {
       "name": "Flex",
       "js": 2195,
-      "css": 2291,
-      "total": 4486,
+      "css": 2371,
+      "total": 4566,
       "budget": 4750
     },
     {
       "name": "FloatButton",
-      "js": 3735,
-      "css": 3040,
-      "total": 6775,
+      "js": 3734,
+      "css": 3144,
+      "total": 6878,
       "budget": 7100
     },
     {
       "name": "FloatButtonGroup",
-      "js": 3759,
-      "css": 3040,
-      "total": 6799,
+      "js": 3731,
+      "css": 3144,
+      "total": 6875,
       "budget": 7150
     },
     {
       "name": "FocusTrap",
       "js": 805,
-      "css": 2177,
-      "total": 2982,
+      "css": 2247,
+      "total": 3052,
       "budget": 3100
     },
     {
       "name": "Form",
-      "js": 4308,
-      "css": 2292,
-      "total": 6600,
+      "js": 4312,
+      "css": 2391,
+      "total": 6703,
       "budget": 6900
     },
     {
       "name": "FormBuilder",
       "js": 10188,
-      "css": 6146,
-      "total": 16334,
+      "css": 6215,
+      "total": 16403,
       "budget": 16700
     },
     {
       "name": "FunnelChart",
       "js": 4658,
-      "css": 3214,
-      "total": 7872,
+      "css": 3298,
+      "total": 7956,
       "budget": 8250
     },
     {
       "name": "GaugeChart",
       "js": 4701,
-      "css": 3214,
-      "total": 7915,
+      "css": 3298,
+      "total": 7999,
       "budget": 8300
     },
     {
       "name": "Grid",
-      "js": 2432,
-      "css": 2427,
-      "total": 4859,
+      "js": 2425,
+      "css": 2491,
+      "total": 4916,
       "budget": 5150
     },
     {
       "name": "GridItem",
-      "js": 2424,
-      "css": 2427,
-      "total": 4851,
+      "js": 2423,
+      "css": 2491,
+      "total": 4914,
       "budget": 5100
     },
     {
       "name": "Heading",
-      "js": 2180,
-      "css": 2583,
-      "total": 4763,
+      "js": 2176,
+      "css": 2665,
+      "total": 4841,
       "budget": 5050
     },
     {
       "name": "Heatmap",
-      "js": 4819,
-      "css": 3214,
-      "total": 8033,
+      "js": 4834,
+      "css": 3298,
+      "total": 8132,
       "budget": 8400
     },
     {
       "name": "Highlight",
       "js": 2241,
-      "css": 2273,
-      "total": 4514,
+      "css": 2368,
+      "total": 4609,
       "budget": 4750
     },
     {
       "name": "HoverCard",
-      "js": 4141,
-      "css": 3028,
-      "total": 7169,
-      "budget": 7250
+      "js": 4145,
+      "css": 3110,
+      "total": 7255,
+      "budget": 7600
     },
     {
       "name": "Image",
-      "js": 5892,
-      "css": 3655,
-      "total": 9547,
+      "js": 5893,
+      "css": 3737,
+      "total": 9630,
       "budget": 9950
     },
     {
       "name": "ImageGroup",
-      "js": 5880,
-      "css": 3655,
-      "total": 9535,
+      "js": 5876,
+      "css": 3737,
+      "total": 9613,
       "budget": 9950
     },
     {
       "name": "InfiniteScroll",
       "js": 3397,
-      "css": 3130,
-      "total": 6527,
+      "css": 3198,
+      "total": 6595,
       "budget": 6850
     },
     {
       "name": "Input",
-      "js": 6293,
-      "css": 3616,
-      "total": 9909,
+      "js": 6264,
+      "css": 3718,
+      "total": 9982,
       "budget": 10350
     },
     {
       "name": "InputAddon",
       "js": 1995,
-      "css": 2586,
-      "total": 4581,
+      "css": 2634,
+      "total": 4629,
       "budget": 4850
     },
     {
       "name": "InputGroup",
-      "js": 1996,
-      "css": 2586,
-      "total": 4582,
+      "js": 1995,
+      "css": 2634,
+      "total": 4629,
       "budget": 4850
     },
     {
       "name": "Kanban",
       "js": 12952,
-      "css": 4646,
-      "total": 17598,
+      "css": 4747,
+      "total": 17699,
       "budget": 18150
     },
     {
       "name": "Kbd",
-      "js": 2394,
-      "css": 2645,
-      "total": 5039,
+      "js": 2396,
+      "css": 2718,
+      "total": 5114,
       "budget": 5300
     },
     {
@@ -669,330 +669,330 @@
     {
       "name": "LineChart",
       "js": 6480,
-      "css": 3214,
-      "total": 9694,
+      "css": 3298,
+      "total": 9778,
       "budget": 10100
     },
     {
       "name": "Link",
-      "js": 3061,
-      "css": 2723,
-      "total": 5784,
+      "js": 3062,
+      "css": 2789,
+      "total": 5851,
       "budget": 6100
     },
     {
       "name": "List",
-      "js": 2312,
-      "css": 2444,
-      "total": 4756,
+      "js": 2311,
+      "css": 2525,
+      "total": 4836,
       "budget": 5000
     },
     {
       "name": "ListItem",
-      "js": 2313,
-      "css": 2444,
-      "total": 4757,
+      "js": 2314,
+      "css": 2525,
+      "total": 4839,
       "budget": 5000
     },
     {
       "name": "LoadingOverlay",
-      "js": 3217,
-      "css": 3305,
-      "total": 6522,
+      "js": 3188,
+      "css": 3366,
+      "total": 6554,
       "budget": 6850
     },
     {
       "name": "Mark",
-      "js": 1914,
-      "css": 2347,
-      "total": 4261,
+      "js": 1912,
+      "css": 2412,
+      "total": 4324,
       "budget": 4500
     },
     {
       "name": "Marquee",
       "js": 2071,
-      "css": 2444,
-      "total": 4515,
+      "css": 2526,
+      "total": 4597,
       "budget": 4800
     },
     {
       "name": "Masonry",
       "js": 2533,
-      "css": 2253,
-      "total": 4786,
+      "css": 2342,
+      "total": 4875,
       "budget": 5050
     },
     {
       "name": "Mentions",
-      "js": 7578,
-      "css": 3859,
-      "total": 11437,
+      "js": 7587,
+      "css": 3924,
+      "total": 11511,
       "budget": 11700
     },
     {
       "name": "Menu",
-      "js": 4618,
-      "css": 3573,
-      "total": 8191,
+      "js": 4606,
+      "css": 3622,
+      "total": 8228,
       "budget": 8550
     },
     {
       "name": "Menubar",
-      "js": 4925,
-      "css": 3394,
-      "total": 8319,
+      "js": 4934,
+      "css": 3480,
+      "total": 8414,
       "budget": 8700
     },
     {
       "name": "message",
-      "js": 7140,
-      "css": 4296,
-      "total": 11436,
+      "js": 7116,
+      "css": 4382,
+      "total": 11498,
       "budget": 11900
     },
     {
       "name": "Message",
-      "js": 4701,
-      "css": 4296,
-      "total": 8997,
+      "js": 4715,
+      "css": 4382,
+      "total": 9097,
       "budget": 9400
     },
     {
       "name": "Meter",
-      "js": 2589,
-      "css": 2601,
-      "total": 5190,
+      "js": 2595,
+      "css": 2686,
+      "total": 5281,
       "budget": 5400
     },
     {
       "name": "Modal",
-      "js": 4461,
-      "css": 3542,
-      "total": 8003,
+      "js": 4457,
+      "css": 3605,
+      "total": 8062,
       "budget": 8200
     },
     {
       "name": "MonthPicker",
-      "js": 9407,
-      "css": 4081,
-      "total": 13488,
+      "js": 9420,
+      "css": 4147,
+      "total": 13567,
       "budget": 13950
     },
     {
       "name": "Navbar",
-      "js": 3102,
-      "css": 3670,
-      "total": 6772,
+      "js": 3108,
+      "css": 3725,
+      "total": 6833,
       "budget": 7100
     },
     {
       "name": "NavbarLink",
-      "js": 3112,
-      "css": 3670,
-      "total": 6782,
+      "js": 3109,
+      "css": 3725,
+      "total": 6834,
       "budget": 7100
     },
     {
       "name": "NavLink",
-      "js": 3809,
-      "css": 3387,
-      "total": 7196,
+      "js": 3804,
+      "css": 3485,
+      "total": 7289,
       "budget": 7550
     },
     {
       "name": "notification",
       "js": 4233,
-      "css": 3510,
-      "total": 7743,
+      "css": 3605,
+      "total": 7838,
       "budget": 8100
     },
     {
       "name": "NumberFormatter",
-      "js": 2480,
-      "css": 2177,
-      "total": 4657,
+      "js": 2481,
+      "css": 2247,
+      "total": 4728,
       "budget": 4850
     },
     {
       "name": "NumberInput",
-      "js": 5217,
-      "css": 3226,
-      "total": 8443,
+      "js": 5222,
+      "css": 3337,
+      "total": 8559,
       "budget": 8750
     },
     {
       "name": "Overlay",
-      "js": 2049,
-      "css": 2429,
-      "total": 4478,
+      "js": 2033,
+      "css": 2509,
+      "total": 4542,
       "budget": 4750
     },
     {
       "name": "Pagination",
-      "js": 3954,
-      "css": 3211,
-      "total": 7165,
+      "js": 3973,
+      "css": 3285,
+      "total": 7258,
       "budget": 7500
     },
     {
       "name": "Pill",
-      "js": 2460,
-      "css": 2940,
-      "total": 5400,
+      "js": 2476,
+      "css": 3026,
+      "total": 5502,
       "budget": 5700
     },
     {
       "name": "PillGroup",
-      "js": 2459,
-      "css": 2940,
-      "total": 5399,
+      "js": 2476,
+      "css": 3026,
+      "total": 5502,
       "budget": 5700
     },
     {
       "name": "PinInput",
-      "js": 4595,
-      "css": 3399,
-      "total": 7994,
+      "js": 4596,
+      "css": 3480,
+      "total": 8076,
       "budget": 8350
     },
     {
       "name": "Popconfirm",
       "js": 6393,
-      "css": 4599,
-      "total": 10992,
+      "css": 4652,
+      "total": 11045,
       "budget": 11450
     },
     {
       "name": "Popover",
-      "js": 4080,
-      "css": 3017,
-      "total": 7097,
+      "js": 4078,
+      "css": 3095,
+      "total": 7173,
       "budget": 7200
     },
     {
       "name": "Portal",
       "js": 224,
-      "css": 2177,
-      "total": 2401,
+      "css": 2247,
+      "total": 2471,
       "budget": 2550
     },
     {
       "name": "Progress",
-      "js": 4065,
-      "css": 4117,
-      "total": 8182,
+      "js": 4061,
+      "css": 4167,
+      "total": 8228,
       "budget": 8550
     },
     {
       "name": "QRCode",
-      "js": 4166,
-      "css": 2195,
-      "total": 6361,
+      "js": 4175,
+      "css": 2273,
+      "total": 6448,
       "budget": 6700
     },
     {
       "name": "RadarChart",
       "js": 5181,
-      "css": 3214,
-      "total": 8395,
+      "css": 3298,
+      "total": 8479,
       "budget": 8750
     },
     {
       "name": "Radio",
-      "js": 2909,
-      "css": 3598,
-      "total": 6507,
+      "js": 2922,
+      "css": 3685,
+      "total": 6607,
       "budget": 6700
     },
     {
       "name": "RadioCard",
-      "js": 2653,
-      "css": 3021,
-      "total": 5674,
+      "js": 2644,
+      "css": 3107,
+      "total": 5751,
       "budget": 5950
     },
     {
       "name": "RadioGroup",
       "js": 3806,
-      "css": 3598,
-      "total": 7404,
+      "css": 3685,
+      "total": 7491,
       "budget": 7650
     },
     {
       "name": "Rating",
-      "js": 3736,
-      "css": 2970,
-      "total": 6706,
+      "js": 3754,
+      "css": 3048,
+      "total": 6802,
       "budget": 6850
     },
     {
       "name": "RelativeTime",
-      "js": 2313,
-      "css": 2177,
-      "total": 4490,
+      "js": 2316,
+      "css": 2247,
+      "total": 4563,
       "budget": 4650
     },
     {
       "name": "Result",
-      "js": 2575,
-      "css": 2872,
-      "total": 5447,
+      "js": 2570,
+      "css": 2943,
+      "total": 5513,
       "budget": 5750
     },
     {
       "name": "RingProgress",
-      "js": 2970,
-      "css": 2812,
-      "total": 5782,
+      "js": 2969,
+      "css": 2887,
+      "total": 5856,
       "budget": 6000
     },
     {
       "name": "SavedViews",
       "js": 8884,
-      "css": 5560,
-      "total": 14444,
+      "css": 5643,
+      "total": 14527,
       "budget": 14700
     },
     {
       "name": "ScatterChart",
-      "js": 5360,
-      "css": 3214,
-      "total": 8574,
+      "js": 5364,
+      "css": 3298,
+      "total": 8662,
       "budget": 8950
     },
     {
       "name": "Scheduler",
       "js": 5846,
-      "css": 4150,
-      "total": 9996,
-      "budget": 10000
+      "css": 4219,
+      "total": 10065,
+      "budget": 10500
     },
     {
       "name": "ScrollArea",
-      "js": 2406,
-      "css": 2542,
-      "total": 4948,
+      "js": 2404,
+      "css": 2602,
+      "total": 5006,
       "budget": 5200
     },
     {
       "name": "SearchInput",
-      "js": 7284,
-      "css": 3955,
-      "total": 11239,
+      "js": 7274,
+      "css": 4011,
+      "total": 11285,
       "budget": 11700
     },
     {
       "name": "SegmentedControl",
-      "js": 3606,
-      "css": 3232,
-      "total": 6838,
+      "js": 3609,
+      "css": 3299,
+      "total": 6908,
       "budget": 7150
     },
     {
       "name": "Select",
-      "js": 12446,
-      "css": 4344,
-      "total": 16790,
+      "js": 12473,
+      "css": 4413,
+      "total": 16886,
       "budget": 17250
     },
     {
@@ -1004,317 +1004,317 @@
     },
     {
       "name": "Sheet",
-      "js": 4041,
-      "css": 3148,
-      "total": 7189,
+      "js": 4042,
+      "css": 3202,
+      "total": 7244,
       "budget": 7550
     },
     {
       "name": "Sidebar",
       "js": 6222,
-      "css": 4218,
-      "total": 10440,
+      "css": 4315,
+      "total": 10537,
       "budget": 10850
     },
     {
       "name": "SignaturePad",
-      "js": 3531,
-      "css": 2974,
-      "total": 6505,
+      "js": 3530,
+      "css": 3033,
+      "total": 6563,
       "budget": 6850
     },
     {
       "name": "Skeleton",
       "js": 2181,
-      "css": 2496,
-      "total": 4677,
+      "css": 2552,
+      "total": 4733,
       "budget": 4950
     },
     {
       "name": "Slider",
-      "js": 5086,
-      "css": 3911,
-      "total": 8997,
+      "js": 5092,
+      "css": 3967,
+      "total": 9059,
       "budget": 9300
     },
     {
       "name": "SortableList",
-      "js": 3666,
-      "css": 3079,
-      "total": 6745,
+      "js": 3668,
+      "css": 3137,
+      "total": 6805,
       "budget": 7050
     },
     {
       "name": "Space",
       "js": 2203,
-      "css": 2227,
-      "total": 4430,
+      "css": 2315,
+      "total": 4518,
       "budget": 4700
     },
     {
       "name": "Sparkline",
-      "js": 3531,
-      "css": 2891,
-      "total": 6422,
+      "js": 3541,
+      "css": 2976,
+      "total": 6517,
       "budget": 6750
     },
     {
       "name": "Spinner",
-      "js": 2753,
-      "css": 2865,
-      "total": 5618,
+      "js": 2754,
+      "css": 2950,
+      "total": 5704,
       "budget": 5900
     },
     {
       "name": "Splitter",
-      "js": 3075,
-      "css": 2528,
-      "total": 5603,
+      "js": 3073,
+      "css": 2595,
+      "total": 5668,
       "budget": 5900
     },
     {
       "name": "SplitterPanel",
       "js": 3076,
-      "css": 2528,
-      "total": 5604,
+      "css": 2595,
+      "total": 5671,
       "budget": 5900
     },
     {
       "name": "Spoiler",
-      "js": 2360,
-      "css": 2715,
-      "total": 5075,
+      "js": 2361,
+      "css": 2794,
+      "total": 5155,
       "budget": 5350
     },
     {
       "name": "Stack",
-      "js": 2181,
-      "css": 2195,
-      "total": 4376,
+      "js": 2179,
+      "css": 2300,
+      "total": 4479,
       "budget": 4650
     },
     {
       "name": "StackedBarChart",
       "js": 6492,
-      "css": 3214,
-      "total": 9706,
+      "css": 3298,
+      "total": 9790,
       "budget": 10100
     },
     {
       "name": "StatCard",
       "js": 4269,
-      "css": 3662,
-      "total": 7931,
+      "css": 3731,
+      "total": 8000,
       "budget": 8300
     },
     {
       "name": "Statistic",
-      "js": 3606,
-      "css": 2778,
-      "total": 6384,
+      "js": 3583,
+      "css": 2854,
+      "total": 6437,
       "budget": 6600
     },
     {
       "name": "Stepper",
       "js": 5662,
-      "css": 5190,
-      "total": 10852,
+      "css": 5262,
+      "total": 10924,
       "budget": 11050
     },
     {
       "name": "Steps",
-      "js": 3079,
-      "css": 3497,
-      "total": 6576,
+      "js": 3076,
+      "css": 3552,
+      "total": 6628,
       "budget": 6900
     },
     {
       "name": "Switch",
       "js": 3096,
-      "css": 3667,
-      "total": 6763,
+      "css": 3771,
+      "total": 6867,
       "budget": 7100
     },
     {
       "name": "Tab",
-      "js": 8022,
-      "css": 4263,
-      "total": 12285,
+      "js": 8061,
+      "css": 4362,
+      "total": 12423,
       "budget": 12500
     },
     {
       "name": "Table",
-      "js": 8492,
-      "css": 4497,
-      "total": 12989,
+      "js": 8497,
+      "css": 4570,
+      "total": 13067,
       "budget": 13500
     },
     {
       "name": "Tabs",
-      "js": 8020,
-      "css": 4263,
-      "total": 12283,
+      "js": 8024,
+      "css": 4362,
+      "total": 12386,
       "budget": 12450
     },
     {
       "name": "TagsInput",
       "js": 5371,
-      "css": 3472,
-      "total": 8843,
+      "css": 3580,
+      "total": 8951,
       "budget": 9250
     },
     {
       "name": "Text",
-      "js": 3499,
-      "css": 2860,
-      "total": 6359,
+      "js": 3476,
+      "css": 2931,
+      "total": 6407,
       "budget": 6650
     },
     {
       "name": "Textarea",
-      "js": 5904,
-      "css": 3546,
-      "total": 9450,
+      "js": 5911,
+      "css": 3616,
+      "total": 9527,
       "budget": 9850
     },
     {
       "name": "ThemeToggle",
-      "js": 3628,
-      "css": 2887,
-      "total": 6515,
+      "js": 3621,
+      "css": 2958,
+      "total": 6579,
       "budget": 6850
     },
     {
       "name": "Timeline",
       "js": 2542,
-      "css": 2965,
-      "total": 5507,
+      "css": 3039,
+      "total": 5581,
       "budget": 5800
     },
     {
       "name": "TimePicker",
-      "js": 7895,
-      "css": 4217,
-      "total": 12112,
+      "js": 7927,
+      "css": 4300,
+      "total": 12227,
       "budget": 12600
     },
     {
       "name": "Toggle",
-      "js": 2515,
-      "css": 2903,
-      "total": 5418,
+      "js": 2513,
+      "css": 3008,
+      "total": 5521,
       "budget": 5700
     },
     {
       "name": "ToggleGroup",
-      "js": 3191,
-      "css": 3058,
-      "total": 6249,
+      "js": 3192,
+      "css": 3165,
+      "total": 6357,
       "budget": 6550
     },
     {
       "name": "ToggleGroupItem",
-      "js": 3198,
-      "css": 3058,
-      "total": 6256,
+      "js": 3191,
+      "css": 3165,
+      "total": 6356,
       "budget": 6550
     },
     {
       "name": "Toolbar",
-      "js": 2432,
-      "css": 2332,
-      "total": 4764,
+      "js": 2430,
+      "css": 2422,
+      "total": 4852,
       "budget": 5050
     },
     {
       "name": "ToolbarSeparator",
-      "js": 2535,
-      "css": 2332,
-      "total": 4867,
+      "js": 2543,
+      "css": 2422,
+      "total": 4965,
       "budget": 5150
     },
     {
       "name": "Tooltip",
       "js": 4434,
-      "css": 3722,
-      "total": 8156,
+      "css": 3803,
+      "total": 8237,
       "budget": 8500
     },
     {
       "name": "Tour",
       "js": 6600,
-      "css": 4871,
-      "total": 11471,
+      "css": 4943,
+      "total": 11543,
       "budget": 11750
     },
     {
       "name": "Transfer",
-      "js": 5637,
-      "css": 4063,
-      "total": 9700,
+      "js": 5632,
+      "css": 4149,
+      "total": 9781,
       "budget": 9950
     },
     {
       "name": "Transition",
-      "js": 2480,
-      "css": 2377,
-      "total": 4857,
+      "js": 2475,
+      "css": 2457,
+      "total": 4932,
       "budget": 5150
     },
     {
       "name": "Tree",
-      "js": 4356,
-      "css": 3117,
-      "total": 7473,
+      "js": 4380,
+      "css": 3209,
+      "total": 7589,
       "budget": 7800
     },
     {
       "name": "TreeSelect",
-      "js": 9357,
-      "css": 4375,
-      "total": 13732,
+      "js": 9348,
+      "css": 4458,
+      "total": 13806,
       "budget": 14250
     },
     {
       "name": "Truncate",
       "js": 2133,
-      "css": 2328,
-      "total": 4461,
+      "css": 2410,
+      "total": 4543,
       "budget": 4700
     },
     {
       "name": "Upload",
-      "js": 5516,
-      "css": 3427,
-      "total": 8943,
+      "js": 5526,
+      "css": 3514,
+      "total": 9040,
       "budget": 9350
     },
     {
       "name": "VirtualList",
-      "js": 2722,
-      "css": 2312,
-      "total": 5034,
+      "js": 2727,
+      "css": 2372,
+      "total": 5099,
       "budget": 5300
     },
     {
       "name": "VisuallyHidden",
-      "js": 1910,
-      "css": 2622,
-      "total": 4532,
+      "js": 1911,
+      "css": 2705,
+      "total": 4616,
       "budget": 4800
     },
     {
       "name": "Watermark",
-      "js": 2480,
-      "css": 2240,
-      "total": 4720,
+      "js": 2471,
+      "css": 2322,
+      "total": 4793,
       "budget": 5000
     },
     {
       "name": "YearPicker",
-      "js": 9431,
-      "css": 4081,
-      "total": 13512,
+      "js": 9443,
+      "css": 4147,
+      "total": 13590,
       "budget": 13950
     }
   ]

@@ -192,7 +192,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(
                 cx(
                   "relative inline-flex text-default-200 dark:text-default-300",
                   interactive &&
-                    "sb-press sb-press-sm ease-[cubic-bezier(0.34,1.56,0.64,1)] [@media(hover:hover)]:hover:scale-125",
+                    "sb-press sb-press-sm sb-touch [--sb-touch-width:0px] ease-[cubic-bezier(0.34,1.56,0.64,1)] [@media(hover:hover)]:hover:scale-125",
                 ),
                 classNames?.symbol,
               )}

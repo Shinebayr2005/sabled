@@ -30,6 +30,17 @@
   [data-dragging] > .sb-carousel-stacked {
     transition: none;
   }
+  /* a finger gets the space between the 8px dots, and more above and below */
+  @media (pointer: coarse) {
+    .sb-carousel-dot {
+      position: relative;
+    }
+    .sb-carousel-dot::before {
+      content: "";
+      position: absolute;
+      inset: -16px -8px;
+    }
+  }
   .sb-carousel-ring {
     stroke-dashoffset: var(--sb-ring);
     animation: sb-carousel-ring linear forwards;

@@ -80,7 +80,7 @@ const Pill = forwardRef<HTMLSpanElement, PillProps>(
           }
           onClick={onRemove}
           className={merge(
-            "sb sb-press sb-press-sm transition-colors inline-flex size-4 shrink-0 items-center justify-center rounded-full opacity-70 hover:bg-current/15 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-focus disabled:pointer-events-none",
+            "sb sb-press sb-press-sm [--sb-touch:32px] transition-colors inline-flex size-4 shrink-0 items-center justify-center rounded-full opacity-70 hover:bg-current/15 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-focus disabled:pointer-events-none",
             classNames?.closeButton,
           )}
           style={styles?.closeButton}

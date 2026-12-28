@@ -309,7 +309,7 @@ export const DragHandle = forwardRef<
   <span
     ref={ref}
     className={merge(
-      "inline-flex size-7 shrink-0 items-center justify-center rounded-md text-default-500 hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus aria-pressed:bg-primary/15 aria-pressed:text-primary-600",
+      "sb-touch inline-flex size-7 shrink-0 items-center justify-center rounded-md text-default-500 hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus aria-pressed:bg-primary/15 aria-pressed:text-primary-600",
       className,
     )}
     {...props}

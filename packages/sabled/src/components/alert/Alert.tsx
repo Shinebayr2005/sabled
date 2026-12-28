@@ -202,7 +202,7 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(
             aria-label={closeLabel}
             onClick={close}
             className={merge(
-              "sb -me-1 inline-flex size-6 shrink-0 items-center justify-center rounded-md opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-focus",
+              "sb sb-touch -me-1 inline-flex size-6 shrink-0 items-center justify-center rounded-md opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-focus",
               classNames?.closeButton,
             )}
             style={styles?.closeButton}

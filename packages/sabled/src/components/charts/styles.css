@@ -87,6 +87,15 @@
     flex: 1;
     accent-color: var(--color-primary);
   }
+  @media (pointer: coarse) {
+    .sb-plot-range input {
+      min-height: 32px;
+    }
+    .sb-plot-key button,
+    .sb-plot-range button {
+      min-height: 32px;
+    }
+  }
   .sb-plot [data-point] {
     cursor: crosshair;
   }

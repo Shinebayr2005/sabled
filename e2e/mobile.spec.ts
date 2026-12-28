@@ -121,4 +121,58 @@ test.describe("phone", () => {
     await last.scrollIntoViewIfNeeded();
     await onScreen(page, last);
   });
+
+  // tap beside what is drawn: `dx`, `dy` from the centre of the control
+  const tapBeside = async (page: Page, target: Locator, dx: number, dy: number) => {
+    await target.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    const box = (await target.boundingBox())!;
+    expect(Math.abs(dx) > box.width / 2 || Math.abs(dy) > box.height / 2).toBe(true);
+    await page.touchscreen.tap(box.x + box.width / 2 + dx, box.y + box.height / 2 + dy);
+  };
+
+  test("small controls answer to a finger that lands beside them", async ({ page }) => {
+    await openDocs(page, "checkbox");
+    const box = page.locator("main section .sb-checkbox input:enabled").nth(1);
+    const before = await box.isChecked();
+    await tapBeside(page, box, -14, 0);
+    await expect(box).toBeChecked({ checked: !before });
+
+    await openDocs(page, "pill");
+    const remove = page.getByRole("button", { name: "Remove Vite" });
+    await tapBeside(page, remove, 0, 12);
+    await expect(remove).toHaveCount(0);
+
+    await openDocs(page, "carousel");
+    const dots = page.locator('main [data-kind="dots"]').first().getByRole("button");
+    await tapBeside(page, dots.nth(2), 0, 14);
+    await expect(dots.nth(2)).toHaveAttribute("aria-current", "true");
+  });
+
+  test("the larger touch area adds no scrolling and stays off with a mouse", async ({
+    page,
+    browser,
+  }) => {
+    await openDocs(page, "tabs");
+    const scrolls = await page.evaluate(
+      () =>
+        [...document.querySelectorAll('main [role="tablist"]')].filter(
+          (list) => list.scrollHeight > list.clientHeight + 1,
+        ).length,
+    );
+    expect(scrolls).toBe(0);
+    const context = await browser.newContext({ hasTouch: false, isMobile: false });
+    const desktop = await context.newPage();
+    await openDocs(desktop, "pill");
+    const area = await desktop
+      .getByRole("button", { name: "Remove Vite" })
+      .evaluate((el) => getComputedStyle(el, "::before").content);
+    expect(area).toBe("none");
+    await context.close();
+  });
+
+  test("the buttons of NumberInput are wide enough for a finger", async ({ page }) => {
+    await openDocs(page, "number-input");
+    const up = page.getByRole("button", { name: "Increase" }).first();
+    expect((await up.boundingBox())!.width).toBeGreaterThanOrEqual(43);
+  });
 });

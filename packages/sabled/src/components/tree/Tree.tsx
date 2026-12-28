@@ -424,7 +424,7 @@ const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
             {hasKids ? (
               <span
                 aria-hidden
-                className="flex size-5 shrink-0 items-center justify-center rounded text-default-500 hover:bg-default-200"
+                className="sb-touch [--sb-touch:32px] flex size-5 shrink-0 items-center justify-center rounded text-default-500 hover:bg-default-200"
                 onClick={(e) => {
                   e.stopPropagation();
                   setFocusKey(node.key);

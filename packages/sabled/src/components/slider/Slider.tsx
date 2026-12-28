@@ -311,7 +311,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
   const rail = (
     <div
       className={cx(
-        "relative flex touch-none select-none",
+        "sb-touch relative flex touch-none select-none",
         isVertical ? "justify-center px-2" : "items-center py-2",
         isDisabled ? "cursor-not-allowed" : "cursor-pointer",
       )}

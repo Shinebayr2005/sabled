@@ -1087,7 +1087,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                     aria-current={i === cur || undefined}
                     onClick={() => go(i)}
                     className={cx(
-                      "sb sb-press h-2 rounded-full transition-[width,background-color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+                      "sb sb-press sb-carousel-dot h-2 rounded-full transition-[width,background-color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
                       i === cur ? "w-6 bg-primary" : "w-2 bg-default-300 hover:bg-default-400",
                     )}
                   />

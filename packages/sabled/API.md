@@ -692,7 +692,7 @@ Hotkey
 PageItem
 ```
 
-## Public CSS variables (18)
+## Public CSS variables (19)
 
 ```text
 --sb-border-width
@@ -713,9 +713,10 @@ PageItem
 --sb-series-8
 --sb-shadow
 --sb-spacing
+--sb-touch
 ```
 
-## Internal CSS variables outside the compatibility promise (46)
+## Internal CSS variables outside the compatibility promise (47)
 
 ```text
 --sb-aside-w
@@ -761,6 +762,7 @@ PageItem
 --sb-table-gap
 --sb-thumb
 --sb-tint
+--sb-touch-width
 --sb-transfer-height
 --sb-wide-display
 --sb-x

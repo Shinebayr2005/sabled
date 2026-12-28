@@ -553,7 +553,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
               className={merge(
                 cx(
                   iconButton,
-                  "relative z-20 -ms-7 me-1 size-6 opacity-70 hover:opacity-100",
+                  "relative z-20 -ms-7 me-1 size-6 [--sb-touch:32px] opacity-70 hover:opacity-100",
                   textColor,
                 ),
                 classNames?.closeButton,

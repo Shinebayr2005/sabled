@@ -155,7 +155,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
     const thumb =
       "pointer-events-none absolute size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[var(--sb-thumb,#fff)] shadow-[0_0_0_1px_rgba(0,0,0,.3),0_1px_3px_rgba(0,0,0,.4)]";
     const track =
-      "relative h-3 w-full cursor-pointer touch-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-content1";
+      "sb-touch [--sb-touch:24px] relative h-3 w-full cursor-pointer touch-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-content1";
 
     return (
       <div
@@ -434,7 +434,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
                   }}
                   className={merge(
                     cx(
-                      "size-6 rounded-md border border-foreground/15 transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+                      "sb-touch [--sb-touch:32px] size-6 rounded-md border border-foreground/15 transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
                       on && "ring-2 ring-foreground ring-offset-2 ring-offset-content1",
                     ),
                     classNames?.option,

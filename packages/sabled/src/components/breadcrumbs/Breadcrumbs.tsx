@@ -79,7 +79,7 @@ const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
       </li>
     );
     const linkCls = merge(
-      "inline-flex max-w-full items-center gap-1 rounded-sm text-default-600 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+      "sb-touch [--sb-touch-width:0px] inline-flex max-w-full items-center gap-1 rounded-sm text-default-600 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
       classNames?.link,
     );
     return (

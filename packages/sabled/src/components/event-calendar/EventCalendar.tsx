@@ -160,7 +160,7 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
       setFocus(m);
     };
     const nav =
-      "sb-press sb-press-sm inline-flex size-8 items-center justify-center rounded-lg text-default-600 hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus";
+      "sb-press sb-press-sm [--sb-touch-width:0px] inline-flex size-8 items-center justify-center rounded-lg text-default-600 hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus";
 
     return (
       <div

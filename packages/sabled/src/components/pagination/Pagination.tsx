@@ -248,7 +248,9 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
     current = false,
   ) => {
     const shared = {
-      "aria-label": label,
+      // text of your own is part of the name: voice control goes by what is seen
+      "aria-label":
+        typeof children === "string" && !label.includes(children) ? `${children}, ${label}` : label,
       "aria-current": current ? ("page" as const) : undefined,
       className,
       style: props.style,

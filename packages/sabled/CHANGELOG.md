@@ -1,5 +1,11 @@
 # sabled
 
+## 0.9.48
+
+### Patch Changes
+
+- Small controls are easier to hit with a finger. On touch-first screens close and remove buttons, checkboxes, Carousel dots, Rating stars, Slider, ColorPicker, Breadcrumbs and others answer to an invisible area of up to 40px around them and look the same; `--sb-touch` sets its size. NumberInput's buttons and the zoom controls of charts are larger there. Pagination puts your own text for `prevIcon`, `nextIcon` and `formatLabel` into the accessible name.
+
 ## 0.9.47
 
 ### Patch Changes

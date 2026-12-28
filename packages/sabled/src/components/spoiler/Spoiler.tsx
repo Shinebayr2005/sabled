@@ -95,7 +95,7 @@ const Spoiler = forwardRef<HTMLDivElement, SpoilerProps>(
               onExpandedChange?.(!expanded);
             }}
             className={merge(
-              "mt-1 rounded text-sm font-medium text-primary-600 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+              "sb-touch mt-1 rounded text-sm font-medium text-primary-600 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
               classNames?.toggle,
             )}
             style={styles?.toggle}

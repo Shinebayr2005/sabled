@@ -38,9 +38,9 @@ describe("Pagination", () => {
         formatLabel={(p) => `#${p}`}
       />,
     );
-    expect(screen.getByRole("button", { name: "Previous page" }).textContent).toBe("Newer");
-    expect(screen.getByRole("button", { name: "Next page" }).textContent).toBe("Older");
-    expect(screen.getByRole("button", { name: "Page 15" }).textContent).toBe("#15");
+    expect(screen.getByRole("button", { name: "Newer, Previous page" }).textContent).toBe("Newer");
+    expect(screen.getByRole("button", { name: "Older, Next page" }).textContent).toBe("Older");
+    expect(screen.getByRole("button", { name: "#15, Page 15" }).textContent).toBe("#15");
     expect(screen.getByRole("button", { name: "Next 3 pages" }).textContent).toContain("~");
   });
 

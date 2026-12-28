@@ -64,6 +64,7 @@ const stable = [
   "--sb-motion-duration",
   "--sb-motion-easing",
   "--sb-press-duration",
+  "--sb-touch",
   ...Array.from({ length: 8 }, (_, i) => "--sb-series-" + (i + 1)),
 ];
 for (const token of stable)

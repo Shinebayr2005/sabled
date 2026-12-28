@@ -80,7 +80,7 @@ Compare the version with your installed package and check its declarations for i
 
 `DataTable` accepts a stable `loadPage(query, signal)` callback returning `Promise<{ rows, total }>`. Filter and sort before paging. Pass the signal to fetch and use stable row IDs to preserve selection. [Working dashboard example](https://github.com/Shinebayr2005/sabled/blob/main/apps/docs/src/blocks/Dashboard.tsx).
 
-Use `--sb-motion-duration`, `--sb-motion-easing` and `--sb-press-duration` for press feedback, `--sb-focus-color` for Button focus and `--sb-table-gap` for DataTable spacing. Reduced motion follows the user's OS setting.
+Use `--sb-motion-duration`, `--sb-motion-easing` and `--sb-press-duration` for press feedback, `--sb-touch` for the touch area of small controls on phones (40px), `--sb-focus-color` for Button focus and `--sb-table-gap` for DataTable spacing. Reduced motion follows the user's OS setting.
 
 ## Installation
 

@@ -242,7 +242,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
         onPointerLeave={stopHold}
         onPointerCancel={stopHold}
         className={merge(
-          "sb sb-press sb-press-sm flex flex-1 items-center justify-center px-1.5 text-default-500 transition-colors hover:bg-default-200 hover:text-foreground disabled:pointer-events-none disabled:opacity-40",
+          "sb sb-press sb-press-sm [--sb-touch:0px] flex flex-1 items-center justify-center px-1.5 text-default-500 transition-colors hover:bg-default-200 hover:text-foreground disabled:pointer-events-none disabled:opacity-40",
           classNames?.stepper,
         )}
         style={styles?.stepper}
@@ -362,7 +362,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
             <span className="flex items-center pe-3 text-default-600">{endContent}</span>
           )}
           {!hideStepper && (
-            <div className="flex w-7 shrink-0 flex-col border-s border-default-200">
+            <div className="flex w-7 pointer-coarse:w-11! shrink-0 flex-col border-s border-default-200">
               {stepButton(1)}
               <span className="border-t border-default-200" />
               {stepButton(-1)}

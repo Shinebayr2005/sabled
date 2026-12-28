@@ -277,7 +277,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
               aria-label="Clear"
               onClick={clear}
               className={merge(
-                "sb absolute end-2 top-2 inline-flex h-6 w-6 items-center justify-center rounded-full text-default-500 hover:bg-default-100 hover:text-default-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                "sb sb-touch absolute end-2 top-2 inline-flex h-6 w-6 items-center justify-center rounded-full text-default-500 hover:bg-default-100 hover:text-default-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                 classNames?.clearButton,
               )}
               style={styles?.clearButton}
