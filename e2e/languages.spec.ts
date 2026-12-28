@@ -1,5 +1,5 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import AxeBuilder from "./axe";
 
 test("setLocale puts every text on the page in Mongolian, live and back", async ({ page }) => {
   await page.goto("/languages");

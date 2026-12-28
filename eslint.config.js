@@ -86,7 +86,15 @@ export default defineConfig([
   // check:release wants every browser test to pass the first time: none skipped, none timed
   {
     files: ["e2e/**"],
+    ignores: ["e2e/axe.ts"],
     rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          name: "@axe-core/playwright",
+          message: "Import AxeBuilder from ./axe: Playwright's Firefox crashes without it.",
+        },
+      ],
       "no-restricted-syntax": [
         "error",
         {
