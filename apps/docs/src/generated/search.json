@@ -394,6 +394,10 @@
       "id": "colors"
     },
     {
+      "title": "Color from the name",
+      "id": "color-from-the-name"
+    },
+    {
       "title": "Radius",
       "id": "radius"
     },
@@ -2201,6 +2205,14 @@
       "id": "siblings-and-boundaries"
     },
     {
+      "title": "Short form",
+      "id": "short-form"
+    },
+    {
+      "title": "Links",
+      "id": "links"
+    },
+    {
       "title": "API Reference",
       "id": "api-reference"
     }
@@ -3443,6 +3455,10 @@
     {
       "title": "Pictures",
       "id": "pictures"
+    },
+    {
+      "title": "Folder, paste and camera",
+      "id": "folder-paste-and-camera"
     },
     {
       "title": "Validation",

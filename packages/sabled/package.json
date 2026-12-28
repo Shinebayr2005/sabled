@@ -1,6 +1,6 @@
 {
   "name": "sabled",
-  "version": "0.9.45",
+  "version": "0.9.46",
   "description": "Sabled UI: a zero-setup React UI library with 150+ TypeScript components, accessible controls, charts and dark mode. No provider or manual CSS import required.",
   "main": "dist/index.cjs.js",
   "module": "dist/esm/index.js",
@@ -106,7 +106,7 @@
       "name": "whole library (esm)",
       "path": "dist/esm/index.js",
       "import": "*",
-      "limit": "169.5 kB"
+      "limit": "170.4 kB"
     },
     {
       "name": "LineChart only",
@@ -220,7 +220,7 @@
       "name": "Pagination only",
       "path": "dist/esm/index.js",
       "import": "{ Pagination }",
-      "limit": "6.8 kB"
+      "limit": "7.25 kB"
     },
     {
       "name": "Popover only",
@@ -262,7 +262,7 @@
       "name": "Upload only",
       "path": "dist/esm/index.js",
       "import": "{ Upload }",
-      "limit": "8.35 kB"
+      "limit": "8.95 kB"
     },
     {
       "name": "Form only",
@@ -345,7 +345,7 @@
     {
       "name": "cjs bundle",
       "path": "dist/index.cjs.js",
-      "limit": "169.15 kB"
+      "limit": "170.15 kB"
     },
     {
       "name": "sabled/hooks (all)",

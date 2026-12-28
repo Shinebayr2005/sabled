@@ -154,7 +154,7 @@ Avatar.alt?: string = ""
 Avatar.bordered?: boolean = false
 Avatar.className?: string = ""
 Avatar.classNames?: Partial<Record<AvatarSlot, string>>
-Avatar.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
+Avatar.color?: "auto" | "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
 Avatar.disabled?: boolean = false
 Avatar.fallback?: ReactNode
 Avatar.getInitials?: (name: string) => string = (name: string) =>
@@ -1431,11 +1431,19 @@ Pagination.color?: "default" | "primary" | "secondary" | "success" | "warning" |
 Pagination.compact?: boolean = false
 Pagination.defaultPage?: number = 1
 Pagination.disabled?: boolean = false
+Pagination.dotsIcon?: ReactNode
+Pagination.formatLabel?: (page: number) => ReactNode
+Pagination.getHref?: (page: number) => string
+Pagination.nextIcon?: ReactNode
 Pagination.onChange?: (page: number) => void
 Pagination.page?: number
+Pagination.prevIcon?: ReactNode
 Pagination.radius?: "none" | "sm" | "md" | "lg" | "full" = "md"
+Pagination.renderLink?: (props: AnchorHTMLAttributes<HTMLAnchorElement>) => ReactNode
 Pagination.showControls?: boolean = true
+Pagination.showPages?: boolean = true
 Pagination.siblings?: number = 1
+Pagination.simple?: boolean = false
 Pagination.size?: "sm" | "md" | "lg" = "md"
 Pagination.styles?: Partial<Record<PaginationSlot, CSSProperties>>
 Pagination.total: number
@@ -2289,10 +2297,12 @@ Truncate.position?: "start" | "end" | "middle" = "end"
 Truncate.showTitle?: boolean = true
 Truncate.styles?: Partial<Record<"base" | "tooltip" | "text" | "suffix", CSSProperties>>
 Upload.accept?: string
+Upload.capture?: false | true | "user" | "environment"
 Upload.className?: string
 Upload.classNames?: Partial<Record<UploadSlot, string>>
 Upload.defaultFileList?: UploadFile[] = []
 Upload.description?: ReactNode
+Upload.directory?: boolean = false
 Upload.disabled?: boolean = false
 Upload.fileList?: UploadFile[]
 Upload.hideList?: boolean = false
@@ -2303,6 +2313,7 @@ Upload.maxSize?: number
 Upload.multiple?: boolean = false
 Upload.name?: string
 Upload.onChange?: (files: UploadFile[]) => void
+Upload.pastable?: boolean = false
 Upload.styles?: Partial<Record<UploadSlot, CSSProperties>>
 Upload.upload?: (file: File, ctx: UploadContext) => Promise<string | void>
 Upload.validate?: (file: File) => string | null | undefined
@@ -2618,7 +2629,7 @@ export interface AppShellMobileNav { items: readonly Pick<MenuItem, "key" | "lab
 export interface AppShellProps extends React.HTMLAttributes<HTMLDivElement> { header?: React.ReactNode; sidebar?: React.ReactNode; mobileNav?: AppShellMobileNav; aside?: React.ReactNode; footer?: React.ReactNode; headerHeight?: string; sidebarWidth?: string; sidebarCollapsed?: boolean; collapsedWidth?: string; asideWidth?: string; height?: string; sidebarOpen?: boolean; onSidebarOpenChange?: (open: boolean) => void; sidebarLabel?: string; mainAs?: React.ElementType; classNames?: Partial<Record<AppShellSlot, string>>; styles?: Partial<Record<AppShellSlot, React.CSSProperties>>; }
 export interface AspectRatioProps extends React.HTMLAttributes<HTMLDivElement> { ratio?: number; }
 export interface AvatarGroupProps { classNames?: Partial<Record<"base" | "count", string>>; styles?: Partial<Record<"base" | "count", React.CSSProperties>>; children: React.ReactNode; max?: number; total?: number; size?: AvatarSize; radius?: AvatarRadius; grid?: boolean; renderCount?: (count: number) => React.ReactNode; "aria-label"?: string; className?: string; }
-export interface AvatarProps { classNames?: Partial<Record<AvatarSlot, string>>; styles?: Partial<Record<AvatarSlot, React.CSSProperties>>; src?: string; alt?: string; size?: AvatarSize; radius?: AvatarRadius; color?: AvatarColor; name?: string; className?: string; onClick?: () => void; bordered?: boolean; disabled?: boolean; showFallback?: boolean; fallback?: React.ReactNode; imgProps?: React.ImgHTMLAttributes<HTMLImageElement>; icon?: React.ReactNode; getInitials?: (name: string) => string; }
+export interface AvatarProps { classNames?: Partial<Record<AvatarSlot, string>>; styles?: Partial<Record<AvatarSlot, React.CSSProperties>>; src?: string; alt?: string; size?: AvatarSize; radius?: AvatarRadius; color?: AvatarColor | "auto"; name?: string; className?: string; onClick?: () => void; bordered?: boolean; disabled?: boolean; showFallback?: boolean; fallback?: React.ReactNode; imgProps?: React.ImgHTMLAttributes<HTMLImageElement>; icon?: React.ReactNode; getInitials?: (name: string) => string; }
 export interface BackTopProps extends Omit<FloatButtonProps, "onClick"> { visibilityHeight?: number; target?: () => HTMLElement | Window | null; onClick?: () => void; }
 export interface BadgeProps { classNames?: Partial<Record<BadgeSlot, string>>; styles?: Partial<Record<BadgeSlot, React.CSSProperties>>; children?: React.ReactNode; variant?: BadgeVariant; color?: BadgeColor; size?: BadgeSize; radius?: BadgeRadius; className?: string; content?: React.ReactNode; showOutline?: boolean; oneChar?: boolean; dot?: boolean; placement?: BadgePlacement; invisible?: boolean; disableAnimation?: boolean; max?: number; showZero?: boolean; }
 export interface BannerProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> { title?: React.ReactNode; children?: React.ReactNode; icon?: React.ReactNode; action?: React.ReactNode; color?: Color; variant?: "solid" | "flat"; onClose?: () => void; sticky?: boolean; classNames?: Partial<Record<BannerSlot, string>>; styles?: Partial<Record<BannerSlot, React.CSSProperties>>; }
@@ -2747,7 +2758,7 @@ export interface NotificationOptions { key?: string; title: React.ReactNode; des
 export interface NumberFormatterProps extends Omit< React.HTMLAttributes<HTMLSpanElement>, "prefix" > { value: number | bigint | null | undefined; locale?: string; currency?: string; notation?: "standard" | "compact" | "scientific" | "engineering"; percent?: boolean; decimals?: number; signDisplay?: "auto" | "always" | "exceptZero" | "never"; prefix?: React.ReactNode; suffix?: React.ReactNode; fallback?: React.ReactNode; formatOptions?: Intl.NumberFormatOptions; }
 export interface NumberInputProps extends Omit< React.InputHTMLAttributes<HTMLInputElement>, "size" | "value" | "defaultValue" | "onChange" | "type" | "min" | "max" | "step" > { value?: number | null; defaultValue?: number | null; onValueChange?: (value: number | null) => void; min?: number; max?: number; step?: number; precision?: number; formatOptions?: Intl.NumberFormatOptions; locale?: string; label?: React.ReactNode; description?: React.ReactNode; errorMessage?: React.ReactNode; invalid?: boolean; disabled?: boolean; readOnly?: boolean; required?: boolean; hideStepper?: boolean; startContent?: React.ReactNode; endContent?: React.ReactNode; variant?: NumberInputVariant; size?: NumberInputSize; radius?: NumberInputRadius; classNames?: Partial<Record<NumberInputSlot, string>>; styles?: Partial<Record<NumberInputSlot, React.CSSProperties>>; }
 export interface OverlayProps extends React.HTMLAttributes<HTMLDivElement> { classNames?: Partial<Record<"base" | "backdrop" | "content", string>>; styles?: Partial<Record<"base" | "backdrop" | "content", React.CSSProperties>>; fixed?: boolean; opacity?: number; blur?: number; color?: string; gradient?: string; zIndex?: number; center?: boolean; children?: React.ReactNode; }
-export interface PaginationProps { total: number; page?: number; defaultPage?: number; onChange?: (page: number) => void; siblings?: number; boundaries?: number; showControls?: boolean; compact?: boolean; variant?: PaginationVariant; color?: PaginationColor; size?: PaginationSize; radius?: PaginationRadius; disabled?: boolean; "aria-label"?: string; className?: string; classNames?: Partial<Record<PaginationSlot, string>>; styles?: Partial<Record<PaginationSlot, React.CSSProperties>>; }
+export interface PaginationProps { total: number; page?: number; defaultPage?: number; onChange?: (page: number) => void; siblings?: number; boundaries?: number; showControls?: boolean; showPages?: boolean; simple?: boolean; formatLabel?: (page: number) => React.ReactNode; getHref?: (page: number) => string; renderLink?: (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => React.ReactNode; prevIcon?: React.ReactNode; nextIcon?: React.ReactNode; dotsIcon?: React.ReactNode; compact?: boolean; variant?: PaginationVariant; color?: PaginationColor; size?: PaginationSize; radius?: PaginationRadius; disabled?: boolean; "aria-label"?: string; className?: string; classNames?: Partial<Record<PaginationSlot, string>>; styles?: Partial<Record<PaginationSlot, React.CSSProperties>>; }
 export interface PillGroupProps extends React.HTMLAttributes<HTMLDivElement> { children: React.ReactNode; gap?: "xs" | "sm" | "md"; }
 export interface PillProps extends React.HTMLAttributes<HTMLSpanElement> { classNames?: Partial<Record<"base" | "label" | "closeButton", string>>; styles?: Partial<Record<"base" | "label" | "closeButton", React.CSSProperties>>; children: React.ReactNode; color?: Color; size?: "sm" | "md" | "lg"; onRemove?: () => void; removeLabel?: string; disabled?: boolean; }
 export interface PinInputProps extends Omit< React.HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue" | "color" > { classNames?: Partial< Record<"base" | "group" | "separator" | "input" | "label" | "helper", string> >; styles?: Partial< Record<"base" | "group" | "separator" | "input" | "label" | "helper", React.CSSProperties> >; length?: number; value?: string; defaultValue?: string; onValueChange?: (value: string) => void; onComplete?: (value: string) => void; type?: "numeric" | "alphanumeric"; mask?: boolean; groupSize?: number; label?: React.ReactNode; description?: React.ReactNode; errorMessage?: React.ReactNode; invalid?: boolean; disabled?: boolean; required?: boolean; autoFocus?: boolean; size?: SbSize; variant?: FieldVariant; color?: FieldColor; radius?: FieldRadius; name?: string; placeholder?: string; }
@@ -2826,8 +2837,8 @@ export interface TreeSelectMultipleProps extends Common { multiple: true; value?
 export interface TreeSelectSingleProps extends Common { multiple?: false; value?: string | null; defaultValue?: string | null; onValueChange?: (value: string | null) => void; }
 export interface TruncateProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, "children"> { classNames?: Partial<Record<"base" | "text" | "suffix" | "tooltip", string>>; styles?: Partial<Record<"base" | "text" | "suffix" | "tooltip", React.CSSProperties>>; children: string; position?: "end" | "middle" | "start"; lines?: number; endChars?: number; showTitle?: boolean; }
 export interface UploadContext { onProgress: (percent: number) => void; signal: AbortSignal; }
-export interface UploadFile { id: string; name: string; size: number; type: string; status: UploadStatus; progress?: number; error?: string; url?: string; file?: File; }
-export interface UploadProps { fileList?: UploadFile[]; defaultFileList?: UploadFile[]; onChange?: (files: UploadFile[]) => void; upload?: (file: File, ctx: UploadContext) => Promise<string | void>; accept?: string; multiple?: boolean; maxSize?: number; maxCount?: number; validate?: (file: File) => string | null | undefined; variant?: "dropzone" | "button"; label?: React.ReactNode; description?: React.ReactNode; listType?: "text" | "picture"; hideList?: boolean; disabled?: boolean; name?: string; className?: string; classNames?: Partial<Record<UploadSlot, string>>; styles?: Partial<Record<UploadSlot, React.CSSProperties>>; }
+export interface UploadFile { id: string; name: string; size: number; type: string; status: UploadStatus; progress?: number; error?: string; url?: string; file?: File; path?: string; }
+export interface UploadProps { fileList?: UploadFile[]; defaultFileList?: UploadFile[]; onChange?: (files: UploadFile[]) => void; upload?: (file: File, ctx: UploadContext) => Promise<string | void>; accept?: string; multiple?: boolean; directory?: boolean; pastable?: boolean; capture?: boolean | "user" | "environment"; maxSize?: number; maxCount?: number; validate?: (file: File) => string | null | undefined; variant?: "dropzone" | "button"; label?: React.ReactNode; description?: React.ReactNode; listType?: "text" | "picture"; hideList?: boolean; disabled?: boolean; name?: string; className?: string; classNames?: Partial<Record<UploadSlot, string>>; styles?: Partial<Record<UploadSlot, React.CSSProperties>>; }
 export interface VirtualListHandle { scrollToIndex: (index: number, align?: "start" | "center" | "end") => void; element: HTMLDivElement | null; }
 export interface VirtualListProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> { classNames?: Partial<Record<"base" | "content" | "item", string>>; styles?: Partial<Record<"base" | "content" | "item", React.CSSProperties>>; count: number; children: (index: number) => React.ReactNode; itemHeight?: number | ((index: number) => number); height?: number | string; overscan?: number; getKey?: (index: number) => React.Key; gap?: number; onEndReached?: () => void; }
 export interface VisuallyHiddenProps extends React.AnchorHTMLAttributes<HTMLElement> { focusable?: boolean; as?: React.ElementType; }

@@ -18,7 +18,8 @@ export interface AvatarProps {
   alt?: string;
   size?: AvatarSize;
   radius?: AvatarRadius;
-  color?: AvatarColor;
+  /** `auto` picks a colour from `name`, always the same one for the same person. */
+  color?: AvatarColor | "auto";
   name?: string;
   className?: string;
   onClick?: () => void;
@@ -32,6 +33,15 @@ export interface AvatarProps {
   /** Custom initials from `name` (default: first letters of the first two words). */
   getInitials?: (name: string) => string;
 }
+
+const autoColors: AvatarColor[] = ["primary", "secondary", "success", "warning", "danger"];
+const colorOf = (name = ""): AvatarColor => {
+  const key = name.trim().toLowerCase();
+  if (!key) return "default";
+  let hash = 0;
+  for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
+  return autoColors[hash % autoColors.length];
+};
 
 const defaultInitials = (name: string) =>
   name
@@ -48,7 +58,7 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
     alt = "",
     size = "md",
     radius = "full",
-    color = "default",
+    color: colorProp = "default",
     name,
     className = "",
     classNames,
@@ -64,6 +74,7 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
   },
   ref,
 ) {
+  const color = colorProp === "auto" ? colorOf(name || alt) : colorProp;
   const [imgError, setImgError] = useState(false);
   // A new src gets a fresh try, even after the previous one failed.
   useEffect(() => setImgError(false), [src]);

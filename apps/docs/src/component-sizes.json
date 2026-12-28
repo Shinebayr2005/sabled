@@ -1,5 +1,5 @@
 {
-  "version": "0.9.45",
+  "version": "0.9.46",
   "rows": [
     {
       "name": "Accordion",
@@ -80,9 +80,9 @@
     },
     {
       "name": "Avatar",
-      "js": 2790,
+      "js": 2917,
       "css": 3214,
-      "total": 6004,
+      "total": 6131,
       "budget": 6300
     },
     {
@@ -353,9 +353,9 @@
     },
     {
       "name": "DataTable",
-      "js": 15914,
-      "css": 6822,
-      "total": 22736,
+      "js": 16331,
+      "css": 6853,
+      "total": 23184,
       "budget": 23550
     },
     {
@@ -829,10 +829,10 @@
     },
     {
       "name": "Pagination",
-      "js": 3548,
-      "css": 3110,
-      "total": 6658,
-      "budget": 7000
+      "js": 3954,
+      "css": 3211,
+      "total": 7165,
+      "budget": 7500
     },
     {
       "name": "Pill",
@@ -1284,10 +1284,10 @@
     },
     {
       "name": "Upload",
-      "js": 4967,
+      "js": 5516,
       "css": 3427,
-      "total": 8394,
-      "budget": 8750
+      "total": 8943,
+      "budget": 9350
     },
     {
       "name": "VirtualList",

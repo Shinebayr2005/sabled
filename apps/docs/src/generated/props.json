@@ -719,10 +719,10 @@
     },
     {
       "name": "color",
-      "type": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "type": "\"auto\" | \"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
       "default": "\"default\"",
       "required": false,
-      "description": ""
+      "description": "`auto` picks a colour from `name`, always the same one for the same person."
     },
     {
       "name": "disabled",
@@ -9685,6 +9685,30 @@
       "description": ""
     },
     {
+      "name": "dotsIcon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "In place of the \"…\" for skipped pages."
+    },
+    {
+      "name": "formatLabel",
+      "type": "(page: number) => ReactNode",
+      "required": false,
+      "description": "What a page number shows, e.g. other numerals."
+    },
+    {
+      "name": "getHref",
+      "type": "(page: number) => string",
+      "required": false,
+      "description": "The address of a page. The buttons become links, which open in a new tab and which search engines follow."
+    },
+    {
+      "name": "nextIcon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "In place of the Next arrow."
+    },
+    {
       "name": "onChange",
       "type": "(page: number) => void",
       "required": false,
@@ -9697,11 +9721,23 @@
       "description": "Controlled current page (1-based)."
     },
     {
+      "name": "prevIcon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "In place of the Previous arrow."
+    },
+    {
       "name": "radius",
       "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
       "default": "\"md\"",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "renderLink",
+      "type": "(props: AnchorHTMLAttributes<HTMLAnchorElement>) => ReactNode",
+      "required": false,
+      "description": "Render those links with your router. Receives the anchor props."
     },
     {
       "name": "showControls",
@@ -9711,11 +9747,25 @@
       "description": "Show Previous and Next buttons."
     },
     {
+      "name": "showPages",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Show the page numbers. Without them only Previous and Next stay."
+    },
+    {
       "name": "siblings",
       "type": "number",
       "default": "1",
       "required": false,
       "description": "Pages shown on each side of the current one."
+    },
+    {
+      "name": "simple",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "The short form for narrow places: \"2 / 10\" between Previous and Next, in place of the page numbers."
     },
     {
       "name": "size",
@@ -15076,6 +15126,12 @@
       "description": "File types, as for `<input accept>`: \".pdf,image/*\"."
     },
     {
+      "name": "capture",
+      "type": "false | true | \"user\" | \"environment\"",
+      "required": false,
+      "description": "Open the camera on phones: `environment` the back one, `user` the front one."
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false,
@@ -15099,6 +15155,13 @@
       "type": "ReactNode",
       "required": false,
       "description": "Hint under the label, e.g. \"PNG or JPG, up to 5 MB\"."
+    },
+    {
+      "name": "directory",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Pick or drop a whole folder; its files are listed with their `path`. Files\nthat `accept` doesn't allow are left out without a message."
     },
     {
       "name": "disabled",
@@ -15163,6 +15226,13 @@
       "type": "(files: UploadFile[]) => void",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "pastable",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Take files and screenshots pasted anywhere on the page (Ctrl+V or ⌘V)."
     },
     {
       "name": "styles",

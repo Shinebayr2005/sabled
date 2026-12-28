@@ -1044,5 +1044,17 @@
   "Called with the final size once a drag or key press ends.": "Чирэлт эсвэл товчны даралт дуусахад эцсийн хэмжээгээр дуудагдана.",
   "Let the user drag the inner edge, or focus it and press the arrow keys.": "Хэрэглэгч дотор талын ирмэгийг чирж, эсвэл focus хийгээд сумаар хэмжээг өөрчилнө.",
   "Width (left/right) or height (top/bottom): a step, or pixels.": "Өргөн (left/right) эсвэл өндөр (top/bottom): бэлэн алхам, эсвэл пиксел.",
-  "Keep the content in the page while closed, e.g. for an image that should not load again.": "Хаалттай үед агуулгыг хуудсанд үлдээнэ, ж.нь дахин ачаалах шаардлагагүй зурагт."
+  "Keep the content in the page while closed, e.g. for an image that should not load again.": "Хаалттай үед агуулгыг хуудсанд үлдээнэ, ж.нь дахин ачаалах шаардлагагүй зурагт.",
+  "`auto` picks a colour from `name`, always the same one for the same person.": "`auto` нь `name`-ээс өнгө сонгоно, нэг хүн үргэлж ижил өнгөтэй.",
+  "In place of the \"…\" for skipped pages.": "Алгассан хуудсуудын «…»-ийн оронд харагдах тэмдэг.",
+  "What a page number shows, e.g. other numerals.": "Хуудасны дугаарын оронд харуулах зүйл, жишээ нь өөр цифр.",
+  "The address of a page. The buttons become links, which open in a new tab and which search engines follow.": "Хуудасны хаяг. Товчнууд холбоос болж, шинэ таб дээр нээгдэх ба хайлтын систем дагаж чадна.",
+  "In place of the Next arrow.": "Next сумны оронд.",
+  "In place of the Previous arrow.": "Previous сумны оронд.",
+  "Render those links with your router. Receives the anchor props.": "Тэдгээр холбоосыг router-ээрээ зурна. Anchor-ын prop-уудыг авна.",
+  "Show the page numbers. Without them only Previous and Next stay.": "Хуудасны дугааруудыг харуулна. Үгүй бол зөвхөн Previous, Next үлдэнэ.",
+  "The short form for narrow places: \"2 / 10\" between Previous and Next, in place of the page numbers.": "Нарийн талбарт зориулсан товч хэлбэр: дугааруудын оронд Previous, Next-ийн дунд «2 / 10» харагдана.",
+  "Open the camera on phones: `environment` the back one, `user` the front one.": "Утсан дээр камер нээнэ: `environment` арын, `user` урд камер.",
+  "Pick or drop a whole folder; its files are listed with their `path`. Files\nthat `accept` doesn't allow are left out without a message.": "Бүтэн хавтас сонгох эсвэл чирж оруулах; файлууд `path`-тайгаа жагсана. `accept`-д таараагүй файлыг мэдэгдэлгүй орхино.",
+  "Take files and screenshots pasted anywhere on the page (Ctrl+V or ⌘V).": "Хуудасны хаана ч буулгасан файл, дэлгэцийн зургийг авна (Ctrl+V эсвэл ⌘V)."
 }

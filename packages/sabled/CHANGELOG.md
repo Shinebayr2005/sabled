@@ -1,5 +1,11 @@
 # sabled
 
+## 0.9.46
+
+### Patch Changes
+
+- Pagination has a short form (`simple`: "2 / 10"), can leave out the page numbers (`showPages`), takes its own icons and page labels (`prevIcon`, `nextIcon`, `dotsIcon`, `formatLabel`), and turns into links with `getHref`, drawn by your router through `renderLink`. Upload picks or drops a whole folder (`directory`), takes files pasted anywhere on the page (`pastable`) and opens a phone's camera (`capture`). Avatar's `color="auto"` picks a colour from the name.
+
 ## 0.9.45
 
 ### Patch Changes

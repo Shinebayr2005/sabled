@@ -98,6 +98,63 @@ const PaginationDocs = () => (
       </Example>
     </Section>
 
+    <Section title="Short form">
+      <p className="leading-relaxed text-ink-muted">
+        <Tx
+          mn={
+            <>
+              Нарийн талбарт <code>simple</code> хуудасны дугааруудын оронд «2 / 10» харуулна.{" "}
+              <code>showPages={"{false}"}</code> зөвхөн Previous, Next-ийг үлдээнэ.
+            </>
+          }
+        >
+          For narrow places, <code>simple</code> shows “2 / 10” in place of the page numbers.{" "}
+          <code>showPages={"{false}"}</code> leaves only Previous and Next.
+        </Tx>
+      </p>
+      <Example
+        className="flex flex-col items-start gap-4"
+        code={`<Pagination simple total={10} defaultPage={2} />
+<Pagination total={10} showPages={false} prevIcon="Newer" nextIcon="Older" variant="outlined" />`}
+      >
+        <Pagination simple total={10} defaultPage={2} aria-label="Short pagination" />
+        <Pagination
+          total={10}
+          showPages={false}
+          prevIcon="Newer"
+          nextIcon="Older"
+          variant="outlined"
+          aria-label="Newer and older"
+        />
+      </Example>
+    </Section>
+
+    <Section title="Links">
+      <p className="leading-relaxed text-ink-muted">
+        <Tx
+          mn={
+            <>
+              <code>getHref</code> товчнуудыг холбоос болгоно: шинэ таб дээр нээгдэж, хайлтын систем
+              дагаж чадна. Router-ийн холбоосоор зурахдаа <code>renderLink</code> ашиглана.
+            </>
+          }
+        >
+          <code>getHref</code> turns the buttons into links, which open in a new tab and which
+          search engines can follow. Draw them with your router through <code>renderLink</code>.
+        </Tx>
+      </p>
+      <Example
+        code={`<Pagination
+  total={10}
+  page={page}
+  getHref={(page) => \`/orders?page=\${page}\`}
+  renderLink={({ href, ...props }) => <Link to={href!} {...props} />}
+/>`}
+      >
+        <Pagination total={10} defaultPage={3} getHref={(page) => `#page-${page}`} />
+      </Example>
+    </Section>
+
     <Section title="API Reference">
       <PropTable
         of="Pagination"

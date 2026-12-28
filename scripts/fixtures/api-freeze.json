@@ -28,7 +28,11 @@
       "DrawerProps",
       "DrawerSlot",
       "PopoverProps",
-      "TooltipProps"
+      "TooltipProps",
+      "PaginationProps",
+      "UploadProps",
+      "UploadFile",
+      "AvatarProps"
     ],
     "props": [
       "Calendar.onValueChange",
@@ -116,17 +120,29 @@
       "Drawer.afterOpenChange",
       "Popover.keepMounted",
       "Popover.afterOpenChange",
-      "Tooltip.keepMounted"
+      "Tooltip.keepMounted",
+      "Pagination.showPages",
+      "Pagination.simple",
+      "Pagination.formatLabel",
+      "Pagination.getHref",
+      "Pagination.renderLink",
+      "Pagination.prevIcon",
+      "Pagination.nextIcon",
+      "Pagination.dotsIcon",
+      "Upload.directory",
+      "Upload.pastable",
+      "Upload.capture"
     ],
     "widened": {
       "Drawer.size": "\"sm\" | \"md\" | \"lg\" | \"full\" | \"xl\"",
       "DrawerForm.size": "\"sm\" | \"md\" | \"lg\" | \"full\" | \"xl\"",
       "ErrorBoundary.fallback": "ReactNode",
       "Rating.icon": "ReactNode",
-      "Switch.thumbIcon": "ReactNode"
+      "Switch.thumbIcon": "ReactNode",
+      "Avatar.color": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\""
     }
   },
-  "sha256": "c6fcac3f47843d6ed18d58aff8b03741a5a2ed88a352f78d47f2d7d5fdc089b1",
+  "sha256": "468cd05c5cb66abff3cc69265b62f59a60ecc25fee7b30236f7b228e699e2a9f",
   "entrypoints": {
     "name": "sabled",
     "main": "dist/index.cjs.js",

@@ -47,6 +47,8 @@ export interface UploadFile {
   url?: string;
   /** The original File, when it was picked in this session. */
   file?: File;
+  /** Where it was in the picked folder, e.g. "photos/2026/cat.jpg" (with `directory`). */
+  path?: string;
 }
 
 export interface UploadContext {
@@ -72,6 +74,15 @@ export interface UploadProps {
   /** File types, as for `<input accept>`: ".pdf,image/*". */
   accept?: string;
   multiple?: boolean;
+  /**
+   * Pick or drop a whole folder; its files are listed with their `path`. Files
+   * that `accept` doesn't allow are left out without a message.
+   */
+  directory?: boolean;
+  /** Take files and screenshots pasted anywhere on the page (Ctrl+V or ⌘V). */
+  pastable?: boolean;
+  /** Open the camera on phones: `environment` the back one, `user` the front one. */
+  capture?: boolean | "user" | "environment";
   /** Largest file size in bytes. */
   maxSize?: number;
   /** Most files in the list. With 1, a new file replaces the old one. */
@@ -130,6 +141,36 @@ const matchesAccept = (file: File, accept?: string) => {
     );
 };
 
+/** A picked or dropped file, with its place in the folder. */
+type Picked = { file: File; path?: string };
+
+const pathOf = (file: File): Picked => ({ file, path: file.webkitRelativePath || undefined });
+
+/** Every file in a dropped file or folder. One that can't be read is skipped. */
+const readEntry = async (entry: FileSystemEntry): Promise<Picked[]> => {
+  try {
+    if (entry.isFile) {
+      const file = await new Promise<File>((done, fail) =>
+        (entry as FileSystemFileEntry).file(done, fail),
+      );
+      const path = entry.fullPath.replace(/^\//, "");
+      return [{ file, path: path.includes("/") ? path : undefined }];
+    }
+    const reader = (entry as FileSystemDirectoryEntry).createReader();
+    const found: Picked[] = [];
+    // a reader hands over at most 100 entries at a time
+    for (;;) {
+      const some = await new Promise<FileSystemEntry[]>((done, fail) =>
+        reader.readEntries(done, fail),
+      );
+      if (!some.length) return found;
+      for (const child of some) found.push(...(await readEntry(child)));
+    }
+  } catch {
+    return [];
+  }
+};
+
 const Svg = ({ d, size = 16 }: { d: string; size?: number }) => (
   <svg viewBox="0 0 16 16" width={size} height={size} fill="none" aria-hidden>
     <path
@@ -159,6 +200,9 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
     upload,
     accept,
     multiple = false,
+    directory: isDirectory = false,
+    pastable: isPastable = false,
+    capture,
     maxSize,
     maxCount,
     validate,
@@ -234,41 +278,6 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
     return validate?.(file) ?? undefined;
   };
 
-  const add = (picked: File[]) => {
-    if (isDisabled || picked.length === 0) return;
-    const chosen = multiple ? picked : picked.slice(0, 1);
-    let list = latest.current;
-    if (maxCount === 1) {
-      list.forEach((f) => remove(f.id, true));
-      list = [];
-    }
-    // only accepted files take up room; rejected ones stay listed with their reason
-    let room =
-      maxCount === undefined
-        ? Infinity
-        : maxCount - list.filter((f) => f.status !== "error").length;
-    const items: UploadFile[] = chosen.map((file) => {
-      const why = reason(file) ?? (room <= 0 ? `Only ${maxCount} files allowed` : undefined);
-      if (!why) room--;
-      return {
-        id: newId(),
-        name: file.name,
-        size: file.size,
-        type: file.type,
-        file,
-        status: why ? "error" : upload ? "uploading" : "done",
-        progress: why || !upload ? undefined : 0,
-        error: why,
-      };
-    });
-    const next = [...list, ...items];
-    latest.current = next;
-    setFiles(next);
-    const rejected = items.filter((f) => f.status === "error");
-    if (rejected.length) setAnnouncement(rejected.map((f) => `${f.name}: ${f.error}`).join(". "));
-    items.filter((f) => f.status === "uploading").forEach(run);
-  };
-
   const remove = (id: string, silent = false) => {
     controllers.current.get(id)?.abort();
     controllers.current.delete(id);
@@ -282,10 +291,76 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
     }
   };
 
+  const add = (all: Picked[]) => {
+    const picked = isDirectory ? all.filter((p) => matchesAccept(p.file, accept)) : all;
+    if (isDisabled || picked.length === 0) return;
+    const chosen = multiple || isDirectory ? picked : picked.slice(0, 1);
+    let list = latest.current;
+    if (maxCount === 1) {
+      list.forEach((f) => remove(f.id, true));
+      list = [];
+    }
+    // only accepted files take up room; rejected ones stay listed with their reason
+    let room =
+      maxCount === undefined
+        ? Infinity
+        : maxCount - list.filter((f) => f.status !== "error").length;
+    const items: UploadFile[] = chosen.map(({ file, path }) => {
+      const why = reason(file) ?? (room <= 0 ? `Only ${maxCount} files allowed` : undefined);
+      if (!why) room--;
+      return {
+        id: newId(),
+        name: file.name,
+        size: file.size,
+        type: file.type,
+        file,
+        ...(path ? { path } : {}),
+        status: why ? "error" : upload ? "uploading" : "done",
+        progress: why || !upload ? undefined : 0,
+        error: why,
+      };
+    });
+    const next = [...list, ...items];
+    latest.current = next;
+    setFiles(next);
+    const rejected = items.filter((f) => f.status === "error");
+    if (rejected.length) setAnnouncement(rejected.map((f) => `${f.name}: ${f.error}`).join(". "));
+    items.filter((f) => f.status === "uploading").forEach(run);
+  };
+
+  // a folder takes a moment to read: add its files with the props of that moment
+  const addLatest = useRef(add);
+  useLayoutEffect(() => {
+    addLatest.current = add;
+  });
+
   const retry = (f: UploadFile) => {
     patch(f.id, { status: "uploading", progress: 0, error: undefined });
     run({ ...f, status: "uploading" });
   };
+
+  // Pasted files: a paste inside this Upload is its own; one elsewhere on the
+  // page goes to the first Upload that takes it.
+  const paste = (e: ClipboardEvent | React.ClipboardEvent) => {
+    const data = e.clipboardData;
+    if (!isPastable || isDisabled || e.defaultPrevented || !data?.files.length) return;
+    const into =
+      e.target instanceof Element && e.target.closest("input, textarea, [contenteditable]");
+    // cells copied from a spreadsheet carry a picture too: a field wants their text
+    if (into && data.types.includes("text/plain")) return;
+    e.preventDefault();
+    add(Array.from(data.files, pathOf));
+  };
+  const onPaste = useRef(paste);
+  useLayoutEffect(() => {
+    onPaste.current = paste;
+  });
+  useEffect(() => {
+    if (!isPastable) return;
+    const listen = (e: ClipboardEvent) => onPaste.current(e);
+    document.addEventListener("paste", listen);
+    return () => document.removeEventListener("paste", listen);
+  }, [isPastable]);
 
   const browse = () => {
     if (!isDisabled) inputRef.current?.click();
@@ -306,7 +381,15 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
     onDrop: (e: React.DragEvent) => {
       e.preventDefault();
       setDragging(false);
-      add(Array.from(e.dataTransfer.files));
+      if (isDisabled) return;
+      const entries = isDirectory
+        ? Array.from(e.dataTransfer.items ?? [], (item) => item.webkitGetAsEntry?.()).filter(
+            (entry) => entry != null,
+          )
+        : [];
+      if (entries.length)
+        void Promise.all(entries.map(readEntry)).then((found) => addLatest.current(found.flat()));
+      else add(Array.from(e.dataTransfer.files, pathOf));
     },
   };
 
@@ -321,19 +404,22 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
       ref={ref}
       className={merge("sb flex w-full flex-col gap-3", className, classNames?.base)}
       style={styles?.base}
+      onPaste={isPastable ? paste : undefined}
     >
       <input
         ref={inputRef}
         type="file"
         name={name}
         accept={accept}
-        multiple={multiple}
+        multiple={multiple || isDirectory}
+        capture={capture}
+        {...(isDirectory ? { webkitdirectory: "" } : {})}
         disabled={isDisabled}
         tabIndex={-1}
         aria-hidden
         className="sr-only"
         onChange={(e) => {
-          add(Array.from(e.target.files ?? []));
+          add(Array.from(e.target.files ?? [], pathOf));
           e.target.value = ""; // pick the same file again after removing it
         }}
       />
@@ -371,7 +457,11 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
             <span className="text-small font-medium text-foreground">
               {label ?? (
                 <>
-                  {dragging ? "Drop to upload" : "Drop files here or "}
+                  {dragging
+                    ? "Drop to upload"
+                    : isDirectory
+                      ? "Drop a folder here or "
+                      : "Drop files here or "}
                   {!dragging && (
                     <span className="text-primary-600 underline underline-offset-4">browse</span>
                   )}
@@ -400,7 +490,7 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
             style={styles?.trigger}
           >
             <Svg d={icon.upload} />
-            {label ?? "Choose file"}
+            {label ?? (isDirectory ? "Choose folder" : "Choose file")}
           </button>
           {hint}
         </div>
@@ -421,6 +511,7 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
                   cx(
                     "flex items-center gap-3 rounded-lg border px-3 py-2 text-small",
                     failed ? "border-danger-200 bg-danger-50" : "border-default-200 bg-content1",
+                    f.file && "sb-rise-in", // picked just now
                   ),
                   classNames?.item,
                 )}
@@ -469,6 +560,11 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
                       {formatBytes(f.size)}
                     </span>
                   </div>
+                  {f.path?.includes("/") && (
+                    <span className="truncate text-tiny text-default-500">
+                      {f.path.slice(0, f.path.lastIndexOf("/"))}
+                    </span>
+                  )}
                   {f.status === "uploading" && (
                     <div
                       role="progressbar"

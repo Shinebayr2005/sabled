@@ -138,6 +138,40 @@ const UploadDocs = () => (
       </Example>
     </Section>
 
+    <Section title="Folder, paste and camera">
+      <p className="leading-relaxed text-ink-muted">
+        <Tx
+          mn={
+            <>
+              <code>directory</code> бүтэн хавтас сонгуулж, чирж оруулна; файл бүр <code>path</code>
+              -тай ирнэ. <code>pastable</code> хуудасны хаана ч буулгасан файл, дэлгэцийн зургийг
+              авна. <code>capture</code> утсан дээр камерыг шууд нээнэ.
+            </>
+          }
+        >
+          <code>directory</code> picks or drops a whole folder, and every file comes with its{" "}
+          <code>path</code>. <code>pastable</code> takes files and screenshots pasted anywhere on
+          the page. <code>capture</code> opens the camera on phones.
+        </Tx>
+      </p>
+      <Example
+        className="flex flex-col items-start gap-5"
+        code={`<Upload directory upload={upload} />
+<Upload pastable listType="picture" accept="image/*" label="Paste a screenshot" variant="button" />
+<Upload capture="environment" accept="image/*" label="Take a photo" variant="button" />`}
+      >
+        <Upload directory upload={fakeUpload} />
+        <Upload
+          pastable
+          listType="picture"
+          accept="image/*"
+          label="Paste a screenshot"
+          variant="button"
+        />
+        <Upload capture="environment" accept="image/*" label="Take a photo" variant="button" />
+      </Example>
+    </Section>
+
     <Section title="Validation">
       <p className="leading-relaxed text-ink-muted">
         <Tx

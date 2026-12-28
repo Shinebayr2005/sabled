@@ -28,6 +28,22 @@ export interface PaginationProps {
   boundaries?: number;
   /** Show Previous and Next buttons. */
   showControls?: boolean;
+  /** Show the page numbers. Without them only Previous and Next stay. */
+  showPages?: boolean;
+  /** The short form for narrow places: "2 / 10" between Previous and Next, in place of the page numbers. */
+  simple?: boolean;
+  /** What a page number shows, e.g. other numerals. */
+  formatLabel?: (page: number) => React.ReactNode;
+  /** The address of a page. The buttons become links, which open in a new tab and which search engines follow. */
+  getHref?: (page: number) => string;
+  /** Render those links with your router. Receives the anchor props. */
+  renderLink?: (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => React.ReactNode;
+  /** In place of the Previous arrow. */
+  prevIcon?: React.ReactNode;
+  /** In place of the Next arrow. */
+  nextIcon?: React.ReactNode;
+  /** In place of the "…" for skipped pages. */
+  dotsIcon?: React.ReactNode;
   /** Join the buttons into one group. */
   compact?: boolean;
   variant?: PaginationVariant;
@@ -139,6 +155,14 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
     siblings = 1,
     boundaries = 1,
     showControls = true,
+    showPages = true,
+    simple: isSimple = false,
+    formatLabel,
+    getHref,
+    renderLink,
+    prevIcon,
+    nextIcon,
+    dotsIcon,
     compact: isCompact = false,
     variant = "flat",
     color = "primary",
@@ -186,7 +210,18 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
     const ro = new ResizeObserver(place);
     ro.observe(list);
     return () => ro.disconnect();
-  }, [page, pages, siblings, boundaries, size, variant, isCompact, showControls]);
+  }, [
+    page,
+    pages,
+    siblings,
+    boundaries,
+    size,
+    variant,
+    isCompact,
+    showControls,
+    showPages,
+    isSimple,
+  ]);
   useEffect(() => {
     if (cursor && !animate) {
       const f = requestAnimationFrame(() => setAnimate(true));
@@ -197,11 +232,53 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
   const base = cx(
     "sb sb-press inline-flex items-center justify-center px-2 font-medium tabular-nums transition-colors",
     "focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
-    "disabled:pointer-events-none disabled:opacity-50",
+    "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
     sizeClass[size],
     isCompact ? "rounded-none" : radiusClass[radius],
   );
   const idle = cx("text-default-700", variantClass[variant]);
+
+  /** A button, or with `getHref` a link to the page it leads to. */
+  const control = (
+    to: number,
+    label: string,
+    off: boolean,
+    { className, ...props }: { className: string; style?: React.CSSProperties; rel?: string },
+    children: React.ReactNode,
+    current = false,
+  ) => {
+    const shared = {
+      "aria-label": label,
+      "aria-current": current ? ("page" as const) : undefined,
+      className,
+      style: props.style,
+    };
+    if (!getHref)
+      return (
+        <button type="button" disabled={off} onClick={() => go(to)} {...shared}>
+          {children}
+        </button>
+      );
+    // a link without an address can't be followed or focused
+    if (off)
+      return (
+        <a role="link" aria-disabled {...shared}>
+          {children}
+        </a>
+      );
+    const link: React.AnchorHTMLAttributes<HTMLAnchorElement> = {
+      ...shared,
+      href: getHref(Math.min(Math.max(1, to), pages)),
+      rel: props.rel,
+      // A click that opens a new tab leaves this page where it is. The page
+      // changes once the browser has followed the link: sooner, Next would
+      // already point one page further.
+      onClick: (e) => {
+        if (!(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) setTimeout(() => go(to));
+      },
+    };
+    return renderLink ? renderLink({ ...link, children }) : <a {...link}>{children}</a>;
+  };
 
   return (
     <nav
@@ -238,79 +315,108 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
         )}
         {showControls && (
           <li>
-            <button
-              type="button"
-              aria-label="Previous page"
-              disabled={isDisabled || page <= 1}
-              onClick={() => go(page - 1)}
-              className={merge(cx(base, idle), classNames?.prev)}
-              style={styles?.prev}
-            >
-              <Icon d="M10 4L6 8l4 4" />
-            </button>
+            {control(
+              page - 1,
+              "Previous page",
+              isDisabled || page <= 1,
+              {
+                className: merge(cx(base, idle), classNames?.prev),
+                style: styles?.prev,
+                rel: "prev",
+              },
+              prevIcon ?? <Icon d="M10 4L6 8l4 4" />,
+            )}
           </li>
         )}
-        {paginationItems(page, pages, siblings, boundaries).map((it) => {
-          if (typeof it !== "number") {
-            const forward = it === "dots-end";
+        {isSimple && (
+          <li
+            className={cx(
+              "flex items-center justify-center whitespace-nowrap px-2 text-default-700 tabular-nums",
+              sizeClass[size],
+            )}
+            // as wide as the last page, so Next stays under the pointer
+            style={{ minWidth: `calc(${String(pages).length * 2 + 3}ch + 1rem)` }}
+          >
+            <span role="status" className="sr-only">
+              {`Page ${page} of ${pages}`}
+            </span>
+            <span aria-hidden>
+              <span key={page} className="sb-fade-in inline-block font-medium text-foreground">
+                {formatLabel ? formatLabel(page) : page}
+              </span>
+              {" / "}
+              {formatLabel ? formatLabel(pages) : pages}
+            </span>
+          </li>
+        )}
+        {showPages &&
+          !isSimple &&
+          paginationItems(page, pages, siblings, boundaries).map((it) => {
+            if (typeof it !== "number") {
+              const forward = it === "dots-end";
+              return (
+                <li key={it}>
+                  {control(
+                    forward ? page + jump : page - jump,
+                    forward ? `Next ${jump} pages` : `Previous ${jump} pages`,
+                    isDisabled,
+                    {
+                      className: merge(
+                        cx(base, "group text-default-500", variantClass.light),
+                        classNames?.dots,
+                      ),
+                      style: styles?.dots,
+                    },
+                    <>
+                      <span aria-hidden className="group-hover:hidden group-focus-visible:hidden">
+                        {dotsIcon ?? "…"}
+                      </span>
+                      <span
+                        aria-hidden
+                        className="hidden group-hover:inline group-focus-visible:inline"
+                      >
+                        <Icon
+                          d={forward ? "M4 4l4 4-4 4M9 4l4 4-4 4" : "M12 4L8 8l4 4M7 4L3 8l4 4"}
+                        />
+                      </span>
+                    </>,
+                  )}
+                </li>
+              );
+            }
+            const current = it === page;
             return (
               <li key={it}>
-                <button
-                  type="button"
-                  aria-label={forward ? `Next ${jump} pages` : `Previous ${jump} pages`}
-                  disabled={isDisabled}
-                  onClick={() => go(forward ? page + jump : page - jump)}
-                  className={merge(
-                    cx(base, "group text-default-500", variantClass.light),
-                    classNames?.dots,
-                  )}
-                  style={styles?.dots}
-                >
-                  <span aria-hidden className="group-hover:hidden group-focus-visible:hidden">
-                    …
-                  </span>
-                  <span
-                    aria-hidden
-                    className="hidden group-hover:inline group-focus-visible:inline"
-                  >
-                    <Icon d={forward ? "M4 4l4 4-4 4M9 4l4 4-4 4" : "M12 4L8 8l4 4M7 4L3 8l4 4"} />
-                  </span>
-                </button>
+                {control(
+                  it,
+                  `Page ${it}`,
+                  isDisabled,
+                  {
+                    className: merge(
+                      cx(base, current ? cx("relative z-[2]", activeText[color]) : idle),
+                      classNames?.item,
+                    ),
+                    style: styles?.item,
+                  },
+                  formatLabel ? formatLabel(it) : it,
+                  current,
+                )}
               </li>
             );
-          }
-          const current = it === page;
-          return (
-            <li key={it}>
-              <button
-                type="button"
-                aria-label={`Page ${it}`}
-                aria-current={current ? "page" : undefined}
-                disabled={isDisabled}
-                onClick={() => go(it)}
-                className={merge(
-                  cx(base, current ? cx("relative z-[2]", activeText[color]) : idle),
-                  classNames?.item,
-                )}
-                style={styles?.item}
-              >
-                {it}
-              </button>
-            </li>
-          );
-        })}
+          })}
         {showControls && (
           <li>
-            <button
-              type="button"
-              aria-label="Next page"
-              disabled={isDisabled || page >= pages}
-              onClick={() => go(page + 1)}
-              className={merge(cx(base, idle), classNames?.next)}
-              style={styles?.next}
-            >
-              <Icon d="M6 4l4 4-4 4" />
-            </button>
+            {control(
+              page + 1,
+              "Next page",
+              isDisabled || page >= pages,
+              {
+                className: merge(cx(base, idle), classNames?.next),
+                style: styles?.next,
+                rel: "next",
+              },
+              nextIcon ?? <Icon d="M6 4l4 4-4 4" />,
+            )}
           </li>
         )}
       </ul>

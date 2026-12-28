@@ -65,6 +65,37 @@ const AvatarDocs = () => {
         </Example>
       </Section>
 
+      <Section title="Color from the name">
+        <p className="leading-relaxed text-ink-muted">
+          <Tx
+            mn={
+              <>
+                <code>color="auto"</code> нэрнээс өнгө сонгоно. Нэг хүн хаана ч ижил өнгөтэй байна.
+              </>
+            }
+          >
+            <code>color="auto"</code> picks a colour from the name, so a person has the same one
+            everywhere.
+          </Tx>
+        </p>
+        <Example
+          className="flex flex-wrap gap-4"
+          code={`{people.map((name) => (
+  <Avatar key={name} name={name} color="auto" />
+))}`}
+        >
+          {[
+            "Ada Lovelace",
+            "Grace Hopper",
+            "Alan Turing",
+            "Katherine Johnson",
+            "Dennis Ritchie",
+          ].map((name) => (
+            <Avatar key={name} name={name} color="auto" />
+          ))}
+        </Example>
+      </Section>
+
       <Section title="Radius">
         <Example
           className="flex flex-wrap gap-4"

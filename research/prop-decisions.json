@@ -301,7 +301,12 @@
       "onNextPage": "onChange",
       "onPreviousPage": "onChange",
       "onFirstPage": "onChange",
-      "onLastPage": "onChange"
+      "onLastPage": "onChange",
+      "itemRender": "getHref with renderLink",
+      "getItemProps": "getHref",
+      "getControlProps": "getHref",
+      "withPages": "showPages",
+      "previousIcon": "prevIcon"
     },
     "recipe": {
       "pageSize": "total={Math.ceil(count / pageSize)}",
@@ -317,26 +322,14 @@
       "withEdges": "boundaries={1} keeps the first and last page"
     },
     "styling": "align responsive layout",
-    "later": {
-      "itemRender": "Pages are buttons, not links",
-      "getItemProps": "Pages are buttons, not links",
-      "getControlProps": "Pages are buttons, not links",
-      "formatLabel": "Page numbers are not formatted",
-      "simple": "No \"2 / 10\" form",
-      "withPages": "No form with only the controls",
-      "prevIcon": "Icons are fixed",
-      "previousIcon": "Icons are fixed",
-      "nextIcon": "Icons are fixed",
-      "firstIcon": "Icons are fixed",
-      "lastIcon": "Icons are fixed",
-      "dotsIcon": "Icons are fixed",
-      "jumpPrevIcon": "Icons are fixed",
-      "jumpNextIcon": "Icons are fixed"
-    },
     "no": {
       "showTitle": "A title repeats the visible number",
       "showPrevNextJumpers": "The gap is not a button",
-      "startValue": "Pages start at 1"
+      "startValue": "Pages start at 1",
+      "firstIcon": "boundaries={1} keeps the first and last page, so there are no first and last buttons",
+      "lastIcon": "boundaries={1} keeps the first and last page, so there are no first and last buttons",
+      "jumpPrevIcon": "The dots turn into a double arrow, dotsIcon changes the dots",
+      "jumpNextIcon": "The dots turn into a double arrow, dotsIcon changes the dots"
     }
   },
   "Progress": {
@@ -362,8 +355,8 @@
       "crossOrigin": "imgProps",
       "imageProps": "imgProps"
     },
-    "later": {
-      "allowedInitialsColors": "Initials do not pick a colour from the name"
+    "recipe": {
+      "allowedInitialsColors": "color=\"auto\", or color from your own function"
     }
   },
   "Badge": {
@@ -433,11 +426,6 @@
     },
     "styling": "size progress iconRender leftSection rightSection clearSectionMode fileInputProps",
     "always": "previewFile isImageUrl",
-    "later": {
-      "directory": "Files only",
-      "capture": "The camera is one of the system picker's choices",
-      "pastable": "Files cannot be pasted"
-    },
     "no": {
       "type": "Always a file input",
       "form": "Pass the files from onChange"
