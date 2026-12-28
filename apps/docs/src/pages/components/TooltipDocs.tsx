@@ -307,6 +307,17 @@ const TooltipDocs = () => {
         </Example>
       </Section>
 
+      <Section title="Keep the content while closed">
+        <Example
+          code={`<Tooltip content={<img src="/preview.png" alt="Preview" />} keepMounted>
+  <Button variant="flat">Preview</Button>
+</Tooltip>`}
+        >
+          <Tooltip content="Already in the page before it shows" keepMounted>
+            <Button variant="flat">Preview</Button>
+          </Tooltip>
+        </Example>
+      </Section>
       <Section title="API Reference">
         <PropTable
           of="Tooltip"

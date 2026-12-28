@@ -34,7 +34,9 @@ const typeOf = (t) => {
   // keep React's aliases instead of their expanded unions
   if (t.raw && /^(React\.)?ReactNode$/.test(t.raw)) return "ReactNode";
   if (t.raw && /^(React\.)?ElementType/.test(t.raw)) return "ElementType";
-  if (t.name === "enum" && t.value?.some((v) => v.value === "ReactPortal")) return "ReactNode";
+  if (t.name === "enum" && t.value?.some((v) => v.value === "ReactPortal"))
+    // "a node, or a function that returns one" keeps both halves
+    return t.raw?.includes("=>") ? t.raw.replaceAll("React.", "") : "ReactNode";
   if (t.name === "enum" && Array.isArray(t.value)) {
     const values = [...new Set(t.value.map((v) => v.value))];
     // `boolean` shows up as the union true | false

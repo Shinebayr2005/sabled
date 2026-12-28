@@ -25,15 +25,13 @@
       "afterOpenChange": "onOpenChange",
       "mouseEnterDelay": "delay",
       "openDelay": "delay",
-      "mouseLeaveDelay": "closeDelay"
+      "mouseLeaveDelay": "closeDelay",
+      "onEnterTransitionEnd": "afterOpenChange",
+      "onExitTransitionEnd": "afterOpenChange"
     },
     "always": "trapFocus focusable returnFocus lockScroll scrollLock withinPortal portalProps destroyOnHidden autoAdjustOverflow hideDetached transitionProps onPositionChange loop",
-    "later": {
-      "keepMounted": "Overlays unmount when closed; keep state in the parent",
-      "keepMountedMode": "Same as keepMounted",
-      "onEnterTransitionEnd": "No event after an overlay's motion ends",
-      "onExitTransitionEnd": "No event after an overlay's motion ends",
-      "closeIcon": "The close icon is fixed; hide it and place CloseButton in the title"
+    "no": {
+      "keepMountedMode": "Hidden with display: none, the one way every browser and React version has"
     }
   },
   "Button": {
@@ -234,7 +232,8 @@
     "renamed": {
       "onCancel": "onClose",
       "visible": "open",
-      "centered": "placement"
+      "centered": "placement",
+      "afterClose": "afterOpenChange"
     },
     "recipe": {
       "onOk": "A Button in footer, or confirm()",
@@ -245,8 +244,7 @@
       "cancelButtonProps": "A Button in footer",
       "confirmLoading": "loading on the Button in footer",
       "loading": "Skeleton as children",
-      "fullScreen": "Drawer size=\"full\"",
-      "afterClose": "Reset state when opening"
+      "fullScreen": "Drawer size=\"full\""
     },
     "styling": "yOffset xOffset",
     "no": {
@@ -260,11 +258,6 @@
       "loading": "Skeleton as children"
     },
     "styling": "offset",
-    "later": {
-      "resizable": "Fixed sizes only",
-      "maxSize": "Only useful with resizable",
-      "defaultSize": "Only useful with resizable"
-    },
     "no": {
       "push": "A second drawer covers the first",
       "drawerRender": "The panel cannot be replaced"

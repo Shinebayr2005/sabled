@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Modal, Button } from "sabled";
+import { Modal, Button, Input } from "sabled";
 
 const paragraphs = Array.from({ length: 14 }, (_, i) => (
   <p key={i} className="mb-3 text-ink-muted">
@@ -9,6 +9,28 @@ const paragraphs = Array.from({ length: 14 }, (_, i) => (
 ));
 
 type Demo = null | "top" | "inside" | "outside" | "opaque" | "transparent";
+
+const DraftModal = () => {
+  const [open, setOpen] = useState(false);
+  const [last, setLast] = useState("closed");
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button variant="flat" onClick={() => setOpen(true)}>
+        Write feedback
+      </Button>
+      <span className="text-small text-default-600">Motion ended: {last}</span>
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Feedback"
+        keepMounted
+        afterOpenChange={(isOpen) => setLast(isOpen ? "open" : "closed")}
+      >
+        <Input label="Message" placeholder="Type, close, open again" />
+      </Modal>
+    </div>
+  );
+};
 
 const ModalOptionsDemo = () => {
   const [demo, setDemo] = useState<Demo>(null);
@@ -279,6 +301,21 @@ export default function ActionDialog() {
         </Example>
       </Section>
 
+      <Section title="Keep the content while closed">
+        <Example
+          code={`<Modal
+  open={open}
+  onClose={() => setOpen(false)}
+  title="Feedback"
+  keepMounted
+  afterOpenChange={(isOpen) => console.log(isOpen)}
+>
+  <Input label="Message" />
+</Modal>`}
+        >
+          <DraftModal />
+        </Example>
+      </Section>
       <Section title="API Reference">
         <PropTable
           of="Modal"

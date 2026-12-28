@@ -553,6 +553,8 @@ const headings: Record<string, string> = {
   Vertical: "Босоо",
   "Fill from a point": "Цэгээс дүүргэх",
   "Only the marks": "Зөвхөн тэмдэглэсэн утга",
+  "Keep the content while closed": "Хаалттай үед агуулгыг үлдээх",
+  Resizable: "Хэмжээг өөрчлөх",
   "Fractions and hover": "Хэсэгчилсэн утга ба hover",
   "An icon for each value": "Утга бүрд өөр тэмдэг",
   Buffer: "Нөөц утга",

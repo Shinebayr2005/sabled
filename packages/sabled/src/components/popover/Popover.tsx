@@ -4,6 +4,7 @@ import "./styles.css";
 import React, { useEffect, useId, useRef } from "react";
 import Portal from "../../utils/Portal";
 import { cx, merge } from "../../utils/cx";
+import { useAfterOpenChange } from "../../hooks/useAfterOpenChange";
 import { useControllable } from "../../hooks/useControllable";
 import { useDismiss } from "../../hooks/useDismiss";
 import { useFloating, type FloatingPlacement } from "../../hooks/useFloating";
@@ -40,6 +41,10 @@ export interface PopoverProps {
   /** Draw an arrow pointing at the trigger. */
   showArrow?: boolean;
   disabled?: boolean;
+  /** Keep the content in the page while closed, so what was typed or scrolled stays. */
+  keepMounted?: boolean;
+  /** Called once the opening or closing motion has ended. */
+  afterOpenChange?: (open: boolean) => void;
   /** Accessible name when there is no `title`. */
   "aria-label"?: string;
   className?: string;
@@ -80,6 +85,8 @@ const Popover: React.FC<PopoverProps> = ({
   radius = "md",
   showArrow = false,
   disabled: isDisabled = false,
+  keepMounted = false,
+  afterOpenChange,
   "aria-label": ariaLabel,
   className,
   classNames,
@@ -93,6 +100,7 @@ const Popover: React.FC<PopoverProps> = ({
   const titleId = `${id}-title`;
   const presence = usePresence(visible);
   const { style, side } = useFloating(triggerRef, panelRef, presence.mounted, placement, offset);
+  useAfterOpenChange(visible, presence.mounted, 160, afterOpenChange);
   const hover = trigger === "hover";
 
   const focusTrigger = () =>
@@ -165,7 +173,7 @@ const Popover: React.FC<PopoverProps> = ({
       onBlur={onBlur}
     >
       {child}
-      {presence.mounted && (
+      {(presence.mounted || keepMounted) && (
         <Portal>
           <div
             ref={panelRef}
@@ -188,7 +196,11 @@ const Popover: React.FC<PopoverProps> = ({
               className,
               classNames?.base,
             )}
-            style={{ ...style, ...styles?.base }}
+            style={{
+              ...style,
+              ...styles?.base,
+              ...(!presence.mounted && { display: "none" }),
+            }}
           >
             {showArrow && (
               <span

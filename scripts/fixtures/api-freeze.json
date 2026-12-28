@@ -23,7 +23,12 @@
       "AccordionProps",
       "AccordionItemProps",
       "RatingProps",
-      "ProgressSlot"
+      "ProgressSlot",
+      "ModalProps",
+      "DrawerProps",
+      "DrawerSlot",
+      "PopoverProps",
+      "TooltipProps"
     ],
     "props": [
       "Calendar.onValueChange",
@@ -95,10 +100,33 @@
       "Rating.emptyIcon",
       "Progress.steps",
       "Progress.valueBuffer",
-      "Progress.animated"
-    ]
+      "Progress.animated",
+      "Modal.keepMounted",
+      "Modal.afterOpenChange",
+      "Modal.closeIcon",
+      "Modal.aria-label",
+      "Drawer.resizable",
+      "Drawer.defaultSize",
+      "Drawer.minSize",
+      "Drawer.maxSize",
+      "Drawer.onResize",
+      "Drawer.onResizeEnd",
+      "Drawer.closeIcon",
+      "Drawer.keepMounted",
+      "Drawer.afterOpenChange",
+      "Popover.keepMounted",
+      "Popover.afterOpenChange",
+      "Tooltip.keepMounted"
+    ],
+    "widened": {
+      "Drawer.size": "\"sm\" | \"md\" | \"lg\" | \"full\" | \"xl\"",
+      "DrawerForm.size": "\"sm\" | \"md\" | \"lg\" | \"full\" | \"xl\"",
+      "ErrorBoundary.fallback": "ReactNode",
+      "Rating.icon": "ReactNode",
+      "Switch.thumbIcon": "ReactNode"
+    }
   },
-  "sha256": "3537d035d076ee8c2a6f6dcbfa04c634e51e96970abba9c162109ba2c68325cf",
+  "sha256": "c6fcac3f47843d6ed18d58aff8b03741a5a2ed88a352f78d47f2d7d5fdc089b1",
   "entrypoints": {
     "name": "sabled",
     "main": "dist/index.cjs.js",

@@ -25,7 +25,9 @@ const json = (path) => JSON.parse(readFileSync(path, "utf8"));
 const intentional = new Set(json("scripts/fixtures/api-freeze.json").intentional?.types ?? []);
 // Optional props added on purpose since the baseline, as "Component.prop".
 const addedProps = json("scripts/fixtures/api-freeze.json").intentional?.props ?? [];
-/** The candidate's props without those additions, once each is proven to be one. */
+// Props that now take more than they did, with the type text of the baseline.
+const widenedProps = json("scripts/fixtures/api-freeze.json").intentional?.widened ?? {};
+/** The candidate's props without those changes, once each is proven to only add. */
 const withoutAdded = (after, before) => {
   const props = structuredClone(after);
   for (const path of addedProps) {
@@ -36,10 +38,22 @@ const withoutAdded = (after, before) => {
     assert(!before[component]?.some((prop) => prop.name === name), path + " is not new");
     props[component].splice(index, 1);
   }
+  for (const [path, was] of Object.entries(widenedProps)) {
+    const [component, name] = path.split(".");
+    const now = props[component]?.find((prop) => prop.name === name);
+    const old = before[component]?.find((prop) => prop.name === name);
+    assert(now && old, path + " is listed as widened but is not in both versions");
+    assert.equal(old.type, was, path + " had another type in the baseline");
+    assert.notEqual(now.type, was, path + " is not widened");
+    const members = now.type.split(" | ");
+    for (const member of was.split(" | "))
+      assert(members.includes(member), path + " no longer takes " + member);
+    now.type = was;
+  }
   return props;
 };
 const declared = (type) =>
-  /^export (?:declare )?(?:interface|type|class|enum|const) (\w+)/.exec(type)?.[1];
+  /^(?:export )?(?:declare )?(?:interface|type|class|enum|const) (\w+)/.exec(type)?.[1];
 // doc comments are documentation, not API
 const stable = (types) =>
   types

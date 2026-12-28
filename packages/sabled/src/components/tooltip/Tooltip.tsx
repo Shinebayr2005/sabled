@@ -45,6 +45,8 @@ interface TooltipProps {
   trigger?: TooltipTrigger;
   /** Distance in px between the trigger and the tooltip. */
   offset?: number;
+  /** Keep the content in the page while closed, e.g. for an image that should not load again. */
+  keepMounted?: boolean;
 }
 
 const Tooltip: React.FC<TooltipProps> = ({
@@ -70,6 +72,7 @@ const Tooltip: React.FC<TooltipProps> = ({
   onOpenChange,
   trigger = "hover",
   offset = 8,
+  keepMounted = false,
 }) => {
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
   const open = !isDisabled && (isOpen ?? internalOpen);
@@ -381,7 +384,7 @@ const Tooltip: React.FC<TooltipProps> = ({
     >
       <span className="inline-block">{describedChild}</span>
 
-      {presence.mounted && (
+      {(visible || keepMounted) && (
         <Portal>
           <div
             id={tooltipId}
@@ -403,6 +406,7 @@ const Tooltip: React.FC<TooltipProps> = ({
                 presence.state === "open" ? "enter" : "exit",
               )}ms`,
               ...styles?.base,
+              ...(!visible && { display: "none" }),
             }}
             ref={tooltipRef}
           >

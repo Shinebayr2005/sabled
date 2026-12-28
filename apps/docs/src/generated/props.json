@@ -92,7 +92,7 @@
     },
     {
       "name": "expandIcon",
-      "type": "ReactNode",
+      "type": "ReactNode | ((expanded: boolean) => ReactNode)",
       "required": false,
       "description": "Replaces the chevron. An element turns half a circle when its item opens; a\nfunction gets whether it is open and returns the icon to show."
     },
@@ -5986,6 +5986,12 @@
       "description": ""
     },
     {
+      "name": "afterOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": "Called once the opening or closing motion has ended."
+    },
+    {
       "name": "aria-label",
       "type": "string",
       "required": false,
@@ -6011,6 +6017,12 @@
       "description": "Extra classes for inner parts (`className` styles the panel)."
     },
     {
+      "name": "closeIcon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Icon of the close button."
+    },
+    {
       "name": "closeOnEscape",
       "type": "boolean",
       "default": "true",
@@ -6025,10 +6037,48 @@
       "description": ""
     },
     {
+      "name": "defaultSize",
+      "type": "number",
+      "required": false,
+      "description": "Starting size in pixels, in place of `size`, that a resize then changes."
+    },
+    {
       "name": "footer",
       "type": "ReactNode",
       "required": false,
       "description": "Actions at the bottom, e.g. Cancel and Save."
+    },
+    {
+      "name": "keepMounted",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Keep the content in the page while closed, so what was typed or scrolled stays."
+    },
+    {
+      "name": "maxSize",
+      "type": "number",
+      "required": false,
+      "description": "Largest size in pixels when resizing (never past the screen)."
+    },
+    {
+      "name": "minSize",
+      "type": "number",
+      "default": "200",
+      "required": false,
+      "description": "Smallest size in pixels when resizing."
+    },
+    {
+      "name": "onResize",
+      "type": "(size: number) => void",
+      "required": false,
+      "description": "Called with the size in pixels while resizing."
+    },
+    {
+      "name": "onResizeEnd",
+      "type": "(size: number) => void",
+      "required": false,
+      "description": "Called with the final size once a drag or key press ends."
     },
     {
       "name": "open",
@@ -6045,6 +6095,13 @@
       "description": "The edge it slides in from."
     },
     {
+      "name": "resizable",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Let the user drag the inner edge, or focus it and press the arrow keys."
+    },
+    {
       "name": "showCloseButton",
       "type": "boolean",
       "default": "true",
@@ -6053,10 +6110,10 @@
     },
     {
       "name": "size",
-      "type": "\"sm\" | \"md\" | \"lg\" | \"full\" | \"xl\"",
+      "type": "number | \"sm\" | \"md\" | \"lg\" | \"full\" | \"xl\"",
       "default": "\"md\"",
       "required": false,
-      "description": "Width (left/right) or height (top/bottom)."
+      "description": "Width (left/right) or height (top/bottom): a step, or pixels."
     },
     {
       "name": "styles",
@@ -6116,9 +6173,9 @@
     },
     {
       "name": "size",
-      "type": "\"sm\" | \"md\" | \"lg\" | \"full\" | \"xl\"",
+      "type": "number | \"sm\" | \"md\" | \"lg\" | \"full\" | \"xl\"",
       "required": false,
-      "description": "Width (left/right) or height (top/bottom)."
+      "description": "Width (left/right) or height (top/bottom): a step, or pixels."
     },
     {
       "name": "styles",
@@ -6536,7 +6593,7 @@
     },
     {
       "name": "fallback",
-      "type": "ReactNode",
+      "type": "ReactNode | ((p: ErrorFallbackProps) => ReactNode)",
       "required": false,
       "description": "What to show instead. A node, or a function that gets the error and `reset`. Default: a small card with a retry button."
     },
@@ -8637,6 +8694,18 @@
       "description": ""
     },
     {
+      "name": "afterOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": "Called once the opening or closing motion has ended."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible name when there is no `title`."
+    },
+    {
       "name": "backdrop",
       "type": "\"opaque\" | \"blur\" | \"transparent\"",
       "default": "\"blur\"",
@@ -8657,6 +8726,12 @@
       "description": "Extra classes for inner parts."
     },
     {
+      "name": "closeIcon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Icon of the close button."
+    },
+    {
       "name": "closeOnEscape",
       "type": "boolean",
       "default": "true",
@@ -8675,6 +8750,13 @@
       "type": "ReactNode",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "keepMounted",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Keep the content in the page while closed, so what was typed or scrolled stays."
     },
     {
       "name": "open",
@@ -9975,6 +10057,12 @@
       "description": "What the popover shows. Can hold links, forms and buttons."
     },
     {
+      "name": "afterOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": "Called once the opening or closing motion has ended."
+    },
+    {
       "name": "aria-label",
       "type": "string",
       "required": false,
@@ -10012,6 +10100,13 @@
       "default": "false",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "keepMounted",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Keep the content in the page while closed, so what was typed or scrolled stays."
     },
     {
       "name": "offset",
@@ -10609,7 +10704,7 @@
     },
     {
       "name": "emptyIcon",
-      "type": "ReactNode",
+      "type": "ReactNode | ((value: number) => ReactNode)",
       "required": false,
       "description": "Symbol for the part that isn't filled (default the same as `icon`)."
     },
@@ -10628,7 +10723,7 @@
     },
     {
       "name": "icon",
-      "type": "ReactNode",
+      "type": "ReactNode | ((value: number) => ReactNode)",
       "required": false,
       "description": "Custom symbol (default a star). Gets filled with the colour. A function gives each value (from 1) its own."
     },
@@ -12941,7 +13036,7 @@
     },
     {
       "name": "thumbIcon",
-      "type": "ReactNode",
+      "type": "ReactNode | ((selected: boolean) => ReactNode)",
       "required": false,
       "description": "Content inside the thumb; a function gets the current state."
     }
@@ -14354,6 +14449,13 @@
       "type": "number",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "keepMounted",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Keep the content in the page while closed, e.g. for an image that should not load again."
     },
     {
       "name": "maxWidth",

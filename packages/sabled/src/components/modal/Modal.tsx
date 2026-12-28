@@ -11,6 +11,7 @@ import React, {
   useState,
 } from "react";
 import { toLegacySize } from "../../utils/props";
+import { useAfterOpenChange } from "../../hooks/useAfterOpenChange";
 import { useDialog } from "../../hooks/useDialog";
 import { useLatest } from "../../hooks/useLatest";
 
@@ -41,6 +42,14 @@ export interface ModalProps {
   scrollBehavior?: "inside" | "outside";
   /** Backdrop look: "blur" (default), "opaque" (dim, no blur) or "transparent". */
   backdrop?: "blur" | "opaque" | "transparent";
+  /** Keep the content in the page while closed, so what was typed or scrolled stays. */
+  keepMounted?: boolean;
+  /** Called once the opening or closing motion has ended. */
+  afterOpenChange?: (open: boolean) => void;
+  /** Icon of the close button. */
+  closeIcon?: React.ReactNode;
+  /** Accessible name when there is no `title`. */
+  "aria-label"?: string;
 }
 
 const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
@@ -57,6 +66,10 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
     placement = "center",
     scrollBehavior = "inside",
     backdrop = "blur",
+    keepMounted = false,
+    afterOpenChange,
+    closeIcon,
+    "aria-label": ariaLabel,
     className = "",
     classNames,
     styles,
@@ -78,6 +91,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
   useIsomorphicLayoutEffect(() => {
     if (requested && isOpen && !mounted) latest.current();
   }, [requested, isOpen, mounted, latest]);
+  useAfterOpenChange(active, mounted, 300, afterOpenChange);
   const sizeClasses = {
     small: "max-w-md",
     medium: "max-w-lg",
@@ -85,7 +99,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
     xlarge: "max-w-4xl",
   };
 
-  if (!mounted) return null;
+  if (!mounted && !keepMounted) return null;
   const outside = scrollBehavior === "outside";
   const backdropClasses = {
     blur: "bg-overlay/60 backdrop-blur-md",
@@ -103,7 +117,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
         `sb fixed inset-0 z-50 overflow-y-auto transition-[background-color,backdrop-filter] duration-200 ease-[cubic-bezier(.16,1,.3,1)] ${!isAnimating ? backdropClasses[backdrop] : "bg-overlay/0 backdrop-blur-none"}`,
         classNames?.backdrop,
       )}
-      style={styles?.backdrop}
+      style={mounted ? styles?.backdrop : { ...styles?.backdrop, display: "none" }}
     >
       {/* Grows with tall content (scrollBehavior="outside"), so the overlay scrolls. */}
       <div
@@ -122,6 +136,7 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
           role="dialog"
           aria-modal="true"
           aria-labelledby={title ? titleId : undefined}
+          aria-label={title ? undefined : ariaLabel}
           className={merge(
             `relative w-full ${sizeClasses[size]} ${outside ? "" : "max-h-[90vh]"} bg-content1 rounded-xl shadow-2xl
           border border-default-200/50 transition-[opacity,scale,translate] duration-200 ease-[cubic-bezier(.16,1,.3,1)]
@@ -173,14 +188,16 @@ const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
                     ...styles?.closeButton,
                   }}
                 >
-                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M6 18L18 6M6 6l12 12"
-                    />
-                  </svg>
+                  {closeIcon ?? (
+                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M6 18L18 6M6 6l12 12"
+                      />
+                    </svg>
+                  )}
                 </button>
               )}
             </div>

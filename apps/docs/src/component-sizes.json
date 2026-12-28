@@ -1,5 +1,5 @@
 {
-  "version": "0.9.44",
+  "version": "0.9.45",
   "rows": [
     {
       "name": "Accordion",
@@ -409,17 +409,17 @@
     },
     {
       "name": "Drawer",
-      "js": 4262,
-      "css": 3490,
-      "total": 7752,
-      "budget": 8100
+      "js": 5402,
+      "css": 3854,
+      "total": 9256,
+      "budget": 9650
     },
     {
       "name": "DrawerForm",
-      "js": 10323,
-      "css": 5593,
-      "total": 15916,
-      "budget": 16500
+      "js": 11425,
+      "css": 5896,
+      "total": 17321,
+      "budget": 17950
     },
     {
       "name": "Dropdown",
@@ -598,9 +598,9 @@
     },
     {
       "name": "HoverCard",
-      "js": 3898,
+      "js": 4141,
       "css": 3028,
-      "total": 6926,
+      "total": 7169,
       "budget": 7250
     },
     {
@@ -766,9 +766,9 @@
     },
     {
       "name": "Modal",
-      "js": 4299,
+      "js": 4461,
       "css": 3542,
-      "total": 7841,
+      "total": 8003,
       "budget": 8200
     },
     {
@@ -857,16 +857,16 @@
     },
     {
       "name": "Popconfirm",
-      "js": 6029,
+      "js": 6265,
       "css": 4460,
-      "total": 10489,
+      "total": 10725,
       "budget": 10950
     },
     {
       "name": "Popover",
-      "js": 3836,
+      "js": 4080,
       "css": 3017,
-      "total": 6853,
+      "total": 7097,
       "budget": 7200
     },
     {
@@ -1011,10 +1011,10 @@
     },
     {
       "name": "Sidebar",
-      "js": 5078,
-      "css": 3973,
-      "total": 9051,
-      "budget": 9450
+      "js": 6210,
+      "css": 4218,
+      "total": 10428,
+      "budget": 10850
     },
     {
       "name": "SignaturePad",
@@ -1032,9 +1032,9 @@
     },
     {
       "name": "Slider",
-      "js": 5056,
-      "css": 3861,
-      "total": 8917,
+      "js": 5086,
+      "css": 3911,
+      "total": 8997,
       "budget": 9300
     },
     {
@@ -1235,9 +1235,9 @@
     },
     {
       "name": "Tooltip",
-      "js": 4411,
+      "js": 4434,
       "css": 3722,
-      "total": 8133,
+      "total": 8156,
       "budget": 8500
     },
     {

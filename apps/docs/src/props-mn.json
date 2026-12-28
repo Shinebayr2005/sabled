@@ -1033,5 +1033,16 @@
   "How the value is written, e.g. currency. With `style: \"percent\"`, the share that is done.": "Утгыг хэрхэн бичих, ж.нь мөнгөн дүн. `style: \"percent\"` бол гүйцэтгэсэн хувь.",
   "Split the bar or ring into this many equal parts, e.g. 4 for a task of 4 steps.": "Зураас эсвэл цагиргийг ийм тооны тэнцүү хэсэгт хуваана, ж.нь 4 алхамтай ажилд 4.",
   "A second, paler value behind the first, e.g. how much of a video is loaded.": "Үндсэн утгын ард байх бүдэг хоёр дахь утга, ж.нь видеоны хэд нь татагдсан.",
-  "Stripes that move along the bar.": "Зураасны дагуу хөдлөх судал."
+  "Stripes that move along the bar.": "Зураасны дагуу хөдлөх судал.",
+  "Called once the opening or closing motion has ended.": "Нээгдэх эсвэл хаагдах хөдөлгөөн дууссаны дараа дуудагдана.",
+  "Icon of the close button.": "Хаах товчны дүрс.",
+  "Starting size in pixels, in place of `size`, that a resize then changes.": "`size`-ийн оронд авах эхний хэмжээ, пикселээр; дараа нь чирэхэд өөрчлөгдөнө.",
+  "Keep the content in the page while closed, so what was typed or scrolled stays.": "Хаалттай үед агуулгыг хуудсанд үлдээнэ: бичсэн зүйл, гүйлгэсэн байрлал хадгалагдана.",
+  "Largest size in pixels when resizing (never past the screen).": "Хэмжээ өөрчлөхөд хүрэх дээд хэмжээ, пикселээр (дэлгэцээс хэтрэхгүй).",
+  "Smallest size in pixels when resizing.": "Хэмжээ өөрчлөхөд хүрэх доод хэмжээ, пикселээр.",
+  "Called with the size in pixels while resizing.": "Хэмжээг өөрчлөх явцад пикселээр дуудагдана.",
+  "Called with the final size once a drag or key press ends.": "Чирэлт эсвэл товчны даралт дуусахад эцсийн хэмжээгээр дуудагдана.",
+  "Let the user drag the inner edge, or focus it and press the arrow keys.": "Хэрэглэгч дотор талын ирмэгийг чирж, эсвэл focus хийгээд сумаар хэмжээг өөрчилнө.",
+  "Width (left/right) or height (top/bottom): a step, or pixels.": "Өргөн (left/right) эсвэл өндөр (top/bottom): бэлэн алхам, эсвэл пиксел.",
+  "Keep the content in the page while closed, e.g. for an image that should not load again.": "Хаалттай үед агуулгыг хуудсанд үлдээнэ, ж.нь дахин ачаалах шаардлагагүй зурагт."
 }

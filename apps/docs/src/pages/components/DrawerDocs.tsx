@@ -112,6 +112,57 @@ const SettingsDrawer = () => {
   );
 };
 
+const ResizableDrawer = () => {
+  const [open, setOpen] = useState(false);
+  const [size, setSize] = useState(420);
+  return (
+    <>
+      <Button variant="flat" onClick={() => setOpen(true)}>
+        Open details
+      </Button>
+      <span className="text-small text-default-600">{size}px</span>
+      <Drawer
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Order B24"
+        resizable
+        defaultSize={420}
+        minSize={280}
+        maxSize={720}
+        onResizeEnd={setSize}
+      >
+        <p className="text-default-600">
+          Drag the inner edge, or focus it and press the arrow keys. The size stays the next time
+          this drawer opens.
+        </p>
+      </Drawer>
+    </>
+  );
+};
+
+const DraftDrawer = () => {
+  const [open, setOpen] = useState(false);
+  const [last, setLast] = useState("closed");
+  return (
+    <>
+      <Button variant="flat" onClick={() => setOpen(true)}>
+        Write a note
+      </Button>
+      <span className="text-small text-default-600">Motion ended: {last}</span>
+      <Drawer
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Note"
+        size="sm"
+        keepMounted
+        afterOpenChange={(isOpen) => setLast(isOpen ? "open" : "closed")}
+      >
+        <Input label="Draft" placeholder="Type, close, open again" />
+      </Drawer>
+    </>
+  );
+};
+
 const DrawerPlay = (props: Record<string, unknown>) => {
   const [open, setOpen] = useState(false);
   return (
@@ -228,6 +279,71 @@ const DrawerDocs = () => (
 </Drawer>`}
       >
         <SettingsDrawer />
+      </Example>
+    </Section>
+
+    <Section title="Resizable">
+      <p className="leading-relaxed text-ink-muted">
+        <Tx
+          mn={
+            <>
+              <code>resizable</code> нь дотор талын ирмэгийг чирж, эсвэл focus хийгээд сумаар
+              хэмжээг өөрчлүүлнэ (Shift-тэй бол том алхмаар, Home ба End нь хязгаар хүртэл). Хэмжээг
+              өөрөө хадгалах бол <code>size</code>-д тоо өгч, <code>onResize</code>-оор шинэчил.
+            </>
+          }
+        >
+          <code>resizable</code> lets people drag the inner edge, or focus it and use the arrow keys
+          (larger steps with Shift, Home and End for the limits). To keep the size yourself, pass a
+          number as <code>size</code> and update it in <code>onResize</code>.
+        </Tx>
+      </p>
+      <Example
+        className="flex flex-wrap items-center gap-3"
+        code={`<Drawer
+  open={open}
+  onClose={() => setOpen(false)}
+  title="Order B24"
+  resizable
+  defaultSize={420}
+  minSize={280}
+  maxSize={720}
+  onResizeEnd={(px) => save(px)}
+/>`}
+      >
+        <ResizableDrawer />
+      </Example>
+    </Section>
+
+    <Section title="Keep the content while closed">
+      <p className="leading-relaxed text-ink-muted">
+        <Tx
+          mn={
+            <>
+              Хаагдахад агуулга нь ердийн үед устдаг. <code>keepMounted</code>-тэй бол нуугдаад
+              үлддэг тул бичсэн зүйл, гүйлгэсэн байрлал хадгалагдана. <code>afterOpenChange</code>{" "}
+              нь нээгдэх, хаагдах хөдөлгөөн дууссаны дараа дуудагдана.
+            </>
+          }
+        >
+          The content is normally removed on close. With <code>keepMounted</code> it is only hidden,
+          so typed text and scroll positions stay. <code>afterOpenChange</code> is called once the
+          opening or closing motion has ended.
+        </Tx>
+      </p>
+      <Example
+        className="flex flex-wrap items-center gap-3"
+        code={`<Drawer
+  open={open}
+  onClose={() => setOpen(false)}
+  title="Note"
+  keepMounted
+  afterOpenChange={(isOpen) => console.log(isOpen)}
+>
+  <Input label="Draft" />
+</Drawer>`}
+      >
+        <DraftDrawer />
       </Example>
     </Section>
 

@@ -1,6 +1,6 @@
 # Sabled Core 1.0.0
 
-Репозитор дахь хувилбар **0.9.44**. 1.0.0 нь бэлтгэл шатанд байна. Өмнөх хувилбаруудын өөрчлөлтийг [CHANGELOG](packages/sabled/CHANGELOG.md), цаашдын саналыг [1.x төлөвлөгөө](ROADMAP-1.x.md) болон [Pro судалгаа](research/sabled-pro.md)-аас харна.
+Репозитор дахь хувилбар **0.9.45**. 1.0.0 нь бэлтгэл шатанд байна. Өмнөх хувилбаруудын өөрчлөлтийг [CHANGELOG](packages/sabled/CHANGELOG.md), цаашдын саналыг [1.x төлөвлөгөө](ROADMAP-1.x.md) болон [Pro судалгаа](research/sabled-pro.md)-аас харна.
 
 ## v1 хүртэлх ажлын дараалал
 
@@ -77,7 +77,7 @@ Playwright нь захиалгын хүснэгт болон Form, Select агу
 - [x] **0.9.42** Table virtualization (`virtual`): зөвхөн харагдаж буй мөрийг зурна. 100,000 мөрийн stress тест, 4 хөтөч, утасны орчинд шалгасан.
 - [x] **0.9.43** Tabs (таб нэмэх, хаах, илүүдэл цэс), Accordion.
 - [x] **0.9.44** Slider (босоо, урвуу, эхлэх цэг, зөвхөн тэмдэглэсэн утга), Rating (хэсэгчилсэн утга, утга бүрд өөр тэмдэг), Progress (алхам, нөөц утга). `indeterminate` Progress хөдөлдөггүй байсныг засав.
-- [ ] **0.9.45** Modal, Drawer (хэмжээ өөрчлөх), Popover, Tooltip-ийн `keepMounted`.
+- [x] **0.9.45** Modal, Drawer, Popover, Tooltip-ийн `keepMounted`, хэмжээг нь чирж өөрчлөх Drawer, хөдөлгөөн дууссаныг мэдээлэх `afterOpenChange`, `closeIcon`.
 - [ ] **0.9.46** Pagination, Upload (хавтас, paste, камер), Avatar.
 - [ ] **0.9.47** Шинэ variant: Button, Card, Tabs, Badge, Input-ийг зэрэгцүүлж харан дутуу загварыг нэмнэ.
 - [ ] **0.9.48** Утасны бодит төхөөрөмж: touch target, нуугдсан input, хөдөлгөөн.

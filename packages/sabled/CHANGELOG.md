@@ -1,5 +1,11 @@
 # sabled
 
+## 0.9.45
+
+### Patch Changes
+
+- Modal, Drawer, Popover and Tooltip take `keepMounted`: the content is hidden, not removed, while closed, so typed text and scroll positions stay. Drawer can be `resizable`, by dragging its inner edge or with the arrow keys (`defaultSize`, `minSize`, `maxSize`, `onResize`, `onResizeEnd`), and `size` also takes pixels. Modal, Drawer and Popover call `afterOpenChange` once their motion has ended. Modal and Drawer take a `closeIcon`, and Modal an `aria-label` for when it has no title.
+
 ## 0.9.44
 
 ### Patch Changes

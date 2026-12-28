@@ -4,7 +4,7 @@ Accordion.classNames?: Partial<Record<AccordionSlot, string>>
 Accordion.compact?: boolean = false
 Accordion.defaultExpandedKeys?: string[] = []
 Accordion.disabled?: boolean = false
-Accordion.expandIcon?: ReactNode
+Accordion.expandIcon?: ReactNode | ((expanded: boolean) => ReactNode)
 Accordion.expandIconPlacement?: "start" | "end" = "end"
 Accordion.expandedKeys?: string[]
 Accordion.headingLevel?: 2 | 3 | 4 | 5 | 6 = 3
@@ -838,18 +838,27 @@ DragHandle.onPointerDown?: (e: PointerEvent<Element>) => void
 DragHandle.role?: "button"
 DragHandle.style?: CSSProperties
 DragHandle.tabIndex?: 0
+Drawer.afterOpenChange?: (open: boolean) => void
 Drawer.aria-label?: string
 Drawer.backdrop?: "opaque" | "blur" | "transparent" = "opaque"
 Drawer.className?: string
 Drawer.classNames?: Partial<Record<DrawerSlot, string>>
+Drawer.closeIcon?: ReactNode
 Drawer.closeOnEscape?: boolean = true
 Drawer.closeOnOverlayClick?: boolean = true
+Drawer.defaultSize?: number
 Drawer.footer?: ReactNode
+Drawer.keepMounted?: boolean = false
+Drawer.maxSize?: number
+Drawer.minSize?: number = 200
 Drawer.onClose: () => void
+Drawer.onResize?: (size: number) => void
+Drawer.onResizeEnd?: (size: number) => void
 Drawer.open?: boolean = false
 Drawer.placement?: "right" | "bottom" | "left" | "top" = "right"
+Drawer.resizable?: boolean = false
 Drawer.showCloseButton?: boolean = true
-Drawer.size?: "sm" | "md" | "lg" | "full" | "xl" = "md"
+Drawer.size?: number | "sm" | "md" | "lg" | "full" | "xl" = "md"
 Drawer.styles?: Partial<Record<DrawerSlot, CSSProperties>>
 Drawer.title?: ReactNode
 DrawerForm.className?: string
@@ -859,7 +868,7 @@ DrawerForm.onOpenChange: (open: boolean) => void
 DrawerForm.onSave: (values: FormValues) => void | FormErrors | Promise<void | FormErrors>
 DrawerForm.open?: boolean
 DrawerForm.placement?: "right" | "bottom" | "left" | "top"
-DrawerForm.size?: "sm" | "md" | "lg" | "full" | "xl"
+DrawerForm.size?: number | "sm" | "md" | "lg" | "full" | "xl"
 DrawerForm.styles?: Partial<Record<"actions" | "fields", CSSProperties>>
 DrawerForm.title?: ReactNode
 Dropdown.aria-label?: string
@@ -919,7 +928,7 @@ Empty.size?: "sm" | "md" = "md"
 Empty.styles?: Partial<Record<EmptySlot, CSSProperties>>
 Empty.title?: ReactNode
 ErrorBoundary.classNames?: Partial<Record<"base" | "title" | "message" | "retry", string>>
-ErrorBoundary.fallback?: ReactNode
+ErrorBoundary.fallback?: ReactNode | ((p: ErrorFallbackProps) => ReactNode)
 ErrorBoundary.onError?: (error: Error, info: ErrorInfo) => void
 ErrorBoundary.onReset?: () => void
 ErrorBoundary.resetKeys?: unknown[]
@@ -1294,12 +1303,16 @@ Meter.size?: "sm" | "md" | "lg" = "md"
 Meter.styles?: Partial<Record<"fill" | "base" | "value" | "label" | "header" | "track", CSSProperties>>
 Meter.value: number
 Meter.valueLabel?: ReactNode
+Modal.afterOpenChange?: (open: boolean) => void
+Modal.aria-label?: string
 Modal.backdrop?: "opaque" | "blur" | "transparent" = "blur"
 Modal.className?: string = ""
 Modal.classNames?: Partial<Record<ModalSlot, string>>
+Modal.closeIcon?: ReactNode
 Modal.closeOnEscape?: boolean = true
 Modal.closeOnOverlayClick?: boolean = true
 Modal.footer?: ReactNode
+Modal.keepMounted?: boolean = false
 Modal.onClose: () => void
 Modal.open?: boolean = false
 Modal.placement?: "center" | "top" = "center"
@@ -1473,6 +1486,7 @@ Popconfirm.placement?: "right" | "bottom" | "left" | "top" | "right-start" | "bo
 Popconfirm.showIcon?: boolean = true
 Popconfirm.styles?: Partial<Record<"base" | "trigger" | "title" | "content" | "description" | "actions", CSSProperties>>
 Popconfirm.title: ReactNode
+Popover.afterOpenChange?: (open: boolean) => void
 Popover.aria-label?: string
 Popover.children: ReactElement<unknown, string | JSXElementConstructor<any>>
 Popover.className?: string
@@ -1481,6 +1495,7 @@ Popover.closeDelay?: number = 150
 Popover.content: ReactNode
 Popover.defaultOpen?: boolean = false
 Popover.disabled?: boolean = false
+Popover.keepMounted?: boolean = false
 Popover.offset?: number = 8
 Popover.onOpenChange?: (open: boolean) => void
 Popover.open?: boolean
@@ -1590,10 +1605,10 @@ Rating.color?: "default" | "primary" | "secondary" | "success" | "warning" | "da
 Rating.count?: number = 5
 Rating.defaultValue?: number = 0
 Rating.disabled?: boolean = false
-Rating.emptyIcon?: ReactNode
+Rating.emptyIcon?: ReactNode | ((value: number) => ReactNode)
 Rating.fractions?: number
 Rating.highlightSelectedOnly?: boolean = false
-Rating.icon?: ReactNode
+Rating.icon?: ReactNode | ((value: number) => ReactNode)
 Rating.labels?: string[]
 Rating.name?: string
 Rating.onHoverChange?: (value: number | null) => void
@@ -1970,7 +1985,7 @@ Switch.onValueChange?: (selected: boolean) => void
 Switch.size?: "sm" | "md" | "lg" = "md"
 Switch.startContent?: ReactNode
 Switch.styles?: Partial<Record<SwitchSlot, CSSProperties>>
-Switch.thumbIcon?: ReactNode
+Switch.thumbIcon?: ReactNode | ((selected: boolean) => ReactNode)
 Tab.aria-label?: string
 Tab.children?: ReactNode
 Tab.closable?: boolean
@@ -2172,6 +2187,7 @@ Tooltip.defaultOpen?: boolean = false
 Tooltip.delay?: number = 500
 Tooltip.disabled?: boolean = false
 Tooltip.exitDuration?: number
+Tooltip.keepMounted?: boolean = false
 Tooltip.maxWidth?: string = 210px
 Tooltip.offset?: number = 8
 Tooltip.onOpenChange?: (open: boolean) => void
@@ -2665,7 +2681,7 @@ export interface DividerProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
 export interface DonutChartProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "color"> { classNames?: Partial< Record< | "base" | "chart" | "track" | "segment" | "tooltip" | "center" | "value" | "label" | "legend" | "item" | "swatch" | "name" | "amount" | "detail" | "percent", string > >; styles?: Partial< Record< | "base" | "chart" | "track" | "segment" | "tooltip" | "center" | "value" | "label" | "legend" | "item" | "swatch" | "name" | "amount" | "detail" | "percent", React.CSSProperties > >; data: DonutSlice[]; size?: number; thickness?: number; label?: React.ReactNode; sublabel?: React.ReactNode; legend?: "right" | "bottom" | "none"; format?: (v: number) => string; "aria-label": string; variant?: "donut" | "pie" | "semi"; palette?: ChartPalette; animate?: boolean; }
 export interface DonutSlice { name: string; value: number; color?: ChartColor; }
 export interface DrawerFormProps extends Pick< DrawerProps, "open" | "title" | "size" | "placement" | "className" > { classNames?: Partial<Record<"fields" | "actions", string>>; styles?: Partial<Record<"fields" | "actions", React.CSSProperties>>; children: React.ReactNode; onOpenChange: (open: boolean) => void; onSave: (values: FormValues) => Promise<FormErrors | void> | FormErrors | void; labels?: Partial<Record<"save" | "cancel" | "discard" | "error", string>>; }
-export interface DrawerProps { open?: boolean; onClose: () => void; title?: React.ReactNode; children?: React.ReactNode; footer?: React.ReactNode; placement?: DrawerPlacement; size?: DrawerSize; backdrop?: DrawerBackdrop; closeOnOverlayClick?: boolean; closeOnEscape?: boolean; showCloseButton?: boolean; "aria-label"?: string; className?: string; classNames?: Partial<Record<DrawerSlot, string>>; styles?: Partial<Record<DrawerSlot, React.CSSProperties>>; }
+export interface DrawerProps { open?: boolean; onClose: () => void; title?: React.ReactNode; children?: React.ReactNode; footer?: React.ReactNode; placement?: DrawerPlacement; size?: DrawerSize | number; resizable?: boolean; defaultSize?: number; minSize?: number; maxSize?: number; onResize?: (size: number) => void; onResizeEnd?: (size: number) => void; backdrop?: DrawerBackdrop; closeOnOverlayClick?: boolean; closeOnEscape?: boolean; showCloseButton?: boolean; closeIcon?: React.ReactNode; keepMounted?: boolean; afterOpenChange?: (open: boolean) => void; "aria-label"?: string; className?: string; classNames?: Partial<Record<DrawerSlot, string>>; styles?: Partial<Record<DrawerSlot, React.CSSProperties>>; }
 export interface DropdownAction { key: string; label: React.ReactNode; description?: React.ReactNode; icon?: React.ReactNode; shortcut?: string; color?: "default" | "danger"; disabled?: boolean; textValue?: string; }
 export interface DropdownDivider { type: "divider"; key?: string; }
 export interface DropdownProps { children: React.ReactElement; items: DropdownItem[]; onAction?: (key: string) => void; selectionMode?: DropdownSelectionMode; selectedKeys?: string[]; defaultSelectedKeys?: string[]; onSelectionChange?: (keys: string[]) => void; closeOnSelect?: boolean; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; placement?: DropdownPlacement; offset?: number; disabled?: boolean; "aria-label"?: string; className?: string; classNames?: Partial<Record<DropdownSlot, string>>; styles?: Partial<Record<DropdownSlot, React.CSSProperties>>; }
@@ -2722,7 +2738,7 @@ export interface MenubarProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
 export interface MessageConfig { key?: string | number; text?: string; description?: string; type?: "success" | "error" | "info" | "warning" | "loading"; variant?: "default" | "solid" | "minimal" | "outlined" | "ghost"; duration?: number; position?: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top" | "bottom"; closable?: boolean; size?: "sm" | "md" | "lg"; showIcon?: boolean; radius?: "none" | "sm" | "md" | "lg" | "xl" | "full"; maxCount?: number; pauseOnHover?: boolean; showProgress?: boolean; action?: { label: string; onClick: () => void; }; onClose?: () => void; persistent?: boolean; classNames?: import("./Message").MessageProps["classNames"]; styles?: import("./Message").MessageProps["styles"]; className?: string; priority?: "low" | "normal" | "high"; stack?: boolean; }
 export interface MessageProps { classNames?: Partial<Record<MessageSlot, string>>; styles?: Partial<Record<MessageSlot, React.CSSProperties>>; id: number; text?: string; description?: string; type: "success" | "error" | "info" | "warning" | "loading"; variant?: "default" | "solid" | "minimal" | "outlined" | "ghost"; duration?: number; onClose: () => void; onDismiss?: () => void; closable?: boolean; size?: "sm" | "md" | "lg"; className?: string; style?: React.CSSProperties; position?: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top" | "bottom"; showIcon?: boolean; radius?: "none" | "sm" | "md" | "lg" | "xl" | "full"; pauseOnHover?: boolean; showProgress?: boolean; action?: { label: string; onClick: () => void; }; persistent?: boolean; maxCount?: number; priority?: "low" | "normal" | "high"; }
 export interface MeterProps extends React.HTMLAttributes<HTMLDivElement> { classNames?: Partial<Record<"base" | "header" | "label" | "value" | "track" | "fill", string>>; styles?: Partial< Record<"base" | "header" | "label" | "value" | "track" | "fill", React.CSSProperties> >; value: number; minValue?: number; maxValue?: number; label?: React.ReactNode; showValue?: boolean; low?: number; high?: number; optimum?: "low" | "middle" | "high"; color?: "default" | "primary" | "success" | "warning" | "danger"; size?: "sm" | "md" | "lg"; formatOptions?: Intl.NumberFormatOptions; valueLabel?: React.ReactNode; }
-export interface ModalProps { className?: string; classNames?: Partial<Record<ModalSlot, string>>; styles?: Partial<Record<ModalSlot, React.CSSProperties>>; open?: boolean; onClose: () => void; title?: React.ReactNode; children: React.ReactNode; footer?: React.ReactNode; size?: "sm" | "md" | "lg" | "xl"; closeOnOverlayClick?: boolean; closeOnEscape?: boolean; showCloseButton?: boolean; placement?: "center" | "top"; scrollBehavior?: "inside" | "outside"; backdrop?: "blur" | "opaque" | "transparent"; }
+export interface ModalProps { className?: string; classNames?: Partial<Record<ModalSlot, string>>; styles?: Partial<Record<ModalSlot, React.CSSProperties>>; open?: boolean; onClose: () => void; title?: React.ReactNode; children: React.ReactNode; footer?: React.ReactNode; size?: "sm" | "md" | "lg" | "xl"; closeOnOverlayClick?: boolean; closeOnEscape?: boolean; showCloseButton?: boolean; placement?: "center" | "top"; scrollBehavior?: "inside" | "outside"; backdrop?: "blur" | "opaque" | "transparent"; keepMounted?: boolean; afterOpenChange?: (open: boolean) => void; closeIcon?: React.ReactNode; "aria-label"?: string; }
 export interface NavLinkProps extends Omit< React.AnchorHTMLAttributes<HTMLAnchorElement>, "children" > { classNames?: Partial< Record<"icon" | "content" | "label" | "description" | "toggle" | "children", string> >; styles?: Partial< Record< "icon" | "content" | "label" | "description" | "toggle" | "children", React.CSSProperties > >; label: React.ReactNode; description?: React.ReactNode; href?: string; active?: boolean; icon?: React.ReactNode; end?: React.ReactNode; color?: Color; variant?: "light" | "filled" | "subtle"; disabled?: boolean; children?: React.ReactNode; defaultOpen?: boolean; open?: boolean; onOpenChange?: (open: boolean) => void; compact?: boolean; renderLink?: (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => React.ReactNode; }
 export interface NavbarLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> { active?: boolean; }
 export interface NavbarProps extends React.HTMLAttributes<HTMLElement> { brand?: React.ReactNode; children?: React.ReactNode; end?: React.ReactNode; menu?: React.ReactNode; menuOpen?: boolean; onMenuOpenChange?: (open: boolean) => void; sticky?: boolean; blurred?: boolean; hideOnScroll?: boolean; bordered?: boolean; maxWidth?: "sm" | "md" | "lg" | "xl" | "2xl" | "full"; classNames?: Partial<Record<NavbarSlot, string>>; styles?: Partial<Record<NavbarSlot, React.CSSProperties>>; }
@@ -2736,7 +2752,7 @@ export interface PillGroupProps extends React.HTMLAttributes<HTMLDivElement> { c
 export interface PillProps extends React.HTMLAttributes<HTMLSpanElement> { classNames?: Partial<Record<"base" | "label" | "closeButton", string>>; styles?: Partial<Record<"base" | "label" | "closeButton", React.CSSProperties>>; children: React.ReactNode; color?: Color; size?: "sm" | "md" | "lg"; onRemove?: () => void; removeLabel?: string; disabled?: boolean; }
 export interface PinInputProps extends Omit< React.HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue" | "color" > { classNames?: Partial< Record<"base" | "group" | "separator" | "input" | "label" | "helper", string> >; styles?: Partial< Record<"base" | "group" | "separator" | "input" | "label" | "helper", React.CSSProperties> >; length?: number; value?: string; defaultValue?: string; onValueChange?: (value: string) => void; onComplete?: (value: string) => void; type?: "numeric" | "alphanumeric"; mask?: boolean; groupSize?: number; label?: React.ReactNode; description?: React.ReactNode; errorMessage?: React.ReactNode; invalid?: boolean; disabled?: boolean; required?: boolean; autoFocus?: boolean; size?: SbSize; variant?: FieldVariant; color?: FieldColor; radius?: FieldRadius; name?: string; placeholder?: string; }
 export interface PopconfirmProps { classNames?: Partial< Record<"base" | "trigger" | "content" | "title" | "description" | "actions", string> >; styles?: Partial< Record< "base" | "trigger" | "content" | "title" | "description" | "actions", React.CSSProperties > >; children: React.ReactElement; title: React.ReactNode; description?: React.ReactNode; onConfirm?: () => unknown; onCancel?: () => void; confirmText?: string; cancelText?: string; confirmColor?: ButtonColor; showIcon?: boolean; placement?: PopoverPlacement; disabled?: boolean; open?: boolean; onOpenChange?: (open: boolean) => void; }
-export interface PopoverProps { children: React.ReactElement; content: React.ReactNode; title?: React.ReactNode; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; placement?: PopoverPlacement; offset?: number; trigger?: PopoverTrigger; closeDelay?: number; radius?: PopoverRadius; showArrow?: boolean; disabled?: boolean; "aria-label"?: string; className?: string; classNames?: Partial<Record<PopoverSlot, string>>; styles?: Partial<Record<PopoverSlot, React.CSSProperties>>; }
+export interface PopoverProps { children: React.ReactElement; content: React.ReactNode; title?: React.ReactNode; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; placement?: PopoverPlacement; offset?: number; trigger?: PopoverTrigger; closeDelay?: number; radius?: PopoverRadius; showArrow?: boolean; disabled?: boolean; keepMounted?: boolean; afterOpenChange?: (open: boolean) => void; "aria-label"?: string; className?: string; classNames?: Partial<Record<PopoverSlot, string>>; styles?: Partial<Record<PopoverSlot, React.CSSProperties>>; }
 export interface PortalProps { children: React.ReactNode; target?: HTMLElement | string | null; disabled?: boolean; }
 export interface QRCodeProps extends Omit<React.SVGAttributes<SVGSVGElement>, "children"> { value: string; size?: number; level?: QrLevel; margin?: number; color?: string; bgColor?: string; icon?: string; iconSize?: number; "aria-label"?: string; }
 export interface RadarChartProps extends ChartOptions { labels: readonly string[]; series: readonly { name: string; color?: ChartColor; values: readonly number[] }[]; max?: number; legend?: boolean; }
@@ -2885,7 +2901,7 @@ export type DividerVariant = "solid" | "dashed" | "dotted";
 export type DrawerBackdrop = "opaque" | "blur" | "transparent";
 export type DrawerPlacement = "left" | "right" | "top" | "bottom";
 export type DrawerSize = "sm" | "md" | "lg" | "xl" | "full";
-export type DrawerSlot = "backdrop" | "base" | "header" | "title" | "closeButton" | "body" | "footer";
+export type DrawerSlot = "backdrop" | "base" | "header" | "title" | "closeButton" | "body" | "footer" | "resizeHandle";
 export type DropdownItem = DropdownAction | DropdownDivider | DropdownSection;
 export type DropdownPlacement = FloatingPlacement;
 export type DropdownSelectionMode = "none" | "single" | "multiple";
@@ -3011,7 +3027,7 @@ export usePresence
 export useReducedMotion
 export useResizeObserver
 export useThrottledCallback
-interface TooltipProps { classNames?: Partial<Record<TooltipSlot, string>>; styles?: Partial<Record<TooltipSlot, React.CSSProperties>>; content: React.ReactNode; children: React.ReactNode; placement?: TooltipPlacement; showArrow?: boolean; delay?: number; closeDelay?: number; animation?: TooltipAnimation; color?: TooltipColor; variant?: TooltipVariant; size?: TooltipSize; className?: string; disabled?: boolean; maxWidth?: string; animationDuration?: number; exitDuration?: number; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; trigger?: TooltipTrigger; offset?: number; }
+interface TooltipProps { classNames?: Partial<Record<TooltipSlot, string>>; styles?: Partial<Record<TooltipSlot, React.CSSProperties>>; content: React.ReactNode; children: React.ReactNode; placement?: TooltipPlacement; showArrow?: boolean; delay?: number; closeDelay?: number; animation?: TooltipAnimation; color?: TooltipColor; variant?: TooltipVariant; size?: TooltipSize; className?: string; disabled?: boolean; maxWidth?: string; animationDuration?: number; exitDuration?: number; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; trigger?: TooltipTrigger; offset?: number; keepMounted?: boolean; }
 type TooltipAnimation = "scale" | "fade" | "slide" | "bounce";
 type TooltipColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger" | "info";
 type TooltipPlacement = "top" | "bottom" | "left" | "right";

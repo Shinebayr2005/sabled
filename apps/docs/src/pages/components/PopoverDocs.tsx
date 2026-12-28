@@ -163,6 +163,31 @@ const PopoverDocs = () => (
       </Example>
     </Section>
 
+    <Section title="Keep the content while closed">
+      <p className="leading-relaxed text-ink-muted">
+        <Tx
+          mn={
+            <>
+              <code>keepMounted</code>-тэй бол агуулга нь хаалттай үед нуугдаад үлдэнэ: бичсэн зүйл
+              алга болохгүй. <code>afterOpenChange</code> нь хөдөлгөөн дууссаны дараа дуудагдана.
+            </>
+          }
+        >
+          With <code>keepMounted</code> the content is hidden, not removed, while closed, so typed
+          text stays. <code>afterOpenChange</code> is called once the motion has ended.
+        </Tx>
+      </p>
+      <Example
+        code={`<Popover title="Quick note" keepMounted content={<Input label="Note" size="sm" />}>
+  <Button variant="flat">Note</Button>
+</Popover>`}
+      >
+        <Popover title="Quick note" keepMounted content={<Input label="Note" size="sm" />}>
+          <Button variant="flat">Note</Button>
+        </Popover>
+      </Example>
+    </Section>
+
     <Section title="API Reference">
       <PropTable
         of="Popover"

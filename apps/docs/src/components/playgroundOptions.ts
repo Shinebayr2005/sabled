@@ -12,10 +12,13 @@ export type Control =
   | { name: string; kind: "wrap"; fallback: false }
   | { name: string; kind: "text"; fallback?: string };
 
-/** `"sm" | "md" | "lg"` → ["sm", "md", "lg"]; anything else → null. */
+/** `"sm" | "md" | "lg"` → ["sm", "md", "lg"], also beside a plain number; anything else → null. */
 const literalUnion = (type: string): string[] | null => {
-  const parts = type.split("|").map((p) => p.trim());
-  if (!parts.every((p) => /^"[^"]*"$/.test(p))) return null;
+  const parts = type
+    .split("|")
+    .map((p) => p.trim())
+    .filter((p) => p !== "number");
+  if (!parts.length || !parts.every((p) => /^"[^"]*"$/.test(p))) return null;
   return parts.map((p) => p.slice(1, -1));
 };
 

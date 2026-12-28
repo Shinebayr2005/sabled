@@ -5,7 +5,7 @@ import { build } from "vite";
 const sheet = readFileSync("packages/sabled/dist/styles.css");
 const compressed = brotliCompressSync(sheet).length;
 console.log("Static stylesheet", { raw: sheet.length, brotli: compressed });
-if (!sheet.length || sheet.length > 210000 || compressed > 24000) process.exitCode = 1;
+if (!sheet.length || sheet.length > 210000 || compressed > 24200) process.exitCode = 1;
 
 // Measure the public browser export, excluding React supplied by the host.
 // Each asset travels separately, so compress JS and CSS independently.
@@ -13,8 +13,8 @@ for (const [name, limit] of [
   ["Button", 7350],
   ["Select", 16600],
   ["DataTable", 22600],
-  ["Form, Input, Select, Button, DataTable, Modal", 33550],
-  ["*", 169150],
+  ["Form, Input, Select, Button, DataTable, Modal", 33700],
+  ["*", 170650],
 ]) {
   const entry = "sabled-size.js";
   const [bundle] = await build({

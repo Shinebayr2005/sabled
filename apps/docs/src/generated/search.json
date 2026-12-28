@@ -1245,6 +1245,14 @@
       "id": "size-backdrop-and-closing"
     },
     {
+      "title": "Resizable",
+      "id": "resizable"
+    },
+    {
+      "title": "Keep the content while closed",
+      "id": "keep-the-content-while-closed"
+    },
+    {
       "title": "Accessibility",
       "id": "accessibility"
     },
@@ -2029,6 +2037,10 @@
       "id": "placement-scrolling-and-backdrop"
     },
     {
+      "title": "Keep the content while closed",
+      "id": "keep-the-content-while-closed"
+    },
+    {
       "title": "API Reference",
       "id": "api-reference"
     }
@@ -2255,6 +2267,10 @@
     {
       "title": "On hover",
       "id": "on-hover"
+    },
+    {
+      "title": "Keep the content while closed",
+      "id": "keep-the-content-while-closed"
     },
     {
       "title": "API Reference",
@@ -3331,6 +3347,10 @@
     {
       "title": "Controlled",
       "id": "controlled"
+    },
+    {
+      "title": "Keep the content while closed",
+      "id": "keep-the-content-while-closed"
     },
     {
       "title": "API Reference",

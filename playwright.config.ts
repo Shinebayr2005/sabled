@@ -56,7 +56,7 @@ export default defineConfig({
       name,
       use: { ...devices[device] },
       testMatch:
-        /(mobile|responsive-nav|table-virtual|tabs-accordion|slider-rating-progress)\.spec\.ts$/,
+        /(mobile|responsive-nav|table-virtual|tabs-accordion|slider-rating-progress|overlay-lifecycle)\.spec\.ts$/,
     })),
   ],
   webServer: {
