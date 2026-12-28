@@ -25,6 +25,8 @@ const json = (path) => JSON.parse(readFileSync(path, "utf8"));
 const intentional = new Set(json("scripts/fixtures/api-freeze.json").intentional?.types ?? []);
 // Optional props added on purpose since the baseline, as "Component.prop".
 const addedProps = json("scripts/fixtures/api-freeze.json").intentional?.props ?? [];
+// Functions and components added on purpose since the baseline.
+const addedExports = json("scripts/fixtures/api-freeze.json").intentional?.exports ?? [];
 // Props that now take more than they did, with the type text of the baseline.
 const widenedProps = json("scripts/fixtures/api-freeze.json").intentional?.widened ?? {};
 /** The candidate's props without those changes, once each is proven to only add. */
@@ -61,14 +63,14 @@ const stable = (types) =>
     .map((type) => type.replace(/\/\*\*[\s\S]*?\*\/\s*/g, ""));
 // TypeScript lists a union's strings in the order it first met them, so a new
 // prop elsewhere can reorder them; the set of strings is what counts
-const literals = /^"[^"]*"(?: \| "[^"]*")+$/;
+const literals = /"[^"]*"(?: \| "[^"]*")+/g;
 const undocumented = (value) =>
   JSON.parse(
     JSON.stringify(value, (key, v) =>
       key === "description"
         ? undefined
-        : key === "type" && literals.test(v)
-          ? v.split(" | ").sort().join(" | ")
+        : key === "type"
+          ? v.replace(literals, (union) => union.split(" | ").sort().join(" | "))
           : v,
     ),
   );
@@ -159,8 +161,18 @@ export async function drill(temp, candidate, version) {
     renameSync(dist, oldDir);
     npm("install", candidate, ...install);
     const after = await build(version);
+    for (const name of addedExports)
+      assert(
+        after.exports.includes(name) && !before.exports.includes(name),
+        name + " is listed as added but is not a new export",
+      );
+    const added = (text) => addedExports.includes(/^\w+/.exec(text)?.[0]);
     for (const key of ["exports", "signatures"])
-      assert.deepEqual(after[key], before[key], "Review public API changes to " + key);
+      assert.deepEqual(
+        after[key].filter((text) => !added(text)),
+        before[key],
+        "Review public API changes to " + key,
+      );
     // a prop's description is documentation; its name, type, default and
     // whether it is required are the API
     assert.deepEqual(

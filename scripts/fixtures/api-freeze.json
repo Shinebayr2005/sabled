@@ -2,7 +2,10 @@
   "baseline": "0.9.18",
   "intentional": {
     "note": "Declarations deliberately changed since the published baseline. check:api pins their exact text through public-api.txt and sha256; the upgrade drill skips them by name.",
+    "exports": ["setLocale"],
     "types": [
+      "Locale",
+      "LocaleWord",
       "ThemeOptions",
       "ThemePreset",
       "CalendarProps",
