@@ -39,8 +39,10 @@ test("100,000 rows: any place is filled, up to the last row and back", async ({ 
   }
 });
 
-test("wheel scrolling moves steadily and columns keep their widths", async ({ page, isMobile }) => {
-  test.skip(isMobile, "no wheel");
+test("scrolling in steps moves steadily and columns keep their widths", async ({
+  page,
+  isMobile,
+}) => {
   await openDocs(page, "table");
   await box(page).scrollIntoViewIfNeeded();
   await box(page).hover();
@@ -51,7 +53,9 @@ test("wheel scrolling moves steadily and columns keep their widths", async ({ pa
   const before = await widths();
   let top = 0;
   for (let i = 0; i < 12; i++) {
-    await page.mouse.wheel(0, 400);
+    // phones have no wheel
+    if (isMobile) await box(page).evaluate((el) => el.scrollBy(0, 400));
+    else await page.mouse.wheel(0, 400);
     await expect.poll(() => box(page).evaluate((el) => el.scrollTop)).toBeGreaterThan(top);
     top = await box(page).evaluate((el) => el.scrollTop);
   }
