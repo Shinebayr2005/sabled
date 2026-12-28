@@ -8,7 +8,7 @@ import Dropdown from "../dropdown/Dropdown";
 
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
-export type TabsVariant = "solid" | "underlined" | "outlined" | "light";
+export type TabsVariant = "solid" | "underlined" | "outlined" | "light" | "card";
 export type TabsColor = SbColor;
 export type TabsSize = SbSize;
 export type TabsRadius = "none" | "sm" | "md" | "lg" | "full";
@@ -125,6 +125,14 @@ const listRadius: Record<TabsRadius, string> = {
   lg: "rounded-xl",
   full: "rounded-full",
 };
+// a card tab is round where it doesn't meet the line
+const cardRadius: Record<TabsRadius, [across: string, down: string]> = {
+  none: ["rounded-none", "rounded-none"],
+  sm: ["rounded-t-sm", "rounded-s-sm"],
+  md: ["rounded-t-md", "rounded-s-md"],
+  lg: ["rounded-t-lg", "rounded-s-lg"],
+  full: ["rounded-t-xl", "rounded-s-xl"],
+};
 const cursorColor: Record<TabsColor, string> = {
   default: "bg-content1 shadow-sm",
   primary: "bg-primary shadow-sm",
@@ -224,6 +232,10 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
 
   const vertical = placement === "start";
   const underlined = variant === "underlined";
+  const card = variant === "card";
+  const corner = card ? cardRadius[radius][vertical ? 1 : 0] : radiusClass[radius];
+  // the line under card tabs, which the selected one covers
+  const cardLine = card && (vertical ? "sb-tabs-line-end" : "sb-tabs-line");
   const listRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef(new Map<string, HTMLButtonElement>());
   const addRef = useRef<HTMLButtonElement>(null);
@@ -408,7 +420,8 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
       "relative flex",
       vertical ? "flex-col" : "flex-row",
       !vertical && (fullWidth ? "w-full" : !bar && "self-start"),
-      !vertical && bar && underlined && "self-end",
+      !vertical && bar && (underlined || card) && "self-end",
+      !bar && cardLine,
       variant === "solid" && cx("bg-default-100 p-1", listRadius[radius]),
       variant === "outlined" && cx("border-2 border-default-200 p-1", listRadius[radius]),
       underlined && !bar && (vertical ? "border-s border-divider" : "border-b border-divider"),
@@ -441,8 +454,15 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
               underlined
                 ? lineColor[color]
                 : cx(
-                    radiusClass[radius],
-                    variant === "light" ? "bg-default-100" : cursorColor[color],
+                    corner,
+                    card
+                      ? cx(
+                          "border-divider bg-background",
+                          vertical ? "border-y border-s" : "border-x border-t",
+                        )
+                      : variant === "light"
+                        ? "bg-default-100"
+                        : cursorColor[color],
                   ),
             ),
             classNames?.cursor,
@@ -455,7 +475,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
         const usable = enabled(t);
         const canClose = closable(t);
         const textColor = isSel
-          ? underlined
+          ? underlined || card
             ? lineText[color]
             : variant === "light"
               ? "text-foreground"
@@ -489,7 +509,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
                   : underlined && vertical
                     ? `ps-4 ${padEnd[size]}`
                     : padClass[size],
-                underlined ? "rounded-none" : radiusClass[radius],
+                underlined ? "rounded-none" : corner,
                 fullWidth && !vertical && !canClose && "flex-1",
                 vertical ? "justify-start" : "justify-center",
                 textColor,
@@ -567,6 +587,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
                 ? "shrink-0 flex-col items-start gap-1"
                 : "w-full min-w-0 items-center gap-2",
               underlined && (vertical ? "border-s border-divider" : "border-b border-divider"),
+              cardLine,
             ),
             classNames?.bar,
           )}

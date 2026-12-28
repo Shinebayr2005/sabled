@@ -302,7 +302,7 @@
     },
     {
       "name": "cancelVariant",
-      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"solid\" | \"faded\" | \"ghost\"",
+      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"link\" | \"solid\" | \"faded\" | \"ghost\" | \"gradient\" | \"dashed\"",
       "required": false,
       "description": ""
     },
@@ -338,7 +338,7 @@
     },
     {
       "name": "confirmVariant",
-      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"solid\" | \"faded\" | \"ghost\"",
+      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"link\" | \"solid\" | \"faded\" | \"ghost\" | \"gradient\" | \"dashed\"",
       "required": false,
       "description": ""
     },
@@ -942,6 +942,13 @@
       "description": ""
     },
     {
+      "name": "processing",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "A ring spreads from the badge: something is live or running."
+    },
+    {
       "name": "radius",
       "type": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"full\"",
       "default": "\"md\"",
@@ -1384,7 +1391,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"solid\" | \"faded\" | \"ghost\"",
+      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"link\" | \"solid\" | \"faded\" | \"ghost\" | \"gradient\" | \"dashed\"",
       "required": false,
       "description": ""
     }
@@ -1442,7 +1449,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"solid\" | \"faded\" | \"ghost\"",
+      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"link\" | \"solid\" | \"faded\" | \"ghost\" | \"gradient\" | \"dashed\"",
       "required": false,
       "description": "Defaults for every Button inside; a Button's own prop still wins."
     }
@@ -1582,7 +1589,7 @@
     },
     {
       "name": "variant",
-      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"faded\"",
+      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"faded\" | \"filled\"",
       "default": "\"flat\"",
       "required": false,
       "description": ""
@@ -4539,7 +4546,7 @@
     },
     {
       "name": "cancelVariant",
-      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"solid\" | \"faded\" | \"ghost\"",
+      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"link\" | \"solid\" | \"faded\" | \"ghost\" | \"gradient\" | \"dashed\"",
       "default": "\"flat\"",
       "required": false,
       "description": ""
@@ -4580,7 +4587,7 @@
     },
     {
       "name": "confirmVariant",
-      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"solid\" | \"faded\" | \"ghost\"",
+      "type": "\"flat\" | \"outlined\" | \"shadow\" | \"link\" | \"solid\" | \"faded\" | \"ghost\" | \"gradient\" | \"dashed\"",
       "default": "\"solid\"",
       "required": false,
       "description": ""
@@ -6038,9 +6045,9 @@
     },
     {
       "name": "defaultSize",
-      "type": "number",
+      "type": "number | \"sm\" | \"md\" | \"lg\" | \"full\" | \"xl\"",
       "required": false,
-      "description": "Starting size in pixels, in place of `size`, that a resize then changes."
+      "description": "Starting size, a step or pixels, in place of `size`; a resize then changes it."
     },
     {
       "name": "footer",
@@ -13539,7 +13546,7 @@
     },
     {
       "name": "variant",
-      "type": "\"light\" | \"outlined\" | \"solid\" | \"underlined\"",
+      "type": "\"light\" | \"outlined\" | \"solid\" | \"underlined\" | \"card\"",
       "default": "\"solid\"",
       "required": false,
       "description": ""

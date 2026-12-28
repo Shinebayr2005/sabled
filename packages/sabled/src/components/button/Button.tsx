@@ -56,7 +56,8 @@ function spawnRipple(layer: HTMLElement, clientX?: number, clientY?: number) {
   while (layer.childElementCount > MAX_RIPPLES) layer.firstElementChild?.remove();
 }
 
-export type ButtonVariant = "solid" | "flat" | "faded" | "shadow" | "outlined" | "ghost";
+export type ButtonVariant =
+  "solid" | "flat" | "faded" | "shadow" | "outlined" | "ghost" | "gradient" | "dashed" | "link";
 export type ButtonColor = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 export type ButtonSize = "sm" | "md" | "lg";
 export type ButtonRadius = "none" | "sm" | "md" | "lg" | "full";
@@ -96,6 +97,16 @@ export interface ButtonProps extends Omit<
 
 /** Inner parts of Button that `classNames` can style. */
 export type ButtonSlot = "spinner" | "startContent" | "endContent";
+
+// text on the page: the darker step, as in underlined Tabs
+const linkText: Record<ButtonColor, string> = {
+  default: "text-foreground",
+  primary: "text-primary-600",
+  secondary: "text-secondary-600",
+  success: "text-success-600",
+  warning: "text-warning-700",
+  danger: "text-danger-600",
+};
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
@@ -212,6 +223,16 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       },
     };
 
+    const looks = colorClasses[color];
+    const look =
+      variant === "gradient"
+        ? `${looks.solid} sb-gradient`
+        : variant === "dashed"
+          ? `${looks.outlined} border-dashed`
+          : variant === "link"
+            ? `${linkText[color]} bg-transparent underline decoration-transparent underline-offset-4 hover:decoration-current`
+            : looks[variant];
+
     const rippleEnabled = !disableAnimation && !disabled && !loading;
 
     // Start the wave on press, not on release, so it feels immediate.
@@ -244,7 +265,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         fullWidth && "w-full",
         !disableAnimation && "sb-press",
         sizeClasses[size],
-        colorClasses[color][variant],
+        look,
         radiusClasses[radius],
       ),
       className,

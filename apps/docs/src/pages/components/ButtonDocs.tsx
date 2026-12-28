@@ -65,7 +65,19 @@ const ButtonDocs = () => {
             danger.
           </Tx>
         </p>
-        {(["solid", "flat", "outlined", "ghost", "shadow", "faded"] as const).map((variant) => (
+        {(
+          [
+            "solid",
+            "flat",
+            "outlined",
+            "ghost",
+            "shadow",
+            "faded",
+            "gradient",
+            "dashed",
+            "link",
+          ] as const
+        ).map((variant) => (
           <SubSection key={variant} title={variant[0].toUpperCase() + variant.slice(1)}>
             <DemoBox className="flex flex-wrap gap-3">
               {(["default", "primary", "secondary", "success", "warning", "danger"] as const).map(
@@ -85,7 +97,10 @@ const ButtonDocs = () => {
 <Button variant="outlined" color="success">Outlined</Button>
 <Button variant="ghost" color="warning">Ghost</Button>
 <Button variant="shadow" color="danger">Shadow</Button>
-<Button variant="faded">Faded</Button>`}
+<Button variant="faded">Faded</Button>
+<Button variant="gradient" color="primary">Gradient</Button>
+<Button variant="dashed">Dashed</Button>
+<Button variant="link" color="primary">Link</Button>`}
           />
         </div>
       </Section>

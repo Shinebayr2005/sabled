@@ -1,5 +1,5 @@
 {
-  "version": "0.9.46",
+  "version": "0.9.47",
   "rows": [
     {
       "name": "Accordion",
@@ -31,9 +31,9 @@
     },
     {
       "name": "AlertDialog",
-      "js": 5614,
-      "css": 4382,
-      "total": 9996,
+      "js": 5747,
+      "css": 4526,
+      "total": 10273,
       "budget": 10400
     },
     {
@@ -101,9 +101,9 @@
     },
     {
       "name": "Badge",
-      "js": 2838,
-      "css": 3805,
-      "total": 6643,
+      "js": 2947,
+      "css": 3926,
+      "total": 6873,
       "budget": 6950
     },
     {
@@ -150,16 +150,16 @@
     },
     {
       "name": "Button",
-      "js": 3625,
-      "css": 3675,
-      "total": 7300,
+      "js": 3752,
+      "css": 3812,
+      "total": 7564,
       "budget": 7650
     },
     {
       "name": "ButtonGroup",
-      "js": 2083,
-      "css": 3675,
-      "total": 5758,
+      "js": 2080,
+      "css": 3812,
+      "total": 5892,
       "budget": 6050
     },
     {
@@ -171,9 +171,9 @@
     },
     {
       "name": "Card",
-      "js": 2789,
-      "css": 3199,
-      "total": 5988,
+      "js": 2805,
+      "css": 3213,
+      "total": 6018,
       "budget": 6300
     },
     {
@@ -311,16 +311,16 @@
     },
     {
       "name": "confirm",
-      "js": 6253,
-      "css": 4372,
-      "total": 10625,
+      "js": 6359,
+      "css": 4506,
+      "total": 10865,
       "budget": 11050
     },
     {
       "name": "Confirm",
-      "js": 5566,
-      "css": 4372,
-      "total": 9938,
+      "js": 5704,
+      "css": 4506,
+      "total": 10210,
       "budget": 10350
     },
     {
@@ -353,9 +353,9 @@
     },
     {
       "name": "DataTable",
-      "js": 16331,
-      "css": 6853,
-      "total": 23184,
+      "js": 16389,
+      "css": 7000,
+      "total": 23389,
       "budget": 23550
     },
     {
@@ -409,16 +409,16 @@
     },
     {
       "name": "Drawer",
-      "js": 5402,
+      "js": 5406,
       "css": 3854,
-      "total": 9256,
+      "total": 9260,
       "budget": 9650
     },
     {
       "name": "DrawerForm",
-      "js": 11425,
-      "css": 5896,
-      "total": 17321,
+      "js": 11571,
+      "css": 6026,
+      "total": 17597,
       "budget": 17950
     },
     {
@@ -500,9 +500,9 @@
     },
     {
       "name": "FilterBar",
-      "js": 24953,
-      "css": 7876,
-      "total": 32829,
+      "js": 25088,
+      "css": 7949,
+      "total": 33037,
       "budget": 33650
     },
     {
@@ -542,9 +542,9 @@
     },
     {
       "name": "FormBuilder",
-      "js": 10092,
-      "css": 6024,
-      "total": 16116,
+      "js": 10188,
+      "css": 6146,
+      "total": 16334,
       "budget": 16700
     },
     {
@@ -857,10 +857,10 @@
     },
     {
       "name": "Popconfirm",
-      "js": 6265,
-      "css": 4460,
-      "total": 10725,
-      "budget": 10950
+      "js": 6393,
+      "css": 4599,
+      "total": 10992,
+      "budget": 11450
     },
     {
       "name": "Popover",
@@ -948,9 +948,9 @@
     },
     {
       "name": "SavedViews",
-      "js": 8770,
-      "css": 5422,
-      "total": 14192,
+      "js": 8884,
+      "css": 5560,
+      "total": 14444,
       "budget": 14700
     },
     {
@@ -962,9 +962,9 @@
     },
     {
       "name": "Scheduler",
-      "js": 5720,
-      "css": 4003,
-      "total": 9723,
+      "js": 5846,
+      "css": 4150,
+      "total": 9996,
       "budget": 10000
     },
     {
@@ -1011,9 +1011,9 @@
     },
     {
       "name": "Sidebar",
-      "js": 6210,
+      "js": 6222,
       "css": 4218,
-      "total": 10428,
+      "total": 10440,
       "budget": 10850
     },
     {
@@ -1116,9 +1116,9 @@
     },
     {
       "name": "Stepper",
-      "js": 5542,
-      "css": 5060,
-      "total": 10602,
+      "js": 5662,
+      "css": 5190,
+      "total": 10852,
       "budget": 11050
     },
     {
@@ -1137,9 +1137,9 @@
     },
     {
       "name": "Tab",
-      "js": 7899,
-      "css": 4102,
-      "total": 12001,
+      "js": 8022,
+      "css": 4263,
+      "total": 12285,
       "budget": 12500
     },
     {
@@ -1151,9 +1151,9 @@
     },
     {
       "name": "Tabs",
-      "js": 7880,
-      "css": 4102,
-      "total": 11982,
+      "js": 8020,
+      "css": 4263,
+      "total": 12283,
       "budget": 12450
     },
     {
@@ -1242,9 +1242,9 @@
     },
     {
       "name": "Tour",
-      "js": 6501,
-      "css": 4760,
-      "total": 11261,
+      "js": 6600,
+      "css": 4871,
+      "total": 11471,
       "budget": 11750
     },
     {

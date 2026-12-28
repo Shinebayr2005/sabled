@@ -223,6 +223,21 @@ const BadgeDocs = () => {
         </Example>
       </Section>
 
+      <Section title="Processing">
+        <Example
+          className="flex flex-wrap items-center gap-8"
+          code={`<Badge dot processing color="success" />
+<Badge content="Live" processing color="danger" />
+<Badge content="" processing color="success"><Avatar name="Online" /></Badge>`}
+        >
+          <Badge dot processing color="success" />
+          <Badge content="Live" processing color="danger" />
+          <Badge content="" processing color="success">
+            <Avatar name="Online" />
+          </Badge>
+        </Example>
+      </Section>
+
       <Section title="API Reference">
         <PropTable
           of="Badge"

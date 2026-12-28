@@ -1,5 +1,11 @@
 # sabled
 
+## 0.9.47
+
+### Patch Changes
+
+- New looks. Button: `gradient`, `dashed` and `link`. Card: `filled`, a quiet block without a line. Tabs: `card`, where the selected tab stands on the line like a folder. Badge: `processing` sends a ring out from the badge while something is live or running. Drawer's `defaultSize` also takes a step such as `"lg"`, as `size` does.
+
 ## 0.9.46
 
 ### Patch Changes

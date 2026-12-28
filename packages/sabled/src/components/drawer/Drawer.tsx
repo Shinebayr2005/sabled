@@ -30,8 +30,8 @@ export interface DrawerProps {
   size?: DrawerSize | number;
   /** Let the user drag the inner edge, or focus it and press the arrow keys. */
   resizable?: boolean;
-  /** Starting size in pixels, in place of `size`, that a resize then changes. */
-  defaultSize?: number;
+  /** Starting size, a step or pixels, in place of `size`; a resize then changes it. */
+  defaultSize?: DrawerSize | number;
   /** Smallest size in pixels when resizing. */
   minSize?: number;
   /** Largest size in pixels when resizing (never past the screen). */
@@ -145,7 +145,8 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
   useAfterOpenChange(isOpen, mounted, DURATION, afterOpenChange);
 
   const horizontal = placement === "left" || placement === "right";
-  const step: DrawerSize = typeof sizeProp === "string" ? sizeProp : "md";
+  const step: DrawerSize =
+    typeof defaultSize === "string" ? defaultSize : typeof sizeProp === "string" ? sizeProp : "md";
   // what the user dragged to; a width means nothing to a drawer that became a height
   const [own, setOwn] = useState<{ horizontal: boolean; px: number } | null>(null);
   const px =
@@ -153,7 +154,7 @@ const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
       ? finite(sizeProp, 416)
       : own?.horizontal === horizontal
         ? own.px
-        : Number.isFinite(defaultSize)
+        : typeof defaultSize === "number" && Number.isFinite(defaultSize)
           ? defaultSize
           : undefined;
   const handleRef = useRef<HTMLDivElement>(null);

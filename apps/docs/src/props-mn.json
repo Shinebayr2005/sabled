@@ -1036,7 +1036,7 @@
   "Stripes that move along the bar.": "Зураасны дагуу хөдлөх судал.",
   "Called once the opening or closing motion has ended.": "Нээгдэх эсвэл хаагдах хөдөлгөөн дууссаны дараа дуудагдана.",
   "Icon of the close button.": "Хаах товчны дүрс.",
-  "Starting size in pixels, in place of `size`, that a resize then changes.": "`size`-ийн оронд авах эхний хэмжээ, пикселээр; дараа нь чирэхэд өөрчлөгдөнө.",
+  "Starting size, a step or pixels, in place of `size`; a resize then changes it.": "`size`-ийн оронд авах эхний хэмжээ: `\"md\"` мэтийн алхам эсвэл пиксел. Дараа нь чирэхэд өөрчлөгдөнө.",
   "Keep the content in the page while closed, so what was typed or scrolled stays.": "Хаалттай үед агуулгыг хуудсанд үлдээнэ: бичсэн зүйл, гүйлгэсэн байрлал хадгалагдана.",
   "Largest size in pixels when resizing (never past the screen).": "Хэмжээ өөрчлөхөд хүрэх дээд хэмжээ, пикселээр (дэлгэцээс хэтрэхгүй).",
   "Smallest size in pixels when resizing.": "Хэмжээ өөрчлөхөд хүрэх доод хэмжээ, пикселээр.",
@@ -1056,5 +1056,6 @@
   "The short form for narrow places: \"2 / 10\" between Previous and Next, in place of the page numbers.": "Нарийн талбарт зориулсан товч хэлбэр: дугааруудын оронд Previous, Next-ийн дунд «2 / 10» харагдана.",
   "Open the camera on phones: `environment` the back one, `user` the front one.": "Утсан дээр камер нээнэ: `environment` арын, `user` урд камер.",
   "Pick or drop a whole folder; its files are listed with their `path`. Files\nthat `accept` doesn't allow are left out without a message.": "Бүтэн хавтас сонгох эсвэл чирж оруулах; файлууд `path`-тайгаа жагсана. `accept`-д таараагүй файлыг мэдэгдэлгүй орхино.",
-  "Take files and screenshots pasted anywhere on the page (Ctrl+V or ⌘V).": "Хуудасны хаана ч буулгасан файл, дэлгэцийн зургийг авна (Ctrl+V эсвэл ⌘V)."
+  "Take files and screenshots pasted anywhere on the page (Ctrl+V or ⌘V).": "Хуудасны хаана ч буулгасан файл, дэлгэцийн зургийг авна (Ctrl+V эсвэл ⌘V).",
+  "A ring spreads from the badge: something is live or running.": "Badge-ээс цагираг тэлж, ямар нэг юм шууд явагдаж байгааг илтгэнэ."
 }

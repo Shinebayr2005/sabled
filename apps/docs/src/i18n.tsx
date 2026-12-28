@@ -399,6 +399,7 @@ const headings: Record<string, string> = {
   "Many pages": "Олон хуудас",
   "Marks and steps": "Тэмдэг ба алхам",
   "Max and Zero": "Дээд утга ба тэг",
+  Processing: "Явагдаж байгаа",
   Methods: "Методууд",
   Multiple: "Олон",
   "Multiple Selection": "Олныг сонгох",

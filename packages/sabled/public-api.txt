@@ -42,13 +42,13 @@ Alert.variant?: "flat" | "outlined" | "solid" = "flat"
 Alert.visible?: boolean
 AlertDialog.cancelColor?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
 AlertDialog.cancelText?: string
-AlertDialog.cancelVariant?: "flat" | "outlined" | "shadow" | "solid" | "faded" | "ghost"
+AlertDialog.cancelVariant?: "flat" | "outlined" | "shadow" | "link" | "solid" | "faded" | "ghost" | "gradient" | "dashed"
 AlertDialog.className?: string
 AlertDialog.classNames?: Partial<Record<ConfirmSlot, string>>
 AlertDialog.closable?: boolean
 AlertDialog.confirmColor?: "default" | "primary" | "secondary" | "success" | "warning" | "danger"
 AlertDialog.confirmText?: string
-AlertDialog.confirmVariant?: "flat" | "outlined" | "shadow" | "solid" | "faded" | "ghost"
+AlertDialog.confirmVariant?: "flat" | "outlined" | "shadow" | "link" | "solid" | "faded" | "ghost" | "gradient" | "dashed"
 AlertDialog.content?: ReactNode
 AlertDialog.icon?: ReactNode
 AlertDialog.maskClosable?: boolean
@@ -209,6 +209,7 @@ Badge.invisible?: boolean = false
 Badge.max?: number
 Badge.oneChar?: boolean = false
 Badge.placement?: "top-right" | "top-left" | "bottom-right" | "bottom-left" = "top-right"
+Badge.processing?: boolean = false
 Badge.radius?: "none" | "sm" | "md" | "lg" | "full" = "md"
 Badge.showOutline?: boolean = false
 Badge.showZero?: boolean = true
@@ -297,7 +298,7 @@ Button.style?: CSSProperties
 Button.styles?: Partial<Record<ButtonSlot, CSSProperties>>
 Button.target?: string
 Button.type?: "button" | "submit" | "reset" = "button"
-Button.variant?: "flat" | "outlined" | "shadow" | "solid" | "faded" | "ghost"
+Button.variant?: "flat" | "outlined" | "shadow" | "link" | "solid" | "faded" | "ghost" | "gradient" | "dashed"
 ButtonGroup.aria-label?: string
 ButtonGroup.attached?: boolean = true
 ButtonGroup.className?: string
@@ -306,7 +307,7 @@ ButtonGroup.disabled?: boolean
 ButtonGroup.orientation?: "horizontal" | "vertical" = "horizontal"
 ButtonGroup.radius?: "none" | "sm" | "md" | "lg" | "full"
 ButtonGroup.size?: "sm" | "md" | "lg"
-ButtonGroup.variant?: "flat" | "outlined" | "shadow" | "solid" | "faded" | "ghost"
+ButtonGroup.variant?: "flat" | "outlined" | "shadow" | "link" | "solid" | "faded" | "ghost" | "gradient" | "dashed"
 Calendar.aria-label?: string
 Calendar.autoFocus?: boolean = false
 Calendar.className?: string
@@ -345,7 +346,7 @@ Card.shadow?: "none" | "sm" | "md" | "lg" | "xl" = "sm"
 Card.size?: "sm" | "md" | "lg" = "md"
 Card.styles?: Partial<Record<CardSlot, CSSProperties>>
 Card.title?: ReactNode
-Card.variant?: "flat" | "outlined" | "shadow" | "faded" = "flat"
+Card.variant?: "flat" | "outlined" | "shadow" | "faded" | "filled" = "flat"
 Carousel.aria-label: string
 Carousel.arrows?: false | true | "hover" = "true"
 Carousel.autoplay?: number
@@ -603,13 +604,13 @@ CompositeChart.zoomable?: boolean
 Confirm.afterClose?: (confirmed: boolean) => void
 Confirm.cancelColor?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "default"
 Confirm.cancelText?: string = Cancel
-Confirm.cancelVariant?: "flat" | "outlined" | "shadow" | "solid" | "faded" | "ghost" = "flat"
+Confirm.cancelVariant?: "flat" | "outlined" | "shadow" | "link" | "solid" | "faded" | "ghost" | "gradient" | "dashed" = "flat"
 Confirm.className?: string = ""
 Confirm.classNames?: Partial<Record<ConfirmSlot, string>>
 Confirm.closable?: boolean = true
 Confirm.confirmColor?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "primary"
 Confirm.confirmText?: string = Confirm
-Confirm.confirmVariant?: "flat" | "outlined" | "shadow" | "solid" | "faded" | "ghost" = "solid"
+Confirm.confirmVariant?: "flat" | "outlined" | "shadow" | "link" | "solid" | "faded" | "ghost" | "gradient" | "dashed" = "solid"
 Confirm.content?: ReactNode
 Confirm.icon?: ReactNode
 Confirm.maskClosable?: boolean = true
@@ -846,7 +847,7 @@ Drawer.classNames?: Partial<Record<DrawerSlot, string>>
 Drawer.closeIcon?: ReactNode
 Drawer.closeOnEscape?: boolean = true
 Drawer.closeOnOverlayClick?: boolean = true
-Drawer.defaultSize?: number
+Drawer.defaultSize?: number | "sm" | "md" | "lg" | "full" | "xl"
 Drawer.footer?: ReactNode
 Drawer.keepMounted?: boolean = false
 Drawer.maxSize?: number
@@ -2063,7 +2064,7 @@ Tabs.selectedKey?: string
 Tabs.size?: "sm" | "md" | "lg" = "md"
 Tabs.startContent?: ReactNode
 Tabs.styles?: Partial<Record<TabsSlot, CSSProperties>>
-Tabs.variant?: "light" | "outlined" | "solid" | "underlined" = "solid"
+Tabs.variant?: "light" | "outlined" | "solid" | "underlined" | "card" = "solid"
 TagsInput.addOnBlur?: boolean = true
 TagsInput.allowDuplicates?: boolean = false
 TagsInput.classNames?: Partial<Record<"base" | "label" | "input" | "helper" | "field" | "tag", string>>
@@ -2631,7 +2632,7 @@ export interface AspectRatioProps extends React.HTMLAttributes<HTMLDivElement> {
 export interface AvatarGroupProps { classNames?: Partial<Record<"base" | "count", string>>; styles?: Partial<Record<"base" | "count", React.CSSProperties>>; children: React.ReactNode; max?: number; total?: number; size?: AvatarSize; radius?: AvatarRadius; grid?: boolean; renderCount?: (count: number) => React.ReactNode; "aria-label"?: string; className?: string; }
 export interface AvatarProps { classNames?: Partial<Record<AvatarSlot, string>>; styles?: Partial<Record<AvatarSlot, React.CSSProperties>>; src?: string; alt?: string; size?: AvatarSize; radius?: AvatarRadius; color?: AvatarColor | "auto"; name?: string; className?: string; onClick?: () => void; bordered?: boolean; disabled?: boolean; showFallback?: boolean; fallback?: React.ReactNode; imgProps?: React.ImgHTMLAttributes<HTMLImageElement>; icon?: React.ReactNode; getInitials?: (name: string) => string; }
 export interface BackTopProps extends Omit<FloatButtonProps, "onClick"> { visibilityHeight?: number; target?: () => HTMLElement | Window | null; onClick?: () => void; }
-export interface BadgeProps { classNames?: Partial<Record<BadgeSlot, string>>; styles?: Partial<Record<BadgeSlot, React.CSSProperties>>; children?: React.ReactNode; variant?: BadgeVariant; color?: BadgeColor; size?: BadgeSize; radius?: BadgeRadius; className?: string; content?: React.ReactNode; showOutline?: boolean; oneChar?: boolean; dot?: boolean; placement?: BadgePlacement; invisible?: boolean; disableAnimation?: boolean; max?: number; showZero?: boolean; }
+export interface BadgeProps { classNames?: Partial<Record<BadgeSlot, string>>; styles?: Partial<Record<BadgeSlot, React.CSSProperties>>; children?: React.ReactNode; variant?: BadgeVariant; color?: BadgeColor; size?: BadgeSize; radius?: BadgeRadius; className?: string; content?: React.ReactNode; showOutline?: boolean; oneChar?: boolean; dot?: boolean; placement?: BadgePlacement; invisible?: boolean; disableAnimation?: boolean; max?: number; processing?: boolean; showZero?: boolean; }
 export interface BannerProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> { title?: React.ReactNode; children?: React.ReactNode; icon?: React.ReactNode; action?: React.ReactNode; color?: Color; variant?: "solid" | "flat"; onClose?: () => void; sticky?: boolean; classNames?: Partial<Record<BannerSlot, string>>; styles?: Partial<Record<BannerSlot, React.CSSProperties>>; }
 export interface BarListItem { name: string; value: number; href?: string; icon?: React.ReactNode; color?: ChartColor; }
 export interface BarListProps extends Omit<React.HTMLAttributes<HTMLUListElement>, "color"> { classNames?: Partial< Record< | "base" | "icon" | "rank" | "bar" | "label" | "linkIcon" | "value" | "content" | "name" | "track" | "fill" | "item" | "action", string > >; styles?: Partial< Record< | "base" | "icon" | "rank" | "bar" | "label" | "linkIcon" | "value" | "content" | "name" | "track" | "fill" | "item" | "action", React.CSSProperties > >; data: BarListItem[]; variant?: BarListVariant; color?: ChartColor; palette?: ChartPalette; sort?: "desc" | "asc" | "none"; format?: (v: number) => string; showPercent?: boolean; animate?: boolean; onItemClick?: (item: BarListItem) => void; }
@@ -2692,7 +2693,7 @@ export interface DividerProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
 export interface DonutChartProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "color"> { classNames?: Partial< Record< | "base" | "chart" | "track" | "segment" | "tooltip" | "center" | "value" | "label" | "legend" | "item" | "swatch" | "name" | "amount" | "detail" | "percent", string > >; styles?: Partial< Record< | "base" | "chart" | "track" | "segment" | "tooltip" | "center" | "value" | "label" | "legend" | "item" | "swatch" | "name" | "amount" | "detail" | "percent", React.CSSProperties > >; data: DonutSlice[]; size?: number; thickness?: number; label?: React.ReactNode; sublabel?: React.ReactNode; legend?: "right" | "bottom" | "none"; format?: (v: number) => string; "aria-label": string; variant?: "donut" | "pie" | "semi"; palette?: ChartPalette; animate?: boolean; }
 export interface DonutSlice { name: string; value: number; color?: ChartColor; }
 export interface DrawerFormProps extends Pick< DrawerProps, "open" | "title" | "size" | "placement" | "className" > { classNames?: Partial<Record<"fields" | "actions", string>>; styles?: Partial<Record<"fields" | "actions", React.CSSProperties>>; children: React.ReactNode; onOpenChange: (open: boolean) => void; onSave: (values: FormValues) => Promise<FormErrors | void> | FormErrors | void; labels?: Partial<Record<"save" | "cancel" | "discard" | "error", string>>; }
-export interface DrawerProps { open?: boolean; onClose: () => void; title?: React.ReactNode; children?: React.ReactNode; footer?: React.ReactNode; placement?: DrawerPlacement; size?: DrawerSize | number; resizable?: boolean; defaultSize?: number; minSize?: number; maxSize?: number; onResize?: (size: number) => void; onResizeEnd?: (size: number) => void; backdrop?: DrawerBackdrop; closeOnOverlayClick?: boolean; closeOnEscape?: boolean; showCloseButton?: boolean; closeIcon?: React.ReactNode; keepMounted?: boolean; afterOpenChange?: (open: boolean) => void; "aria-label"?: string; className?: string; classNames?: Partial<Record<DrawerSlot, string>>; styles?: Partial<Record<DrawerSlot, React.CSSProperties>>; }
+export interface DrawerProps { open?: boolean; onClose: () => void; title?: React.ReactNode; children?: React.ReactNode; footer?: React.ReactNode; placement?: DrawerPlacement; size?: DrawerSize | number; resizable?: boolean; defaultSize?: DrawerSize | number; minSize?: number; maxSize?: number; onResize?: (size: number) => void; onResizeEnd?: (size: number) => void; backdrop?: DrawerBackdrop; closeOnOverlayClick?: boolean; closeOnEscape?: boolean; showCloseButton?: boolean; closeIcon?: React.ReactNode; keepMounted?: boolean; afterOpenChange?: (open: boolean) => void; "aria-label"?: string; className?: string; classNames?: Partial<Record<DrawerSlot, string>>; styles?: Partial<Record<DrawerSlot, React.CSSProperties>>; }
 export interface DropdownAction { key: string; label: React.ReactNode; description?: React.ReactNode; icon?: React.ReactNode; shortcut?: string; color?: "default" | "danger"; disabled?: boolean; textValue?: string; }
 export interface DropdownDivider { type: "divider"; key?: string; }
 export interface DropdownProps { children: React.ReactElement; items: DropdownItem[]; onAction?: (key: string) => void; selectionMode?: DropdownSelectionMode; selectedKeys?: string[]; defaultSelectedKeys?: string[]; onSelectionChange?: (keys: string[]) => void; closeOnSelect?: boolean; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; placement?: DropdownPlacement; offset?: number; disabled?: boolean; "aria-label"?: string; className?: string; classNames?: Partial<Record<DropdownSlot, string>>; styles?: Partial<Record<DropdownSlot, React.CSSProperties>>; }
@@ -2878,11 +2879,11 @@ export type ButtonColor = "default" | "primary" | "secondary" | "success" | "war
 export type ButtonRadius = "none" | "sm" | "md" | "lg" | "full";
 export type ButtonSize = "sm" | "md" | "lg";
 export type ButtonSlot = "spinner" | "startContent" | "endContent";
-export type ButtonVariant = "solid" | "flat" | "faded" | "shadow" | "outlined" | "ghost";
+export type ButtonVariant = "solid" | "flat" | "faded" | "shadow" | "outlined" | "ghost" | "gradient" | "dashed" | "link";
 export type CardRadius = "none" | "sm" | "md" | "lg" | "xl";
 export type CardSize = "sm" | "md" | "lg";
 export type CardSlot = "base" | "cover" | "header" | "title" | "extra" | "body" | "footer";
-export type CardVariant = "flat" | "faded" | "outlined" | "shadow";
+export type CardVariant = "flat" | "faded" | "outlined" | "shadow" | "filled";
 export type CarouselEffect = "slide" | "fade" | "cards" | "coverflow";
 export type CarouselPagination = "dots" | "dynamic" | "fraction" | "progress" | "none";
 export type CarouselSlot = "base" | "viewport" | "slide" | "arrow" | "controls" | "dots" | "thumbnails" | "thumbnail";
@@ -2992,7 +2993,7 @@ export type TabsPlacement = "top" | "start";
 export type TabsRadius = "none" | "sm" | "md" | "lg" | "full";
 export type TabsSize = SbSize;
 export type TabsSlot = | "base" | "bar" | "tabList" | "tab" | "cursor" | "panel" | "closeButton" | "addButton" | "moreButton";
-export type TabsVariant = "solid" | "underlined" | "outlined" | "light";
+export type TabsVariant = "solid" | "underlined" | "outlined" | "light" | "card";
 export type TextAlign = keyof typeof textAlign;
 export type TextColor = SbColor | "foreground" | "muted" | "inherit";
 export type TextSize = "xs" | "sm" | "md" | "lg" | "xl";

@@ -4,7 +4,7 @@ import "./styles.css";
 import { setPressDepth } from "../../utils/press";
 import React, { forwardRef } from "react";
 
-export type CardVariant = "flat" | "faded" | "outlined" | "shadow";
+export type CardVariant = "flat" | "faded" | "outlined" | "shadow" | "filled";
 export type CardSize = "sm" | "md" | "lg";
 export type CardRadius = "none" | "sm" | "md" | "lg" | "xl";
 
@@ -91,6 +91,8 @@ const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
     faded: "bg-content1/70 border border-default-200 backdrop-blur-md",
     outlined: "bg-transparent border-2 border-default-200",
     shadow: "bg-content1 border border-default-200",
+    // no line around it: a quiet block, or cards inside a card
+    filled: "bg-default-100",
   };
 
   const shadowClasses = {

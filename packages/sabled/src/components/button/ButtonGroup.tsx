@@ -59,7 +59,9 @@ const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(function Button
             orientation === "vertical" ? "flex-col" : "flex-row",
             "[&>*]:relative [&>*:focus-visible]:z-10 [&>*:hover]:z-[1]",
             isAttached ? attached[orientation] : "gap-2",
-            isAttached && (variant === "outlined" || variant === "faded") && overlap[orientation],
+            isAttached &&
+              (variant === "outlined" || variant === "dashed" || variant === "faded") &&
+              overlap[orientation],
           ),
           className,
         )}

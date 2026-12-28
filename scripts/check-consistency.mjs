@@ -14,6 +14,7 @@ const callbacks = {
   "Steps.current": "onChange",
   "Switch.checked": "onValueChange",
   "Upload.fileList": "onChange",
+  "Drawer.size": "onResize",
 };
 // Initial configuration without a controlled prop in v1.
 const initialOnly = new Set([

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { Drawer, Modal, Popover, Tooltip, type DrawerProps } from "../src";
 
 const tick = (ms: number) => act(() => vi.advanceTimersByTime(ms));
@@ -217,6 +217,15 @@ describe("Drawer resizable", () => {
     expect(panel().style.width).toBe(window.innerWidth - 48 + "px");
     fireEvent.keyDown(handle(), { key: "Home" });
     expect(panel().style.width).toBe("200px");
+  });
+
+  it("starts from a step as well as from pixels", () => {
+    open({ defaultSize: "lg" });
+    const large = panel().className;
+    expect(panel().style.width).toBe("");
+    cleanup();
+    open({ size: "lg" });
+    expect(panel().className).toBe(large);
   });
 
   it("the arrow keys move the edge the way they point", () => {

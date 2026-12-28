@@ -107,9 +107,10 @@ const TabsDocs = () => (
         code={`<Tabs variant="solid">…</Tabs>
 <Tabs variant="underlined">…</Tabs>
 <Tabs variant="outlined">…</Tabs>
-<Tabs variant="light">…</Tabs>`}
+<Tabs variant="light">…</Tabs>
+<Tabs variant="card">…</Tabs>`}
       >
-        {(["solid", "underlined", "outlined", "light"] as const).map((v) => (
+        {(["solid", "underlined", "outlined", "light", "card"] as const).map((v) => (
           <Tabs key={v} aria-label={`${v} tabs`} variant={v}>
             <Tab id="photos" title="Photos" />
             <Tab id="music" title="Music" />

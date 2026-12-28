@@ -3,3 +3,50 @@
 @reference "../../styles/theme.css";
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "./";
+
+/* A ring that leaves the badge and fades (Badge processing). Not there when still. */
+@layer components {
+  .sb-badge-wave {
+    position: absolute;
+    inset: 0;
+    border-width: 2px;
+    border-style: solid;
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+    animation: sb-badge-wave 1.8s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+  }
+}
+@layer components {
+  /* a dot is small: its ring goes further */
+  .sb-badge-wave-dot {
+    animation-name: sb-badge-wave-dot;
+  }
+}
+@keyframes sb-badge-wave-dot {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  70%,
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+@keyframes sb-badge-wave {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  70%,
+  to {
+    opacity: 0;
+    transform: scale(1.3, 1.5);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sb-badge-wave {
+    display: none;
+  }
+}

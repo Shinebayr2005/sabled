@@ -1,4 +1,4 @@
-import { merge } from "../../utils/cx";
+import { cx, merge } from "../../utils/cx";
 import "../../styles/base.css";
 import "../../styles/motion.css";
 import "./styles.css";
@@ -32,9 +32,20 @@ export interface BadgeProps {
   disableAnimation?: boolean;
   /** Numbers above this show as "max+", e.g. `max={99}` turns 120 into "99+". */
   max?: number;
+  /** A ring spreads from the badge: something is live or running. */
+  processing?: boolean;
   /** Show the badge when `content` is 0. Set false to hide it (antd default). */
   showZero?: boolean;
 }
+
+const waveColor: Record<BadgeColor, string> = {
+  default: "border-default-500",
+  primary: "border-primary",
+  secondary: "border-secondary",
+  success: "border-success",
+  warning: "border-warning",
+  danger: "border-danger",
+};
 
 const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
   {
@@ -55,6 +66,7 @@ const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
     disableAnimation = false,
     max,
     showZero = true,
+    processing: isProcessing = false,
   },
   ref,
 ) {
@@ -158,6 +170,13 @@ const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
   }, []);
   const pop = mounted.current && !disableAnimation ? "sb-pop" : "";
 
+  const wave = isProcessing && !disableAnimation && (
+    <span
+      aria-hidden
+      className={cx("sb-badge-wave", isDot && "sb-badge-wave-dot", waveColor[color])}
+    />
+  );
+
   // If badge is used as wrapper (with children)
   if (children && content !== undefined) {
     return (
@@ -187,6 +206,7 @@ const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
               .trim()}
             style={styles?.badge}
           >
+            {wave}
             {!isDot && badgeContent}
           </span>
         )}
@@ -202,6 +222,7 @@ const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
       ref={ref as React.Ref<HTMLSpanElement>}
       className={merge(
         `sb ${pop}
+        ${isProcessing ? "relative" : ""}
         ${baseClasses}
         ${isOneChar && !isDot ? oneCharClasses[size] : sizeClasses[size]}
         ${colorClasses[color][variant]}
@@ -214,6 +235,7 @@ const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
         .trim()}
       style={styles?.badge}
     >
+      {wave}
       {!isDot && badgeContent}
     </span>
   );

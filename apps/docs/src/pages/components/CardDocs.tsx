@@ -61,6 +61,10 @@ const CardDocs = () => {
 <Card variant="shadow" shadow="lg" className="p-4">
   <h4 className="font-semibold mb-2">Shadow</h4>
   <p className="text-sm text-gray-600">Card with shadow effect</p>
+</Card>
+<Card variant="filled" className="p-4">
+  <h4 className="font-semibold mb-2">Filled</h4>
+  <p className="text-sm text-gray-600">A quiet block without a line</p>
 </Card>`}
         >
           <Card variant="flat" className="p-4">
@@ -78,6 +82,10 @@ const CardDocs = () => {
           <Card variant="shadow" shadow="lg" className="p-4">
             <h4 className="font-semibold mb-2">Shadow</h4>
             <p className="text-sm text-ink-muted">Card with shadow effect</p>
+          </Card>
+          <Card variant="filled" className="p-4">
+            <h4 className="font-semibold mb-2">Filled</h4>
+            <p className="text-sm text-ink-muted">A quiet block without a line</p>
           </Card>
         </Example>
       </Section>
@@ -234,7 +242,7 @@ const CardDocs = () => {
           props={[
             {
               name: "variant",
-              type: '"flat" | "faded" | "outlined" | "shadow"',
+              type: '"flat" | "faded" | "outlined" | "shadow" | "filled"',
               default: '"flat"',
               description: "The visual style of the card",
             },

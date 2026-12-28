@@ -32,7 +32,11 @@
       "PaginationProps",
       "UploadProps",
       "UploadFile",
-      "AvatarProps"
+      "AvatarProps",
+      "BadgeProps",
+      "ButtonVariant",
+      "CardVariant",
+      "TabsVariant"
     ],
     "props": [
       "Calendar.onValueChange",
@@ -131,7 +135,8 @@
       "Pagination.dotsIcon",
       "Upload.directory",
       "Upload.pastable",
-      "Upload.capture"
+      "Upload.capture",
+      "Badge.processing"
     ],
     "widened": {
       "Drawer.size": "\"sm\" | \"md\" | \"lg\" | \"full\" | \"xl\"",
@@ -139,10 +144,18 @@
       "ErrorBoundary.fallback": "ReactNode",
       "Rating.icon": "ReactNode",
       "Switch.thumbIcon": "ReactNode",
-      "Avatar.color": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\""
+      "Avatar.color": "\"default\" | \"primary\" | \"secondary\" | \"success\" | \"warning\" | \"danger\"",
+      "AlertDialog.cancelVariant": "\"flat\" | \"outlined\" | \"shadow\" | \"solid\" | \"faded\" | \"ghost\"",
+      "AlertDialog.confirmVariant": "\"flat\" | \"outlined\" | \"shadow\" | \"solid\" | \"faded\" | \"ghost\"",
+      "Button.variant": "\"flat\" | \"outlined\" | \"shadow\" | \"solid\" | \"faded\" | \"ghost\"",
+      "ButtonGroup.variant": "\"flat\" | \"outlined\" | \"shadow\" | \"solid\" | \"faded\" | \"ghost\"",
+      "Card.variant": "\"flat\" | \"outlined\" | \"shadow\" | \"faded\"",
+      "Confirm.cancelVariant": "\"flat\" | \"outlined\" | \"shadow\" | \"solid\" | \"faded\" | \"ghost\"",
+      "Confirm.confirmVariant": "\"flat\" | \"outlined\" | \"shadow\" | \"solid\" | \"faded\" | \"ghost\"",
+      "Tabs.variant": "\"light\" | \"outlined\" | \"solid\" | \"underlined\""
     }
   },
-  "sha256": "468cd05c5cb66abff3cc69265b62f59a60ecc25fee7b30236f7b228e699e2a9f",
+  "sha256": "1003c237b96c8f63b414b27c0f605c953201c04f10efa413dd1da3d3041b414f",
   "entrypoints": {
     "name": "sabled",
     "main": "dist/index.cjs.js",
