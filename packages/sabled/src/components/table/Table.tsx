@@ -1,10 +1,23 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React, { memo, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import React, {
+  memo,
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import Checkbox from "../checkbox/Checkbox";
 import { cx, merge } from "../../utils/cx";
 import { useControllable } from "../../hooks/useControllable";
 import { useLatest } from "../../hooks/useLatest";
+import { usePresence } from "../../hooks/usePresence";
+import { inert } from "../../utils/inert";
+
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 export type SortDirection = "ascending" | "descending";
 
@@ -25,6 +38,8 @@ export interface TableColumn<T> {
   sortable?: boolean;
   /** Custom compare for sorting; makes the column sortable. */
   sorter?: (a: T, b: T) => number;
+  /** The order this column's sort button goes through (defaults to the table's `sortDirections`). */
+  sortDirections?: SortDirection[];
   align?: "start" | "center" | "end";
   /** CSS width, e.g. 120 or "30%". */
   width?: number | string;
@@ -32,7 +47,18 @@ export interface TableColumn<T> {
 }
 
 /** Inner parts of Table that `classNames` can style. */
-export type TableSlot = "wrapper" | "table" | "thead" | "th" | "tbody" | "tr" | "td" | "empty";
+export type TableSlot =
+  | "wrapper"
+  | "table"
+  | "thead"
+  | "th"
+  | "tbody"
+  | "tr"
+  | "td"
+  | "empty"
+  | "expanded"
+  | "tfoot"
+  | "footer";
 
 export interface TableProps<T> {
   columns: TableColumn<T>[];
@@ -52,6 +78,11 @@ export interface TableProps<T> {
    * Needed with paging too, since the table only sorts the rows it is given.
    */
   manualSort?: boolean;
+  /**
+   * The order a sort button goes through: `["descending", "ascending"]` starts
+   * with the largest, a single direction never turns around.
+   */
+  sortDirections?: SortDirection[];
   selectionMode?: "none" | "single" | "multiple";
   selectedKeys?: string[];
   defaultSelectedKeys?: string[];
@@ -60,6 +91,30 @@ export interface TableProps<T> {
   disabledKeys?: string[];
   /** Called when a row is clicked (when rows aren't selectable) or Enter is pressed on it. */
   onRowAction?: (key: string, row: T) => void;
+  /** Details shown under a row. Each row gets a button that opens and closes them. */
+  expandedRowRender?: (row: T, index: number) => React.ReactNode;
+  /** Which rows have details (all of them by default). */
+  rowExpandable?: (row: T) => boolean;
+  /** Keys of the rows whose details are open. */
+  expandedKeys?: string[];
+  defaultExpandedKeys?: string[];
+  onExpandedChange?: (keys: string[]) => void;
+  /**
+   * Totals under the columns: gets the rows shown and returns a cell for each
+   * column key, or an array of those for several lines. With `stickyHeader`
+   * they stay visible too.
+   */
+  summary?: (
+    rows: readonly T[],
+  ) => Record<string, React.ReactNode> | Record<string, React.ReactNode>[];
+  /** Content below the table, inside its card. */
+  footer?: React.ReactNode;
+  /** Set to `false` to hide the column titles. Screen readers still read them. */
+  showHeader?: boolean;
+  /** Extra classes for every row, or for each by its data. */
+  rowClassName?: string | ((row: T, index: number) => string | undefined);
+  /** Attributes for the header row, such as `onContextMenu`. */
+  onHeaderRow?: (columns: TableColumn<T>[]) => React.HTMLAttributes<HTMLTableRowElement>;
   loading?: boolean;
   /** Shown when there are no rows. */
   emptyContent?: React.ReactNode;
@@ -111,6 +166,85 @@ const SortIcon = ({ direction }: { direction?: SortDirection }) => (
 const cellValue = <T,>(row: T, col: TableColumn<T>) =>
   (row as Record<string, unknown>)[(col.dataIndex as string) ?? col.key];
 
+const Chevron = ({ open }: { open: boolean }) => (
+  <svg
+    viewBox="0 0 16 16"
+    width="14"
+    height="14"
+    fill="none"
+    aria-hidden
+    className={cx(
+      "transition-transform duration-200 motion-reduce:transition-none",
+      open ? "rotate-90" : "rtl:rotate-180",
+    )}
+  >
+    <path
+      d="M6 3.5L10.5 8L6 12.5"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+/** Matches the transition of `.sb-table-details`. */
+const DETAILS_MS = 200;
+
+// The line under a row that holds its details. It stays mounted while closed so
+// the details can leave with motion and turn around halfway.
+function DetailsRow({
+  id,
+  open,
+  colSpan,
+  cellPad,
+  className,
+  style,
+  render,
+}: {
+  id: string;
+  open: boolean;
+  colSpan: number;
+  cellPad: string;
+  className?: string;
+  style?: React.CSSProperties;
+  render: () => React.ReactNode;
+}) {
+  const { mounted, state } = usePresence(open, DETAILS_MS);
+  // Details that are open from the start (also after paging or sorting) don't
+  // grow into place; those a person opens do.
+  const [animated, setAnimated] = useState(!open);
+  if (!open && !animated) setAnimated(true);
+  const panel = useRef<HTMLDivElement>(null);
+  // Lay the new line out closed first, so it has something to grow from.
+  // (@starting-style would do, but Firefox shows one frame at full height.)
+  useIsomorphicLayoutEffect(() => {
+    const el = panel.current;
+    if (!mounted || !animated || !el) return;
+    el.dataset.state = "closed";
+    void el.offsetHeight;
+    el.dataset.state = "open";
+    // only when the line appears
+  }, [mounted]);
+  if (!mounted) return null;
+  return (
+    <tr id={id} inert={inert(state === "closed")}>
+      <td colSpan={colSpan} className="p-0">
+        <div ref={panel} className="sb-table-details" data-state={state}>
+          <div className="min-h-0 overflow-hidden">
+            <div
+              className={merge(cx("bg-default-50 text-foreground", cellPad), className)}
+              style={style}
+            >
+              {render()}
+            </div>
+          </div>
+        </div>
+      </td>
+    </tr>
+  );
+}
+
 interface TableRowProps<T> {
   row: T;
   index: number;
@@ -124,11 +258,20 @@ interface TableRowProps<T> {
   groupName: string;
   columns: TableColumn<T>[];
   cellStyles: React.CSSProperties[];
+  /** Index of the pinned column, or -1. */
+  pinned: number;
   cellPad: string;
   striped: boolean;
+  className?: string;
   classNames?: Partial<Record<TableSlot, string>>;
   styles?: Partial<Record<TableSlot, React.CSSProperties>>;
+  /** Id of the details, for rows that have them. */
+  detailsId?: string;
+  expanded: boolean;
+  /** Whether the table has a column of expand buttons. */
+  expandColumn: boolean;
   onToggle: (key: string) => void;
+  onExpand: (key: string) => void;
   onAction: (key: string, row: T) => void;
 }
 
@@ -148,11 +291,17 @@ const TableRow = memo(function TableRow<T>({
   groupName,
   columns,
   cellStyles,
+  pinned,
   cellPad,
   striped,
+  className,
   classNames,
   styles,
+  detailsId,
+  expanded,
+  expandColumn,
   onToggle,
+  onExpand,
   onAction,
 }: TableRowProps<T>) {
   return (
@@ -174,11 +323,12 @@ const TableRow = memo(function TableRow<T>({
         cx(
           "border-t border-default-100 transition-colors first:border-t-0",
           "focus-visible:outline-2 focus-visible:outline-focus focus-visible:-outline-offset-2",
-          striped && "even:bg-default-50",
+          striped && index % 2 === 1 && "bg-default-50",
           selected ? "bg-primary/10" : interactive && "cursor-pointer hover:bg-default-50",
           disabled && "opacity-50",
         ),
         classNames?.tr,
+        className,
       )}
       style={styles?.tr}
     >
@@ -212,13 +362,34 @@ const TableRow = memo(function TableRow<T>({
           )}
         </td>
       )}
+      {expandColumn && (
+        <td className={cx("w-10", cellPad)}>
+          {detailsId && (
+            <button
+              type="button"
+              aria-label={`Details of ${label}`}
+              aria-expanded={expanded}
+              aria-controls={expanded ? detailsId : undefined}
+              onClick={() => onExpand(rowKey)}
+              className="sb sb-table-expand sb-press sb-press-sm -my-1 grid size-6 cursor-pointer place-items-center rounded text-default-500 hover:bg-default-200 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus"
+            >
+              <Chevron open={expanded} />
+            </button>
+          )}
+        </td>
+      )}
       {columns.map((col, column) => (
         <td
           key={col.key}
           data-column-label={typeof col.title === "string" ? col.title : undefined}
           style={cellStyles[column]}
           className={merge(
-            cx("text-foreground", cellPad, alignClass[col.align ?? "start"]),
+            cx(
+              "text-foreground",
+              cellPad,
+              alignClass[col.align ?? "start"],
+              column === pinned && "sb-table-pinned",
+            ),
             classNames?.td,
           )}
         >
@@ -231,7 +402,7 @@ const TableRow = memo(function TableRow<T>({
   );
 }) as <T>(props: TableRowProps<T>) => React.ReactElement;
 
-/** Rows of data in columns, with sorting, row selection and loading and empty states. */
+/** Rows of data in columns, with sorting, row selection, expandable rows, totals and loading and empty states. */
 function Table<T extends object>({
   columns,
   data,
@@ -242,12 +413,23 @@ function Table<T extends object>({
   defaultSortDescriptor = null,
   onSortChange,
   manualSort = false,
+  sortDirections,
   selectionMode = "none",
   selectedKeys,
   defaultSelectedKeys = [],
   onSelectionChange,
   disabledKeys = [],
   onRowAction,
+  expandedRowRender,
+  rowExpandable,
+  expandedKeys,
+  defaultExpandedKeys = [],
+  onExpandedChange,
+  summary,
+  footer,
+  showHeader = true,
+  rowClassName,
+  onHeaderRow,
   loading: isLoading = false,
   emptyContent = "No data",
   striped: isStriped = false,
@@ -267,6 +449,11 @@ function Table<T extends object>({
     selectedKeys,
     defaultSelectedKeys,
     onSelectionChange,
+  );
+  const [expanded, setExpanded] = useControllable(
+    expandedKeys,
+    defaultExpandedKeys,
+    onExpandedChange,
   );
   const scrollRef = useRef<HTMLDivElement>(null);
   const [scrollable, setScrollable] = useState(false);
@@ -316,9 +503,13 @@ function Table<T extends object>({
     if (selectionMode === "single") setSelected(selectedSet.has(key) ? [] : [key]);
     else setSelected(selectedSet.has(key) ? selected.filter((k) => k !== key) : [...selected, key]);
   };
+  const expandedSet = new Set(expanded);
+  const toggleExpanded = (key: string) =>
+    setExpanded(expandedSet.has(key) ? expanded.filter((k) => k !== key) : [...expanded, key]);
   // Rows are memoized: give them callbacks that never change identity.
-  const latest = useLatest({ toggleRow, onRowAction });
+  const latest = useLatest({ toggleRow, toggleExpanded, onRowAction });
   const onToggle = useCallback((key: string) => latest.current.toggleRow(key), [latest]);
+  const onExpand = useCallback((key: string) => latest.current.toggleExpanded(key), [latest]);
   const onAction = useCallback(
     (key: string, row: T) => latest.current.onRowAction?.(key, row),
     [latest],
@@ -332,19 +523,21 @@ function Table<T extends object>({
     );
   };
 
-  const toggleSort = (col: TableColumn<T>) =>
-    setSort({
-      column: col.key,
-      direction:
-        sort?.column === col.key && sort.direction === "ascending" ? "descending" : "ascending",
-    });
+  const toggleSort = (col: TableColumn<T>) => {
+    const own = col.sortDirections ?? sortDirections;
+    const order: SortDirection[] = own?.length ? own : ["ascending", "descending"];
+    const active = sort?.column === col.key ? sort.direction : undefined;
+    // -1 for a column that isn't sorted yet, so it starts with the first one
+    const direction = order[(active ? order.indexOf(active) + 1 : 0) % order.length];
+    if (direction !== active) setSort({ column: col.key, direction });
+  };
 
   const pinnedColumn = columns.find((col) => col.pinned);
-  const columnStyle = (col: TableColumn<T>): React.CSSProperties => ({
+  const columnStyle = (col: TableColumn<T>, background?: string): React.CSSProperties => ({
     width: col.width,
     minWidth: typeof col.width === "number" ? col.width : undefined,
     ...(col === pinnedColumn
-      ? { position: "sticky", insetInlineStart: 0, zIndex: 1, background: "var(--color-content1)" }
+      ? { position: "sticky", insetInlineStart: 0, zIndex: 1, background }
       : {}),
   });
   // All cells in a column share geometry, including sticky positioning.
@@ -358,7 +551,10 @@ function Table<T extends object>({
   // a bare 0 or "" beside the rows is invalid HTML
   const hasCaption = !!caption || caption === 0;
   const cellPad = isCompact ? "px-3 py-1.5" : "px-4 py-3";
-  const colCount = columns.length + (selectable ? 1 : 0);
+  const expandColumn = !!expandedRowRender;
+  const colCount = columns.length + (selectable ? 1 : 0) + (expandColumn ? 1 : 0);
+  const totals = summary && rows.length > 0 ? [summary(rows)].flat() : [];
+  const hasFooter = footer != null && typeof footer !== "boolean" && footer !== "";
   const rowLabel = (row: T, key: string) => {
     const first = columns[0] && valueOf(row, columns[0]);
     return typeof first === "string" || typeof first === "number" ? String(first) : key;
@@ -370,6 +566,8 @@ function Table<T extends object>({
         cx(
           "sb relative w-full",
           !removeWrapper && "rounded-xl border border-default-200 bg-content1 shadow-sm",
+          // the rows scroll in what the footer leaves of the max height
+          isHeaderSticky && hasFooter && "flex flex-col",
         ),
         className,
         classNames?.wrapper,
@@ -383,7 +581,7 @@ function Table<T extends object>({
         tabIndex={scrollable ? 0 : undefined}
         className={cx(
           "w-full overflow-auto rounded-[inherit] focus-visible:outline-2 focus-visible:outline-focus focus-visible:-outline-offset-2",
-          isHeaderSticky && "max-h-[inherit]",
+          isHeaderSticky && (hasFooter ? "min-h-0" : "max-h-[inherit]"),
         )}
       >
         <table
@@ -404,61 +602,93 @@ function Table<T extends object>({
             )}
             style={styles?.thead}
           >
-            <tr>
-              {selectable && (
-                <th scope="col" className={cx("w-10 first:rounded-s-lg", cellPad)}>
-                  {selectionMode === "multiple" ? (
-                    <Checkbox
-                      size="sm"
-                      aria-label="Select all rows"
-                      checked={allSelected}
-                      indeterminate={someSelected}
-                      disabled={enabledKeys.length === 0}
-                      onChange={toggleAll}
-                    />
-                  ) : (
+            {showHeader ? (
+              <tr {...onHeaderRow?.(columns)}>
+                {selectable && (
+                  <th scope="col" className={cx("w-10 first:rounded-s-lg", cellPad)}>
+                    {selectionMode === "multiple" ? (
+                      <Checkbox
+                        size="sm"
+                        aria-label="Select all rows"
+                        checked={allSelected}
+                        indeterminate={someSelected}
+                        disabled={enabledKeys.length === 0}
+                        onChange={toggleAll}
+                      />
+                    ) : (
+                      <span className="sr-only">Selected</span>
+                    )}
+                  </th>
+                )}
+                {expandColumn && (
+                  <th scope="col" className={cx("w-10", cellPad)}>
+                    <span className="sr-only">Details</span>
+                  </th>
+                )}
+                {columns.map((col) => {
+                  const canSort = !!(col.sortable || col.sorter);
+                  const active = sort?.column === col.key ? sort.direction : undefined;
+                  return (
+                    <th
+                      key={col.key}
+                      scope="col"
+                      aria-sort={canSort ? active : undefined}
+                      style={{ ...columnStyle(col, "var(--color-default-100)"), ...styles?.th }}
+                      className={merge(
+                        cx(
+                          "whitespace-nowrap text-tiny font-semibold uppercase tracking-wide text-default-600",
+                          cellPad,
+                          alignClass[col.align ?? "start"],
+                        ),
+                        classNames?.th,
+                      )}
+                    >
+                      {canSort ? (
+                        <button
+                          type="button"
+                          onClick={() => toggleSort(col)}
+                          className={cx(
+                            "sb sb-table-sort sb-press sb-press-sm -mx-1 inline-flex items-center gap-1 rounded px-1 uppercase tracking-wide hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus",
+                            active && "text-foreground",
+                            col.align === "end" && "flex-row-reverse",
+                          )}
+                        >
+                          {col.title}
+                          <SortIcon direction={active} />
+                        </button>
+                      ) : (
+                        col.title
+                      )}
+                    </th>
+                  );
+                })}
+              </tr>
+            ) : (
+              // no height, but the cells keep their widths and their names
+              <tr {...onHeaderRow?.(columns)}>
+                {selectable && (
+                  <th scope="col" className="w-10 p-0">
                     <span className="sr-only">Selected</span>
-                  )}
-                </th>
-              )}
-              {columns.map((col) => {
-                const canSort = !!(col.sortable || col.sorter);
-                const active = sort?.column === col.key ? sort.direction : undefined;
-                return (
+                  </th>
+                )}
+                {expandColumn && (
+                  <th scope="col" className="w-10 p-0">
+                    <span className="sr-only">Details</span>
+                  </th>
+                )}
+                {columns.map((col) => (
                   <th
                     key={col.key}
                     scope="col"
-                    aria-sort={canSort ? active : undefined}
-                    style={{ ...columnStyle(col), ...styles?.th }}
-                    className={merge(
-                      cx(
-                        "whitespace-nowrap text-tiny font-semibold uppercase tracking-wide text-default-600",
-                        cellPad,
-                        alignClass[col.align ?? "start"],
-                      ),
-                      classNames?.th,
-                    )}
+                    aria-sort={sort?.column === col.key ? sort.direction : undefined}
+                    style={{ width: col.width }}
+                    className="p-0"
                   >
-                    {canSort ? (
-                      <button
-                        type="button"
-                        onClick={() => toggleSort(col)}
-                        className={cx(
-                          "sb sb-table-sort sb-press sb-press-sm -mx-1 inline-flex items-center gap-1 rounded px-1 uppercase tracking-wide hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus",
-                          active && "text-foreground",
-                          col.align === "end" && "flex-row-reverse",
-                        )}
-                      >
-                        {col.title}
-                        <SortIcon direction={active} />
-                      </button>
-                    ) : (
-                      col.title
-                    )}
+                    <span className="sr-only">{col.title}</span>
                   </th>
-                );
-              })}
-            </tr>
+                ))}
+              </tr>
+            )}
           </thead>
           <tbody
             className={merge(
@@ -510,7 +740,10 @@ function Table<T extends object>({
               rows.map((row, i) => {
                 const key = keys[i];
                 const isDisabled = disabled.has(key);
-                return (
+                const hasDetails = expandColumn && (rowExpandable?.(row) ?? true);
+                const isExpanded = hasDetails && expandedSet.has(key);
+                const detailsId = hasDetails ? `${groupName}-${i}` : undefined;
+                const line = (
                   <TableRow
                     key={key}
                     row={row}
@@ -525,19 +758,89 @@ function Table<T extends object>({
                     groupName={groupName}
                     columns={columns}
                     cellStyles={cellStyles}
+                    pinned={pinnedColumn ? columns.indexOf(pinnedColumn) : -1}
                     cellPad={cellPad}
                     striped={isStriped}
+                    className={
+                      typeof rowClassName === "function" ? rowClassName(row, i) : rowClassName
+                    }
                     classNames={classNames}
                     styles={styles}
+                    detailsId={detailsId}
+                    expanded={isExpanded}
+                    expandColumn={expandColumn}
                     onToggle={onToggle}
+                    onExpand={onExpand}
                     onAction={onAction}
                   />
+                );
+                if (!detailsId) return line;
+                return (
+                  <React.Fragment key={key}>
+                    {line}
+                    <DetailsRow
+                      id={detailsId}
+                      open={isExpanded}
+                      colSpan={colCount}
+                      cellPad={cellPad}
+                      className={classNames?.expanded}
+                      style={styles?.expanded}
+                      render={() => expandedRowRender!(row, i)}
+                    />
+                  </React.Fragment>
                 );
               })
             )}
           </tbody>
+          {totals.length > 0 && (
+            <tfoot
+              className={merge(
+                cx(
+                  isHeaderSticky && "sticky bottom-0 z-[2]",
+                  "font-semibold text-foreground [&_td]:bg-default-100 [&_th]:bg-default-100",
+                ),
+                classNames?.tfoot,
+              )}
+              style={styles?.tfoot}
+            >
+              {totals.map((cells, line) => {
+                // the first cell with something in it names the line
+                const heading = columns.find((col) => cells[col.key] != null)?.key;
+                return (
+                  <tr key={line}>
+                    {selectable && <td className="w-10" />}
+                    {expandColumn && <td className="w-10" />}
+                    {columns.map((col) => {
+                      const Cell = col.key === heading ? "th" : "td";
+                      return (
+                        <Cell
+                          key={col.key}
+                          scope={Cell === "th" ? "row" : undefined}
+                          style={{ ...columnStyle(col, "var(--color-default-100)"), ...tdStyle }}
+                          className={cx(cellPad, alignClass[col.align ?? "start"])}
+                        >
+                          {cells[col.key]}
+                        </Cell>
+                      );
+                    })}
+                  </tr>
+                );
+              })}
+            </tfoot>
+          )}
         </table>
       </div>
+      {hasFooter && (
+        <div
+          className={merge(
+            cx("border-t border-default-200 text-small text-default-600", cellPad),
+            classNames?.footer,
+          )}
+          style={styles?.footer}
+        >
+          {footer}
+        </div>
+      )}
     </div>
   );
 }

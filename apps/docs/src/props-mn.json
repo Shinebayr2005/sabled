@@ -999,5 +999,14 @@
   "Drawn in place of the check mark. It fills the box and takes its color.": "Сонгосон тэмдгийн оронд зурна. Хайрцгийг дүүргэж, өнгийг нь авна.",
   "Drawn in place of the dash while `indeterminate`.": "`indeterminate` үед зураасны оронд зурна.",
   "Drawn in place of the dot in the chosen radio.": "Сонгосон radio-гийн цэгийн оронд зурна.",
-  "Drawn in place of the dot. It takes the color of the dot.": "Цэгийн оронд зурна. Цэгийн өнгийг авна."
+  "Drawn in place of the dot. It takes the color of the dot.": "Цэгийн оронд зурна. Цэгийн өнгийг авна.",
+  "The order a sort button goes through: `[\"descending\", \"ascending\"]` starts\nwith the largest, a single direction never turns around.": "Эрэмбэлэх товч дарахад ээлжлэх дараалал: `[\"descending\", \"ascending\"]` ихээс нь эхэлнэ, ганц чиглэл өгвөл эргэхгүй.",
+  "Details shown under a row. Each row gets a button that opens and closes them.": "Мөрийн доор гарах дэлгэрэнгүй. Мөр бүр түүнийг нээх, хаах товчтой болно.",
+  "Which rows have details (all of them by default).": "Аль мөр дэлгэрэнгүйтэй байх (өгөхгүй бол бүгд).",
+  "Keys of the rows whose details are open.": "Дэлгэрэнгүй нь нээлттэй мөрүүдийн түлхүүр.",
+  "Totals under the columns: gets the rows shown and returns a cell for each\ncolumn key, or an array of those for several lines. With `stickyHeader`\nthey stay visible too.": "Багануудын доорх дүн: харагдаж буй мөрүүдийг аваад баганын `key` бүрд нүд, эсвэл хэд хэдэн мөр бол массив буцаана. `stickyHeader`-тэй үед дүн нь ч харагдсаар байна.",
+  "Content below the table, inside its card.": "Хүснэгтийн доор, картан дотор нь байрлах агуулга.",
+  "Set to `false` to hide the column titles. Screen readers still read them.": "`false` бол баганын гарчгийг нууна. Дэлгэц уншигч уншсаар байна.",
+  "Extra classes for every row, or for each by its data.": "Бүх мөрт, эсвэл өгөгдлөөс нь хамаарч мөр тус бүрд нэмэх class.",
+  "Attributes for the header row, such as `onContextMenu`.": "Гарчгийн мөрийн attribute, жишээ нь `onContextMenu`."
 }

@@ -1,5 +1,5 @@
 {
-  "version": "0.9.39",
+  "version": "0.9.41",
   "rows": [
     {
       "name": "Accordion",
@@ -164,9 +164,9 @@
     },
     {
       "name": "Calendar",
-      "js": 6072,
+      "js": 6162,
       "css": 3718,
-      "total": 9790,
+      "total": 9880,
       "budget": 10200
     },
     {
@@ -220,9 +220,9 @@
     },
     {
       "name": "Chip",
-      "js": 2658,
-      "css": 2921,
-      "total": 5579,
+      "js": 2684,
+      "css": 2958,
+      "total": 5642,
       "budget": 5850
     },
     {
@@ -234,9 +234,9 @@
     },
     {
       "name": "CircularProgress",
-      "js": 2624,
+      "js": 2704,
       "css": 2812,
-      "total": 5436,
+      "total": 5516,
       "budget": 5700
     },
     {
@@ -346,37 +346,37 @@
     },
     {
       "name": "Countdown",
-      "js": 3533,
+      "js": 3609,
       "css": 2778,
-      "total": 6311,
+      "total": 6387,
       "budget": 6650
     },
     {
       "name": "DataTable",
-      "js": 13444,
-      "css": 6529,
-      "total": 19973,
-      "budget": 20600
+      "js": 14507,
+      "css": 6756,
+      "total": 21263,
+      "budget": 21950
     },
     {
       "name": "DatePicker",
-      "js": 10696,
+      "js": 10786,
       "css": 3995,
-      "total": 14691,
+      "total": 14781,
       "budget": 15300
     },
     {
       "name": "DateRangePicker",
-      "js": 11241,
+      "js": 11341,
       "css": 4781,
-      "total": 16022,
+      "total": 16122,
       "budget": 16600
     },
     {
       "name": "DateTimePicker",
-      "js": 11989,
+      "js": 12018,
       "css": 4898,
-      "total": 16887,
+      "total": 16916,
       "budget": 17450
     },
     {
@@ -465,9 +465,9 @@
     },
     {
       "name": "EventCalendar",
-      "js": 6345,
+      "js": 6447,
       "css": 3815,
-      "total": 10160,
+      "total": 10262,
       "budget": 10600
     },
     {
@@ -500,9 +500,9 @@
     },
     {
       "name": "FilterBar",
-      "js": 24719,
-      "css": 7837,
-      "total": 32556,
+      "js": 24953,
+      "css": 7876,
+      "total": 32829,
       "budget": 33650
     },
     {
@@ -647,9 +647,9 @@
     },
     {
       "name": "Kanban",
-      "js": 12849,
-      "css": 4684,
-      "total": 17533,
+      "js": 12952,
+      "css": 4646,
+      "total": 17598,
       "budget": 18150
     },
     {
@@ -759,9 +759,9 @@
     },
     {
       "name": "Meter",
-      "js": 2520,
+      "js": 2589,
       "css": 2601,
-      "total": 5121,
+      "total": 5190,
       "budget": 5400
     },
     {
@@ -773,9 +773,9 @@
     },
     {
       "name": "MonthPicker",
-      "js": 9330,
+      "js": 9407,
       "css": 4081,
-      "total": 13411,
+      "total": 13488,
       "budget": 13950
     },
     {
@@ -808,16 +808,16 @@
     },
     {
       "name": "NumberFormatter",
-      "js": 2428,
+      "js": 2480,
       "css": 2177,
-      "total": 4605,
+      "total": 4657,
       "budget": 4850
     },
     {
       "name": "NumberInput",
-      "js": 5141,
+      "js": 5217,
       "css": 3226,
-      "total": 8367,
+      "total": 8443,
       "budget": 8750
     },
     {
@@ -927,9 +927,9 @@
     },
     {
       "name": "RelativeTime",
-      "js": 2210,
+      "js": 2313,
       "css": 2177,
-      "total": 4387,
+      "total": 4490,
       "budget": 4650
     },
     {
@@ -941,16 +941,16 @@
     },
     {
       "name": "RingProgress",
-      "js": 2905,
+      "js": 2970,
       "css": 2812,
-      "total": 5717,
+      "total": 5782,
       "budget": 6000
     },
     {
       "name": "SavedViews",
-      "js": 8761,
-      "css": 5382,
-      "total": 14143,
+      "js": 8770,
+      "css": 5422,
+      "total": 14192,
       "budget": 14700
     },
     {
@@ -962,9 +962,9 @@
     },
     {
       "name": "Scheduler",
-      "js": 5608,
+      "js": 5720,
       "css": 4003,
-      "total": 9611,
+      "total": 9723,
       "budget": 10000
     },
     {
@@ -990,9 +990,9 @@
     },
     {
       "name": "Select",
-      "js": 12303,
-      "css": 4323,
-      "total": 16626,
+      "js": 12446,
+      "css": 4344,
+      "total": 16790,
       "budget": 17250
     },
     {
@@ -1032,9 +1032,9 @@
     },
     {
       "name": "Slider",
-      "js": 4350,
+      "js": 4418,
       "css": 3723,
-      "total": 8073,
+      "total": 8141,
       "budget": 8450
     },
     {
@@ -1109,9 +1109,9 @@
     },
     {
       "name": "Statistic",
-      "js": 3518,
+      "js": 3606,
       "css": 2778,
-      "total": 6296,
+      "total": 6384,
       "budget": 6600
     },
     {
@@ -1144,10 +1144,10 @@
     },
     {
       "name": "Table",
-      "js": 5913,
-      "css": 4170,
-      "total": 10083,
-      "budget": 10350
+      "js": 7057,
+      "css": 4443,
+      "total": 11500,
+      "budget": 11900
     },
     {
       "name": "Tabs",
@@ -1312,9 +1312,9 @@
     },
     {
       "name": "YearPicker",
-      "js": 9341,
+      "js": 9431,
       "css": 4081,
-      "total": 13422,
+      "total": 13512,
       "budget": 13950
     }
   ]

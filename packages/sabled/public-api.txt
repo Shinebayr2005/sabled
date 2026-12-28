@@ -665,14 +665,20 @@ DataTable.columns: TableColumn<T>[]
 DataTable.compact?: boolean
 DataTable.debounceMs?: number = 250
 DataTable.defaultColumnLayout?: ColumnLayout = {}
+DataTable.defaultExpandedKeys?: string[]
 DataTable.defaultSelectedKeys?: string[] = []
 DataTable.defaultSortDescriptor?: null | SortDescriptor = null
 DataTable.disabledKeys?: string[]
 DataTable.emptyContent?: ReactNode
 DataTable.errorLabel?: string = Could not load data
+DataTable.expandedKeys?: string[]
+DataTable.expandedRowRender?: (row: T, index: number) => ReactNode
 DataTable.filters?: DataFilters
+DataTable.footer?: ReactNode
 DataTable.loadPage: (query: DataQuery, signal: AbortSignal) => Promise<DataPage<T>>
 DataTable.onColumnLayoutChange?: (layout: ColumnLayout) => void
+DataTable.onExpandedChange?: (keys: string[]) => void
+DataTable.onHeaderRow?: (columns: TableColumn<T>[]) => HTMLAttributes<HTMLTableRowElement>
 DataTable.onRowAction?: (key: string, row: T) => void
 DataTable.onSelectionChange?: (keys: string[]) => void
 DataTable.pageSize?: number = 10
@@ -682,13 +688,18 @@ DataTable.renderBulkActions?: (keys: string[], clear: () => void) => ReactNode
 DataTable.renderColumnControls?: (layout: ColumnLayout, update: (layout: ColumnLayout) => void) => ReactNode
 DataTable.renderPageActions?: (rows: readonly T[], visibleKeys: string[]) => ReactNode
 DataTable.retryLabel?: string = Retry
+DataTable.rowClassName?: string | (row: T, index: number) => string | undefined
+DataTable.rowExpandable?: (row: T) => boolean
 DataTable.rowKey?: string | number | symbol | (row: T) => string
 DataTable.searchLabel?: string = Search
 DataTable.selectedKeys?: string[]
 DataTable.selectionMode?: "single" | "multiple" | "none"
+DataTable.showHeader?: boolean
+DataTable.sortDirections?: SortDirection[]
 DataTable.stickyHeader?: boolean
 DataTable.striped?: boolean
 DataTable.styles?: Partial<Record<TableSlot, CSSProperties>>
+DataTable.summary?: (rows: readonly T[]) => Record<string, ReactNode> | Record<string, ReactNode>[]
 DatePicker.className?: string
 DatePicker.classNames?: Partial<Record<DatePickerSlot, string>>
 DatePicker.clearable?: boolean = true
@@ -1956,23 +1967,34 @@ Table.classNames?: Partial<Record<TableSlot, string>>
 Table.columns: TableColumn<T>[]
 Table.compact?: boolean = false
 Table.data: T[]
+Table.defaultExpandedKeys?: string[] = []
 Table.defaultSelectedKeys?: string[] = []
 Table.defaultSortDescriptor?: null | SortDescriptor = null
 Table.disabledKeys?: string[] = []
 Table.emptyContent?: ReactNode = No data
+Table.expandedKeys?: string[]
+Table.expandedRowRender?: (row: T, index: number) => ReactNode
+Table.footer?: ReactNode
 Table.loading?: boolean = false
 Table.manualSort?: boolean = false
+Table.onExpandedChange?: (keys: string[]) => void
+Table.onHeaderRow?: (columns: TableColumn<T>[]) => HTMLAttributes<HTMLTableRowElement>
 Table.onRowAction?: (key: string, row: T) => void
 Table.onSelectionChange?: (keys: string[]) => void
 Table.onSortChange?: (sort: SortDescriptor) => void
 Table.removeWrapper?: boolean = false
+Table.rowClassName?: string | (row: T, index: number) => string | undefined
+Table.rowExpandable?: (row: T) => boolean
 Table.rowKey?: string | number | symbol | (row: T) => string
 Table.selectedKeys?: string[]
 Table.selectionMode?: "single" | "multiple" | "none" = "none"
+Table.showHeader?: boolean = true
 Table.sortDescriptor?: null | SortDescriptor
+Table.sortDirections?: SortDirection[]
 Table.stickyHeader?: boolean = false
 Table.striped?: boolean = false
 Table.styles?: Partial<Record<TableSlot, CSSProperties>>
+Table.summary?: (rows: readonly T[]) => Record<string, ReactNode> | Record<string, ReactNode>[]
 Tabs.aria-label?: string
 Tabs.children: ReactNode
 Tabs.className?: string
@@ -2732,8 +2754,8 @@ export interface StepperStep { title: React.ReactNode; description?: React.React
 export interface StepsProps { items: StepItem[]; current?: number; defaultCurrent?: number; onChange?: (index: number) => void; status?: "process" | "error" | "finish"; orientation?: "horizontal" | "vertical"; size?: "sm" | "md"; "aria-label"?: string; className?: string; classNames?: Partial<Record<StepsSlot, string>>; styles?: Partial<Record<StepsSlot, React.CSSProperties>>; }
 export interface SwitchProps extends Omit< React.InputHTMLAttributes<HTMLInputElement>, "size" | "type" | "color" | "children" > { children?: React.ReactNode; description?: React.ReactNode; checked?: boolean; defaultChecked?: boolean; onValueChange?: (selected: boolean) => void; color?: SwitchColor; size?: SwitchSize; disabled?: boolean; loading?: boolean; thumbIcon?: React.ReactNode | ((selected: boolean) => React.ReactNode); startContent?: React.ReactNode; endContent?: React.ReactNode; classNames?: Partial<Record<SwitchSlot, string>>; styles?: Partial<Record<SwitchSlot, React.CSSProperties>>; }
 export interface TabProps { id: string; title: React.ReactNode; children?: React.ReactNode; disabled?: boolean; "aria-label"?: string; }
-export interface TableColumn<T> { key: string; title: React.ReactNode; dataIndex?: keyof T; render?: (row: T, index: number) => React.ReactNode; sortable?: boolean; sorter?: (a: T, b: T) => number; align?: "start" | "center" | "end"; width?: number | string; pinned?: boolean; }
-export interface TableProps<T> { columns: TableColumn<T>[]; data: T[]; rowKey?: keyof T | ((row: T) => string); "aria-label"?: string; caption?: React.ReactNode; sortDescriptor?: SortDescriptor | null; defaultSortDescriptor?: SortDescriptor | null; onSortChange?: (sort: SortDescriptor) => void; manualSort?: boolean; selectionMode?: "none" | "single" | "multiple"; selectedKeys?: string[]; defaultSelectedKeys?: string[]; onSelectionChange?: (keys: string[]) => void; disabledKeys?: string[]; onRowAction?: (key: string, row: T) => void; loading?: boolean; emptyContent?: React.ReactNode; striped?: boolean; compact?: boolean; stickyHeader?: boolean; removeWrapper?: boolean; className?: string; classNames?: Partial<Record<TableSlot, string>>; styles?: Partial<Record<TableSlot, React.CSSProperties>>; }
+export interface TableColumn<T> { key: string; title: React.ReactNode; dataIndex?: keyof T; render?: (row: T, index: number) => React.ReactNode; sortable?: boolean; sorter?: (a: T, b: T) => number; sortDirections?: SortDirection[]; align?: "start" | "center" | "end"; width?: number | string; pinned?: boolean; }
+export interface TableProps<T> { columns: TableColumn<T>[]; data: T[]; rowKey?: keyof T | ((row: T) => string); "aria-label"?: string; caption?: React.ReactNode; sortDescriptor?: SortDescriptor | null; defaultSortDescriptor?: SortDescriptor | null; onSortChange?: (sort: SortDescriptor) => void; manualSort?: boolean; sortDirections?: SortDirection[]; selectionMode?: "none" | "single" | "multiple"; selectedKeys?: string[]; defaultSelectedKeys?: string[]; onSelectionChange?: (keys: string[]) => void; disabledKeys?: string[]; onRowAction?: (key: string, row: T) => void; expandedRowRender?: (row: T, index: number) => React.ReactNode; rowExpandable?: (row: T) => boolean; expandedKeys?: string[]; defaultExpandedKeys?: string[]; onExpandedChange?: (keys: string[]) => void; summary?: ( rows: readonly T[], ) => Record<string, React.ReactNode> | Record<string, React.ReactNode>[]; footer?: React.ReactNode; showHeader?: boolean; rowClassName?: string | ((row: T, index: number) => string | undefined); onHeaderRow?: (columns: TableColumn<T>[]) => React.HTMLAttributes<HTMLTableRowElement>; loading?: boolean; emptyContent?: React.ReactNode; striped?: boolean; compact?: boolean; stickyHeader?: boolean; removeWrapper?: boolean; className?: string; classNames?: Partial<Record<TableSlot, string>>; styles?: Partial<Record<TableSlot, React.CSSProperties>>; }
 export interface TableView { filters: DataFilters; layout?: ColumnLayout; }
 export interface TabsProps { children: React.ReactNode; selectedKey?: string; defaultSelectedKey?: string; onSelectionChange?: (key: string) => void; variant?: TabsVariant; color?: TabsColor; size?: TabsSize; radius?: TabsRadius; placement?: TabsPlacement; fullWidth?: boolean; disabled?: boolean; keyboardActivation?: "automatic" | "manual"; keepMounted?: boolean; "aria-label"?: string; className?: string; classNames?: Partial<Record<TabsSlot, string>>; styles?: Partial<Record<TabsSlot, React.CSSProperties>>; }
 export interface TagsInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "color" | "value" | "defaultValue">, FieldBaseProps { value?: string[]; defaultValue?: string[]; onValueChange?: (value: string[]) => void; max?: number; separators?: string[]; allowDuplicates?: boolean; validate?: (tag: string, tags: string[]) => boolean | string; addOnBlur?: boolean; clearable?: boolean; classNames?: Partial<Record<"base" | "label" | "field" | "tag" | "input" | "helper", string>>; styles?: Partial< Record<"base" | "label" | "field" | "tag" | "input" | "helper", React.CSSProperties> >; }
@@ -2908,7 +2930,7 @@ export type StepsSlot = "base" | "item" | "indicator" | "title" | "description" 
 export type SwitchColor = SbColor;
 export type SwitchSize = SbSize;
 export type SwitchSlot = "base" | "track" | "thumb" | "label" | "description";
-export type TableSlot = "wrapper" | "table" | "thead" | "th" | "tbody" | "tr" | "td" | "empty";
+export type TableSlot = | "wrapper" | "table" | "thead" | "th" | "tbody" | "tr" | "td" | "empty" | "expanded" | "tfoot" | "footer";
 export type TabsColor = SbColor;
 export type TabsPlacement = "top" | "start";
 export type TabsRadius = "none" | "sm" | "md" | "lg" | "full";

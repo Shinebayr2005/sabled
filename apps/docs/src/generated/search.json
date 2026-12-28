@@ -2974,6 +2974,18 @@
       "id": "selection"
     },
     {
+      "title": "Expandable rows",
+      "id": "expandable-rows"
+    },
+    {
+      "title": "Totals and footer",
+      "id": "totals-and-footer"
+    },
+    {
+      "title": "Rows, header and sort order",
+      "id": "rows-header-and-sort-order"
+    },
+    {
       "title": "With pagination",
       "id": "with-pagination"
     },

@@ -416,7 +416,8 @@
       "onRow": "onRowAction",
       "size": "compact",
       "sticky": "stickyHeader",
-      "withTableBorder": "removeWrapper"
+      "withTableBorder": "removeWrapper",
+      "expandable": "expandedRowRender, rowExpandable, expandedKeys, onExpandedChange"
     },
     "recipe": {
       "pagination": "DataTable, or Pagination under the table",
@@ -425,15 +426,6 @@
       "virtual": "VirtualList for long lists"
     },
     "styling": "tableLayout layout borderColor withColumnBorders withRowBorders horizontalSpacing verticalSpacing stripedColor highlightOnHover highlightOnHoverColor rowHoverable stickyHeaderOffset tabularNums captionSide",
-    "later": {
-      "expandable": "No expanding or nested rows",
-      "summary": "No totals row",
-      "footer": "No footer row",
-      "rowClassName": "Rows cannot be styled by their data",
-      "onHeaderRow": "Header rows take no props",
-      "showHeader": "The header is always shown",
-      "sortDirections": "Ascending then descending"
-    },
     "no": {
       "showSorterTooltip": "Sorting is announced with aria-sort"
     }

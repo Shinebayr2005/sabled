@@ -173,6 +173,60 @@ const Loading = () => {
   );
 };
 
+interface Order {
+  id: string;
+  customer: string;
+  items: { name: string; quantity: number; price: number }[];
+  note?: string;
+}
+
+const orders: Order[] = [
+  {
+    id: "A-1042",
+    customer: "Ada Lovelace",
+    items: [
+      { name: "Standing desk", quantity: 1, price: 480 },
+      { name: "Desk lamp", quantity: 2, price: 35 },
+    ],
+  },
+  {
+    id: "A-1043",
+    customer: "Alan Turing",
+    items: [{ name: "Office chair", quantity: 1, price: 260 }],
+    note: "Payment is overdue",
+  },
+  { id: "A-1044", customer: "Grace Hopper", items: [] },
+];
+
+const orderTotal = (order: Order) =>
+  order.items.reduce((sum, item) => sum + item.quantity * item.price, 0);
+const money = (n: number) => `$${n.toLocaleString("en-US")}`;
+
+const orderColumns: TableColumn<Order>[] = [
+  { key: "id", title: "Order" },
+  { key: "customer", title: "Customer" },
+  {
+    key: "total",
+    title: "Total",
+    align: "end",
+    sorter: (a, b) => orderTotal(a) - orderTotal(b),
+    render: (order) => <span className="tabular-nums">{money(orderTotal(order))}</span>,
+  },
+];
+
+const OrderItems = ({ order }: { order: Order }) => (
+  <ul className="m-0 flex list-none flex-col gap-1 p-0">
+    {order.items.map((item) => (
+      <li key={item.name} className="flex justify-between gap-4">
+        <span>
+          {item.quantity} × {item.name}
+        </span>
+        <span className="tabular-nums">{money(item.quantity * item.price)}</span>
+      </li>
+    ))}
+  </ul>
+);
+
 const TableDocs = () => (
   <div>
     <Section title="Playground">
@@ -294,6 +348,128 @@ const TableDocs = () => (
           Clicking a row toggles it (links and buttons inside cells keep working). The header
           checkbox selects every row that can be selected, and shows a dash when only some are. Use{" "}
           <code>onRowAction</code> instead to open a row.
+        </Tx>
+      </p>
+    </Section>
+
+    <Section title="Expandable rows">
+      <Example
+        code={`<Table
+  aria-label="Orders"
+  columns={columns}
+  data={orders}
+  expandedRowRender={(order) => <OrderItems order={order} />}
+  rowExpandable={(order) => order.items.length > 0}
+/>`}
+      >
+        <Table
+          aria-label="Orders with items"
+          columns={orderColumns}
+          data={orders}
+          expandedRowRender={(order) => <OrderItems order={order} />}
+          rowExpandable={(order) => order.items.length > 0}
+        />
+      </Example>
+      <p className="leading-relaxed text-ink-muted">
+        <Tx
+          mn={
+            <>
+              Мөр бүр дэлгэрэнгүйгээ нээх, хаах товчтой болно. Дэлгэрэнгүйд өөр <code>Table</code> ч
+              байж болно. Аль мөр нээлттэйг өөрөө удирдах бол <code>expandedKeys</code>,{" "}
+              <code>onExpandedChange</code>-ийг хамт өг.
+            </>
+          }
+        >
+          Each row gets a button that opens and closes its details, which can hold another{" "}
+          <code>Table</code>. Pass <code>expandedKeys</code> with <code>onExpandedChange</code> to
+          control which rows are open.
+        </Tx>
+      </p>
+    </Section>
+
+    <Section title="Totals and footer">
+      <Example
+        code={`<Table
+  aria-label="Orders"
+  columns={columns}
+  data={orders}
+  summary={(rows) => ({
+    id: "Total",
+    total: money(rows.reduce((sum, order) => sum + orderTotal(order), 0)),
+  })}
+  footer="Prices include VAT."
+/>`}
+      >
+        <Table
+          aria-label="Orders with a total"
+          columns={orderColumns}
+          data={orders}
+          summary={(rows) => ({
+            id: "Total",
+            total: money(rows.reduce((sum, order) => sum + orderTotal(order), 0)),
+          })}
+          footer="Prices include VAT."
+        />
+      </Example>
+      <p className="leading-relaxed text-ink-muted">
+        <Tx
+          mn={
+            <>
+              <code>summary</code> нь харагдаж буй мөрүүдийг аваад баганын <code>key</code> бүрд нүд
+              буцаана. Хэд хэдэн мөр хэрэгтэй бол массив буцаа. Хуудасласан үед зөвхөн тухайн
+              хуудасны мөрүүд ирнэ, тиймээс нийт дүнг серверээс аваарай.
+            </>
+          }
+        >
+          <code>summary</code> gets the rows shown and returns a cell for each column{" "}
+          <code>key</code>. Return an array for several lines. With paging it only gets the rows of
+          that page, so take the overall total from your server.
+        </Tx>
+      </p>
+    </Section>
+
+    <Section title="Rows, header and sort order">
+      <Example
+        code={`<Table
+  aria-label="Orders"
+  columns={columns}
+  data={orders}
+  rowClassName={(order) => (order.note ? "bg-warning/10" : undefined)}
+  sortDirections={["descending", "ascending"]}
+/>
+
+<Table aria-label="Newest orders" columns={columns} data={orders} showHeader={false} compact />`}
+      >
+        <div className="flex w-full flex-col gap-4">
+          <Table
+            aria-label="Orders, late ones marked"
+            columns={orderColumns}
+            data={orders}
+            rowClassName={(order) => (order.note ? "bg-warning/10" : undefined)}
+            sortDirections={["descending", "ascending"]}
+          />
+          <Table
+            aria-label="Newest orders"
+            columns={orderColumns}
+            data={orders}
+            showHeader={false}
+            compact
+          />
+        </div>
+      </Example>
+      <p className="leading-relaxed text-ink-muted">
+        <Tx
+          mn={
+            <>
+              Зөвхөн өнгөөр бүү ялга: төлөвийг нүдэнд бичгээр нь бас харуул.{" "}
+              <code>sortDirections</code>-ийг нэг баганад ч өгч болно. Гарчгийг нуусан ч дэлгэц
+              уншигч баганын нэрийг уншина.
+            </>
+          }
+        >
+          Don't rely on color alone: also write the state in a cell. <code>sortDirections</code> can
+          be set on one column too. With the header hidden, screen readers still read the column
+          names.
         </Tx>
       </p>
     </Section>

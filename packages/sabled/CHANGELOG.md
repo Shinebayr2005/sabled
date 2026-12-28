@@ -1,5 +1,11 @@
 # sabled
 
+## 0.9.41
+
+### Patch Changes
+
+- Table and DataTable: `expandedRowRender` opens details under a row (`rowExpandable`, `expandedKeys`, `defaultExpandedKeys`, `onExpandedChange`), `summary` adds lines of totals and `footer` content below the table. `showHeader={false}` hides the column titles but keeps them for screen readers, `rowClassName` styles rows by their data, `onHeaderRow` gives the header row attributes, and `sortDirections` sets the order of the sort button, for the table or one column. A pinned column takes the color of the header and of striped, hovered and selected rows; it used to stay plain.
+
 ## 0.9.40
 
 ### Patch Changes

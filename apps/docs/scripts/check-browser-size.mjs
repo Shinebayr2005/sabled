@@ -12,9 +12,9 @@ if (!sheet.length || sheet.length > 210000 || compressed > 23600) process.exitCo
 for (const [name, limit] of [
   ["Button", 7350],
   ["Select", 16600],
-  ["DataTable", 19600],
-  ["Form, Input, Select, Button, DataTable, Modal", 30950],
-  ["*", 164250],
+  ["DataTable", 20900],
+  ["Form, Input, Select, Button, DataTable, Modal", 32000],
+  ["*", 165150],
 ]) {
   const entry = "sabled-size.js";
   const [bundle] = await build({

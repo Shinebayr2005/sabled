@@ -13,7 +13,10 @@
       "SelectProps",
       "CheckboxProps",
       "CheckboxGroupProps",
-      "RadioGroupProps"
+      "RadioGroupProps",
+      "TableProps",
+      "TableColumn",
+      "TableSlot"
     ],
     "props": [
       "Calendar.onValueChange",
@@ -34,10 +37,32 @@
       "Checkbox.indeterminateIcon",
       "CheckboxGroup.icon",
       "Radio.icon",
-      "RadioGroup.icon"
+      "RadioGroup.icon",
+      "Table.sortDirections",
+      "Table.expandedRowRender",
+      "Table.rowExpandable",
+      "Table.expandedKeys",
+      "Table.defaultExpandedKeys",
+      "Table.onExpandedChange",
+      "Table.summary",
+      "Table.footer",
+      "Table.showHeader",
+      "Table.rowClassName",
+      "Table.onHeaderRow",
+      "DataTable.sortDirections",
+      "DataTable.expandedRowRender",
+      "DataTable.rowExpandable",
+      "DataTable.expandedKeys",
+      "DataTable.defaultExpandedKeys",
+      "DataTable.onExpandedChange",
+      "DataTable.summary",
+      "DataTable.footer",
+      "DataTable.showHeader",
+      "DataTable.rowClassName",
+      "DataTable.onHeaderRow"
     ]
   },
-  "sha256": "9753a5ff6b3d0a05b21ccad5b47eb3a28fed8c217a47dbaa279b4540588c68a1",
+  "sha256": "0e0cc01cdc0e9047b80e3a209bb463b03179afedfb5669b52d92bd028583678e",
   "entrypoints": {
     "name": "sabled",
     "main": "dist/index.cjs.js",

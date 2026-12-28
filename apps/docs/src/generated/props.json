@@ -4864,6 +4864,12 @@
       "description": ""
     },
     {
+      "name": "defaultExpandedKeys",
+      "type": "string[]",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "defaultSelectedKeys",
       "type": "string[]",
       "default": "[]",
@@ -4897,16 +4903,46 @@
       "description": ""
     },
     {
+      "name": "expandedKeys",
+      "type": "string[]",
+      "required": false,
+      "description": "Keys of the rows whose details are open."
+    },
+    {
+      "name": "expandedRowRender",
+      "type": "(row: T, index: number) => ReactNode",
+      "required": false,
+      "description": "Details shown under a row. Each row gets a button that opens and closes them."
+    },
+    {
       "name": "filters",
       "type": "DataFilters",
       "required": false,
       "description": ""
     },
     {
+      "name": "footer",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Content below the table, inside its card."
+    },
+    {
       "name": "onColumnLayoutChange",
       "type": "(layout: ColumnLayout) => void",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "onExpandedChange",
+      "type": "(keys: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onHeaderRow",
+      "type": "(columns: TableColumn<T>[]) => HTMLAttributes<HTMLTableRowElement>",
+      "required": false,
+      "description": "Attributes for the header row, such as `onContextMenu`."
     },
     {
       "name": "onRowAction",
@@ -4965,6 +5001,18 @@
       "description": ""
     },
     {
+      "name": "rowClassName",
+      "type": "string | (row: T, index: number) => string | undefined",
+      "required": false,
+      "description": "Extra classes for every row, or for each by its data."
+    },
+    {
+      "name": "rowExpandable",
+      "type": "(row: T) => boolean",
+      "required": false,
+      "description": "Which rows have details (all of them by default)."
+    },
+    {
       "name": "rowKey",
       "type": "string | number | symbol | (row: T) => string",
       "required": false,
@@ -4990,6 +5038,18 @@
       "description": ""
     },
     {
+      "name": "showHeader",
+      "type": "boolean",
+      "required": false,
+      "description": "Set to `false` to hide the column titles. Screen readers still read them."
+    },
+    {
+      "name": "sortDirections",
+      "type": "SortDirection[]",
+      "required": false,
+      "description": "The order a sort button goes through: `[\"descending\", \"ascending\"]` starts\nwith the largest, a single direction never turns around."
+    },
+    {
       "name": "stickyHeader",
       "type": "boolean",
       "required": false,
@@ -5006,6 +5066,12 @@
       "type": "Partial<Record<TableSlot, CSSProperties>>",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "summary",
+      "type": "(rows: readonly T[]) => Record<string, ReactNode> | Record<string, ReactNode>[]",
+      "required": false,
+      "description": "Totals under the columns: gets the rows shown and returns a cell for each\ncolumn key, or an array of those for several lines. With `stickyHeader`\nthey stay visible too."
     }
   ],
   "Calendar": [
@@ -12823,6 +12889,13 @@
       "description": ""
     },
     {
+      "name": "defaultExpandedKeys",
+      "type": "string[]",
+      "default": "[]",
+      "required": false,
+      "description": ""
+    },
+    {
       "name": "defaultSelectedKeys",
       "type": "string[]",
       "default": "[]",
@@ -12851,6 +12924,24 @@
       "description": "Shown when there are no rows."
     },
     {
+      "name": "expandedKeys",
+      "type": "string[]",
+      "required": false,
+      "description": "Keys of the rows whose details are open."
+    },
+    {
+      "name": "expandedRowRender",
+      "type": "(row: T, index: number) => ReactNode",
+      "required": false,
+      "description": "Details shown under a row. Each row gets a button that opens and closes them."
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Content below the table, inside its card."
+    },
+    {
       "name": "loading",
       "type": "boolean",
       "default": "false",
@@ -12863,6 +12954,18 @@
       "default": "false",
       "required": false,
       "description": "Don't sort `data` here: you sort it (e.g. on the server) in `onSortChange`.\nNeeded with paging too, since the table only sorts the rows it is given."
+    },
+    {
+      "name": "onExpandedChange",
+      "type": "(keys: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onHeaderRow",
+      "type": "(columns: TableColumn<T>[]) => HTMLAttributes<HTMLTableRowElement>",
+      "required": false,
+      "description": "Attributes for the header row, such as `onContextMenu`."
     },
     {
       "name": "onRowAction",
@@ -12890,6 +12993,18 @@
       "description": "Drop the card around the table."
     },
     {
+      "name": "rowClassName",
+      "type": "string | (row: T, index: number) => string | undefined",
+      "required": false,
+      "description": "Extra classes for every row, or for each by its data."
+    },
+    {
+      "name": "rowExpandable",
+      "type": "(row: T) => boolean",
+      "required": false,
+      "description": "Which rows have details (all of them by default)."
+    },
+    {
       "name": "rowKey",
       "type": "string | number | symbol | (row: T) => string",
       "required": false,
@@ -12909,10 +13024,23 @@
       "description": ""
     },
     {
+      "name": "showHeader",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Set to `false` to hide the column titles. Screen readers still read them."
+    },
+    {
       "name": "sortDescriptor",
       "type": "null | SortDescriptor",
       "required": false,
       "description": "Controlled sort."
+    },
+    {
+      "name": "sortDirections",
+      "type": "SortDirection[]",
+      "required": false,
+      "description": "The order a sort button goes through: `[\"descending\", \"ascending\"]` starts\nwith the largest, a single direction never turns around."
     },
     {
       "name": "stickyHeader",
@@ -12933,6 +13061,12 @@
       "type": "Partial<Record<TableSlot, CSSProperties>>",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "summary",
+      "type": "(rows: readonly T[]) => Record<string, ReactNode> | Record<string, ReactNode>[]",
+      "required": false,
+      "description": "Totals under the columns: gets the rows shown and returns a cell for each\ncolumn key, or an array of those for several lines. With `stickyHeader`\nthey stay visible too."
     }
   ],
   "Tab": [

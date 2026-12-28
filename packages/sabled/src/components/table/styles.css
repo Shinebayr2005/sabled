@@ -8,9 +8,46 @@
   .sb-table-sort {
     min-height: 32px;
   }
+  .sb-table-expand {
+    width: 32px;
+    height: 32px;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .sb-table-sort > svg path {
     transition: opacity 120ms ease-out;
+  }
+}
+
+/* A pinned cell hides what scrolls under it and still takes the color of its
+   row (stripes, hover, selection, rowClassName): the row's color, which may be
+   see-through, is painted by ::before over an opaque image. */
+.sb-table-pinned {
+  background-color: inherit;
+  background-image: linear-gradient(var(--color-content1), var(--color-content1));
+}
+.sb-table-pinned::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: inherit;
+}
+
+/* Details under a row: height grows through grid rows. Transitions, not
+   keyframes, so closing halfway turns around from where it is. */
+.sb-table-details {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+.sb-table-details[data-state="closed"] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sb-table-details {
+    transition:
+      grid-template-rows 200ms cubic-bezier(0.2, 0, 0, 1),
+      opacity 160ms ease-out;
   }
 }
