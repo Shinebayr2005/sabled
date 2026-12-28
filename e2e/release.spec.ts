@@ -235,6 +235,15 @@ test("playground controls sit beside the preview and stack on mobile", async ({ 
   }
 });
 
+test("a size that also takes pixels keeps its steps in the controls", async ({ page }) => {
+  await page.goto("/components/drawer-form");
+  const controls = page.getByRole("form", { name: "Playground controls" }).first();
+  const size = controls.getByRole("group", { name: "size", exact: true });
+  await expect(size.getByRole("button")).toHaveCount(5);
+  await size.getByRole("button", { name: "lg", exact: true }).click();
+  await expect(page.locator("main pre").first()).toContainText('size="lg"');
+});
+
 test("layout switches preserve the public prop types", async ({ page }) => {
   for (const [id, vertical, expected] of [
     ["flex", false, "vertical"],

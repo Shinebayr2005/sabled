@@ -13,7 +13,7 @@ export type Control =
   | { name: string; kind: "text"; fallback?: string };
 
 /** `"sm" | "md" | "lg"` → ["sm", "md", "lg"], also beside a plain number; anything else → null. */
-const literalUnion = (type: string): string[] | null => {
+export const literalUnion = (type: string): string[] | null => {
   const parts = type
     .split("|")
     .map((p) => p.trim())

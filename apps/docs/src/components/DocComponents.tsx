@@ -1,6 +1,6 @@
 import { usePath } from "../router";
 import { useClient } from "../useClient";
-import { controlFor } from "./playgroundOptions";
+import { controlFor, literalUnion } from "./playgroundOptions";
 import { PlaygroundControl, PlaygroundToggle } from "./PlaygroundControl";
 import { Button } from "sabled";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
@@ -256,7 +256,7 @@ export const Example = ({ children, code, playground, className = "" }: ExampleP
               /^(size|color|variant|radius|bordered|disabled|compact|striped|orientation|placement|shadow|align|direction|fullWidth|clearable|readOnly|showValueLabel|animated|loop|vertical|gap|wrap|inverted|withBorder|underline)$/.test(
                 p.name,
               ) &&
-              (p.type === "boolean" || /^"[^"]+"( \| "[^"]+")+$/.test(p.type)) &&
+              (p.type === "boolean" || (literalUnion(p.type)?.length ?? 0) > 1) &&
               !new RegExp("\\s" + p.name + "(?:=|\\s|/|>)").test(code),
           )
           .map((row) => controlFor(row, playground))
