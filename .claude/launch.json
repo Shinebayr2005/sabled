@@ -62,6 +62,17 @@
         "dev"
       ],
       "port": 4175
+    },
+    {
+      "name": "example-orders",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "examples/orders",
+        "run",
+        "dev:npm"
+      ],
+      "port": 4176
     }
   ]
 }
