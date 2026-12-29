@@ -14,6 +14,7 @@
   - Messages and notifications in the same corner no longer cover each other.
   - FilterBar's selects can be cleared in the field.
   - DateRangePicker, DateTimePicker, TimePicker, MonthPicker, TreeSelect, Cascader and ColorInput are as tall as the other fields: 40px, not 44px.
+  - Carousel no longer stops a slide early, or pulls back to one it passed, when moves follow each other quickly on a busy page.
   - DrawerForm, FilterBar, SavedViews and DataTable's Retry use quiet buttons next to the main one, and DrawerForm's save error is red.
 
 ## 0.9.50

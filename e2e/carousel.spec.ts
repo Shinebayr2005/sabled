@@ -67,6 +67,83 @@ test("arrows, dots and keys glide to a slide and keep it at rest", async ({ page
   await expect.poll(() => scrollPos(c)).toBeLessThanOrEqual(1);
 });
 
+/** Send the track a scrollend while it is still gliding, as a glide that just ended does. */
+const lateScrollEnd = (c: Locator, andThen?: "jump to 3") =>
+  track(c).evaluate(async (t, then) => {
+    const from = t.scrollLeft;
+    const step = t.querySelector<HTMLElement>("[data-slide]")!.offsetWidth;
+    while (Math.abs(t.scrollLeft - from) < step / 2)
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+    t.dispatchEvent(new Event("scrollend"));
+    if (then) {
+      const third = t.querySelectorAll<HTMLElement>("[data-slide]")[2];
+      const by = third.getBoundingClientRect().left - t.getBoundingClientRect().left;
+      t.scrollTo({ left: t.scrollLeft + by, behavior: "instant" });
+    }
+  }, andThen);
+
+test("the end of an earlier glide doesn't stop the next one on the way", async ({ page }) => {
+  const c = carousel(page, "Landscapes");
+  await c.scrollIntoViewIfNeeded();
+  const count = await c.locator("[data-slide]").count();
+  await track(c).focus();
+  for (const [key, label] of [
+    ["End", `${count} of ${count}`],
+    ["Home", `1 of ${count}`],
+  ]) {
+    await page.keyboard.press(key);
+    await lateScrollEnd(c);
+    await settled(c, label);
+  }
+});
+
+test("a glide the user takes over ends where they leave it", async ({ page }) => {
+  const c = carousel(page, "Landscapes");
+  await c.scrollIntoViewIfNeeded();
+  const count = await c.locator("[data-slide]").count();
+  await track(c).focus();
+  await page.keyboard.press("End");
+  await lateScrollEnd(c, "jump to 3");
+  await settled(c, `3 of ${count}`);
+});
+
+test("a quick scroll over several slides is never pulled back to one it passed", async ({
+  page,
+}) => {
+  const c = carousel(page, "Landscapes");
+  await c.scrollIntoViewIfNeeded();
+  const count = await c.locator("[data-slide]").count();
+  // reach the fourth slide in the moment after React drew the third as current
+  // and before its effects ran, which a busy page makes likely
+  await track(c).evaluate((t) => {
+    const slides = t.querySelectorAll<HTMLElement>("[data-slide]");
+    const show = (i: number) => {
+      const by = slides[i].getBoundingClientRect().left - t.getBoundingClientRect().left;
+      t.scrollTo({ left: t.scrollLeft + by, behavior: "instant" });
+    };
+    const seen = new MutationObserver(() => {
+      if (!slides[2].hasAttribute("data-current")) return;
+      seen.disconnect();
+      show(3);
+      t.dispatchEvent(new Event("scrollend"));
+    });
+    seen.observe(t, { attributes: true, subtree: true, attributeFilter: ["data-current"] });
+    show(2);
+  });
+  await settled(c, `4 of ${count}`);
+  // a pull back would start on the next frames and glide for a while
+  const places = await track(c).evaluate(async (t) => {
+    const seen: number[] = [];
+    for (const from = performance.now(); performance.now() - from < 1000;) {
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+      seen.push(t.scrollLeft);
+    }
+    return Math.max(...seen) - Math.min(...seen);
+  });
+  expect(places).toBeLessThanOrEqual(1);
+  await settled(c, `4 of ${count}`);
+});
+
 test("scrolling the track by hand moves the index and the dots", async ({ page }) => {
   const c = carousel(page, "Landscapes");
   await c.scrollIntoViewIfNeeded();

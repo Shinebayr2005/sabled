@@ -364,6 +364,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
     const seeking = useRef(false);
     const seekMoved = useRef(false);
     const lastAim = useRef<number | null>(null);
+    const seekTo = useRef(0); // the scroll position the seek ends at
     const coasting = useRef(0); // free mode: the momentum frame after a mouse drag
     const settleSoon = useRef<(ms: number) => void>(() => {});
     const paintRef = useLatest(paint);
@@ -391,6 +392,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
         seeking.current = true;
         seekMoved.current = false;
         lastAim.current = i;
+        seekTo.current = to;
         // absolute, so a second call during the glide aims at the same place
         const by = vertical ? { top: to } : { left: to };
         t.scrollTo?.({ ...by, behavior: smooth && !reduce ? "smooth" : "auto" });
@@ -401,11 +403,16 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
     );
 
     // follow the index (unless the change came from the user scrolling)
-    useEffect(() => {
-      if (stacked) return;
-      const settled = fromScroll.current === cur;
+    // The mark is read as the index is drawn: by the time the effect runs the
+    // track may have scrolled on and marked the next one, and this index would
+    // look like a new aim and pull the track back.
+    const rests = useRef(false);
+    useLayoutEffect(() => {
+      rests.current = fromScroll.current === cur;
       fromScroll.current = null;
-      if (settled) return;
+    }, [cur, scrollTo, stacked, k]);
+    useEffect(() => {
+      if (stacked || rests.current) return;
       scrollTo(cur + k);
     }, [cur, scrollTo, stacked, k]);
 
@@ -428,6 +435,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
       if (!t || stacked) return;
       let frame = 0;
       let idle = 0;
+      let stoppedAt = NaN;
       const hasScrollEnd = "onscrollend" in t;
       const measure = () => {
         const els = slideEls();
@@ -458,6 +466,15 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
         // a late scrollend from an earlier scroll must not end a seek that hasn't moved yet
         if (seeking.current && !seekMoved.current) return;
         if (mouseDrag.current?.moved || coasting.current) return; // still moving
+        // short of its aim: an earlier scroll ended, and this one goes on. It is
+        // over once the track stands still (the user may have taken it over).
+        const pos = getPos(t);
+        if (seeking.current && Math.abs(pos - seekTo.current) > 2 && pos !== stoppedAt) {
+          stoppedAt = pos;
+          settleSoon.current(100);
+          return;
+        }
+        stoppedAt = NaN;
         clearTimeout(idle);
         seeking.current = false;
         t.style.scrollSnapType = "";
