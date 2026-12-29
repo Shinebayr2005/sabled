@@ -139,6 +139,7 @@ test("Transfer stacks by container width and preserves selection on resize", asy
 test("mobile Sidebar slides in and out before removal", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 320, height: 800 });
+  await page.clock.install();
   await page.goto("/components/sidebar");
   const toggle = page.locator("main .demo-sidebar-toggle").first();
   const drawer = page.getByRole("dialog");
@@ -158,8 +159,13 @@ test("mobile Sidebar slides in and out before removal", async ({ page }) => {
   await toggle.tap();
   await expect(page.locator("html")).toHaveAttribute("data-slides", "1");
   await expect.poll(() => drawer.evaluate((el) => el.getBoundingClientRect().left)).toBe(0);
+  // Timers stand still while it leaves: a slow machine may draw no frame before
+  // the drawer's exit time is up, and then there is no slide to see.
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
   await page.keyboard.press("Escape");
   await expect(page.locator("html")).toHaveAttribute("data-slides", "2");
+  await expect(drawer).toHaveCount(1);
+  await page.clock.runFor(300);
   await expect(drawer).toHaveCount(0);
   await expect(toggle).toBeFocused();
 });
