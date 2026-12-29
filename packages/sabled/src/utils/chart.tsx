@@ -3,10 +3,19 @@ import React, { useEffect, useState } from "react";
 /** The colour for series `i` (0-based), as a CSS value. Wraps after 8: fold extras into "Other". */
 export const seriesColor = (i: number) => `var(--sb-series-${(i % 8) + 1})`;
 
-/** A colour prop: a series slot (1-8), or any CSS colour. */
+/** A colour prop: a series slot (1-8), a theme colour ("primary", "success"…) or any CSS colour. */
 export type ChartColor = number | string;
+const themeColor = /^(primary|secondary|success|warning|danger|default)$/;
+const themeHue = (name: string) =>
+  name === "default" ? "var(--color-default-500)" : `var(--color-${name})`;
 export const resolveColor = (c: ChartColor | undefined, i: number) =>
-  c === undefined ? seriesColor(i) : typeof c === "number" ? seriesColor(c - 1) : c;
+  c === undefined
+    ? seriesColor(i)
+    : typeof c === "number"
+      ? seriesColor(c - 1)
+      : themeColor.test(c)
+        ? themeHue(c)
+        : c;
 
 /**
  * Where a chart's colours come from:
@@ -21,7 +30,7 @@ export type ChartPalette =
 export function paletteColor(palette: ChartPalette = "categorical", i: number, n = 8): string {
   if (Array.isArray(palette)) return palette.length ? palette[i % palette.length] : seriesColor(i);
   if (palette === "categorical") return seriesColor(i);
-  const hue = palette === "default" ? "var(--color-default-500)" : `var(--color-${palette})`;
+  const hue = themeHue(palette);
   // 100% for the first slice down to 45% for the last, as tints toward white:
   // they stay visible on light and on dark surfaces alike
   const pct = n <= 1 ? 100 : Math.round(100 - (i / (n - 1)) * 55);

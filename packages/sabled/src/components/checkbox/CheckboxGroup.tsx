@@ -26,6 +26,8 @@ export interface CheckboxGroupProps {
   /** Form name shared by every checkbox (one entry per checked box is submitted). */
   name?: string;
   label?: React.ReactNode;
+  /** Names the group for screen readers when it has no visible `label`. */
+  "aria-label"?: string;
   description?: React.ReactNode;
   errorMessage?: React.ReactNode;
   invalid?: boolean;
@@ -60,6 +62,7 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function Ch
     options,
     name,
     label,
+    "aria-label": ariaLabel,
     description,
     errorMessage: errorMessageProp,
     invalid: isInvalidProp = false,
@@ -75,7 +78,7 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function Ch
   },
   ref,
 ) {
-  const field = useFieldError(name, errorMessageProp);
+  const field = useFieldError(name, errorMessageProp, undefined, value);
   const isInvalid = isInvalidProp || !!field.error;
   const errorMessage = field.error ?? errorMessageProp;
   const [current, setCurrent] = useControllable(value, defaultValue, (next: string[]) => {
@@ -104,6 +107,7 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function Ch
       <div
         ref={ref}
         role="group"
+        aria-label={label ? undefined : ariaLabel}
         aria-labelledby={label ? labelId : undefined}
         aria-describedby={describedBy}
         className={merge("sb flex flex-col gap-1", className, classNames?.base)}

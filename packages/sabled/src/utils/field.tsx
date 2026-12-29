@@ -13,6 +13,8 @@ export type FieldRadius = "none" | "sm" | "md" | "lg" | "full";
 /** Props every sabled field shares. */
 export interface FieldBaseProps {
   label?: React.ReactNode;
+  /** Names the field for screen readers when it has no visible `label`. */
+  "aria-label"?: string;
   description?: React.ReactNode;
   /** Shown instead of the description when `invalid` (or when a surrounding Form reports an error). */
   errorMessage?: React.ReactNode;

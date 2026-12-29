@@ -50,6 +50,7 @@ export function SavedViews({
           <Input fullWidth label={label} value={name} onValueChange={setName} />
         </div>
         <Button
+          variant="flat"
           disabled={!key || Object.prototype.hasOwnProperty.call(views, key)}
           onClick={() => {
             onChange({ ...views, [key]: current });

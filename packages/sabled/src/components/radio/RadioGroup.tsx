@@ -48,6 +48,8 @@ export interface RadioGroupProps {
   invalid?: boolean;
   required?: boolean;
   label?: React.ReactNode;
+  /** Names the group for screen readers when it has no visible `label`. */
+  "aria-label"?: string;
   description?: React.ReactNode;
   errorMessage?: React.ReactNode;
   className?: string;
@@ -71,6 +73,7 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGro
     invalid: isInvalidProp = false,
     required: isRequired = false,
     label,
+    "aria-label": ariaLabel,
     description,
     errorMessage: errorMessageProp,
     className = "",
@@ -80,7 +83,7 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGro
   ref,
 ) {
   const disabled = disabledProp;
-  const field = useFieldError(name, errorMessageProp);
+  const field = useFieldError(name, errorMessageProp, undefined, value);
   const isInvalid = isInvalidProp || !!field.error;
   const errorMessage = field.error ?? errorMessageProp;
   const [internalValue, setInternalValue] = useState(defaultValue || "");
@@ -187,6 +190,7 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGro
           )}
           style={styles?.wrapper}
           role="radiogroup"
+          aria-label={label ? undefined : ariaLabel}
           aria-labelledby={label ? `${groupName}-label` : undefined}
           aria-required={isRequired || undefined}
           aria-invalid={isInvalid || undefined}

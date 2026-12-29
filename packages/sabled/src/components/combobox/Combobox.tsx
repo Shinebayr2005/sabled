@@ -29,6 +29,7 @@ import {
   type ListOptionInput,
 } from "../../utils/listbox";
 import { t, useWords } from "../../utils/locale";
+import { pointedAtByForm } from "../../utils/validity";
 
 export type { ListOption as ComboboxOption } from "../../utils/listbox";
 
@@ -135,7 +136,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
     const auto = useId();
     const id = idProp ?? auto;
     const listId = `${id}-list`;
-    const field = useFieldError(name, errorMessage);
+    const field = useFieldError(name, errorMessage, undefined, value);
     const invalid = invalidProp || !!field.error;
 
     // Re-sync the text when the value changes from outside while closed.
@@ -269,7 +270,7 @@ const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
             onFocus={(e) => {
               onFocus?.(e);
               setFocused(true);
-              if (openOnFocus && !readOnly) {
+              if (openOnFocus && !readOnly && !pointedAtByForm()) {
                 setQuiet(true);
                 setOpen(true);
               }

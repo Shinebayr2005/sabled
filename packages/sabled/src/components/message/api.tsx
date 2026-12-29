@@ -114,6 +114,16 @@ const getContainer = (position: string) => {
     `;
 
     document.body.appendChild(container);
+
+    // notifications in the same corner make room for the messages (see Notification)
+    if (typeof ResizeObserver !== "undefined")
+      new ResizeObserver(([entry]) => {
+        const height = entry.contentRect.height;
+        document.documentElement.style.setProperty(
+          `--sb-message-${position}`,
+          `${height && height + 8}px`,
+        );
+      }).observe(container);
   }
 
   return container;

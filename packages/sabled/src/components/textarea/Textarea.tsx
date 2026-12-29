@@ -102,7 +102,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     // inside a <Form>, the form can mark this field invalid by its name
     const innerRef = useRef<HTMLTextAreaElement>(null);
     const native = useNativeInvalid(innerRef);
-    const field = useFieldError(props.name, errorMessageProp, native);
+    const field = useFieldError(props.name, errorMessageProp, native, value);
     useImperativeHandle(ref, () => innerRef.current as HTMLTextAreaElement);
     const isInvalid = isInvalidProp || !!field.error;
     const errorMessage = field.error ?? errorMessageProp;

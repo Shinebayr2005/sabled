@@ -61,7 +61,7 @@ const ColorInput = forwardRef<HTMLDivElement, ColorInputProps>(
     const open = openProp ?? innerOpen;
     const root = useRef<HTMLDivElement>(null);
     useImperativeHandle(ref, () => root.current!, []);
-    const form = useFieldError(name, field.errorMessage);
+    const form = useFieldError(name, field.errorMessage, undefined, value);
     return (
       <div
         ref={root}

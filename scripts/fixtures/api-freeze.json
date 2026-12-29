@@ -139,7 +139,20 @@
       "Upload.directory",
       "Upload.pastable",
       "Upload.capture",
-      "Badge.processing"
+      "Badge.processing",
+      "Table.selectOnRowClick",
+      "DataTable.selectOnRowClick",
+      "DatePicker.aria-label",
+      "DateRangePicker.aria-label",
+      "DateTimePicker.aria-label",
+      "TimePicker.aria-label",
+      "MonthPicker.aria-label",
+      "YearPicker.aria-label",
+      "Cascader.aria-label",
+      "TreeSelect.aria-label",
+      "ColorInput.aria-label",
+      "CheckboxGroup.aria-label",
+      "RadioGroup.aria-label"
     ],
     "widened": {
       "Drawer.size": "\"sm\" | \"md\" | \"lg\" | \"full\" | \"xl\"",
@@ -158,7 +171,7 @@
       "Tabs.variant": "\"light\" | \"outlined\" | \"solid\" | \"underlined\""
     }
   },
-  "sha256": "56d22e8f9d6b50b45fb43caa7cb7f1851ba0fa8471bf644dbe7332a3a1fc94af",
+  "sha256": "ac48ecd52de74c6b0c4fda7a1ad348dc2a51f6155a004b4210d033a78e2e9828",
   "entrypoints": {
     "name": "sabled",
     "main": "dist/index.cjs.js",

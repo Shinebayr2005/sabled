@@ -87,7 +87,7 @@ const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
     };
     const root = useRef<HTMLDivElement>(null);
     useImperativeHandle(ref, () => root.current!, []);
-    const form = useFieldError(name, field.errorMessage);
+    const form = useFieldError(name, field.errorMessage, undefined, value);
     const t = parseTime(val);
     const lo = parseTime(minTime);
     const hi = parseTime(maxTime);

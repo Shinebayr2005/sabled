@@ -224,5 +224,11 @@ export function revealInvalid(root: ParentNode) {
   // a group (radio, checkbox) isn't focusable itself: focus its first control
   const control = "input,select,textarea,button,[tabindex]";
   const target = el.matches(control) ? el : el.querySelector<HTMLElement>(control);
+  pointing = true;
   target?.focus();
+  pointing = false;
 }
+
+let pointing = false;
+/** True while a form focuses its first invalid field: a list that opened now would cover the message. */
+export const pointedAtByForm = () => pointing;

@@ -20,6 +20,8 @@ export interface FormProps extends Omit<
    * Called with the values once everything is valid. Return a promise to show
    * submit buttons as loading until it settles. Further submits are ignored
    * until then; a rejected promise unlocks the form for a retry.
+   * Return `{ errors: { email: "Already taken" } }` to show the server's answer
+   * under the fields, like `validationErrors`.
    */
   onSubmit?: (values: FormValues, event: React.FormEvent<HTMLFormElement>) => unknown;
   /** Your own checks, after the built-in ones (`required`, `type="email"`, `pattern`…). */
@@ -37,6 +39,14 @@ const valuesOf = (form: HTMLFormElement): FormValues => {
     else out[k] = prev === undefined ? v : [prev, v];
   });
   return out;
+};
+
+/** The messages in what onSubmit returned; anything else it returns is not ours. */
+const returnedErrors = (result: unknown): FormErrors | undefined => {
+  const errors = (result as { errors?: unknown } | null | undefined)?.errors;
+  if (!errors || typeof errors !== "object" || Array.isArray(errors)) return;
+  const own = Object.entries(errors).filter(([, text]) => text && typeof text === "string");
+  return own.length ? Object.fromEntries(own) : undefined;
 };
 
 const firstError = (errors: FormErrors) => Object.values(errors).some(Boolean);
@@ -130,15 +140,22 @@ const Form = forwardRef<HTMLFormElement, FormProps>(
           focusFirstInvalid();
           return;
         }
-        const result = onSubmit?.(values, e);
+        let result = onSubmit?.(values, e);
         if (result && typeof (result as Promise<unknown>).then === "function") {
           setSubmitting(true);
           try {
-            await result;
+            result = await result;
           } catch {
             // Like confirm(): a failed save unlocks the form for a retry. The
             // promise is yours, so show the error from onSubmit itself.
+            return;
           }
+        }
+        const refused = returnedErrors(result);
+        if (refused && formRef.current === form) {
+          setErrors(refused);
+          setBuiltIn(new Set());
+          focusFirstInvalid();
         }
       } finally {
         if (pending.current === attempt) {

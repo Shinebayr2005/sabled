@@ -1,5 +1,21 @@
 # sabled
 
+## 0.9.51
+
+### Patch Changes
+
+- Fixes from building an order-management app on sabled from npm (it is in `examples/orders`).
+
+  - Table: `selectOnRowClick={false}` lets a click open the row (`onRowAction`) while its checkbox selects it. On a table wider than the screen, the empty message, the error and a row's details stay in view.
+  - Form: `onSubmit` can return `{ errors: { email: "Already taken" } }` to show the server's answer under the fields. An error also goes away when the app itself fills the field in. Pointing at an empty Combobox no longer opens its list.
+  - Every date and time picker, Cascader, TreeSelect, ColorInput, CheckboxGroup and RadioGroup take `aria-label`; it used to be dropped.
+  - DataTable keeps its rows, dimmed, while the next ones load. It used to shrink to one line and jump.
+  - DonutChart and BarList take theme colour names such as `color="success"`. They used to draw nothing.
+  - Messages and notifications in the same corner no longer cover each other.
+  - FilterBar's selects can be cleared in the field.
+  - DateRangePicker, DateTimePicker, TimePicker, MonthPicker, TreeSelect, Cascader and ColorInput are as tall as the other fields: 40px, not 44px.
+  - DrawerForm, FilterBar, SavedViews and DataTable's Retry use quiet buttons next to the main one, and DrawerForm's save error is red.
+
 ## 0.9.50
 
 ### Patch Changes

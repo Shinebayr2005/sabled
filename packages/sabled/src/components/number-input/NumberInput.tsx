@@ -146,7 +146,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
     ref,
   ) => {
     useWords();
-    const field = useFieldError(name, errorMessageProp);
+    const field = useFieldError(name, errorMessageProp, undefined, value);
     const isInvalid = isInvalidProp || !!field.error;
     const errorMessage = field.error ?? errorMessageProp;
     const [raw, setCurrent] = useControllable<number | null>(value, defaultValue, onValueChange);

@@ -7,6 +7,7 @@ import { cx, merge } from "../../utils/cx";
 import {
   ChartTable,
   paletteColor,
+  resolveColor,
   useDrawIn,
   type ChartColor,
   type ChartPalette,
@@ -120,11 +121,7 @@ const DonutChart = forwardRef<HTMLDivElement, DonutChartProps>(
     const shown = data.filter((d) => d.value > 0).length;
     const gap = shown > 1 ? 2 : 0; // 2px surface gap between slices
     const colour = (d: DonutSlice, i: number) =>
-      d.color === undefined
-        ? paletteColor(palette, i, data.length)
-        : typeof d.color === "number"
-          ? paletteColor("categorical", d.color - 1)
-          : d.color;
+      d.color === undefined ? paletteColor(palette, i, data.length) : resolveColor(d.color, i);
     let acc = 0;
     const pct = (v: number) => (total ? `${Math.round((v / total) * 1000) / 10}%` : "0%");
     const a = active !== null ? data[active] : null;

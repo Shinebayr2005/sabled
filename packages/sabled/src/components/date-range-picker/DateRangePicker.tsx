@@ -155,7 +155,7 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
     const [hover, setHover] = useState<Date | null>(null);
     const root = useRef<HTMLDivElement>(null);
     useImperativeHandle(ref, () => root.current!, []);
-    const form = useFieldError(name, field.errorMessage);
+    const form = useFieldError(name, field.errorMessage, undefined, value);
     const setOpen = (o: boolean) => {
       setInnerOpen(o);
       onOpenChange?.(o);
@@ -241,7 +241,7 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
                         setOpen(false);
                       }}
                       className={merge(
-                        "sb w-full rounded-md px-2.5 py-1.5 text-start text-sm text-default-700 hover:bg-default-100 hover:text-foreground",
+                        "sb sb-press w-full rounded-md px-2.5 py-1.5 text-start text-sm text-default-700 hover:bg-default-100 hover:text-foreground",
                         classNames?.preset,
                       )}
                       style={styles?.preset}

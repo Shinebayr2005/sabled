@@ -66,7 +66,13 @@ export function FilterBar({
                 label={f.label}
                 options={f.options}
                 value={String(x ?? "")}
-                onChange={(s) => update({ ...v, [f.key]: String(s) })}
+                clearable
+                onChange={(s) => {
+                  const next = { ...v };
+                  if (s === "") delete next[f.key];
+                  else next[f.key] = String(s);
+                  update(next);
+                }}
               />
             );
           if (f.type === "dates") {
@@ -116,7 +122,9 @@ export function FilterBar({
       style={styles?.base}
     >
       {mobile ? (
-        <Button onClick={() => setDraft({ ...value })}>{text.filters}</Button>
+        <Button variant="outlined" onClick={() => setDraft({ ...value })}>
+          {text.filters}
+        </Button>
       ) : (
         controls(value, onChange)
       )}
@@ -129,7 +137,9 @@ export function FilterBar({
       >
         <div style={{ marginBottom: 16 }}>{controls(draft ?? value, setDraft)}</div>
         <div className={cx("sb-business-row", classNames?.filters)} style={styles?.filters}>
-          <Button onClick={() => setDraft(null)}>{text.cancel}</Button>
+          <Button variant="flat" onClick={() => setDraft(null)}>
+            {text.cancel}
+          </Button>
           <Button
             color="primary"
             onClick={() => {

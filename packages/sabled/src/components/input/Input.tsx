@@ -100,7 +100,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     // inside a <Form>, the form can mark this field invalid by its name
     const inputRef = useRef<HTMLInputElement>(null);
     const native = useNativeInvalid(inputRef);
-    const field = useFieldError(props.name, errorMessageProp, native);
+    const field = useFieldError(props.name, errorMessageProp, native, value);
     const isInvalid = isInvalidProp || !!field.error;
     const errorMessage = field.error ?? errorMessageProp;
     const startRef = useRef<HTMLDivElement>(null);

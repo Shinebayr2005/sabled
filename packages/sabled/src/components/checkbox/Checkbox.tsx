@@ -79,7 +79,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     const size = sizeOwn ?? group?.size ?? "md";
     // on its own inside a <Form> (e.g. "I accept the terms"), it shows its own error
     const innerRef = useRef<HTMLInputElement>(null);
-    const field = useFieldError(group ? undefined : name, errorText);
+    const field = useFieldError(group ? undefined : name, errorText, undefined, checked);
     const error = isInvalid || !!group?.isInvalid || !!field.error;
     const disabled = isDisabled || !!group?.isDisabled;
     useImperativeHandle(ref, () => innerRef.current as HTMLInputElement);

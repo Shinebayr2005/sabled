@@ -210,12 +210,16 @@ const FormDocs = () => (
           mn={
             <>
               Серверийн хариуг <code>validationErrors</code>-д хийнэ. Мессеж бүр тухайн талбар
-              засагдах хүртэл доор нь харагдана; шинэ объект бүгдийг дахин харуулна.
+              засагдах хүртэл доор нь харагдана; шинэ объект бүгдийг дахин харуулна. State хэрэггүй
+              бол <code>onSubmit</code>-аас <code>{'{ errors: { username: "…" } }'}</code> буцаахад
+              мөн адил ажиллана.
             </>
           }
         >
           Put the server's answer in <code>validationErrors</code>. Each message shows under its
-          field until that field is edited; a new object shows them all again.
+          field until that field is edited; a new object shows them all again. Without state of your
+          own, return <code>{'{ errors: { username: "…" } }'}</code> from <code>onSubmit</code> for
+          the same result.
         </Tx>
       </p>
       <Example

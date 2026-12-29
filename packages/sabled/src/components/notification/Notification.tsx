@@ -349,7 +349,14 @@ function Viewport() {
       {placements.map((p) => (
         <div
           key={p}
-          className={cx("pointer-events-none fixed z-[1070] flex gap-2", stackPosition[p])}
+          className={cx(
+            "pointer-events-none fixed z-[1070] flex gap-2 motion-safe:transition-transform motion-safe:duration-200",
+            stackPosition[p],
+          )}
+          // clear of the messages in the same corner
+          style={{
+            transform: `translateY(calc(${p.startsWith("top") ? 1 : -1} * var(--sb-message-${p}, 0px)))`,
+          }}
         >
           {all
             .filter((i) => i.placement === p)

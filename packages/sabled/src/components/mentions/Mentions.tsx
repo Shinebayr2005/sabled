@@ -119,7 +119,7 @@ const Mentions = forwardRef<HTMLTextAreaElement, MentionsProps>(
     const auto = useId();
     const id = idProp ?? auto;
     const listId = `${id}-list`;
-    const field = useFieldError(name, errorMessage);
+    const field = useFieldError(name, errorMessage, undefined, value);
     const invalid = invalidProp || !!field.error;
 
     const shown = useMemo(() => {

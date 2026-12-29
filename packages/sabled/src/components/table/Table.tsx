@@ -91,8 +91,13 @@ export interface TableProps<T> {
   onSelectionChange?: (keys: string[]) => void;
   /** Rows that can't be selected. */
   disabledKeys?: string[];
-  /** Called when a row is clicked (when rows aren't selectable) or Enter is pressed on it. */
+  /**
+   * Called when Enter is pressed on a row, or it is clicked: in a table whose rows
+   * can be selected, a click selects unless `selectOnRowClick` is false.
+   */
   onRowAction?: (key: string, row: T) => void;
+  /** Whether a click anywhere on a row selects it. `false` leaves that to the checkbox. */
+  selectOnRowClick?: boolean;
   /** Details shown under a row. Each row gets a button that opens and closes them. */
   expandedRowRender?: (row: T, index: number) => React.ReactNode;
   /** Which rows have details (all of them by default). */
@@ -198,6 +203,36 @@ const Chevron = ({ open }: { open: boolean }) => (
   </svg>
 );
 
+/**
+ * Keeps what spans the whole table (details, "No data") within the part of it
+ * that shows, also when the columns scroll sideways: `ref` is a sticky box.
+ */
+const useFitToView = (ref: React.RefObject<HTMLElement | null>, mounted = true) =>
+  useIsomorphicLayoutEffect(() => {
+    const el = ref.current;
+    const view = el?.closest<HTMLElement>("[data-table-view]");
+    if (!el || !view || typeof ResizeObserver === "undefined") return;
+    const cell = getComputedStyle(el.parentElement!);
+    const start = parseFloat(cell.paddingInlineStart) || 0;
+    const end = parseFloat(cell.paddingInlineEnd) || 0;
+    el.style.insetInlineStart = `${start}px`;
+    const ro = new ResizeObserver(([entry]) => {
+      el.style.maxWidth = `${entry.contentRect.width - start - end}px`;
+    });
+    ro.observe(view);
+    return () => ro.disconnect();
+  }, [ref, mounted]);
+
+function InView({ children }: { children: React.ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  useFitToView(box);
+  return (
+    <div ref={box} className="sticky">
+      {children}
+    </div>
+  );
+}
+
 /** Matches the transition of `.sb-table-details`. */
 const DETAILS_MS = 200;
 
@@ -236,14 +271,19 @@ function DetailsRow({
     el.dataset.state = "open";
     // only when the line appears
   }, [mounted]);
+  // after it: reading styles first would show one frame at full height
+  useFitToView(panel, mounted);
   if (!mounted) return null;
   return (
     <tr id={id} inert={inert(state === "closed")}>
       <td colSpan={colSpan} className="p-0">
-        <div ref={panel} className="sb-table-details" data-state={state}>
+        <div ref={panel} className="sb-table-details sticky" data-state={state}>
           <div className="min-h-0 overflow-hidden">
             <div
-              className={merge(cx("bg-default-50 text-foreground", cellPad), className)}
+              className={merge(
+                cx("overflow-x-auto bg-default-50 text-foreground", cellPad),
+                className,
+              )}
               style={style}
             >
               {render()}
@@ -272,6 +312,7 @@ interface TableRowProps<T> {
   disabled: boolean;
   interactive: boolean;
   actionable: boolean;
+  clickSelects: boolean;
   groupName: string;
   columns: TableColumn<T>[];
   cellStyles: React.CSSProperties[];
@@ -307,6 +348,7 @@ const TableRow = memo(function TableRow<T>({
   disabled,
   interactive,
   actionable,
+  clickSelects,
   groupName,
   columns,
   cellStyles,
@@ -334,7 +376,7 @@ const TableRow = memo(function TableRow<T>({
         // clicks on the row's own controls (links, buttons) do their own thing
         const t = e.target as HTMLElement;
         if (t.closest("a, button, input, select, textarea, [role=button]")) return;
-        if (selectionMode !== "none") onToggle(rowKey);
+        if (clickSelects) onToggle(rowKey);
         else onAction(rowKey, row);
       }}
       onKeyDown={(e) => {
@@ -442,6 +484,7 @@ function Table<T extends object>({
   onSelectionChange,
   disabledKeys = NONE,
   onRowAction,
+  selectOnRowClick = true,
   expandedRowRender,
   rowExpandable,
   expandedKeys,
@@ -516,6 +559,7 @@ function Table<T extends object>({
   }, [data, sort, manualSort, columns]);
 
   const selectable = selectionMode !== "none";
+  const clickSelects = selectable && selectOnRowClick;
   // A virtual table renders as it scrolls, so it keeps these between renders. Others
   // work them out anew each time, also for data that was changed in place.
   const fresh = virtual ? null : {};
@@ -630,6 +674,7 @@ function Table<T extends object>({
     >
       <div
         ref={scrollRef}
+        data-table-view=""
         role={scrolls ? "region" : undefined}
         aria-label={scrolls ? (ariaLabel ?? t("Table")) : undefined}
         tabIndex={scrolls ? 0 : undefined}
@@ -768,36 +813,41 @@ function Table<T extends object>({
                   className={merge("px-4 py-10 text-center", classNames?.empty)}
                   style={styles?.empty}
                 >
-                  {isLoading ? (
-                    <span role="status" className="inline-flex items-center gap-2 text-default-500">
-                      <svg
-                        viewBox="0 0 16 16"
-                        width="16"
-                        height="16"
-                        fill="none"
-                        aria-hidden
-                        className="animate-spin"
+                  <InView>
+                    {isLoading ? (
+                      <span
+                        role="status"
+                        className="inline-flex items-center gap-2 text-default-500"
                       >
-                        <circle
-                          cx="8"
-                          cy="8"
-                          r="6"
-                          stroke="currentColor"
-                          strokeOpacity=".25"
-                          strokeWidth="2"
-                        />
-                        <path
-                          d="M14 8a6 6 0 0 0-6-6"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                      {t("Loading…")}
-                    </span>
-                  ) : (
-                    <span className="text-default-500">{emptyContent}</span>
-                  )}
+                        <svg
+                          viewBox="0 0 16 16"
+                          width="16"
+                          height="16"
+                          fill="none"
+                          aria-hidden
+                          className="animate-spin"
+                        >
+                          <circle
+                            cx="8"
+                            cy="8"
+                            r="6"
+                            stroke="currentColor"
+                            strokeOpacity=".25"
+                            strokeWidth="2"
+                          />
+                          <path
+                            d="M14 8a6 6 0 0 0-6-6"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                          />
+                        </svg>
+                        {t("Loading…")}
+                      </span>
+                    ) : (
+                      <span className="text-default-500">{emptyContent}</span>
+                    )}
+                  </InView>
                 </td>
               </tr>
             ) : (
@@ -818,8 +868,9 @@ function Table<T extends object>({
                     selectionMode={selectionMode}
                     selected={selectedSet.has(key)}
                     disabled={isDisabled}
-                    interactive={(selectable && !isDisabled) || !!onRowAction}
+                    interactive={(clickSelects && !isDisabled) || !!onRowAction}
                     actionable={!!onRowAction}
+                    clickSelects={clickSelects}
                     groupName={groupName}
                     columns={columns}
                     cellStyles={cellStyles}

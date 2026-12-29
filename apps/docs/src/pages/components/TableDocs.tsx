@@ -373,13 +373,17 @@ const TableDocs = () => (
             <>
               Мөр дээр дарахад сонгогдоно/болиулна (нүдэн доторх холбоос, товч ажилласаар). Гарчгийн
               checkbox сонгож болох бүх мөрийг сонгох ба зарим нь л сонгогдсон үед зураас харуулна.
-              Мөрийг нээхийн тулд оронд нь <code>onRowAction</code> ашигла.
+              Мөрийг нээхийн тулд оронд нь <code>onRowAction</code> ашигла; сонгох, нээх хоёр
+              хоёулаа хэрэгтэй бол <code>{"selectOnRowClick={false}"}</code> нэмнэ. Тэгвэл зөвхөн
+              checkbox сонгоно.
             </>
           }
         >
           Clicking a row toggles it (links and buttons inside cells keep working). The header
           checkbox selects every row that can be selected, and shows a dash when only some are. Use{" "}
-          <code>onRowAction</code> instead to open a row.
+          <code>onRowAction</code> instead to open a row. To have both, add{" "}
+          <code>{"selectOnRowClick={false}"}</code>: a click opens the row and only the checkbox
+          selects it.
         </Tx>
       </p>
     </Section>

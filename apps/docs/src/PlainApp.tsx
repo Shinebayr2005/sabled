@@ -1,4 +1,5 @@
 import Reliability from "./Reliability";
+import RealApp from "./RealApp";
 import Stress from "./Stress";
 import { useState } from "react";
 import {
@@ -57,6 +58,7 @@ export default function PlainApp() {
   }
   const stress = new URLSearchParams(location.search).get("stress");
   if (stress !== null) return <Stress view={stress} />;
+  if (new URLSearchParams(location.search).has("realapp")) return <RealApp />;
   if (new URLSearchParams(location.search).has("reliability")) return <Reliability />;
   if (new URLSearchParams(location.search).has("orders")) {
     return (

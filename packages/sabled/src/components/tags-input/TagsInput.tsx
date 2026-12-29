@@ -85,7 +85,7 @@ const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
     useImperativeHandle(ref, () => input.current!, []);
     const auto = useId();
     const id = idProp ?? auto;
-    const field = useFieldError(name, errorMessage);
+    const field = useFieldError(name, errorMessage, undefined, value);
     const invalid = invalidProp || !!field.error || !!reason;
     const tagAction =
       "sb sb-press sb-press-sm inline-flex shrink-0 size-6 pointer-coarse:size-8! items-center justify-center rounded text-default-600 hover:bg-default-100 hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus";

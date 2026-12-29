@@ -167,14 +167,17 @@ export default function DataTable<T extends object>({
     return () => controller.abort();
   }, [request]);
   const current = result?.request === request ? result.data : undefined;
+  // until the answer is there, the last one stays (dimmed) instead of an empty table
+  const rows = (current ?? result?.data)?.rows;
   const pages = Math.ceil((result?.data?.total ?? 0) / size);
   return (
     <div className="sb-data-table">
       <PageSearch label={searchLabel} filter={filter} debounceMs={debounceMs} apply={applySearch} />
       {renderColumnControls?.(layout, update)}
-      {current &&
+      {current !== null &&
+        rows &&
         renderPageActions?.(
-          current.rows,
+          rows,
           shown.map((column) => column.key),
         )}
       {selected.length > 0 && renderBulkActions?.(selected, () => select([]))}
@@ -183,7 +186,7 @@ export default function DataTable<T extends object>({
         columns={shown}
         selectedKeys={selected}
         onSelectionChange={select}
-        data={current?.rows ?? []}
+        data={(current === null ? undefined : rows) ?? []}
         loading={current === undefined}
         manualSort
         sortDescriptor={sort}
@@ -195,7 +198,7 @@ export default function DataTable<T extends object>({
           current === null ? (
             <span role="alert">
               {errorLabel}{" "}
-              <Button size="sm" onClick={() => retry((n) => n + 1)}>
+              <Button variant="flat" size="sm" onClick={() => retry((n) => n + 1)}>
                 {retryLabel}
               </Button>
             </span>

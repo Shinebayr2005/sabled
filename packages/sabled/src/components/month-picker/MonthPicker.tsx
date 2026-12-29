@@ -220,7 +220,7 @@ function makePicker(mode: "month" | "year") {
       };
       const root = useRef<HTMLDivElement>(null);
       useImperativeHandle(ref, () => root.current!, []);
-      const form = useFieldError(name, field.errorMessage);
+      const form = useFieldError(name, field.errorMessage, undefined, value);
       const commit = (d: Date | null) => {
         form.clear();
         setVal(d);

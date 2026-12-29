@@ -96,7 +96,7 @@ const PinInput = forwardRef<HTMLDivElement, PinInputProps>(
   ) => {
     useWords();
     const [val, setVal] = useControllable(value, defaultValue, onValueChange);
-    const field = useFieldError(name, errorMessage);
+    const field = useFieldError(name, errorMessage, undefined, value);
     const invalid = invalidProp || !!field.error;
     const inputs = useRef<(HTMLInputElement | null)[]>([]);
     const root = useRef<HTMLDivElement>(null);

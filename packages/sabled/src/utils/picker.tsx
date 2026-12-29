@@ -66,6 +66,7 @@ export function PickerField({
   panelLabel,
   clearLabel = t("Clear"),
   label,
+  "aria-label": ariaLabel,
   description,
   errorMessage,
   invalid = false,
@@ -152,6 +153,7 @@ export function PickerField({
           id={id}
           type="button"
           role="combobox"
+          aria-label={ariaLabel}
           aria-haspopup={popup}
           aria-expanded={open}
           aria-controls={open ? panelId : undefined}
@@ -167,7 +169,7 @@ export function PickerField({
             }
           }}
           className={merge(
-            "sb flex h-full min-h-[inherit] w-full min-w-0 items-center gap-2 bg-transparent ps-3 pe-16 text-start outline-none disabled:cursor-not-allowed",
+            "sb flex w-full self-stretch min-w-0 items-center gap-2 bg-transparent ps-3 pe-16 text-start outline-none disabled:cursor-not-allowed",
             classNames?.trigger,
           )}
           style={styles?.trigger}
@@ -213,7 +215,7 @@ export function PickerField({
         ref={panel}
         id={panelId}
         role={popup === "dialog" ? "dialog" : undefined}
-        aria-label={panelLabel ?? (typeof label === "string" ? label : undefined)}
+        aria-label={panelLabel ?? (typeof label === "string" ? label : ariaLabel)}
         tabIndex={-1}
         open={open}
         anchor={box}

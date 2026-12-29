@@ -95,9 +95,13 @@ export function DrawerForm({
         >
           {children}
         </fieldset>
-        {failed && <span role="alert">{text.error}</span>}
+        {failed && (
+          <span role="alert" className="text-sm text-danger-600">
+            {text.error}
+          </span>
+        )}
         <div className={cx("sb-business-row", classNames?.actions)} style={styles?.actions}>
-          <Button type="button" disabled={busy} onClick={() => void cancel()}>
+          <Button type="button" variant="flat" disabled={busy} onClick={() => void cancel()}>
             {text.cancel}
           </Button>
           <Button type="submit" color="primary" loading={busy}>

@@ -1749,6 +1749,12 @@
       "description": ""
     },
     {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Names the field for screen readers when it has no visible `label`."
+    },
+    {
       "name": "changeOnSelect",
       "type": "boolean",
       "default": "false",
@@ -3190,6 +3196,12 @@
   ],
   "CheckboxGroup": [
     {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Names the group for screen readers when it has no visible `label`."
+    },
+    {
       "name": "children",
       "type": "ReactNode",
       "required": false,
@@ -3872,6 +3884,12 @@
       "default": "false",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Names the field for screen readers when it has no visible `label`."
     },
     {
       "name": "className",
@@ -4974,7 +4992,7 @@
       "name": "onRowAction",
       "type": "(key: string, row: T) => void",
       "required": false,
-      "description": "Called when a row is clicked (when rows aren't selectable) or Enter is pressed on it."
+      "description": "Called when Enter is pressed on a row, or it is clicked: in a table whose rows\ncan be selected, a click selects unless `selectOnRowClick` is false."
     },
     {
       "name": "onSelectionChange",
@@ -5062,6 +5080,12 @@
       "type": "\"single\" | \"multiple\" | \"none\"",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "selectOnRowClick",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether a click anywhere on a row selects it. `false` leaves that to the checkbox."
     },
     {
       "name": "showHeader",
@@ -5220,6 +5244,12 @@
     }
   ],
   "DatePicker": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Names the field for screen readers when it has no visible `label`."
+    },
     {
       "name": "className",
       "type": "string",
@@ -5406,6 +5436,12 @@
     }
   ],
   "DateRangePicker": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Names the field for screen readers when it has no visible `label`."
+    },
     {
       "name": "className",
       "type": "string",
@@ -5598,6 +5634,12 @@
     }
   ],
   "DateTimePicker": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Names the field for screen readers when it has no visible `label`."
+    },
     {
       "name": "className",
       "type": "string",
@@ -7173,7 +7215,7 @@
       "name": "onSubmit",
       "type": "(values: FormValues, event: FormEvent<HTMLFormElement>) => unknown",
       "required": false,
-      "description": "Called with the values once everything is valid. Return a promise to show\nsubmit buttons as loading until it settles. Further submits are ignored\nuntil then; a rejected promise unlocks the form for a retry."
+      "description": "Called with the values once everything is valid. Return a promise to show\nsubmit buttons as loading until it settles. Further submits are ignored\nuntil then; a rejected promise unlocks the form for a retry.\nReturn `{ errors: { email: \"Already taken\" } }` to show the server's answer\nunder the fields, like `validationErrors`."
     },
     {
       "name": "validate",
@@ -8815,6 +8857,12 @@
   ],
   "MonthPicker": [
     {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Names the field for screen readers when it has no visible `label`."
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false,
@@ -8978,6 +9026,12 @@
     }
   ],
   "YearPicker": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Names the field for screen readers when it has no visible `label`."
+    },
     {
       "name": "className",
       "type": "string",
@@ -10517,6 +10571,12 @@
     }
   ],
   "RadioGroup": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Names the group for screen readers when it has no visible `label`."
+    },
     {
       "name": "className",
       "type": "string",
@@ -13225,7 +13285,7 @@
       "name": "onRowAction",
       "type": "(key: string, row: T) => void",
       "required": false,
-      "description": "Called when a row is clicked (when rows aren't selectable) or Enter is pressed on it."
+      "description": "Called when Enter is pressed on a row, or it is clicked: in a table whose rows\ncan be selected, a click selects unless `selectOnRowClick` is false."
     },
     {
       "name": "onSelectionChange",
@@ -13276,6 +13336,13 @@
       "default": "\"none\"",
       "required": false,
       "description": ""
+    },
+    {
+      "name": "selectOnRowClick",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "Whether a click anywhere on a row selects it. `false` leaves that to the checkbox."
     },
     {
       "name": "showHeader",
@@ -14048,6 +14115,12 @@
     }
   ],
   "TimePicker": [
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Names the field for screen readers when it has no visible `label`."
+    },
     {
       "name": "className",
       "type": "string",
@@ -14907,6 +14980,12 @@
       "type": "TreeNode[]",
       "required": true,
       "description": ""
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Names the field for screen readers when it has no visible `label`."
     },
     {
       "name": "className",

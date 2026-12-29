@@ -112,7 +112,7 @@ const Cascader = forwardRef<HTMLDivElement, CascaderProps>(
     const root = useRef<HTMLDivElement>(null);
     const cols = useRef<HTMLDivElement>(null);
     useImperativeHandle(ref, () => root.current!, []);
-    const form = useFieldError(name, field.errorMessage);
+    const form = useFieldError(name, field.errorMessage, undefined, value);
 
     const setOpen = (o: boolean) => {
       if (o) setPath(val);

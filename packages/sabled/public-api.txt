@@ -369,6 +369,7 @@ Carousel.pagination?: "none" | "progress" | "dots" | "dynamic" | "fraction"
 Carousel.slidesPerView?: number | "auto" = "1"
 Carousel.styles?: Partial<Record<CarouselSlot, CSSProperties>>
 Carousel.thumbnails?: ReactNode[]
+Cascader.aria-label?: string
 Cascader.changeOnSelect?: boolean = false
 Cascader.className?: string
 Cascader.classNames?: Partial<Record<"base" | "trigger" | "content" | "option" | "label" | "wrapper" | "column" | "helper" | "panel", string>>
@@ -421,6 +422,7 @@ CheckboxCard.indicator?: "start" | "end" | "none" = "end"
 CheckboxCard.onCheckedChange?: (checked: boolean) => void
 CheckboxCard.styles?: Partial<Record<"base" | "title" | "indicator" | "description", CSSProperties>>
 CheckboxCard.title: ReactNode
+CheckboxGroup.aria-label?: string
 CheckboxGroup.children?: ReactNode
 CheckboxGroup.className?: string
 CheckboxGroup.classNames?: Partial<Record<CheckboxGroupSlot, string>>
@@ -504,6 +506,7 @@ Collapse.onTransitionEnd?: () => void
 Collapse.open: boolean
 Collapse.styles?: Partial<Record<"base" | "content", CSSProperties>>
 ColorInput.alpha?: boolean = false
+ColorInput.aria-label?: string
 ColorInput.className?: string
 ColorInput.classNames?: Partial<Record<"base" | "trigger" | "value" | "label" | "wrapper" | "helper" | "panel" | "swatch", string>>
 ColorInput.clearable?: boolean = false
@@ -696,6 +699,7 @@ DataTable.rowClassName?: string | (row: T, index: number) => string | undefined
 DataTable.rowExpandable?: (row: T) => boolean
 DataTable.rowKey?: string | number | symbol | (row: T) => string
 DataTable.searchLabel?: string = Search
+DataTable.selectOnRowClick?: boolean
 DataTable.selectedKeys?: string[]
 DataTable.selectionMode?: "single" | "multiple" | "none"
 DataTable.showHeader?: boolean
@@ -705,6 +709,7 @@ DataTable.striped?: boolean
 DataTable.styles?: Partial<Record<TableSlot, CSSProperties>>
 DataTable.summary?: (rows: readonly T[]) => Record<string, ReactNode> | Record<string, ReactNode>[]
 DataTable.virtual?: boolean
+DatePicker.aria-label?: string
 DatePicker.className?: string
 DatePicker.classNames?: Partial<Record<DatePickerSlot, string>>
 DatePicker.clearable?: boolean = true
@@ -738,6 +743,7 @@ DatePicker.size?: "sm" | "md" | "lg" = "md"
 DatePicker.styles?: Partial<Record<DatePickerSlot, CSSProperties>>
 DatePicker.value?: null | Date
 DatePicker.variant?: "outlined" | "faded" | "filled" | "underlined" | "borderless" = "filled"
+DateRangePicker.aria-label?: string
 DateRangePicker.className?: string
 DateRangePicker.classNames?: Partial<Record<"base" | "trigger" | "content" | "hint" | "label" | "wrapper" | "helper" | "panel" | "presets" | "preset" | "calendar", string>>
 DateRangePicker.clearable?: boolean = true
@@ -769,6 +775,7 @@ DateRangePicker.size?: "sm" | "md" | "lg"
 DateRangePicker.styles?: Partial<Record<"base" | "trigger" | "content" | "hint" | "label" | "wrapper" | "helper" | "panel" | "presets" | "preset" | "calendar", CSSProperties>>
 DateRangePicker.value?: null | DateRange
 DateRangePicker.variant?: "outlined" | "faded" | "filled" | "underlined" | "borderless"
+DateTimePicker.aria-label?: string
 DateTimePicker.className?: string
 DateTimePicker.classNames?: Partial<Record<"base" | "trigger" | "content" | "time" | "actions" | "label" | "wrapper" | "helper" | "panel" | "calendar" | "confirm", string>>
 DateTimePicker.clearable?: boolean = true
@@ -1322,6 +1329,7 @@ Modal.showCloseButton?: boolean = true
 Modal.size?: "sm" | "md" | "lg" | "xl" = "md"
 Modal.styles?: Partial<Record<ModalSlot, CSSProperties>>
 Modal.title?: ReactNode
+MonthPicker.aria-label?: string
 MonthPicker.className?: string
 MonthPicker.classNames?: Partial<Record<"base" | "trigger" | "label" | "helper" | "panel", string>>
 MonthPicker.clearable?: boolean
@@ -1586,6 +1594,7 @@ RadioCard.indicator?: "start" | "end" | "none" = "end"
 RadioCard.styles?: Partial<Record<"base" | "title" | "indicator" | "description", CSSProperties>>
 RadioCard.title: ReactNode
 RadioCard.value: string
+RadioGroup.aria-label?: string
 RadioGroup.className?: string = ""
 RadioGroup.classNames?: Partial<Record<RadioGroupSlot, string>>
 RadioGroup.color?: "default" | "primary" | "secondary" | "success" | "warning" | "danger" = "primary"
@@ -2027,6 +2036,7 @@ Table.removeWrapper?: boolean = false
 Table.rowClassName?: string | (row: T, index: number) => string | undefined
 Table.rowExpandable?: (row: T) => boolean
 Table.rowKey?: string | number | symbol | (row: T) => string
+Table.selectOnRowClick?: boolean = true
 Table.selectedKeys?: string[]
 Table.selectionMode?: "single" | "multiple" | "none" = "none"
 Table.showHeader?: boolean = true
@@ -2126,6 +2136,7 @@ ThemeToggle.size?: "sm" | "md" | "lg" = "md"
 ThemeToggle.storageKey?: string | false = sabled-theme
 ThemeToggle.styles?: Partial<Record<"base" | "sun" | "moon", CSSProperties>>
 ThemeToggle.viewTransition?: boolean = true
+TimePicker.aria-label?: string
 TimePicker.className?: string
 TimePicker.classNames?: Partial<Record<"base" | "trigger" | "content" | "action" | "label" | "wrapper" | "helper" | "panel", string>>
 TimePicker.clearable?: boolean = true
@@ -2261,6 +2272,7 @@ Tree.selectBranches?: boolean = true
 Tree.selectedKeys?: string[]
 Tree.selectionMode?: "single" | "multiple" | "none" = "single"
 Tree.styles?: Partial<Record<TreeSlot, CSSProperties>>
+TreeSelect.aria-label?: string
 TreeSelect.className?: string
 TreeSelect.classNames?: Partial<Record<"base" | "trigger" | "search" | "tree" | "empty" | "label" | "input" | "wrapper" | "helper" | "panel", string>>
 TreeSelect.clearable?: boolean
@@ -2342,6 +2354,7 @@ Watermark.rotate?: number = -22
 Watermark.size?: [number, number]
 Watermark.styles?: Partial<Record<"base" | "overlay", CSSProperties>>
 Watermark.zIndex?: number = 9
+YearPicker.aria-label?: string
 YearPicker.className?: string
 YearPicker.classNames?: Partial<Record<"base" | "trigger" | "label" | "helper" | "panel", string>>
 YearPicker.clearable?: boolean
@@ -2658,7 +2671,7 @@ export interface CenterProps extends React.HTMLAttributes<HTMLElement> { inline?
 export interface ChartSeries { name: string; values: readonly (number | null)[]; color?: ChartColor; type?: "line" | "area" | "bar"; }
 export interface CheckboxCardProps extends Omit< React.InputHTMLAttributes<HTMLInputElement>, "type" | "size" | "color" | "title" > { title: React.ReactNode; description?: React.ReactNode; icon?: React.ReactNode; addon?: React.ReactNode; color?: SbColor; indicator?: "start" | "end" | "none"; onCheckedChange?: (checked: boolean) => void; classNames?: Partial<Record<"base" | "title" | "description" | "indicator", string>>; styles?: Partial<Record<"base" | "title" | "description" | "indicator", React.CSSProperties>>; }
 export interface CheckboxGroupOption { value: string; label: React.ReactNode; disabled?: boolean; }
-export interface CheckboxGroupProps { children?: React.ReactNode; options?: Array<string | CheckboxGroupOption>; onValueChange?: (value: string[]) => void; value?: string[]; defaultValue?: string[]; onChange?: (value: string[]) => void; name?: string; label?: React.ReactNode; description?: React.ReactNode; errorMessage?: React.ReactNode; invalid?: boolean; disabled?: boolean; required?: boolean; orientation?: "horizontal" | "vertical"; color?: SbColor; size?: SbSize; icon?: React.ReactNode; className?: string; classNames?: Partial<Record<CheckboxGroupSlot, string>>; styles?: Partial<Record<CheckboxGroupSlot, React.CSSProperties>>; }
+export interface CheckboxGroupProps { children?: React.ReactNode; options?: Array<string | CheckboxGroupOption>; onValueChange?: (value: string[]) => void; value?: string[]; defaultValue?: string[]; onChange?: (value: string[]) => void; name?: string; label?: React.ReactNode; "aria-label"?: string; description?: React.ReactNode; errorMessage?: React.ReactNode; invalid?: boolean; disabled?: boolean; required?: boolean; orientation?: "horizontal" | "vertical"; color?: SbColor; size?: SbSize; icon?: React.ReactNode; className?: string; classNames?: Partial<Record<CheckboxGroupSlot, string>>; styles?: Partial<Record<CheckboxGroupSlot, React.CSSProperties>>; }
 export interface CheckboxProps extends Omit< React.InputHTMLAttributes<HTMLInputElement>, "size" | "type" > { size?: CheckboxSize; color?: CheckboxColor; label?: React.ReactNode; children?: React.ReactNode; indeterminate?: boolean; icon?: React.ReactNode; indeterminateIcon?: React.ReactNode; invalid?: boolean; disabled?: boolean; onValueChange?: (checked: boolean) => void; classNames?: Partial<Record<CheckboxSlot, string>>; styles?: Partial<Record<CheckboxSlot, React.CSSProperties>>; description?: React.ReactNode; errorMessage?: React.ReactNode; }
 export interface ChipGroupMultipleProps extends Common { multiple: true; value?: string[]; defaultValue?: string[]; onValueChange?: (value: string[]) => void; }
 export interface ChipGroupSingleProps extends Common { multiple?: false; value?: string | null; defaultValue?: string | null; onValueChange?: (value: string | null) => void; }
@@ -2684,7 +2697,7 @@ export interface CountdownProps extends Omit< StatisticProps, "value" | "precisi
 export interface DataPage<T> { rows: T[]; total: number; }
 export interface DataQuery { filters?: DataFilters; page: number; pageSize: number; search: string; sort: SortDescriptor | null; }
 export interface DataTableProps<T extends object> extends Omit< TableProps<T>, "data" | "loading" | "manualSort" | "sortDescriptor" | "onSortChange" > { loadPage: (query: DataQuery, signal: AbortSignal) => Promise<DataPage<T>>; pageSize?: number; filters?: DataFilters; columnLayout?: ColumnLayout; defaultColumnLayout?: ColumnLayout; onColumnLayoutChange?: (layout: ColumnLayout) => void; renderColumnControls?: ( layout: ColumnLayout, update: (layout: ColumnLayout) => void, ) => React.ReactNode; renderPageActions?: (rows: readonly T[], visibleKeys: string[]) => React.ReactNode; renderBulkActions?: (keys: string[], clear: () => void) => React.ReactNode; debounceMs?: number; searchLabel?: string; errorLabel?: string; retryLabel?: string; paginationProps?: Omit<PaginationProps, "page" | "defaultPage" | "total" | "onChange">; }
-export interface DatePickerProps extends Pick< CalendarProps, "minValue" | "maxValue" | "isDateUnavailable" | "locale" | "firstDayOfWeek" | "defaultMonth" > { value?: Date | null; defaultValue?: Date | null; onChange?: (date: Date | null) => void; onValueChange?: (date: Date | null) => void; label?: React.ReactNode; description?: React.ReactNode; errorMessage?: React.ReactNode; placeholder?: string; format?: DateFormat; formatOptions?: Intl.DateTimeFormatOptions; invalid?: boolean; disabled?: boolean; required?: boolean; editable?: boolean; clearable?: boolean; name?: string; variant?: DatePickerVariant; size?: SbSize; open?: boolean; onOpenChange?: (open: boolean) => void; className?: string; classNames?: Partial<Record<DatePickerSlot, string>>; styles?: Partial<Record<DatePickerSlot, React.CSSProperties>>; }
+export interface DatePickerProps extends Pick< CalendarProps, "minValue" | "maxValue" | "isDateUnavailable" | "locale" | "firstDayOfWeek" | "defaultMonth" > { value?: Date | null; defaultValue?: Date | null; onChange?: (date: Date | null) => void; onValueChange?: (date: Date | null) => void; label?: React.ReactNode; "aria-label"?: string; description?: React.ReactNode; errorMessage?: React.ReactNode; placeholder?: string; format?: DateFormat; formatOptions?: Intl.DateTimeFormatOptions; invalid?: boolean; disabled?: boolean; required?: boolean; editable?: boolean; clearable?: boolean; name?: string; variant?: DatePickerVariant; size?: SbSize; open?: boolean; onOpenChange?: (open: boolean) => void; className?: string; classNames?: Partial<Record<DatePickerSlot, string>>; styles?: Partial<Record<DatePickerSlot, React.CSSProperties>>; }
 export interface DateRangePickerProps extends FieldBaseProps { classNames?: Partial< Record< | "wrapper" | "content" | "presets" | "preset" | "calendar" | "hint" | "base" | "label" | "helper" | "trigger" | "panel", string > >; styles?: Partial< Record< | "wrapper" | "content" | "presets" | "preset" | "calendar" | "hint" | "base" | "label" | "helper" | "trigger" | "panel", React.CSSProperties > >; value?: DateRange | null; defaultValue?: DateRange | null; onValueChange?: (value: DateRange | null) => void; presets?: DateRangePreset[]; minValue?: Date; maxValue?: Date; isDateUnavailable?: (date: Date) => boolean; maxDays?: number; locale?: string; format?: DateFormat; formatOptions?: Intl.DateTimeFormatOptions; placeholder?: string; clearable?: boolean; open?: boolean; onOpenChange?: (open: boolean) => void; name?: string; id?: string; className?: string; }
 export interface DateRangePreset { label: string; value: DateRange | (() => DateRange); }
 export interface DateTimePickerProps extends FieldBaseProps { classNames?: Partial< Record< | "wrapper" | "content" | "calendar" | "time" | "actions" | "confirm" | "base" | "label" | "helper" | "trigger" | "panel", string > >; styles?: Partial< Record< | "wrapper" | "content" | "calendar" | "time" | "actions" | "confirm" | "base" | "label" | "helper" | "trigger" | "panel", React.CSSProperties > >; value?: Date | null; defaultValue?: Date | null; onValueChange?: (value: Date | null) => void; withSeconds?: boolean; hour12?: boolean; minuteStep?: number; minValue?: Date; maxValue?: Date; isDateUnavailable?: (date: Date) => boolean; locale?: string; format?: DateFormat; formatOptions?: Intl.DateTimeFormatOptions; placeholder?: string; clearable?: boolean; open?: boolean; onOpenChange?: (open: boolean) => void; name?: string; id?: string; className?: string; }
@@ -2814,7 +2827,7 @@ export interface StepsProps { items: StepItem[]; current?: number; defaultCurren
 export interface SwitchProps extends Omit< React.InputHTMLAttributes<HTMLInputElement>, "size" | "type" | "color" | "children" > { children?: React.ReactNode; description?: React.ReactNode; checked?: boolean; defaultChecked?: boolean; onValueChange?: (selected: boolean) => void; color?: SwitchColor; size?: SwitchSize; disabled?: boolean; loading?: boolean; thumbIcon?: React.ReactNode | ((selected: boolean) => React.ReactNode); startContent?: React.ReactNode; endContent?: React.ReactNode; classNames?: Partial<Record<SwitchSlot, string>>; styles?: Partial<Record<SwitchSlot, React.CSSProperties>>; }
 export interface TabProps { id: string; title: React.ReactNode; children?: React.ReactNode; disabled?: boolean; closable?: boolean; "aria-label"?: string; }
 export interface TableColumn<T> { key: string; title: React.ReactNode; dataIndex?: keyof T; render?: (row: T, index: number) => React.ReactNode; sortable?: boolean; sorter?: (a: T, b: T) => number; sortDirections?: SortDirection[]; align?: "start" | "center" | "end"; width?: number | string; pinned?: boolean; }
-export interface TableProps<T> { columns: TableColumn<T>[]; data: T[]; rowKey?: keyof T | ((row: T) => string); "aria-label"?: string; caption?: React.ReactNode; sortDescriptor?: SortDescriptor | null; defaultSortDescriptor?: SortDescriptor | null; onSortChange?: (sort: SortDescriptor) => void; manualSort?: boolean; sortDirections?: SortDirection[]; selectionMode?: "none" | "single" | "multiple"; selectedKeys?: string[]; defaultSelectedKeys?: string[]; onSelectionChange?: (keys: string[]) => void; disabledKeys?: string[]; onRowAction?: (key: string, row: T) => void; expandedRowRender?: (row: T, index: number) => React.ReactNode; rowExpandable?: (row: T) => boolean; expandedKeys?: string[]; defaultExpandedKeys?: string[]; onExpandedChange?: (keys: string[]) => void; summary?: ( rows: readonly T[], ) => Record<string, React.ReactNode> | Record<string, React.ReactNode>[]; footer?: React.ReactNode; showHeader?: boolean; rowClassName?: string | ((row: T, index: number) => string | undefined); onHeaderRow?: (columns: TableColumn<T>[]) => React.HTMLAttributes<HTMLTableRowElement>; loading?: boolean; emptyContent?: React.ReactNode; striped?: boolean; compact?: boolean; stickyHeader?: boolean; virtual?: boolean; removeWrapper?: boolean; className?: string; classNames?: Partial<Record<TableSlot, string>>; styles?: Partial<Record<TableSlot, React.CSSProperties>>; }
+export interface TableProps<T> { columns: TableColumn<T>[]; data: T[]; rowKey?: keyof T | ((row: T) => string); "aria-label"?: string; caption?: React.ReactNode; sortDescriptor?: SortDescriptor | null; defaultSortDescriptor?: SortDescriptor | null; onSortChange?: (sort: SortDescriptor) => void; manualSort?: boolean; sortDirections?: SortDirection[]; selectionMode?: "none" | "single" | "multiple"; selectedKeys?: string[]; defaultSelectedKeys?: string[]; onSelectionChange?: (keys: string[]) => void; disabledKeys?: string[]; onRowAction?: (key: string, row: T) => void; selectOnRowClick?: boolean; expandedRowRender?: (row: T, index: number) => React.ReactNode; rowExpandable?: (row: T) => boolean; expandedKeys?: string[]; defaultExpandedKeys?: string[]; onExpandedChange?: (keys: string[]) => void; summary?: ( rows: readonly T[], ) => Record<string, React.ReactNode> | Record<string, React.ReactNode>[]; footer?: React.ReactNode; showHeader?: boolean; rowClassName?: string | ((row: T, index: number) => string | undefined); onHeaderRow?: (columns: TableColumn<T>[]) => React.HTMLAttributes<HTMLTableRowElement>; loading?: boolean; emptyContent?: React.ReactNode; striped?: boolean; compact?: boolean; stickyHeader?: boolean; virtual?: boolean; removeWrapper?: boolean; className?: string; classNames?: Partial<Record<TableSlot, string>>; styles?: Partial<Record<TableSlot, React.CSSProperties>>; }
 export interface TableView { filters: DataFilters; layout?: ColumnLayout; }
 export interface TabsProps { children: React.ReactNode; selectedKey?: string; defaultSelectedKey?: string; onSelectionChange?: (key: string) => void; variant?: TabsVariant; color?: TabsColor; size?: TabsSize; radius?: TabsRadius; placement?: TabsPlacement; fullWidth?: boolean; disabled?: boolean; keyboardActivation?: "automatic" | "manual"; onClose?: (key: string) => void; onAdd?: () => void; overflow?: "scroll" | "menu"; startContent?: React.ReactNode; endContent?: React.ReactNode; closeIcon?: React.ReactNode; addIcon?: React.ReactNode; moreIcon?: React.ReactNode; closeLabel?: string; addLabel?: string; moreLabel?: string; keepMounted?: boolean; "aria-label"?: string; className?: string; classNames?: Partial<Record<TabsSlot, string>>; styles?: Partial<Record<TabsSlot, React.CSSProperties>>; }
 export interface TagsInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "color" | "value" | "defaultValue">, FieldBaseProps { value?: string[]; defaultValue?: string[]; onValueChange?: (value: string[]) => void; max?: number; separators?: string[]; allowDuplicates?: boolean; validate?: (tag: string, tags: string[]) => boolean | string; addOnBlur?: boolean; clearable?: boolean; classNames?: Partial<Record<"base" | "label" | "field" | "tag" | "input" | "helper", string>>; styles?: Partial< Record<"base" | "label" | "field" | "tag" | "input" | "helper", React.CSSProperties> >; }

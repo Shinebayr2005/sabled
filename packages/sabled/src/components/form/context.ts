@@ -1,4 +1,4 @@
-import { createContext, useContext } from "react";
+import { createContext, useContext, useEffect, useRef } from "react";
 
 export interface FormContextValue {
   /** Error message for a field name, if any. */
@@ -33,6 +33,8 @@ export function useFieldError<T>(
   name: string | undefined,
   own?: T,
   native?: { message?: string; clear: () => void },
+  /** The field's value: when it changes from outside, its error no longer holds. */
+  value?: unknown,
 ) {
   const form = useContext(FormContext);
   const formError = name && form ? form.errorFor(name) : undefined;
@@ -40,13 +42,21 @@ export function useFieldError<T>(
   const message = formError ?? native?.message;
   const hasOwn = own != null && (own as unknown) !== "";
   const error: string | T | undefined = message && builtIn && hasOwn ? own : message;
-  return {
-    error,
-    clear: () => {
-      native?.clear();
-      if (name && formError) form?.clear(name);
-    },
+  const clear = () => {
+    native?.clear();
+    if (name && formError) form?.clear(name);
   };
+  // compared by content: a parent may build the same date or list anew on each render
+  const content = typeof value === "object" && value ? JSON.stringify(value) : value;
+  const last = useRef({ content, message });
+  useEffect(() => {
+    const before = last.current;
+    last.current = { content, message };
+    // an error that came together with the new value is about that value
+    if (before.message && before.message === message && !Object.is(before.content, content))
+      clear();
+  });
+  return { error, clear };
 }
 
 /** True while the surrounding `<Form>`'s async `onSubmit` runs. */

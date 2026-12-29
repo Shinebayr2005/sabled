@@ -149,7 +149,7 @@ const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>((props, ref) => {
   const root = useRef<HTMLDivElement>(null);
   const search = useRef<HTMLInputElement>(null);
   useImperativeHandle(ref, () => root.current!, []);
-  const form = useFieldError(name, field.errorMessage);
+  const form = useFieldError(name, field.errorMessage, undefined, value);
   const nodes = useMemo(() => index(data), [data]);
   const list = Array.isArray(val) ? val : val == null ? [] : [val];
   const leaves = list.filter((k) => !nodes.get(k)?.children?.length);

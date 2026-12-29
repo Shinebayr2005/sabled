@@ -37,6 +37,8 @@ export interface DatePickerProps extends Pick<
   /** Same as `onChange`; matches the other form components. */
   onValueChange?: (date: Date | null) => void;
   label?: React.ReactNode;
+  /** Names the field for screen readers when it has no visible `label`. */
+  "aria-label"?: string;
   description?: React.ReactNode;
   errorMessage?: React.ReactNode;
   placeholder?: string;
@@ -145,6 +147,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
     onChange,
     onValueChange,
     label,
+    "aria-label": ariaLabel,
     description,
     errorMessage: errorMessageProp,
     placeholder = "Select a date",
@@ -173,7 +176,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
   ref,
 ) {
   useWords();
-  const field = useFieldError(name, errorMessageProp);
+  const field = useFieldError(name, errorMessageProp, undefined, value);
   // what is being typed; null shows the date itself
   const [draft, setDraft] = useState<string | null>(null);
   const [typedError, setTypedError] = useState("");
@@ -201,6 +204,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
   const valueId = `${id}-value`;
   const helperId = `${id}-helper`;
   const inputId = `${id}-input`;
+  const triggerId = `${id}-trigger`;
   const presence = usePresence(open);
   const { style, side } = useFloating(wrapperRef, panelRef, presence.mounted, "bottom-start", 6);
 
@@ -330,6 +334,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
             <input
               ref={inputRef}
               id={inputId}
+              aria-label={label ? undefined : ariaLabel}
               type="text"
               autoComplete="off"
               disabled={isDisabled}
@@ -364,7 +369,12 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(function DatePick
             disabled={isDisabled}
             aria-haspopup="dialog"
             aria-expanded={open}
-            aria-labelledby={label ? `${labelId} ${valueId}` : valueId}
+            id={triggerId}
+            aria-label={label ? undefined : ariaLabel}
+            // its name, then the date it holds
+            aria-labelledby={
+              label ? `${labelId} ${valueId}` : ariaLabel ? `${triggerId} ${valueId}` : valueId
+            }
             aria-describedby={helper ? helperId : undefined}
             data-invalid={isInvalid || undefined}
             onClick={(e) => toggle(e.currentTarget)}

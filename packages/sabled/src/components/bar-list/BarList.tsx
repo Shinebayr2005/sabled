@@ -3,7 +3,13 @@ import "../../styles/chart.css";
 import "./styles.css";
 import React, { forwardRef } from "react";
 import { cx, merge } from "../../utils/cx";
-import { paletteColor, useDrawIn, type ChartColor, type ChartPalette } from "../../utils/chart";
+import {
+  paletteColor,
+  resolveColor,
+  useDrawIn,
+  type ChartColor,
+  type ChartPalette,
+} from "../../utils/chart";
 
 export interface BarListItem {
   name: string;
@@ -75,7 +81,7 @@ export interface BarListProps extends Omit<React.HTMLAttributes<HTMLUListElement
   onItemClick?: (item: BarListItem) => void;
 }
 
-const slot = (c: ChartColor) => (typeof c === "number" ? paletteColor("categorical", c - 1) : c);
+const slot = (c: ChartColor) => resolveColor(c, 0);
 
 /** Ranked horizontal bars with labels and values: top pages, referrers, countries. */
 const BarList = forwardRef<HTMLUListElement, BarListProps>(
