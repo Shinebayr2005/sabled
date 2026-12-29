@@ -1057,5 +1057,10 @@
   "Open the camera on phones: `environment` the back one, `user` the front one.": "Утсан дээр камер нээнэ: `environment` арын, `user` урд камер.",
   "Pick or drop a whole folder; its files are listed with their `path`. Files\nthat `accept` doesn't allow are left out without a message.": "Бүтэн хавтас сонгох эсвэл чирж оруулах; файлууд `path`-тайгаа жагсана. `accept`-д таараагүй файлыг мэдэгдэлгүй орхино.",
   "Take files and screenshots pasted anywhere on the page (Ctrl+V or ⌘V).": "Хуудасны хаана ч буулгасан файл, дэлгэцийн зургийг авна (Ctrl+V эсвэл ⌘V).",
-  "A ring spreads from the badge: something is live or running.": "Badge-ээс цагираг тэлж, ямар нэг юм шууд явагдаж байгааг илтгэнэ."
+  "A ring spreads from the badge: something is live or running.": "Badge-ээс цагираг тэлж, ямар нэг юм шууд явагдаж байгааг илтгэнэ.",
+  "Names the field for screen readers when it has no visible `label`.": "Харагдах `label` байхгүй үед талбарыг дэлгэц уншигчид нэрлэнэ.",
+  "Names the group for screen readers when it has no visible `label`.": "Харагдах `label` байхгүй үед бүлгийг дэлгэц уншигчид нэрлэнэ.",
+  "Called when Enter is pressed on a row, or it is clicked: in a table whose rows\ncan be selected, a click selects unless `selectOnRowClick` is false.": "Мөр дээр Enter дарах эсвэл дарж товшиход дуудагдана: мөр сонгодог хүснэгтэд `selectOnRowClick` нь false биш бол товшилт мөрийг сонгоно.",
+  "Whether a click anywhere on a row selects it. `false` leaves that to the checkbox.": "Мөрийн хаана ч дарахад сонгох эсэх. `false` бол зөвхөн checkbox сонгоно.",
+  "Called with the values once everything is valid. Return a promise to show\nsubmit buttons as loading until it settles. Further submits are ignored\nuntil then; a rejected promise unlocks the form for a retry.\nReturn `{ errors: { email: \"Already taken\" } }` to show the server's answer\nunder the fields, like `validationErrors`.": "Бүх утга зөв болсон үед утгуудтай дуудагдана. Promise буцаавал дуустал нь илгээх товч ачаалж буйг харуулна. Тэр хүртэл дахин илгээхийг үл тооно; promise татгалзвал форм дахин оролдоход нээгдэнэ. Серверийн хариуг талбаруудын доор `validationErrors` шиг харуулахын тулд `{ errors: { email: \"Already taken\" } }` буцаана."
 }
