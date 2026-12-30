@@ -122,8 +122,8 @@ describe("message.update / loading / promise", () => {
     });
     await expect(returned!).rejects.toThrow("boom");
     expect(await screen.findByText("Failed: boom")).toBeInTheDocument();
-    const live = screen.getByText("Failed: boom").closest("[aria-live]")!;
-    expect(live).toHaveAttribute("role", "alert");
+    const live = screen.getByText("Failed: boom").closest("[role=alert]")!;
+    expect(live).toBeInTheDocument();
   });
 
   it("allows a new message with the same key during exit", async () => {

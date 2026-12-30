@@ -412,8 +412,9 @@ export const MessageView: React.FC<MessageProps & { leaving?: boolean }> = ({
       onKeyDown={handleKeyDown}
       tabIndex={closable ? 0 : -1}
       role={kind === "error" ? "alert" : "status"}
-      // errors are alerts, read as they appear; the rest goes through announce()
-      aria-live={kind === "error" ? "assertive" : "off"}
+      // errors are alerts, read as they appear; the rest goes through announce().
+      // An alert with aria-live as well is read again and again by VoiceOver.
+      aria-live={kind === "error" ? undefined : "off"}
       aria-atomic="true"
       aria-labelledby={text ? `message-title-${id}` : undefined}
       aria-describedby={description ? `message-desc-${id}` : undefined}

@@ -17,6 +17,7 @@ import { useLatest } from "../../hooks/useLatest";
 import { usePresence } from "../../hooks/usePresence";
 import { inert } from "../../utils/inert";
 import { useVirtualRows } from "./useVirtualRows";
+import { announce } from "../../utils/announce";
 import { t, useWords } from "../../utils/locale";
 
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -606,13 +607,20 @@ function Table<T extends object>({
     );
   };
 
-  const toggleSort = (col: TableColumn<T>) => {
+  const toggleSort = (col: TableColumn<T>, name: string | null) => {
     const own = col.sortDirections ?? sortDirections;
     const order: SortDirection[] = own?.length ? own : ["ascending", "descending"];
     const active = sort?.column === col.key ? sort.direction : undefined;
     // -1 for a column that isn't sorted yet, so it starts with the first one
     const direction = order[(active ? order.indexOf(active) + 1 : 0) % order.length];
-    if (direction !== active) setSort({ column: col.key, direction });
+    if (direction === active) return;
+    setSort({ column: col.key, direction });
+    // VoiceOver says nothing when aria-sort changes
+    announce(
+      direction === "ascending"
+        ? t("Sorted by {1}, ascending", name ?? "")
+        : t("Sorted by {1}, descending", name ?? ""),
+    );
   };
 
   const pinnedColumn = columns.find((col) => col.pinned);
@@ -754,7 +762,7 @@ function Table<T extends object>({
                       {canSort ? (
                         <button
                           type="button"
-                          onClick={() => toggleSort(col)}
+                          onClick={(e) => toggleSort(col, e.currentTarget.textContent)}
                           className={cx(
                             "sb sb-table-sort sb-press sb-press-sm -mx-1 inline-flex items-center gap-1 rounded px-1 uppercase tracking-wide hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus",
                             active && "text-foreground",

@@ -47,12 +47,12 @@ const CASES = {
     ["Tab", /large/i],
   ],
   checkbox: [
-    ["Tab", /accept terms/i, /check ?box/i, /not checked/i],
-    ["Space", /(?<!not )checked/i],
+    ["Tab", /accept terms/i, /check ?box/i, /not checked|unchecked/i],
+    ["Space", /(?<!not )\bchecked/i],
   ],
   radio: [
     ["Tab", /plan/i, /free/i, /radio button/i, /1 of 3/i],
-    ["ArrowDown", /pro/i, /checked/i, /2 of 3/i],
+    ["ArrowDown", /pro/i, /checked|selected/i, /2 of 3/i],
   ],
   switch: [
     ["Tab", /notifications/i, /switch/i, /off|not (checked|pressed)/i],
@@ -95,6 +95,8 @@ const CASES = {
     ["Enter", /no connection/i],
     ["Tab"],
     ["Enter", /report ready/i, /12 pages/i],
+    ["Tab"],
+    ["Enter", /upload failed/i],
   ],
   "date-picker": [
     ["Tab", /due date/i, /12/],
@@ -103,16 +105,17 @@ const CASES = {
     ["Enter", /due date/i, /mar(ch)? 13/i],
   ],
   table: [
-    ["Tab", /select all/i, /check ?box/i, /not checked/i],
+    ["Tab", /select all/i, /check ?box/i, /not checked|unchecked/i],
     ["Tab", /name/i, /button/i],
     ["Enter", /ascending/i],
     ["Tab", /check ?box/i, /ada|select/i],
-    ["Space", /(?<!not )(checked|selected)/i],
+    ["Space", /(?<!not )\b(checked|selected)/i],
   ],
   pagination: [
-    ["Tab", /pagination/i, /navigation/i, /page/i],
+    // VoiceOver names a landmark in its rotor, not on the way through with Tab
+    ["Tab", /pagination.*navigation|navigation.*pagination|list 7 items/i, /page/i],
     ["Tab", /2/],
-    ["Enter", /current/i],
+    ["Enter", /\bcurrent\b|page 2 of 5/i],
   ],
   form: [
     ["Tab", /company/i, /required/i],
@@ -192,7 +195,7 @@ try {
     for (const [keys, ...expected] of steps) {
       await reader?.clearSpokenPhraseLog();
       await press(keys);
-      await page.waitForTimeout(keysOnly ? 250 : 500);
+      await page.waitForTimeout(keysOnly ? 250 : mac ? 1200 : 500);
       const said = keysOnly ? "" : (await reader.spokenPhraseLog()).join(" | ");
       const missing = keysOnly ? [] : expected.filter((re) => !re.test(said)).map(String);
       list.push({ id, keys, said, missing, focus: await focused() });

@@ -21,7 +21,7 @@ describe("message (imperative, zero setup)", () => {
       message.error("Failed");
     });
     const text = await screen.findByText("Failed");
-    expect(text.closest("[aria-live]")).not.toBeNull();
+    expect(text.closest("[role=alert]")).not.toBeNull();
   });
 
   it("clear() removes visible messages", async () => {

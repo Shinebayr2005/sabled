@@ -268,6 +268,15 @@ const Tooltip: React.FC<TooltipProps> = ({
     }, delay);
   };
 
+  // The keyboard gets it at once: screen readers read a control as it takes
+  // focus, and VoiceOver doesn't come back for a description that arrives later.
+  const showOnFocus = (e: React.FocusEvent) => {
+    if (!e.target.matches(":focus-visible")) return show();
+    if (isDisabled || open || closeDelayTimeoutRef.current) return show();
+    cancelShow();
+    setOpen(true);
+  };
+
   const cancelShow = () => {
     if (showTimeoutRef.current) clearTimeout(showTimeoutRef.current);
     showTimeoutRef.current = null;
@@ -375,9 +384,9 @@ const Tooltip: React.FC<TooltipProps> = ({
     <span
       aria-describedby={childIsElement ? undefined : describedBy}
       className="relative inline-block max-w-max"
-      onMouseEnter={trigger === "hover" ? show : undefined}
+      onMouseEnter={trigger === "hover" ? () => show() : undefined}
       onMouseLeave={trigger === "hover" ? hide : undefined}
-      onFocus={trigger !== "click" ? show : undefined}
+      onFocus={trigger !== "click" ? showOnFocus : undefined}
       onBlur={trigger !== "click" ? hide : undefined}
       onClick={trigger === "click" && !isDisabled ? () => setOpen(!open) : undefined}
       ref={triggerRef}

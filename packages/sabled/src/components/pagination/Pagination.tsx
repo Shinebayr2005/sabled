@@ -5,6 +5,7 @@ import { cx, merge } from "../../utils/cx";
 import { finite } from "../../utils/finite";
 import { useControllable } from "../../hooks/useControllable";
 import type { SbColor, SbSize } from "../../utils/props";
+import { announce } from "../../utils/announce";
 import { t, useWords } from "../../utils/locale";
 
 export type PaginationVariant = "flat" | "outlined" | "light";
@@ -183,7 +184,10 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
   const page = Math.min(Math.max(1, finite(raw, 1)), pages);
   const go = (p: number) => {
     const next = Math.min(Math.max(1, p), pages);
-    if (next !== page) setPage(next);
+    if (next === page) return;
+    setPage(next);
+    // VoiceOver says nothing when aria-current moves; "simple" has its own status
+    if (!isSimple) announce(t("Page {1} of {2}", next, pages));
   };
   const jump = siblings * 2 + 1;
 

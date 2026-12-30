@@ -123,6 +123,8 @@ export const mn = {
     "Previous page": "Өмнөх хуудас",
     "Previous {1} pages": "Өмнөх {1} хуудас",
     "Level {1}": "{1}-р түвшин",
+    "Sorted by {1}, ascending": "{1} баганаар өсөхөөр эрэмбэлэв",
+    "Sorted by {1}, descending": "{1} баганаар буурахаар эрэмбэлэв",
     // sorting by hand
     "Move cancelled. {1} is back at position {2}.": "Зөөхөө болив. {1} {2}-р байрандаа буцлаа.",
     "Picked up {1}. Position {2} of {3}. Use the arrow keys to move, Space to drop, Escape to cancel.":

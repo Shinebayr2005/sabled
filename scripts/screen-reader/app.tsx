@@ -139,6 +139,7 @@ const cases: Record<string, ReactNode> = {
       <Button onClick={() => notification.open({ title: "Report ready", description: "12 pages" })}>
         Export
       </Button>
+      <Button onClick={() => notification.error({ title: "Upload failed" })}>Upload</Button>
     </>
   ),
   "date-picker": <DatePicker label="Due date" defaultValue={new Date(2026, 2, 12)} />,
