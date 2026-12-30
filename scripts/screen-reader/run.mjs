@@ -7,6 +7,7 @@
 //
 // --keys-only presses the same keys without a screen reader, on any system,
 // and prints what has focus: enough to check the steps themselves.
+import { execFileSync } from "node:child_process";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import * as playwright from "@playwright/test";
@@ -144,6 +145,17 @@ const page = await browser.newPage();
 const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));
 
+// VoiceOver starts on whatever is in front, which on a fresh machine is Finder
+const APP_IDS = {
+  chromium: "com.google.chrome.for.testing",
+  firefox: "org.mozilla.nightlyunofficial",
+  webkit: "org.webkit.Playwright",
+};
+const toFront = async () => {
+  if (mac && !keysOnly) await guidepup.macOSActivateId(APP_IDS[browserName]);
+  await page.bringToFront();
+};
+
 const press = (keys) => {
   const target = keysOnly ? page.keyboard : reader;
   if (keys.startsWith("type:")) return target.type(keys.slice(5));
@@ -159,13 +171,14 @@ const focused = () =>
   });
 
 const results = [];
-const only = arg("only")?.split(",");
+const only = arg("only") ? arg("only").split(",") : undefined;
 try {
   await page.goto("http://localhost:5290/");
   await page.bringToFront();
   if (!keysOnly) {
     // report every phrase, not only the first after a key
     await reader.start({ capture: true });
+    await toFront();
     // give the browser window the keyboard, as a click into the page does
     await page.locator("#start").click();
   }
@@ -173,6 +186,7 @@ try {
     const list = [];
     await page.goto("http://localhost:5290/?c=" + id);
     await page.locator("#start").waitFor();
+    if (mac) await toFront();
     await page.locator("#start").focus();
     await page.waitForTimeout(keysOnly ? 50 : 1500);
     for (const [keys, ...expected] of steps) {
@@ -203,6 +217,10 @@ try {
       );
   }
 } finally {
+  if (mac && !keysOnly) {
+    mkdirSync("dist/screen-reader", { recursive: true });
+    execFileSync("screencapture", ["-x", "dist/screen-reader/screen.png"]);
+  }
   await reader?.stop();
   await browser.close();
   await server.close();

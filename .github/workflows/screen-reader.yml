@@ -6,6 +6,16 @@ name: Screen reader
 # runner is less steady than the browser tests.
 on:
   workflow_dispatch:
+    inputs:
+      reader:
+        description: Which screen reader
+        type: choice
+        options: [both, nvda, voiceover]
+        default: both
+      only:
+        description: Some of the components, such as select,form
+        type: string
+        default: ""
   push:
     branches: ["screen-reader/**"]
 
@@ -18,6 +28,7 @@ permissions:
 
 jobs:
   nvda:
+    if: inputs.reader != 'voiceover'
     runs-on: windows-2025
     timeout-minutes: 40
     strategy:
@@ -38,7 +49,9 @@ jobs:
           npx guidepup setup --ci
           npx guidepup install
       - name: Press the keys and check the speech
-        run: node scripts/screen-reader/run.mjs --browser=${{ matrix.browser }}
+        run: node scripts/screen-reader/run.mjs --browser=${{ matrix.browser }} "--only=$env:ONLY"
+        env:
+          ONLY: ${{ inputs.only }}
         timeout-minutes: 20
       - uses: actions/upload-artifact@v4
         if: always()
@@ -47,6 +60,7 @@ jobs:
           path: dist/screen-reader/
 
   voiceover:
+    if: inputs.reader != 'nvda'
     runs-on: macos-15
     timeout-minutes: 40
     steps:
@@ -65,7 +79,9 @@ jobs:
           npx guidepup setup --ci
           npx guidepup install
       - name: Press the keys and check the speech
-        run: node scripts/screen-reader/run.mjs --browser=webkit
+        run: node scripts/screen-reader/run.mjs --browser=webkit "--only=$ONLY"
+        env:
+          ONLY: ${{ inputs.only }}
         timeout-minutes: 25
       - uses: actions/upload-artifact@v4
         if: always()
