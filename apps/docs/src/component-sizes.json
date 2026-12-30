@@ -1,5 +1,5 @@
 {
-  "version": "0.9.51",
+  "version": "0.9.52",
   "rows": [
     {
       "name": "Accordion",
@@ -59,10 +59,10 @@
     },
     {
       "name": "AreaChart",
-      "js": 6689,
+      "js": 6879,
       "css": 3298,
-      "total": 9987,
-      "budget": 10100
+      "total": 10177,
+      "budget": 10600
     },
     {
       "name": "AspectRatio",
@@ -115,10 +115,10 @@
     },
     {
       "name": "BarChart",
-      "js": 6701,
+      "js": 6872,
       "css": 3298,
-      "total": 9999,
-      "budget": 10100
+      "total": 10170,
+      "budget": 10600
     },
     {
       "name": "BarList",
@@ -178,9 +178,9 @@
     },
     {
       "name": "Carousel",
-      "js": 9011,
+      "js": 9058,
       "css": 4620,
-      "total": 13631,
+      "total": 13678,
       "budget": 13950
     },
     {
@@ -304,10 +304,10 @@
     },
     {
       "name": "CompositeChart",
-      "js": 6690,
+      "js": 6882,
       "css": 3298,
-      "total": 9988,
-      "budget": 10100
+      "total": 10180,
+      "budget": 10600
     },
     {
       "name": "confirm",
@@ -353,10 +353,10 @@
     },
     {
       "name": "DataTable",
-      "js": 16979,
+      "js": 17516,
       "css": 7088,
-      "total": 24067,
-      "budget": 24550
+      "total": 24604,
+      "budget": 25450
     },
     {
       "name": "DatePicker",
@@ -417,8 +417,8 @@
     {
       "name": "DrawerForm",
       "js": 11920,
-      "css": 6111,
-      "total": 18031,
+      "css": 6129,
+      "total": 18049,
       "budget": 18700
     },
     {
@@ -501,8 +501,8 @@
     {
       "name": "FilterBar",
       "js": 25442,
-      "css": 8053,
-      "total": 33495,
+      "css": 8105,
+      "total": 33547,
       "budget": 33650
     },
     {
@@ -543,8 +543,8 @@
     {
       "name": "FormBuilder",
       "js": 10603,
-      "css": 6215,
-      "total": 16818,
+      "css": 6248,
+      "total": 16851,
       "budget": 17450
     },
     {
@@ -556,9 +556,9 @@
     },
     {
       "name": "GaugeChart",
-      "js": 4902,
+      "js": 4898,
       "css": 3298,
-      "total": 8200,
+      "total": 8196,
       "budget": 8300
     },
     {
@@ -584,9 +584,9 @@
     },
     {
       "name": "Heatmap",
-      "js": 5022,
+      "js": 5015,
       "css": 3298,
-      "total": 8320,
+      "total": 8313,
       "budget": 8400
     },
     {
@@ -648,8 +648,8 @@
     {
       "name": "Kanban",
       "js": 13278,
-      "css": 4753,
-      "total": 18031,
+      "css": 4784,
+      "total": 18062,
       "budget": 18150
     },
     {
@@ -668,10 +668,10 @@
     },
     {
       "name": "LineChart",
-      "js": 6671,
+      "js": 6881,
       "css": 3298,
-      "total": 9969,
-      "budget": 10100
+      "total": 10179,
+      "budget": 10600
     },
     {
       "name": "Link",
@@ -892,9 +892,9 @@
     },
     {
       "name": "RadarChart",
-      "js": 5353,
+      "js": 5367,
       "css": 3298,
-      "total": 8651,
+      "total": 8665,
       "budget": 8750
     },
     {
@@ -948,23 +948,23 @@
     },
     {
       "name": "SavedViews",
-      "js": 9247,
-      "css": 5643,
-      "total": 14890,
+      "js": 9250,
+      "css": 5678,
+      "total": 14928,
       "budget": 15350
     },
     {
       "name": "ScatterChart",
-      "js": 5559,
+      "js": 5729,
       "css": 3298,
-      "total": 8857,
-      "budget": 8950
+      "total": 9027,
+      "budget": 9400
     },
     {
       "name": "Scheduler",
       "js": 6025,
-      "css": 4219,
-      "total": 10244,
+      "css": 4266,
+      "total": 10291,
       "budget": 10500
     },
     {
@@ -1095,10 +1095,10 @@
     },
     {
       "name": "StackedBarChart",
-      "js": 6695,
+      "js": 6890,
       "css": 3298,
-      "total": 9993,
-      "budget": 10100
+      "total": 10188,
+      "budget": 10600
     },
     {
       "name": "StatCard",

@@ -111,3 +111,27 @@ export function fraction(v: number, a: number, b: number) {
   const d = b - a;
   return Number.isFinite(d) ? (v - a) / d : (v / 2 - a / 2) / (b / 2 - a / 2);
 }
+
+/**
+ * Axis values in steps people count in (1, 2, 5, 10, 20, 25, 50…), from the one
+ * at or below `min` to the one at or above `max`: four to seven of them.
+ */
+export function niceTicks(min: number, max: number): number[] {
+  const raw = max / 5 - min / 5;
+  const unit = 10 ** Math.floor(Math.log10(raw));
+  // a hair of tolerance, so that 0.6 / 0.2 counts as 3
+  const size = [1, 2, unit >= 10 ? 2.5 : 5, 5, 10].find((m) => raw / unit <= m + 1e-9)!;
+  const step = size * unit;
+  const from = Math.floor(min / step + 1e-9);
+  const to = Math.ceil(max / step - 1e-9);
+  // numbers too large, too small or too close together to round: even parts
+  if (
+    !(unit > 1e-90) ||
+    Math.max(Math.abs(from), Math.abs(to)) > 1e12 ||
+    !Number.isFinite(from * step) ||
+    !Number.isFinite(to * step)
+  )
+    return [0, 1, 2, 3, 4].map((i) => min * (1 - i / 4) + max * (i / 4));
+  const digits = Math.max(0, -Math.floor(Math.log10(unit)));
+  return Array.from({ length: to - from + 1 }, (_, i) => +((from + i) * step).toFixed(digits) || 0);
+}

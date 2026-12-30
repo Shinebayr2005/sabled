@@ -8,6 +8,7 @@ import {
   useLegend,
   useWindowedRange,
   fraction,
+  niceTicks,
   type RangeOptions,
   type PlotOptions,
 } from "./shared";
@@ -155,7 +156,8 @@ function Plot({
     );
   if (items.some((s) => s.kind !== "line")) {
     min = Math.min(0, min);
-    max = Math.max(0, max);
+    // all zero: still an axis that starts at 0
+    max = Math.max(0, max) || (min < 0 ? 0 : 1);
   }
   if (min === max) {
     const pad = Math.abs(min) * 0.1 || 1;
@@ -163,7 +165,9 @@ function Plot({
     max = Math.min(Number.MAX_VALUE, max + pad);
   }
   const w = Math.max(160, width || 560);
-  const ticks = Array.from({ length: 5 }, (_, i) => max * (1 - i / 4) + min * (i / 4));
+  const ticks = niceTicks(min, max);
+  min = ticks[0];
+  max = ticks[ticks.length - 1];
   const left = Math.min(w * 0.36, Math.max(36, ...ticks.map((v) => format(v).length * 7 + 12)));
   const right = w - 16,
     bottom = h - 30,

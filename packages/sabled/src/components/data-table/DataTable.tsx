@@ -5,6 +5,7 @@ import Table, { type TableProps, type SortDescriptor } from "../table/Table";
 import Pagination, { type PaginationProps } from "../pagination/Pagination";
 import Input from "../input/Input";
 import Button from "../button/Button";
+import { Icon } from "../../utils/icons";
 import { t, useWords } from "../../utils/locale";
 
 export type DataFilters = Record<string, string | number | boolean>;
@@ -68,7 +69,16 @@ function PageSearch({
     const timer = setTimeout(() => apply(text), debounceMs);
     return () => clearTimeout(timer);
   }, [text, filter, debounceMs, apply]);
-  return <Input label={label} value={text} onValueChange={setText} clearable />;
+  return (
+    <Input
+      aria-label={label}
+      placeholder={label}
+      value={text}
+      onValueChange={setText}
+      clearable
+      startContent={<Icon name="search" />}
+    />
+  );
 }
 
 export default function DataTable<T extends object>({

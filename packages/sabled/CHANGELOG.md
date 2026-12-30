@@ -1,5 +1,15 @@
 # sabled
 
+## 0.9.52
+
+### Patch Changes
+
+- Charts with round axes, and less room above a table.
+
+  - LineChart, AreaChart, BarChart, StackedBarChart, CompositeChart and ScatterChart number their axes in round steps (0, 10, 20…) that cover the data. They used to split the data's own range into four, which gave labels such as 18.75. A bar or area chart where everything is 0 starts at 0, not at -1.
+  - SavedViews takes one line where it fits: the name field, its button and the saved views. The field's name is inside it, and still read by screen readers.
+  - DataTable's search shows its name and a search icon inside the field, not a label above it.
+
 ## 0.9.51
 
 ### Patch Changes

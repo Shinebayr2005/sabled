@@ -13,6 +13,16 @@
   flex-wrap: wrap;
   min-width: 0;
 }
+/* one line where it fits: the name field and its button, then the saved views */
+.sb-saved-views {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.sb-saved-views > :first-child {
+  flex: 1 1 16rem;
+  max-width: 24rem;
+}
 .sb-business-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));

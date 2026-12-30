@@ -39,15 +39,18 @@ export function SavedViews({
   const key = name.trim();
   return (
     <div
-      className={merge(cx("sb sb-business " + (className ?? "")), classNames?.base)}
+      className={merge(cx("sb sb-business sb-saved-views", className), classNames?.base)}
       style={styles?.base}
     >
-      <div
-        className={cx("sb-business-row", classNames?.items)}
-        style={{ alignItems: "end", ...styles?.items }}
-      >
+      <div className={cx("sb-business-row", classNames?.items)} style={styles?.items}>
         <div style={{ flex: "1 1 9rem", minWidth: 0 }}>
-          <Input fullWidth label={label} value={name} onValueChange={setName} />
+          <Input
+            fullWidth
+            aria-label={label}
+            placeholder={label}
+            value={name}
+            onValueChange={setName}
+          />
         </div>
         <Button
           variant="flat"
@@ -60,23 +63,25 @@ export function SavedViews({
           {saveLabel}
         </Button>
       </div>
-      <div className={cx("sb-business-row", classNames?.actions)} style={styles?.actions}>
-        {Object.entries(views).map(([k, v]) => (
-          <Chip
-            key={k}
-            style={{ maxWidth: "100%" }}
-            onClose={() => {
-              const next = { ...views };
-              delete next[k];
-              onChange(next);
-            }}
-          >
-            <button type="button" className="sb-press" onClick={() => onApply(v)}>
-              {k}
-            </button>
-          </Chip>
-        ))}
-      </div>
+      {Object.keys(views).length > 0 && (
+        <div className={cx("sb-business-row", classNames?.actions)} style={styles?.actions}>
+          {Object.entries(views).map(([k, v]) => (
+            <Chip
+              key={k}
+              style={{ maxWidth: "100%" }}
+              onClose={() => {
+                const next = { ...views };
+                delete next[k];
+                onChange(next);
+              }}
+            >
+              <button type="button" className="sb-press" onClick={() => onApply(v)}>
+                {k}
+              </button>
+            </Chip>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

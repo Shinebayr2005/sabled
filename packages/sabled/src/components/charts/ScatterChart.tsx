@@ -1,6 +1,6 @@
 import React from "react";
 import { Frame, num, type ChartOptions } from "./frame";
-import { fraction, useLegend, useWindowedRange, type RangeOptions } from "./shared";
+import { fraction, niceTicks, useLegend, useWindowedRange, type RangeOptions } from "./shared";
 import type { ChartColor } from "../../utils/chart";
 import { t, useWords } from "../../utils/locale";
 export interface ScatterPoint {
@@ -28,10 +28,14 @@ export function ScatterChart(props: ScatterChartProps) {
     low = Math.min(low, p.y);
     high = Math.max(high, p.y);
   }
-  const start = points[0]?.x,
-    end = points[points.length - 1]?.x;
-  const x = (v: number) => (start === end ? 265 : 65 + 400 * fraction(v, start, end));
-  const y = (v: number) => (low === high ? 140 : 260 - 240 * fraction(v, low, high));
+  // a single value has no range: its only label sits in the middle
+  const ticksOf = (a: number, b: number) => (a < b ? niceTicks(a, b) : points.length ? [a] : []);
+  const across = ticksOf(points[0]?.x, points[points.length - 1]?.x);
+  const up = ticksOf(low, high);
+  const at = (v: number, ticks: number[]) =>
+    ticks.length > 1 ? fraction(v, ticks[0], ticks[ticks.length - 1]) : 0.5;
+  const x = (v: number) => 65 + 400 * at(v, across);
+  const y = (v: number) => 260 - 240 * at(v, up);
   const circles = points.map((p, i) => (
     <circle
       key={i}
@@ -60,25 +64,23 @@ export function ScatterChart(props: ScatterChartProps) {
     >
       {(active) => (
         <>
-          {[0, 0.25, 0.5, 0.75, 1].map((t) => (
-            <g key={t}>
+          {up.map((v) => (
+            <g key={v}>
               <path
-                d={"M60 " + (260 - 240 * t) + "H470"}
+                d={"M60 " + y(v) + "H470"}
                 stroke="currentColor"
                 opacity=".16"
                 strokeDasharray="4 4"
               />
-              {(high !== low || t === 0.5) && (
-                <text x="54" y={265 - 240 * t} textAnchor="end">
-                  {format(low * (1 - t) + t * high)}
-                </text>
-              )}
-              {(end !== start || t === 0.5) && (
-                <text x={65 + 400 * t} y={288} textAnchor="middle">
-                  {format(start * (1 - t) + end * t)}
-                </text>
-              )}
+              <text x="54" y={y(v) + 5} textAnchor="end">
+                {format(v)}
+              </text>
             </g>
+          ))}
+          {across.map((v) => (
+            <text key={v} x={x(v)} y={288} textAnchor="middle">
+              {format(v)}
+            </text>
           ))}
           {circles}
           {points[active] && (
