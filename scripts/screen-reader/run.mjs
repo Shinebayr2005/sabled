@@ -196,7 +196,10 @@ try {
       await reader?.clearSpokenPhraseLog();
       await press(keys);
       await page.waitForTimeout(keysOnly ? 250 : mac ? 1200 : 500);
-      const said = keysOnly ? "" : (await reader.spokenPhraseLog()).join(" | ");
+      let said = keysOnly ? "" : (await reader.spokenPhraseLog()).join(" | ");
+      // the log can miss a phrase that the next one cuts short; the item under
+      // VoiceOver's cursor is still what the user is on
+      if (mac && !keysOnly) said += ` | on: ${await reader.itemText()}`;
       const missing = keysOnly ? [] : expected.filter((re) => !re.test(said)).map(String);
       list.push({ id, keys, said, missing, focus: await focused() });
     }
