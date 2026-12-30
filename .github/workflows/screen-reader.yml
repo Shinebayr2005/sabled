@@ -16,11 +16,16 @@ on:
         description: Some of the components, such as select,form
         type: string
         default: ""
+      mac:
+        description: Machine for VoiceOver; GitHub is sometimes out of one kind
+        type: choice
+        options: [macos-15, macos-15-intel, macos-14, macos-26]
+        default: macos-15
   push:
     branches: ["screen-reader/**"]
 
 concurrency:
-  group: screen-reader-${{ github.ref }}
+  group: screen-reader-${{ github.ref }}-${{ inputs.mac }}
   cancel-in-progress: true
 
 permissions:
@@ -61,7 +66,7 @@ jobs:
 
   voiceover:
     if: inputs.reader != 'nvda'
-    runs-on: macos-15
+    runs-on: ${{ inputs.mac || 'macos-15' }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
