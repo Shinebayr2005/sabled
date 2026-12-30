@@ -1,6 +1,6 @@
-// Presses the keys of research/screen-reader-log.md with NVDA running and
-// checks what it says. Needs Windows, a build, and Guidepup, which is not a
-// dependency of this repository (.github/workflows/screen-reader.yml):
+// Presses the keys of research/screen-reader-log.md with a screen reader running
+// and checks what it says: NVDA on Windows, VoiceOver on macOS. Needs Guidepup,
+// which is not a dependency of this repository (.github/workflows/screen-reader.yml):
 //
 //   npm i --no-save @guidepup/guidepup && npx @guidepup/setup setup && npx @guidepup/setup install
 //   node scripts/screen-reader/run.mjs [--browser=firefox] [--only=select]
@@ -15,7 +15,9 @@ import { createServer } from "vite";
 const arg = (name) =>
   process.argv.find((a) => a.startsWith("--" + name + "="))?.slice(name.length + 3);
 const keysOnly = process.argv.includes("--keys-only");
-const browserName = arg("browser") ?? "chromium";
+const mac = process.platform === "darwin";
+const readerName = mac ? "voiceover" : "nvda";
+const browserName = arg("browser") ?? (mac ? "webkit" : "chromium");
 
 // [keys, what must be said]: every pattern has to match the speech of its step
 const CASES = {
@@ -124,7 +126,8 @@ const CASES = {
   ],
 };
 
-const { nvda } = keysOnly ? {} : (await import("@guidepup/guidepup")).default;
+const guidepup = keysOnly ? {} : (await import("@guidepup/guidepup")).default;
+const reader = mac ? guidepup.voiceOver : guidepup.nvda;
 const server = await createServer({
   configFile: false,
   root: resolve("scripts/screen-reader"),
@@ -142,7 +145,7 @@ const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));
 
 const press = (keys) => {
-  const target = keysOnly ? page.keyboard : nvda;
+  const target = keysOnly ? page.keyboard : reader;
   if (keys.startsWith("type:")) return target.type(keys.slice(5));
   return target.press(keys, keysOnly ? undefined : { capture: true });
 };
@@ -162,7 +165,7 @@ try {
   await page.bringToFront();
   if (!keysOnly) {
     // report every phrase, not only the first after a key
-    await nvda.start({ capture: true });
+    await reader.start({ capture: true });
     // give the browser window the keyboard, as a click into the page does
     await page.locator("#start").click();
   }
@@ -173,10 +176,10 @@ try {
     await page.locator("#start").focus();
     await page.waitForTimeout(keysOnly ? 50 : 1500);
     for (const [keys, ...expected] of steps) {
-      await nvda?.clearSpokenPhraseLog();
+      await reader?.clearSpokenPhraseLog();
       await press(keys);
       await page.waitForTimeout(keysOnly ? 250 : 500);
-      const said = keysOnly ? "" : (await nvda.spokenPhraseLog()).join(" | ");
+      const said = keysOnly ? "" : (await reader.spokenPhraseLog()).join(" | ");
       const missing = keysOnly ? [] : expected.filter((re) => !re.test(said)).map(String);
       list.push({ id, keys, said, missing, focus: await focused() });
     }
@@ -185,7 +188,7 @@ try {
   for (const [id, steps] of Object.entries(CASES)) {
     if (only && !only.includes(id)) continue;
     let list = await run(id, steps);
-    // a key can get lost while NVDA is still reading the new page
+    // a key can get lost while the screen reader is still reading the new page
     if (list.some((r) => r.missing.length)) {
       console.log(
         `     ${id}: trying again after ${list.filter((r) => r.missing.length).length} misses`,
@@ -200,12 +203,15 @@ try {
       );
   }
 } finally {
-  await nvda?.stop();
+  await reader?.stop();
   await browser.close();
   await server.close();
 }
 mkdirSync("dist/screen-reader", { recursive: true });
-writeFileSync(`dist/screen-reader/nvda-${browserName}.json`, JSON.stringify(results, null, 2));
+writeFileSync(
+  `dist/screen-reader/${readerName}-${browserName}.json`,
+  JSON.stringify(results, null, 2),
+);
 const failed = results.filter((r) => r.missing.length);
 if (errors.length) console.error(errors.join("\n"));
 console.log(`${results.length - failed.length} of ${results.length} steps as expected`);

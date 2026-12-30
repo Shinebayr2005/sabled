@@ -1,7 +1,7 @@
 name: Screen reader
 
-# Runs the real NVDA on a Windows runner over the twenty components of
-# research/screen-reader-log.md and checks what it says. By hand, or by pushing
+# Runs the real NVDA (Windows) and VoiceOver (macOS) over the twenty components of
+# research/screen-reader-log.md and checks what they say. By hand, or by pushing
 # a branch named screen-reader/... Not part of CI: speech timing on a shared
 # runner is less steady than the browser tests.
 on:
@@ -44,4 +44,31 @@ jobs:
         if: always()
         with:
           name: nvda-${{ matrix.browser }}
+          path: dist/screen-reader/
+
+  voiceover:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install webkit
+      # as System Settings, Keyboard, "Keyboard navigation": Tab stops at buttons
+      - run: defaults write NSGlobalDomain AppleKeyboardUIMode -int 2
+      - name: Install VoiceOver control through Guidepup
+        run: |
+          npm install --no-save --no-audit --no-fund @guidepup/guidepup@0.41.1 @guidepup/setup@0.30.0
+          npx guidepup setup --ci
+          npx guidepup install
+      - name: Press the keys and check the speech
+        run: node scripts/screen-reader/run.mjs --browser=webkit
+        timeout-minutes: 25
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voiceover-webkit
           path: dist/screen-reader/
