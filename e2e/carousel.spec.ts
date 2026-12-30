@@ -67,19 +67,26 @@ test("arrows, dots and keys glide to a slide and keep it at rest", async ({ page
   await expect.poll(() => scrollPos(c)).toBeLessThanOrEqual(1);
 });
 
-/** Send the track a scrollend while it is still gliding, as a glide that just ended does. */
+/**
+ * Send the track a scrollend halfway through its next glide, as a glide that
+ * just ended does. Set before the key press: a slow machine may only get to the
+ * page again when the glide is over.
+ */
 const lateScrollEnd = (c: Locator, andThen?: "jump to 3") =>
-  track(c).evaluate(async (t, then) => {
+  track(c).evaluate((t, then) => {
     const from = t.scrollLeft;
     const step = t.querySelector<HTMLElement>("[data-slide]")!.offsetWidth;
-    while (Math.abs(t.scrollLeft - from) < step / 2)
-      await new Promise((resolve) => requestAnimationFrame(resolve));
-    t.dispatchEvent(new Event("scrollend"));
-    if (then) {
-      const third = t.querySelectorAll<HTMLElement>("[data-slide]")[2];
-      const by = third.getBoundingClientRect().left - t.getBoundingClientRect().left;
-      t.scrollTo({ left: t.scrollLeft + by, behavior: "instant" });
-    }
+    const halfway = () => {
+      if (Math.abs(t.scrollLeft - from) < step / 2) return;
+      t.removeEventListener("scroll", halfway);
+      t.dispatchEvent(new Event("scrollend"));
+      if (then) {
+        const third = t.querySelectorAll<HTMLElement>("[data-slide]")[2];
+        const by = third.getBoundingClientRect().left - t.getBoundingClientRect().left;
+        t.scrollTo({ left: t.scrollLeft + by, behavior: "instant" });
+      }
+    };
+    t.addEventListener("scroll", halfway);
   }, andThen);
 
 test("the end of an earlier glide doesn't stop the next one on the way", async ({ page }) => {
@@ -91,8 +98,8 @@ test("the end of an earlier glide doesn't stop the next one on the way", async (
     ["End", `${count} of ${count}`],
     ["Home", `1 of ${count}`],
   ]) {
-    await page.keyboard.press(key);
     await lateScrollEnd(c);
+    await page.keyboard.press(key);
     await settled(c, label);
   }
 });
@@ -102,8 +109,8 @@ test("a glide the user takes over ends where they leave it", async ({ page }) =>
   await c.scrollIntoViewIfNeeded();
   const count = await c.locator("[data-slide]").count();
   await track(c).focus();
-  await page.keyboard.press("End");
   await lateScrollEnd(c, "jump to 3");
+  await page.keyboard.press("End");
   await settled(c, `3 of ${count}`);
 });
 
