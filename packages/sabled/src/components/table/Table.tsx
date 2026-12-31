@@ -669,7 +669,7 @@ function Table<T extends object>({
     <div
       className={merge(
         cx(
-          "sb relative w-full",
+          "sb relative w-full min-w-0",
           !removeWrapper && "rounded-xl border border-default-200 bg-content1 shadow-sm",
           // the rows scroll in what the footer leaves of the max height
           (virtual || (stickyHeader && hasFooter)) && "flex flex-col",

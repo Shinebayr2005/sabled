@@ -51,7 +51,7 @@ const Marquee = forwardRef<HTMLDivElement, MarqueeProps>(
       ref={ref}
       className={merge(
         cx(
-          "sb sb-marquee flex overflow-hidden",
+          "sb sb-marquee flex min-w-0 overflow-hidden",
           vertical ? "flex-col" : "flex-row",
           pauseOnHover && "sb-marquee-pause",
           fade && (vertical ? "sb-marquee-fade-y" : "sb-marquee-fade-x"),

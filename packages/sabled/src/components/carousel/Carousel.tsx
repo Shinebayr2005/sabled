@@ -851,7 +851,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
         data-effect={effect}
         // vertical: give the carousel a height (e.g. className="h-72"); the slides fill what the controls leave
         className={merge(
-          cx("sb group/carousel relative", vertical && "flex flex-col"),
+          cx("sb group/carousel relative min-w-0", vertical && "flex flex-col"),
           className,
           classNames?.base,
         )}

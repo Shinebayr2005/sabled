@@ -122,6 +122,26 @@ test.describe("phone", () => {
     await onScreen(page, last);
   });
 
+  test("what scrolls sideways keeps the width of the grid it is in", async ({ page }) => {
+    for (const name of ["carousel", "table", "tabs", "marquee"]) {
+      await openDocs(page, name);
+      // a grid item is as wide as its content unless it says otherwise
+      await page.addStyleTag({
+        content: ".preview-canvas > div:last-child { display: grid !important }",
+      });
+      await settled(page);
+      const wide = () =>
+        page
+          .locator(".preview-canvas > div:last-child > .sb")
+          .evaluateAll((items) =>
+            items
+              .filter((el) => el.clientWidth > el.parentElement!.clientWidth + 1)
+              .map((el) => `${el.className} ${el.clientWidth}`),
+          );
+      await expect.poll(wide, name).toEqual([]);
+    }
+  });
+
   // tap beside what is drawn: `dx`, `dy` from the centre of the control
   const tapBeside = async (page: Page, target: Locator, dx: number, dy: number) => {
     await target.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));

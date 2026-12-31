@@ -574,7 +574,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
     <div
       ref={ref}
       className={merge(
-        cx("sb flex", vertical ? "flex-row items-start gap-4" : "flex-col gap-3"),
+        cx("sb flex min-w-0", vertical ? "flex-row items-start gap-4" : "flex-col gap-3"),
         className,
         classNames?.base,
       )}
