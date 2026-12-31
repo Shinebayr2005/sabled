@@ -1,5 +1,17 @@
 # sabled
 
+## 0.9.54
+
+### Patch Changes
+
+- Update from 0.9.50 if you use TimePicker: opening it crashed the page in the published package.
+
+  - TimePicker opens again. The minifier had broken one variable; every build is now checked for names that do not exist.
+  - Carousel, Transfer and Pagination keep the keyboard focus when the button you pressed turns off, such as Next on the last page.
+  - ContextMenu gives the focus back to its control in Firefox after Shift+F10.
+  - Screen readers hear more: the slide Carousel went to, what Transfer moved, tags added to and removed from TagsInput, and the title of Stepper's step.
+  - VoiceOver reads the whole value of TreeSelect, Cascader, TimePicker, MonthPicker, DateRangePicker and DateTimePicker. It used to cut the end off. Splitter's percentage is right too.
+
 ## 0.9.53
 
 ### Patch Changes

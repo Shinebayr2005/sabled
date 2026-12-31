@@ -216,7 +216,7 @@ const CASES = {
     ["Tab", /start time/i, /9:30/],
     ["Enter", /0?9/],
     ["ArrowDown", /10/],
-    ["Escape", /start time/i],
+    ...escape(/start time/i),
   ],
   "date-range-picker": [
     ["Tab", /trip/i, /12/, /15, 2026/],

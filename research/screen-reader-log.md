@@ -71,6 +71,29 @@
 
 Dropdown-ийг Enter-ээр нээхэд VoiceOver "You are currently in a menu" гээд эхний мөр дээр зогсоно, нэрийг нь дараагийн сумаар л хэлнэ.
 
+## Дараагийн 22 компонент (2026-12-31)
+
+Tree, TreeSelect, Cascader, CommandPalette, Transfer, Stepper, Carousel, SegmentedControl, ToggleGroup, TagsInput, Editable, CopyButton, Splitter, Upload, Popconfirm, ContextMenu, TimePicker, DateRangePicker, ColorPicker, Rating, PinInput, NumberInput. NVDA (Chrome, Firefox), VoiceOver (WebKit) гурваар.
+
+| Компонент                                         | Юу буруу байсан                                                                  | Засвар                                                       |
+| ------------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| TimePicker                                        | Бүтээсэн багцад нээхэд хуудас унадаг (npm 0.9.50). Шахагч нэг хувьсагчийг эвдсэн | Нэрийг сольсон, `scripts/check-dist.mjs` багцыг шалгана      |
+| TreeSelect, Cascader, TimePicker, DateRangePicker | VoiceOver утгын төгсгөлийг таслана: "Tokyo" → "To", "09:30" → "09"               | Төгсгөлд үл үзэгдэх зай нэмсэн                               |
+| Carousel                                          | Слайд солиход чимээгүй, сүүлийн слайд дээр focus алга болдог                     | "2 of 2" гэж хэлнэ, focus нөгөө сум руу шилжинэ              |
+| Transfer                                          | Зөөсний дараа чимээгүй, focus алга болдог                                        | "Moved Read to Selected" гэж хэлнэ, focus жагсаалтдаа үлдэнэ |
+| Pagination                                        | Сүүлийн хуудас дээр focus алга болдог                                            | Focus одоогийн хуудасны дугаар руу шилжинэ                   |
+| TagsInput                                         | Tag нэмэх, хасахад чимээгүй                                                      | "react added", "react removed" гэж хэлнэ                     |
+| Stepper                                           | Алхмын нэрийг хэлдэггүй, Firefox-д өмнөх алхмыг уншдаг                           | "Step 2 of 2: Payment" гэж уншина                            |
+| ContextMenu                                       | Firefox-д Shift+F10-аар нээгээд хаахад focus алга болдог                         | Focus нээсэн товч руугаа буцна                               |
+| Splitter                                          | VoiceOver 31%-ийг 26% гэж хэлдэг                                                 | `aria-valuetext` нэмсэн                                      |
+
+Мэдэгдэж байгаа, засаагүй зүйлс:
+
+- Splitter: NVDA сумыг өөрөө авдаг тул эхлээд NVDA+Space дарж focus mode руу орно.
+- PinInput: VoiceOver бүлгийн нэрийг ("Code") Tab-аар очиход хэлдэггүй, "Character 1 of 4" л гэнэ.
+- Tooltip: Firefox + NVDA заримдаа тайлбарыг товчтой хамт уншихгүй өнгөрдөг.
+- Carousel: NVDA focus шилжсэн сумыг эхлээд "unavailable" гэж хэлдэг.
+
 **Энэ нь хүний шалгалтыг орлохгүй.** iOS-ийн VoiceOver огт шалгагдаагүй. Уншсан дараалал ойлгомжтой эсэх, илүүц үг төвөгтэй эсэхийг хүн л шүүнэ.
 
 ## Тэмдэглэл

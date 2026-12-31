@@ -1,5 +1,5 @@
 {
-  "version": "0.9.53",
+  "version": "0.9.54",
   "rows": [
     {
       "name": "Accordion",
@@ -178,16 +178,16 @@
     },
     {
       "name": "Carousel",
-      "js": 9058,
+      "js": 9431,
       "css": 4620,
-      "total": 13678,
-      "budget": 13950
+      "total": 14051,
+      "budget": 14600
     },
     {
       "name": "Cascader",
-      "js": 7586,
-      "css": 4180,
-      "total": 11766,
+      "js": 7625,
+      "css": 4203,
+      "total": 11828,
       "budget": 11950
     },
     {
@@ -276,16 +276,16 @@
     },
     {
       "name": "ColorInput",
-      "js": 9265,
-      "css": 4656,
-      "total": 13921,
+      "js": 9210,
+      "css": 4708,
+      "total": 13918,
       "budget": 14050
     },
     {
       "name": "ColorPicker",
       "js": 4729,
-      "css": 4385,
-      "total": 9114,
+      "css": 4425,
+      "total": 9154,
       "budget": 9200
     },
     {
@@ -332,9 +332,9 @@
     },
     {
       "name": "ContextMenu",
-      "js": 4745,
+      "js": 4722,
       "css": 3260,
-      "total": 8005,
+      "total": 7982,
       "budget": 8150
     },
     {
@@ -353,9 +353,9 @@
     },
     {
       "name": "DataTable",
-      "js": 17759,
+      "js": 17921,
       "css": 7088,
-      "total": 24847,
+      "total": 25009,
       "budget": 25450
     },
     {
@@ -367,16 +367,16 @@
     },
     {
       "name": "DateRangePicker",
-      "js": 11549,
-      "css": 4864,
-      "total": 16413,
+      "js": 11603,
+      "css": 4907,
+      "total": 16510,
       "budget": 16600
     },
     {
       "name": "DateTimePicker",
-      "js": 12292,
-      "css": 5011,
-      "total": 17303,
+      "js": 12275,
+      "css": 5062,
+      "total": 17337,
       "budget": 17450
     },
     {
@@ -500,9 +500,9 @@
     },
     {
       "name": "FilterBar",
-      "js": 25442,
-      "css": 8105,
-      "total": 33547,
+      "js": 25478,
+      "css": 8149,
+      "total": 33627,
       "budget": 33650
     },
     {
@@ -773,9 +773,9 @@
     },
     {
       "name": "MonthPicker",
-      "js": 9672,
-      "css": 4163,
-      "total": 13835,
+      "js": 9671,
+      "css": 4192,
+      "total": 13863,
       "budget": 13950
     },
     {
@@ -829,9 +829,9 @@
     },
     {
       "name": "Pagination",
-      "js": 4305,
+      "js": 4452,
       "css": 3285,
-      "total": 7590,
+      "total": 7737,
       "budget": 7950
     },
     {
@@ -1067,16 +1067,16 @@
     },
     {
       "name": "Splitter",
-      "js": 3189,
+      "js": 3215,
       "css": 2595,
-      "total": 5784,
+      "total": 5810,
       "budget": 5900
     },
     {
       "name": "SplitterPanel",
-      "js": 3197,
+      "js": 3203,
       "css": 2595,
-      "total": 5792,
+      "total": 5798,
       "budget": 5900
     },
     {
@@ -1116,9 +1116,9 @@
     },
     {
       "name": "Stepper",
-      "js": 5789,
+      "js": 5836,
       "css": 5262,
-      "total": 11051,
+      "total": 11098,
       "budget": 11500
     },
     {
@@ -1158,10 +1158,10 @@
     },
     {
       "name": "TagsInput",
-      "js": 5588,
+      "js": 5821,
       "css": 3579,
-      "total": 9167,
-      "budget": 9250
+      "total": 9400,
+      "budget": 9800
     },
     {
       "name": "Text",
@@ -1193,9 +1193,9 @@
     },
     {
       "name": "TimePicker",
-      "js": 8137,
-      "css": 4297,
-      "total": 12434,
+      "js": 8183,
+      "css": 4338,
+      "total": 12521,
       "budget": 12600
     },
     {
@@ -1249,10 +1249,10 @@
     },
     {
       "name": "Transfer",
-      "js": 5883,
+      "js": 6340,
       "css": 4161,
-      "total": 10044,
-      "budget": 10450
+      "total": 10501,
+      "budget": 10950
     },
     {
       "name": "Transition",
@@ -1270,9 +1270,9 @@
     },
     {
       "name": "TreeSelect",
-      "js": 9625,
-      "css": 4448,
-      "total": 14073,
+      "js": 9597,
+      "css": 4506,
+      "total": 14103,
       "budget": 14250
     },
     {
@@ -1312,9 +1312,9 @@
     },
     {
       "name": "YearPicker",
-      "js": 9671,
-      "css": 4163,
-      "total": 13834,
+      "js": 9688,
+      "css": 4192,
+      "total": 13880,
       "budget": 13950
     }
   ]
