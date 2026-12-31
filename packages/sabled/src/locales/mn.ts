@@ -112,6 +112,7 @@ export const mn = {
     list: "жагсаалт",
     selected: "сонгосон",
     "Move {1} to {2}": "{1} зөөх: {2}",
+    "Moved {1} to {2}": "{1} зөөлөө: {2}",
     "{1} and {2} others": "{1} болон бусад {2}",
     "{1} more": "өөр {1}",
     "{1} of {2}": "{2}-с {1}",
@@ -167,6 +168,8 @@ export const mn = {
     "Last {1} days": "Сүүлийн {1} хоног",
     "This month": "Энэ сар",
     // files
+    "{1} added": "{1} нэмлээ",
+    "{1} removed": "{1} хаслаа",
     "1 file added": "1 файл нэмлээ",
     "Choose file": "Файл сонгох",
     "Choose folder": "Хавтас сонгох",

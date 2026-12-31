@@ -1,6 +1,6 @@
 import "../../styles/base.css";
 import "./styles.css";
-import React, { forwardRef, useId, useMemo, useState } from "react";
+import React, { forwardRef, useId, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { cx, merge } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
@@ -12,6 +12,8 @@ import {
   type ListOption,
   type ListOptionInput,
 } from "../../utils/options";
+import { useKeepFocus } from "../../hooks/useKeepFocus";
+import { announce } from "../../utils/announce";
 import { t, useWords } from "../../utils/locale";
 
 export interface TransferProps extends Omit<
@@ -198,11 +200,32 @@ const Transfer = forwardRef<HTMLDivElement, TransferProps>(
       .map((v) => options.find((o) => o.value === v))
       .filter((o): o is ListOption => !!o);
 
-    const toRight = (vals: Iterable<string>) => {
-      setChosen([...chosen, ...[...vals].filter((v) => !inRight.has(v))]);
+    const box = useRef<HTMLDivElement>(null);
+    useImperativeHandle(ref, () => box.current!, []);
+    // The arrow is off once its items have moved: back to the list they left,
+    // or to the other one when that is empty.
+    useKeepFocus(box, (lost) => {
+      const all = [...(box.current?.querySelectorAll<HTMLElement>("header input") ?? [])];
+      if (lost.previousElementSibling) all.reverse();
+      return all.find((el) => !el.matches(":disabled"));
+    });
+    const say = (vals: string[], to: number) => {
+      const names = vals.map((v) => options.find((o) => o.value === v)?.label ?? v);
+      announce(
+        t(
+          "Moved {1} to {2}",
+          names.length === 1 && typeof names[0] === "string" ? names[0] : names.length,
+          typeof titles[to] === "string" ? titles[to] : t(to ? "selected" : "available"),
+        ),
+      );
+    };
+    const toRight = (vals: string[]) => {
+      say(vals, 1);
+      setChosen([...chosen, ...vals.filter((v) => !inRight.has(v))]);
       setLeft(new Set());
     };
-    const toLeft = (vals: Iterable<string>) => {
+    const toLeft = (vals: string[]) => {
+      say(vals, 0);
       const out = new Set(vals);
       setChosen(chosen.filter((v) => !out.has(v)));
       setRight(new Set());
@@ -214,7 +237,7 @@ const Transfer = forwardRef<HTMLDivElement, TransferProps>(
 
     return (
       <div
-        ref={ref}
+        ref={box}
         className={merge(
           "sb sb-transfer flex w-full flex-wrap items-stretch gap-3",
           className,

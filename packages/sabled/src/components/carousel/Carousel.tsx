@@ -14,6 +14,7 @@ import { cx, merge } from "../../utils/cx";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
 import { useLatest } from "../../hooks/useLatest";
+import { useKeepFocus } from "../../hooks/useKeepFocus";
 import { t as word, useWords } from "../../utils/locale";
 
 /** Inner parts of Carousel that `classNames` can style. */
@@ -594,6 +595,11 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
     );
     const goRef = useLatest(go);
     const canPrev = loop || cur > 0;
+    const arrowRefs = useRef<(HTMLButtonElement | null)[]>([]);
+    useKeepFocus(root, (lost) => {
+      const at = arrowRefs.current.indexOf(lost);
+      return at < 0 ? null : arrowRefs.current[1 - at];
+    });
     const canNext = loop || (stacked ? cur < last : cur < last && !(spv === "auto" && atEnd));
 
     // ---- stacked effects: drag ---------------------------------------------
@@ -978,6 +984,9 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
             <>
               <button
                 type="button"
+                ref={(el) => {
+                  arrowRefs.current[0] = el;
+                }}
                 aria-label={word("Previous slide")}
                 aria-controls={`${id}-track`}
                 disabled={!canPrev}
@@ -1003,6 +1012,9 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
               </button>
               <button
                 type="button"
+                ref={(el) => {
+                  arrowRefs.current[1] = el;
+                }}
                 aria-label={word("Next slide")}
                 aria-controls={`${id}-track`}
                 disabled={!canNext}

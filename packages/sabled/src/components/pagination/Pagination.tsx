@@ -6,6 +6,7 @@ import { finite } from "../../utils/finite";
 import { useControllable } from "../../hooks/useControllable";
 import type { SbColor, SbSize } from "../../utils/props";
 import { announce } from "../../utils/announce";
+import { useKeepFocus } from "../../hooks/useKeepFocus";
 import { t, useWords } from "../../utils/locale";
 
 export type PaginationVariant = "flat" | "outlined" | "light";
@@ -193,6 +194,13 @@ const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
 
   // place the cursor on the current page's button; slide only after first paint
   const listRef = useRef<HTMLUListElement>(null);
+  // Next on the last page: the page it went to, or without numbers the other arrow
+  useKeepFocus(
+    listRef,
+    () =>
+      listRef.current?.querySelector<HTMLElement>("button[aria-current]") ??
+      listRef.current?.querySelector<HTMLElement>("button:not(:disabled)"),
+  );
   const [cursor, setCursor] = useState<React.CSSProperties | null>(null);
   const [animate, setAnimate] = useState(false);
   useIsomorphicLayoutEffect(() => {

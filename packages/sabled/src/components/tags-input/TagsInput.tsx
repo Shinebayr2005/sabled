@@ -9,6 +9,7 @@ import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
 import { useFieldError } from "../form/context";
 import { FieldFrame, fieldBox, type FieldBaseProps } from "../../utils/field";
+import { announce } from "../../utils/announce";
 import { t as word, useWords } from "../../utils/locale";
 
 export interface TagsInputProps
@@ -116,10 +117,12 @@ const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
       if (next.length !== tags.length) {
         field.clear();
         setTags(next);
+        announce(word("{1} added", next.slice(tags.length).join(", ")));
       }
     };
     const remove = (i: number) => {
       setTags(tags.filter((_, k) => k !== i));
+      announce(word("{1} removed", tags[i]));
       setReason(null);
       input.current?.focus();
     };
