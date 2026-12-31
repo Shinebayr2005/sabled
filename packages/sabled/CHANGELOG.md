@@ -1,5 +1,11 @@
 # sabled
 
+## 0.9.55
+
+### Patch Changes
+
+- 7a06561: Carousel, Table, Tabs and Marquee no longer push a CSS grid or flex row wider than the screen. They keep the width they are given and scroll inside it.
+
 ## 0.9.54
 
 ### Patch Changes
