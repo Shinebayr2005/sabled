@@ -112,10 +112,11 @@ export function TimePanel({
 }: TimePanelProps) {
   useWords();
   const minuteStep = Math.ceil(stepOf(stepProp));
-  const t = value ?? { hours: 0, minutes: 0, seconds: 0 };
-  const set = (patch: Partial<TimeValue>) => onChange({ ...t, ...patch });
-  const off = (patch: Partial<TimeValue>) => !!isTimeUnavailable?.({ ...t, ...patch });
-  const pm = t.hours >= 12;
+  // not `t`: terser mixed it up with the imported t() above and TimePicker crashed
+  const time = value ?? { hours: 0, minutes: 0, seconds: 0 };
+  const set = (patch: Partial<TimeValue>) => onChange({ ...time, ...patch });
+  const off = (patch: Partial<TimeValue>) => !!isTimeUnavailable?.({ ...time, ...patch });
+  const pm = time.hours >= 12;
   const hours = hour12
     ? Array.from({ length: 12 }, (_, i) => {
         const h12 = i === 0 ? 12 : i;
@@ -137,20 +138,20 @@ export function TimePanel({
       <Column
         label={translate("Hours")}
         items={hours}
-        current={value ? t.hours : null}
+        current={value ? time.hours : null}
         onPick={(h) => set({ hours: h })}
       />
       <Column
         label={translate("Minutes")}
         items={steps(60, "minutes")}
-        current={value ? t.minutes : null}
+        current={value ? time.minutes : null}
         onPick={(m) => set({ minutes: m })}
       />
       {withSeconds && (
         <Column
           label={translate("Seconds")}
           items={steps(60, "seconds")}
-          current={value ? t.seconds : null}
+          current={value ? time.seconds : null}
           onPick={(s) => set({ seconds: s })}
         />
       )}
@@ -162,7 +163,7 @@ export function TimePanel({
             { value: 1, text: translate("PM") },
           ]}
           current={value ? (pm ? 1 : 0) : null}
-          onPick={(p) => set({ hours: (t.hours % 12) + (p ? 12 : 0) })}
+          onPick={(p) => set({ hours: (time.hours % 12) + (p ? 12 : 0) })}
         />
       )}
     </div>
