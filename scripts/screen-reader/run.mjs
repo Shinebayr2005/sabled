@@ -139,7 +139,7 @@ const CASES = {
     ["ArrowDown", /resume/i, /1 of 2|level 2/i],
   ],
   "tree-select": [
-    ["Tab", /folder/i, /button|combo ?box/i],
+    ["Tab", /folder/i, /select/i, /button|combo ?box/i],
     ["Enter", /documents/i],
     ["ArrowDown", /pictures/i],
     ["Enter", /folder/i, /pictures/i],
@@ -219,7 +219,7 @@ const CASES = {
     ["Escape", /start time/i],
   ],
   "date-range-picker": [
-    ["Tab", /trip/i, /12/, /15/],
+    ["Tab", /trip/i, /12/, /15, 2026/],
     ["Enter", /march/i, /12/],
     ["ArrowRight", /13/],
     ["Escape", /trip/i],

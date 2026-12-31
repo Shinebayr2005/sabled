@@ -178,6 +178,9 @@ export function PickerField({
           <span className={cx("min-w-0 flex-1 truncate", !hasValue && "text-default-600")}>
             {hasValue ? display : placeholder}
           </span>
+          {/* Safari leaves the last one to three characters of a combobox button out
+              of its value: VoiceOver read "Tokyo" as "To". These go instead. */}
+          <span className="sr-only">{"\u00a0\u00a0\u00a0\u00a0"}</span>
         </button>
         <span className="pointer-events-none absolute end-3 flex items-center gap-1">
           {onClear && hasValue && !disabled && (
