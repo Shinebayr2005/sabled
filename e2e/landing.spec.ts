@@ -52,7 +52,7 @@ test("the introduction moved to /docs and the header links there", async ({ page
     .getByRole("link", { name: "Docs" })
     .click();
   await expect(page).toHaveURL(/\/docs$/);
-  await expect(page.locator("main h1")).toHaveText("Introduction");
+  await expect(page.locator("main h1")).toHaveText("Getting started");
 });
 
 test("the hero field is decorative and a click sends a wave through it", async ({ page }) => {

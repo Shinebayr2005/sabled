@@ -68,7 +68,7 @@ export default function Hero() {
       />
       <div className="relative mx-auto max-w-[80rem] px-5 pb-16 pt-16 sm:px-8 sm:pt-24 lg:pb-24 lg:pt-32">
         <Link
-          href="/installation"
+          href="/docs"
           className="inline-flex items-center gap-2 rounded-full border border-line bg-panel/70 py-1 pl-1 pr-3 text-xs text-ink-muted backdrop-blur transition-colors hover:border-line-strong hover:text-ink"
         >
           <span className="rounded-full bg-accent px-2 py-0.5 font-mono text-[0.68rem] font-semibold text-canvas">
@@ -99,7 +99,7 @@ export default function Hero() {
           </p>
           <div className="flex flex-wrap items-center gap-3 lg:justify-end">
             <InstallPill />
-            <Link href="/installation" className={primaryCta}>
+            <Link href="/docs" className={primaryCta}>
               {tx("Get started", "Эхлэх")}
               <span aria-hidden="true">→</span>
             </Link>

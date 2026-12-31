@@ -40,6 +40,7 @@ const ui = {
   "props.description": { en: "Description", mn: "Тайлбар" },
   "props.required": { en: "required", mn: "заавал" },
   "heading.link": { en: "Link to this section", mn: "Энэ хэсгийн холбоос" },
+  "page.size": { en: "{n} kB with its styles", mn: "загвартайгаа {n} kB" },
   "page.source": { en: "Source", mn: "Эх код" },
   "page.copiedImport": { en: "Copied import", mn: "Импортлох кодыг хууллаа" },
   "page.prev": { en: "Previous", mn: "Өмнөх" },
@@ -71,7 +72,7 @@ export const useT = () => {
 
 /** Sidebar group names. */
 const groupTitles: Record<string, string> = {
-  "Getting started": "Эхлэх",
+  Guide: "Заавар",
   Layout: "Байршил",
   Typography: "Бичвэр",
   Form: "Маягт",
@@ -85,33 +86,14 @@ const groupTitles: Record<string, string> = {
 
 /** Guide page titles (component pages keep their API name). */
 const pageTitles: Record<string, string> = {
-  introduction: "Танилцуулга",
-  installation: "Суулгах",
-  theming: "Theme тохируулах",
-  "bundle-size": "Багцын хэмжээ",
-  languages: "Хэл солих",
-  blocks: "Бэлэн загварууд",
-  integrations: "Холболтууд",
-  migration: "Шилжих заавар",
-  troubleshooting: "Асуудал шийдэх",
-  "best-practices": "Зөв хэрэглээ",
-  "ai-eval": "AI үнэлгээ",
+  introduction: "Эхлэх",
+  theming: "Theme ба хэл",
+  blocks: "Жишээнүүд",
+  troubleshooting: "Тусламж",
 };
 
 /** Page descriptions by page id. */
 const pageDescriptions: Record<string, string> = {
-  blocks:
-    "Нэвтрэх маягт, хяналтын самбар, CRUD хүснэгт, тохиргооны хуудасны бэлэн загваруудаас сонгож, кодыг нь төсөлдөө ашиглаарай.",
-  integrations:
-    "Sabled UI-г React Hook Form ба Zod, TanStack Query, Tailwind CSS-тэй холбох, тестлэгдсэн хуулж болох жишээнүүд.",
-  migration:
-    "Ant Design, MUI, Mantine-аас Sabled руу React аппаа нэг дэлгэцээр шилжүүлэх заавар, prop бүрийн харьцуулалттай.",
-  troubleshooting:
-    "Дарагдсан загвар, CSP, Next.js-ийн давхар CSS, бараан горим, удирдлагатай input, нэг өдрөөр зөрөх огноог засах.",
-  "ai-eval":
-    "Кодлогч агентууд Sabled-ээр бодит дэлгэц хэр зөв бүтээдгийг 20 даалгавраар, skill-тэй болон skill-гүйгээр compile хийж browser дээр шалгасан дүн.",
-  "best-practices":
-    "Sabled-ээр апп бүтээхэд хүртээмжтэй label, формын шалгалт, хариу мэдэгдэл, гүйцэтгэл, theme-ийн зөв дадал.",
   "filter-bar":
     "Хайлт болон хэд хэдэн шүүлтүүрийг нэг дор байрлуулж, сонгосон нөхцөлүүдээ арилгах боломж олгоно.",
   "drawer-form": "Жагсаалтаас гаралгүйгээр хажуугийн самбарт мэдээлэл нэмж, засах маягт нээнэ.",
@@ -253,16 +235,6 @@ const pageDescriptions: Record<string, string> = {
   "relative-time": "Огноог одоо цагтай харьцуулж, “5 минутын өмнө” гэх мэтээр харуулна.",
   "error-boundary":
     "Компонентод алдаа гарвал тухайн хэсэгт орлуулах агуулга харуулж, хуудасны бусад хэсгийг хэвийн ажиллуулна.",
-  introduction:
-    "Sabled UI гэж юу болох, React төсөлдөө анхны компонентоо хэрхэн ашиглахтай танилцаарай.",
-  installation:
-    "Sabled UI санг суулгаад React төсөлдөө товч нэмж туршаарай. CSS файл тусад нь оруулах шаардлагагүй.",
-  theming:
-    "Өнгө, булангийн дугуйралт, цайвар болон бараан горимыг шууд туршиж, тохиргоогоо хуулж аваарай.",
-  languages:
-    "Sabled UI-ийн бүх дотоод текст, огноо, тоог нэг дуудлагаар монгол эсвэл өөр хэл рүү шилжүүлэх.",
-  "bundle-size":
-    "Sabled UI-ийн компонент бүрийн Brotli-гийн дараах хэмжээ, JS ба CSS тусдаа, commit бүрийн шалгадаг төсөвтэй нь.",
   button:
     "Үйлдэл хийх эсвэл холбоос нээх товчны өнгө, хэмжээ, дүрс болон ачаалах үеийн харагдацыг тохируулна.",
   input: "Нэг мөр текст оруулах талбарт гарчиг, тайлбар, алдааны мэдээлэл нэмж болно.",
@@ -302,6 +274,13 @@ const pageDescriptions: Record<string, string> = {
   confirm: "Үйлдлийг үргэлжлүүлэх эсэхийг confirm() функцээр асууж, хариуг нь await ашиглан авна.",
   progress: "Ажил хэр зэрэг дууссаныг зурвасын уртаар харуулна.",
   spinner: "Ачаалж дуусах хугацаа тодорхойгүй үед эргэлдэх тэмдэг харуулна.",
+  introduction: "Sabled UI-г суулгаж, анхны React компонентоо ажиллуулаад хэрэгтэйгээ олоорой.",
+  theming:
+    "Өнгө, булангийн дугуйралт, бараан горим, дотоод текстийн хэлийг provider-гүйгээр шууд солино.",
+  blocks:
+    "Хяналтын самбар, CRUD хүснэгт, нэвтрэх маягт, тохиргооны бэлэн жишээг React Hook Form, Zod, TanStack Query-тэй нь хуулж аваарай.",
+  troubleshooting:
+    "Загвар, бараан горим, формын түгээмэл асуудлыг шийдэх, Ant Design, MUI, Mantine-аас шилжих заавар.",
 };
 
 /** Section headings used across the component pages. */
@@ -512,24 +491,12 @@ const headings: Record<string, string> = {
   Playground: "Playground",
   "Local preview": "Локал хувилбар",
   "Try it": "Туршиж үзэх",
-  Principles: "Зарчим",
   Components: "Компонентууд",
   Install: "Суулгах",
-  "Install via npm": "npm-ээр суулгах",
-  "Install via yarn": "yarn-аар суулгах",
-  "Install via pnpm": "pnpm-ээр суулгах",
-  "No CSS Import Needed": "CSS import хэрэггүй",
-  "Server rendering (Next.js)": "Server рендер (Next.js)",
-  "Global CSS from other libraries": "Бусад сангийн глобал CSS",
-  "Content Security Policy": "Content Security Policy (CSP)",
-  "TypeScript Support": "TypeScript",
-  "Tailwind CSS Integration": "Tailwind CSS-тэй хамт",
-  Requirements: "Шаардлага",
   "Use a component": "Компонент ашиглах",
   "Dark mode": "Бараан горим",
   "Theme builder": "Theme бүтээгч",
   "With CSS only": "Зөвхөн CSS-ээр",
-  "Styling inner parts (classNames)": "Дотоод хэсгийг стильдэх (classNames)",
   "Next.js": "Next.js",
   "Server rendering": "Server рендер",
   "Basic Usage": "Үндсэн хэрэглээ",
@@ -597,25 +564,27 @@ const headings: Record<string, string> = {
   "From Ant Design": "Ant Design-аас",
   "From MUI": "MUI-аас",
   "From Mantine": "Mantine-аас",
-  "Check the result": "Үр дүнг шалгах",
   Styles: "Загвар",
-  "What is measured": "Юуг хэмждэг вэ",
   Results: "Үр дүн",
-  "The tasks": "Даалгаврууд",
-  "Run it yourself": "Өөрөө ажиллуулах",
   Theme: "Theme",
   Theming: "Theme тохируулах",
-  Languages: "Хэл",
-  Mongolian: "Монгол",
-  "Another language": "Өөр хэл",
   Behaviour: "Ажиллагаа",
-  "Still stuck": "Шийдэгдээгүй бол",
   Forms: "Форм",
   Performance: "Гүйцэтгэл",
   "Sign in": "Нэвтрэх",
   Settings: "Тохиргоо",
   "Order approval": "Захиалга батлах",
   Selection: "Сонголт",
+  "AI agents": "AI агентууд",
+  "Typing a date": "Огноог гараар бичих",
+  Format: "Формат",
+  Steps: "Алхмууд",
+  Language: "Хэл",
+  "Good habits": "Сайн дадал",
+  "Moving from another library": "Өөр сангаас шилжих",
+  "Report a bug": "Алдаа мэдээлэх",
+  "Your own defaults and variants": "Өөрийн анхны утга ба хувилбар",
+  "Style the inner parts": "Дотоод хэсгийг загварчлах",
 };
 
 export const groupTitle = (lang: Lang, title: string) =>

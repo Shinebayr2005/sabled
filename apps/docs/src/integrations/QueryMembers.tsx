@@ -103,7 +103,7 @@ function Members() {
         />
       ) : (
         <Table
-          aria-label="Members"
+          aria-label="Team members"
           loading={members.isPending}
           data={members.data ?? []}
           rowKey="id"

@@ -11,7 +11,7 @@ import {
 import { mn } from "sabled/locales";
 
 export default function PageLanguage() {
-  const [language, setLanguage] = useState("mn");
+  const [language, setLanguage] = useState("en");
 
   useEffect(() => {
     setLocale(language === "mn" ? mn : undefined);

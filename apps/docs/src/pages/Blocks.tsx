@@ -1,64 +1,135 @@
-import { Example, Section } from "../components/DocComponents";
+import { Preview } from "../components/Preview";
+import { Section } from "../components/Section";
 import { useLang, useTx } from "../i18n";
-import { Link } from "../components/Link";
 import Dashboard from "../blocks/Dashboard";
-import DashboardCode from "../blocks/Dashboard.tsx?raw";
+import dashboardCode from "../blocks/Dashboard.tsx?raw";
 import SignIn from "../blocks/SignIn";
-import SignInCode from "../blocks/SignIn.tsx?raw";
+import signInCode from "../blocks/SignIn.tsx?raw";
 import Settings from "../blocks/Settings";
-import SettingsCode from "../blocks/Settings.tsx?raw";
+import settingsCode from "../blocks/Settings.tsx?raw";
 import Crud from "../blocks/Crud";
-import CrudCode from "../blocks/Crud.tsx?raw";
+import crudCode from "../blocks/Crud.tsx?raw";
 import Wizard from "../blocks/Wizard";
-import Directory from "../blocks/Directory";
-import directoryCode from "../blocks/Directory.tsx?raw";
 import wizardCode from "../blocks/Wizard.tsx?raw";
+import HookFormZod from "../integrations/HookFormZod";
+import hookFormZodCode from "../integrations/HookFormZod.tsx?raw";
+import HookFormUpload from "../integrations/HookFormUpload";
+import hookFormUploadCode from "../integrations/HookFormUpload.tsx?raw";
+import QueryTable from "../integrations/QueryTable";
+import queryTableCode from "../integrations/QueryTable.tsx?raw";
+import QueryMembers from "../integrations/QueryMembers";
+import queryMembersCode from "../integrations/QueryMembers.tsx?raw";
+import TailwindTheme from "../integrations/TailwindTheme";
+import tailwindThemeCode from "../integrations/TailwindTheme.tsx?raw";
+
+const code = (text: string) => <code className="prose-code">{text}</code>;
+
 export default function Blocks() {
   const mn = useLang() === "mn";
   const tx = useTx();
   return (
-    <>
-      <p>
-        {tx(
-          "These demos use local data. Connect loadPage, authenticate and save to your own server.",
-          "Жишээ өгөгдөл ашиглана. loadPage, authenticate, save функцээр серверээ холбоно.",
-        )}
-      </p>
+    <div className="[&_p]:text-ink-muted">
       <Section title="Dashboard">
-        <Example code={DashboardCode}>
+        <p>
+          {tx(
+            <>A table that pages, filters and sorts through {code("loadPage")}.</>,
+            <>Хуудаслалт, шүүлт, эрэмбийг {code("loadPage")}-ээр авдаг хүснэгт.</>,
+          )}
+        </p>
+        <Preview code={dashboardCode}>
           <Dashboard mn={mn} />
-        </Example>
-        <Link className="text-accent-ink underline" href="/components/data-table">
-          DataTable API →
-        </Link>
+        </Preview>
       </Section>
       <Section title="Create, edit and delete">
-        <Example code={CrudCode}>
+        <Preview code={crudCode}>
           <Crud mn={mn} />
-        </Example>
+        </Preview>
       </Section>
       <Section title="Sign in">
-        <Example code={SignInCode}>
+        <Preview code={signInCode}>
           <SignIn mn={mn} />
-        </Example>
+        </Preview>
       </Section>
       <Section title="Settings">
-        <Example code={SettingsCode}>
+        <Preview code={settingsCode}>
           <Settings mn={mn} />
-        </Example>
+        </Preview>
       </Section>
       <Section title="React Hook Form + Zod">
-        <code>npm i react-hook-form zod</code>
-        <Example code={wizardCode}>
+        <p>
+          {tx(
+            <>
+              Wrap each field in a Controller: {code("value")} and {code("onValueChange")} carry the
+              value, {code("errorMessage")} the schema&apos;s message. Submit it empty to see the
+              errors.
+            </>,
+            <>
+              Талбар бүрийг Controller-оор ороож, {code("value")}, {code("onValueChange")}-ээр
+              утгыг, {code("errorMessage")}-ээр schema-ийн мессежийг дамжуулна. Хоосон илгээж алдааг
+              нь харна уу.
+            </>,
+          )}
+        </p>
+        <Preview code={hookFormZodCode}>
+          <HookFormZod />
+        </Preview>
+        <p>
+          {tx(
+            "Uploaded files are a form value too. Name a file fail.txt to see a refused one.",
+            "Upload хийсэн файл мөн form-ийн утга болно. fail.txt нэртэй файлаар татгалзсан тохиолдлыг үзнэ.",
+          )}
+        </p>
+        <Preview code={hookFormUploadCode}>
+          <HookFormUpload />
+        </Preview>
+        <p>{tx("The same in two steps:", "Хоёр алхамтай нь:")}</p>
+        <Preview code={wizardCode}>
           <Wizard mn={mn} />
-        </Example>
+        </Preview>
       </Section>
-      <Section title="TanStack Query + Tailwind CSS">
-        <code>npm i @tanstack/react-query</code>
-        <Example code={directoryCode}>
-          <Directory mn={mn} />
-        </Example>
+      <Section title="TanStack Query">
+        <p>
+          {tx(
+            "Loading options, a failed request with Retry (pick Ops) and switches that roll back when the server refuses (turn Sam off on Engineering).",
+            "Сонголт ачаалах, амжилтгүй хүсэлтийг Retry-ээр давтах (Ops сонгоно уу), сервер татгалзвал буцдаг switch (Engineering дээр Sam-ийг унтраана уу).",
+          )}
+        </p>
+        <Preview code={queryMembersCode}>
+          <QueryMembers />
+        </Preview>
+        <p>
+          {tx(
+            <>
+              Run a table&apos;s {code("loadPage")} through {code("fetchQuery")} and pages already
+              seen come from the cache.
+            </>,
+            <>
+              Хүснэгтийн {code("loadPage")}-ийг {code("fetchQuery")}-ээр дамжуулбал өмнө үзсэн
+              хуудас cache-ээс ирнэ.
+            </>,
+          )}
+        </p>
+        <Preview code={queryTableCode}>
+          <QueryTable />
+        </Preview>
       </Section>
-    </>
+      <Section title="Tailwind CSS">
+        <p>
+          {tx(
+            <>
+              Your utility replaces Sabled&apos;s for the same property, without tailwind-merge. A{" "}
+              {code("dark")} class switches everything inside it.
+            </>,
+            <>
+              Таны utility ижил property-ийн Sabled-ийн классын оронд орно, tailwind-merge хэрэггүй.{" "}
+              {code("dark")} класс доторх бүх зүйлийг бараан болгоно.
+            </>,
+          )}
+        </p>
+        <Preview code={tailwindThemeCode}>
+          <TailwindTheme />
+        </Preview>
+      </Section>
+    </div>
   );
 }

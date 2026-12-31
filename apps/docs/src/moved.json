@@ -1,0 +1,9 @@
+{
+  "/installation": "/docs#install",
+  "/languages": "/theming#language",
+  "/integrations": "/blocks#react-hook-form-zod",
+  "/migration": "/troubleshooting#moving-from-another-library",
+  "/best-practices": "/troubleshooting#good-habits",
+  "/bundle-size": "/docs#components",
+  "/ai-eval": "/docs#ai-agents"
+}

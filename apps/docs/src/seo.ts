@@ -4,29 +4,17 @@ import { localize } from "./router";
 
 const searchTitles: Record<string, [string, string]> = {
   introduction: [
-    "React components and TypeScript examples",
-    "React компонентууд ба TypeScript жишээ",
+    "Install Sabled UI in React, Vite or Next.js",
+    "React, Vite, Next.js төсөлд Sabled UI суулгах",
   ],
-  installation: [
-    "Install Sabled UI in Vite or Next.js",
-    "Vite болон Next.js төсөлд Sabled UI суулгах",
-  ],
+  theming: ["React themes, dark mode and translations", "React theme, бараан горим ба орчуулга"],
   blocks: [
-    "React dashboard, sign-in and settings templates",
-    "React хяналтын самбар, нэвтрэх болон тохиргооны загвар",
+    "React dashboard, sign-in, CRUD and form examples",
+    "React хяналтын самбар, нэвтрэх, CRUD, формын жишээ",
   ],
-  integrations: [
-    "React Hook Form, Zod, TanStack Query and Tailwind with Sabled UI",
-    "Sabled UI-г React Hook Form, Zod, TanStack Query, Tailwind-тай хэрэглэх",
-  ],
-  theming: ["React themes, colors and dark mode", "React загвар, өнгө ба бараан горим"],
-  languages: [
-    "Translate React components without a provider",
-    "React компонентуудыг provider-гүйгээр орчуулах",
-  ],
-  "bundle-size": [
-    "React component bundle size per component",
-    "React компонент бүрийн багцын хэмжээ",
+  troubleshooting: [
+    "Fix common problems or move from Ant Design, MUI, Mantine",
+    "Түгээмэл асуудал ба Ant Design, MUI, Mantine-аас шилжих",
   ],
   "data-table": [
     "React Data Table with server-side pagination",

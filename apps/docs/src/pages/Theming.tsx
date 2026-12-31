@@ -19,8 +19,12 @@ import {
   type ThemePreset,
   type ThemeRadius,
 } from "sabled";
-import { CodeBlock, DemoBox, Section } from "../components/DocComponents";
+import { CodeBlock } from "../components/Code";
+import { Preview } from "../components/Preview";
+import { Section } from "../components/Section";
 import { useTx } from "../i18n";
+import PageLanguage from "../integrations/PageLanguage";
+import pageLanguageCode from "../integrations/PageLanguage.tsx?raw";
 
 /** sabled's default theme colours (packages/sabled/scripts/gen-tokens.mjs). */
 const DEFAULTS = {
@@ -272,6 +276,12 @@ ${Object.entries(themeVariables(options))
     <div>
       <Presets />
       <Section title="Theme builder">
+        <p className="mb-4 text-ink-muted">
+          {tx(
+            "Change anything and copy the code below it, or download the theme. The JSON file opens here again.",
+            "Хүссэнээ өөрчлөөд доорх кодыг хуулах эсвэл theme-ээ татаж авна. JSON файлыг энд буцаан нээж болно.",
+          )}
+        </p>
         <div className="grid gap-6 md:grid-cols-[260px_1fr]">
           <div className="space-y-5">
             <div>
@@ -504,6 +514,27 @@ ${Object.entries(themeVariables(options))
         </div>
       </Section>
 
+      <Section title="Dark mode">
+        <p className="text-ink-muted mb-4">
+          {tx(
+            <>
+              Dark mode is opt-in. Add <code>class="dark"</code> (or <code>data-theme="dark"</code>)
+              to <code>&lt;html&gt;</code> or any container, or call <code>setTheme</code>.
+            </>,
+            <>
+              Бараан горимыг идэвхжүүлэхийн тулд <code>&lt;html&gt;</code> эсвэл сонгосон элементдээ{" "}
+              <code>class="dark"</code> (эсвэл <code>data-theme="dark"</code>) нэмэх, эсвэл{" "}
+              <code>setTheme</code> дуудна.
+            </>,
+          )}
+        </p>
+        <CodeBlock
+          code={`setTheme({ mode: "dark" });              // whole page
+setTheme({ mode: "dark", target: panel }); // just one element
+resetTheme();                              // back to the defaults`}
+        />
+      </Section>
+
       <Section title="With CSS only">
         <p className="text-ink-muted mb-4">
           {tx(
@@ -521,39 +552,7 @@ ${Object.entries(themeVariables(options))
         />
       </Section>
 
-      <Section title="Theme scales and CSS export">
-        <p className="text-ink-muted mb-4">
-          {tx(
-            "Spacing sets the base unit. Density multiplies that unit for gaps, padding and control sizes. Type size scales body text independently. Border and shadow apply to standard borders and elevations. Download CSS and apply the indicated data-theme to your root element.",
-            "Зай нь үндсэн нэгжийг тогтооно. Нягтрал нь завсар, дотор зай, удирдлагын хэмжээг энэ нэгжээр өсгөж, багасгана. Бичвэрийн хэмжээг тусад нь тохируулна. Хүрээ, сүүдэр нь стандарт загваруудад үйлчилнэ. CSS файлаа татаж, заасан data-theme утгыг үндсэн элементэд тавина.",
-          )}
-        </p>
-        <CodeBlock language="css" code={css} />
-      </Section>
-
-      <Section title="Component defaults and custom variants">
-        <p className="text-ink-muted mb-4">
-          {tx(
-            "Define your component once outside render. Instance props override the named variant, which overrides defaults. Classes accumulate and styles merge per slot. The original component stays unchanged.",
-            "Компонентоо render функцийн гадна нэг удаа үүсгэнэ. Шууд өгсөн утга нь сонгосон хувилбараас, хувилбар нь үндсэн тохиргооноос давуу. Хэсэг бүрийн класс болон загварыг нэгтгэнэ. Эх компонент өөрчлөгдөхгүй.",
-          )}
-        </p>
-        <CodeBlock
-          code={`import { Button, createComponent } from "sabled";
-
-const Action = createComponent(Button, {
-  defaults: { size: "sm", radius: "lg" },
-  variants: {
-    checkout: { color: "primary", variant: "shadow" },
-    remove: { color: "danger", variant: "outlined" },
-  },
-});
-
-<Action customVariant="checkout" size="lg">Pay</Action>`}
-        />
-      </Section>
-
-      <Section title="Styling inner parts (classNames and styles)">
+      <Section title="Style the inner parts">
         <p className="text-ink-muted mb-4">
           {tx(
             <>
@@ -568,7 +567,7 @@ const Action = createComponent(Button, {
             </>,
           )}
         </p>
-        <DemoBox className="grid gap-4 sm:grid-cols-2">
+        <Preview className="grid gap-4 sm:grid-cols-2">
           <Input
             label="Username"
             styles={{ label: { letterSpacing: "0.08em" } }}
@@ -587,7 +586,7 @@ const Action = createComponent(Button, {
           >
             Each part of the card takes its own classes.
           </Card>
-        </DemoBox>
+        </Preview>
         <div className="mt-4">
           <CodeBlock
             code={`<Input
@@ -610,25 +609,69 @@ const Action = createComponent(Button, {
         </p>
       </Section>
 
-      <Section title="Dark mode">
+      <Section title="Your own defaults and variants">
         <p className="text-ink-muted mb-4">
           {tx(
-            <>
-              Dark mode is opt-in. Add <code>class="dark"</code> (or <code>data-theme="dark"</code>)
-              to <code>&lt;html&gt;</code> or any container, or call <code>setTheme</code>.
-            </>,
-            <>
-              Бараан горимыг идэвхжүүлэхийн тулд <code>&lt;html&gt;</code> эсвэл сонгосон элементдээ{" "}
-              <code>class="dark"</code> (эсвэл <code>data-theme="dark"</code>) нэмэх, эсвэл{" "}
-              <code>setTheme</code> дуудна.
-            </>,
+            "Define it once, outside render. A prop on the element wins over the variant, and the variant over the defaults.",
+            "Render функцийн гадна нэг удаа үүсгэнэ. Элемент дээр өгсөн prop хувилбараас, хувилбар нь үндсэн тохиргооноос давуу.",
           )}
         </p>
         <CodeBlock
-          code={`setTheme({ mode: "dark" });              // whole page
-setTheme({ mode: "dark", target: panel }); // just one element
-resetTheme();                              // back to the defaults`}
+          code={`import { Button, createComponent } from "sabled";
+
+const Action = createComponent(Button, {
+  defaults: { size: "sm", radius: "lg" },
+  variants: {
+    checkout: { color: "primary", variant: "shadow" },
+    remove: { color: "danger", variant: "outlined" },
+  },
+});
+
+<Action customVariant="checkout" size="lg">Pay</Action>`}
         />
+      </Section>
+
+      <Section title="Language">
+        <p className="text-ink-muted">
+          {tx(
+            "One call puts every built-in text, screen reader name, date and number in your language. Mongolian is included.",
+            "Нэг дуудлага бүх дотоод текст, screen reader-ийн нэр, огноо, тоог таны хэл рүү шилжүүлнэ. Монгол хэл багтсан.",
+          )}
+        </p>
+        <CodeBlock
+          code={`import { setLocale } from "sabled";
+import { mn } from "sabled/locales";
+
+setLocale(mn); // once, next to the root`}
+        />
+        <Preview code={pageLanguageCode}>
+          <PageLanguage />
+        </Preview>
+        <p className="text-ink-muted">
+          {tx(
+            "For another language, write the texts by their English original; TypeScript lists them all. What you leave out stays English.",
+            "Өөр хэлэнд текстээ англи эхээр нь бичнэ; TypeScript бүгдийг жагсаана. Орхисон нь англиараа үлдэнэ.",
+          )}
+        </p>
+        <CodeBlock
+          code={`import { setLocale, type Locale } from "sabled";
+
+const de: Locale = {
+  code: "de",
+  words: {
+    "Next page": "Nächste Seite",
+    "Page {1} of {2}": "Seite {1} von {2}",
+  },
+};
+
+setLocale(de);`}
+        />
+        <p className="text-ink-muted">
+          {tx(
+            "In Next.js, call it in a “use client” file that the layout imports. The language belongs to the whole page, so a server that answers in several languages should set it in the browser.",
+            "Next.js-д layout импортолдог “use client” файлд дуудна. Хэл бүх хуудсанд үйлчилдэг тул олон хэлээр хариулдаг сервер дээр browser-т тохируулна.",
+          )}
+        </p>
       </Section>
     </div>
   );

@@ -1,4 +1,4 @@
-import { Section } from "./DocComponents";
+import { Section } from "./Section";
 import { useLang } from "../i18n";
 import { KEYBOARD, keyLabel } from "../keyboard";
 

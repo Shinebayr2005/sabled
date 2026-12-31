@@ -15,7 +15,7 @@
       "strict": false,
       "skills": ["./"],
       "license": "MIT",
-      "homepage": "https://sabled.vercel.app/installation",
+      "homepage": "https://sabled.vercel.app/docs",
       "keywords": ["react", "ui", "components", "sabled"]
     }
   ]

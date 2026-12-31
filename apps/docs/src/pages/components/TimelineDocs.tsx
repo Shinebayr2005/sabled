@@ -39,7 +39,7 @@ const TimelineDocs = () => (
         <Timeline
           dashed
           reverse
-          className="w-80"
+          className="w-full max-w-full max-w-80"
           items={[
             { title: "v0.4", time: "March", color: "default" },
             { title: "v0.6", time: "September" },

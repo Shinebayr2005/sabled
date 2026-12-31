@@ -19,7 +19,7 @@ test("blocks use local data, filter, and save changes", async ({ page }) => {
 });
 test("the CRUD block adds, validates, edits and deletes", async ({ page }) => {
   await page.goto("/blocks");
-  const table = page.getByRole("table", { name: "Members" });
+  const table = page.getByRole("table", { name: "Members", exact: true });
   await page.getByRole("button", { name: "Add member" }).click();
   const drawer = page.getByRole("dialog", { name: "New member" });
   await expect(drawer).toBeVisible();
@@ -191,7 +191,6 @@ for (const theme of ["light", "dark"]) {
     for (const [path, ready] of [
       ["/components/data-table", "Orkhon"],
       ["/blocks", "Orkhon"],
-      ["/integrations", "Ada"],
     ]) {
       await page.goto(path);
       await page.getByRole("cell", { name: ready, exact: true }).waitFor();

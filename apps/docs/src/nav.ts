@@ -1,5 +1,6 @@
 // Single source of truth for the docs: sidebar, routes, page headers,
 // prev/next links and search all read from here.
+import moved from "./moved.json" with { type: "json" };
 import { lazy, type ComponentType, type LazyExoticComponent } from "react";
 
 export interface DocPage {
@@ -41,95 +42,39 @@ const c = (
 
 export const groups: DocGroup[] = [
   {
-    title: "Getting started",
+    title: "Guide",
     pages: [
       {
         id: "introduction",
-        title: "Introduction",
+        title: "Getting started",
         path: "/docs",
         description:
-          "Browse React components by task, try an interactive form and copy TypeScript examples for your project.",
+          "Install Sabled UI, render your first React component and find the one you need.",
         Page: lazy(() => import("./pages/Introduction")),
       },
       {
-        id: "installation",
-        title: "Installation",
-        path: "/installation",
-        description:
-          "Install Sabled UI with npm, pnpm or Yarn, then render your first React component in Vite or Next.js.",
-        Page: lazy(() => import("./pages/Installation")),
-      },
-      {
         id: "theming",
-        title: "Theming",
+        title: "Theming and language",
         path: "/theming",
         description:
-          "Change colors, corner radius and light/dark mode at runtime without a provider or rebuild.",
+          "Change colors, corner radius, dark mode and the built-in texts at runtime, without a provider or rebuild.",
         Page: lazy(() => import("./pages/Theming")),
       },
       {
-        id: "languages",
-        title: "Languages",
-        path: "/languages",
-        description:
-          "Put every built-in text of Sabled UI, and its dates and numbers, in your language with one call.",
-        Page: lazy(() => import("./pages/Languages")),
-      },
-      {
-        id: "bundle-size",
-        title: "Bundle size",
-        path: "/bundle-size",
-        description:
-          "The size of every Sabled UI component after Brotli, JS and CSS apart, with the budget each commit checks.",
-        Page: lazy(() => import("./pages/BundleSize")),
-      },
-      {
         id: "blocks",
-        title: "Blocks",
+        title: "Examples",
         path: "/blocks",
         description:
-          "Copy a working dashboard, CRUD table, sign-in form or settings panel into your app.",
+          "Copy a working dashboard, CRUD table, sign-in form or settings panel, wired to React Hook Form, Zod and TanStack Query.",
         Page: lazy(() => import("./pages/Blocks")),
       },
       {
-        id: "integrations",
-        title: "Integrations",
-        path: "/integrations",
-        description:
-          "Use Sabled UI with React Hook Form and Zod, TanStack Query and Tailwind CSS: tested, copyable examples.",
-        Page: lazy(() => import("./pages/Integrations")),
-      },
-      {
-        id: "migration",
-        title: "Migration",
-        path: "/migration",
-        description:
-          "Move a React app from Ant Design, MUI or Mantine to Sabled one screen at a time, with a prop-by-prop map.",
-        Page: lazy(() => import("./pages/Migration")),
-      },
-      {
         id: "troubleshooting",
-        title: "Troubleshooting",
+        title: "Help",
         path: "/troubleshooting",
         description:
-          "Fix overridden styles, CSP, duplicate CSS in Next.js, dark mode, controlled inputs and dates that shift by a day.",
+          "Fix common styling, dark mode and form problems, or move from Ant Design, MUI or Mantine.",
         Page: lazy(() => import("./pages/Troubleshooting")),
-      },
-      {
-        id: "best-practices",
-        title: "Best practices",
-        path: "/best-practices",
-        description:
-          "Accessible labels, form validation, feedback, performance and theming habits for apps built with Sabled.",
-        Page: lazy(() => import("./pages/BestPractices")),
-      },
-      {
-        id: "ai-eval",
-        title: "AI eval",
-        path: "/ai-eval",
-        description:
-          "How well coding agents build real screens with Sabled: 20 tasks, compiled and clicked through in a browser, with and without the skill.",
-        Page: lazy(() => import("./pages/AiEval")),
       },
     ],
   },
@@ -1165,6 +1110,10 @@ export const neighbours = (page: DocPage) => {
   return { prev: pages[i - 1], next: pages[i + 1] };
 };
 
-export const legacyPath = (id: string) => pages.find((p) => p.id === id)?.path;
+/** Where a guide page that was merged into another one lives now. */
+export const movedPath = (path: string) => (moved as Record<string, string>)[path];
+
+export const legacyPath = (id: string) =>
+  pages.find((p) => p.id === id)?.path ?? movedPath(`/${id}`);
 
 export const REPO = "https://github.com/Shinebayr2005/sabled";

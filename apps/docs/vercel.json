@@ -20,6 +20,76 @@
       "source": "/&",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/installation",
+      "destination": "/docs#install",
+      "permanent": true
+    },
+    {
+      "source": "/languages",
+      "destination": "/theming#language",
+      "permanent": true
+    },
+    {
+      "source": "/integrations",
+      "destination": "/blocks#react-hook-form-zod",
+      "permanent": true
+    },
+    {
+      "source": "/migration",
+      "destination": "/troubleshooting#moving-from-another-library",
+      "permanent": true
+    },
+    {
+      "source": "/best-practices",
+      "destination": "/troubleshooting#good-habits",
+      "permanent": true
+    },
+    {
+      "source": "/bundle-size",
+      "destination": "/docs#components",
+      "permanent": true
+    },
+    {
+      "source": "/ai-eval",
+      "destination": "/docs#ai-agents",
+      "permanent": true
+    },
+    {
+      "source": "/mn/installation",
+      "destination": "/mn/docs#install",
+      "permanent": true
+    },
+    {
+      "source": "/mn/languages",
+      "destination": "/mn/theming#language",
+      "permanent": true
+    },
+    {
+      "source": "/mn/integrations",
+      "destination": "/mn/blocks#react-hook-form-zod",
+      "permanent": true
+    },
+    {
+      "source": "/mn/migration",
+      "destination": "/mn/troubleshooting#moving-from-another-library",
+      "permanent": true
+    },
+    {
+      "source": "/mn/best-practices",
+      "destination": "/mn/troubleshooting#good-habits",
+      "permanent": true
+    },
+    {
+      "source": "/mn/bundle-size",
+      "destination": "/mn/docs#components",
+      "permanent": true
+    },
+    {
+      "source": "/mn/ai-eval",
+      "destination": "/mn/docs#ai-agents",
+      "permanent": true
     }
   ]
 }

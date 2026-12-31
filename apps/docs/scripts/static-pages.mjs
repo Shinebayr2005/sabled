@@ -4,7 +4,8 @@ import { execFileSync } from "node:child_process";
 process.env.NODE_ENV = "production";
 const { createElement } = await import("react");
 const { prerenderToNodeStream } = await import("react-dom/static");
-const { pages } = await import("../src/nav.ts");
+const { pages, movedPath } = await import("../src/nav.ts");
+const { redirects } = JSON.parse(readFileSync("vercel.json", "utf8"));
 
 const origin = new URL(process.env.DOCS_ORIGIN || "https://sabled.vercel.app").origin;
 const template = readFileSync("dist/index.html", "utf8");
@@ -185,6 +186,13 @@ for (const page of [{ path: "/", id: "home" }, ...pages]) {
     );
   }
 }
+const { default: moved } = await import("../src/moved.json", { with: { type: "json" } });
+for (const old of Object.keys(moved))
+  for (const prefix of ["", "/mn"]) {
+    const rule = redirects.find((r) => r.source === prefix + old);
+    if (rule?.destination !== prefix + movedPath(old))
+      throw Error("vercel.json does not redirect " + prefix + old + " like src/moved.json");
+  }
 for (const [target, source] of links) {
   if (!locations.has(origin + target) && !existsSync("dist" + target))
     throw Error("Broken internal link from " + source + " to " + target);

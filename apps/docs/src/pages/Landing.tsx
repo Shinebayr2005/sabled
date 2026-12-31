@@ -439,13 +439,7 @@ const BundleSize = () => {
             {tx(
               "Each component on its own, styles included, after Brotli compression.",
               "Компонент бүр дангаараа, загвараа оруулаад, Brotli-гаар шахсны дараа.",
-            )}{" "}
-            <Link href="/bundle-size" className="text-accent underline underline-offset-2">
-              {tx(
-                `All ${componentSizes.rows.length} exports`,
-                `Бүх ${componentSizes.rows.length} export`,
-              )}
-            </Link>
+            )}
           </p>
           <ul
             className="space-y-2.5"
@@ -589,7 +583,7 @@ const Closing = () => {
         </h2>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
           <InstallPill />
-          <Link href="/installation" className={primaryCta}>
+          <Link href="/docs" className={primaryCta}>
             {tx("Read the docs", "Заавар үзэх")}
             <span aria-hidden="true">→</span>
           </Link>

@@ -7,8 +7,8 @@ import Sidebar from "./components/Sidebar";
 import Toc from "./components/Toc";
 import { KeyboardSection } from "./components/KeyboardTable";
 import { PageFooter, PageHeader } from "./components/PageChrome";
-import { findPage, legacyPath } from "./nav";
-import { scrollToHash, useLegacyHashRedirect, usePath } from "./router";
+import { findPage, legacyPath, movedPath } from "./nav";
+import { navigate, scrollToHash, useLegacyHashRedirect, usePath } from "./router";
 import { Link } from "./components/Link";
 import { SabledMark } from "./brand/SabledMark";
 import { useLang, useT } from "./i18n";
@@ -50,6 +50,11 @@ function App() {
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   useLegacyHashRedirect(legacyPath);
+  // vercel.json redirects these too; this covers other hosts and local runs
+  const moved = movedPath(path);
+  useEffect(() => {
+    if (moved) navigate(moved, { replace: true });
+  }, [moved]);
 
   // New page: close the drawer (during render, not in an effect)...
   const [menuPath, setMenuPath] = useState(path);
@@ -121,7 +126,7 @@ function App() {
                   <PageFooter page={page} />
                 </>
               ) : (
-                <NotFound />
+                !moved && <NotFound />
               )}
             </article>
           </main>

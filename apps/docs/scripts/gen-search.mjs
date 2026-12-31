@@ -46,4 +46,10 @@ for (const file of files) {
 
 mkdirSync(join(docs, "src", "generated"), { recursive: true });
 writeFileSync(join(docs, "src", "generated", "search.json"), JSON.stringify(out, null, 2) + "\n");
+// The size line in each component page's header: name -> kB with its styles.
+const { rows } = JSON.parse(readFileSync(join(docs, "src", "component-sizes.json"), "utf8"));
+writeFileSync(
+  join(docs, "src", "generated", "sizes.json"),
+  JSON.stringify(Object.fromEntries(rows.map((r) => [r.name, r.total / 1000])), null, 2) + "\n",
+);
 console.log(`gen-search: ${Object.keys(out).length} pages`);

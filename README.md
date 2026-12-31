@@ -84,7 +84,7 @@ As a Claude Code plugin:
 /plugin install sabled@skill
 ```
 
-Then type `/sabled` in Claude Code (`/sabled:sabled` from the plugin) or `$sabled` in Codex. Offline: download the [ZIP](https://sabled.vercel.app/downloads/sabled.zip) ([SHA-256](https://sabled.vercel.app/downloads/sabled.zip.sha256)) and extract `sabled` into `.claude/skills/` or `.agents/skills/`. The source lives in [skills/sabled](skills/sabled). See the [installation guide](https://sabled.vercel.app/installation).
+Then type `/sabled` in Claude Code (`/sabled:sabled` from the plugin) or `$sabled` in Codex. Offline: download the [ZIP](https://sabled.vercel.app/downloads/sabled.zip) ([SHA-256](https://sabled.vercel.app/downloads/sabled.zip.sha256)) and extract `sabled` into `.claude/skills/` or `.agents/skills/`. The source lives in [skills/sabled](skills/sabled). See the [getting started guide](https://sabled.vercel.app/docs).
 
 Start with the [component index](https://sabled.vercel.app/llms.txt).
 Each component has a JSON file, such as [Select](https://sabled.vercel.app/api/Select.json),

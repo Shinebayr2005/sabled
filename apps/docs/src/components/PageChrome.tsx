@@ -2,6 +2,7 @@ import { Button } from "sabled";
 import { useState } from "react";
 import { groupOf, neighbours, REPO, type DocPage } from "../nav";
 import { Link } from "./Link";
+import sizes from "../generated/sizes.json";
 import { groupTitle, pageDescription, pageTitle, useLang, useT } from "../i18n";
 import {
   CheckIcon,
@@ -15,7 +16,7 @@ import {
 const docsFile = (page: DocPage) =>
   page.component
     ? `apps/docs/src/pages/components/${page.title}Docs.tsx`
-    : `apps/docs/src/pages/${page.title}.tsx`;
+    : `apps/docs/src/pages/${page.id[0].toUpperCase()}${page.id.slice(1)}.tsx`;
 
 /** `import { Button } from "sabled"` with a copy button. */
 const ImportLine = ({ name }: { name: string }) => {
@@ -57,6 +58,7 @@ export const PageHeader = ({ page }: { page: DocPage }) => {
   const group = groupOf(page);
   const lang = useLang();
   const t = useT();
+  const size = (sizes as Record<string, number>)[page.importName ?? page.title];
   return (
     <header className="mb-10 border-b border-line pb-8">
       <p className="mb-2 text-sm font-medium text-accent-ink">{groupTitle(lang, group.title)}</p>
@@ -79,6 +81,11 @@ export const PageHeader = ({ page }: { page: DocPage }) => {
           >
             <GitHubIcon size={13} /> {t("page.source")}
           </a>
+          {size && (
+            <span className="px-1 text-xs text-ink-muted">
+              {t("page.size", { n: size.toFixed(1) })}
+            </span>
+          )}
         </div>
       )}
     </header>

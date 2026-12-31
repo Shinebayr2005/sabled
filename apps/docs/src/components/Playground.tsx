@@ -2,7 +2,7 @@ import { PlaygroundControl, PlaygroundToggle } from "./PlaygroundControl";
 import { Button, Input } from "sabled";
 import { useMemo, useState, type ComponentType, type ReactNode } from "react";
 import generatedProps from "../generated/props.json";
-import { PreviewPanel } from "./DocComponents";
+import { PreviewPanel } from "./Preview";
 import { useT } from "../i18n";
 
 import { controlFor, type Value, type Control, type PropRow } from "./playgroundOptions";

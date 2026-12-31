@@ -1,44 +1,4 @@
 {
-  "ai-eval": [
-    {
-      "title": "What is measured",
-      "id": "what-is-measured"
-    },
-    {
-      "title": "Results",
-      "id": "results"
-    },
-    {
-      "title": "The tasks",
-      "id": "the-tasks"
-    },
-    {
-      "title": "Run it yourself",
-      "id": "run-it-yourself"
-    }
-  ],
-  "best-practices": [
-    {
-      "title": "Accessibility",
-      "id": "accessibility"
-    },
-    {
-      "title": "Forms",
-      "id": "forms"
-    },
-    {
-      "title": "Feedback",
-      "id": "feedback"
-    },
-    {
-      "title": "Performance",
-      "id": "performance"
-    },
-    {
-      "title": "Theming",
-      "id": "theming"
-    }
-  ],
   "blocks": [
     {
       "title": "Dashboard",
@@ -61,71 +21,6 @@
       "id": "react-hook-form-zod"
     },
     {
-      "title": "TanStack Query + Tailwind CSS",
-      "id": "tanstack-query-tailwind-css"
-    }
-  ],
-  "bundle-size": [],
-  "installation": [
-    {
-      "title": "Requirements",
-      "id": "requirements"
-    },
-    {
-      "title": "Install via npm",
-      "id": "install-via-npm"
-    },
-    {
-      "title": "Sabled AI skill",
-      "id": "sabled-ai-skill"
-    },
-    {
-      "title": "Install via yarn",
-      "id": "install-via-yarn"
-    },
-    {
-      "title": "Install via pnpm",
-      "id": "install-via-pnpm"
-    },
-    {
-      "title": "Vite",
-      "id": "vite"
-    },
-    {
-      "title": "Usage",
-      "id": "usage"
-    },
-    {
-      "title": "No CSS Import Needed",
-      "id": "no-css-import-needed"
-    },
-    {
-      "title": "Server rendering (Next.js)",
-      "id": "server-rendering-next-js"
-    },
-    {
-      "title": "Global CSS from other libraries",
-      "id": "global-css-from-other-libraries"
-    },
-    {
-      "title": "Content Security Policy",
-      "id": "content-security-policy"
-    },
-    {
-      "title": "TypeScript Support",
-      "id": "typescript-support"
-    },
-    {
-      "title": "Tailwind CSS Integration",
-      "id": "tailwind-css-integration"
-    }
-  ],
-  "integrations": [
-    {
-      "title": "React Hook Form + Zod",
-      "id": "react-hook-form-zod"
-    },
-    {
       "title": "TanStack Query",
       "id": "tanstack-query"
     },
@@ -136,48 +31,20 @@
   ],
   "introduction": [
     {
-      "title": "Try it",
-      "id": "try-it"
+      "title": "Install",
+      "id": "install"
     },
     {
-      "title": "Keyboard navigation",
-      "id": "keyboard-navigation"
+      "title": "Use a component",
+      "id": "use-a-component"
     },
     {
-      "title": "Principles",
-      "id": "principles"
+      "title": "AI agents",
+      "id": "ai-agents"
     },
     {
       "title": "Components",
       "id": "components"
-    }
-  ],
-  "languages": [
-    {
-      "title": "Mongolian",
-      "id": "mongolian"
-    },
-    {
-      "title": "Another language",
-      "id": "another-language"
-    }
-  ],
-  "migration": [
-    {
-      "title": "From Ant Design",
-      "id": "from-ant-design"
-    },
-    {
-      "title": "From MUI",
-      "id": "from-mui"
-    },
-    {
-      "title": "From Mantine",
-      "id": "from-mantine"
-    },
-    {
-      "title": "Check the result",
-      "id": "check-the-result"
     }
   ],
   "theming": [
@@ -190,24 +57,24 @@
       "id": "theme-builder"
     },
     {
+      "title": "Dark mode",
+      "id": "dark-mode"
+    },
+    {
       "title": "With CSS only",
       "id": "with-css-only"
     },
     {
-      "title": "Theme scales and CSS export",
-      "id": "theme-scales-and-css-export"
+      "title": "Style the inner parts",
+      "id": "style-the-inner-parts"
     },
     {
-      "title": "Component defaults and custom variants",
-      "id": "component-defaults-and-custom-variants"
+      "title": "Your own defaults and variants",
+      "id": "your-own-defaults-and-variants"
     },
     {
-      "title": "Styling inner parts (classNames and styles)",
-      "id": "styling-inner-parts-classnames-and-styles"
-    },
-    {
-      "title": "Dark mode",
-      "id": "dark-mode"
+      "title": "Language",
+      "id": "language"
     }
   ],
   "troubleshooting": [
@@ -216,16 +83,35 @@
       "id": "styles"
     },
     {
-      "title": "Theme",
-      "id": "theme"
-    },
-    {
       "title": "Behaviour",
       "id": "behaviour"
     },
     {
-      "title": "Still stuck",
-      "id": "still-stuck"
+      "title": "Good habits",
+      "id": "good-habits"
+    },
+    {
+      "title": "Moving from another library",
+      "id": "moving-from-another-library"
+    },
+    {
+      "title": "From Ant Design",
+      "id": "from-ant-design",
+      "parent": "Moving from another library"
+    },
+    {
+      "title": "From MUI",
+      "id": "from-mui",
+      "parent": "Moving from another library"
+    },
+    {
+      "title": "From Mantine",
+      "id": "from-mantine",
+      "parent": "Moving from another library"
+    },
+    {
+      "title": "Report a bug",
+      "id": "report-a-bug"
     }
   ],
   "accordion": [

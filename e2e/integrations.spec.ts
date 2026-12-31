@@ -1,12 +1,12 @@
 import { test, expect } from "@playwright/test";
 import { settled } from "./helpers";
 
-// The examples on /integrations and the two integration blocks on /blocks:
+// The examples on /blocks that use other libraries:
 // Sabled with React Hook Form + Zod, TanStack Query and Tailwind CSS.
 
 test.describe("React Hook Form + Zod", () => {
   test("shows each schema error, focuses the first and submits typed values", async ({ page }) => {
-    await page.goto("/integrations");
+    await page.goto("/blocks");
     const form = page.getByRole("form", { name: "Invite" });
     await form.getByRole("button", { name: "Send invite" }).click();
     const name = form.getByRole("textbox", { name: "Name" });
@@ -49,7 +49,7 @@ test.describe("React Hook Form + Zod", () => {
   test("Upload is a form value: missing, running and failed files block the submit", async ({
     page,
   }) => {
-    await page.goto("/integrations");
+    await page.goto("/blocks");
     const form = page.getByRole("form", { name: "Report" });
     const send = form.getByRole("button", { name: "Send report" });
     const file = (name: string) => ({ name, mimeType: "text/plain", buffer: Buffer.from("x") });
@@ -74,12 +74,14 @@ test.describe("TanStack Query", () => {
   test("loads options and rows, retries a failed request and rolls back a refused update", async ({
     page,
   }) => {
-    await page.goto("/integrations");
-    const table = page.getByRole("table", { name: "Members" });
+    await page.goto("/blocks");
+    const table = page.getByRole("table", { name: "Team members" });
     await expect(table.getByRole("row", { name: /Ada/ })).toBeVisible();
     await expect(table.getByRole("row", { name: /Sara/ })).toBeVisible();
 
     const team = page.getByRole("combobox", { name: "Team" });
+    // the list stays shut until its options have come
+    await expect(team).toHaveText("Design");
     await team.click();
     await page.getByRole("option", { name: "Ops" }).click();
     const failed = page.getByRole("alert").filter({ hasText: "Could not load members" });
@@ -111,11 +113,12 @@ test.describe("TanStack Query", () => {
   test("DataTable pages, sorts and searches on the server and reuses cached pages", async ({
     page,
   }) => {
-    await page.goto("/integrations");
+    await page.goto("/blocks");
     const table = page.getByRole("table", { name: "Orders" });
+    const orders = page.locator(".sb-data-table").filter({ has: table });
     const requests = page.getByLabel("Server requests");
     await expect(table.getByRole("cell", { name: "Ada 1", exact: true })).toBeVisible();
-    const pages = page.locator(".sb-data-table").getByRole("navigation");
+    const pages = orders.getByRole("navigation");
     await pages.getByRole("button", { name: /\b2$/ }).click();
     await expect(table.getByRole("cell", { name: "Farah 6", exact: true })).toBeVisible();
     const seen = await requests.textContent();
@@ -124,23 +127,9 @@ test.describe("TanStack Query", () => {
     await expect(requests).toHaveText(seen!);
     await table.getByRole("button", { name: "Total" }).click();
     await expect(table.getByRole("row").nth(1)).toContainText("10");
-    await page.locator(".sb-data-table").getByRole("textbox", { name: "Search" }).fill("dulma");
+    await orders.getByRole("textbox", { name: "Search" }).fill("dulma");
     await expect(table.getByRole("row")).toHaveCount(5);
     await expect(table.getByRole("cell", { name: "Dulma 4", exact: true })).toBeVisible();
-  });
-
-  test("TanStack Query switches teams inside a wrapping Tailwind layout", async ({ page }) => {
-    await page.goto("/blocks");
-    const button = page.getByRole("button", { name: "Switch team", exact: true });
-    const row = button.locator("..");
-    await expect(row).toHaveCSS("display", "flex");
-    await expect(row).toHaveCSS("flex-wrap", "wrap");
-    await expect(row.locator("output")).toHaveText("Design · Ada, Sara");
-    await button.focus();
-    await button.press("Enter");
-    await expect(row.locator("output")).toHaveText("Engineering · Lin, Sam");
-    await button.click();
-    await expect(row.locator("output")).toHaveText("Design · Ada, Sara");
   });
 });
 
@@ -169,7 +158,7 @@ test.describe("Tailwind CSS", () => {
     page,
   }) => {
     await page.emulateMedia({ colorScheme: "light" });
-    await page.goto("/integrations");
+    await page.goto("/blocks");
     await page.evaluate(() => {
       document.documentElement.classList.remove("dark");
       document.documentElement.removeAttribute("data-theme");

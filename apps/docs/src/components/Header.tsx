@@ -142,7 +142,7 @@ const Header = ({ menuOpen = false, onMenuClick, landing = false, children }: He
               href="/blocks"
               className="rounded-md px-3 py-1.5 text-sm text-ink-muted transition-colors hover:text-ink"
             >
-              {lang === "mn" ? "Загварууд" : "Blocks"}
+              {lang === "mn" ? "Жишээнүүд" : "Examples"}
             </Link>
           </nav>
         )}

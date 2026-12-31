@@ -90,30 +90,33 @@ test("AI reference includes public props and a working example", async ({ reques
   expect(reference).toContain("message.success(");
 });
 
-for (const theme of ["light", "dark"] as const) {
-  test(`bundle size page lists, filters and sorts every export in ${theme} mode`, async ({
-    page,
-  }) => {
-    await page.addInitScript((t) => localStorage.setItem("sabled-docs-theme", t), theme);
-    await page.goto("/bundle-size", { waitUntil: "domcontentloaded" });
-    const rows = page.locator("main table tbody tr");
-    await expect(rows).toHaveCount(188, { timeout: 20_000 });
-    const results = await new AxeBuilder({ page }).include("main").analyze();
-    expect(results.violations.map((v) => v.id)).toEqual([]);
-    await page.getByRole("searchbox", { name: "Filter exports" }).fill("chart");
-    // the order comes from the measured sizes, which move by a few bytes each release
-    const charts = (
-      JSON.parse(readFileSync("apps/docs/src/component-sizes.json", "utf8")) as {
-        rows: { name: string; total: number }[];
-      }
-    ).rows.filter((r) => /chart/i.test(r.name));
-    const byName = charts.map((r) => r.name).sort((a, b) => a.localeCompare(b));
-    const bySize = [...charts]
-      .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name))
-      .map((r) => r.name);
-    expect(bySize).not.toEqual(byName);
-    await expect(rows.locator("th")).toHaveText(bySize);
-    await page.getByRole("radio", { name: "A–Z" }).click();
-    await expect(rows.locator("th")).toHaveText(byName);
-  });
-}
+test("a component page shows its measured size", async ({ page }) => {
+  const { rows } = JSON.parse(readFileSync("apps/docs/src/component-sizes.json", "utf8")) as {
+    rows: { name: string; total: number }[];
+  };
+  for (const [id, name] of [
+    ["button", "Button"],
+    ["confirm", "confirm"],
+  ]) {
+    await openDocs(page, id);
+    const kb = (rows.find((r) => r.name === name)!.total / 1000).toFixed(1);
+    await expect(page.locator("main header")).toContainText(`${kb} kB with its styles`);
+  }
+});
+
+test("the guide has four pages and every merged page leads to its section", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/docs");
+  const guide = page.locator("aside nav a:not([href^='/components/'])");
+  await expect(guide).toHaveText(["Getting started", "Theming and language", "Examples", "Help"]);
+  const moved = JSON.parse(readFileSync("apps/docs/src/moved.json", "utf8")) as Record<
+    string,
+    string
+  >;
+  for (const [from, to] of Object.entries(moved))
+    for (const prefix of ["", "/mn"]) {
+      await page.goto(prefix + from);
+      await expect(page).toHaveURL(new RegExp(`${prefix}${to}$`));
+      await expect(page.locator(to.slice(to.indexOf("#")))).toBeInViewport();
+    }
+});
