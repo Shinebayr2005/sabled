@@ -4,31 +4,55 @@ import {
   Accordion,
   AccordionItem,
   Button,
+  Carousel,
+  Cascader,
   Checkbox,
+  ColorPicker,
   Combobox,
+  CommandPalette,
+  ContextMenu,
+  CopyButton,
   DatePicker,
+  DateRangePicker,
   DragHandle,
   Drawer,
   Dropdown,
+  Editable,
   Form,
   Input,
   Modal,
+  NumberInput,
   Pagination,
+  PinInput,
+  Popconfirm,
   Radio,
   RadioGroup,
+  Rating,
+  SegmentedControl,
   Select,
   Slider,
   SortableList,
+  Splitter,
+  SplitterPanel,
+  Stepper,
   Switch,
   Tab,
   Table,
   Tabs,
+  TagsInput,
+  TimePicker,
+  ToggleGroup,
+  ToggleGroupItem,
   Tooltip,
+  Transfer,
+  Tree,
+  TreeSelect,
+  Upload,
   message,
   notification,
 } from "sabled";
 
-// The twenty components of research/screen-reader-log.md, one at a time
+// The components of research/screen-reader-log.md, one at a time
 // (?c=select), each after a "Start" button that run.mjs tabs away from.
 const options = [
   { value: "s", label: "Small" },
@@ -75,6 +99,18 @@ const Sortable = () => {
     </SortableList>
   );
 };
+
+const folders = [
+  {
+    key: "docs",
+    label: "Documents",
+    children: [
+      { key: "cv", label: "Resume" },
+      { key: "tax", label: "Taxes" },
+    ],
+  },
+  { key: "pics", label: "Pictures" },
+];
 
 const cases: Record<string, ReactNode> = {
   button: <Button>Save</Button>,
@@ -166,6 +202,83 @@ const cases: Record<string, ReactNode> = {
     </Form>
   ),
   "sortable-list": <Sortable />,
+  tree: <Tree aria-label="Files" data={folders} />,
+  "tree-select": <TreeSelect label="Folder" data={folders} />,
+  cascader: (
+    <Cascader
+      label="Place"
+      options={[
+        { value: "mn", label: "Mongolia", children: [{ value: "ub", label: "Ulaanbaatar" }] },
+        { value: "jp", label: "Japan", children: [{ value: "tk", label: "Tokyo" }] },
+      ]}
+    />
+  ),
+  "command-palette": (
+    <CommandPalette
+      commands={[
+        { key: "new", label: "New file" },
+        { key: "open", label: "Open file" },
+      ]}
+    />
+  ),
+  transfer: <Transfer options={["Read", "Write"]} />,
+  stepper: (
+    <Stepper
+      steps={[
+        { title: "Address", content: <p>Where to</p> },
+        { title: "Payment", content: <p>How to pay</p> },
+      ]}
+    />
+  ),
+  carousel: (
+    <Carousel aria-label="Photos">
+      <div>Lake</div>
+      <div>Steppe</div>
+    </Carousel>
+  ),
+  "segmented-control": <SegmentedControl aria-label="View" options={["Day", "Week", "Month"]} />,
+  "toggle-group": (
+    <ToggleGroup type="multiple" aria-label="Text style">
+      <ToggleGroupItem value="b">Bold</ToggleGroupItem>
+      <ToggleGroupItem value="i">Italic</ToggleGroupItem>
+    </ToggleGroup>
+  ),
+  "tags-input": <TagsInput label="Skills" />,
+  editable: <Editable aria-label="Name" defaultValue="Ada" />,
+  "copy-button": <CopyButton value="sabled" />,
+  splitter: (
+    <Splitter style={{ height: 80 }}>
+      <SplitterPanel defaultSize={30}>Left</SplitterPanel>
+      <SplitterPanel>Right</SplitterPanel>
+    </Splitter>
+  ),
+  upload: <Upload />,
+  popconfirm: (
+    <Popconfirm title="Delete row?">
+      <Button>Delete</Button>
+    </Popconfirm>
+  ),
+  "context-menu": (
+    <ContextMenu
+      items={[
+        { key: "rename", label: "Rename" },
+        { key: "share", label: "Share" },
+      ]}
+    >
+      <button type="button">Report</button>
+    </ContextMenu>
+  ),
+  "time-picker": <TimePicker label="Start time" defaultValue="09:30" />,
+  "date-range-picker": (
+    <DateRangePicker
+      label="Trip"
+      defaultValue={{ start: new Date(2026, 2, 12), end: new Date(2026, 2, 15) }}
+    />
+  ),
+  "color-picker": <ColorPicker defaultValue="#336699" />,
+  rating: <Rating aria-label="Score" defaultValue={2} />,
+  "pin-input": <PinInput label="Code" length={4} />,
+  "number-input": <NumberInput label="Guests" defaultValue={2} max={3} />,
 };
 
 const id = new URLSearchParams(location.search).get("c") ?? "";

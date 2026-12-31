@@ -129,6 +129,112 @@ const CASES = {
     ["ArrowDown", /2 of 3/i],
     ["Space", /dropped|moved/i, /2 of 3/i],
   ],
+  tree: [
+    ["Tab", /documents/i, /collapsed|closed/i, /1 of 2|level 1/i],
+    ["ArrowRight", /expanded|open/i],
+    ["ArrowDown", /resume/i, /1 of 2|level 2/i],
+  ],
+  "tree-select": [
+    ["Tab", /folder/i, /button|combo ?box/i],
+    ["Enter", /documents/i],
+    ["ArrowDown", /pictures/i],
+    ["Enter", /folder/i, /pictures/i],
+  ],
+  cascader: [
+    ["Tab", /place/i, /button|combo ?box/i],
+    ["Enter", /mongolia/i],
+    ["ArrowDown", /japan/i],
+    ["ArrowRight", /tokyo/i],
+    ["Enter", /place/i, /tokyo/i],
+  ],
+  "command-palette": [
+    ["Control+k", /command/i, /combo ?box|edit/i],
+    ["ArrowDown", /file/i],
+    ["Escape", /start/i],
+  ],
+  transfer: [
+    ["Tab", /select all/i, /check ?box/i],
+    ["Tab", /read/i, /check ?box/i],
+    ["Space", /(?<!not )\bchecked/i],
+    ["Tab", /write/i],
+    ["Tab", /move 1/i, /button/i],
+    ["Enter", /moved|selected/i],
+  ],
+  stepper: [["Tab", /address/i], ["Tab"], ["Enter", /payment/i]],
+  carousel: [
+    ["Tab", /photos|lake|slide/i],
+    ["Tab", /slide/i, /button/i],
+    ["Enter", /steppe|2 of 2/i],
+  ],
+  "segmented-control": [
+    ["Tab", /day/i, /radio/i, /1 of 3/i],
+    ["ArrowRight", /week/i, /2 of 3/i],
+  ],
+  "toggle-group": [
+    ["Tab", /bold/i, /button/i],
+    ["Space", /pressed|\bon\b|selected/i],
+    ["ArrowRight", /italic/i],
+  ],
+  "tags-input": [
+    ["Tab", /skills/i, /edit/i],
+    ["type:react"],
+    ["Enter", /react/i, /added/i],
+    ["Backspace", /react/i, /removed/i],
+  ],
+  editable: [
+    ["Tab", /name/i, /ada/i, /button/i],
+    ["Enter", /name/i, /edit/i],
+    ["Escape", /name/i, /button/i],
+  ],
+  "copy-button": [
+    ["Tab", /copy/i, /button/i],
+    ["Enter", /copied/i],
+  ],
+  splitter: [
+    ["Tab", /resize panel 1/i, /30/],
+    ["ArrowRight", /3[1-9]|40/],
+  ],
+  upload: [["Tab", /upload|file|drop/i, /button/i]],
+  popconfirm: [
+    ["Tab", /delete/i, /button/i],
+    ["Enter", /delete row/i, /dialog/i],
+    ["Escape", /delete/i, /button/i],
+  ],
+  "context-menu": [
+    ["Tab", /report/i],
+    ["Shift+F10", /rename/i],
+    ["ArrowDown", /share/i],
+    ["Escape", /report/i],
+  ],
+  "time-picker": [
+    ["Tab", /start time/i, /9:30/],
+    ["Enter", /0?9/],
+    ["ArrowDown", /10/],
+    ["Escape", /start time/i],
+  ],
+  "date-range-picker": [
+    ["Tab", /trip/i, /12/, /15/],
+    ["Enter", /march/i, /12/],
+    ["ArrowRight", /13/],
+    ["Escape", /trip/i],
+  ],
+  "color-picker": [
+    ["Tab", /saturation/i, /slider/i],
+    ["ArrowRight", /68/],
+    ["Tab", /hue/i, /210/],
+  ],
+  rating: [
+    ["Tab", /score/i, /slider/i, /2/],
+    ["ArrowRight", /3/],
+  ],
+  "pin-input": [
+    ["Tab", /code/i, /character 1 of 4/i],
+    ["type:7", /character 2 of 4/i],
+  ],
+  "number-input": [
+    ["Tab", /guests/i, /2/],
+    ["ArrowUp", /3/],
+  ],
 };
 
 const guidepup = keysOnly ? {} : (await import("@guidepup/guidepup")).default;
