@@ -1,7 +1,15 @@
 import { useState } from "react";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
-import { Carousel, Pagination, TagsInput, TimePicker, Transfer } from "../src";
+import {
+  Carousel,
+  ContextMenu,
+  Pagination,
+  Stepper,
+  TagsInput,
+  TimePicker,
+  Transfer,
+} from "../src";
 import * as speech from "../src/utils/announce";
 
 afterEach(() => vi.restoreAllMocks());
@@ -32,7 +40,9 @@ it("Carousel hands the focus to the other arrow at the end", () => {
       <div>Two</div>
     </Carousel>,
   );
+  const say = vi.spyOn(speech, "announce");
   press("Next slide");
+  expect(say).toHaveBeenLastCalledWith("2 of 2");
   expect(screen.getByRole("button", { name: "Previous slide" })).toHaveFocus();
 });
 
@@ -88,4 +98,34 @@ it("TimePicker opens with its columns named", () => {
   render(<TimePicker label="At" defaultValue="09:30" />);
   fireEvent.click(screen.getByRole("combobox"));
   expect(screen.getByRole("listbox", { name: "Hours" })).toBeInTheDocument();
+});
+
+it("ContextMenu goes back to its control when Firefox opens it twice", () => {
+  render(
+    <ContextMenu items={[{ key: "a", label: "Rename" }]}>
+      <button type="button">Report</button>
+    </ContextMenu>,
+  );
+  const report = screen.getByRole("button", { name: "Report" });
+  report.focus();
+  fireEvent.keyDown(report, { key: "F10", shiftKey: true });
+  const item = screen.getByRole("menuitem", { name: "Rename" });
+  item.focus();
+  fireEvent.contextMenu(item);
+  fireEvent.keyDown(item, { key: "Escape" });
+  expect(report).toHaveFocus();
+});
+
+it("Stepper names the panel after its step", async () => {
+  render(
+    <Stepper
+      steps={[
+        { title: "Address", content: "Where to" },
+        { title: "Payment", content: "How to pay" },
+      ]}
+    />,
+  );
+  press("Next");
+  const panel = await screen.findByRole("group", { name: "Step 2 of 2: Payment" });
+  await waitFor(() => expect(panel).toHaveFocus());
 });

@@ -15,6 +15,7 @@ import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
 import { useLatest } from "../../hooks/useLatest";
 import { useKeepFocus } from "../../hooks/useKeepFocus";
+import { announce } from "../../utils/announce";
 import { t as word, useWords } from "../../utils/locale";
 
 /** Inner parts of Carousel that `classNames` can style. */
@@ -594,6 +595,12 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
       [loop, last, stacked, scrollTo, curRef, setLatest, cloned, count, k],
     );
     const goRef = useLatest(go);
+    /** go() for a control: the slides only scroll, so say where it went. */
+    const goTo = (i: number) => {
+      const to = loop ? ((i % total) + total) % total : Math.min(last, Math.max(0, i));
+      if (to !== cur) announce(word("{1} of {2}", to + 1, total));
+      go(i);
+    };
     const canPrev = loop || cur > 0;
     const arrowRefs = useRef<(HTMLButtonElement | null)[]>([]);
     useKeepFocus(root, (lost) => {
@@ -801,10 +808,10 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
       const rtl = rtlOf(e.currentTarget);
       const prev = vertical ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
       const next = vertical ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
-      if (e.key === prev) go(cur - 1);
-      else if (e.key === next) go(cur + 1);
-      else if (e.key === "Home") go(0);
-      else if (e.key === "End") go(last);
+      if (e.key === prev) goTo(cur - 1);
+      else if (e.key === next) goTo(cur + 1);
+      else if (e.key === "Home") goTo(0);
+      else if (e.key === "End") goTo(last);
       else return;
       e.preventDefault();
     };
@@ -990,7 +997,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                 aria-label={word("Previous slide")}
                 aria-controls={`${id}-track`}
                 disabled={!canPrev}
-                onClick={() => go(cur - 1)}
+                onClick={() => goTo(cur - 1)}
                 className={merge(
                   cx(
                     arrowBase,
@@ -1018,7 +1025,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                 aria-label={word("Next slide")}
                 aria-controls={`${id}-track`}
                 disabled={!canNext}
-                onClick={() => go(cur + 1)}
+                onClick={() => goTo(cur + 1)}
                 className={merge(
                   cx(
                     arrowBase,
@@ -1116,7 +1123,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                     type="button"
                     aria-label={word("Go to slide {1}", i + 1)}
                     aria-current={i === cur || undefined}
-                    onClick={() => go(i)}
+                    onClick={() => goTo(i)}
                     className={cx(
                       "sb sb-press sb-carousel-dot h-2 rounded-full transition-[width,background-color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
                       i === cur ? "w-6 bg-primary" : "w-2 bg-default-300 hover:bg-default-400",
@@ -1157,7 +1164,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                         aria-label={word("Go to slide {1}", i + 1)}
                         aria-current={i === cur || undefined}
                         tabIndex={d > 2 ? -1 : undefined}
-                        onClick={() => go(i)}
+                        onClick={() => goTo(i)}
                         className={cx(
                           "sb size-2 shrink-0 rounded-full transition-[scale,background-color,opacity] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
                           i === cur ? "bg-primary" : "bg-default-300 hover:bg-default-400",
@@ -1230,7 +1237,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
                 type="button"
                 aria-label={word("Go to slide {1}", i + 1)}
                 aria-current={i === cur || undefined}
-                onClick={() => go(Math.min(i, last))}
+                onClick={() => goTo(Math.min(i, last))}
                 className={merge(
                   cx(
                     "sb sb-press relative h-14 w-20 shrink-0 overflow-hidden rounded-lg opacity-55 ring-2 ring-transparent ring-offset-2 ring-offset-background hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",

@@ -1,7 +1,7 @@
 // Wave D (1.0): feedback, overlay and utility.
 import React, { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { axeViolations } from "./axe";
 import { waveD, waveDNoRef } from "./wave-d-cases";
 import {
@@ -576,7 +576,7 @@ describe("Wave D input and onboarding", () => {
     ok = true;
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "Next" })));
     expect(screen.getByText("Second panel")).toBeInTheDocument();
-    expect(screen.getByRole("group")).toHaveFocus();
+    await waitFor(() => expect(screen.getByRole("group")).toHaveFocus());
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "Finish" })));
     expect(onFinish).toHaveBeenCalled();
     expect(screen.getByText("All set")).toBeInTheDocument();

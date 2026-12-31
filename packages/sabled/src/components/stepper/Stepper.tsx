@@ -82,8 +82,12 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(
       onActiveChange?.(i);
     };
     useEffect(() => {
-      if (moved.current) panel.current?.focus();
+      if (!moved.current) return;
       moved.current = false;
+      // Firefox tells screen readers of new text a moment later; focused at
+      // once, the panel is read with the step before it
+      const soon = setTimeout(() => panel.current?.focus(), 50);
+      return () => clearTimeout(soon);
     }, [active, done]);
     const last = active === steps.length - 1;
     const next = async () => {
@@ -145,6 +149,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(
           >
             <span id={`${id}-t`} className="sr-only">
               {done ? t("Completed") : t("Step {1} of {2}", active + 1, steps.length)}
+              {!done && steps[active] && <span>: {steps[active].title}</span>}
             </span>
             {done ? completed : steps[active]?.content}
           </div>

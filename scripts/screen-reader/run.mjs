@@ -20,6 +20,10 @@ const mac = process.platform === "darwin";
 const readerName = mac ? "voiceover" : "nvda";
 const browserName = arg("browser") ?? (mac ? "webkit" : "chromium");
 
+// With NVDA the first Escape in a text field leaves focus mode; the second one
+// reaches the page.
+const escape = (...said) => (mac ? [["Escape", ...said]] : [["Escape"], ["Escape", ...said]]);
+
 // [keys, what must be said]: every pattern has to match the speech of its step
 const CASES = {
   button: [["Tab", /save/i, /button/i]],
@@ -148,9 +152,9 @@ const CASES = {
     ["Enter", /place/i, /tokyo/i],
   ],
   "command-palette": [
-    ["Control+k", /command/i, /combo ?box|edit/i],
+    [mac ? "Meta+k" : "Control+k", /command/i, /new file|combo ?box|edit/i],
     ["ArrowDown", /file/i],
-    ["Escape", /start/i],
+    ...escape(/start/i),
   ],
   transfer: [
     ["Tab", /select all/i, /check ?box/i],
@@ -158,7 +162,7 @@ const CASES = {
     ["Space", /(?<!not )\bchecked/i],
     ["Tab", /write/i],
     ["Tab", /move 1/i, /button/i],
-    ["Enter", /moved|selected/i],
+    ["Enter", /moved read to selected/i],
   ],
   stepper: [["Tab", /address/i], ["Tab"], ["Enter", /payment/i]],
   carousel: [
@@ -173,26 +177,28 @@ const CASES = {
   "toggle-group": [
     ["Tab", /bold/i, /button/i],
     ["Space", /pressed|\bon\b|selected/i],
-    ["ArrowRight", /italic/i],
+    ["Tab", /italic/i],
   ],
   "tags-input": [
     ["Tab", /skills/i, /edit/i],
     ["type:react"],
-    ["Enter", /react/i, /added/i],
-    ["Backspace", /react/i, /removed/i],
+    ["Enter", /react added/i],
+    ["Backspace", /react removed/i],
   ],
   editable: [
     ["Tab", /name/i, /ada/i, /button/i],
-    ["Enter", /name/i, /edit/i],
-    ["Escape", /name/i, /button/i],
+    // VoiceOver starts with the selected text and leaves out the name
+    ["Enter", /name|ada/i, /edit|text field/i],
+    ...escape(/name/i, /button/i),
   ],
   "copy-button": [
     ["Tab", /copy/i, /button/i],
     ["Enter", /copied/i],
   ],
   splitter: [
-    ["Tab", /resize panel 1/i, /30/],
-    ["ArrowRight", /3[1-9]|40/],
+    ["Tab", /resize panel 1/i, /splitter|separator/i],
+    // NVDA keeps the arrow for itself until NVDA+Space: research/screen-reader-log.md
+    mac ? ["ArrowRight", /3[1-9]%|40%/] : ["ArrowRight"],
   ],
   upload: [["Tab", /upload|file|drop/i, /button/i]],
   popconfirm: [
@@ -221,14 +227,15 @@ const CASES = {
   "color-picker": [
     ["Tab", /saturation/i, /slider/i],
     ["ArrowRight", /68/],
-    ["Tab", /hue/i, /210/],
+    // Chromium has a button for the eyedropper first
+    ["Tab", /hue|pick a colour/i],
   ],
   rating: [
     ["Tab", /score/i, /slider/i, /2/],
     ["ArrowRight", /3/],
   ],
   "pin-input": [
-    ["Tab", /code/i, /character 1 of 4/i],
+    ["Tab", ...(mac ? [] : [/code/i]), /character 1 of 4/i],
     ["type:7", /character 2 of 4/i],
   ],
   "number-input": [

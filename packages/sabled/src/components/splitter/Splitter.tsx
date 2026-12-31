@@ -194,6 +194,8 @@ const Splitter = forwardRef<HTMLDivElement, SplitterProps>(
                   tabIndex={disabled ? undefined : 0}
                   aria-orientation={vertical ? "horizontal" : "vertical"}
                   aria-valuenow={Math.round(sizes[i])}
+                  // else VoiceOver counts from min to max: 26% for a panel at 31
+                  aria-valuetext={`${Math.round(sizes[i])}%`}
                   aria-valuemin={limits[i].min}
                   aria-valuemax={limits[i].max}
                   aria-label={t("Resize panel {1}", i + 1)}

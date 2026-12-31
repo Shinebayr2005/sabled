@@ -87,6 +87,9 @@ const ContextMenu = forwardRef<HTMLDivElement, ContextMenuProps>(
         onContextMenu={(e) => {
           if (disabled) return;
           e.preventDefault();
+          // Firefox sends this after Shift+F10 too, now from the item with the
+          // focus: opening again would make that item the place to go back to
+          if (menu.current?.contains(e.target as Node)) return;
           show(e.clientX, e.clientY);
         }}
         onKeyDown={(e) => {
