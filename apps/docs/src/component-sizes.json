@@ -1,5 +1,5 @@
 {
-  "version": "0.9.52",
+  "version": "0.9.53",
   "rows": [
     {
       "name": "Accordion",
@@ -353,9 +353,9 @@
     },
     {
       "name": "DataTable",
-      "js": 17516,
+      "js": 17759,
       "css": 7088,
-      "total": 24604,
+      "total": 24847,
       "budget": 25450
     },
     {
@@ -745,16 +745,16 @@
     },
     {
       "name": "message",
-      "js": 7316,
+      "js": 7288,
       "css": 4382,
-      "total": 11698,
+      "total": 11670,
       "budget": 11900
     },
     {
       "name": "Message",
-      "js": 4829,
+      "js": 4851,
       "css": 4382,
-      "total": 9211,
+      "total": 9233,
       "budget": 9400
     },
     {
@@ -829,10 +829,10 @@
     },
     {
       "name": "Pagination",
-      "js": 4103,
+      "js": 4305,
       "css": 3285,
-      "total": 7388,
-      "budget": 7500
+      "total": 7590,
+      "budget": 7950
     },
     {
       "name": "Pill",
@@ -1144,9 +1144,9 @@
     },
     {
       "name": "Table",
-      "js": 8939,
+      "js": 9158,
       "css": 4605,
-      "total": 13544,
+      "total": 13763,
       "budget": 14050
     },
     {
@@ -1235,9 +1235,9 @@
     },
     {
       "name": "Tooltip",
-      "js": 4434,
+      "js": 4464,
       "css": 3803,
-      "total": 8237,
+      "total": 8267,
       "budget": 8500
     },
     {

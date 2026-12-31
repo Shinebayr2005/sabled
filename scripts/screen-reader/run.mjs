@@ -83,7 +83,8 @@ const CASES = {
   ],
   dropdown: [
     ["Tab", /actions/i, /button/i, /collapsed|menu|submenu/i],
-    ["Enter", /edit/i, /1 of 3/i],
+    // VoiceOver says "in a menu" and stands on the item
+    ["Enter", /edit/i, /1 of 3|on: edit menu item/i],
     ["ArrowDown", /copy/i, /2 of 3/i],
     ["Escape", /actions/i],
   ],
@@ -92,7 +93,7 @@ const CASES = {
     ["Tab"],
     ["Enter", /changes saved/i],
     ["Tab"],
-    ["Enter", /no connection/i],
+    ["Enter", /no connection/i, /^(?!.*no connection.*no connection)/i],
     ["Tab"],
     ["Enter", /report ready/i, /12 pages/i],
     ["Tab"],

@@ -41,11 +41,12 @@ test("Pagination says the page it went to, once, and nothing when it stays", () 
   expect(said).toHaveLength(1);
 });
 
-test("an error message is an alert without a second live region on it", () => {
+test("an error message is an alert that is not named by its own text", () => {
   act(() => void message.error("No connection"));
   const alert = screen.getByRole("alert");
   expect(alert).toHaveTextContent("No connection");
   expect(alert).not.toHaveAttribute("aria-live");
+  expect(alert).not.toHaveAttribute("aria-labelledby");
   act(() => message.clear());
 });
 
