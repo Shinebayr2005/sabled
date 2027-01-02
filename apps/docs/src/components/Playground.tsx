@@ -1,15 +1,14 @@
 import { PlaygroundControl, PlaygroundToggle } from "./PlaygroundControl";
 import { Button, Input } from "sabled";
 import { useMemo, useState, type ComponentType, type ReactNode } from "react";
-import generatedProps from "../generated/props.json";
+import { propsOf } from "./pageProps";
 import { PreviewPanel } from "./Preview";
 import { useT } from "../i18n";
 
-import { controlFor, type Value, type Control, type PropRow } from "./playgroundOptions";
+import { controlFor, type Value, type Control } from "./playgroundOptions";
 export type { Control } from "./playgroundOptions";
-const generated = generatedProps as Record<string, PropRow[]>;
 function controlsFor(of: string, include: string[]) {
-  const rows = generated[of] ?? [];
+  const rows = propsOf(of) ?? [];
   return include.flatMap((name) => {
     const row = rows.find((r) => r.name === name);
     return row ? [controlFor(row, of)] : [];
@@ -48,6 +47,13 @@ const toCall = (
   return `${fn}({\n  ${entries.join(",\n  ")},\n})`;
 };
 
+/** Without the blank lines around the text and the indent its lines share. */
+const dedent = (text: string) => {
+  const lines = text.replace(/^(?: *\n)+|\s+$/g, "").split("\n");
+  const indent = Math.min(...lines.filter((l) => l.trim()).map((l) => l.search(/\S/)));
+  return lines.map((l) => l.slice(indent)).join("\n");
+};
+
 /** JSX for the current values: only the props that differ from the default. */
 const toCode = (
   tag: string,
@@ -68,6 +74,7 @@ const toCode = (
       : `<${tag} ${attrs.join(" ")}`
     : `<${tag}`;
   if (children !== undefined) {
+    if (children.includes("\n")) children = dedent(children);
     // several lines of children go on their own lines, indented
     if (children.includes("\n"))
       return `${open}>\n  ${children.split("\n").join("\n  ")}\n</${tag}>`;

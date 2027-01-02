@@ -1,14 +1,14 @@
 import { Button } from "sabled";
 import { useEffect, useState, type ReactNode } from "react";
 import commonProps from "../common-props.json";
-import generatedProps from "../generated/props.json";
 import { heading, useLang, useT } from "../i18n";
+import { loadMnTexts, mnText, propsOf, type PropRow } from "./pageProps";
 import { PlaygroundControl, PlaygroundToggle } from "./PlaygroundControl";
 import { controlFor, literalUnion } from "./playgroundOptions";
 import { PreviewPanel } from "./Preview";
 
 // Everything a component page needs. The guide and the page frame import the
-// parts themselves: this file brings the prop data of every component.
+// parts themselves, so they stay out of the main bundle.
 export { CodeBlock } from "./Code";
 export { Section, SubSection } from "./Section";
 
@@ -34,7 +34,7 @@ export const Example = ({ children, code, playground, className = "" }: ExampleP
   const tag = "<" + playground;
   const controls =
     typeof children === "function" && playground && code?.match(new RegExp(tag + "(?=[\\s/>])"))
-      ? ((generatedProps as Record<string, { name: string; type: string }[]>)[playground] ?? [])
+      ? (propsOf(playground) ?? [])
           .filter(
             (p) =>
               /^(size|color|variant|radius|bordered|disabled|compact|striped|orientation|placement|shadow|align|direction|fullWidth|clearable|readOnly|showValueLabel|animated|loop|vertical|gap|wrap|inverted|withBorder|underline)$/.test(
@@ -129,14 +129,6 @@ export const DemoBox = ({
   className?: string;
 }) => <Example className={className}>{children}</Example>;
 
-interface PropRow {
-  name: string;
-  type: string;
-  default?: string;
-  description: string;
-  required?: boolean;
-}
-
 interface PropTableProps {
   /** Hand-written rows (also the fallback descriptions for `of`). */
   props?: PropRow[];
@@ -161,33 +153,27 @@ const withCode = (text: string) =>
     ),
   );
 
-const generated = generatedProps as Record<string, PropRow[]>;
 /** Shared wording for props the source leaves undocumented (size, color…). */
 const common = commonProps as Record<string, string>;
 
-// Mongolian prop descriptions (keyed by the English text), loaded the first
-// time a table is shown in Mongolian so English readers never download them.
-let mnDescriptions: Record<string, string> | null = null;
-let mnLoading: Promise<void> | null = null;
+// Mongolian prop descriptions, loaded the first time a table is shown in
+// Mongolian so English readers never download them.
 const useMnDescriptions = () => {
   const lang = useLang();
   const [, setLoaded] = useState(false);
   useEffect(() => {
-    if (lang !== "mn" || mnDescriptions) return;
-    mnLoading ??= import("../props-mn.json").then((m) => {
-      mnDescriptions = m.default;
-    });
+    if (lang !== "mn") return;
     let live = true;
-    mnLoading.then(() => live && setLoaded(true));
+    loadMnTexts().then(() => live && setLoaded(true));
     return () => {
       live = false;
     };
   }, [lang]);
-  return (text: string) => (lang === "mn" && mnDescriptions?.[text]) || text;
+  return (text: string) => (lang === "mn" && mnText(text)) || text;
 };
 
 const mergeRows = (of: string | undefined, manual: PropRow[]): PropRow[] => {
-  const gen = of ? generated[of] : undefined;
+  const gen = of ? propsOf(of) : undefined;
   if (!gen) return manual;
   const byName = new Map(manual.map((r) => [r.name, r]));
   const rows = gen.map((g) => ({
