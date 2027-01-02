@@ -439,6 +439,13 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
       let idle = 0;
       let stoppedAt = NaN;
       const hasScrollEnd = "onscrollend" in t;
+      const follow = (i: number) => {
+        if (i !== curRef.current) fromScroll.current = i;
+        // the index already drawn, but another one is on its way to be: take that back
+        else if (fromScroll.current !== null) fromScroll.current = null;
+        else return;
+        setLatest.current(i);
+      };
       const measure = () => {
         const els = slideEls();
         if (!els.length) return;
@@ -446,10 +453,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
         if (cloned) {
           setAtEnd(false);
           best = realOf(best);
-          if (best !== curRef.current) {
-            fromScroll.current = best;
-            setLatest.current(best);
-          }
+          follow(best);
           return;
         }
         const max = vertical ? t.scrollHeight - t.clientHeight : t.scrollWidth - t.clientWidth;
@@ -458,10 +462,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
         setAtEnd(end);
         if (end && !centered) best = Math.max(best, Math.min(last, els.length - 1));
         best = Math.min(best, last);
-        if (best !== curRef.current) {
-          fromScroll.current = best;
-          setLatest.current(best);
-        }
+        follow(best);
       };
       // the scroll has stopped: snapping comes back after a mouse drag, the index follows
       const done = () => {

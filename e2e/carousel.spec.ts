@@ -151,6 +151,29 @@ test("a quick scroll over several slides is never pulled back to one it passed",
   await settled(c, `4 of ${count}`);
 });
 
+test("a track that comes back before React draws where it was keeps its own slide", async ({
+  page,
+}) => {
+  const c = carousel(page, "Landscapes");
+  await c.scrollIntoViewIfNeeded();
+  const count = await c.locator("[data-slide]").count();
+  // a busy page sees both stops before React draws the first, and nothing after:
+  // the browser's own events are held back, as they would put it right again
+  await track(c).evaluate(async (t) => {
+    for (const type of ["scroll", "scrollend"])
+      window.addEventListener(type, (e) => e.isTrusted && e.stopImmediatePropagation(), true);
+    const second = t.querySelectorAll<HTMLElement>("[data-slide]")[1];
+    for (const left of [second.offsetLeft, 0]) {
+      t.scrollTo({ left, behavior: "instant" });
+      t.dispatchEvent(new Event("scrollend"));
+    }
+    // React has drawn by the second frame
+    for (let i = 0; i < 2; i++) await new Promise((resolve) => requestAnimationFrame(resolve));
+  });
+  await settled(c, `1 of ${count}`);
+  expect(await scrollPos(c)).toBeLessThanOrEqual(1);
+});
+
 test("scrolling the track by hand moves the index and the dots", async ({ page }) => {
   const c = carousel(page, "Landscapes");
   await c.scrollIntoViewIfNeeded();

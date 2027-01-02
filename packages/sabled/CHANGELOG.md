@@ -4,7 +4,8 @@
 
 ### Patch Changes
 
-- Docs: component pages are shorter, with repeated sections merged, and each page loads only its own prop data. No component changes.
+- Docs: component pages are shorter, with repeated sections merged, and each page loads only its own prop data.
+- Carousel: on a busy page the current slide no longer stays one off from the slide on screen when a glide passes a slide and goes on before React has drawn it.
 
 ## 0.9.55
 
