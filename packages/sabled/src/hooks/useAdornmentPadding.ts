@@ -21,23 +21,33 @@ export function useAdornmentPadding(
   useIsoLayoutEffect(() => {
     const el = field.current;
     if (!el || (!start.current && !end.current)) return;
-    // Only manage sides without explicit user padding.
-    const left = el.style.paddingLeft ? null : start.current;
-    const right = el.style.paddingRight ? null : end.current;
+    // Only manage sides without explicit user padding. The adornments sit at the
+    // inline start and end, so right to left they swap sides, and so does this.
+    const isRtl = () => getComputedStyle(el).direction === "rtl";
+    const mirrored = isRtl();
+    const { paddingLeft, paddingRight, paddingInlineStart, paddingInlineEnd } = el.style;
+    const before =
+      paddingInlineStart || (mirrored ? paddingRight : paddingLeft) ? null : start.current;
+    const after = paddingInlineEnd || (mirrored ? paddingLeft : paddingRight) ? null : end.current;
+    // From the field's edge to the far side of the adornment.
+    const reach = (node: HTMLElement, fromLeft: boolean) =>
+      fromLeft
+        ? node.offsetLeft + node.offsetWidth
+        : (node.offsetParent?.clientWidth ?? 0) - node.offsetLeft;
     const update = () => {
-      if (left)
-        el.style.setProperty("padding-left", `${left.offsetLeft + left.offsetWidth + GAP}px`);
-      const parent = right?.offsetParent;
-      if (right && parent)
-        el.style.setProperty("padding-right", `${parent.clientWidth - right.offsetLeft + GAP}px`);
+      const rtl = isRtl(); // an app can switch language while the field is open
+      if (before?.offsetParent)
+        el.style.setProperty("padding-inline-start", `${reach(before, !rtl) + GAP}px`);
+      if (after?.offsetParent)
+        el.style.setProperty("padding-inline-end", `${reach(after, rtl) + GAP}px`);
     };
     update();
     const ro = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(update);
-    for (const node of [left, right, el]) if (node) ro?.observe(node);
+    for (const node of [before, after, el]) if (node) ro?.observe(node);
     return () => {
       ro?.disconnect();
-      if (left) el.style.removeProperty("padding-left");
-      if (right) el.style.removeProperty("padding-right");
+      if (before) el.style.removeProperty("padding-inline-start");
+      if (after) el.style.removeProperty("padding-inline-end");
     };
   }, deps);
 }

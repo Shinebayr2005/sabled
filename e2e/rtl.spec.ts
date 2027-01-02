@@ -37,6 +37,37 @@ test.describe("right-to-left", () => {
     await expect.poll(value).toBeLessThan(min + (max - min) * 0.05);
   });
 
+  for (const from of ["the first render", "a switch of language"])
+    test(`Input keeps its width and clears its icon after ${from}`, async ({ page }) => {
+      if (from === "the first render")
+        await page.addInitScript(() =>
+          document.addEventListener(
+            "readystatechange",
+            () => (document.documentElement.dir = "rtl"),
+          ),
+        );
+      await openDocs(page, "input");
+      await page.evaluate(() => (document.documentElement.dir = "rtl"));
+      const field = page.locator("main input:has(~ .end-3), main .start-3 ~ input").first();
+      const before = (await field.boundingBox())!.width;
+      // another size makes the field measure its icon again
+      await page.setViewportSize({ width: 700, height: 800 });
+      await page.setViewportSize({ width: 1280, height: 720 });
+      await expect.poll(async () => (await field.boundingBox())!.width).toBeCloseTo(before, 0);
+      const overlaps = await page.locator("main .start-3").evaluateAll((icons) =>
+        icons.flatMap((icon) => {
+          const input = icon.parentElement!.querySelector("input");
+          if (!input) return [];
+          const text =
+            input.getBoundingClientRect().right -
+            parseFloat(getComputedStyle(input).paddingInlineStart);
+          const gap = icon.getBoundingClientRect().left - text;
+          return gap >= 0 && gap < 16 ? [] : [gap];
+        }),
+      );
+      expect(overlaps).toEqual([]);
+    });
+
   test("Tabs: ← selects the next tab", async ({ page }) => {
     await rtl(page, "tabs");
     const tabs = page.locator("main").getByRole("tablist").first().getByRole("tab");

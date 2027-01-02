@@ -182,7 +182,7 @@ const VirtualList = forwardRef<VirtualListHandle, VirtualListProps>(
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
         tabIndex={0}
         className={merge(
-          "sb relative overflow-auto overscroll-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
+          "sb sb-virtual-list relative overflow-auto overscroll-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus",
           className,
           classNames?.base,
         )}
