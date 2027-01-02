@@ -77,6 +77,9 @@ test("the keyboard reaches the end, and selecting all covers rows that aren't dr
   await expect(last).toBeChecked();
   // a focused row that scrolls away leaves the focus on the table
   await last.focus();
+  // Safari scrolls to what was focused in a later task, on any page: one that
+  // ran after the next line would undo it. Timers run in the order they were set.
+  await page.evaluate(() => new Promise((resolve) => setTimeout(resolve)));
   await box(page).evaluate((el) => (el.scrollTop = 0));
   await expect(last).toHaveCount(0);
   await expect(box(page)).toBeFocused();
