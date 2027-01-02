@@ -1,5 +1,5 @@
-import { Button } from "sabled";
-import { useEffect, useRef } from "react";
+import { Button, useFocusTrap } from "sabled";
+import { useEffect, useRef, useState } from "react";
 import { groups } from "../nav";
 import { Link } from "./Link";
 import { iconButton, Logo } from "./Header";
@@ -32,6 +32,7 @@ const NavList = ({ path, onNavigate }: { path: string; onNavigate?: () => void }
                     href={page.path}
                     onClick={onNavigate}
                     aria-current={active ? "page" : undefined}
+                    data-autofocus={active || undefined}
                     className={`relative flex items-center rounded-md px-3 py-1.5 text-[0.8125rem] transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${
                       active
                         ? "bg-accent-soft font-medium text-accent-ink"
@@ -54,16 +55,29 @@ const Sidebar = ({ path, open, onClose }: SidebarProps) => {
   const t = useT();
   const drawerRef = useRef<HTMLDivElement>(null);
 
-  // Drawer: Escape closes it, focus moves in, and the page behind can't scroll.
+  // the drawer's links are drawn when it first opens: most visits never do
+  const [seen, setSeen] = useState(open);
+  if (open && !seen) setSeen(true);
+
+  // Focus goes to the current page's link, stays in the drawer, and returns to
+  // the menu button. Escape closes it, and the page behind can't scroll.
+  useFocusTrap(drawerRef, open);
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     document.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    drawerRef.current?.querySelector<HTMLElement>("[aria-current=page], a")?.focus();
+    drawerRef.current
+      ?.querySelector("[aria-current=page]")
+      ?.scrollIntoView({ block: "center", behavior: "instant" });
+    // from lg up the sidebar is a column: a drawer left open would hold the page
+    const wide = window.matchMedia("(min-width: 64rem)");
+    const onWide = () => wide.matches && onClose();
+    wide.addEventListener("change", onWide);
     return () => {
       document.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
       document.body.style.overflow = prev;
     };
   }, [open, onClose]);
@@ -110,7 +124,7 @@ const Sidebar = ({ path, open, onClose }: SidebarProps) => {
             </Button>
           </div>
           <div className="flex-1 overflow-y-auto overscroll-contain px-3 pt-6">
-            <NavList path={path} onNavigate={onClose} />
+            {seen && <NavList path={path} onNavigate={onClose} />}
           </div>
         </div>
       </div>

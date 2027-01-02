@@ -46,6 +46,80 @@ test("search opens with / and goes to a section", async ({ page }) => {
   await expect(page).toHaveURL(/\/components\/input#clearable$/);
 });
 
+test("search on a Mongolian page finds Mongolian and English words", async ({ page }) => {
+  await page.goto("/mn/components/button");
+  await page.waitForLoadState("networkidle");
+  await page.keyboard.press("Control+k");
+  const box = page.getByRole("combobox");
+  await expect(box).toBeFocused();
+  const first = page.getByRole("option").first();
+  // "өнгө" is also typed without its own letters
+  for (const [word, name] of [
+    ["товч", "Button"],
+    ["хүснэгт", "Table"],
+    ["цэс", "Menu"],
+    ["огноо", "DatePicker"],
+  ]) {
+    await box.fill(word);
+    await expect(first).toContainText(name);
+  }
+  await box.fill("өнгө");
+  const found = await page.getByRole("option").allInnerTexts();
+  expect(found.length).toBeGreaterThan(3);
+  await box.fill("онго");
+  await expect.poll(() => page.getByRole("option").allInnerTexts()).toEqual(found);
+  await box.fill("clearable");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/mn\/components\/input#clearable$/);
+});
+
+for (const reducedMotion of ["no-preference", "reduce"] as const)
+  test.describe(`phone menu, motion ${reducedMotion}`, () => {
+    test.use({ viewport: { width: 390, height: 800 }, reducedMotion });
+
+    test("opens at the current page, holds focus and gives it back", async ({ page }) => {
+      await openDocs(page, "tooltip");
+      const button = page.getByRole("button", { name: "Open navigation" });
+      const menu = page.locator("#docs-sidebar");
+      // a visit that never opens the menu doesn't pay for its links
+      await expect(menu.locator("nav a")).toHaveCount(0);
+
+      await button.focus();
+      await page.keyboard.press("Enter");
+      const current = menu.locator("[aria-current=page]");
+      await expect(current).toBeFocused();
+      await expect(current).toBeInViewport();
+      await expect.poll(async () => (await menu.boundingBox())!.x).toBe(0);
+
+      // Tab goes round inside the menu
+      await menu.getByRole("link").first().focus();
+      await page.keyboard.press("Shift+Tab");
+      await expect(menu.locator("nav a").last()).toBeFocused();
+      await page.keyboard.press("Tab");
+      await expect(menu.getByRole("link").first()).toBeFocused();
+
+      // closing and opening again at once ends open, with focus inside
+      await page.keyboard.press("Escape");
+      await expect(button).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(current).toBeFocused();
+      await expect.poll(async () => (await menu.boundingBox())!.x).toBe(0);
+
+      await page.keyboard.press("Escape");
+      await expect(button).toBeFocused();
+      await expect(menu).not.toBeInViewport();
+      await expect(menu).toHaveAttribute("inert", "");
+    });
+
+    test("closes when the page grows to the desktop layout", async ({ page }) => {
+      await openDocs(page, "tooltip");
+      await page.getByRole("button", { name: "Open navigation" }).click();
+      await expect(page.locator("body")).toHaveCSS("overflow-y", "hidden");
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await expect(page.locator("body")).not.toHaveCSS("overflow-y", "hidden");
+    });
+  });
+
 test.describe("mobile search", () => {
   test.use({ viewport: { width: 390, height: 800 }, hasTouch: true, reducedMotion: "reduce" });
 

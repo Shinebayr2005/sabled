@@ -1,6 +1,7 @@
 // Builds src/generated/search.json: every page's section headings, read from
 // the page sources (<Section title="..."> / <SubSection title="...">), so the
-// ⌘K search can jump straight to a section without loading every page.
+// ⌘K search can jump straight to a section without loading every page. Also
+// search-props.json, the prop names and types it lists.
 //   node scripts/gen-search.mjs   (runs before dev/build)
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { pages } from "../src/nav.ts";
@@ -46,6 +47,27 @@ for (const file of files) {
 
 mkdirSync(join(docs, "src", "generated"), { recursive: true });
 writeFileSync(join(docs, "src", "generated", "search.json"), JSON.stringify(out, null, 2) + "\n");
+// The props each page's search results list: page id -> component -> prop -> short type.
+// props.json also holds every description, far more than a search needs.
+const props = JSON.parse(readFileSync(join(docs, "src", "generated", "props.json"), "utf8"));
+const short = (type) => (type.length > 32 ? `${type.slice(0, 32)}…` : type);
+const searchProps = {};
+for (const page of pages) {
+  const names =
+    page.id === "radio" ? ["RadioGroup", "Radio"] : page.component ? [page.component] : [];
+  const found = names.filter((name) => props[name]?.length);
+  if (found.length)
+    searchProps[page.id] = Object.fromEntries(
+      found.map((name) => [
+        name,
+        Object.fromEntries(props[name].map((p) => [p.name, short(p.type)])),
+      ]),
+    );
+}
+writeFileSync(
+  join(docs, "src", "generated", "search-props.json"),
+  JSON.stringify(searchProps, null, 2) + "\n",
+);
 // The size line in each component page's header: name -> kB with its styles.
 const { rows } = JSON.parse(readFileSync(join(docs, "src", "component-sizes.json"), "utf8"));
 writeFileSync(

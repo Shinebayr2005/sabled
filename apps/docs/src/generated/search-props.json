@@ -1,0 +1,2740 @@
+{
+  "stack": {
+    "Stack": {
+      "align": "\"start\" | \"end\" | \"center\" | \"st…",
+      "as": "ElementType",
+      "direction": "\"horizontal\" | \"vertical\"",
+      "divider": "ReactNode",
+      "gap": "string | number",
+      "justify": "\"start\" | \"end\" | \"center\" | \"be…",
+      "wrap": "boolean"
+    }
+  },
+  "flex": {
+    "Flex": {
+      "align": "\"start\" | \"end\" | \"center\" | \"st…",
+      "as": "ElementType",
+      "columnGap": "string | number",
+      "gap": "string | number",
+      "inline": "boolean",
+      "justify": "\"start\" | \"end\" | \"center\" | \"be…",
+      "reverse": "boolean",
+      "rowGap": "string | number",
+      "vertical": "boolean",
+      "wrap": "false | true | \"reverse\""
+    }
+  },
+  "grid": {
+    "Grid": {
+      "align": "\"start\" | \"end\" | \"center\" | \"st…",
+      "as": "ElementType",
+      "cols": "number | Partial<Record<\"base\" |…",
+      "columnGap": "string | number",
+      "gap": "string | number",
+      "minChildWidth": "string | number",
+      "rowGap": "string | number"
+    }
+  },
+  "container": {
+    "Container": {
+      "as": "ElementType",
+      "padded": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\" | \"full\" | \"x…"
+    }
+  },
+  "center": {
+    "Center": {
+      "as": "ElementType",
+      "inline": "boolean"
+    }
+  },
+  "space": {
+    "Space": {
+      "align": "\"start\" | \"end\" | \"center\" | \"st…",
+      "classNames": "Partial<Record<\"base\" | \"separat…",
+      "direction": "\"horizontal\" | \"vertical\"",
+      "size": "string | number",
+      "split": "ReactNode",
+      "styles": "Partial<Record<\"base\" | \"separat…",
+      "wrap": "boolean"
+    }
+  },
+  "aspect-ratio": {
+    "AspectRatio": {
+      "ratio": "number"
+    }
+  },
+  "scroll-area": {
+    "ScrollArea": {
+      "aria-label": "string",
+      "classNames": "Partial<Record<ScrollAreaSlot, s…",
+      "fade": "boolean",
+      "maxHeight": "string | number",
+      "onReachEdge": "(edge: \"start\" | \"end\" | \"bottom…",
+      "orientation": "\"both\" | \"horizontal\" | \"vertica…",
+      "scrollbar": "\"hidden\" | \"hover\" | \"always\"",
+      "styles": "Partial<Record<ScrollAreaSlot, C…"
+    }
+  },
+  "splitter": {
+    "Splitter": {
+      "classNames": "Partial<Record<SplitterSlot, str…",
+      "disabled": "boolean",
+      "onResizeEnd": "(sizes: number[]) => void",
+      "onSizesChange": "(sizes: number[]) => void",
+      "orientation": "\"horizontal\" | \"vertical\"",
+      "sizes": "number[]",
+      "styles": "Partial<Record<SplitterSlot, CSS…"
+    }
+  },
+  "affix": {
+    "Affix": {
+      "classNames": "Partial<Record<\"base\" | \"placeho…",
+      "offsetBottom": "number",
+      "offsetTop": "number",
+      "onChange": "(stuck: boolean) => void",
+      "styles": "Partial<Record<\"base\" | \"placeho…"
+    }
+  },
+  "app-shell": {
+    "AppShell": {
+      "aside": "ReactNode",
+      "asideWidth": "string",
+      "classNames": "Partial<Record<AppShellSlot, str…",
+      "collapsedWidth": "string",
+      "footer": "ReactNode",
+      "header": "ReactNode",
+      "headerHeight": "string",
+      "height": "string",
+      "mainAs": "ElementType",
+      "mobileNav": "AppShellMobileNav",
+      "onSidebarOpenChange": "(open: boolean) => void",
+      "sidebar": "ReactNode",
+      "sidebarCollapsed": "boolean",
+      "sidebarLabel": "string",
+      "sidebarOpen": "boolean",
+      "sidebarWidth": "string",
+      "styles": "Partial<Record<AppShellSlot, CSS…"
+    }
+  },
+  "masonry": {
+    "Masonry": {
+      "columns": "number | Record<number, number>",
+      "gap": "number"
+    }
+  },
+  "text": {
+    "Text": {
+      "align": "\"start\" | \"end\" | \"center\" | \"ju…",
+      "as": "ElementType",
+      "classNames": "Partial<Record<\"base\" | \"content…",
+      "color": "\"inherit\" | \"default\" | \"primary…",
+      "copyable": "string | false | true",
+      "italic": "boolean",
+      "lineClamp": "number",
+      "mono": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"xs\"",
+      "styles": "Partial<Record<\"base\" | \"content…",
+      "truncate": "boolean",
+      "weight": "\"medium\" | \"normal\" | \"semibold\"…"
+    }
+  },
+  "heading": {
+    "Heading": {
+      "align": "\"start\" | \"end\" | \"center\" | \"ju…",
+      "color": "\"inherit\" | \"default\" | \"primary…",
+      "level": "2 | 3 | 4 | 5 | 6 | 1",
+      "lineClamp": "number",
+      "size": "2 | 3 | 4 | 5 | 6 | 1",
+      "truncate": "boolean",
+      "weight": "\"medium\" | \"normal\" | \"semibold\"…"
+    }
+  },
+  "link": {
+    "Link": {
+      "as": "ElementType",
+      "classNames": "Partial<Record<\"base\", string>>",
+      "color": "\"inherit\" | \"default\" | \"primary…",
+      "disabled": "boolean",
+      "external": "boolean",
+      "hideExternalIcon": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"xs\"",
+      "styles": "Partial<Record<\"base\", CSSProper…",
+      "underline": "\"none\" | \"hover\" | \"always\"",
+      "weight": "\"medium\" | \"normal\" | \"semibold\"…"
+    }
+  },
+  "kbd": {
+    "Kbd": {
+      "classNames": "Partial<Record<\"base\" | \"key\", s…",
+      "keys": "string[]",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<\"base\" | \"key\", C…"
+    }
+  },
+  "code": {
+    "Code": {
+      "color": "\"default\" | \"primary\" | \"seconda…"
+    }
+  },
+  "blockquote": {
+    "Blockquote": {
+      "cite": "ReactNode",
+      "classNames": "Partial<Record<\"base\" | \"icon\" |…",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "icon": "ReactNode",
+      "source": "string",
+      "styles": "Partial<Record<\"base\" | \"icon\" |…"
+    }
+  },
+  "mark": {
+    "Mark": {
+      "color": "\"default\" | \"primary\" | \"seconda…"
+    }
+  },
+  "list": {
+    "List": {
+      "icon": "ReactNode",
+      "marker": "\"none\" | \"decimal\" | \"circle\" | …",
+      "ordered": "boolean",
+      "spacing": "string | number",
+      "start": "number"
+    }
+  },
+  "visually-hidden": {
+    "VisuallyHidden": {
+      "as": "ElementType",
+      "focusable": "boolean"
+    }
+  },
+  "button": {
+    "Button": {
+      "className": "string",
+      "classNames": "Partial<Record<ButtonSlot, strin…",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "disableAnimation": "boolean",
+      "disabled": "boolean",
+      "endContent": "ReactNode",
+      "fullWidth": "boolean",
+      "href": "string",
+      "iconOnly": "boolean",
+      "loading": "boolean",
+      "onClick": "(event: MouseEvent<Element, Mous…",
+      "radius": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"f…",
+      "rel": "string",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "startContent": "ReactNode",
+      "style": "CSSProperties",
+      "styles": "Partial<Record<ButtonSlot, CSSPr…",
+      "target": "string",
+      "type": "\"button\" | \"submit\" | \"reset\"",
+      "variant": "\"flat\" | \"outlined\" | \"shadow\" |…"
+    }
+  },
+  "close-button": {
+    "CloseButton": {
+      "aria-label": "string",
+      "size": "\"sm\" | \"md\" | \"lg\""
+    }
+  },
+  "copy-button": {
+    "CopyButton": {
+      "value": "string | () => string",
+      "children": "(state: { copied: boolean; }) =>…",
+      "classNames": "Partial<Record<\"base\", string>>",
+      "copiedLabel": "string",
+      "label": "string",
+      "onCopy": "(value: string) => void",
+      "showLabel": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<\"base\", CSSProper…",
+      "timeout": "number",
+      "variant": "\"flat\" | \"outlined\" | \"ghost\""
+    }
+  },
+  "toggle": {
+    "Toggle": {
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "defaultPressed": "boolean",
+      "iconOnly": "boolean",
+      "onPressedChange": "(pressed: boolean) => void",
+      "pressed": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "variant": "\"flat\" | \"outlined\" | \"ghost\""
+    }
+  },
+  "toggle-group": {
+    "ToggleGroup": {
+      "attached": "boolean",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "defaultValue": "null | string | string[]",
+      "disabled": "boolean",
+      "onValueChange": "(value: string | null) => void |…",
+      "orientation": "\"horizontal\" | \"vertical\"",
+      "required": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "type": "\"single\" | \"multiple\"",
+      "value": "null | string | string[]",
+      "variant": "\"flat\" | \"outlined\" | \"ghost\""
+    }
+  },
+  "segmented-control": {
+    "SegmentedControl": {
+      "options": "(string | SegmentedOption)[]",
+      "classNames": "Partial<Record<\"base\" | \"item\" |…",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "defaultValue": "string",
+      "disabled": "boolean",
+      "fullWidth": "boolean",
+      "name": "string",
+      "onValueChange": "(value: string) => void",
+      "radius": "\"md\" | \"full\"",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<\"base\" | \"item\" |…",
+      "value": "string"
+    }
+  },
+  "float-button": {
+    "FloatButton": {
+      "badge": "ReactNode",
+      "classNames": "Partial<Record<\"base\" | \"badge\",…",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "description": "ReactNode",
+      "extended": "boolean",
+      "href": "string",
+      "icon": "ReactNode",
+      "offset": "[number, number]",
+      "position": "\"bottom-start\" | \"top-start\" | \"…",
+      "shape": "\"circle\" | \"square\"",
+      "styles": "Partial<Record<\"base\" | \"badge\",…"
+    }
+  },
+  "input": {
+    "Input": {
+      "classNames": "Partial<Record<InputSlot, string…",
+      "clearable": "boolean",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "description": "string",
+      "disabled": "boolean",
+      "endContent": "ReactNode",
+      "errorMessage": "string",
+      "fullWidth": "boolean",
+      "invalid": "boolean",
+      "label": "string",
+      "onClear": "() => void",
+      "onValueChange": "(value: string) => void",
+      "radius": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"f…",
+      "readOnly": "boolean",
+      "required": "boolean",
+      "showCharCount": "boolean",
+      "showPasswordToggle": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "startContent": "ReactNode",
+      "styles": "Partial<Record<InputSlot, CSSPro…",
+      "variant": "\"outlined\" | \"faded\" | \"filled\" …"
+    }
+  },
+  "search-input": {
+    "SearchInput": {
+      "classNames": "Partial<Record<InputSlot, string…",
+      "clearable": "boolean",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "description": "string",
+      "disabled": "boolean",
+      "endContent": "ReactNode",
+      "errorMessage": "string",
+      "fullWidth": "boolean",
+      "invalid": "boolean",
+      "label": "string",
+      "loading": "boolean",
+      "onClear": "() => void",
+      "onSearch": "(value: string) => void",
+      "onValueChange": "(value: string) => void",
+      "radius": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"f…",
+      "readOnly": "boolean",
+      "required": "boolean",
+      "searchButton": "string | false | true",
+      "shortcut": "string",
+      "showCharCount": "boolean",
+      "showPasswordToggle": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<InputSlot, CSSPro…",
+      "variant": "\"outlined\" | \"faded\" | \"filled\" …"
+    }
+  },
+  "pin-input": {
+    "PinInput": {
+      "autoFocus": "boolean",
+      "classNames": "Partial<Record<\"base\" | \"group\" …",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "defaultValue": "string",
+      "description": "ReactNode",
+      "disabled": "boolean",
+      "errorMessage": "ReactNode",
+      "groupSize": "number",
+      "invalid": "boolean",
+      "label": "ReactNode",
+      "length": "number",
+      "mask": "boolean",
+      "name": "string",
+      "onComplete": "(value: string) => void",
+      "onValueChange": "(value: string) => void",
+      "placeholder": "string",
+      "radius": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"f…",
+      "required": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<\"base\" | \"group\" …",
+      "type": "\"numeric\" | \"alphanumeric\"",
+      "value": "string",
+      "variant": "\"outlined\" | \"faded\" | \"filled\" …"
+    }
+  },
+  "tags-input": {
+    "TagsInput": {
+      "addOnBlur": "boolean",
+      "allowDuplicates": "boolean",
+      "classNames": "Partial<Record<\"base\" | \"label\" …",
+      "clearable": "boolean",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "defaultValue": "string[]",
+      "description": "ReactNode",
+      "errorMessage": "ReactNode",
+      "fullWidth": "boolean",
+      "invalid": "boolean",
+      "label": "ReactNode",
+      "max": "number",
+      "onValueChange": "(value: string[]) => void",
+      "radius": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"f…",
+      "separators": "string[]",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<\"base\" | \"label\" …",
+      "validate": "(tag: string, tags: string[]) =>…",
+      "value": "string[]",
+      "variant": "\"outlined\" | \"faded\" | \"filled\" …"
+    }
+  },
+  "editable": {
+    "Editable": {
+      "aria-label": "string",
+      "classNames": "Partial<Record<\"base\" | \"actions…",
+      "controls": "boolean",
+      "defaultEditing": "boolean",
+      "defaultValue": "string",
+      "disabled": "boolean",
+      "multiline": "boolean",
+      "onCancel": "(previous: string) => void",
+      "onEditingChange": "(editing: boolean) => void",
+      "onSave": "(value: string) => Promise<void>",
+      "onValueChange": "(value: string) => void",
+      "placeholder": "string",
+      "saveErrorLabel": "string",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<\"base\" | \"actions…",
+      "submitOnBlur": "boolean",
+      "value": "string"
+    }
+  },
+  "textarea": {
+    "Textarea": {
+      "classNames": "Partial<Record<TextareaSlot, str…",
+      "clearable": "boolean",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "description": "ReactNode",
+      "disabled": "boolean",
+      "errorMessage": "ReactNode",
+      "fullWidth": "boolean",
+      "invalid": "boolean",
+      "label": "ReactNode",
+      "maxLength": "number",
+      "maxRows": "number",
+      "minRows": "number",
+      "onClear": "() => void",
+      "onValueChange": "(value: string) => void",
+      "radius": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"f…",
+      "readOnly": "boolean",
+      "required": "boolean",
+      "resize": "\"none\" | \"both\" | \"horizontal\" |…",
+      "showCharCount": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<TextareaSlot, CSS…",
+      "variant": "\"outlined\" | \"faded\" | \"filled\" …"
+    }
+  },
+  "mentions": {
+    "Mentions": {
+      "classNames": "Partial<Record<\"base\" | \"listbox…",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "defaultValue": "string",
+      "description": "ReactNode",
+      "emptyText": "ReactNode",
+      "errorMessage": "ReactNode",
+      "fullWidth": "boolean",
+      "invalid": "boolean",
+      "label": "ReactNode",
+      "loading": "boolean",
+      "onInsert": "(option: ListOption, trigger: st…",
+      "onSearch": "(query: string, trigger: string)…",
+      "onValueChange": "(value: string) => void",
+      "options": "ListOptionInput[]",
+      "optionsFor": "(trigger: string, query: string)…",
+      "radius": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"f…",
+      "rows": "number",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<\"base\" | \"listbox…",
+      "triggers": "string[]",
+      "value": "string",
+      "variant": "\"outlined\" | \"faded\" | \"filled\" …"
+    }
+  },
+  "select": {
+    "Select": {
+      "options": "SelectOption[]",
+      "aria-describedby": "string",
+      "aria-label": "string",
+      "className": "string",
+      "classNames": "Partial<Record<SelectSlot, strin…",
+      "clearable": "boolean",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "defaultOpen": "boolean",
+      "defaultValue": "string | number | (string | numb…",
+      "description": "string",
+      "disabled": "boolean",
+      "dropdownClassName": "string",
+      "dropdownFooter": "ReactNode",
+      "dropdownHeader": "ReactNode",
+      "dropdownWidth": "string | number",
+      "errorMessage": "string",
+      "fullWidth": "boolean",
+      "id": "string",
+      "invalid": "boolean",
+      "label": "string",
+      "loading": "boolean",
+      "maxHeight": "number",
+      "maxTagCount": "number",
+      "maxWidth": "string | number",
+      "minWidth": "string | number",
+      "multiple": "boolean",
+      "name": "string",
+      "native": "boolean",
+      "noOptionsText": "string",
+      "onChange": "(value: string | number | (strin…",
+      "onLoadMore": "() => unknown",
+      "onOpenChange": "(isOpen: boolean) => void",
+      "onValueChange": "(value: string | number | (strin…",
+      "open": "boolean",
+      "placeholder": "string",
+      "placement": "\"auto\" | \"bottom\" | \"top\"",
+      "renderOption": "(option: SelectOption, isSelecte…",
+      "renderValue": "(selected: SelectOption[], remov…",
+      "required": "boolean",
+      "searchable": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<SelectSlot, CSSPr…",
+      "value": "string | number | (string | numb…",
+      "variant": "\"outlined\" | \"faded\" | \"filled\" …"
+    }
+  },
+  "combobox": {
+    "Combobox": {
+      "options": "ListOptionInput[]",
+      "allowCustomValue": "boolean",
+      "classNames": "Partial<Record<\"base\" | \"listbox…",
+      "clearable": "boolean",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "defaultValue": "null | string",
+      "description": "ReactNode",
+      "emptyText": "ReactNode",
+      "errorMessage": "ReactNode",
+      "filter": "false | (option: ListOption, que…",
+      "fullWidth": "boolean",
+      "inputValue": "string",
+      "invalid": "boolean",
+      "label": "ReactNode",
+      "loading": "boolean",
+      "onInputChange": "(text: string) => void",
+      "onOpenChange": "(open: boolean) => void",
+      "onValueChange": "(value: string | null) => void",
+      "openOnFocus": "boolean",
+      "radius": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"f…",
+      "renderOption": "(option: ListOption, state: { ac…",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "startContent": "ReactNode",
+      "styles": "Partial<Record<\"base\" | \"listbox…",
+      "value": "null | string",
+      "variant": "\"outlined\" | \"faded\" | \"filled\" …"
+    }
+  },
+  "tree-select": {
+    "TreeSelect": {
+      "data": "TreeNode[]",
+      "aria-label": "string",
+      "className": "string",
+      "classNames": "Partial<Record<\"base\" | \"trigger…",
+      "clearable": "boolean",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "defaultExpandedKeys": "string[]",
+      "defaultValue": "null | string | string[]",
+      "description": "ReactNode",
+      "disabled": "boolean",
+      "emptyText": "ReactNode",
+      "errorMessage": "ReactNode",
+      "expandAll": "boolean",
+      "fullWidth": "boolean",
+      "id": "string",
+      "invalid": "boolean",
+      "label": "ReactNode",
+      "multiple": "boolean",
+      "name": "string",
+      "onOpenChange": "(open: boolean) => void",
+      "onValueChange": "(value: string | null) => void |…",
+      "open": "boolean",
+      "placeholder": "string",
+      "radius": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"f…",
+      "required": "boolean",
+      "searchable": "boolean",
+      "selectableParents": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<\"base\" | \"trigger…",
+      "value": "null | string | string[]",
+      "variant": "\"outlined\" | \"faded\" | \"filled\" …"
+    }
+  },
+  "cascader": {
+    "Cascader": {
+      "options": "CascaderOption[]",
+      "aria-label": "string",
+      "changeOnSelect": "boolean",
+      "className": "string",
+      "classNames": "Partial<Record<\"base\" | \"trigger…",
+      "clearable": "boolean",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "defaultValue": "string[]",
+      "description": "ReactNode",
+      "disabled": "boolean",
+      "errorMessage": "ReactNode",
+      "expandTrigger": "\"hover\" | \"click\"",
+      "fullWidth": "boolean",
+      "id": "string",
+      "invalid": "boolean",
+      "label": "ReactNode",
+      "name": "string",
+      "onOpenChange": "(open: boolean) => void",
+      "onValueChange": "(value: string[], options: Casca…",
+      "open": "boolean",
+      "placeholder": "string",
+      "radius": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"f…",
+      "required": "boolean",
+      "separator": "string",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<\"base\" | \"trigger…",
+      "value": "string[]",
+      "variant": "\"outlined\" | \"faded\" | \"filled\" …"
+    }
+  },
+  "transfer": {
+    "Transfer": {
+      "options": "ListOptionInput[]",
+      "classNames": "Partial<Record<\"base\" | \"action\"…",
+      "defaultValue": "string[]",
+      "disabled": "boolean",
+      "filter": "(option: ListOption, query: stri…",
+      "height": "number",
+      "name": "string",
+      "onValueChange": "(value: string[]) => void",
+      "renderItem": "(option: ListOption) => ReactNod…",
+      "searchable": "boolean",
+      "styles": "Partial<Record<\"base\" | \"action\"…",
+      "titles": "[ReactNode, ReactNode]",
+      "value": "string[]"
+    }
+  },
+  "checkbox": {
+    "Checkbox": {
+      "children": "ReactNode",
+      "classNames": "Partial<Record<CheckboxSlot, str…",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "description": "ReactNode",
+      "disabled": "boolean",
+      "errorMessage": "ReactNode",
+      "icon": "ReactNode",
+      "indeterminate": "boolean",
+      "indeterminateIcon": "ReactNode",
+      "invalid": "boolean",
+      "label": "ReactNode",
+      "onValueChange": "(checked: boolean) => void",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<CheckboxSlot, CSS…"
+    }
+  },
+  "checkbox-card": {
+    "CheckboxCard": {
+      "title": "ReactNode",
+      "addon": "ReactNode",
+      "classNames": "Partial<Record<\"base\" | \"title\" …",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "description": "ReactNode",
+      "icon": "ReactNode",
+      "indicator": "\"start\" | \"end\" | \"none\"",
+      "onCheckedChange": "(checked: boolean) => void",
+      "styles": "Partial<Record<\"base\" | \"title\" …"
+    }
+  },
+  "radio": {
+    "RadioGroup": {
+      "aria-label": "string",
+      "className": "string",
+      "classNames": "Partial<Record<RadioGroupSlot, s…",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "defaultValue": "string",
+      "description": "ReactNode",
+      "disabled": "boolean",
+      "errorMessage": "ReactNode",
+      "icon": "ReactNode",
+      "invalid": "boolean",
+      "label": "ReactNode",
+      "name": "string",
+      "onChange": "(value: string) => void",
+      "onValueChange": "(value: string) => void",
+      "options": "(string | RadioGroupOption)[]",
+      "orientation": "\"horizontal\" | \"vertical\"",
+      "required": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<RadioGroupSlot, C…",
+      "value": "string",
+      "variant": "\"flat\" | \"light\" | \"outlined\" | …"
+    },
+    "Radio": {
+      "value": "string",
+      "className": "string",
+      "classNames": "Partial<Record<RadioSlot, string…",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "description": "string",
+      "disabled": "boolean",
+      "icon": "ReactNode",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<RadioSlot, CSSPro…",
+      "variant": "\"flat\" | \"light\" | \"outlined\" | …"
+    }
+  },
+  "radio-card": {
+    "RadioCard": {
+      "title": "ReactNode",
+      "value": "string",
+      "addon": "ReactNode",
+      "classNames": "Partial<Record<\"base\" | \"title\" …",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "description": "ReactNode",
+      "icon": "ReactNode",
+      "indicator": "\"start\" | \"end\" | \"none\"",
+      "styles": "Partial<Record<\"base\" | \"title\" …"
+    }
+  },
+  "chip-group": {
+    "ChipGroup": {
+      "options": "(string | ChipOption)[]",
+      "checkmark": "boolean",
+      "classNames": "Partial<Record<\"base\" | \"item\", …",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "defaultValue": "null | string | string[]",
+      "disabled": "boolean",
+      "multiple": "boolean",
+      "onValueChange": "(value: string | null) => void |…",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<\"base\" | \"item\", …",
+      "value": "null | string | string[]",
+      "variant": "\"flat\" | \"outlined\""
+    }
+  },
+  "switch": {
+    "Switch": {
+      "checked": "boolean",
+      "children": "ReactNode",
+      "classNames": "Partial<Record<SwitchSlot, strin…",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "defaultChecked": "boolean",
+      "description": "ReactNode",
+      "disabled": "boolean",
+      "endContent": "ReactNode",
+      "loading": "boolean",
+      "onValueChange": "(selected: boolean) => void",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "startContent": "ReactNode",
+      "styles": "Partial<Record<SwitchSlot, CSSPr…",
+      "thumbIcon": "ReactNode | ((selected: boolean)…"
+    }
+  },
+  "number-input": {
+    "NumberInput": {
+      "classNames": "Partial<Record<NumberInputSlot, …",
+      "defaultValue": "null | number",
+      "description": "ReactNode",
+      "disabled": "boolean",
+      "endContent": "ReactNode",
+      "errorMessage": "ReactNode",
+      "formatOptions": "NumberFormatOptions",
+      "hideStepper": "boolean",
+      "invalid": "boolean",
+      "label": "ReactNode",
+      "locale": "string",
+      "max": "number",
+      "min": "number",
+      "onValueChange": "(value: number | null) => void",
+      "precision": "number",
+      "radius": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"f…",
+      "readOnly": "boolean",
+      "required": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "startContent": "ReactNode",
+      "step": "number",
+      "styles": "Partial<Record<NumberInputSlot, …",
+      "value": "null | number",
+      "variant": "\"outlined\" | \"faded\" | \"filled\" …"
+    }
+  },
+  "slider": {
+    "Slider": {
+      "aria-label": "string",
+      "className": "string",
+      "classNames": "Partial<Record<SliderSlot, strin…",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "defaultValue": "number | [number, number]",
+      "disabled": "boolean",
+      "formatOptions": "NumberFormatOptions",
+      "label": "ReactNode",
+      "marks": "SliderMark[]",
+      "max": "number",
+      "min": "number",
+      "name": "string",
+      "onChange": "(value: SliderValue) => void",
+      "onChangeEnd": "(value: SliderValue) => void",
+      "onValueChange": "(value: SliderValue) => void",
+      "orientation": "\"horizontal\" | \"vertical\"",
+      "restrictToMarks": "boolean",
+      "reverse": "boolean",
+      "showSteps": "boolean",
+      "showTooltip": "boolean",
+      "showValue": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "startPoint": "number",
+      "step": "number",
+      "styles": "Partial<Record<SliderSlot, CSSPr…",
+      "thumbLabels": "[string, string]",
+      "track": "false | \"normal\" | \"inverted\"",
+      "value": "number | [number, number]"
+    }
+  },
+  "angle-slider": {
+    "AngleSlider": {
+      "aria-label": "string",
+      "classNames": "Partial<Record<\"base\" | \"value\" …",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "defaultValue": "number",
+      "disabled": "boolean",
+      "marks": "number",
+      "name": "string",
+      "onValueChange": "(deg: number) => void",
+      "onValueCommit": "(deg: number) => void",
+      "showValue": "boolean",
+      "size": "number",
+      "step": "number",
+      "styles": "Partial<Record<\"base\" | \"value\" …",
+      "value": "number"
+    }
+  },
+  "rating": {
+    "Rating": {
+      "allowClear": "boolean",
+      "allowHalf": "boolean",
+      "aria-label": "string",
+      "classNames": "Partial<Record<\"symbol\" | \"fill\"…",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "count": "number",
+      "defaultValue": "number",
+      "disabled": "boolean",
+      "emptyIcon": "ReactNode | ((value: number) => …",
+      "fractions": "number",
+      "highlightSelectedOnly": "boolean",
+      "icon": "ReactNode | ((value: number) => …",
+      "labels": "string[]",
+      "name": "string",
+      "onHoverChange": "(value: number | null) => void",
+      "onValueChange": "(value: number) => void",
+      "readOnly": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<\"symbol\" | \"fill\"…",
+      "value": "number"
+    }
+  },
+  "date-picker": {
+    "DatePicker": {
+      "aria-label": "string",
+      "className": "string",
+      "classNames": "Partial<Record<DatePickerSlot, s…",
+      "clearable": "boolean",
+      "defaultMonth": "Date",
+      "defaultValue": "null | Date",
+      "description": "ReactNode",
+      "disabled": "boolean",
+      "editable": "boolean",
+      "errorMessage": "ReactNode",
+      "firstDayOfWeek": "number",
+      "format": "string | (date: Date) => string",
+      "formatOptions": "DateTimeFormatOptions",
+      "invalid": "boolean",
+      "isDateUnavailable": "(date: Date) => boolean",
+      "label": "ReactNode",
+      "locale": "string",
+      "maxValue": "Date",
+      "minValue": "Date",
+      "name": "string",
+      "onChange": "(date: Date | null) => void",
+      "onOpenChange": "(open: boolean) => void",
+      "onValueChange": "(date: Date | null) => void",
+      "open": "boolean",
+      "placeholder": "string",
+      "required": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<DatePickerSlot, C…",
+      "value": "null | Date",
+      "variant": "\"outlined\" | \"faded\" | \"filled\" …"
+    }
+  },
+  "date-range-picker": {
+    "DateRangePicker": {
+      "aria-label": "string",
+      "className": "string",
+      "classNames": "Partial<Record<\"base\" | \"trigger…",
+      "clearable": "boolean",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "defaultValue": "null | DateRange",
+      "description": "ReactNode",
+      "disabled": "boolean",
+      "errorMessage": "ReactNode",
+      "format": "string | (date: Date) => string",
+      "formatOptions": "DateTimeFormatOptions",
+      "fullWidth": "boolean",
+      "id": "string",
+      "invalid": "boolean",
+      "isDateUnavailable": "(date: Date) => boolean",
+      "label": "ReactNode",
+      "locale": "string",
+      "maxDays": "number",
+      "maxValue": "Date",
+      "minValue": "Date",
+      "name": "string",
+      "onOpenChange": "(open: boolean) => void",
+      "onValueChange": "(value: DateRange | null) => voi…",
+      "open": "boolean",
+      "placeholder": "string",
+      "presets": "DateRangePreset[]",
+      "radius": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"f…",
+      "required": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<\"base\" | \"trigger…",
+      "value": "null | DateRange",
+      "variant": "\"outlined\" | \"faded\" | \"filled\" …"
+    }
+  },
+  "date-time-picker": {
+    "DateTimePicker": {
+      "aria-label": "string",
+      "className": "string",
+      "classNames": "Partial<Record<\"base\" | \"trigger…",
+      "clearable": "boolean",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "defaultValue": "null | Date",
+      "description": "ReactNode",
+      "disabled": "boolean",
+      "errorMessage": "ReactNode",
+      "format": "string | (date: Date) => string",
+      "formatOptions": "DateTimeFormatOptions",
+      "fullWidth": "boolean",
+      "hour12": "boolean",
+      "id": "string",
+      "invalid": "boolean",
+      "isDateUnavailable": "(date: Date) => boolean",
+      "label": "ReactNode",
+      "locale": "string",
+      "maxValue": "Date",
+      "minuteStep": "number",
+      "minValue": "Date",
+      "name": "string",
+      "onOpenChange": "(open: boolean) => void",
+      "onValueChange": "(value: Date | null) => void",
+      "open": "boolean",
+      "placeholder": "string",
+      "radius": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"f…",
+      "required": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<\"base\" | \"trigger…",
+      "value": "null | Date",
+      "variant": "\"outlined\" | \"faded\" | \"filled\" …",
+      "withSeconds": "boolean"
+    }
+  },
+  "time-picker": {
+    "TimePicker": {
+      "aria-label": "string",
+      "className": "string",
+      "classNames": "Partial<Record<\"base\" | \"trigger…",
+      "clearable": "boolean",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "defaultValue": "null | string",
+      "description": "ReactNode",
+      "disabled": "boolean",
+      "errorMessage": "ReactNode",
+      "fullWidth": "boolean",
+      "hour12": "boolean",
+      "id": "string",
+      "invalid": "boolean",
+      "label": "ReactNode",
+      "maxTime": "string",
+      "minTime": "string",
+      "minuteStep": "number",
+      "name": "string",
+      "onOpenChange": "(open: boolean) => void",
+      "onValueChange": "(value: string | null) => void",
+      "open": "boolean",
+      "placeholder": "string",
+      "radius": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"f…",
+      "required": "boolean",
+      "showNow": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<\"base\" | \"trigger…",
+      "value": "null | string",
+      "variant": "\"outlined\" | \"faded\" | \"filled\" …",
+      "withSeconds": "boolean"
+    }
+  },
+  "month-picker": {
+    "MonthPicker": {
+      "aria-label": "string",
+      "className": "string",
+      "classNames": "Partial<Record<\"base\" | \"trigger…",
+      "clearable": "boolean",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "defaultValue": "null | Date",
+      "description": "ReactNode",
+      "disabled": "boolean",
+      "errorMessage": "ReactNode",
+      "format": "string | (date: Date) => string",
+      "fullWidth": "boolean",
+      "id": "string",
+      "invalid": "boolean",
+      "label": "ReactNode",
+      "locale": "string",
+      "maxValue": "Date",
+      "minValue": "Date",
+      "name": "string",
+      "onOpenChange": "(open: boolean) => void",
+      "onValueChange": "(value: Date | null) => void",
+      "open": "boolean",
+      "placeholder": "string",
+      "radius": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"f…",
+      "required": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<\"base\" | \"trigger…",
+      "value": "null | Date",
+      "variant": "\"outlined\" | \"faded\" | \"filled\" …"
+    }
+  },
+  "color-picker": {
+    "ColorPicker": {
+      "alpha": "boolean",
+      "classNames": "Partial<Record<\"base\" | \"option\"…",
+      "defaultValue": "string",
+      "disabled": "boolean",
+      "eyeDropper": "boolean",
+      "onValueChange": "(hex: string) => void",
+      "onValueCommit": "(hex: string) => void",
+      "showInput": "boolean",
+      "styles": "Partial<Record<\"base\" | \"option\"…",
+      "swatches": "string[]",
+      "value": "string"
+    }
+  },
+  "upload": {
+    "Upload": {
+      "accept": "string",
+      "capture": "false | true | \"user\" | \"environ…",
+      "className": "string",
+      "classNames": "Partial<Record<UploadSlot, strin…",
+      "defaultFileList": "UploadFile[]",
+      "description": "ReactNode",
+      "directory": "boolean",
+      "disabled": "boolean",
+      "fileList": "UploadFile[]",
+      "hideList": "boolean",
+      "label": "ReactNode",
+      "listType": "\"text\" | \"picture\"",
+      "maxCount": "number",
+      "maxSize": "number",
+      "multiple": "boolean",
+      "name": "string",
+      "onChange": "(files: UploadFile[]) => void",
+      "pastable": "boolean",
+      "styles": "Partial<Record<UploadSlot, CSSPr…",
+      "upload": "(file: File, ctx: UploadContext)…",
+      "validate": "(file: File) => string | null | …",
+      "variant": "\"button\" | \"dropzone\""
+    }
+  },
+  "dropzone": {
+    "Dropzone": {
+      "onDrop": "(files: File[]) => void",
+      "accept": "string",
+      "children": "ReactNode",
+      "classNames": "Partial<Record<\"base\" | \"title\" …",
+      "disabled": "boolean",
+      "fullScreen": "boolean",
+      "fullScreenText": "ReactNode",
+      "loading": "boolean",
+      "maxFiles": "number",
+      "maxSize": "number",
+      "multiple": "boolean",
+      "onReject": "(rejections: FileRejection[]) =>…",
+      "styles": "Partial<Record<\"base\" | \"title\" …"
+    }
+  },
+  "file-button": {
+    "FileButton": {
+      "children": "(p: { open: () => void; }) => Re…",
+      "onChange": "(files: File[]) => void",
+      "accept": "string",
+      "capture": "\"user\" | \"environment\"",
+      "disabled": "boolean",
+      "multiple": "boolean",
+      "name": "string"
+    }
+  },
+  "signature-pad": {
+    "SignaturePad": {
+      "allowTyping": "boolean",
+      "background": "string",
+      "classNames": "Partial<Record<\"base\" | \"placeho…",
+      "disabled": "boolean",
+      "height": "number",
+      "label": "string",
+      "lineWidth": "number",
+      "onChange": "(dataUrl: string | null) => void",
+      "penColor": "string",
+      "placeholder": "string",
+      "showControls": "boolean",
+      "styles": "Partial<Record<\"base\" | \"placeho…"
+    }
+  },
+  "fieldset": {
+    "Fieldset": {
+      "classNames": "Partial<Record<\"base\" | \"content…",
+      "description": "ReactNode",
+      "gap": "\"sm\" | \"md\" | \"lg\"",
+      "legend": "ReactNode",
+      "styles": "Partial<Record<\"base\" | \"content…",
+      "variant": "\"bordered\" | \"filled\" | \"plain\""
+    }
+  },
+  "input-group": {
+    "InputGroup": {
+      "size": "\"sm\" | \"md\" | \"lg\""
+    }
+  },
+  "form": {
+    "Form": {
+      "onReset": "(event: FormEvent<HTMLFormElemen…",
+      "onSubmit": "(values: FormValues, event: Form…",
+      "validate": "(values: FormValues) => void | F…",
+      "validationErrors": "FormErrors"
+    }
+  },
+  "funnel-chart": {
+    "FunnelChart": {
+      "aria-label": "string",
+      "stages": "readonly { name: string; value: …",
+      "animate": "boolean",
+      "className": "string",
+      "classNames": "Partial<Record<\"base\" | \"row\" | …",
+      "emptyContent": "ReactNode",
+      "error": "ReactNode",
+      "format": "(value: number) => string",
+      "height": "number",
+      "interactive": "boolean",
+      "loading": "boolean",
+      "onSelect": "(index: number) => void",
+      "renderTooltip": "(index: number, summary: string)…",
+      "styles": "Partial<Record<\"base\" | \"row\" | …"
+    }
+  },
+  "gauge-chart": {
+    "GaugeChart": {
+      "aria-label": "string",
+      "value": "number",
+      "animate": "boolean",
+      "className": "string",
+      "classNames": "Partial<Record<\"base\" | \"row\" | …",
+      "color": "string | number",
+      "emptyContent": "ReactNode",
+      "error": "ReactNode",
+      "format": "(value: number) => string",
+      "height": "number",
+      "interactive": "boolean",
+      "loading": "boolean",
+      "max": "number",
+      "min": "number",
+      "onSelect": "(index: number) => void",
+      "renderTooltip": "(index: number, summary: string)…",
+      "styles": "Partial<Record<\"base\" | \"row\" | …",
+      "target": "number"
+    }
+  },
+  "radar-chart": {
+    "RadarChart": {
+      "aria-label": "string",
+      "labels": "readonly string[]",
+      "series": "readonly { name: string; color?:…",
+      "animate": "boolean",
+      "className": "string",
+      "classNames": "Partial<Record<\"base\" | \"row\" | …",
+      "emptyContent": "ReactNode",
+      "error": "ReactNode",
+      "format": "(value: number) => string",
+      "height": "number",
+      "interactive": "boolean",
+      "legend": "boolean",
+      "loading": "boolean",
+      "max": "number",
+      "onSelect": "(index: number) => void",
+      "renderTooltip": "(index: number, summary: string)…",
+      "styles": "Partial<Record<\"base\" | \"row\" | …"
+    }
+  },
+  "heatmap": {
+    "Heatmap": {
+      "aria-label": "string",
+      "columns": "readonly string[]",
+      "rows": "readonly { name: string; values:…",
+      "animate": "boolean",
+      "className": "string",
+      "classNames": "Partial<Record<\"base\" | \"row\" | …",
+      "color": "string | number",
+      "emptyContent": "ReactNode",
+      "error": "ReactNode",
+      "format": "(value: number) => string",
+      "height": "number",
+      "interactive": "boolean",
+      "loading": "boolean",
+      "onSelect": "(index: number) => void",
+      "renderTooltip": "(index: number, summary: string)…",
+      "styles": "Partial<Record<\"base\" | \"row\" | …"
+    }
+  },
+  "scatter-chart": {
+    "ScatterChart": {
+      "aria-label": "string",
+      "series": "readonly { name: string; color?:…",
+      "animate": "boolean",
+      "className": "string",
+      "classNames": "Partial<Record<\"base\" | \"row\" | …",
+      "emptyContent": "ReactNode",
+      "error": "ReactNode",
+      "format": "(value: number) => string",
+      "height": "number",
+      "interactive": "boolean",
+      "legend": "boolean",
+      "loading": "boolean",
+      "onRangeChange": "(range: [number, number]) => voi…",
+      "onSelect": "(index: number) => void",
+      "range": "readonly [number, number]",
+      "renderTooltip": "(index: number, summary: string)…",
+      "styles": "Partial<Record<\"base\" | \"row\" | …",
+      "zoomable": "boolean"
+    }
+  },
+  "stacked-bar-chart": {
+    "StackedBarChart": {
+      "aria-label": "string",
+      "labels": "readonly string[]",
+      "series": "readonly ChartSeries[]",
+      "animate": "boolean",
+      "classNames": "Partial<Record<\"base\" | \"row\" | …",
+      "curve": "\"linear\" | \"smooth\"",
+      "dots": "boolean",
+      "emptyContent": "ReactNode",
+      "error": "ReactNode",
+      "format": "(value: number) => string",
+      "grid": "boolean",
+      "height": "number",
+      "interactive": "boolean",
+      "legend": "boolean",
+      "loading": "boolean",
+      "onRangeChange": "(range: [number, number]) => voi…",
+      "onSelect": "(index: number) => void",
+      "range": "readonly [number, number]",
+      "renderTooltip": "(index: number, summary: string)…",
+      "styles": "Partial<Record<\"base\" | \"row\" | …",
+      "zoomable": "boolean"
+    }
+  },
+  "line-chart": {
+    "LineChart": {
+      "aria-label": "string",
+      "labels": "readonly string[]",
+      "series": "readonly ChartSeries[]",
+      "animate": "boolean",
+      "classNames": "Partial<Record<\"base\" | \"row\" | …",
+      "curve": "\"linear\" | \"smooth\"",
+      "dots": "boolean",
+      "emptyContent": "ReactNode",
+      "error": "ReactNode",
+      "format": "(value: number) => string",
+      "grid": "boolean",
+      "height": "number",
+      "interactive": "boolean",
+      "legend": "boolean",
+      "loading": "boolean",
+      "onRangeChange": "(range: [number, number]) => voi…",
+      "onSelect": "(index: number) => void",
+      "range": "readonly [number, number]",
+      "renderTooltip": "(index: number, summary: string)…",
+      "styles": "Partial<Record<\"base\" | \"row\" | …",
+      "zoomable": "boolean"
+    }
+  },
+  "area-chart": {
+    "AreaChart": {
+      "aria-label": "string",
+      "labels": "readonly string[]",
+      "series": "readonly ChartSeries[]",
+      "animate": "boolean",
+      "classNames": "Partial<Record<\"base\" | \"row\" | …",
+      "curve": "\"linear\" | \"smooth\"",
+      "dots": "boolean",
+      "emptyContent": "ReactNode",
+      "error": "ReactNode",
+      "format": "(value: number) => string",
+      "grid": "boolean",
+      "height": "number",
+      "interactive": "boolean",
+      "legend": "boolean",
+      "loading": "boolean",
+      "onRangeChange": "(range: [number, number]) => voi…",
+      "onSelect": "(index: number) => void",
+      "range": "readonly [number, number]",
+      "renderTooltip": "(index: number, summary: string)…",
+      "styles": "Partial<Record<\"base\" | \"row\" | …",
+      "zoomable": "boolean"
+    }
+  },
+  "bar-chart": {
+    "BarChart": {
+      "aria-label": "string",
+      "labels": "readonly string[]",
+      "series": "readonly ChartSeries[]",
+      "animate": "boolean",
+      "classNames": "Partial<Record<\"base\" | \"row\" | …",
+      "curve": "\"linear\" | \"smooth\"",
+      "dots": "boolean",
+      "emptyContent": "ReactNode",
+      "error": "ReactNode",
+      "format": "(value: number) => string",
+      "grid": "boolean",
+      "height": "number",
+      "interactive": "boolean",
+      "legend": "boolean",
+      "loading": "boolean",
+      "onRangeChange": "(range: [number, number]) => voi…",
+      "onSelect": "(index: number) => void",
+      "range": "readonly [number, number]",
+      "renderTooltip": "(index: number, summary: string)…",
+      "styles": "Partial<Record<\"base\" | \"row\" | …",
+      "zoomable": "boolean"
+    }
+  },
+  "composite-chart": {
+    "CompositeChart": {
+      "aria-label": "string",
+      "labels": "readonly string[]",
+      "series": "readonly ChartSeries[]",
+      "animate": "boolean",
+      "classNames": "Partial<Record<\"base\" | \"row\" | …",
+      "curve": "\"linear\" | \"smooth\"",
+      "dots": "boolean",
+      "emptyContent": "ReactNode",
+      "error": "ReactNode",
+      "format": "(value: number) => string",
+      "grid": "boolean",
+      "height": "number",
+      "interactive": "boolean",
+      "legend": "boolean",
+      "loading": "boolean",
+      "onRangeChange": "(range: [number, number]) => voi…",
+      "onSelect": "(index: number) => void",
+      "range": "readonly [number, number]",
+      "renderTooltip": "(index: number, summary: string)…",
+      "styles": "Partial<Record<\"base\" | \"row\" | …",
+      "zoomable": "boolean"
+    }
+  },
+  "sparkline": {
+    "Sparkline": {
+      "aria-label": "string",
+      "data": "number[]",
+      "animate": "boolean",
+      "classNames": "Partial<Record<\"base\" | \"label\" …",
+      "color": "string | number",
+      "curve": "\"linear\" | \"smooth\"",
+      "format": "(v: number) => string",
+      "height": "number",
+      "interactive": "boolean",
+      "showLast": "boolean",
+      "styles": "Partial<Record<\"base\" | \"label\" …",
+      "variant": "\"area\" | \"line\" | \"bar\"",
+      "width": "number"
+    }
+  },
+  "bar-list": {
+    "BarList": {
+      "data": "BarListItem[]",
+      "animate": "boolean",
+      "classNames": "Partial<Record<\"fill\" | \"base\" |…",
+      "color": "string | number",
+      "format": "(v: number) => string",
+      "onItemClick": "(item: BarListItem) => void",
+      "palette": "string[] | \"default\" | \"primary\"…",
+      "showPercent": "boolean",
+      "sort": "\"none\" | \"desc\" | \"asc\"",
+      "styles": "Partial<Record<\"fill\" | \"base\" |…",
+      "variant": "\"line\" | \"tinted\""
+    }
+  },
+  "donut-chart": {
+    "DonutChart": {
+      "aria-label": "string",
+      "data": "DonutSlice[]",
+      "animate": "boolean",
+      "classNames": "Partial<Record<\"base\" | \"item\" |…",
+      "format": "(v: number) => string",
+      "label": "ReactNode",
+      "legend": "\"none\" | \"right\" | \"bottom\"",
+      "palette": "string[] | \"default\" | \"primary\"…",
+      "size": "number",
+      "styles": "Partial<Record<\"base\" | \"item\" |…",
+      "sublabel": "ReactNode",
+      "thickness": "number",
+      "variant": "\"donut\" | \"pie\" | \"semi\""
+    }
+  },
+  "filter-bar": {
+    "FilterBar": {
+      "fields": "readonly FilterField[]",
+      "onChange": "(next: DataFilters) => void",
+      "value": "DataFilters",
+      "className": "string",
+      "classNames": "Partial<Record<\"base\" | \"actions…",
+      "labels": "Partial<Record<\"cancel\" | \"filte…",
+      "styles": "Partial<Record<\"base\" | \"actions…"
+    }
+  },
+  "drawer-form": {
+    "DrawerForm": {
+      "onOpenChange": "(open: boolean) => void",
+      "onSave": "(values: FormValues) => void | F…",
+      "className": "string",
+      "classNames": "Partial<Record<\"actions\" | \"fiel…",
+      "labels": "Partial<Record<\"save\" | \"cancel\"…",
+      "open": "boolean",
+      "placement": "\"right\" | \"bottom\" | \"left\" | \"t…",
+      "size": "number | \"sm\" | \"md\" | \"lg\" | \"f…",
+      "styles": "Partial<Record<\"actions\" | \"fiel…",
+      "title": "ReactNode"
+    }
+  },
+  "saved-views": {
+    "SavedViews": {
+      "current": "TableView",
+      "onApply": "(view: TableView) => void",
+      "onChange": "(views: Record<string, TableView…",
+      "views": "Record<string, TableView>",
+      "className": "string",
+      "classNames": "Partial<Record<\"base\" | \"actions…",
+      "label": "string",
+      "saveLabel": "string",
+      "styles": "Partial<Record<\"base\" | \"actions…"
+    }
+  },
+  "kanban": {
+    "Kanban": {
+      "cards": "readonly KanbanCard[]",
+      "columns": "readonly { key: string; title: s…",
+      "onMove": "(id: string, column: string) => …",
+      "className": "string",
+      "classNames": "Partial<Record<\"base\" | \"column\"…",
+      "moveLabel": "string",
+      "renderCard": "(card: KanbanCard) => ReactNode",
+      "styles": "Partial<Record<\"base\" | \"column\"…"
+    }
+  },
+  "scheduler": {
+    "Scheduler": {
+      "date": "Date",
+      "events": "readonly ScheduleEvent[]",
+      "onDateChange": "(date: Date) => void",
+      "className": "string",
+      "classNames": "Partial<Record<\"base\" | \"grid\" |…",
+      "emptyContent": "ReactNode",
+      "labels": "Partial<Record<\"next\" | \"previou…",
+      "locale": "string",
+      "onEventClick": "(event: ScheduleEvent) => void",
+      "styles": "Partial<Record<\"base\" | \"grid\" |…"
+    }
+  },
+  "form-builder": {
+    "FormBuilder": {
+      "onSave": "(data: Record<string, string>) =…",
+      "steps": "readonly BuilderStep[]",
+      "className": "string",
+      "classNames": "Partial<Record<\"base\" | \"actions…",
+      "defaultValues": "Record<string, string>",
+      "labels": "Partial<Record<\"next\" | \"submit\"…",
+      "styles": "Partial<Record<\"base\" | \"actions…"
+    }
+  },
+  "stat-card": {
+    "StatCard": {
+      "label": "ReactNode",
+      "value": "ReactNode",
+      "classNames": "Partial<Record<\"base\" | \"title\" …",
+      "delta": "number",
+      "deltaLabel": "ReactNode",
+      "footer": "ReactNode",
+      "icon": "ReactNode",
+      "invertDelta": "boolean",
+      "styles": "Partial<Record<\"base\" | \"title\" …",
+      "trend": "number[]"
+    }
+  },
+  "virtual-list": {
+    "VirtualList": {
+      "children": "(index: number) => ReactNode",
+      "count": "number",
+      "classNames": "Partial<Record<\"base\" | \"item\" |…",
+      "gap": "number",
+      "getKey": "(index: number) => Key",
+      "height": "string | number",
+      "itemHeight": "number | (index: number) => numb…",
+      "onEndReached": "() => void",
+      "overscan": "number",
+      "styles": "Partial<Record<\"base\" | \"item\" |…"
+    }
+  },
+  "infinite-scroll": {
+    "InfiniteScroll": {
+      "hasMore": "boolean",
+      "onLoadMore": "() => unknown",
+      "classNames": "Partial<Record<\"base\" | \"status\"…",
+      "endMessage": "ReactNode",
+      "errorMessage": "ReactNode",
+      "loader": "ReactNode",
+      "loadMoreText": "string",
+      "root": "() => Element | null",
+      "styles": "Partial<Record<\"base\" | \"status\"…",
+      "threshold": "number"
+    }
+  },
+  "sortable-list": {
+    "SortableList": {
+      "getKey": "(item: T) => Key",
+      "items": "T[]",
+      "onReorder": "(items: T[]) => void",
+      "classNames": "Partial<Record<\"base\" | \"item\", …",
+      "disabled": "boolean",
+      "gap": "number",
+      "getLabel": "(item: T) => string",
+      "styles": "Partial<Record<\"base\" | \"item\", …"
+    }
+  },
+  "card": {
+    "Card": {
+      "blurred": "boolean",
+      "className": "string",
+      "classNames": "Partial<Record<CardSlot, string>…",
+      "cover": "ReactNode",
+      "disableAnimation": "boolean",
+      "disabled": "boolean",
+      "extra": "ReactNode",
+      "footer": "ReactNode",
+      "footerBlurred": "boolean",
+      "fullWidth": "boolean",
+      "header": "ReactNode",
+      "hoverable": "boolean",
+      "loading": "boolean",
+      "onClick": "(event: KeyboardEvent<HTMLDivEle…",
+      "pressable": "boolean",
+      "radius": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"x…",
+      "shadow": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"x…",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<CardSlot, CSSProp…",
+      "title": "ReactNode",
+      "variant": "\"flat\" | \"outlined\" | \"shadow\" |…"
+    }
+  },
+  "badge": {
+    "Badge": {
+      "className": "string",
+      "classNames": "Partial<Record<BadgeSlot, string…",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "content": "ReactNode",
+      "disableAnimation": "boolean",
+      "dot": "boolean",
+      "invisible": "boolean",
+      "max": "number",
+      "oneChar": "boolean",
+      "placement": "\"top-right\" | \"top-left\" | \"bott…",
+      "processing": "boolean",
+      "radius": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"f…",
+      "showOutline": "boolean",
+      "showZero": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<BadgeSlot, CSSPro…",
+      "variant": "\"flat\" | \"outlined\" | \"shadow\" |…"
+    }
+  },
+  "avatar": {
+    "Avatar": {
+      "alt": "string",
+      "bordered": "boolean",
+      "className": "string",
+      "classNames": "Partial<Record<AvatarSlot, strin…",
+      "color": "\"auto\" | \"default\" | \"primary\" |…",
+      "disabled": "boolean",
+      "fallback": "ReactNode",
+      "getInitials": "(name: string) => string",
+      "icon": "ReactNode",
+      "imgProps": "ImgHTMLAttributes<HTMLImageEleme…",
+      "name": "string",
+      "onClick": "() => void",
+      "radius": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"f…",
+      "showFallback": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "src": "string",
+      "styles": "Partial<Record<AvatarSlot, CSSPr…"
+    }
+  },
+  "tooltip": {
+    "Tooltip": {
+      "content": "ReactNode",
+      "animation": "\"slide\" | \"fade\" | \"scale\" | \"bo…",
+      "animationDuration": "number",
+      "className": "string",
+      "classNames": "Partial<Record<TooltipSlot, stri…",
+      "closeDelay": "number",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "defaultOpen": "boolean",
+      "delay": "number",
+      "disabled": "boolean",
+      "exitDuration": "number",
+      "keepMounted": "boolean",
+      "maxWidth": "string",
+      "offset": "number",
+      "onOpenChange": "(open: boolean) => void",
+      "open": "boolean",
+      "placement": "\"right\" | \"bottom\" | \"left\" | \"t…",
+      "showArrow": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<TooltipSlot, CSSP…",
+      "trigger": "\"hover\" | \"click\" | \"focus\"",
+      "variant": "\"flat\" | \"light\" | \"outlined\" | …"
+    }
+  },
+  "popover": {
+    "Popover": {
+      "children": "ReactElement<unknown, string | J…",
+      "content": "ReactNode",
+      "afterOpenChange": "(open: boolean) => void",
+      "aria-label": "string",
+      "className": "string",
+      "classNames": "Partial<Record<PopoverSlot, stri…",
+      "closeDelay": "number",
+      "defaultOpen": "boolean",
+      "disabled": "boolean",
+      "keepMounted": "boolean",
+      "offset": "number",
+      "onOpenChange": "(open: boolean) => void",
+      "open": "boolean",
+      "placement": "\"right\" | \"bottom\" | \"left\" | \"t…",
+      "radius": "\"none\" | \"sm\" | \"md\" | \"lg\"",
+      "showArrow": "boolean",
+      "styles": "Partial<Record<PopoverSlot, CSSP…",
+      "title": "ReactNode",
+      "trigger": "\"hover\" | \"click\""
+    }
+  },
+  "chip": {
+    "Chip": {
+      "avatar": "ReactNode",
+      "classNames": "Partial<Record<ChipSlot, string>…",
+      "closeLabel": "string",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "disabled": "boolean",
+      "endContent": "ReactNode",
+      "onClose": "(e: MouseEvent<HTMLButtonElement…",
+      "radius": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"f…",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "startContent": "ReactNode",
+      "styles": "Partial<Record<ChipSlot, CSSProp…",
+      "variant": "\"flat\" | \"outlined\" | \"solid\" | …"
+    }
+  },
+  "divider": {
+    "Divider": {
+      "children": "ReactNode",
+      "classNames": "Partial<Record<DividerSlot, stri…",
+      "labelPlacement": "\"start\" | \"end\" | \"center\"",
+      "orientation": "\"horizontal\" | \"vertical\"",
+      "styles": "Partial<Record<DividerSlot, CSSP…",
+      "variant": "\"solid\" | \"dashed\" | \"dotted\""
+    }
+  },
+  "skeleton": {
+    "Skeleton": {
+      "animation": "\"none\" | \"pulse\" | \"wave\"",
+      "classNames": "Partial<Record<SkeletonSlot, str…",
+      "label": "string",
+      "lines": "number",
+      "loaded": "boolean",
+      "radius": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"f…",
+      "styles": "Partial<Record<SkeletonSlot, CSS…"
+    }
+  },
+  "empty": {
+    "Empty": {
+      "children": "ReactNode",
+      "classNames": "Partial<Record<EmptySlot, string…",
+      "description": "ReactNode",
+      "image": "ReactNode",
+      "preset": "\"done\" | \"search\" | \"default\" | …",
+      "size": "\"sm\" | \"md\"",
+      "styles": "Partial<Record<EmptySlot, CSSPro…",
+      "title": "ReactNode"
+    }
+  },
+  "accordion": {
+    "Accordion": {
+      "children": "ReactNode",
+      "className": "string",
+      "classNames": "Partial<Record<AccordionSlot, st…",
+      "compact": "boolean",
+      "defaultExpandedKeys": "string[]",
+      "disabled": "boolean",
+      "expandedKeys": "string[]",
+      "expandIcon": "ReactNode | ((expanded: boolean)…",
+      "expandIconPlacement": "\"start\" | \"end\"",
+      "headingLevel": "2 | 3 | 4 | 5 | 6",
+      "hideIndicator": "boolean",
+      "keepContentMounted": "boolean",
+      "onExpandedChange": "(keys: string[]) => void",
+      "selectionMode": "\"single\" | \"multiple\"",
+      "styles": "Partial<Record<AccordionSlot, CS…",
+      "variant": "\"light\" | \"outlined\" | \"splitted…"
+    }
+  },
+  "table": {
+    "Table": {
+      "columns": "TableColumn<T>[]",
+      "data": "T[]",
+      "aria-label": "string",
+      "caption": "ReactNode",
+      "className": "string",
+      "classNames": "Partial<Record<TableSlot, string…",
+      "compact": "boolean",
+      "defaultExpandedKeys": "string[]",
+      "defaultSelectedKeys": "string[]",
+      "defaultSortDescriptor": "null | SortDescriptor",
+      "disabledKeys": "string[]",
+      "emptyContent": "ReactNode",
+      "expandedKeys": "string[]",
+      "expandedRowRender": "(row: T, index: number) => React…",
+      "footer": "ReactNode",
+      "loading": "boolean",
+      "manualSort": "boolean",
+      "onExpandedChange": "(keys: string[]) => void",
+      "onHeaderRow": "(columns: TableColumn<T>[]) => H…",
+      "onRowAction": "(key: string, row: T) => void",
+      "onSelectionChange": "(keys: string[]) => void",
+      "onSortChange": "(sort: SortDescriptor) => void",
+      "removeWrapper": "boolean",
+      "rowClassName": "string | (row: T, index: number)…",
+      "rowExpandable": "(row: T) => boolean",
+      "rowKey": "string | number | symbol | (row:…",
+      "selectedKeys": "string[]",
+      "selectionMode": "\"single\" | \"multiple\" | \"none\"",
+      "selectOnRowClick": "boolean",
+      "showHeader": "boolean",
+      "sortDescriptor": "null | SortDescriptor",
+      "sortDirections": "SortDirection[]",
+      "stickyHeader": "boolean",
+      "striped": "boolean",
+      "styles": "Partial<Record<TableSlot, CSSPro…",
+      "summary": "(rows: readonly T[]) => Record<s…",
+      "virtual": "boolean"
+    }
+  },
+  "data-table": {
+    "DataTable": {
+      "columns": "TableColumn<T>[]",
+      "loadPage": "(query: DataQuery, signal: Abort…",
+      "aria-label": "string",
+      "caption": "ReactNode",
+      "className": "string",
+      "classNames": "Partial<Record<TableSlot, string…",
+      "columnLayout": "ColumnLayout",
+      "compact": "boolean",
+      "debounceMs": "number",
+      "defaultColumnLayout": "ColumnLayout",
+      "defaultExpandedKeys": "string[]",
+      "defaultSelectedKeys": "string[]",
+      "defaultSortDescriptor": "null | SortDescriptor",
+      "disabledKeys": "string[]",
+      "emptyContent": "ReactNode",
+      "errorLabel": "string",
+      "expandedKeys": "string[]",
+      "expandedRowRender": "(row: T, index: number) => React…",
+      "filters": "DataFilters",
+      "footer": "ReactNode",
+      "onColumnLayoutChange": "(layout: ColumnLayout) => void",
+      "onExpandedChange": "(keys: string[]) => void",
+      "onHeaderRow": "(columns: TableColumn<T>[]) => H…",
+      "onRowAction": "(key: string, row: T) => void",
+      "onSelectionChange": "(keys: string[]) => void",
+      "pageSize": "number",
+      "paginationProps": "Omit<PaginationProps, \"onChange\"…",
+      "removeWrapper": "boolean",
+      "renderBulkActions": "(keys: string[], clear: () => vo…",
+      "renderColumnControls": "(layout: ColumnLayout, update: (…",
+      "renderPageActions": "(rows: readonly T[], visibleKeys…",
+      "retryLabel": "string",
+      "rowClassName": "string | (row: T, index: number)…",
+      "rowExpandable": "(row: T) => boolean",
+      "rowKey": "string | number | symbol | (row:…",
+      "searchLabel": "string",
+      "selectedKeys": "string[]",
+      "selectionMode": "\"single\" | \"multiple\" | \"none\"",
+      "selectOnRowClick": "boolean",
+      "showHeader": "boolean",
+      "sortDirections": "SortDirection[]",
+      "stickyHeader": "boolean",
+      "striped": "boolean",
+      "styles": "Partial<Record<TableSlot, CSSPro…",
+      "summary": "(rows: readonly T[]) => Record<s…",
+      "virtual": "boolean"
+    }
+  },
+  "descriptions": {
+    "Descriptions": {
+      "items": "DescriptionsItem[]",
+      "bordered": "boolean",
+      "classNames": "Partial<Record<DescriptionsSlot,…",
+      "columns": "2 | 3 | 4 | 1",
+      "extra": "ReactNode",
+      "layout": "\"horizontal\" | \"vertical\"",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<DescriptionsSlot,…",
+      "title": "ReactNode"
+    }
+  },
+  "statistic": {
+    "Statistic": {
+      "value": "string | number",
+      "animate": "boolean",
+      "classNames": "Partial<Record<StatisticSlot, st…",
+      "formatOptions": "NumberFormatOptions",
+      "invertTrend": "boolean",
+      "label": "ReactNode",
+      "loading": "boolean",
+      "locale": "string",
+      "precision": "number",
+      "prefix": "ReactNode",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<StatisticSlot, CS…",
+      "suffix": "ReactNode",
+      "trend": "number",
+      "trendLabel": "ReactNode"
+    }
+  },
+  "timeline": {
+    "Timeline": {
+      "items": "TimelineItem[]",
+      "classNames": "Partial<Record<TimelineSlot, str…",
+      "dashed": "boolean",
+      "mode": "\"right\" | \"left\" | \"alternate\"",
+      "reverse": "boolean",
+      "styles": "Partial<Record<TimelineSlot, CSS…"
+    }
+  },
+  "image": {
+    "Image": {
+      "alt": "string",
+      "src": "string",
+      "caption": "ReactNode",
+      "classNames": "Partial<Record<\"base\" | \"trigger…",
+      "fallback": "ReactNode",
+      "fit": "\"fill\" | \"none\" | \"cover\" | \"con…",
+      "placeholder": "boolean",
+      "preview": "boolean",
+      "previewSrc": "string",
+      "radius": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"f…",
+      "styles": "Partial<Record<\"base\" | \"trigger…",
+      "wrapperClassName": "string"
+    }
+  },
+  "carousel": {
+    "Carousel": {
+      "aria-label": "string",
+      "children": "ReactNode",
+      "arrows": "false | true | \"hover\"",
+      "autoplay": "number",
+      "autoplayProgress": "boolean",
+      "breakpoints": "Record<number, CarouselBreakpoin…",
+      "centered": "boolean",
+      "classNames": "Partial<Record<CarouselSlot, str…",
+      "defaultIndex": "number",
+      "dots": "boolean",
+      "effect": "\"slide\" | \"fade\" | \"cards\" | \"co…",
+      "freeMode": "boolean",
+      "gap": "number",
+      "index": "number",
+      "loop": "boolean",
+      "mousewheel": "boolean",
+      "onIndexChange": "(index: number) => void",
+      "orientation": "\"horizontal\" | \"vertical\"",
+      "pagination": "\"none\" | \"progress\" | \"dots\" | \"…",
+      "slidesPerView": "number | \"auto\"",
+      "styles": "Partial<Record<CarouselSlot, CSS…",
+      "thumbnails": "ReactNode[]"
+    }
+  },
+  "event-calendar": {
+    "EventCalendar": {
+      "classNames": "Partial<Record<EventCalendarSlot…",
+      "defaultMonth": "Date",
+      "defaultValue": "null | Date",
+      "events": "CalendarEvent[]",
+      "firstDayOfWeek": "number",
+      "locale": "string",
+      "maxEvents": "number",
+      "month": "Date",
+      "onEventClick": "(event: CalendarEvent) => void",
+      "onMonthChange": "(month: Date) => void",
+      "onValueChange": "(date: Date) => void",
+      "renderCell": "(date: Date) => ReactNode",
+      "styles": "Partial<Record<EventCalendarSlot…",
+      "value": "null | Date"
+    }
+  },
+  "qr-code": {
+    "QRCode": {
+      "value": "string",
+      "aria-label": "string",
+      "bgColor": "string",
+      "color": "string",
+      "icon": "string",
+      "iconSize": "number",
+      "level": "\"L\" | \"M\" | \"Q\" | \"H\"",
+      "margin": "number",
+      "size": "number"
+    }
+  },
+  "marquee": {
+    "Marquee": {
+      "classNames": "Partial<Record<\"base\" | \"track\",…",
+      "duration": "number",
+      "fade": "boolean",
+      "gap": "string",
+      "pauseOnHover": "boolean",
+      "repeat": "number",
+      "reverse": "boolean",
+      "styles": "Partial<Record<\"base\" | \"track\",…",
+      "vertical": "boolean"
+    }
+  },
+  "watermark": {
+    "Watermark": {
+      "classNames": "Partial<Record<\"base\" | \"overlay…",
+      "color": "string",
+      "content": "string | string[]",
+      "fontSize": "number",
+      "gap": "[number, number]",
+      "image": "string",
+      "opacity": "number",
+      "rotate": "number",
+      "size": "[number, number]",
+      "styles": "Partial<Record<\"base\" | \"overlay…",
+      "zIndex": "number"
+    }
+  },
+  "tree": {
+    "Tree": {
+      "data": "TreeNode[]",
+      "aria-label": "string",
+      "aria-labelledby": "string",
+      "checkable": "boolean",
+      "checkedKeys": "string[]",
+      "className": "string",
+      "classNames": "Partial<Record<TreeSlot, string>…",
+      "defaultCheckedKeys": "string[]",
+      "defaultExpandedKeys": "string[]",
+      "defaultSelectedKeys": "string[]",
+      "expandAction": "false | \"click\" | \"doubleClick\"",
+      "expandedKeys": "string[]",
+      "onAction": "(key: string) => void",
+      "onCheckedChange": "(keys: string[]) => void",
+      "onExpandedChange": "(keys: string[]) => void",
+      "onSelectionChange": "(keys: string[]) => void",
+      "selectBranches": "boolean",
+      "selectedKeys": "string[]",
+      "selectionMode": "\"single\" | \"multiple\" | \"none\"",
+      "styles": "Partial<Record<TreeSlot, CSSProp…"
+    }
+  },
+  "breadcrumbs": {
+    "Breadcrumbs": {
+      "items": "BreadcrumbItem[]",
+      "aria-label": "string",
+      "classNames": "Partial<Record<BreadcrumbsSlot, …",
+      "itemsAfterCollapse": "number",
+      "itemsBeforeCollapse": "number",
+      "maxItems": "number",
+      "renderLink": "(props: AnchorHTMLAttributes<HTM…",
+      "separator": "ReactNode",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<BreadcrumbsSlot, …"
+    }
+  },
+  "navbar": {
+    "Navbar": {
+      "blurred": "boolean",
+      "bordered": "boolean",
+      "brand": "ReactNode",
+      "children": "ReactNode",
+      "classNames": "Partial<Record<NavbarSlot, strin…",
+      "end": "ReactNode",
+      "hideOnScroll": "boolean",
+      "maxWidth": "\"sm\" | \"md\" | \"lg\" | \"full\" | \"x…",
+      "menu": "ReactNode",
+      "menuOpen": "boolean",
+      "onMenuOpenChange": "(open: boolean) => void",
+      "sticky": "boolean",
+      "styles": "Partial<Record<NavbarSlot, CSSPr…"
+    }
+  },
+  "sidebar": {
+    "Sidebar": {
+      "aria-label": "string",
+      "children": "ReactNode",
+      "classNames": "Partial<Record<SidebarSlot, stri…",
+      "collapsed": "boolean",
+      "collapsedWidth": "string",
+      "collapsible": "boolean",
+      "defaultCollapsed": "boolean",
+      "footer": "ReactNode",
+      "header": "ReactNode",
+      "mobileOpen": "boolean",
+      "onCollapsedChange": "(collapsed: boolean) => void",
+      "onMobileOpenChange": "(open: boolean) => void",
+      "styles": "Partial<Record<SidebarSlot, CSSP…",
+      "width": "string"
+    }
+  },
+  "menu": {
+    "Menu": {
+      "items": "MenuEntry[]",
+      "aria-label": "string",
+      "classNames": "Partial<Record<\"base\" | \"item\" |…",
+      "collapsed": "boolean",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "defaultOpenKeys": "string[]",
+      "defaultSelectedKey": "string",
+      "onOpenKeysChange": "(keys: string[]) => void",
+      "onSelectedKeyChange": "(key: string) => void",
+      "openKeys": "string[]",
+      "renderLink": "(props: AnchorHTMLAttributes<HTM…",
+      "selectedKey": "string",
+      "styles": "Partial<Record<\"base\" | \"item\" |…",
+      "variant": "\"light\" | \"filled\" | \"subtle\""
+    }
+  },
+  "nav-link": {
+    "NavLink": {
+      "label": "ReactNode",
+      "active": "boolean",
+      "children": "ReactNode",
+      "classNames": "Partial<Record<\"children\" | \"con…",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "compact": "boolean",
+      "defaultOpen": "boolean",
+      "description": "ReactNode",
+      "disabled": "boolean",
+      "end": "ReactNode",
+      "href": "string",
+      "icon": "ReactNode",
+      "onOpenChange": "(open: boolean) => void",
+      "open": "boolean",
+      "renderLink": "(props: AnchorHTMLAttributes<HTM…",
+      "styles": "Partial<Record<\"children\" | \"con…",
+      "variant": "\"light\" | \"filled\" | \"subtle\""
+    }
+  },
+  "anchor": {
+    "Anchor": {
+      "items": "AnchorItem[]",
+      "active": "string",
+      "aria-label": "string",
+      "classNames": "Partial<Record<\"base\" | \"link\" |…",
+      "color": "\"default\" | \"primary\"",
+      "container": "() => HTMLElement | null",
+      "offset": "number",
+      "onActiveChange": "(href: string) => void",
+      "styles": "Partial<Record<\"base\" | \"link\" |…"
+    }
+  },
+  "command-palette": {
+    "CommandPalette": {
+      "commands": "Command[]",
+      "className": "string",
+      "classNames": "Partial<Record<\"base\" | \"content…",
+      "commandShortcuts": "boolean",
+      "defaultOpen": "boolean",
+      "emptyText": "ReactNode",
+      "footer": "ReactNode",
+      "hotkey": "string | false",
+      "keepQuery": "boolean",
+      "onOpenChange": "(open: boolean) => void",
+      "onSelect": "(command: Command) => void",
+      "open": "boolean",
+      "placeholder": "string",
+      "shortcutScope": "RefObject<HTMLElement | null>",
+      "styles": "Partial<Record<\"base\" | \"content…"
+    }
+  },
+  "context-menu": {
+    "ContextMenu": {
+      "children": "ReactNode",
+      "items": "DropdownItem[]",
+      "classNames": "Partial<Record<\"base\" | \"anchor\"…",
+      "disabled": "boolean",
+      "menuClassName": "string",
+      "menuLabel": "string",
+      "onAction": "(key: string) => void",
+      "onOpenChange": "(open: boolean) => void",
+      "styles": "Partial<Record<\"base\" | \"anchor\"…"
+    }
+  },
+  "menubar": {
+    "Menubar": {
+      "menus": "MenubarMenu[]",
+      "aria-label": "string",
+      "classNames": "Partial<Record<\"base\" | \"item\", …",
+      "onAction": "(menuKey: string, itemKey: strin…",
+      "styles": "Partial<Record<\"base\" | \"item\", …"
+    }
+  },
+  "burger": {
+    "Burger": {
+      "open": "boolean",
+      "aria-label": "string",
+      "classNames": "Partial<Record<\"base\" | \"line\", …",
+      "onOpenChange": "(open: boolean) => void",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<\"base\" | \"line\", …"
+    }
+  },
+  "tabs": {
+    "Tabs": {
+      "children": "ReactNode",
+      "addIcon": "ReactNode",
+      "addLabel": "string",
+      "aria-label": "string",
+      "className": "string",
+      "classNames": "Partial<Record<TabsSlot, string>…",
+      "closeIcon": "ReactNode",
+      "closeLabel": "string",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "defaultSelectedKey": "string",
+      "disabled": "boolean",
+      "endContent": "ReactNode",
+      "fullWidth": "boolean",
+      "keepMounted": "boolean",
+      "keyboardActivation": "\"manual\" | \"automatic\"",
+      "moreIcon": "ReactNode",
+      "moreLabel": "string",
+      "onAdd": "() => void",
+      "onClose": "(key: string) => void",
+      "onSelectionChange": "(key: string) => void",
+      "overflow": "\"menu\" | \"scroll\"",
+      "placement": "\"start\" | \"top\"",
+      "radius": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"f…",
+      "selectedKey": "string",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "startContent": "ReactNode",
+      "styles": "Partial<Record<TabsSlot, CSSProp…",
+      "variant": "\"light\" | \"outlined\" | \"solid\" |…"
+    }
+  },
+  "pagination": {
+    "Pagination": {
+      "total": "number",
+      "aria-label": "string",
+      "boundaries": "number",
+      "className": "string",
+      "classNames": "Partial<Record<PaginationSlot, s…",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "compact": "boolean",
+      "defaultPage": "number",
+      "disabled": "boolean",
+      "dotsIcon": "ReactNode",
+      "formatLabel": "(page: number) => ReactNode",
+      "getHref": "(page: number) => string",
+      "nextIcon": "ReactNode",
+      "onChange": "(page: number) => void",
+      "page": "number",
+      "prevIcon": "ReactNode",
+      "radius": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"f…",
+      "renderLink": "(props: AnchorHTMLAttributes<HTM…",
+      "showControls": "boolean",
+      "showPages": "boolean",
+      "siblings": "number",
+      "simple": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<PaginationSlot, C…",
+      "variant": "\"flat\" | \"light\" | \"outlined\""
+    }
+  },
+  "steps": {
+    "Steps": {
+      "items": "StepItem[]",
+      "aria-label": "string",
+      "className": "string",
+      "classNames": "Partial<Record<StepsSlot, string…",
+      "current": "number",
+      "defaultCurrent": "number",
+      "onChange": "(index: number) => void",
+      "orientation": "\"horizontal\" | \"vertical\"",
+      "size": "\"sm\" | \"md\"",
+      "status": "\"error\" | \"process\" | \"finish\"",
+      "styles": "Partial<Record<StepsSlot, CSSPro…"
+    }
+  },
+  "stepper": {
+    "Stepper": {
+      "steps": "StepperStep[]",
+      "active": "number",
+      "allowStepSelect": "boolean",
+      "backText": "string",
+      "classNames": "Partial<Record<\"base\" | \"content…",
+      "completed": "ReactNode",
+      "defaultActive": "number",
+      "finishText": "string",
+      "nextText": "string",
+      "onActiveChange": "(index: number) => void",
+      "onFinish": "() => unknown",
+      "orientation": "\"horizontal\" | \"vertical\"",
+      "styles": "Partial<Record<\"base\" | \"content…",
+      "validate": "(index: number) => boolean | Pro…"
+    }
+  },
+  "dropdown": {
+    "Dropdown": {
+      "children": "ReactElement<unknown, string | J…",
+      "items": "DropdownItem[]",
+      "aria-label": "string",
+      "className": "string",
+      "classNames": "Partial<Record<DropdownSlot, str…",
+      "closeOnSelect": "boolean",
+      "defaultOpen": "boolean",
+      "defaultSelectedKeys": "string[]",
+      "disabled": "boolean",
+      "offset": "number",
+      "onAction": "(key: string) => void",
+      "onOpenChange": "(open: boolean) => void",
+      "onSelectionChange": "(keys: string[]) => void",
+      "open": "boolean",
+      "placement": "\"right\" | \"bottom\" | \"left\" | \"t…",
+      "selectedKeys": "string[]",
+      "selectionMode": "\"single\" | \"multiple\" | \"none\"",
+      "styles": "Partial<Record<DropdownSlot, CSS…"
+    }
+  },
+  "alert": {
+    "Alert": {
+      "action": "ReactNode",
+      "classNames": "Partial<Record<AlertSlot, string…",
+      "closable": "boolean",
+      "closeLabel": "string",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "description": "ReactNode",
+      "hideIcon": "boolean",
+      "icon": "ReactNode",
+      "onClose": "() => void",
+      "radius": "\"none\" | \"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<AlertSlot, CSSPro…",
+      "title": "ReactNode",
+      "variant": "\"flat\" | \"outlined\" | \"solid\"",
+      "visible": "boolean"
+    }
+  },
+  "modal": {
+    "Modal": {
+      "onClose": "() => void",
+      "afterOpenChange": "(open: boolean) => void",
+      "aria-label": "string",
+      "backdrop": "\"opaque\" | \"blur\" | \"transparent…",
+      "className": "string",
+      "classNames": "Partial<Record<ModalSlot, string…",
+      "closeIcon": "ReactNode",
+      "closeOnEscape": "boolean",
+      "closeOnOverlayClick": "boolean",
+      "footer": "ReactNode",
+      "keepMounted": "boolean",
+      "open": "boolean",
+      "placement": "\"center\" | \"top\"",
+      "scrollBehavior": "\"outside\" | \"inside\"",
+      "showCloseButton": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\" | \"xl\"",
+      "styles": "Partial<Record<ModalSlot, CSSPro…",
+      "title": "ReactNode"
+    }
+  },
+  "drawer": {
+    "Drawer": {
+      "onClose": "() => void",
+      "afterOpenChange": "(open: boolean) => void",
+      "aria-label": "string",
+      "backdrop": "\"opaque\" | \"blur\" | \"transparent…",
+      "className": "string",
+      "classNames": "Partial<Record<DrawerSlot, strin…",
+      "closeIcon": "ReactNode",
+      "closeOnEscape": "boolean",
+      "closeOnOverlayClick": "boolean",
+      "defaultSize": "number | \"sm\" | \"md\" | \"lg\" | \"f…",
+      "footer": "ReactNode",
+      "keepMounted": "boolean",
+      "maxSize": "number",
+      "minSize": "number",
+      "onResize": "(size: number) => void",
+      "onResizeEnd": "(size: number) => void",
+      "open": "boolean",
+      "placement": "\"right\" | \"bottom\" | \"left\" | \"t…",
+      "resizable": "boolean",
+      "showCloseButton": "boolean",
+      "size": "number | \"sm\" | \"md\" | \"lg\" | \"f…",
+      "styles": "Partial<Record<DrawerSlot, CSSPr…",
+      "title": "ReactNode"
+    }
+  },
+  "sheet": {
+    "Sheet": {
+      "onOpenChange": "(open: boolean) => void",
+      "open": "boolean",
+      "aria-label": "string",
+      "classNames": "Partial<Record<\"title\" | \"descri…",
+      "closeThreshold": "number",
+      "description": "ReactNode",
+      "dismissible": "boolean",
+      "footer": "ReactNode",
+      "maxHeight": "string",
+      "styles": "Partial<Record<\"title\" | \"descri…",
+      "title": "ReactNode"
+    }
+  },
+  "tour": {
+    "Tour": {
+      "onOpenChange": "(open: boolean) => void",
+      "open": "boolean",
+      "steps": "TourStep[]",
+      "backText": "string",
+      "className": "string",
+      "classNames": "Partial<Record<\"title\" | \"indica…",
+      "current": "number",
+      "defaultCurrent": "number",
+      "finishText": "string",
+      "interactive": "boolean",
+      "nextText": "string",
+      "onCurrentChange": "(index: number) => void",
+      "onFinish": "() => void",
+      "padding": "number",
+      "skipText": "string",
+      "styles": "Partial<Record<\"title\" | \"indica…"
+    }
+  },
+  "message": {
+    "Message": {
+      "id": "number",
+      "onClose": "() => void",
+      "type": "\"success\" | \"warning\" | \"info\" |…",
+      "action": "{ label: string; onClick: () => …",
+      "className": "string",
+      "classNames": "Partial<Record<MessageSlot, stri…",
+      "closable": "boolean",
+      "description": "string",
+      "duration": "number",
+      "maxCount": "number",
+      "onDismiss": "() => void",
+      "pauseOnHover": "boolean",
+      "persistent": "boolean",
+      "position": "\"top-right\" | \"top-left\" | \"bott…",
+      "priority": "\"normal\" | \"high\" | \"low\"",
+      "radius": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"f…",
+      "showIcon": "boolean",
+      "showProgress": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "style": "CSSProperties",
+      "styles": "Partial<Record<MessageSlot, CSSP…",
+      "text": "string",
+      "variant": "\"outlined\" | \"default\" | \"solid\"…"
+    }
+  },
+  "confirm": {
+    "Confirm": {
+      "afterClose": "(confirmed: boolean) => void",
+      "cancelColor": "\"default\" | \"primary\" | \"seconda…",
+      "cancelText": "string",
+      "cancelVariant": "\"flat\" | \"outlined\" | \"shadow\" |…",
+      "className": "string",
+      "classNames": "Partial<Record<ConfirmSlot, stri…",
+      "closable": "boolean",
+      "confirmColor": "\"default\" | \"primary\" | \"seconda…",
+      "confirmText": "string",
+      "confirmVariant": "\"flat\" | \"outlined\" | \"shadow\" |…",
+      "content": "ReactNode",
+      "icon": "ReactNode",
+      "maskClosable": "boolean",
+      "onCancel": "() => void",
+      "onConfirm": "() => unknown",
+      "overlayClassName": "string",
+      "showCancel": "boolean",
+      "showIcon": "boolean",
+      "styles": "Partial<Record<ConfirmSlot, CSSP…",
+      "title": "ReactNode",
+      "type": "\"default\" | \"warning\" | \"danger\"…",
+      "width": "string | number"
+    }
+  },
+  "progress": {
+    "Progress": {
+      "animated": "boolean",
+      "className": "string",
+      "classNames": "Partial<Record<ProgressSlot, str…",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "disableAnimation": "boolean",
+      "disabled": "boolean",
+      "formatOptions": "NumberFormatOptions",
+      "indeterminate": "boolean",
+      "label": "string",
+      "maxValue": "number",
+      "minValue": "number",
+      "orientation": "\"horizontal\" | \"vertical\"",
+      "radius": "\"none\" | \"sm\" | \"md\" | \"lg\" | \"f…",
+      "showValueLabel": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "steps": "number",
+      "striped": "boolean",
+      "strokeWidth": "number",
+      "styles": "Partial<Record<ProgressSlot, CSS…",
+      "trackStroke": "string",
+      "type": "\"linear\" | \"circular\"",
+      "value": "number",
+      "valueBuffer": "number",
+      "valueLabel": "string",
+      "variant": "\"flat\" | \"light\" | \"outlined\" | …"
+    }
+  },
+  "spinner": {
+    "Spinner": {
+      "aria-label": "string",
+      "children": "ReactNode",
+      "className": "string",
+      "classNames": "Partial<Record<SpinnerSlot, stri…",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "delay": "number",
+      "label": "string",
+      "size": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"xs\"",
+      "spinning": "boolean",
+      "styles": "Partial<Record<SpinnerSlot, CSSP…",
+      "variant": "\"spinner\" | \"dots\" | \"pulse\" | \"…"
+    }
+  },
+  "banner": {
+    "Banner": {
+      "action": "ReactNode",
+      "classNames": "Partial<Record<BannerSlot, strin…",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "icon": "ReactNode",
+      "onClose": "() => void",
+      "sticky": "boolean",
+      "styles": "Partial<Record<BannerSlot, CSSPr…",
+      "title": "ReactNode",
+      "variant": "\"flat\" | \"solid\""
+    }
+  },
+  "result": {
+    "Result": {
+      "children": "ReactNode",
+      "classNames": "Partial<Record<ResultSlot, strin…",
+      "description": "ReactNode",
+      "extra": "ReactNode",
+      "icon": "ReactNode",
+      "status": "\"success\" | \"warning\" | \"info\" |…",
+      "styles": "Partial<Record<ResultSlot, CSSPr…",
+      "title": "ReactNode"
+    }
+  },
+  "popconfirm": {
+    "Popconfirm": {
+      "children": "ReactElement<unknown, string | J…",
+      "title": "ReactNode",
+      "cancelText": "string",
+      "classNames": "Partial<Record<\"base\" | \"trigger…",
+      "confirmColor": "\"default\" | \"primary\" | \"seconda…",
+      "confirmText": "string",
+      "description": "ReactNode",
+      "disabled": "boolean",
+      "onCancel": "() => void",
+      "onConfirm": "() => unknown",
+      "onOpenChange": "(open: boolean) => void",
+      "open": "boolean",
+      "placement": "\"right\" | \"bottom\" | \"left\" | \"t…",
+      "showIcon": "boolean",
+      "styles": "Partial<Record<\"base\" | \"trigger…"
+    }
+  },
+  "alert-dialog": {
+    "AlertDialog": {
+      "onOpenChange": "(open: boolean) => void",
+      "open": "boolean",
+      "cancelColor": "\"default\" | \"primary\" | \"seconda…",
+      "cancelText": "string",
+      "cancelVariant": "\"flat\" | \"outlined\" | \"shadow\" |…",
+      "className": "string",
+      "classNames": "Partial<Record<ConfirmSlot, stri…",
+      "closable": "boolean",
+      "confirmColor": "\"default\" | \"primary\" | \"seconda…",
+      "confirmText": "string",
+      "confirmVariant": "\"flat\" | \"outlined\" | \"shadow\" |…",
+      "content": "ReactNode",
+      "icon": "ReactNode",
+      "maskClosable": "boolean",
+      "onCancel": "() => void",
+      "onConfirm": "() => unknown",
+      "overlayClassName": "string",
+      "showCancel": "boolean",
+      "showIcon": "boolean",
+      "styles": "Partial<Record<ConfirmSlot, CSSP…",
+      "title": "ReactNode",
+      "type": "\"default\" | \"warning\" | \"danger\"…",
+      "width": "string | number"
+    }
+  },
+  "loading-overlay": {
+    "LoadingOverlay": {
+      "visible": "boolean",
+      "blur": "boolean",
+      "classNames": "Partial<Record<\"base\" | \"label\",…",
+      "fixed": "boolean",
+      "label": "string",
+      "loader": "ReactNode",
+      "showLabel": "boolean",
+      "styles": "Partial<Record<\"base\" | \"label\",…",
+      "zIndex": "number"
+    }
+  },
+  "circular-progress": {
+    "CircularProgress": {
+      "aria-label": "string",
+      "children": "ReactNode",
+      "classNames": "Partial<Record<\"fill\" | \"base\" |…",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "formatOptions": "NumberFormatOptions",
+      "indeterminate": "boolean",
+      "label": "ReactNode",
+      "maxValue": "number",
+      "minValue": "number",
+      "showValue": "boolean",
+      "size": "number",
+      "styles": "Partial<Record<\"fill\" | \"base\" |…",
+      "thickness": "number",
+      "value": "number"
+    }
+  },
+  "meter": {
+    "Meter": {
+      "value": "number",
+      "classNames": "Partial<Record<\"fill\" | \"base\" |…",
+      "color": "\"default\" | \"primary\" | \"success…",
+      "formatOptions": "NumberFormatOptions",
+      "high": "number",
+      "label": "ReactNode",
+      "low": "number",
+      "maxValue": "number",
+      "minValue": "number",
+      "optimum": "\"high\" | \"low\" | \"middle\"",
+      "showValue": "boolean",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<\"fill\" | \"base\" |…",
+      "valueLabel": "ReactNode"
+    }
+  },
+  "hover-card": {
+    "HoverCard": {
+      "children": "ReactElement<unknown, string | J…",
+      "content": "ReactNode",
+      "aria-label": "string",
+      "className": "string",
+      "classNames": "Partial<Record<\"base\" | \"trigger…",
+      "closeDelay": "number",
+      "onOpenChange": "(open: boolean) => void",
+      "open": "boolean",
+      "placement": "\"right\" | \"bottom\" | \"left\" | \"t…",
+      "showArrow": "boolean",
+      "styles": "Partial<Record<\"base\" | \"trigger…"
+    }
+  },
+  "overlay": {
+    "Overlay": {
+      "blur": "number",
+      "center": "boolean",
+      "classNames": "Partial<Record<\"base\" | \"content…",
+      "color": "string",
+      "fixed": "boolean",
+      "gradient": "string",
+      "opacity": "number",
+      "styles": "Partial<Record<\"base\" | \"content…",
+      "zIndex": "number"
+    }
+  },
+  "collapse": {
+    "Collapse": {
+      "open": "boolean",
+      "classNames": "Partial<Record<\"base\" | \"content…",
+      "duration": "number",
+      "fade": "boolean",
+      "keepMounted": "boolean",
+      "onTransitionEnd": "() => void",
+      "styles": "Partial<Record<\"base\" | \"content…"
+    }
+  },
+  "portal": {
+    "Portal": {
+      "disabled": "boolean",
+      "target": "null | string | HTMLElement"
+    }
+  },
+  "focus-trap": {
+    "FocusTrap": {
+      "active": "boolean"
+    }
+  },
+  "click-outside": {
+    "ClickOutside": {
+      "onDismiss": "(reason: \"outside\" | \"escape\") =…",
+      "active": "boolean",
+      "ignore": "RefObject<HTMLElement | null>[]"
+    }
+  },
+  "theme-toggle": {
+    "ThemeToggle": {
+      "classNames": "Partial<Record<\"base\" | \"sun\" | …",
+      "mode": "\"light\" | \"dark\"",
+      "onModeChange": "(mode: ThemeToggleMode) => void",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "storageKey": "string | false",
+      "styles": "Partial<Record<\"base\" | \"sun\" | …",
+      "viewTransition": "boolean"
+    }
+  },
+  "highlight": {
+    "Highlight": {
+      "children": "string",
+      "highlight": "string | string[]",
+      "classNames": "Partial<Record<\"base\" | \"mark\", …",
+      "color": "\"primary\" | \"secondary\" | \"succe…",
+      "markClassName": "string",
+      "styles": "Partial<Record<\"base\" | \"mark\", …"
+    }
+  },
+  "truncate": {
+    "Truncate": {
+      "classNames": "Partial<Record<\"base\" | \"tooltip…",
+      "endChars": "number",
+      "lines": "number",
+      "position": "\"start\" | \"end\" | \"middle\"",
+      "showTitle": "boolean",
+      "styles": "Partial<Record<\"base\" | \"tooltip…"
+    }
+  },
+  "spoiler": {
+    "Spoiler": {
+      "classNames": "Partial<Record<\"base\" | \"content…",
+      "defaultExpanded": "boolean",
+      "duration": "number",
+      "expanded": "boolean",
+      "hideLabel": "ReactNode",
+      "maxHeight": "number",
+      "onExpandedChange": "(expanded: boolean) => void",
+      "showLabel": "ReactNode",
+      "styles": "Partial<Record<\"base\" | \"content…"
+    }
+  },
+  "toolbar": {
+    "Toolbar": {
+      "aria-label": "string",
+      "loop": "boolean",
+      "orientation": "\"horizontal\" | \"vertical\""
+    }
+  },
+  "pill": {
+    "Pill": {
+      "classNames": "Partial<Record<\"base\" | \"closeBu…",
+      "color": "\"default\" | \"primary\" | \"seconda…",
+      "disabled": "boolean",
+      "onRemove": "() => void",
+      "removeLabel": "string",
+      "size": "\"sm\" | \"md\" | \"lg\"",
+      "styles": "Partial<Record<\"base\" | \"closeBu…"
+    }
+  },
+  "number-formatter": {
+    "NumberFormatter": {
+      "value": "undefined | null | number | bigi…",
+      "currency": "string",
+      "decimals": "number",
+      "fallback": "ReactNode",
+      "formatOptions": "NumberFormatOptions",
+      "locale": "string",
+      "notation": "\"compact\" | \"standard\" | \"scient…",
+      "percent": "boolean",
+      "prefix": "ReactNode",
+      "signDisplay": "\"auto\" | \"never\" | \"always\" | \"e…",
+      "suffix": "ReactNode"
+    }
+  },
+  "relative-time": {
+    "RelativeTime": {
+      "date": "string | number | Date",
+      "format": "\"short\" | \"long\" | \"narrow\"",
+      "live": "boolean",
+      "locale": "string",
+      "numeric": "\"auto\" | \"always\"",
+      "showTitle": "boolean",
+      "style": "CSSProperties"
+    }
+  },
+  "error-boundary": {
+    "ErrorBoundary": {
+      "classNames": "Partial<Record<\"base\" | \"title\" …",
+      "fallback": "ReactNode | ((p: ErrorFallbackPr…",
+      "onError": "(error: Error, info: ErrorInfo) …",
+      "onReset": "() => void",
+      "resetKeys": "unknown[]",
+      "styles": "Partial<Record<\"base\" | \"title\" …"
+    }
+  }
+}

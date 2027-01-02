@@ -1,10 +1,20 @@
 import { Input } from "sabled";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { useT, type UiKey } from "../i18n";
+import {
+  groupTitle,
+  heading,
+  pageDescription,
+  pageTitle,
+  useLang,
+  useT,
+  type Lang,
+  type UiKey,
+} from "../i18n";
 import searchIndex from "../generated/search.json";
-import generatedProps from "../generated/props.json";
+import searchProps from "../generated/search-props.json";
 import { pages, groupOf } from "../nav";
 import { navigate } from "../router";
+import { searchWords } from "./searchWords";
 import { CornerDownLeftIcon, FileIcon, HashIcon, SearchIcon } from "./icons";
 
 interface Entry {
@@ -14,47 +24,61 @@ interface Entry {
   context?: string;
   hint?: string;
   href: string;
-  /** Lowercased text the query is matched against. */
+  /** The title in every language, folded: a match here ranks higher. */
+  titles: string[];
+  /** Folded text the query is matched against, in every language. */
   haystack: string;
 }
 
 const sections = searchIndex as Record<string, { title: string; id: string; parent?: string }[]>;
-const props = generatedProps as Record<string, { name: string; type: string }[]>;
+const props = searchProps as Record<string, Record<string, Record<string, string>>>;
 
-/** Everything searchable, built once. */
-const buildEntries = (): Entry[] => {
+/** Lowercase, and ө ү ё as о у е: many people type Mongolian without them. */
+const fold = (s: string) =>
+  s.toLowerCase().replaceAll("ө", "о").replaceAll("ү", "у").replaceAll("ё", "е");
+
+/** Everything searchable, shown in the page's language and found in both. */
+const buildEntries = (lang: Lang): Entry[] => {
   const entries: Entry[] = [];
   for (const page of pages) {
+    const title = pageTitle(lang, page.id, page.title);
+    const names = title === page.title ? title : `${title} ${page.title}`;
+    const words = searchWords[page.id] ?? "";
     entries.push({
       kind: "page",
-      title: page.title,
-      hint: groupOf(page).title,
+      title,
+      hint: groupTitle(lang, groupOf(page).title),
       href: page.path,
-      haystack: `${page.title} ${page.description}`.toLowerCase(),
+      titles: [title, page.title, ...words.split(" ")].map(fold),
+      haystack: fold(
+        `${names} ${words} ${pageDescription(lang, page.id, page.description)} ${page.description}`,
+      ),
     });
     for (const s of sections[page.id] ?? []) {
       if (s.id === "api-reference") continue;
-      const title = s.title.replace(/^[^\w]+/u, "");
+      const plain = (text: string) => text.replace(/^[^\p{L}\p{N}]+/u, "");
+      const own = plain(heading(lang, s.title));
+      const parent = s.parent && heading(lang, s.parent);
       entries.push({
         kind: "section",
-        title,
-        context: [page.title, s.parent].filter(Boolean).join(" › "),
+        title: own,
+        context: [title, parent].filter(Boolean).join(" › "),
         href: `${page.path}#${s.id}`,
-        haystack: `${page.title} ${s.parent ?? ""} ${title}`.toLowerCase(),
+        titles: [fold(own), fold(plain(s.title))],
+        haystack: fold(`${names} ${parent ?? ""} ${s.parent ?? ""} ${own} ${s.title}`),
       });
     }
     // props of the page's component(s)
-    const names =
-      page.id === "radio" ? ["RadioGroup", "Radio"] : page.component ? [page.component] : [];
-    for (const name of names) {
-      for (const p of props[name] ?? []) {
+    for (const [name, list] of Object.entries(props[page.id] ?? {})) {
+      for (const [prop, type] of Object.entries(list)) {
         entries.push({
           kind: "prop",
-          title: p.name,
+          title: prop,
           context: name,
-          hint: p.type.length > 32 ? `${p.type.slice(0, 32)}…` : p.type,
+          hint: type,
           href: `${page.path}#api-reference`,
-          haystack: `${name} ${p.name}`.toLowerCase(),
+          titles: [fold(prop)],
+          haystack: fold(`${name} ${prop}`),
         });
       }
     }
@@ -64,13 +88,14 @@ const buildEntries = (): Entry[] => {
 
 /** Score: every word must appear; title prefix and word starts rank higher. */
 const score = (entry: Entry, words: string[]) => {
-  const title = entry.title.toLowerCase();
   let total = 0;
   for (const w of words) {
     const at = entry.haystack.indexOf(w);
     if (at < 0) return 0;
-    if (title.startsWith(w)) total += 8;
-    else if (title.includes(w)) total += 4;
+    // the name itself: in either language, or the first of its other words
+    if (entry.titles.slice(0, 3).includes(w)) total += 10;
+    else if (entry.titles.some((t) => t.startsWith(w))) total += 8;
+    else if (entry.titles.some((t) => t.includes(w))) total += 4;
     else if (at === 0 || entry.haystack[at - 1] === " ") total += 2;
     else total += 1;
   }
@@ -92,7 +117,8 @@ const SearchDialog = ({
   onExited: () => void;
 }) => {
   const t = useT();
-  const entries = useMemo(() => buildEntries(), []);
+  const lang = useLang();
+  const entries = useMemo(() => buildEntries(lang), [lang]);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -101,7 +127,7 @@ const SearchDialog = ({
   const listId = useId();
 
   const results = useMemo(() => {
-    const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const words = fold(query).trim().split(/\s+/).filter(Boolean);
     if (!words.length) return entries.filter((e) => e.kind === "page");
     return entries
       .map((e) => ({ e, s: score(e, words) }))
