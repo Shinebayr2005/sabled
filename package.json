@@ -43,7 +43,8 @@
     "bench:versions": "node bench/compare/versions.mjs",
     "bench:compare": "npm install --prefix bench/compare --no-audit --no-fund --ignore-scripts && node bench/compare/bundle.mjs --json apps/docs/src/bundle-compare.json && node bench/compare/render.mjs --json apps/docs/src/render-compare.json && node bench/compare/table.mjs --json apps/docs/src/table-compare.json && node bench/compare/ssr.mjs --json apps/docs/src/ssr-compare.json && prettier --write apps/docs/src/bundle-compare.json apps/docs/src/render-compare.json apps/docs/src/table-compare.json apps/docs/src/ssr-compare.json",
     "check:leaks": "node scripts/check-leaks.mjs",
-    "check:renders": "node scripts/check-renders.mjs"
+    "check:renders": "node scripts/check-renders.mjs",
+    "check:placement": "node scripts/check-placement.mjs"
   },
   "engines": {
     "node": ">=20"
