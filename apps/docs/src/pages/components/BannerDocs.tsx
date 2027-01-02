@@ -54,7 +54,7 @@ const BannerDocs = () => {
           )}
         </Example>
       </Section>
-      <Section title="Colours">
+      <Section title="Colors">
         <Example className="w-full" code={`<Banner variant="flat" color="warning">…</Banner>`}>
           <div className="flex w-full flex-col gap-2">
             <Banner color="danger" title="Outage" className="rounded-lg">

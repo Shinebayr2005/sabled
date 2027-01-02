@@ -41,7 +41,7 @@ const AngleSliderDocs = () => {
           )}
         </Example>
       </Section>
-      <Section title="Steps, marks and colours">
+      <Section title="Steps, marks and colors">
         <Example code={`<AngleSlider step={45} marks={45} size={96} color="success" />`}>
           <div className="flex items-center gap-6">
             <AngleSlider aria-label="Heading" step={45} marks={45} size={96} color="success" />

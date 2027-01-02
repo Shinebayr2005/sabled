@@ -101,14 +101,12 @@ const TabsDocs = () => (
       </Callout>
     </Section>
 
-    <Section title="Variants">
+    <Section title="Variants, colors and sizes">
       <Example
         className="flex flex-col gap-6"
-        code={`<Tabs variant="solid">…</Tabs>
-<Tabs variant="underlined">…</Tabs>
-<Tabs variant="outlined">…</Tabs>
-<Tabs variant="light">…</Tabs>
-<Tabs variant="card">…</Tabs>`}
+        code={`<Tabs variant="underlined">…</Tabs>
+<Tabs color="primary" radius="full">…</Tabs>
+<Tabs size="sm">…</Tabs>`}
       >
         {(["solid", "underlined", "outlined", "light", "card"] as const).map((v) => (
           <Tabs key={v} aria-label={`${v} tabs`} variant={v}>
@@ -117,15 +115,6 @@ const TabsDocs = () => (
             <Tab id="videos" title="Videos" />
           </Tabs>
         ))}
-      </Example>
-    </Section>
-
-    <Section title="Colors">
-      <Example
-        className="flex flex-col gap-4"
-        code={`<Tabs color="primary">…</Tabs>
-<Tabs color="primary" variant="underlined">…</Tabs>`}
-      >
         {(["primary", "secondary", "success", "danger"] as const).map((c) => (
           <Tabs key={c} aria-label={`${c} tabs`} color={c} radius="full">
             <Tab id="all" title="All" />
@@ -133,11 +122,13 @@ const TabsDocs = () => (
             <Tab id="closed" title="Closed" />
           </Tabs>
         ))}
-        <Tabs aria-label="primary underlined" color="primary" variant="underlined">
-          <Tab id="all" title="All" />
-          <Tab id="open" title="Open" />
-          <Tab id="closed" title="Closed" />
-        </Tabs>
+        {(["sm", "lg"] as const).map((s) => (
+          <Tabs key={s} aria-label={`${s} tabs`} size={s}>
+            <Tab id="a" title="Account" />
+            <Tab id="b" title="Security" />
+            <Tab id="c" title="Sessions" />
+          </Tabs>
+        ))}
       </Example>
     </Section>
 
@@ -192,23 +183,6 @@ const TabsDocs = () => (
             <Tab id="lifetime" title="Lifetime" disabled />
           </Tabs>
         </div>
-      </Example>
-    </Section>
-
-    <Section title="Sizes">
-      <Example
-        className="flex flex-col gap-4"
-        code={`<Tabs size="sm">…</Tabs>
-<Tabs size="md">…</Tabs>
-<Tabs size="lg">…</Tabs>`}
-      >
-        {(["sm", "md", "lg"] as const).map((s) => (
-          <Tabs key={s} aria-label={`${s} tabs`} size={s}>
-            <Tab id="a" title="Account" />
-            <Tab id="b" title="Security" />
-            <Tab id="c" title="Sessions" />
-          </Tabs>
-        ))}
       </Example>
     </Section>
 
@@ -295,15 +269,7 @@ const TabsDocs = () => (
     </Section>
 
     <Section title="API Reference">
-      <PropTable
-        of="Tabs"
-        props={[
-          { name: "variant", type: "", description: "Visual style of the tab list." },
-          { name: "color", type: "", description: "Color of the selected tab or line." },
-          { name: "size", type: "", description: "Tab height and text size." },
-          { name: "radius", type: "", description: "Corner rounding." },
-        ]}
-      />
+      <PropTable of="Tabs" />
       <PropTable of="Tab" />
     </Section>
   </div>

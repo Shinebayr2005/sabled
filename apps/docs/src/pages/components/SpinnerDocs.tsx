@@ -42,68 +42,38 @@ const SpinnerDocs = () => {
       </Section>
 
       <Section title="Basic Usage">
-        <Example className="flex items-center gap-8" code={`<Spinner />`}>
+        <Example
+          className="flex flex-wrap items-center gap-8"
+          code={`<Spinner />
+<Spinner label="Loading..." />`}
+        >
           <Spinner />
+          <Spinner label="Loading..." />
         </Example>
       </Section>
 
-      <Section title="Sizes">
+      <Section title="Variants, colors and sizes">
         <Example
-          className="flex items-center gap-8"
-          code={`<Spinner size="xs" />
-<Spinner size="sm" />
-<Spinner size="md" />
-<Spinner size="lg" />
+          className="flex flex-col gap-6"
+          code={`<Spinner variant="dots" />
+<Spinner color="success" />
 <Spinner size="xl" />`}
         >
-          <Spinner size="xs" />
-          <Spinner size="sm" />
-          <Spinner size="md" />
-          <Spinner size="lg" />
-          <Spinner size="xl" />
-        </Example>
-      </Section>
-
-      <Section title="Variants">
-        <Example
-          className="flex items-center gap-8"
-          code={`<Spinner variant="spinner" />
-<Spinner variant="dots" />
-<Spinner variant="pulse" />
-<Spinner variant="bars" />`}
-        >
-          <Spinner variant="spinner" />
-          <Spinner variant="dots" />
-          <Spinner variant="pulse" />
-          <Spinner variant="bars" />
-        </Example>
-      </Section>
-
-      <Section title="Colors">
-        <Example
-          className="flex items-center gap-8"
-          code={`<Spinner color="default" />
-<Spinner color="primary" />
-<Spinner color="success" />
-<Spinner color="warning" />
-<Spinner color="danger" />`}
-        >
-          <Spinner color="default" />
-          <Spinner color="primary" />
-          <Spinner color="success" />
-          <Spinner color="warning" />
-          <Spinner color="danger" />
-        </Example>
-      </Section>
-
-      <Section title="With Label">
-        <Example
-          className="flex items-center gap-8"
-          code={`<Spinner label="Loading..." />
-<Spinner label="Processing" color="primary" />`}
-        >
-          <Spinner label="Loading..." />
-          <Spinner label="Processing" color="primary" />
+          <div className="flex flex-wrap items-center gap-8">
+            {(["spinner", "dots", "pulse", "bars"] as const).map((v) => (
+              <Spinner key={v} variant={v} />
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-8">
+            {(["default", "primary", "success", "warning", "danger"] as const).map((c) => (
+              <Spinner key={c} color={c} />
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-8">
+            {(["xs", "sm", "md", "lg", "xl"] as const).map((s) => (
+              <Spinner key={s} size={s} />
+            ))}
+          </div>
         </Example>
       </Section>
 
@@ -152,41 +122,7 @@ const SpinnerDocs = () => {
       </Section>
 
       <Section title="API Reference">
-        <PropTable
-          of="Spinner"
-          props={[
-            {
-              name: "size",
-              type: '"xs" | "sm" | "md" | "lg" | "xl"',
-              default: '"md"',
-              description: "Spinner size",
-            },
-            {
-              name: "variant",
-              type: '"spinner" | "dots" | "pulse" | "bars"',
-              default: '"spinner"',
-              description: "Spinner animation variant",
-            },
-            {
-              name: "color",
-              type: '"default" | "primary" | "success" | "warning" | "danger"',
-              default: '"primary"',
-              description: "Spinner color",
-            },
-            {
-              name: "label",
-              type: "string",
-              default: "-",
-              description: "Loading text label",
-            },
-            {
-              name: "className",
-              type: "string",
-              default: "-",
-              description: "Additional CSS classes",
-            },
-          ]}
-        />
+        <PropTable of="Spinner" />
       </Section>
     </div>
   );

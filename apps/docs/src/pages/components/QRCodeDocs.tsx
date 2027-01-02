@@ -34,7 +34,7 @@ const QRCodeDocs = () => {
           )}
         </Example>
       </Section>
-      <Section title="Colours, levels and a logo">
+      <Section title="Colors, levels and a logo">
         <p className="mb-4 text-sm text-ink-muted">
           <Tx
             mn={<>Дүрс тэмдэгтэй үед түвшин анхдагчаар H тул голыг нь халхалсан ч код уншигдана.</>}

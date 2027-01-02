@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Checkbox, CheckboxGroup } from "sabled";
 import { Playground } from "../../components/Playground";
-import { Example, PropTable, Section, SubSection } from "../../components/DocComponents";
+import { Example, PropTable, Section } from "../../components/DocComponents";
 import { Tx } from "../../Tx";
 
 const heart = (
@@ -54,63 +54,38 @@ const CheckboxDocs = () => {
         </Example>
       </Section>
 
-      <Section title="Colors">
+      <Section title="Colors and sizes">
         <Example
-          className="space-y-3"
-          code={`<Checkbox color="default" defaultChecked label="Default" />
-<Checkbox color="primary" defaultChecked label="Primary" />
-<Checkbox color="success" defaultChecked label="Success" />
-<Checkbox color="danger" defaultChecked label="Danger" />`}
-        >
-          <Checkbox color="default" defaultChecked label="Default" />
-          <Checkbox color="primary" defaultChecked label="Primary" />
-          <Checkbox color="success" defaultChecked label="Success" />
-          <Checkbox color="danger" defaultChecked label="Danger" />
-        </Example>
-      </Section>
-
-      <Section title="Sizes">
-        <Example
-          className="space-y-3"
-          code={`<Checkbox size="sm" label="Small" />
-<Checkbox size="md" label="Medium" />
+          className="flex flex-col gap-4"
+          code={`<Checkbox color="success" label="Success" />
+<Checkbox size="sm" label="Small" />
 <Checkbox size="lg" label="Large" />`}
         >
-          <Checkbox size="sm" label="Small" />
-          <Checkbox size="md" label="Medium" />
-          <Checkbox size="lg" label="Large" />
+          <div className="flex flex-wrap gap-x-6 gap-y-3">
+            {(["default", "primary", "success", "danger"] as const).map((c) => (
+              <Checkbox key={c} color={c} defaultChecked label={c} />
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            {(["sm", "md", "lg"] as const).map((s) => (
+              <Checkbox key={s} size={s} label={s} />
+            ))}
+          </div>
         </Example>
       </Section>
 
       <Section title="States">
-        <SubSection title="Disabled">
-          <Example
-            className="space-y-3"
-            code={`<Checkbox disabled label="Disabled unchecked" />
-<Checkbox disabled defaultChecked label="Disabled checked" />`}
-          >
-            <Checkbox disabled label="Disabled unchecked" />
-            <Checkbox disabled defaultChecked label="Disabled checked" />
-          </Example>
-        </SubSection>
-
-        <SubSection title="Indeterminate">
-          <Example
-            className="space-y-3"
-            code={`<Checkbox indeterminate label="Indeterminate state" />`}
-          >
-            <Checkbox indeterminate label="Indeterminate state" />
-          </Example>
-        </SubSection>
-
-        <SubSection title="Error State">
-          <Example
-            className="space-y-3"
-            code={`<Checkbox invalid errorMessage="This field is required" label="With error" />`}
-          >
-            <Checkbox invalid errorMessage="This field is required" label="With error" />
-          </Example>
-        </SubSection>
+        <Example
+          className="space-y-3"
+          code={`<Checkbox disabled label="Disabled" />
+<Checkbox indeterminate label="Some are chosen" />
+<Checkbox invalid errorMessage="This field is required" label="With error" />`}
+        >
+          <Checkbox disabled label="Disabled" />
+          <Checkbox disabled defaultChecked label="Disabled, checked" />
+          <Checkbox indeterminate label="Some are chosen" />
+          <Checkbox invalid errorMessage="This field is required" label="With error" />
+        </Example>
       </Section>
 
       <Section title="Controlled">
@@ -211,24 +186,6 @@ const CheckboxDocs = () => {
           of="Checkbox"
           props={[
             {
-              name: "label",
-              type: "string",
-              default: "-",
-              description: "Label text for the checkbox",
-            },
-            {
-              name: "color",
-              type: '"default" | "primary" | "danger" | "success"',
-              default: '"primary"',
-              description: "The color scheme",
-            },
-            {
-              name: "size",
-              type: '"sm" | "md" | "lg"',
-              default: '"md"',
-              description: "The size of the checkbox",
-            },
-            {
               name: "checked",
               type: "boolean",
               default: "-",
@@ -239,36 +196,6 @@ const CheckboxDocs = () => {
               type: "boolean",
               default: "false",
               description: "Default checked state",
-            },
-            {
-              name: "disabled",
-              type: "boolean",
-              default: "false",
-              description: "Disables the checkbox",
-            },
-            {
-              name: "indeterminate",
-              type: "boolean",
-              default: "false",
-              description: "Shows indeterminate state",
-            },
-            {
-              name: "invalid",
-              type: "boolean",
-              default: "false",
-              description: "Shows error styling",
-            },
-            {
-              name: "description",
-              type: "string",
-              default: "-",
-              description: "Helper text below checkbox",
-            },
-            {
-              name: "errorMessage",
-              type: "string",
-              default: "-",
-              description: "Error message to display",
             },
             {
               name: "onChange",

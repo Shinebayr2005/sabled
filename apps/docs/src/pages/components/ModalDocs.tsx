@@ -88,7 +88,7 @@ const ModalOptionsDemo = () => {
     </>
   );
 };
-import { CodeBlock, Example, PropTable, Section, SubSection } from "../../components/DocComponents";
+import { CodeBlock, Example, PropTable, Section } from "../../components/DocComponents";
 import { Playground } from "../../components/Playground";
 import { Tx } from "../../Tx";
 
@@ -247,45 +247,25 @@ export default function ActionDialog() {
         </Example>
       </Section>
 
-      <Section title="Configuration Options">
-        <SubSection title="Close on Overlay Click">
-          <p className="text-ink-muted mb-4">
-            <Tx mn={<>Анхдагчаар overlay дээр дарахад modal хаагдана. Үүнийг унтрааж болно:</>}>
-              By default, clicking the overlay closes the modal. You can disable this:
-            </Tx>
-          </p>
-          <CodeBlock
-            code={`<Modal closeOnOverlayClick={false}>
-  {/* Content */}
-</Modal>`}
-          />
-        </SubSection>
-
-        <SubSection title="Close on Escape">
-          <p className="text-ink-muted mb-4">
-            <Tx mn={<>Анхдагчаар Escape дарахад modal хаагдана. Үүнийг унтрааж болно:</>}>
-              By default, pressing Escape closes the modal. You can disable this:
-            </Tx>
-          </p>
-          <CodeBlock
-            code={`<Modal closeOnEscape={false}>
-  {/* Content */}
-</Modal>`}
-          />
-        </SubSection>
-
-        <SubSection title="Hide Close Button">
-          <p className="text-ink-muted mb-4">
-            <Tx mn={<>Гарчгийн хаах товчийг нууж болно:</>}>
-              You can hide the close button in the header:
-            </Tx>
-          </p>
-          <CodeBlock
-            code={`<Modal showCloseButton={false}>
-  {/* Content */}
-</Modal>`}
-          />
-        </SubSection>
+      <Section title="Ways to close">
+        <p className="mb-4 text-ink-muted">
+          <Tx
+            mn={
+              <>
+                Modal нь overlay дээр дарах, Escape дарах, гарчгийн товчоор хаагдана. Аль нэгийг нь
+                унтрааж болно.
+              </>
+            }
+          >
+            A press on the overlay, Escape and the button in the header close the modal. Turn any of
+            them off.
+          </Tx>
+        </p>
+        <CodeBlock
+          code={`<Modal closeOnOverlayClick={false}>…</Modal>
+<Modal closeOnEscape={false}>…</Modal>
+<Modal showCloseButton={false}>…</Modal>`}
+        />
       </Section>
 
       <Section title="Placement, Scrolling and Backdrop">
@@ -320,50 +300,7 @@ export default function ActionDialog() {
         <PropTable
           of="Modal"
           props={[
-            {
-              name: "open",
-              type: "boolean",
-              default: "false",
-              description: "Controls modal visibility",
-            },
-            {
-              name: "onClose",
-              type: "() => void",
-              default: "-",
-              description: "Called when modal should close",
-            },
-            { name: "title", type: "string", default: "-", description: "Modal header title" },
             { name: "children", type: "ReactNode", default: "-", description: "Modal content" },
-            {
-              name: "footer",
-              type: "ReactNode",
-              default: "-",
-              description: "Footer content (usually buttons)",
-            },
-            {
-              name: "size",
-              type: '"sm" | "md" | "lg" | "xl"',
-              default: '"md"',
-              description: "Modal width size",
-            },
-            {
-              name: "closeOnOverlayClick",
-              type: "boolean",
-              default: "true",
-              description: "Close on backdrop click",
-            },
-            {
-              name: "closeOnEscape",
-              type: "boolean",
-              default: "true",
-              description: "Close on Escape key",
-            },
-            {
-              name: "showCloseButton",
-              type: "boolean",
-              default: "true",
-              description: "Show close button in header",
-            },
           ]}
         />
       </Section>

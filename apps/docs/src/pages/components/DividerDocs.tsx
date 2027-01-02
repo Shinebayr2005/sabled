@@ -79,13 +79,7 @@ const DividerDocs = () => (
     </Section>
 
     <Section title="API Reference">
-      <PropTable
-        of="Divider"
-        props={[
-          { name: "orientation", type: "", description: "Direction of the line." },
-          { name: "variant", type: "", description: "Line style." },
-        ]}
-      />
+      <PropTable of="Divider" />
     </Section>
   </div>
 );

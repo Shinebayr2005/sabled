@@ -1,6 +1,6 @@
 import { Progress } from "sabled";
 import { Playground } from "../../components/Playground";
-import { CodeBlock, Example, PropTable, Section } from "../../components/DocComponents";
+import { Example, PropTable, Section } from "../../components/DocComponents";
 import { Tx } from "../../Tx";
 
 const ProgressDocs = () => {
@@ -41,53 +41,44 @@ const ProgressDocs = () => {
         </Example>
       </Section>
 
-      <Section title="Colors">
+      <Section title="Colors and sizes">
         <Example
           className="space-y-4"
-          code={`<Progress value={60} color="default" />
-<Progress value={60} color="primary" />
-<Progress value={60} color="secondary" />
-<Progress value={60} color="success" />
-<Progress value={60} color="warning" />
-<Progress value={60} color="danger" />`}
-        >
-          <Progress value={60} color="default" />
-          <Progress value={60} color="primary" />
-          <Progress value={60} color="secondary" />
-          <Progress value={60} color="success" />
-          <Progress value={60} color="warning" />
-          <Progress value={60} color="danger" />
-        </Example>
-      </Section>
-
-      <Section title="Sizes">
-        <Example
-          className="space-y-6"
-          code={`<Progress value={60} size="sm" />
-<Progress value={60} size="md" />
+          code={`<Progress value={60} color="success" />
 <Progress value={60} size="lg" />`}
         >
+          {(["default", "primary", "secondary", "success", "warning", "danger"] as const).map(
+            (c) => (
+              <Progress key={c} value={60} color={c} aria-label={c} />
+            ),
+          )}
           <Progress value={60} size="sm" label="Small" />
-          <Progress value={60} size="md" label="Medium" />
           <Progress value={60} size="lg" label="Large" />
         </Example>
       </Section>
 
-      <Section title="With Label">
+      <Section title="Label and value">
         <Example
           className="space-y-4"
-          code={`<Progress value={45} label="Loading..." />
-<Progress value={75} label="Uploading files" showValueLabel />`}
+          code={`<Progress value={75} label="Uploading files" showValueLabel />
+<Progress value={25} label="Tasks" showValueLabel valueLabel="25 of 100 tasks" />
+<Progress
+  value={750}
+  maxValue={1000}
+  label="Budget used"
+  showValueLabel
+  formatOptions={{ style: "currency", currency: "USD" }}
+/>`}
         >
-          <Progress value={45} label="Loading..." />
           <Progress value={75} label="Uploading files" showValueLabel />
-        </Example>
-      </Section>
-
-      <Section title="Show Value">
-        <Example className="space-y-4" code={`<Progress value={65} showValueLabel />`}>
-          <Progress value={65} showValueLabel />
-          <Progress value={100} showValueLabel color="success" />
+          <Progress value={25} label="Tasks" showValueLabel valueLabel="25 of 100 tasks" />
+          <Progress
+            value={750}
+            maxValue={1000}
+            label="Budget used"
+            showValueLabel
+            formatOptions={{ style: "currency", currency: "USD" }}
+          />
         </Example>
       </Section>
 
@@ -151,56 +142,13 @@ const ProgressDocs = () => {
       </Section>
 
       <Section title="Indeterminate">
-        <Example
-          className="space-y-4"
-          code={`<Progress indeterminate color="primary" />
-<Progress indeterminate color="secondary" />`}
-        >
+        <p className="mb-4 text-ink-muted">
+          <Tx mn={<>Хэзээ дуусах нь тодорхойгүй үед ашиглана.</>}>
+            Use it when you don't know how much is left.
+          </Tx>
+        </p>
+        <Example code={`<Progress indeterminate color="primary" />`}>
           <Progress indeterminate color="primary" />
-          <Progress indeterminate color="secondary" />
-        </Example>
-        <div className="mt-4">
-          <p className="text-ink-muted mb-2">
-            <Tx mn={<>Дуусах хувь тодорхойгүй үед indeterminate progress ашигла.</>}>
-              Use indeterminate progress when the completion percentage is unknown.
-            </Tx>
-          </p>
-          <CodeBlock code={`<Progress indeterminate color="primary" />`} />
-        </div>
-      </Section>
-
-      <Section title="Custom Value Format">
-        <Example
-          className="space-y-4"
-          code={`<Progress
-  value={750}
-  maxValue={1000}
-  showValueLabel
-  formatOptions={{ style: "currency", currency: "USD" }}
-  label="Budget Used"
-/>
-<Progress
-  value={25}
-  maxValue={100}
-  showValueLabel
-  valueLabel="25 of 100 tasks"
-  label="Tasks Completed"
-/>`}
-        >
-          <Progress
-            value={750}
-            maxValue={1000}
-            showValueLabel
-            formatOptions={{ style: "currency", currency: "USD" }}
-            label="Budget Used"
-          />
-          <Progress
-            value={25}
-            maxValue={100}
-            showValueLabel
-            valueLabel="25 of 100 tasks"
-            label="Tasks Completed"
-          />
         </Example>
       </Section>
 

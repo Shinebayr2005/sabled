@@ -212,10 +212,7 @@ const AccordionDocs = () => (
     </Section>
 
     <Section title="API Reference">
-      <PropTable
-        of="Accordion"
-        props={[{ name: "variant", type: "", description: "Visual style." }]}
-      />
+      <PropTable of="Accordion" />
       <PropTable of="AccordionItem" />
     </Section>
   </div>

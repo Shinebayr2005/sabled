@@ -48,7 +48,7 @@ const PillDocs = () => {
           )}
         </Example>
       </Section>
-      <Section title="Colours and sizes">
+      <Section title="Colors and sizes">
         <Example code={`<Pill color="success" size="lg">Paid</Pill>`}>
           <PillGroup>
             <Pill size="sm">Draft</Pill>

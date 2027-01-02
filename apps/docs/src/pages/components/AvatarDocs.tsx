@@ -1,6 +1,6 @@
 import { Avatar, AvatarGroup } from "sabled";
 import { Playground } from "../../components/Playground";
-import { CodeBlock, Example, PropTable, Section } from "../../components/DocComponents";
+import { Example, PropTable, Section } from "../../components/DocComponents";
 import { Tx } from "../../Tx";
 
 const AvatarDocs = () => {
@@ -33,35 +33,34 @@ const AvatarDocs = () => {
         </Example>
       </Section>
 
-      <Section title="Sizes">
+      <Section title="Colors, sizes and shape">
         <Example
-          className="flex flex-wrap gap-4 items-center"
-          code={`<Avatar name="SM" size="sm" />
-<Avatar name="MD" size="md" />
-<Avatar name="LG" size="lg" />`}
+          className="flex flex-col gap-4"
+          code={`<Avatar name="Ada Lovelace" color="primary" />
+<Avatar name="Ada Lovelace" size="lg" />
+<Avatar name="Ada Lovelace" radius="md" />
+<Avatar name="Ada Lovelace" bordered />`}
         >
-          <Avatar name="SM" size="sm" />
-          <Avatar name="MD" size="md" />
-          <Avatar name="LG" size="lg" />
-        </Example>
-      </Section>
-
-      <Section title="Colors">
-        <Example
-          className="flex flex-wrap gap-4"
-          code={`<Avatar name="DE" color="default" />
-<Avatar name="PR" color="primary" />
-<Avatar name="SE" color="secondary" />
-<Avatar name="SU" color="success" />
-<Avatar name="WA" color="warning" />
-<Avatar name="DA" color="danger" />`}
-        >
-          <Avatar name="DE" color="default" />
-          <Avatar name="PR" color="primary" />
-          <Avatar name="SE" color="secondary" />
-          <Avatar name="SU" color="success" />
-          <Avatar name="WA" color="warning" />
-          <Avatar name="DA" color="danger" />
+          <div className="flex flex-wrap gap-4">
+            {(["default", "primary", "secondary", "success", "warning", "danger"] as const).map(
+              (c) => (
+                <Avatar key={c} name="Ada Lovelace" color={c} />
+              ),
+            )}
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            {(["sm", "md", "lg"] as const).map((s) => (
+              <Avatar key={s} name="Grace Hopper" size={s} />
+            ))}
+            {(["none", "sm", "md", "lg"] as const).map((r) => (
+              <Avatar key={r} name="Alan Turing" radius={r} color="primary" />
+            ))}
+          </div>
+          <div className="flex flex-wrap gap-4">
+            {(["default", "primary", "success", "danger"] as const).map((c) => (
+              <Avatar key={c} name="Jane Doe" bordered color={c} />
+            ))}
+          </div>
         </Example>
       </Section>
 
@@ -96,50 +95,26 @@ const AvatarDocs = () => {
         </Example>
       </Section>
 
-      <Section title="Radius">
-        <Example
-          className="flex flex-wrap gap-4"
-          code={`<Avatar name="No" radius="none" />
-<Avatar name="Sm" radius="sm" />
-<Avatar name="Md" radius="md" />
-<Avatar name="Lg" radius="lg" />
-<Avatar name="Full" radius="full" />`}
-        >
-          <Avatar name="No" radius="none" />
-          <Avatar name="Sm" radius="sm" />
-          <Avatar name="Md" radius="md" />
-          <Avatar name="Lg" radius="lg" />
-          <Avatar name="Full" radius="full" />
-        </Example>
-      </Section>
-
-      <Section title="Outlined">
-        <Example className="flex flex-wrap gap-4" code={`<Avatar name="JD" bordered />`}>
-          <Avatar name="JD" bordered />
-          <Avatar name="JD" bordered color="primary" />
-          <Avatar name="JD" bordered color="success" />
-          <Avatar name="JD" bordered color="danger" />
-        </Example>
-      </Section>
-
       <Section title="With Fallback">
+        <p className="mb-4 text-ink-muted">
+          <Tx
+            mn={
+              <>
+                Зураг ачаалагдахгүй бол avatar нэрний эхний үсгүүд эсвэл өөрийн тань fallback
+                элементийг харуулна.
+              </>
+            }
+          >
+            When the image fails to load, the avatar shows the initials from the name, or your own
+            fallback element.
+          </Tx>
+        </p>
         <Example
           className="flex flex-wrap gap-4"
-          code={`<Avatar src="https://broken-link.jpg" name="Fallback Name" />
-<Avatar
-  src="https://broken-link.jpg"
-  fallback={
-    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-      <path
-        fillRule="evenodd"
-        d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
-        clipRule="evenodd"
-      />
-    </svg>
-  }
-/>`}
+          code={`<Avatar src="/missing.jpg" name="Jane Doe" />
+<Avatar src="/missing.jpg" fallback={<UserIcon />} />`}
         >
-          <Avatar src="https://broken-link.jpg" name="Fallback Name" />
+          <Avatar src="https://broken-link.jpg" name="Jane Doe" />
           <Avatar
             src="https://broken-link.jpg"
             fallback={
@@ -153,33 +128,6 @@ const AvatarDocs = () => {
             }
           />
         </Example>
-        <div className="mt-4">
-          <p className="text-ink-muted mb-2">
-            <Tx
-              mn={
-                <>
-                  Зураг ачаалагдахгүй бол avatar нь name prop-оос гаргасан эхний үсгүүд эсвэл өөрийн
-                  fallback элементийг харуулна.
-                </>
-              }
-            >
-              When the image fails to load, the avatar falls back to showing initials from the name
-              prop or a custom fallback element.
-            </Tx>
-          </p>
-          <CodeBlock
-            code={`<Avatar 
-  src="https://broken-link.jpg" 
-  name="Fallback Name"
-/>
-
-// With custom fallback element
-<Avatar 
-  src="https://broken-link.jpg" 
-  fallback={<UserIcon />}
-/>`}
-          />
-        </div>
       </Section>
 
       <Section title="Avatar Group">
@@ -234,55 +182,7 @@ const AvatarDocs = () => {
       </Section>
 
       <Section title="API Reference">
-        <PropTable
-          of="Avatar"
-          props={[
-            { name: "src", type: "string", default: "-", description: "Image URL" },
-            {
-              name: "name",
-              type: "string",
-              default: "-",
-              description: "Name to generate initials fallback",
-            },
-            {
-              name: "size",
-              type: '"sm" | "md" | "lg"',
-              default: '"md"',
-              description: "Avatar size",
-            },
-            {
-              name: "color",
-              type: '"default" | "primary" | "secondary" | "success" | "warning" | "danger"',
-              default: '"default"',
-              description: "Background color for fallback",
-            },
-            {
-              name: "radius",
-              type: '"none" | "sm" | "md" | "lg" | "full"',
-              default: '"full"',
-              description: "Border radius",
-            },
-            {
-              name: "bordered",
-              type: "boolean",
-              default: "false",
-              description: "Show ring border around avatar",
-            },
-            {
-              name: "disabled",
-              type: "boolean",
-              default: "false",
-              description: "Disables the avatar",
-            },
-            {
-              name: "fallback",
-              type: "ReactNode",
-              default: "-",
-              description: "Custom fallback element when image fails",
-            },
-            { name: "alt", type: "string", default: "-", description: "Image alt text" },
-          ]}
-        />
+        <PropTable of="Avatar" />
         <PropTable of="AvatarGroup" />
       </Section>
     </div>

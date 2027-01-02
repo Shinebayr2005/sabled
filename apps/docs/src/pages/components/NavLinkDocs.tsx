@@ -31,7 +31,7 @@ const NavLinkDocs = () => (
         )}
       </Example>
     </Section>
-    <Section title="Variants and colours">
+    <Section title="Variants and colors">
       <Example code={`<NavLink variant="filled" color="secondary" active … />`}>
         <div className="grid w-full gap-3 sm:grid-cols-3">
           <NavLink label="Light" icon={I.home} active />

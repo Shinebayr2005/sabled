@@ -202,10 +202,6 @@
       "id": "closable"
     },
     {
-      "title": "Without icon",
-      "id": "without-icon"
-    },
-    {
       "title": "API Reference",
       "id": "api-reference"
     }
@@ -226,8 +222,8 @@
       "id": "basic-usage"
     },
     {
-      "title": "Steps, marks and colours",
-      "id": "steps-marks-and-colours"
+      "title": "Steps, marks and colors",
+      "id": "steps-marks-and-colors"
     },
     {
       "title": "API Reference",
@@ -282,24 +278,12 @@
       "id": "basic-usage"
     },
     {
-      "title": "Sizes",
-      "id": "sizes"
-    },
-    {
-      "title": "Colors",
-      "id": "colors"
+      "title": "Colors, sizes and shape",
+      "id": "colors-sizes-and-shape"
     },
     {
       "title": "Color from the name",
       "id": "color-from-the-name"
-    },
-    {
-      "title": "Radius",
-      "id": "radius"
-    },
-    {
-      "title": "Outlined",
-      "id": "outlined"
     },
     {
       "title": "With Fallback",
@@ -324,24 +308,12 @@
       "id": "basic-usage"
     },
     {
-      "title": "Colors",
-      "id": "colors"
-    },
-    {
-      "title": "Variants",
-      "id": "variants"
-    },
-    {
-      "title": "Sizes",
-      "id": "sizes"
+      "title": "Variants, colors and sizes",
+      "id": "variants-colors-and-sizes"
     },
     {
       "title": "Placements",
       "id": "placements"
-    },
-    {
-      "title": "With Avatar",
-      "id": "with-avatar"
     },
     {
       "title": "Standalone Badge",
@@ -366,8 +338,8 @@
       "id": "basic-usage"
     },
     {
-      "title": "Colours",
-      "id": "colours"
+      "title": "Colors",
+      "id": "colors"
     },
     {
       "title": "API Reference",
@@ -398,8 +370,8 @@
       "id": "basic-usage"
     },
     {
-      "title": "Variants and colours",
-      "id": "variants-and-colours"
+      "title": "Variants and colors",
+      "id": "variants-and-colors"
     },
     {
       "title": "API Reference",
@@ -458,38 +430,16 @@
       "id": "variants"
     },
     {
-      "title": "Sizes",
-      "id": "sizes"
+      "title": "Sizes and radius",
+      "id": "sizes-and-radius"
     },
     {
-      "title": "Radius",
-      "id": "radius"
-    },
-    {
-      "title": "States",
-      "id": "states"
-    },
-    {
-      "title": "Disabled",
-      "id": "disabled",
-      "parent": "States"
-    },
-    {
-      "title": "Loading",
-      "id": "loading",
-      "parent": "States"
+      "title": "States and full width",
+      "id": "states-and-full-width"
     },
     {
       "title": "With Icons",
       "id": "with-icons"
-    },
-    {
-      "title": "Full Width",
-      "id": "full-width"
-    },
-    {
-      "title": "Icon Only",
-      "id": "icon-only"
     },
     {
       "title": "As a Link",
@@ -518,8 +468,8 @@
       "id": "variants"
     },
     {
-      "title": "Sizes",
-      "id": "sizes"
+      "title": "Sizes and radius",
+      "id": "sizes-and-radius"
     },
     {
       "title": "With Header and Footer",
@@ -528,20 +478,6 @@
     {
       "title": "Interactive Cards",
       "id": "interactive-cards"
-    },
-    {
-      "title": "Hoverable",
-      "id": "hoverable",
-      "parent": "Interactive Cards"
-    },
-    {
-      "title": "Pressable",
-      "id": "pressable",
-      "parent": "Interactive Cards"
-    },
-    {
-      "title": "Radius",
-      "id": "radius"
     },
     {
       "title": "Blurred Card",
@@ -646,31 +582,12 @@
       "id": "basic-usage"
     },
     {
-      "title": "Colors",
-      "id": "colors"
-    },
-    {
-      "title": "Sizes",
-      "id": "sizes"
+      "title": "Colors and sizes",
+      "id": "colors-and-sizes"
     },
     {
       "title": "States",
       "id": "states"
-    },
-    {
-      "title": "Disabled",
-      "id": "disabled",
-      "parent": "States"
-    },
-    {
-      "title": "Indeterminate",
-      "id": "indeterminate",
-      "parent": "States"
-    },
-    {
-      "title": "Error State",
-      "id": "error-state",
-      "parent": "States"
     },
     {
       "title": "Controlled",
@@ -699,16 +616,8 @@
       "id": "basic-usage"
     },
     {
-      "title": "Colors",
-      "id": "colors"
-    },
-    {
-      "title": "Variants",
-      "id": "variants"
-    },
-    {
-      "title": "Sizes",
-      "id": "sizes"
+      "title": "Variants, colors and sizes",
+      "id": "variants-colors-and-sizes"
     },
     {
       "title": "Removable",
@@ -717,10 +626,6 @@
     {
       "title": "With avatar or icon",
       "id": "with-avatar-or-icon"
-    },
-    {
-      "title": "Radius",
-      "id": "radius"
     },
     {
       "title": "API Reference",
@@ -899,24 +804,8 @@
       "id": "async-confirm"
     },
     {
-      "title": "Types",
-      "id": "types"
-    },
-    {
-      "title": "Customizing Buttons",
-      "id": "customizing-buttons"
-    },
-    {
-      "title": "Custom Icon",
-      "id": "custom-icon"
-    },
-    {
-      "title": "Without Icon",
-      "id": "without-icon"
-    },
-    {
-      "title": "Practical Example",
-      "id": "practical-example"
+      "title": "Types, buttons and icon",
+      "id": "types-buttons-and-icon"
     },
     {
       "title": "API Reference",
@@ -1501,8 +1390,8 @@
       "id": "basic-usage"
     },
     {
-      "title": "Several terms and colours",
-      "id": "several-terms-and-colours"
+      "title": "Several terms and colors",
+      "id": "several-terms-and-colors"
     },
     {
       "title": "API Reference",
@@ -1591,40 +1480,12 @@
       "id": "basic-usage"
     },
     {
-      "title": "Variants",
-      "id": "variants"
-    },
-    {
-      "title": "Colors",
-      "id": "colors"
-    },
-    {
-      "title": "Sizes",
-      "id": "sizes"
+      "title": "Variants, colors and sizes",
+      "id": "variants-colors-and-sizes"
     },
     {
       "title": "States",
       "id": "states"
-    },
-    {
-      "title": "Required",
-      "id": "required",
-      "parent": "States"
-    },
-    {
-      "title": "Disabled",
-      "id": "disabled",
-      "parent": "States"
-    },
-    {
-      "title": "Read Only",
-      "id": "read-only",
-      "parent": "States"
-    },
-    {
-      "title": "Invalid",
-      "id": "invalid",
-      "parent": "States"
     },
     {
       "title": "With Icons",
@@ -1853,16 +1714,8 @@
       "id": "variants"
     },
     {
-      "title": "With Description",
-      "id": "with-description"
-    },
-    {
-      "title": "With Progress Bar",
-      "id": "with-progress-bar"
-    },
-    {
-      "title": "With Action Button",
-      "id": "with-action-button"
+      "title": "Description, action and time",
+      "id": "description-action-and-time"
     },
     {
       "title": "Stacked",
@@ -1871,14 +1724,6 @@
     {
       "title": "Positions",
       "id": "positions"
-    },
-    {
-      "title": "Pause on Hover",
-      "id": "pause-on-hover"
-    },
-    {
-      "title": "Persistent Message",
-      "id": "persistent-message"
     },
     {
       "title": "API Reference",
@@ -1918,23 +1763,8 @@
       "id": "with-footer"
     },
     {
-      "title": "Configuration Options",
-      "id": "configuration-options"
-    },
-    {
-      "title": "Close on Overlay Click",
-      "id": "close-on-overlay-click",
-      "parent": "Configuration Options"
-    },
-    {
-      "title": "Close on Escape",
-      "id": "close-on-escape",
-      "parent": "Configuration Options"
-    },
-    {
-      "title": "Hide Close Button",
-      "id": "hide-close-button",
-      "parent": "Configuration Options"
+      "title": "Ways to close",
+      "id": "ways-to-close"
     },
     {
       "title": "Placement, Scrolling and Backdrop",
@@ -1973,8 +1803,8 @@
       "id": "basic-usage"
     },
     {
-      "title": "Variants and colours",
-      "id": "variants-and-colours"
+      "title": "Variants and colors",
+      "id": "variants-and-colors"
     },
     {
       "title": "API Reference",
@@ -2093,12 +1923,8 @@
       "id": "controlled"
     },
     {
-      "title": "Variants",
-      "id": "variants"
-    },
-    {
-      "title": "Colors and sizes",
-      "id": "colors-and-sizes"
+      "title": "Variants, colors and sizes",
+      "id": "variants-colors-and-sizes"
     },
     {
       "title": "Siblings and boundaries",
@@ -2123,8 +1949,8 @@
       "id": "basic-usage"
     },
     {
-      "title": "Colours and sizes",
-      "id": "colours-and-sizes"
+      "title": "Colors and sizes",
+      "id": "colors-and-sizes"
     },
     {
       "title": "API Reference",
@@ -2209,20 +2035,12 @@
       "id": "basic-usage"
     },
     {
-      "title": "Colors",
-      "id": "colors"
+      "title": "Colors and sizes",
+      "id": "colors-and-sizes"
     },
     {
-      "title": "Sizes",
-      "id": "sizes"
-    },
-    {
-      "title": "With Label",
-      "id": "with-label"
-    },
-    {
-      "title": "Show Value",
-      "id": "show-value"
+      "title": "Label and value",
+      "id": "label-and-value"
     },
     {
       "title": "Striped",
@@ -2241,10 +2059,6 @@
       "id": "indeterminate"
     },
     {
-      "title": "Custom Value Format",
-      "id": "custom-value-format"
-    },
-    {
       "title": "API Reference",
       "id": "api-reference"
     }
@@ -2255,8 +2069,8 @@
       "id": "basic-usage"
     },
     {
-      "title": "Colours, levels and a logo",
-      "id": "colours-levels-and-a-logo"
+      "title": "Colors, levels and a logo",
+      "id": "colors-levels-and-a-logo"
     },
     {
       "title": "API Reference",
@@ -2301,34 +2115,16 @@
       "id": "basic-usage"
     },
     {
-      "title": "Colors",
-      "id": "colors"
+      "title": "Colors and sizes",
+      "id": "colors-and-sizes"
     },
     {
-      "title": "Sizes",
-      "id": "sizes"
-    },
-    {
-      "title": "Orientation",
-      "id": "orientation"
-    },
-    {
-      "title": "Horizontal",
-      "id": "horizontal",
-      "parent": "Orientation"
-    },
-    {
-      "title": "Vertical",
-      "id": "vertical",
-      "parent": "Orientation"
+      "title": "Horizontal, and a disabled option",
+      "id": "horizontal-and-a-disabled-option"
     },
     {
       "title": "Controlled",
       "id": "controlled"
-    },
-    {
-      "title": "Disabled",
-      "id": "disabled"
     },
     {
       "title": "Custom icon",
@@ -2479,40 +2275,12 @@
       "id": "basic-usage"
     },
     {
-      "title": "Variants",
-      "id": "variants"
+      "title": "Variants, colors and sizes",
+      "id": "variants-colors-and-sizes"
     },
     {
-      "title": "Colors",
-      "id": "colors"
-    },
-    {
-      "title": "Sizes",
-      "id": "sizes"
-    },
-    {
-      "title": "Features",
-      "id": "features"
-    },
-    {
-      "title": "Searchable",
-      "id": "searchable",
-      "parent": "Features"
-    },
-    {
-      "title": "Clearable",
-      "id": "clearable",
-      "parent": "Features"
-    },
-    {
-      "title": "Multiple Selection",
-      "id": "multiple-selection",
-      "parent": "Features"
-    },
-    {
-      "title": "With Descriptions",
-      "id": "with-descriptions",
-      "parent": "Features"
+      "title": "Search, clear and choose several",
+      "id": "search-clear-and-choose-several"
     },
     {
       "title": "Chosen values",
@@ -2533,21 +2301,6 @@
     {
       "title": "States",
       "id": "states"
-    },
-    {
-      "title": "Disabled",
-      "id": "disabled",
-      "parent": "States"
-    },
-    {
-      "title": "Error",
-      "id": "error",
-      "parent": "States"
-    },
-    {
-      "title": "Loading",
-      "id": "loading",
-      "parent": "States"
     },
     {
       "title": "API Reference",
@@ -2704,20 +2457,8 @@
       "id": "basic-usage"
     },
     {
-      "title": "Sizes",
-      "id": "sizes"
-    },
-    {
-      "title": "Variants",
-      "id": "variants"
-    },
-    {
-      "title": "Colors",
-      "id": "colors"
-    },
-    {
-      "title": "With Label",
-      "id": "with-label"
+      "title": "Variants, colors and sizes",
+      "id": "variants-colors-and-sizes"
     },
     {
       "title": "Usage with Button",
@@ -2896,12 +2637,8 @@
       "id": "with-description"
     },
     {
-      "title": "Colors",
-      "id": "colors"
-    },
-    {
-      "title": "Sizes",
-      "id": "sizes"
+      "title": "Colors and sizes",
+      "id": "colors-and-sizes"
     },
     {
       "title": "Loading",
@@ -2984,12 +2721,8 @@
       "id": "basic-usage"
     },
     {
-      "title": "Variants",
-      "id": "variants"
-    },
-    {
-      "title": "Colors",
-      "id": "colors"
+      "title": "Variants, colors and sizes",
+      "id": "variants-colors-and-sizes"
     },
     {
       "title": "Controlled",
@@ -3002,10 +2735,6 @@
     {
       "title": "Disabled tab and full width",
       "id": "disabled-tab-and-full-width"
-    },
-    {
-      "title": "Sizes",
-      "id": "sizes"
     },
     {
       "title": "Add and close tabs",
@@ -3070,35 +2799,12 @@
       "id": "basic-usage"
     },
     {
-      "title": "Variants",
-      "id": "variants"
-    },
-    {
-      "title": "Sizes",
-      "id": "sizes"
+      "title": "Variants and sizes",
+      "id": "variants-and-sizes"
     },
     {
       "title": "States",
       "id": "states"
-    },
-    {
-      "title": "Required",
-      "id": "required",
-      "parent": "States"
-    },
-    {
-      "title": "Disabled",
-      "id": "disabled",
-      "parent": "States"
-    },
-    {
-      "title": "Invalid",
-      "id": "invalid",
-      "parent": "States"
-    },
-    {
-      "title": "Rows",
-      "id": "rows"
     },
     {
       "title": "API Reference",
@@ -3217,40 +2923,16 @@
       "id": "basic-usage"
     },
     {
-      "title": "Placements",
-      "id": "placements"
+      "title": "Placement, arrow, animation and delay",
+      "id": "placement-arrow-animation-and-delay"
     },
     {
-      "title": "Colors",
-      "id": "colors"
-    },
-    {
-      "title": "Variants",
-      "id": "variants"
-    },
-    {
-      "title": "Sizes",
-      "id": "sizes"
-    },
-    {
-      "title": "Animations",
-      "id": "animations"
-    },
-    {
-      "title": "With Arrow",
-      "id": "with-arrow"
-    },
-    {
-      "title": "Custom Delay",
-      "id": "custom-delay"
+      "title": "Variants, colors and sizes",
+      "id": "variants-colors-and-sizes"
     },
     {
       "title": "Rich Content",
       "id": "rich-content"
-    },
-    {
-      "title": "Disabled",
-      "id": "disabled"
     },
     {
       "title": "Trigger",

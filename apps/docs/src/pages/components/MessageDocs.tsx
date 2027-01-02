@@ -141,127 +141,78 @@ message.update(id, { type: "success", text: "Uploaded" });`}
       </Section>
 
       <Section title="Variants">
-        <p className="text-ink-muted mb-4">
-          <Tx mn={<>Мессеж дизайнд тань тааруулах 5 өөр харагдах variant-тай:</>}>
-            Messages support 5 different visual variants to match your design needs:
-          </Tx>
-        </p>
         <Example
-          className="space-y-4"
-          code={`// Solid - Bold, high contrast for critical messages
-message.error({ text: 'Critical error!', variant: 'solid' });
-
-// Minimal - Subtle, low visual impact
-message.info({ text: 'Auto-saved', variant: 'minimal' });
-
-// Outlined - Clean, professional border design
-message.warning({ text: 'Review required', variant: 'outlined' });
-
-// Ghost - Transparent, non-intrusive
-message.success({ text: 'Connected', variant: 'ghost' });`}
+          className="flex flex-wrap gap-4"
+          code={`message.error({ text: "Critical error!", variant: "solid" }); // loud
+message.info({ text: "Auto-saved", variant: "minimal" }); // quiet
+message.warning({ text: "Review required", variant: "outlined" });
+message.success({ text: "Connected", variant: "ghost" });`}
         >
-          <div className="flex flex-wrap gap-4">
+          {(["default", "solid", "minimal", "outlined", "ghost"] as const).map((variant) => (
             <Button
+              key={variant}
               variant="outlined"
-              onClick={() => message.success({ text: "Default variant", variant: "default" })}
+              onClick={() => message.success({ text: `${variant} variant`, variant })}
             >
-              Default
+              {variant}
             </Button>
-            <Button
-              variant="outlined"
-              onClick={() => message.success({ text: "Solid variant", variant: "solid" })}
-            >
-              Solid
-            </Button>
-            <Button
-              variant="outlined"
-              onClick={() => message.success({ text: "Minimal variant", variant: "minimal" })}
-            >
-              Minimal
-            </Button>
-            <Button
-              variant="outlined"
-              onClick={() => message.success({ text: "Outlined variant", variant: "outlined" })}
-            >
-              Outlined
-            </Button>
-            <Button
-              variant="outlined"
-              onClick={() => message.success({ text: "Ghost variant", variant: "ghost" })}
-            >
-              Ghost
-            </Button>
-          </div>
+          ))}
         </Example>
       </Section>
 
-      <Section title="With Description">
+      <Section title="Description, action and time">
         <Example
-          code={`message.success({ 
-  text: 'File uploaded', 
-  description: 'Your file has been uploaded successfully and is now processing.'
-});`}
+          className="flex flex-wrap gap-4"
+          code={`message.success({ text: "File uploaded", description: "It is being processed now." });
+
+message.success({
+  text: "Item deleted",
+  action: { label: "Undo", onClick: () => message.info("Action undone!") },
+});
+
+// a bar shows the time left; the pointer stops the clock
+message.info({ text: "Hover to pause", duration: 5000, showProgress: true, pauseOnHover: true });
+
+// stays until closed
+message.info({ text: "New version available", persistent: true });`}
         >
           <Button
-            color="primary"
+            variant="outlined"
             onClick={() =>
-              message.success({
-                text: "File uploaded",
-                description: "Your file has been uploaded successfully and is now processing.",
-              })
+              message.success({ text: "File uploaded", description: "It is being processed now." })
             }
           >
-            Show with Description
+            Description
           </Button>
-        </Example>
-      </Section>
-
-      <Section title="With Progress Bar">
-        <Example
-          code={`message.info({ 
-  text: 'Processing...', 
-  showProgress: true,
-  duration: 5000
-});`}
-        >
           <Button
-            color="primary"
-            onClick={() =>
-              message.info({
-                text: "Processing...",
-                showProgress: true,
-                duration: 5000,
-              })
-            }
-          >
-            Show with Progress
-          </Button>
-        </Example>
-      </Section>
-
-      <Section title="With Action Button">
-        <Example
-          code={`message.success({ 
-  text: 'Item deleted', 
-  action: {
-    label: 'Undo',
-    onClick: () => message.info('Action undone!')
-  }
-});`}
-        >
-          <Button
-            color="primary"
+            variant="outlined"
             onClick={() =>
               message.success({
                 text: "Item deleted",
-                action: {
-                  label: "Undo",
-                  onClick: () => message.info("Action undone!"),
-                },
+                action: { label: "Undo", onClick: () => message.info("Action undone!") },
               })
             }
           >
-            Show with Action
+            Action
+          </Button>
+          <Button
+            variant="outlined"
+            onClick={() =>
+              message.info({
+                text: "Hover to pause",
+                duration: 5000,
+                showProgress: true,
+                pauseOnHover: true,
+              })
+            }
+          >
+            Time left
+          </Button>
+          <Button
+            variant="outlined"
+            onClick={() => message.info({ text: "New version available", persistent: true })}
+          >
+            Stays until closed
           </Button>
         </Example>
       </Section>
@@ -333,51 +284,6 @@ message.info({ text: 'Bottom center', position: 'bottom' });`}
               </Button>
             ),
           )}
-        </Example>
-      </Section>
-
-      <Section title="Pause on Hover">
-        <Example
-          code={`message.info({ 
-  text: 'Hover over me to pause!', 
-  pauseOnHover: true,
-  showProgress: true
-});`}
-        >
-          <Button
-            color="primary"
-            onClick={() =>
-              message.info({
-                text: "Hover over me to pause!",
-                pauseOnHover: true,
-                showProgress: true,
-                duration: 5000,
-              })
-            }
-          >
-            Show Pausable Message
-          </Button>
-        </Example>
-      </Section>
-
-      <Section title="Persistent Message">
-        <Example
-          code={`message.info({ 
-  text: 'This message stays until closed', 
-  persistent: true
-});`}
-        >
-          <Button
-            color="primary"
-            onClick={() =>
-              message.info({
-                text: "This message stays until closed",
-                persistent: true,
-              })
-            }
-          >
-            Show Persistent Message
-          </Button>
         </Example>
       </Section>
 

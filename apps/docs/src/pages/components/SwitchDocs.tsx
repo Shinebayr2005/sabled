@@ -101,38 +101,31 @@ const SwitchDocs = () => (
       </Example>
     </Section>
 
-    <Section title="Colors">
+    <Section title="Colors and sizes">
       <Example
-        className="flex flex-wrap gap-6"
-        code={`<Switch defaultChecked color="default" aria-label="Default" />
-<Switch defaultChecked color="primary" aria-label="Primary" />
-<Switch defaultChecked color="secondary" aria-label="Secondary" />
-<Switch defaultChecked color="success" aria-label="Success" />
-<Switch defaultChecked color="warning" aria-label="Warning" />
-<Switch defaultChecked color="danger" aria-label="Danger" />`}
+        className="flex flex-col gap-5"
+        code={`<Switch color="success" defaultChecked>Backups</Switch>
+<Switch size="sm">Small</Switch>
+<Switch size="lg">Large</Switch>`}
       >
-        {(["default", "primary", "secondary", "success", "warning", "danger"] as const).map((c) => (
-          <Switch key={c} defaultChecked color={c} aria-label={c} />
-        ))}
-      </Example>
-    </Section>
-
-    <Section title="Sizes">
-      <Example
-        className="flex flex-wrap items-center gap-6"
-        code={`<Switch size="sm" defaultChecked>Small</Switch>
-<Switch size="md" defaultChecked>Medium</Switch>
-<Switch size="lg" defaultChecked>Large</Switch>`}
-      >
-        <Switch size="sm" defaultChecked>
-          Small
-        </Switch>
-        <Switch size="md" defaultChecked>
-          Medium
-        </Switch>
-        <Switch size="lg" defaultChecked>
-          Large
-        </Switch>
+        <div className="flex flex-wrap gap-6">
+          {(["default", "primary", "secondary", "success", "warning", "danger"] as const).map(
+            (c) => (
+              <Switch key={c} defaultChecked color={c} aria-label={c} />
+            ),
+          )}
+        </div>
+        <div className="flex flex-wrap items-center gap-6">
+          <Switch size="sm" defaultChecked>
+            Small
+          </Switch>
+          <Switch size="md" defaultChecked>
+            Medium
+          </Switch>
+          <Switch size="lg" defaultChecked>
+            Large
+          </Switch>
+        </div>
       </Example>
     </Section>
 
@@ -204,13 +197,7 @@ async function change(next) {
     </Section>
 
     <Section title="API Reference">
-      <PropTable
-        of="Switch"
-        props={[
-          { name: "color", type: "", description: "Track color when on." },
-          { name: "size", type: "", description: "Track and thumb size." },
-        ]}
-      />
+      <PropTable of="Switch" />
     </Section>
   </div>
 );

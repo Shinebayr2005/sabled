@@ -1,6 +1,6 @@
 import { Card, Button } from "sabled";
 import { Playground } from "../../components/Playground";
-import { Example, PropTable, Section, SubSection } from "../../components/DocComponents";
+import { Example, PropTable, Section } from "../../components/DocComponents";
 
 const CardDocs = () => {
   return (
@@ -90,28 +90,29 @@ const CardDocs = () => {
         </Example>
       </Section>
 
-      <Section title="Sizes">
+      <Section title="Sizes and radius">
         <Example
-          className="space-y-4"
-          code={`<Card size="sm">
-  <p className="text-sm">Small padding card</p>
-</Card>
-<Card size="md">
-  <p>Medium padding card</p>
-</Card>
-<Card size="lg">
-  <p>Large padding card</p>
-</Card>`}
+          className="flex flex-col gap-4"
+          code={`<Card size="sm">Small padding</Card>
+<Card size="lg">Large padding</Card>
+<Card radius="xl">…</Card>`}
         >
           <Card size="sm">
-            <p className="text-sm">Small padding card</p>
+            <p>Small padding</p>
           </Card>
           <Card size="md">
-            <p>Medium padding card</p>
+            <p>Medium padding</p>
           </Card>
           <Card size="lg">
-            <p>Large padding card</p>
+            <p>Large padding</p>
           </Card>
+          <div className="flex flex-wrap gap-4">
+            {(["none", "sm", "md", "lg", "xl"] as const).map((r) => (
+              <Card key={r} radius={r} className="flex h-20 w-24 items-center justify-center">
+                <span className="text-sm">{r}</span>
+              </Card>
+            ))}
+          </div>
         </Example>
       </Section>
 
@@ -151,68 +152,16 @@ const CardDocs = () => {
       </Section>
 
       <Section title="Interactive Cards">
-        <SubSection title="Hoverable">
-          <Example
-            code={`<Card hoverable className="max-w-sm p-4">
-  <h4 className="font-semibold mb-2">Hover me</h4>
-  <p className="text-sm text-gray-600">This card lifts on hover</p>
-</Card>`}
-          >
-            <Card hoverable className="max-w-sm p-4">
-              <h4 className="font-semibold mb-2">Hover me</h4>
-              <p className="text-sm text-ink-muted">This card lifts on hover</p>
-            </Card>
-          </Example>
-        </SubSection>
-
-        <SubSection title="Pressable">
-          <Example
-            code={`<Card pressable onClick={() => alert('Clicked!')}>
-  <h4>Click me</h4>
-  <p>This card is clickable</p>
-</Card>`}
-          >
-            <Card pressable onClick={() => alert("Card clicked!")} className="max-w-sm p-4">
-              <h4 className="font-semibold mb-2">Click me</h4>
-              <p className="text-sm text-ink-muted">This card is clickable</p>
-            </Card>
-          </Example>
-        </SubSection>
-      </Section>
-
-      <Section title="Radius">
         <Example
-          className="flex flex-wrap gap-4"
-          code={`<Card radius="none" className="w-32 h-24 flex items-center justify-center">
-  <span className="text-sm">none</span>
-</Card>
-<Card radius="sm" className="w-32 h-24 flex items-center justify-center">
-  <span className="text-sm">sm</span>
-</Card>
-<Card radius="md" className="w-32 h-24 flex items-center justify-center">
-  <span className="text-sm">md</span>
-</Card>
-<Card radius="lg" className="w-32 h-24 flex items-center justify-center">
-  <span className="text-sm">lg</span>
-</Card>
-<Card radius="xl" className="w-32 h-24 flex items-center justify-center">
-  <span className="text-sm">xl</span>
-</Card>`}
+          className="grid w-full gap-4 sm:grid-cols-2"
+          code={`<Card hoverable title="Hover me">This card lifts on hover</Card>
+<Card pressable onClick={open} title="Click me">This card is a button</Card>`}
         >
-          <Card radius="none" className="w-32 h-24 flex items-center justify-center">
-            <span className="text-sm">none</span>
+          <Card hoverable title="Hover me">
+            <p className="text-sm text-ink-muted">This card lifts on hover</p>
           </Card>
-          <Card radius="sm" className="w-32 h-24 flex items-center justify-center">
-            <span className="text-sm">sm</span>
-          </Card>
-          <Card radius="md" className="w-32 h-24 flex items-center justify-center">
-            <span className="text-sm">md</span>
-          </Card>
-          <Card radius="lg" className="w-32 h-24 flex items-center justify-center">
-            <span className="text-sm">lg</span>
-          </Card>
-          <Card radius="xl" className="w-32 h-24 flex items-center justify-center">
-            <span className="text-sm">xl</span>
+          <Card pressable onClick={() => alert("Card clicked!")} title="Click me">
+            <p className="text-sm text-ink-muted">This card is a button</p>
           </Card>
         </Example>
       </Section>
@@ -237,67 +186,7 @@ const CardDocs = () => {
       </Section>
 
       <Section title="API Reference">
-        <PropTable
-          of="Card"
-          props={[
-            {
-              name: "variant",
-              type: '"flat" | "faded" | "outlined" | "shadow" | "filled"',
-              default: '"flat"',
-              description: "The visual style of the card",
-            },
-            {
-              name: "size",
-              type: '"sm" | "md" | "lg"',
-              default: '"md"',
-              description: "Padding size of the card",
-            },
-            {
-              name: "radius",
-              type: '"none" | "sm" | "md" | "lg" | "xl"',
-              default: '"lg"',
-              description: "Border radius",
-            },
-            {
-              name: "shadow",
-              type: '"none" | "sm" | "md" | "lg" | "xl"',
-              default: '"sm"',
-              description: "Shadow size for shadow variant",
-            },
-            {
-              name: "hoverable",
-              type: "boolean",
-              default: "false",
-              description: "Adds hover animation",
-            },
-            {
-              name: "pressable",
-              type: "boolean",
-              default: "false",
-              description: "Makes card clickable",
-            },
-            {
-              name: "blurred",
-              type: "boolean",
-              default: "false",
-              description: "Adds backdrop blur",
-            },
-            { name: "header", type: "ReactNode", default: "-", description: "Header content" },
-            { name: "footer", type: "ReactNode", default: "-", description: "Footer content" },
-            {
-              name: "fullWidth",
-              type: "boolean",
-              default: "false",
-              description: "Makes card full width",
-            },
-            {
-              name: "onClick",
-              type: "() => void",
-              default: "-",
-              description: "Click handler for pressable cards",
-            },
-          ]}
-        />
+        <PropTable of="Card" />
       </Section>
     </div>
   );

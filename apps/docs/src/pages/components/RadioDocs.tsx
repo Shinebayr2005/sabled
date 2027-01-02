@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Radio, RadioGroup } from "sabled";
-import { Example, PropTable, Section, SubSection } from "../../components/DocComponents";
+import { Example, PropTable, Section } from "../../components/DocComponents";
 import { Tx } from "../../Tx";
 import { Playground } from "../../components/Playground";
 
@@ -74,88 +74,53 @@ const RadioDocs = () => {
         </Example>
       </Section>
 
-      <Section title="Colors">
+      <Section title="Colors and sizes">
         <Example
-          className="flex flex-wrap gap-x-8 gap-y-4"
-          code={`{["default", "primary", "secondary", "success", "warning", "danger"].map((color) => (
-  <RadioGroup key={color} aria-label={color} color={color} defaultValue="on">
-    <Radio value="on">{color}</Radio>
-  </RadioGroup>
-))}`}
+          className="flex flex-col gap-4"
+          code={`<RadioGroup color="success">…</RadioGroup>
+<Radio value="sm" size="sm">Small</Radio>`}
         >
-          {(["default", "primary", "secondary", "success", "warning", "danger"] as const).map(
-            (color) => (
-              <RadioGroup key={color} aria-label={color} color={color} defaultValue="on">
-                <Radio value="on" className="capitalize">
-                  {color}
-                </Radio>
-              </RadioGroup>
-            ),
-          )}
-        </Example>
-      </Section>
-
-      <Section title="Sizes">
-        <Example
-          className="space-y-4"
-          code={`<RadioGroup>
-  <Radio value="sm" size="sm">
-    Small
-  </Radio>
-  <Radio value="md" size="md">
-    Medium
-  </Radio>
-  <Radio value="lg" size="lg">
-    Large
-  </Radio>
-</RadioGroup>`}
-        >
-          <RadioGroup>
-            <Radio value="sm" size="sm">
-              Small
-            </Radio>
-            <Radio value="md" size="md">
-              Medium
-            </Radio>
-            <Radio value="lg" size="lg">
-              Large
-            </Radio>
+          <div className="flex flex-wrap gap-x-6 gap-y-3">
+            {(["default", "primary", "secondary", "success", "warning", "danger"] as const).map(
+              (color) => (
+                <RadioGroup
+                  key={color}
+                  aria-label={color}
+                  color={color}
+                  defaultValue="on"
+                  className="w-auto"
+                >
+                  <Radio value="on">{color}</Radio>
+                </RadioGroup>
+              ),
+            )}
+          </div>
+          <RadioGroup aria-label="Size" orientation="horizontal">
+            {(["sm", "md", "lg"] as const).map((s) => (
+              <Radio key={s} value={s} size={s}>
+                {s}
+              </Radio>
+            ))}
           </RadioGroup>
         </Example>
       </Section>
 
-      <Section title="Orientation">
-        <SubSection title="Horizontal">
-          <Example
-            code={`<RadioGroup orientation="horizontal" label="Select an option">
-  <Radio value="1">Option 1</Radio>
-  <Radio value="2">Option 2</Radio>
-  <Radio value="3">Option 3</Radio>
+      <Section title="Horizontal, and a disabled option">
+        <Example
+          code={`<RadioGroup orientation="horizontal" label="Delivery">
+  <Radio value="post">Post</Radio>
+  <Radio value="courier">Courier</Radio>
+  <Radio value="pickup" disabled>Pickup</Radio>
 </RadioGroup>`}
-          >
-            <RadioGroup orientation="horizontal" label="Select an option">
-              <Radio value="1">Option 1</Radio>
-              <Radio value="2">Option 2</Radio>
-              <Radio value="3">Option 3</Radio>
-            </RadioGroup>
-          </Example>
-        </SubSection>
-
-        <SubSection title="Vertical">
-          <Example
-            code={`<RadioGroup orientation="vertical" label="Select an option">
-  <Radio value="1">Option 1</Radio>
-  <Radio value="2">Option 2</Radio>
-  <Radio value="3">Option 3</Radio>
-</RadioGroup>`}
-          >
-            <RadioGroup orientation="vertical" label="Select an option">
-              <Radio value="1">Option 1</Radio>
-              <Radio value="2">Option 2</Radio>
-              <Radio value="3">Option 3</Radio>
-            </RadioGroup>
-          </Example>
-        </SubSection>
+        >
+          <RadioGroup orientation="horizontal" label="Delivery">
+            <Radio value="post">Post</Radio>
+            <Radio value="courier">Courier</Radio>
+            <Radio value="pickup" disabled>
+              Pickup
+            </Radio>
+          </RadioGroup>
+        </Example>
       </Section>
 
       <Section title="Controlled">
@@ -175,26 +140,6 @@ const RadioDocs = () => {
             <Radio value="react">React</Radio>
             <Radio value="vue">Vue</Radio>
             <Radio value="angular">Angular</Radio>
-          </RadioGroup>
-        </Example>
-      </Section>
-
-      <Section title="Disabled">
-        <Example
-          code={`<RadioGroup label="Disabled options">
-  <Radio value="1">Enabled option</Radio>
-  <Radio value="2" disabled>
-    Disabled option
-  </Radio>
-  <Radio value="3">Another enabled</Radio>
-</RadioGroup>`}
-        >
-          <RadioGroup label="Disabled options">
-            <Radio value="1">Enabled option</Radio>
-            <Radio value="2" disabled>
-              Disabled option
-            </Radio>
-            <Radio value="3">Another enabled</Radio>
           </RadioGroup>
         </Example>
       </Section>
@@ -219,58 +164,14 @@ const RadioDocs = () => {
       </Section>
 
       <Section title="RadioGroup API">
-        <PropTable
-          of="RadioGroup"
-          props={[
-            { name: "label", type: "string", default: "-", description: "Group label" },
-            { name: "value", type: "string", default: "-", description: "Controlled value" },
-            {
-              name: "defaultValue",
-              type: "string",
-              default: "-",
-              description: "Default selected value",
-            },
-            {
-              name: "onChange",
-              type: "(value: string) => void",
-              default: "-",
-              description: "Called when selection changes",
-            },
-            {
-              name: "orientation",
-              type: '"horizontal" | "vertical"',
-              default: '"vertical"',
-              description: "Layout direction",
-            },
-            {
-              name: "disabled",
-              type: "boolean",
-              default: "false",
-              description: "Disables all radios",
-            },
-          ]}
-        />
+        <PropTable of="RadioGroup" />
       </Section>
 
       <Section title="Radio API">
         <PropTable
           of="Radio"
           props={[
-            { name: "value", type: "string", default: "-", description: "The value of the radio" },
             { name: "children", type: "ReactNode", default: "-", description: "Label content" },
-            {
-              name: "color",
-              type: '"default" | "primary" | "secondary" | "success" | "warning" | "danger"',
-              default: '"primary"',
-              description: "The color scheme",
-            },
-            { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "The size" },
-            {
-              name: "disabled",
-              type: "boolean",
-              default: "false",
-              description: "Disables the radio",
-            },
           ]}
         />
       </Section>

@@ -88,13 +88,14 @@ const AlertDocs = () => (
     <Section title="Variants">
       <Example
         className="flex flex-col gap-3"
-        code={`<Alert variant="flat" color="warning" title="Flat" />
-<Alert variant="solid" color="warning" title="Solid" />
-<Alert variant="outlined" color="warning" title="Outlined" />`}
+        code={`<Alert variant="solid" color="warning" title="Your trial ends in 3 days" />
+<Alert variant="outlined" color="warning" title="Your trial ends in 3 days" />
+<Alert hideIcon title="Tip" description="Press / to search the docs." />`}
       >
-        <Alert variant="flat" color="warning" title="Your trial ends in 3 days" />
-        <Alert variant="solid" color="warning" title="Your trial ends in 3 days" />
-        <Alert variant="outlined" color="warning" title="Your trial ends in 3 days" />
+        {(["flat", "solid", "outlined"] as const).map((v) => (
+          <Alert key={v} variant={v} color="warning" title="Your trial ends in 3 days" />
+        ))}
+        <Alert hideIcon title="Tip" description="Press / to search the docs." />
       </Example>
     </Section>
 
@@ -153,21 +154,8 @@ const AlertDocs = () => (
       </Example>
     </Section>
 
-    <Section title="Without icon">
-      <Example code={`<Alert hideIcon title="Tip" description="Press / to search the docs." />`}>
-        <Alert hideIcon title="Tip" description="Press / to search the docs." />
-      </Example>
-    </Section>
-
     <Section title="API Reference">
-      <PropTable
-        of="Alert"
-        props={[
-          { name: "color", type: "", description: "Meaning of the alert, and its icon." },
-          { name: "variant", type: "", description: "Visual weight." },
-          { name: "radius", type: "", description: "Corner rounding." },
-        ]}
-      />
+      <PropTable of="Alert" />
     </Section>
   </div>
 );

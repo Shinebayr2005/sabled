@@ -64,28 +64,17 @@ const PaginationDocs = () => (
       </Example>
     </Section>
 
-    <Section title="Variants">
+    <Section title="Variants, colors and sizes">
       <Example
         className="flex flex-col gap-4"
-        code={`<Pagination total={10} variant="flat" />
-<Pagination total={10} variant="outlined" />
-<Pagination total={10} variant="light" />
-<Pagination total={10} compact variant="outlined" />`}
+        code={`<Pagination total={10} variant="outlined" />
+<Pagination total={10} variant="outlined" compact />
+<Pagination total={8} color="danger" size="lg" radius="full" />`}
       >
         <Pagination total={10} variant="flat" />
         <Pagination total={10} variant="outlined" />
         <Pagination total={10} variant="light" />
         <Pagination total={10} compact variant="outlined" />
-      </Example>
-    </Section>
-
-    <Section title="Colors and sizes">
-      <Example
-        className="flex flex-col gap-4"
-        code={`<Pagination total={8} color="secondary" size="sm" />
-<Pagination total={8} color="success" />
-<Pagination total={8} color="danger" size="lg" radius="full" />`}
-      >
         <Pagination total={8} color="secondary" size="sm" />
         <Pagination total={8} color="success" />
         <Pagination total={8} color="danger" size="lg" radius="full" />
@@ -156,15 +145,7 @@ const PaginationDocs = () => (
     </Section>
 
     <Section title="API Reference">
-      <PropTable
-        of="Pagination"
-        props={[
-          { name: "variant", type: "", description: "Style of the page buttons." },
-          { name: "color", type: "", description: "Color of the current page." },
-          { name: "size", type: "", description: "Button size." },
-          { name: "radius", type: "", description: "Corner rounding." },
-        ]}
-      />
+      <PropTable of="Pagination" />
     </Section>
   </div>
 );

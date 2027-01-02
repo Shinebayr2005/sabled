@@ -52,25 +52,7 @@ const ChipDocs = () => (
       </Example>
     </Section>
 
-    <Section title="Colors">
-      <Example
-        className="flex flex-wrap gap-2"
-        code={`<Chip color="default">Default</Chip>
-<Chip color="primary">Primary</Chip>
-<Chip color="secondary">Secondary</Chip>
-<Chip color="success">Success</Chip>
-<Chip color="warning">Warning</Chip>
-<Chip color="danger">Danger</Chip>`}
-      >
-        {colors.map((c) => (
-          <Chip key={c} color={c} className="capitalize">
-            {c}
-          </Chip>
-        ))}
-      </Example>
-    </Section>
-
-    <Section title="Variants">
+    <Section title="Variants, colors and sizes">
       <p className="leading-relaxed text-ink-muted">
         <Tx
           mn={
@@ -87,15 +69,15 @@ const ChipDocs = () => (
       <Example
         className="flex flex-col gap-3"
         code={`<Chip variant="solid" color="primary">Solid</Chip>
-<Chip variant="flat" color="primary">Flat</Chip>
-<Chip variant="outlined" color="primary">Outlined</Chip>
-<Chip variant="dot" color="success">Online</Chip>`}
+<Chip variant="dot" color="success">Online</Chip>
+<Chip size="sm">Small</Chip>
+<Chip radius="md">Medium corners</Chip>`}
       >
         {(["solid", "flat", "outlined"] as const).map((v) => (
           <div key={v} className="flex flex-wrap gap-2">
             {colors.map((c) => (
               <Chip key={c} variant={v} color={c} className="capitalize">
-                {v}
+                {c}
               </Chip>
             ))}
           </div>
@@ -112,19 +94,16 @@ const ChipDocs = () => (
           </Chip>
           <Chip variant="dot">Offline</Chip>
         </div>
-      </Example>
-    </Section>
-
-    <Section title="Sizes">
-      <Example
-        className="flex flex-wrap items-center gap-2"
-        code={`<Chip size="sm">Small</Chip>
-<Chip size="md">Medium</Chip>
-<Chip size="lg">Large</Chip>`}
-      >
-        <Chip size="sm">Small</Chip>
-        <Chip size="md">Medium</Chip>
-        <Chip size="lg">Large</Chip>
+        <div className="flex flex-wrap items-center gap-2">
+          <Chip size="sm">sm</Chip>
+          <Chip size="md">md</Chip>
+          <Chip size="lg">lg</Chip>
+          {(["none", "sm", "md", "lg"] as const).map((r) => (
+            <Chip key={r} radius={r} color="primary">
+              radius {r}
+            </Chip>
+          ))}
+        </div>
       </Example>
     </Section>
 
@@ -187,33 +166,8 @@ const ChipDocs = () => (
       </Example>
     </Section>
 
-    <Section title="Radius">
-      <Example
-        className="flex flex-wrap gap-2"
-        code={`<Chip radius="none">None</Chip>
-<Chip radius="sm">Small</Chip>
-<Chip radius="md">Medium</Chip>
-<Chip radius="lg">Large</Chip>
-<Chip radius="full">Full</Chip>`}
-      >
-        <Chip radius="none">None</Chip>
-        <Chip radius="sm">Small</Chip>
-        <Chip radius="md">Medium</Chip>
-        <Chip radius="lg">Large</Chip>
-        <Chip radius="full">Full</Chip>
-      </Example>
-    </Section>
-
     <Section title="API Reference">
-      <PropTable
-        of="Chip"
-        props={[
-          { name: "variant", type: "", description: "Visual weight. dot adds a status dot." },
-          { name: "color", type: "", description: "Color of the chip, or of the dot." },
-          { name: "size", type: "", description: "Height and text size." },
-          { name: "radius", type: "", description: "Corner rounding." },
-        ]}
-      />
+      <PropTable of="Chip" />
     </Section>
   </div>
 );

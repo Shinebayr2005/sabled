@@ -135,13 +135,7 @@ const SkeletonDocs = () => (
     </Section>
 
     <Section title="API Reference">
-      <PropTable
-        of="Skeleton"
-        props={[
-          { name: "animation", type: "", description: "Pulse, a moving shine, or none." },
-          { name: "radius", type: "", description: "Corner rounding." },
-        ]}
-      />
+      <PropTable of="Skeleton" />
     </Section>
   </div>
 );

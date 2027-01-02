@@ -61,14 +61,14 @@ test.describe("keyboard", () => {
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
     // danger confirms focus Cancel first
-    await expect(dialog.getByRole("button", { name: "Cancel" })).toBeFocused();
+    await expect(dialog.getByRole("button", { name: "Keep it" })).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
   });
 
   test("Tooltip shows on keyboard focus and is linked to its trigger", async ({ page }) => {
     await openDocs(page, "tooltip");
-    const trigger = page.getByRole("button", { name: "Danger", exact: true });
+    const trigger = page.getByRole("button", { name: "danger", exact: true });
     await trigger.focus();
     const tooltip = page.getByRole("tooltip");
     await expect(tooltip).toBeVisible();

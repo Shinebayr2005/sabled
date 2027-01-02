@@ -1,14 +1,26 @@
 import { Button, ButtonGroup } from "sabled";
 import { Playground } from "../../components/Playground";
-import {
-  CodeBlock,
-  DemoBox,
-  Example,
-  PropTable,
-  Section,
-  SubSection,
-} from "../../components/DocComponents";
+import { Example, PropTable, Section } from "../../components/DocComponents";
 import { Tx } from "../../Tx";
+
+const TRASH = "M5 7l1 12a2 2 0 002 2h8a2 2 0 002-2l1-12M10 11v6m4-6v6M9 7V4h6v3M4 7h16";
+const GEAR =
+  "M4 7h10m4 0h2M4 17h2m4 0h10M16 5a2 2 0 100 4 2 2 0 000-4zM8 15a2 2 0 100 4 2 2 0 000-4z";
+
+const Icon = ({ d }: { d: string }) => (
+  <svg
+    className="size-4"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+  >
+    <path d={d} />
+  </svg>
+);
 
 const ButtonDocs = () => {
   return (
@@ -52,47 +64,12 @@ const ButtonDocs = () => {
       </Section>
 
       <Section title="Variants">
-        <p className="text-ink-muted mb-4">
-          <Tx
-            mn={
-              <>
-                Variant бүр өнгө бүртэй ажиллана: default, primary, secondary, success, warning,
-                danger.
-              </>
-            }
-          >
-            Every variant works with every color: default, primary, secondary, success, warning and
-            danger.
-          </Tx>
+        <p className="mb-4 text-ink-muted">
+          <Tx mn={<>Variant бүр өнгө бүртэй ажиллана.</>}>Every variant works with every color.</Tx>
         </p>
-        {(
-          [
-            "solid",
-            "flat",
-            "outlined",
-            "ghost",
-            "shadow",
-            "faded",
-            "gradient",
-            "dashed",
-            "link",
-          ] as const
-        ).map((variant) => (
-          <SubSection key={variant} title={variant[0].toUpperCase() + variant.slice(1)}>
-            <DemoBox className="flex flex-wrap gap-3">
-              {(["default", "primary", "secondary", "success", "warning", "danger"] as const).map(
-                (color) => (
-                  <Button key={color} variant={variant} color={color}>
-                    {color[0].toUpperCase() + color.slice(1)}
-                  </Button>
-                ),
-              )}
-            </DemoBox>
-          </SubSection>
-        ))}
-        <div className="mt-4">
-          <CodeBlock
-            code={`<Button variant="solid" color="primary">Solid</Button>
+        <Example
+          className="flex flex-col gap-4"
+          code={`<Button variant="solid" color="primary">Solid</Button>
 <Button variant="flat" color="secondary">Flat</Button>
 <Button variant="outlined" color="success">Outlined</Button>
 <Button variant="ghost" color="warning">Ghost</Button>
@@ -101,228 +78,103 @@ const ButtonDocs = () => {
 <Button variant="gradient" color="primary">Gradient</Button>
 <Button variant="dashed">Dashed</Button>
 <Button variant="link" color="primary">Link</Button>`}
-          />
-        </div>
+        >
+          {(
+            [
+              "solid",
+              "flat",
+              "outlined",
+              "ghost",
+              "shadow",
+              "faded",
+              "gradient",
+              "dashed",
+              "link",
+            ] as const
+          ).map((variant) => (
+            <div key={variant} className="flex flex-wrap gap-3">
+              {(["default", "primary", "secondary", "success", "warning", "danger"] as const).map(
+                (color) => (
+                  <Button key={color} variant={variant} color={color} className="capitalize">
+                    {variant}
+                  </Button>
+                ),
+              )}
+            </div>
+          ))}
+        </Example>
       </Section>
 
-      <Section title="Sizes">
+      <Section title="Sizes and radius">
         <Example
-          className="flex flex-wrap items-center gap-4"
+          className="flex flex-col gap-4"
           code={`<Button size="sm">Small</Button>
-<Button size="md">Medium</Button>
-<Button size="lg">Large</Button>`}
+<Button size="lg">Large</Button>
+<Button radius="none">None</Button>
+<Button radius="full">Full</Button>`}
         >
-          <Button size="sm" color="primary">
-            Small
-          </Button>
-          <Button size="md" color="primary">
-            Medium
-          </Button>
-          <Button size="lg" color="primary">
-            Large
-          </Button>
+          <div className="flex flex-wrap items-center gap-3">
+            {(["sm", "md", "lg"] as const).map((s) => (
+              <Button key={s} size={s} color="primary">
+                {s}
+              </Button>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            {(["none", "sm", "md", "lg", "full"] as const).map((r) => (
+              <Button key={r} radius={r} variant="flat" color="primary">
+                {r}
+              </Button>
+            ))}
+          </div>
         </Example>
       </Section>
 
-      <Section title="Radius">
+      <Section title="States and full width">
         <Example
-          className="flex flex-wrap items-center gap-4"
-          code={`<Button radius="none" color="primary">
-  None
-</Button>
-<Button radius="sm" color="primary">
-  Small
-</Button>
-<Button radius="md" color="primary">
-  Medium
-</Button>
-<Button radius="lg" color="primary">
-  Large
-</Button>
-<Button radius="full" color="primary">
-  Full
-</Button>`}
+          className="flex flex-wrap gap-4"
+          code={`<Button disabled>Disabled</Button>
+<Button loading>Loading</Button>
+<Button fullWidth>Full width</Button>`}
         >
-          <Button radius="none" color="primary">
-            None
+          <Button disabled>Disabled</Button>
+          <Button disabled color="primary">
+            Disabled
           </Button>
-          <Button radius="sm" color="primary">
-            Small
+          <Button loading>Loading</Button>
+          <Button loading color="primary">
+            Loading
           </Button>
-          <Button radius="md" color="primary">
-            Medium
-          </Button>
-          <Button radius="lg" color="primary">
-            Large
-          </Button>
-          <Button radius="full" color="primary">
-            Full
+          <Button fullWidth color="primary">
+            Full width
           </Button>
         </Example>
-      </Section>
-
-      <Section title="States">
-        <SubSection title="Disabled">
-          <Example
-            className="flex flex-wrap gap-4"
-            code={`<Button disabled>Disabled</Button>
-<Button disabled color="primary">
-  Disabled Primary
-</Button>`}
-          >
-            <Button disabled>Disabled</Button>
-            <Button disabled color="primary">
-              Disabled Primary
-            </Button>
-          </Example>
-        </SubSection>
-
-        <SubSection title="Loading">
-          <Example
-            className="flex flex-wrap gap-4"
-            code={`<Button loading>Loading</Button>
-<Button loading color="primary">
-  Loading
-</Button>`}
-          >
-            <Button loading>Loading</Button>
-            <Button loading color="primary">
-              Loading
-            </Button>
-          </Example>
-        </SubSection>
       </Section>
 
       <Section title="With Icons">
         <Example
-          className="flex flex-wrap gap-4"
-          code={`<Button
-  color="primary"
-  startContent={
-    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={2}
-        d="M12 4v16m8-8H4"
-      />
-    </svg>
-  }
->
-  Add Item
-</Button>
-<Button
-  color="danger"
-  endContent={
-    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={2}
-        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-      />
-    </svg>
-  }
->
-  Delete
-</Button>`}
+          className="flex flex-wrap items-center gap-4"
+          code={`<Button color="primary" startContent={<PlusIcon />}>Add item</Button>
+<Button color="danger" endContent={<TrashIcon />}>Delete</Button>
+
+// without text: give the button a name
+<Button iconOnly aria-label="Settings" variant="flat"><GearIcon /></Button>
+<Button iconOnly aria-label="Saving" color="primary" loading><GearIcon /></Button>`}
         >
-          <Button
-            color="primary"
-            startContent={
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M12 4v16m8-8H4"
-                />
-              </svg>
-            }
-          >
-            Add Item
+          <Button color="primary" startContent={<Icon d="M12 4v16m8-8H4" />}>
+            Add item
           </Button>
-          <Button
-            color="danger"
-            endContent={
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                />
-              </svg>
-            }
-          >
+          <Button color="danger" endContent={<Icon d={TRASH} />}>
             Delete
           </Button>
-        </Example>
-      </Section>
-
-      <Section title="Full Width">
-        <Example
-          code={`<Button fullWidth color="primary">
-  Full Width Button
-</Button>`}
-        >
-          <Button fullWidth color="primary">
-            Full Width Button
-          </Button>
-        </Example>
-      </Section>
-
-      <Section title="Icon Only">
-        <Example
-          className="flex flex-wrap items-center gap-4"
-          code={`<Button iconOnly aria-label="Settings" variant="flat">
-  <GearIcon />
-</Button>
-<Button iconOnly aria-label="Saving" color="primary" loading>
-  <GearIcon />
-</Button>`}
-        >
           <Button iconOnly aria-label="Settings" variant="flat">
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="3" />
-              <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
-            </svg>
+            <Icon d={GEAR} />
           </Button>
           <Button iconOnly aria-label="Settings" color="primary" radius="full">
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="3" />
-              <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
-            </svg>
+            <Icon d={GEAR} />
           </Button>
           <Button iconOnly aria-label="Saving" color="primary" loading>
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="3" />
-              <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
-            </svg>
+            <Icon d={GEAR} />
           </Button>
         </Example>
       </Section>
@@ -406,71 +258,7 @@ const ButtonDocs = () => {
       </Section>
 
       <Section title="API Reference">
-        <PropTable
-          of="Button"
-          props={[
-            {
-              name: "variant",
-              type: '"solid" | "flat" | "faded" | "shadow" | "outlined" | "ghost"',
-              default: '"solid"',
-              description: "The visual style of the button",
-            },
-            {
-              name: "color",
-              type: '"default" | "primary" | "secondary" | "success" | "warning" | "danger"',
-              default: '"default"',
-              description: "The color scheme of the button",
-            },
-            {
-              name: "size",
-              type: '"sm" | "md" | "lg"',
-              default: '"md"',
-              description: "The size of the button",
-            },
-            {
-              name: "radius",
-              type: '"none" | "sm" | "md" | "lg" | "full"',
-              default: '"md"',
-              description: "The border radius of the button",
-            },
-            {
-              name: "disabled",
-              type: "boolean",
-              default: "false",
-              description: "Whether the button is disabled",
-            },
-            {
-              name: "loading",
-              type: "boolean",
-              default: "false",
-              description: "Shows a loading spinner",
-            },
-            {
-              name: "fullWidth",
-              type: "boolean",
-              default: "false",
-              description: "Makes the button full width",
-            },
-            {
-              name: "startContent",
-              type: "ReactNode",
-              default: "-",
-              description: "Content to display before the button text",
-            },
-            {
-              name: "endContent",
-              type: "ReactNode",
-              default: "-",
-              description: "Content to display after the button text",
-            },
-            {
-              name: "onClick",
-              type: "(event: MouseEvent) => void",
-              default: "-",
-              description: "Click event handler",
-            },
-          ]}
-        />
+        <PropTable of="Button" />
         <PropTable of="ButtonGroup" />
       </Section>
     </div>

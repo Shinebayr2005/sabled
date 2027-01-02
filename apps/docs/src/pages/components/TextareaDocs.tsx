@@ -1,6 +1,6 @@
 import { Textarea } from "sabled";
 import { Playground } from "../../components/Playground";
-import { Example, PropTable, Section, SubSection } from "../../components/DocComponents";
+import { Example, PropTable, Section } from "../../components/DocComponents";
 
 const TextareaDocs = () => {
   return (
@@ -38,83 +38,37 @@ const TextareaDocs = () => {
         </Example>
       </Section>
 
-      <Section title="Variants">
+      <Section title="Variants and sizes">
         <Example
-          className="space-y-4 max-w-md"
-          code={`<Textarea variant="filled" label="Filled" placeholder="Filled variant" />
-<Textarea variant="outlined" label="Outlined" placeholder="Outlined variant" />
-<Textarea variant="faded" label="Faded" placeholder="Faded variant" />
-<Textarea variant="underlined" label="Underlined" placeholder="Underlined variant" />
-<Textarea variant="borderless" label="Borderless" placeholder="Borderless variant" />`}
+          className="grid w-full items-start gap-4 sm:grid-cols-2"
+          code={`<Textarea variant="outlined" label="Message" />
+<Textarea size="sm" label="Message" />
+<Textarea rows={6} label="Message" />`}
         >
-          <Textarea variant="filled" label="Filled" placeholder="Filled variant" />
-          <Textarea variant="outlined" label="Outlined" placeholder="Outlined variant" />
-          <Textarea variant="faded" label="Faded" placeholder="Faded variant" />
-          <Textarea variant="underlined" label="Underlined" placeholder="Underlined variant" />
-          <Textarea variant="borderless" label="Borderless" placeholder="Borderless variant" />
-        </Example>
-      </Section>
-
-      <Section title="Sizes">
-        <Example
-          className="space-y-4 max-w-md"
-          code={`<Textarea size="sm" label="Small" placeholder="Small textarea" />
-<Textarea size="md" label="Medium" placeholder="Medium textarea" />
-<Textarea size="lg" label="Large" placeholder="Large textarea" />`}
-        >
-          <Textarea size="sm" label="Small" placeholder="Small textarea" />
-          <Textarea size="md" label="Medium" placeholder="Medium textarea" />
-          <Textarea size="lg" label="Large" placeholder="Large textarea" />
+          {(["filled", "outlined", "faded", "underlined", "borderless"] as const).map((v) => (
+            <Textarea key={v} variant={v} label={v} placeholder="Write something…" />
+          ))}
+          <Textarea size="sm" label="sm" placeholder="Write something…" />
+          <Textarea size="lg" label="lg" placeholder="Write something…" />
+          <Textarea rows={6} label="6 rows" placeholder="Write something…" />
         </Example>
       </Section>
 
       <Section title="States">
-        <SubSection title="Required">
-          <Example
-            className="max-w-md"
-            code={`<Textarea label="Bio" required placeholder="Tell us about yourself" />`}
-          >
-            <Textarea label="Bio" required placeholder="Tell us about yourself" />
-          </Example>
-        </SubSection>
-
-        <SubSection title="Disabled">
-          <Example
-            className="max-w-md"
-            code={`<Textarea label="Disabled" disabled placeholder="Cannot edit" />`}
-          >
-            <Textarea label="Disabled" disabled placeholder="Cannot edit" />
-          </Example>
-        </SubSection>
-
-        <SubSection title="Invalid">
-          <Example
-            className="max-w-md"
-            code={`<Textarea
-  label="Comment"
-  invalid
-  errorMessage="Comment must be at least 10 characters"
-  placeholder="Enter your comment"
-/>`}
-          >
-            <Textarea
-              label="Comment"
-              invalid
-              errorMessage="Comment must be at least 10 characters"
-              placeholder="Enter your comment"
-            />
-          </Example>
-        </SubSection>
-      </Section>
-
-      <Section title="Rows">
         <Example
-          className="space-y-4 max-w-md"
-          code={`<Textarea rows={3} placeholder="3 rows" />
-<Textarea rows={6} placeholder="6 rows" />`}
+          className="grid w-full items-start gap-4 sm:grid-cols-2"
+          code={`<Textarea label="Bio" required />
+<Textarea label="Comment" invalid errorMessage="Comment must be at least 10 characters" />
+<Textarea label="Disabled" disabled />`}
         >
-          <Textarea label="3 Rows" rows={3} placeholder="3 rows textarea" />
-          <Textarea label="6 Rows" rows={6} placeholder="6 rows textarea" />
+          <Textarea label="Bio" required placeholder="Tell us about yourself" />
+          <Textarea
+            label="Comment"
+            invalid
+            errorMessage="Comment must be at least 10 characters"
+            placeholder="Enter your comment"
+          />
+          <Textarea label="Disabled" disabled placeholder="Cannot edit" />
         </Example>
       </Section>
 
@@ -122,57 +76,7 @@ const TextareaDocs = () => {
         <PropTable
           of="Textarea"
           props={[
-            {
-              name: "variant",
-              type: '"filled" | "faded" | "outlined" | "underlined"',
-              default: '"filled"',
-              description: "The visual style",
-            },
-            {
-              name: "color",
-              type: '"default" | "primary" | "secondary" | "success" | "warning" | "danger"',
-              default: '"default"',
-              description: "The color scheme",
-            },
-            {
-              name: "size",
-              type: '"sm" | "md" | "lg"',
-              default: '"md"',
-              description: "The size of the textarea",
-            },
-            { name: "label", type: "string", default: "-", description: "The label text" },
-            { name: "description", type: "string", default: "-", description: "Helper text below" },
-            {
-              name: "errorMessage",
-              type: "string",
-              default: "-",
-              description: "Error message to display",
-            },
-            {
-              name: "invalid",
-              type: "boolean",
-              default: "false",
-              description: "Shows error state",
-            },
-            {
-              name: "required",
-              type: "boolean",
-              default: "false",
-              description: "Marks as required",
-            },
-            {
-              name: "disabled",
-              type: "boolean",
-              default: "false",
-              description: "Disables the textarea",
-            },
             { name: "rows", type: "number", default: "3", description: "Number of visible rows" },
-            {
-              name: "maxLength",
-              type: "number",
-              default: "-",
-              description: "Maximum character limit",
-            },
           ]}
         />
       </Section>

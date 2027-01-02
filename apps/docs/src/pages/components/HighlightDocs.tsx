@@ -51,7 +51,7 @@ const HighlightDocs = () => {
           )}
         </Example>
       </Section>
-      <Section title="Several terms and colours">
+      <Section title="Several terms and colors">
         <Example
           code={`<Highlight highlight={["react", "tailwind"]} color="primary">…</Highlight>`}
         >

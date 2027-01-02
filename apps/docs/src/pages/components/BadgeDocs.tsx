@@ -44,148 +44,58 @@ const BadgeDocs = () => {
         </Example>
       </Section>
 
-      <Section title="Colors">
+      <Section title="Variants, colors and sizes">
         <Example
-          className="flex flex-wrap gap-6"
-          code={`<Badge content="1" color="default">
-  <div className="w-10 h-10 bg-gray-200 rounded-lg" />
-</Badge>
-<Badge content="2" color="primary">
-  <div className="w-10 h-10 bg-gray-200 rounded-lg" />
-</Badge>
-<Badge content="3" color="secondary">
-  <div className="w-10 h-10 bg-gray-200 rounded-lg" />
-</Badge>
-<Badge content="4" color="success">
-  <div className="w-10 h-10 bg-gray-200 rounded-lg" />
-</Badge>
-<Badge content="5" color="warning">
-  <div className="w-10 h-10 bg-gray-200 rounded-lg" />
-</Badge>
-<Badge content="6" color="danger">
-  <div className="w-10 h-10 bg-gray-200 rounded-lg" />
-</Badge>`}
+          className="flex flex-col gap-6"
+          code={`<Badge content="5" variant="flat" color="primary">…</Badge>
+<Badge content="5" color="success">…</Badge>
+<Badge content="5" size="lg">…</Badge>`}
         >
-          <Badge content="1" color="default">
-            <div className="w-10 h-10 bg-line rounded-lg" />
-          </Badge>
-          <Badge content="2" color="primary">
-            <div className="w-10 h-10 bg-line rounded-lg" />
-          </Badge>
-          <Badge content="3" color="secondary">
-            <div className="w-10 h-10 bg-line rounded-lg" />
-          </Badge>
-          <Badge content="4" color="success">
-            <div className="w-10 h-10 bg-line rounded-lg" />
-          </Badge>
-          <Badge content="5" color="warning">
-            <div className="w-10 h-10 bg-line rounded-lg" />
-          </Badge>
-          <Badge content="6" color="danger">
-            <div className="w-10 h-10 bg-line rounded-lg" />
-          </Badge>
-        </Example>
-      </Section>
-
-      <Section title="Variants">
-        <Example
-          className="flex flex-wrap gap-6"
-          code={`<Badge content="solid" variant="solid" color="primary">
-  <div className="w-10 h-10 bg-gray-200 rounded-lg" />
-</Badge>
-<Badge content="flat" variant="flat" color="primary">
-  <div className="w-10 h-10 bg-gray-200 rounded-lg" />
-</Badge>
-<Badge content="faded" variant="faded" color="primary">
-  <div className="w-10 h-10 bg-gray-200 rounded-lg" />
-</Badge>
-<Badge content="shadow" variant="shadow" color="primary">
-  <div className="w-10 h-10 bg-gray-200 rounded-lg" />
-</Badge>`}
-        >
-          <Badge content="solid" variant="solid" color="primary">
-            <div className="w-10 h-10 bg-line rounded-lg" />
-          </Badge>
-          <Badge content="flat" variant="flat" color="primary">
-            <div className="w-10 h-10 bg-line rounded-lg" />
-          </Badge>
-          <Badge content="faded" variant="faded" color="primary">
-            <div className="w-10 h-10 bg-line rounded-lg" />
-          </Badge>
-          <Badge content="shadow" variant="shadow" color="primary">
-            <div className="w-10 h-10 bg-line rounded-lg" />
-          </Badge>
-        </Example>
-      </Section>
-
-      <Section title="Sizes">
-        <Example
-          className="flex flex-wrap gap-6 items-center"
-          code={`<Badge content="sm" size="sm" color="primary">
-  <div className="w-10 h-10 bg-gray-200 rounded-lg" />
-</Badge>
-<Badge content="md" size="md" color="primary">
-  <div className="w-10 h-10 bg-gray-200 rounded-lg" />
-</Badge>
-<Badge content="lg" size="lg" color="primary">
-  <div className="w-10 h-10 bg-gray-200 rounded-lg" />
-</Badge>`}
-        >
-          <Badge content="sm" size="sm" color="primary">
-            <div className="w-10 h-10 bg-line rounded-lg" />
-          </Badge>
-          <Badge content="md" size="md" color="primary">
-            <div className="w-10 h-10 bg-line rounded-lg" />
-          </Badge>
-          <Badge content="lg" size="lg" color="primary">
-            <div className="w-10 h-10 bg-line rounded-lg" />
-          </Badge>
+          <div className="flex flex-wrap gap-6">
+            {(["solid", "flat", "faded", "shadow"] as const).map((v) => (
+              <Badge key={v} content={v} variant={v} color="primary">
+                <div className="w-10 h-10 bg-line rounded-lg" />
+              </Badge>
+            ))}
+          </div>
+          <div className="flex flex-wrap gap-6">
+            {(["default", "primary", "secondary", "success", "warning", "danger"] as const).map(
+              (c, i) => (
+                <Badge key={c} content={i + 1} color={c}>
+                  <div className="w-10 h-10 bg-line rounded-lg" />
+                </Badge>
+              ),
+            )}
+          </div>
+          <div className="flex flex-wrap gap-6">
+            {(["sm", "md", "lg"] as const).map((s) => (
+              <Badge key={s} content={s} size={s} color="primary">
+                <div className="w-10 h-10 bg-line rounded-lg" />
+              </Badge>
+            ))}
+          </div>
         </Example>
       </Section>
 
       <Section title="Placements">
         <Example
           className="flex flex-wrap gap-8"
-          code={`<Badge content="1" placement="top-right">...</Badge>
-<Badge content="1" placement="top-left">...</Badge>
-<Badge content="1" placement="bottom-right">...</Badge>
-<Badge content="1" placement="bottom-left">...</Badge>`}
-        >
-          <Badge content="TR" placement="top-right" color="primary">
-            <div className="w-12 h-12 bg-line rounded-lg" />
-          </Badge>
-          <Badge content="TL" placement="top-left" color="primary">
-            <div className="w-12 h-12 bg-line rounded-lg" />
-          </Badge>
-          <Badge content="BR" placement="bottom-right" color="primary">
-            <div className="w-12 h-12 bg-line rounded-lg" />
-          </Badge>
-          <Badge content="BL" placement="bottom-left" color="primary">
-            <div className="w-12 h-12 bg-line rounded-lg" />
-          </Badge>
-        </Example>
-      </Section>
+          code={`<Badge content="3" placement="top-left"><Avatar name="John Doe" /></Badge>
 
-      <Section title="With Avatar">
-        <Example
-          className="flex flex-wrap gap-6"
-          code={`<Badge content="3" color="danger">
-  <Avatar name="John Doe" />
-</Badge>
-
-// Online status dot
-<Badge content="" color="success">
-  <Avatar name="Jane Smith" />
-</Badge>`}
+// status dot
+<Badge content="" color="success" placement="bottom-right"><Avatar name="Jane Smith" /></Badge>`}
         >
-          <Badge content="3" color="danger">
+          <Badge content="3" color="danger" placement="top-right">
             <Avatar name="John Doe" />
           </Badge>
-          <Badge content="" color="success">
+          <Badge content="3" color="danger" placement="top-left">
+            <Avatar name="Bob Wilson" />
+          </Badge>
+          <Badge content="" color="success" placement="bottom-right">
             <Avatar name="Jane Smith" />
           </Badge>
-          <Badge content="99+" color="primary">
-            <Avatar name="Bob Wilson" />
+          <Badge content="" color="success" placement="bottom-left">
+            <Avatar name="Ada Lovelace" />
           </Badge>
         </Example>
       </Section>
@@ -243,58 +153,10 @@ const BadgeDocs = () => {
           of="Badge"
           props={[
             {
-              name: "content",
-              type: "ReactNode",
-              default: "-",
-              description: "Badge content (empty for dot)",
-            },
-            {
               name: "children",
               type: "ReactNode",
               default: "-",
               description: "Element to attach badge to",
-            },
-            {
-              name: "color",
-              type: '"default" | "primary" | "secondary" | "success" | "warning" | "danger"',
-              default: '"default"',
-              description: "Badge color",
-            },
-            {
-              name: "variant",
-              type: '"solid" | "flat" | "faded" | "shadow"',
-              default: '"solid"',
-              description: "Visual variant",
-            },
-            {
-              name: "size",
-              type: '"sm" | "md" | "lg"',
-              default: '"md"',
-              description: "Badge size",
-            },
-            {
-              name: "placement",
-              type: '"top-right" | "top-left" | "bottom-right" | "bottom-left"',
-              default: '"top-right"',
-              description: "Position relative to children",
-            },
-            {
-              name: "radius",
-              type: '"none" | "sm" | "md" | "lg" | "full"',
-              default: '"full"',
-              description: "Border radius",
-            },
-            {
-              name: "invisible",
-              type: "boolean",
-              default: "false",
-              description: "Hide the badge",
-            },
-            {
-              name: "showOutline",
-              type: "boolean",
-              default: "false",
-              description: "Show white outline ring border",
             },
           ]}
         />

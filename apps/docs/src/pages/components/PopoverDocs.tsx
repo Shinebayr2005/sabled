@@ -189,10 +189,7 @@ const PopoverDocs = () => (
     </Section>
 
     <Section title="API Reference">
-      <PropTable
-        of="Popover"
-        props={[{ name: "radius", type: "", description: "Corner rounding." }]}
-      />
+      <PropTable of="Popover" />
     </Section>
   </div>
 );

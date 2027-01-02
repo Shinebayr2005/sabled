@@ -53,7 +53,7 @@ const BarListDocs = () => (
         </div>
       </Example>
     </Section>
-    <Section title="Variants and colours">
+    <Section title="Variants and colors">
       <p className="mb-4 text-sm text-ink-muted">
         <Tx
           mn={

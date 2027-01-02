@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button, Chip, Select } from "sabled";
-import { Example, PropTable, Section, SubSection } from "../../components/DocComponents";
+import { Example, PropTable, Section } from "../../components/DocComponents";
 import { Playground } from "../../components/Playground";
 import { Tx } from "../../Tx";
 
@@ -183,130 +183,44 @@ const SelectDocs = () => {
         </Example>
       </Section>
 
-      <Section title="Variants">
+      <Section title="Variants, colors and sizes">
         <Example
-          className="space-y-4 max-w-md"
-          code={`<Select
-  options={options}
-  variant="outlined"
-  label="Outlined"
-  placeholder="Outlined variant"
-/>
-<Select options={options} variant="filled" label="Filled" placeholder="Filled variant" />
-<Select options={options} variant="faded" label="Faded" placeholder="Faded variant" />
-<Select
-  options={options}
-  variant="underlined"
-  label="Underlined"
-  placeholder="Underlined variant"
-/>
-<Select options={options} variant="borderless" label="Borderless" placeholder="Borderless variant" />`}
+          className="grid w-full gap-4 sm:grid-cols-2"
+          code={`<Select variant="outlined" label="Framework" options={options} />
+<Select color="success" label="Framework" options={options} />
+<Select size="sm" label="Framework" options={options} />`}
         >
-          <Select
-            options={options}
-            variant="outlined"
-            label="Outlined"
-            placeholder="Outlined variant"
-          />
-          <Select options={options} variant="filled" label="Filled" placeholder="Filled variant" />
-          <Select options={options} variant="faded" label="Faded" placeholder="Faded variant" />
-          <Select
-            options={options}
-            variant="underlined"
-            label="Underlined"
-            placeholder="Underlined variant"
-          />
-          <Select
-            options={options}
-            variant="borderless"
-            label="Borderless"
-            placeholder="Borderless variant"
-          />
+          {(["outlined", "filled", "faded", "underlined", "borderless"] as const).map((v) => (
+            <Select key={v} options={options} variant={v} label={v} placeholder="Choose one" />
+          ))}
+          {(["primary", "success", "danger"] as const).map((c) => (
+            <Select key={c} options={options} color={c} label={c} placeholder="Choose one" />
+          ))}
+          <Select options={options} size="sm" label="sm" placeholder="Choose one" />
+          <Select options={options} size="lg" label="lg" placeholder="Choose one" />
         </Example>
       </Section>
 
-      <Section title="Colors">
+      <Section title="Search, clear and choose several">
         <Example
-          className="space-y-4 max-w-md"
-          code={`<Select options={options} color="default" label="Default" placeholder="Default color" />
-<Select options={options} color="primary" label="Primary" placeholder="Primary color" />
-<Select options={options} color="success" label="Success" placeholder="Success color" />
-<Select options={options} color="danger" label="Danger" placeholder="Danger color" />`}
+          className="grid w-full gap-4 sm:grid-cols-2"
+          code={`<Select options={options} label="Searchable" searchable />
+<Select options={options} label="Clearable" clearable />
+<Select options={options} label="Multiple" multiple />
+
+// each option may have a description
+const options = [{ value: "vue", label: "Vue", description: "Progressive" }];
+<Select options={options} label="With descriptions" />`}
         >
-          <Select options={options} color="default" label="Default" placeholder="Default color" />
-          <Select options={options} color="primary" label="Primary" placeholder="Primary color" />
-          <Select options={options} color="success" label="Success" placeholder="Success color" />
-          <Select options={options} color="danger" label="Danger" placeholder="Danger color" />
+          <Select options={options} label="Searchable" searchable placeholder="Type to search..." />
+          <Select options={options} label="Clearable" clearable defaultValue="react" />
+          <Select options={options} label="Multiple" multiple placeholder="Select multiple..." />
+          <Select
+            options={optionsWithDesc}
+            label="With descriptions"
+            placeholder="Select a framework"
+          />
         </Example>
-      </Section>
-
-      <Section title="Sizes">
-        <Example
-          className="space-y-4 max-w-md"
-          code={`<Select options={options} size="sm" label="Small" placeholder="Small size" />
-<Select options={options} size="md" label="Medium" placeholder="Medium size" />
-<Select options={options} size="lg" label="Large" placeholder="Large size" />`}
-        >
-          <Select options={options} size="sm" label="Small" placeholder="Small size" />
-          <Select options={options} size="md" label="Medium" placeholder="Medium size" />
-          <Select options={options} size="lg" label="Large" placeholder="Large size" />
-        </Example>
-      </Section>
-
-      <Section title="Features">
-        <SubSection title="Searchable">
-          <Example
-            className="max-w-md"
-            code={`<Select options={options} searchable placeholder="Type to search..." />`}
-          >
-            <Select
-              options={options}
-              label="Searchable Select"
-              searchable
-              placeholder="Type to search..."
-            />
-          </Example>
-        </SubSection>
-
-        <SubSection title="Clearable">
-          <Example
-            className="max-w-md"
-            code={`<Select options={options} label="Clearable Select" clearable defaultValue="react" />`}
-          >
-            <Select options={options} label="Clearable Select" clearable defaultValue="react" />
-          </Example>
-        </SubSection>
-
-        <SubSection title="Multiple Selection">
-          <Example
-            className="max-w-md"
-            code={`<Select options={options} multiple placeholder="Select multiple..." />`}
-          >
-            <Select
-              options={options}
-              label="Multiple Select"
-              multiple
-              placeholder="Select multiple frameworks"
-            />
-          </Example>
-        </SubSection>
-
-        <SubSection title="With Descriptions">
-          <Example
-            className="max-w-md"
-            code={`<Select
-  options={optionsWithDesc}
-  label="With Descriptions"
-  placeholder="Select a framework"
-/>`}
-          >
-            <Select
-              options={optionsWithDesc}
-              label="With Descriptions"
-              placeholder="Select a framework"
-            />
-          </Example>
-        </SubSection>
       </Section>
 
       <Section title="Chosen values">
@@ -419,137 +333,26 @@ const SelectDocs = () => {
       </Section>
 
       <Section title="States">
-        <SubSection title="Disabled">
-          <Example
-            className="max-w-md"
-            code={`<Select options={options} label="Disabled" disabled placeholder="Cannot select" />`}
-          >
-            <Select options={options} label="Disabled" disabled placeholder="Cannot select" />
-          </Example>
-        </SubSection>
-
-        <SubSection title="Error">
-          <Example
-            className="max-w-md"
-            code={`<Select
-  options={options}
-  label="Framework"
-  invalid
-  errorMessage="Please select a framework"
-  placeholder="Select a framework"
-/>`}
-          >
-            <Select
-              options={options}
-              label="Framework"
-              invalid
-              errorMessage="Please select a framework"
-              placeholder="Select a framework"
-            />
-          </Example>
-        </SubSection>
-
-        <SubSection title="Loading">
-          <Example
-            className="max-w-md"
-            code={`<Select options={options} label="Loading" loading placeholder="Loading options..." />`}
-          >
-            <Select options={options} label="Loading" loading placeholder="Loading options..." />
-          </Example>
-        </SubSection>
+        <Example
+          className="grid w-full items-start gap-4 sm:grid-cols-2"
+          code={`<Select options={options} label="Framework" invalid errorMessage="Please select a framework" />
+<Select options={options} label="Disabled" disabled />
+<Select options={options} label="Loading" loading />`}
+        >
+          <Select
+            options={options}
+            label="Framework"
+            invalid
+            errorMessage="Please select a framework"
+            placeholder="Select a framework"
+          />
+          <Select options={options} label="Disabled" disabled placeholder="Cannot select" />
+          <Select options={options} label="Loading" loading placeholder="Loading options..." />
+        </Example>
       </Section>
 
       <Section title="API Reference">
-        <PropTable
-          of="Select"
-          props={[
-            {
-              name: "options",
-              type: "SelectOption[]",
-              default: "[]",
-              description: "Array of options to display",
-            },
-            {
-              name: "value",
-              type: "string | number | array",
-              default: "-",
-              description: "Controlled value",
-            },
-            {
-              name: "defaultValue",
-              type: "string | number | array",
-              default: "-",
-              description: "Default value",
-            },
-            {
-              name: "onChange",
-              type: "(value) => void",
-              default: "-",
-              description: "Called when selection changes",
-            },
-            {
-              name: "variant",
-              type: '"outlined" | "filled" | "underlined" | "borderless"',
-              default: '"outlined"',
-              description: "Visual style",
-            },
-            {
-              name: "color",
-              type: '"default" | "primary" | "secondary" | "success" | "warning" | "danger"',
-              default: '"default"',
-              description: "Color scheme",
-            },
-            {
-              name: "size",
-              type: '"sm" | "md" | "lg"',
-              default: '"md"',
-              description: "Size of the select",
-            },
-            { name: "label", type: "string", default: "-", description: "Label text" },
-            {
-              name: "placeholder",
-              type: "string",
-              default: '"Select..."',
-              description: "Placeholder text",
-            },
-            {
-              name: "searchable",
-              type: "boolean",
-              default: "false",
-              description: "Enable search functionality",
-            },
-            {
-              name: "clearable",
-              type: "boolean",
-              default: "false",
-              description: "Show clear button",
-            },
-            {
-              name: "multiple",
-              type: "boolean",
-              default: "false",
-              description: "Allow multiple selections",
-            },
-            {
-              name: "disabled",
-              type: "boolean",
-              default: "false",
-              description: "Disable the select",
-            },
-            {
-              name: "invalid",
-              type: "boolean",
-              default: "false",
-              description: "Show the invalid state",
-            },
-            {
-              name: "loading",
-              type: "boolean",
-              default: "false",
-              description: "Show loading state",
-            },
-          ]}
-        />
+        <PropTable of="Select" />
       </Section>
     </div>
   );

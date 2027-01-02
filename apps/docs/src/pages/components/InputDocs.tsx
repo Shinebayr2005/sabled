@@ -1,6 +1,6 @@
 import { Input } from "sabled";
 import { Playground } from "../../components/Playground";
-import { Example, PropTable, Section, SubSection } from "../../components/DocComponents";
+import { Example, PropTable, Section } from "../../components/DocComponents";
 
 const InputDocs = () => {
   return (
@@ -51,100 +51,42 @@ const InputDocs = () => {
         </Example>
       </Section>
 
-      <Section title="Variants">
+      <Section title="Variants, colors and sizes">
         <Example
-          className="space-y-4 max-w-md"
-          code={`<Input variant="filled" label="Filled" />
-<Input variant="outlined" label="Outlined" />
-<Input variant="faded" label="Faded" />
-<Input variant="underlined" label="Underlined" />
-<Input variant="borderless" label="Borderless" />`}
+          className="grid w-full gap-4 sm:grid-cols-2"
+          code={`<Input variant="outlined" label="Name" />
+<Input color="success" label="Name" />
+<Input size="sm" label="Name" />`}
         >
-          <Input variant="filled" label="Filled" placeholder="Filled variant" />
-          <Input variant="outlined" label="Outlined" placeholder="Outlined variant" />
-          <Input variant="faded" label="Faded" placeholder="Faded variant" />
-          <Input variant="underlined" label="Underlined" placeholder="Underlined variant" />
-          <Input variant="borderless" label="Borderless" placeholder="Borderless variant" />
-        </Example>
-      </Section>
-
-      <Section title="Colors">
-        <Example
-          className="space-y-4 max-w-md"
-          code={`<Input color="primary" label="Primary" />
-<Input color="secondary" label="Secondary" />
-<Input color="success" label="Success" />
-<Input color="warning" label="Warning" />
-<Input color="danger" label="Danger" />`}
-        >
-          <Input color="default" label="Default" placeholder="Default color" />
-          <Input color="primary" label="Primary" placeholder="Primary color" />
-          <Input color="secondary" label="Secondary" placeholder="Secondary color" />
-          <Input color="success" label="Success" placeholder="Success color" />
-          <Input color="warning" label="Warning" placeholder="Warning color" />
-          <Input color="danger" label="Danger" placeholder="Danger color" />
-        </Example>
-      </Section>
-
-      <Section title="Sizes">
-        <Example
-          className="space-y-4 max-w-md"
-          code={`<Input size="sm" label="Small" placeholder="Small size" />
-<Input size="md" label="Medium" placeholder="Medium size" />
-<Input size="lg" label="Large" placeholder="Large size" />`}
-        >
-          <Input size="sm" label="Small" placeholder="Small size" />
-          <Input size="md" label="Medium" placeholder="Medium size" />
-          <Input size="lg" label="Large" placeholder="Large size" />
+          {(["filled", "outlined", "faded", "underlined", "borderless"] as const).map((v) => (
+            <Input key={v} variant={v} label={v} placeholder="Ada Lovelace" />
+          ))}
+          {(["primary", "secondary", "success", "warning", "danger"] as const).map((c) => (
+            <Input key={c} color={c} label={c} placeholder="Ada Lovelace" />
+          ))}
+          <Input size="sm" label="sm" placeholder="Ada Lovelace" />
+          <Input size="lg" label="lg" placeholder="Ada Lovelace" />
         </Example>
       </Section>
 
       <Section title="States">
-        <SubSection title="Required">
-          <Example
-            className="max-w-md"
-            code={`<Input label="Required Field" required placeholder="This field is required" />`}
-          >
-            <Input label="Required Field" required placeholder="This field is required" />
-          </Example>
-        </SubSection>
-
-        <SubSection title="Disabled">
-          <Example
-            className="max-w-md"
-            code={`<Input label="Disabled" disabled placeholder="This input is disabled" />`}
-          >
-            <Input label="Disabled" disabled placeholder="This input is disabled" />
-          </Example>
-        </SubSection>
-
-        <SubSection title="Read Only">
-          <Example
-            className="max-w-md"
-            code={`<Input label="Read Only" readOnly value="This value cannot be changed" />`}
-          >
-            <Input label="Read Only" readOnly value="This value cannot be changed" />
-          </Example>
-        </SubSection>
-
-        <SubSection title="Invalid">
-          <Example
-            className="max-w-md"
-            code={`<Input
-  label="Email"
-  invalid
-  errorMessage="Please enter a valid email address"
-  placeholder="Invalid input"
-/>`}
-          >
-            <Input
-              label="Email"
-              invalid
-              errorMessage="Please enter a valid email address"
-              placeholder="Invalid input"
-            />
-          </Example>
-        </SubSection>
+        <Example
+          className="grid w-full items-start gap-4 sm:grid-cols-2"
+          code={`<Input label="Required" required />
+<Input label="Email" invalid errorMessage="Please enter a valid email address" />
+<Input label="Read only" readOnly value="This value cannot be changed" />
+<Input label="Disabled" disabled />`}
+        >
+          <Input label="Required" required placeholder="This field is required" />
+          <Input
+            label="Email"
+            invalid
+            errorMessage="Please enter a valid email address"
+            defaultValue="ada@"
+          />
+          <Input label="Read only" readOnly value="This value cannot be changed" />
+          <Input label="Disabled" disabled placeholder="This input is disabled" />
+        </Example>
       </Section>
 
       <Section title="With Icons">
@@ -235,90 +177,7 @@ const InputDocs = () => {
       </Section>
 
       <Section title="API Reference">
-        <PropTable
-          of="Input"
-          props={[
-            {
-              name: "variant",
-              type: '"filled" | "faded" | "outlined" | "underlined"',
-              default: '"filled"',
-              description: "The visual style of the input",
-            },
-            {
-              name: "color",
-              type: '"default" | "primary" | "secondary" | "success" | "warning" | "danger"',
-              default: '"default"',
-              description: "The color scheme",
-            },
-            {
-              name: "size",
-              type: '"sm" | "md" | "lg"',
-              default: '"md"',
-              description: "The size of the input",
-            },
-            {
-              name: "radius",
-              type: '"none" | "sm" | "md" | "lg" | "full"',
-              default: '"md"',
-              description: "The border radius",
-            },
-            { name: "label", type: "string", default: "-", description: "The label text" },
-            {
-              name: "description",
-              type: "string",
-              default: "-",
-              description: "Helper text below the input",
-            },
-            {
-              name: "errorMessage",
-              type: "string",
-              default: "-",
-              description: "Error message to display",
-            },
-            {
-              name: "invalid",
-              type: "boolean",
-              default: "false",
-              description: "Shows error state",
-            },
-            {
-              name: "required",
-              type: "boolean",
-              default: "false",
-              description: "Marks field as required",
-            },
-            {
-              name: "disabled",
-              type: "boolean",
-              default: "false",
-              description: "Disables the input",
-            },
-            {
-              name: "readOnly",
-              type: "boolean",
-              default: "false",
-              description: "Makes input read-only",
-            },
-            {
-              name: "clearable",
-              type: "boolean",
-              default: "false",
-              description: "Shows clear button when input has value",
-            },
-            {
-              name: "startContent",
-              type: "ReactNode",
-              default: "-",
-              description: "Content before the input",
-            },
-            {
-              name: "endContent",
-              type: "ReactNode",
-              default: "-",
-              description: "Content after the input",
-            },
-          ]}
-        />
+        <PropTable of="Input" />
       </Section>
     </div>
   );
