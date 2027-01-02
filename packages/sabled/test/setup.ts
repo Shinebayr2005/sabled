@@ -1,6 +1,6 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
-import { afterEach, beforeEach } from "vitest";
+import { afterAll, afterEach, beforeEach, vi } from "vitest";
 import { findConflicts } from "./classConflicts";
 
 // Node-environment tests (SSR) have no DOM to clean up.
@@ -42,6 +42,31 @@ afterEach(() => {
   document.documentElement.removeAttribute("style");
   if (found.length && !globalThis.__allowClassConflicts)
     throw new Error(["Overlapping classes:", ...found].join("\n  "));
+});
+
+// What is still waiting when a file ends (the timer that takes a closed message
+// away, effects React runs in a later task) would run without a window and fail
+// the whole run: drop the timers, and let React finish.
+const waiting = new Set<ReturnType<typeof setTimeout>>();
+if (hasDom) {
+  const start = globalThis.setTimeout;
+  globalThis.setTimeout = Object.assign(
+    (run: (...args: unknown[]) => void, ms?: number, ...args: unknown[]) => {
+      const timer = start(() => {
+        waiting.delete(timer);
+        run(...args);
+      }, ms);
+      waiting.add(timer);
+      return timer;
+    },
+    start,
+  ) as typeof setTimeout;
+}
+afterAll(async () => {
+  if (!hasDom) return;
+  vi.useRealTimers();
+  waiting.forEach((timer) => clearTimeout(timer));
+  for (let i = 0; i < 5; i++) await new Promise((resolve) => setImmediate(resolve));
 });
 
 // jsdom doesn't implement scrolling; Confirm/Modal restore scroll position on close.
