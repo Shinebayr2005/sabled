@@ -47,6 +47,10 @@ function App() {
   const page = findPage(path);
   const [menuOpen, setMenuOpen] = useState(false);
   const articleRef = useRef<HTMLElement>(null);
+  // the first page is already on screen: only pages gone to from it enter
+  const [firstPath] = useState(path);
+  const [moving, setMoving] = useState(false);
+  if (!moving && path !== firstPath) setMoving(true);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   useLegacyHashRedirect(legacyPath);
@@ -115,7 +119,11 @@ function App() {
             tabIndex={-1}
             className="min-w-0 flex-1 outline-none py-8 sm:py-10 lg:py-12"
           >
-            <article ref={articleRef} key={path} className="page-enter mx-auto max-w-[50rem]">
+            <article
+              ref={articleRef}
+              key={path}
+              className={`${moving ? "page-enter " : ""}mx-auto max-w-[50rem]`}
+            >
               {page ? (
                 <>
                   <PageHeader page={page} />

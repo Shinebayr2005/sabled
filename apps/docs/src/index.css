@@ -5,6 +5,35 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* What shows until Inter arrives: the device's own font, stretched to Inter's
+   widths and heights, so no line breaks elsewhere when the fonts swap. */
+@font-face {
+  font-family: "Inter Arial";
+  src: local("Arial");
+  font-weight: 100 500;
+  size-adjust: 107.12%;
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Arial";
+  src: local("Arial Bold");
+  font-weight: 600 900;
+  size-adjust: 102.5%;
+  ascent-override: 94.51%;
+  descent-override: 23.53%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Roboto";
+  src: local("Roboto");
+  size-adjust: 106.3%;
+  ascent-override: 91.13%;
+  descent-override: 22.69%;
+  line-gap-override: 0%;
+}
+
 /* sabled's default theme colours, registered so the docs' own Tailwind
    generates bg-primary and friends. Keep them equal to sabled's defaults
    (scripts/gen-tokens.mjs) so every page shows what an app gets. */
@@ -27,7 +56,8 @@
  *   accent   links, active state    accent-soft  tinted background
  */
 @theme inline {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    "Inter Variable", "Inter Arial", "Inter Roboto", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Code", Consolas, monospace;
   --color-canvas: var(--d-canvas);
   --color-panel: var(--d-panel);
@@ -180,6 +210,19 @@ body {
   border-radius: 0.375rem;
   background: var(--d-sunken);
   border: 1px solid var(--d-line);
+}
+
+/* A long API table costs as much layout as the rest of its page, and is below
+   the fold: the browser lays it out when it comes near. The row count keeps the
+   scrollbar and the links to sections honest until then. */
+.prop-table {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto calc(var(--rows) * 6.75rem + 2rem);
+}
+@media (min-width: 48rem) {
+  .prop-table {
+    contain-intrinsic-block-size: auto calc(var(--rows) * 5.6rem + 4.5rem);
+  }
 }
 
 /* ---------- Motion ---------- */

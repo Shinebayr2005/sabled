@@ -1,5 +1,5 @@
 import { build } from "vite";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 process.env.NODE_ENV = "production";
 const { createElement } = await import("react");
@@ -87,6 +87,16 @@ const titles = new Set(),
   descriptions = new Set(),
   locations = new Set();
 const urls = [];
+// the text fonts each language starts with, asked for before the CSS is read
+const fontFiles = readdirSync("dist/assets").filter((f) => f.endsWith(".woff2"));
+const preloads = (lang) =>
+  ["latin", ...(lang === "mn" ? ["cyrillic", "cyrillic-ext"] : [])].map((set) => {
+    const file = fontFiles.find((f) => f.startsWith("inter-" + set + "-wght-normal-"));
+    if (!file) throw Error("Missing font inter-" + set);
+    return (
+      '<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/' + file + '">'
+    );
+  });
 const links = new Map();
 for (const page of [{ path: "/", id: "home" }, ...pages]) {
   for (const lang of ["en", "mn"]) {
@@ -94,6 +104,9 @@ for (const page of [{ path: "/", id: "home" }, ...pages]) {
     const path = new URL(url).pathname;
     const errors = [];
     const { prelude } = await prerenderToNodeStream(createElement(App, { path }), {
+      // whole pages in place: React otherwise sends a big one hidden at the end and
+      // moves it up with a script, which jumps, and shows nothing without scripts
+      progressiveChunkSize: Infinity,
       onError(error) {
         errors.push(error);
       },
@@ -104,6 +117,7 @@ for (const page of [{ path: "/", id: "home" }, ...pages]) {
     if (errors.length) throw new Error("SSR failed for " + path, { cause: errors[0] });
     const head = [
       "<title>" + escape(title) + "</title>",
+      ...preloads(lang),
       '<link rel="canonical" href="' + escape(url) + '">',
       ...Object.entries(alternates).map(
         ([key, href]) =>
@@ -138,6 +152,7 @@ for (const page of [{ path: "/", id: "home" }, ...pages]) {
       !html.includes('<html lang="' + lang + '">') ||
       !html.includes('rel="canonical" href="' + escape(url) + '"') ||
       !html.includes("application/ld+json") ||
+      /<div hidden="" id="S:/.test(content) ||
       !html.includes("<pre") ||
       (html.match(/<h1\b/g) || []).length !== 1 ||
       (html.match(/hreflang="/g) || []).length !== 3 ||

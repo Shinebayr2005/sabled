@@ -1,5 +1,5 @@
 import { Button } from "sabled";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import commonProps from "../common-props.json";
 import { heading, useLang, useT } from "../i18n";
 import { loadMnTexts, mnText, propsOf, type PropRow } from "./pageProps";
@@ -211,7 +211,7 @@ export const PropTable = ({ props: manual = [], of }: PropTableProps) => {
   const describe = useMnDescriptions();
   const rows = mergeRows(of, manual);
   return (
-    <div className="my-5">
+    <div className="prop-table my-5" style={{ "--rows": rows.length } as CSSProperties}>
       {of && <p className="mb-3 font-mono text-sm font-medium text-ink">{`<${of}>`}</p>}
 
       <div className="hidden overflow-hidden rounded-xl border border-line md:block">
