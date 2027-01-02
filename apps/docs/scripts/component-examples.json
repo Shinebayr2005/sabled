@@ -21,8 +21,8 @@
   },
   "Scheduler": {
     "outside": "import { useState } from \"react\";",
-    "setup": "const [date,setDate]=useState(new Date());const start=new Date();start.setHours(10,0,0,0);",
-    "jsx": "<S.Scheduler date={date} onDateChange={setDate} events={[{id:\"1\",title:\"Team review\",start,end:new Date(+start+3600000)}]} onEventClick={e=>S.message.success(e.title)}/>"
+    "setup": "const [date,setDate]=useState(new Date(2026,2,12));",
+    "jsx": "<S.Scheduler date={date} onDateChange={setDate} events={[{id:\"1\",title:\"Team review\",start:new Date(2026,2,12,10),end:new Date(2026,2,12,11)}]} onEventClick={e=>S.message.success(e.title)}/>"
   },
   "FormBuilder": {
     "outside": "import { useState } from \"react\";",

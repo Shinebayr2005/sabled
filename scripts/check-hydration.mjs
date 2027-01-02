@@ -103,6 +103,9 @@ try {
     page.on("console", (msg) => {
       if (msg.type() === "error" || msg.type() === "warning") errors.push(msg.text());
     });
+    // The HTML is read 45 days after it was drawn, as on a static site: today
+    // and this month differ from the server's.
+    await page.clock.setSystemTime(Date.now() + 45 * 86_400_000);
     await page.route("**/*", (route) => route.abort());
     await page.setContent('<!doctype html><html><head></head><body><div id="root"></div>');
     await page.addStyleTag({ content: css });

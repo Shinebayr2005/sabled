@@ -1,25 +1,55 @@
 import { useState } from "react";
 import * as S from "sabled";
 import { Example, Section, PropTable } from "../../components/DocComponents";
+
+// a fixed day: a server and a browser can disagree about today
+const events = [
+  {
+    id: "1",
+    title: "Team review",
+    start: new Date(2026, 2, 12, 10),
+    end: new Date(2026, 2, 12, 11),
+  },
+];
+
 export default function SchedulerDocs() {
-  const [date, setDate] = useState(new Date());
-  const start = new Date();
-  start.setHours(10, 0, 0, 0);
+  const [date, setDate] = useState(new Date(2026, 2, 12));
   return (
     <>
       <Section title="Basic Usage">
         <Example
           className="w-full"
           playground="Scheduler"
-          code={
-            'import { useState } from "react";\nimport * as S from "sabled";\nexport default function Demo() {\n  const [date, setDate] = useState(new Date());\n  const start = new Date();\n  start.setHours(10, 0, 0, 0);\n  return (\n    <S.Scheduler\n      date={date}\n      onDateChange={setDate}\n      events={[\n        {\n          id: "1",\n          title: "Team review",\n          start,\n          end: new Date(+start + 3600000),\n        },\n      ]}\n      onEventClick={(e) => S.message.success(e.title)}\n    />\n  );\n}\n'
-          }
+          code={`import { useState } from "react";
+import * as S from "sabled";
+
+const events = [
+  {
+    id: "1",
+    title: "Team review",
+    start: new Date(2026, 2, 12, 10),
+    end: new Date(2026, 2, 12, 11),
+  },
+];
+
+export default function Demo() {
+  const [date, setDate] = useState(new Date(2026, 2, 12));
+  return (
+    <S.Scheduler
+      date={date}
+      onDateChange={setDate}
+      events={events}
+      onEventClick={(e) => S.message.success(e.title)}
+    />
+  );
+}
+`}
         >
           {() => (
             <S.Scheduler
               date={date}
               onDateChange={setDate}
-              events={[{ id: "1", title: "Team review", start, end: new Date(+start + 3600000) }]}
+              events={events}
               onEventClick={(e) => S.message.success(e.title)}
             />
           )}
