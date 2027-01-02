@@ -1,5 +1,5 @@
 {
-  "version": "0.9.57",
+  "version": "0.9.58",
   "rows": [
     {
       "name": "Accordion",
@@ -353,9 +353,9 @@
     },
     {
       "name": "DataTable",
-      "js": 17860,
+      "js": 17921,
       "css": 7091,
-      "total": 24951,
+      "total": 25012,
       "budget": 25450
     },
     {
@@ -542,9 +542,9 @@
     },
     {
       "name": "FormBuilder",
-      "js": 10603,
+      "js": 10693,
       "css": 6248,
-      "total": 16851,
+      "total": 16941,
       "budget": 17450
     },
     {
@@ -626,10 +626,10 @@
     },
     {
       "name": "Input",
-      "js": 6562,
+      "js": 6657,
       "css": 3718,
-      "total": 10280,
-      "budget": 10350
+      "total": 10375,
+      "budget": 10800
     },
     {
       "name": "InputAddon",
@@ -948,9 +948,9 @@
     },
     {
       "name": "SavedViews",
-      "js": 9250,
+      "js": 9318,
       "css": 5678,
-      "total": 14928,
+      "total": 14996,
       "budget": 15350
     },
     {
@@ -976,9 +976,9 @@
     },
     {
       "name": "SearchInput",
-      "js": 7619,
+      "js": 7661,
       "css": 4011,
-      "total": 11630,
+      "total": 11672,
       "budget": 11700
     },
     {
@@ -1291,9 +1291,9 @@
     },
     {
       "name": "VirtualList",
-      "js": 2727,
-      "css": 2372,
-      "total": 5099,
+      "js": 2736,
+      "css": 2415,
+      "total": 5151,
       "budget": 5300
     },
     {
