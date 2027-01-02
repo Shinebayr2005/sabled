@@ -107,7 +107,7 @@ test("a component page shows its measured size", async ({ page }) => {
 test("the guide has four pages and every merged page leads to its section", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/docs");
-  const guide = page.locator("aside nav a:not([href^='/components/'])");
+  const guide = page.locator("aside[aria-label=Sidebar] a:not([href^='/components/'])");
   await expect(guide).toHaveText(["Getting started", "Theming and language", "Examples", "Help"]);
   const moved = JSON.parse(readFileSync("apps/docs/src/moved.json", "utf8")) as Record<
     string,
