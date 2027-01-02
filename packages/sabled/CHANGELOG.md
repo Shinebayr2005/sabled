@@ -1,5 +1,11 @@
 # sabled
 
+## 0.9.56
+
+### Patch Changes
+
+- Docs: component pages are shorter, with repeated sections merged, and each page loads only its own prop data. No component changes.
+
 ## 0.9.55
 
 ### Patch Changes
