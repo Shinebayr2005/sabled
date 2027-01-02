@@ -1,5 +1,5 @@
 {
-  "version": "0.9.54",
+  "version": "0.9.57",
   "rows": [
     {
       "name": "Accordion",
@@ -164,10 +164,10 @@
     },
     {
       "name": "Calendar",
-      "js": 6331,
+      "js": 6556,
       "css": 3817,
-      "total": 10148,
-      "budget": 10200
+      "total": 10373,
+      "budget": 10800
     },
     {
       "name": "Card",
@@ -178,9 +178,9 @@
     },
     {
       "name": "Carousel",
-      "js": 9431,
+      "js": 9450,
       "css": 4620,
-      "total": 14051,
+      "total": 14070,
       "budget": 14600
     },
     {
@@ -353,31 +353,31 @@
     },
     {
       "name": "DataTable",
-      "js": 17921,
-      "css": 7088,
-      "total": 25009,
+      "js": 17860,
+      "css": 7091,
+      "total": 24951,
       "budget": 25450
     },
     {
       "name": "DatePicker",
-      "js": 11049,
+      "js": 11274,
       "css": 4076,
-      "total": 15125,
-      "budget": 15300
+      "total": 15350,
+      "budget": 15950
     },
     {
       "name": "DateRangePicker",
-      "js": 11603,
+      "js": 11809,
       "css": 4907,
-      "total": 16510,
-      "budget": 16600
+      "total": 16716,
+      "budget": 17350
     },
     {
       "name": "DateTimePicker",
-      "js": 12275,
+      "js": 12479,
       "css": 5062,
-      "total": 17337,
-      "budget": 17450
+      "total": 17541,
+      "budget": 18200
     },
     {
       "name": "Descriptions",
@@ -465,10 +465,10 @@
     },
     {
       "name": "EventCalendar",
-      "js": 6622,
+      "js": 6837,
       "css": 3902,
-      "total": 10524,
-      "budget": 10600
+      "total": 10739,
+      "budget": 11200
     },
     {
       "name": "exportChart",
@@ -500,10 +500,10 @@
     },
     {
       "name": "FilterBar",
-      "js": 25478,
+      "js": 25651,
       "css": 8149,
-      "total": 33627,
-      "budget": 33650
+      "total": 33800,
+      "budget": 34950
     },
     {
       "name": "Flex",
@@ -710,9 +710,9 @@
     },
     {
       "name": "Marquee",
-      "js": 2071,
-      "css": 2526,
-      "total": 4597,
+      "js": 2080,
+      "css": 2530,
+      "total": 4610,
       "budget": 4800
     },
     {
@@ -1137,23 +1137,23 @@
     },
     {
       "name": "Tab",
-      "js": 8151,
+      "js": 8170,
       "css": 4362,
-      "total": 12513,
+      "total": 12532,
       "budget": 13000
     },
     {
       "name": "Table",
-      "js": 9158,
-      "css": 4605,
-      "total": 13763,
+      "js": 9172,
+      "css": 4590,
+      "total": 13762,
       "budget": 14050
     },
     {
       "name": "Tabs",
-      "js": 8169,
+      "js": 8164,
       "css": 4362,
-      "total": 12531,
+      "total": 12526,
       "budget": 13050
     },
     {

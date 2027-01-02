@@ -1,5 +1,11 @@
 # sabled
 
+## 0.9.57
+
+### Patch Changes
+
+- Calendar and EventCalendar: a page drawn on an earlier day, or by a server in another time zone, hydrates without an error and then shows the reader's own today and month.
+
 ## 0.9.56
 
 ### Patch Changes
