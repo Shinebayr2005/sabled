@@ -30,11 +30,11 @@ test("the selected card tab covers the line and moves with the selection", async
 
 test("a link button underlines under the pointer and shows its focus at once", async ({ page }) => {
   await openDocs(page, "button");
+  // the primary one in the Variants example
   const link = page
-    .locator("div")
-    .filter({ has: page.getByRole("heading", { name: /^Link/, level: 3 }) })
-    .last()
-    .getByRole("button", { name: "Primary" });
+    .locator(".sb-button")
+    .filter({ hasText: /^link$/ })
+    .nth(1);
   await link.scrollIntoViewIfNeeded();
   await expect(link).toHaveCSS("text-decoration-line", "underline");
   await link.focus();
