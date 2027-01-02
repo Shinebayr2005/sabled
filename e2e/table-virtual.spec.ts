@@ -112,3 +112,38 @@ test("rows of other heights don't move what you are looking at", async ({ page }
   });
   expect(off).toBeLessThan(2);
 });
+
+test("scrolling right after the box is resized goes where it was sent", async ({ page }) => {
+  await openDocs(page, "table");
+  await box(page).scrollIntoViewIfNeeded();
+  await box(page).evaluate((el) => (el.scrollTop = el.scrollHeight));
+  await expect.poll(async () => (await look(page)).last).toBe(100_000);
+  await settled(page);
+  await box(page).evaluate(
+    (el) =>
+      new Promise<void>((resolve) => {
+        let first = true;
+        // told after the table itself, and before it has drawn the rows that are missing
+        new ResizeObserver((_, observer) => {
+          if (first) return void (first = false);
+          observer.disconnect();
+          el.scrollTop = 0;
+          resolve();
+        }).observe(el);
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            for (
+              let up: HTMLElement | null = el;
+              up && up.tagName !== "MAIN";
+              up = up.parentElement
+            )
+              up.style.maxHeight = "none";
+            el.style.height = "1400px";
+          }),
+        );
+      }),
+  );
+  await expect.poll(async () => (await look(page)).first).toBe(1);
+  await settled(page);
+  expect(await box(page).evaluate((el) => el.scrollTop)).toBe(0);
+});

@@ -165,13 +165,25 @@ export function useVirtualRows(
   useEffect(() => {
     const el = box.current;
     if (!on || !el || typeof ResizeObserver === "undefined") return;
+    let frame = 0;
+    // Drawn in one go, like a scroll: when the box scrolled on between the two,
+    // the rows' old place was put back and the scroll was lost. Not in the
+    // observer itself, which warns when what it watches changes size there.
     const observer = new ResizeObserver(() => {
-      latest.current.measure();
-      latest.current.update();
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() =>
+        flushSync(() => {
+          latest.current.measure();
+          latest.current.update();
+        }),
+      );
     });
     observer.observe(el);
     if (el.firstElementChild) observer.observe(el.firstElementChild);
-    return () => observer.disconnect();
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
   }, [on, box, latest]);
 
   // at once, so the box cannot scroll on between the two

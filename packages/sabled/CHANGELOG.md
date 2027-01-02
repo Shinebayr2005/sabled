@@ -5,6 +5,7 @@
 ### Patch Changes
 
 - 03fd529: Right to left, Input and SearchInput no longer grow past their container when they have an icon, a unit or a clear button. VirtualList fills the width of a flex row instead of disappearing.
+- Table with `virtual`: scrolling just after its box or rows change size no longer jumps back to where it was.
 
 ## 0.9.57
 

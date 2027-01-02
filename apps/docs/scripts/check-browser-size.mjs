@@ -17,7 +17,7 @@ for (const [name, limit] of [
   ["Button", 7800],
   ["Select", 16950],
   ["DataTable", 24900],
-  ["Form, Input, Select, Button, DataTable, Modal", 35300],
+  ["Form, Input, Select, Button, DataTable, Modal", 35600],
   ["*", 174900],
 ]) {
   const entry = "sabled-size.js";
