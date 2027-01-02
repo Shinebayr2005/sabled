@@ -8,6 +8,7 @@ import { dateFormatter } from "../../utils/date";
 import { Icon } from "../../utils/icons";
 import { useControllable } from "../../hooks/useControllable";
 import { pageLocale, useWords } from "../../utils/locale";
+import { useToday } from "../../hooks/useToday";
 
 type Color = "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 
@@ -87,7 +88,7 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
     ref,
   ) => {
     useWords();
-    const [today] = useState(() => day(new Date()));
+    const [today, serverToday] = useToday();
     const [shown, setShown] = useControllable(
       month && new Date(month.getFullYear(), month.getMonth(), 1),
       new Date((defaultMonth ?? today).getFullYear(), (defaultMonth ?? today).getMonth(), 1),
@@ -101,6 +102,20 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
     const [focus, setFocus] = useState(() =>
       sel && sel.getMonth() === shown.getMonth() ? day(sel) : shown,
     );
+    // a page served in an earlier month opens on that month, then moves to the real one
+    const served = useRef(today);
+    useEffect(() => {
+      const from = served.current;
+      served.current = today;
+      if (month || defaultMonth || same(from, today)) return;
+      if (shown.getMonth() !== from.getMonth() || shown.getFullYear() !== from.getFullYear())
+        return;
+      const first = new Date(today.getFullYear(), today.getMonth(), 1);
+      if (same(first, shown)) return;
+      setShown(first);
+      setFocus(first);
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [+today]);
     const grid = useRef<HTMLTableElement>(null);
     const { ref: measure, width } = useResizeObserver<HTMLTableElement>();
     const gridRef = React.useCallback(
@@ -167,6 +182,7 @@ const EventCalendar = forwardRef<HTMLDivElement, EventCalendarProps>(
       <div
         ref={ref}
         data-compact={compact || undefined}
+        data-sb-today={serverToday}
         className={merge(
           "sb sb-event-calendar flex min-w-0 flex-col gap-3 text-sm",
           className,

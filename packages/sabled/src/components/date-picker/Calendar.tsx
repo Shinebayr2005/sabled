@@ -7,6 +7,7 @@ import { dateFormatter } from "../../utils/date";
 import { isMongolian } from "../../utils/isMongolian";
 import { useControllable } from "../../hooks/useControllable";
 import { pageLocale, useWords } from "../../utils/locale";
+import { useToday } from "../../hooks/useToday";
 
 /* ---------- date helpers (local dates, time ignored) ---------- */
 
@@ -169,10 +170,17 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
     defaultValue,
     onChange as (d: Date | null) => void,
   );
-  const [today] = useState(() => startOfDay(new Date()));
+  const [today, serverToday] = useToday();
   const [focused, setFocused] = useState(() =>
     startOfDay(range?.start ?? selected ?? defaultMonth ?? today),
   );
+  // a page served on an earlier day opens on that day, then moves to the real one
+  const [prevToday, setPrevToday] = useState(today);
+  if (!sameDay(today, prevToday)) {
+    setPrevToday(today);
+    if (!range?.start && !selected && !defaultMonth && sameDay(focused, prevToday))
+      setFocused(today);
+  }
   const gridRef = useRef<HTMLTableElement>(null);
   // "days" is the month grid; the title opens a month, then a year chooser
   const [view, setView] = useState<"days" | "months" | "years">("days");
@@ -297,6 +305,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
       ref={ref}
       // arrow keys belong to the grid: NVDA and JAWS keep them for reading otherwise
       role="application"
+      data-sb-today={serverToday}
       aria-label={ariaLabel ?? monthLabel}
       className={merge(
         "sb inline-flex w-[17.5rem] flex-col gap-2 text-small",
